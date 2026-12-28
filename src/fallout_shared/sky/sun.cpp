@@ -44,6 +44,7 @@ struct SunAccumulatorAllocation : BSShaderAccumulator
 
 // Initializes the Sun object's fields to zero and creates a BSShaderAccumulator for SunMode, disabling occlusion tests.
 // @fnv 0x006404f0
+// src: XBOX_RETAIL_PDB 0x006404f0
 // pdb: Sun::Sun | Sun.obj | retail, upstream name already matches, high
 Sun::Sun()
     : spSunBaseNode(0), spSunGlareNode(0), spSunBase(0), spSunGlare(0),
@@ -92,6 +93,7 @@ struct SunDestruction
     void* ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00640670
+// src: EXE 0x00640670
 // pdb: Sun::`scalar deleting destructor' | Sun.obj | retail, vtable slot, high
 void* SunDestruction::ScalarDeletingDestructor(unsigned int flags)
 {
@@ -102,6 +104,7 @@ void* SunDestruction::ScalarDeletingDestructor(unsigned int flags)
 }
 
 // @fnv 0x00642660
+// src: XBOX_DEBUG_PDB 0x00642660
 // pdb: NiMatrix3::SetEntry | Sun.obj | debug, upstream name already matches, high
 // pdb params: uiRow, uiCol, fEntry
 void NiMatrix3::SetEntry(unsigned int uiRow, unsigned int uiCol, float fEntry)
@@ -118,7 +121,7 @@ class NiMaterialColorController;
 struct NiStream;
 class SkyShaderProperty;
 class TileShaderProperty;
-namespace fnv_00640810 {
+namespace fnv_Initialize {
 struct BSMaterialEmittanceMultController;
 struct BSRefractionFirePeriodController;
 struct BSRefractionStrengthController;
@@ -223,7 +226,7 @@ struct SunBillboardNode : NiBillboardNode
     SunBillboardNode();
     static void operator delete(void*, unsigned int);
     void NiAVObject_SetSelectiveUpdate(bool);
-    void SetMode_0051d000(int);
+    void SetMode(int);
 };
 // Preserve the original sized delete call when construction fails. The shared
 // NiAVObject allocation interface also declares an unsized delete overload.
@@ -236,30 +239,31 @@ struct QuantityData
 {
     void SetQuantity(unsigned int);
 };
-struct FUN_00baf3c0_S
+struct BSShaderData_View
 {
-    void FUN_00baf3c0();
+    void BSShaderData();
 };
-struct FUN_00bb0180_S
+struct Convert_Class
 {
     void BSShaderData_Convert(NiAVObject*, unsigned int);
 };
 void* __cdecl _NiMalloc(unsigned int);
 
-extern Setting g_011cce7c;
-extern Setting g_011cce50;
-extern NiColor DAT_011a9b7c;
+extern Setting fSunBaseSize;
+extern Setting fSunGlareSize;
+extern NiColor g_kBlackColor;
 extern NiPoint3 _NiPoint3_ZERO;
 
-}  // namespace fnv_00640810
+}  // namespace fnv_Initialize
 
-using namespace fnv_00640810;
+using namespace fnv_Initialize;
 
 // NiPoint3.h has only an implicit copy assignment. Prevent MSVC from
 // inlining it so these calls retain the original out-of-line assignment ABI.
 #pragma inline_depth(0)
 
 // @fnv 0x00640810
+// src: XBOX_RETAIL_PDB 0x00640810
 // pdb: Sun::Initialize | Sun.obj | retail, vtable slot, high
 // pdb params: apSkyRoot
 // pdb locals: psunNormals, pglareNormals, psunColors, sglareVertOrder, pglareVertices, pglareColors, bsshaderdata, ssunVertOrder, psunVertices, psunTexture, pglareTexture, defaultColor
@@ -280,10 +284,10 @@ void Sun::Init(NiNode* apSkyRoot)
     ((Sun*)this)->SkyObject::Initialize(apSkyRoot);
 
     psunVertices = new NiPoint3[4];
-    psunVertices[0] = NiPoint3(-1.0 * *g_011cce7c.Float(), *g_011cce7c.Float(), 0.0f);
-    psunVertices[1] = NiPoint3(-1.0 * *g_011cce7c.Float(), -1.0 * *g_011cce7c.Float(), 0.0f);
-    psunVertices[2] = NiPoint3(*g_011cce7c.Float(), *g_011cce7c.Float(), 0.0f);
-    psunVertices[3] = NiPoint3(*g_011cce7c.Float(), -1.0 * *g_011cce7c.Float(), 0.0f);
+    psunVertices[0] = NiPoint3(-1.0 * *fSunBaseSize.Float(), *fSunBaseSize.Float(), 0.0f);
+    psunVertices[1] = NiPoint3(-1.0 * *fSunBaseSize.Float(), -1.0 * *fSunBaseSize.Float(), 0.0f);
+    psunVertices[2] = NiPoint3(*fSunBaseSize.Float(), *fSunBaseSize.Float(), 0.0f);
+    psunVertices[3] = NiPoint3(*fSunBaseSize.Float(), -1.0 * *fSunBaseSize.Float(), 0.0f);
 
     psunNormals = new NiPoint3[4];
     psunNormals[0] = _NiPoint3_ZERO;
@@ -292,10 +296,10 @@ void Sun::Init(NiNode* apSkyRoot)
     psunNormals[3] = _NiPoint3_ZERO;
 
     pglareVertices = new NiPoint3[4];
-    pglareVertices[0] = NiPoint3(-1.0 * *g_011cce50.Float(), *g_011cce50.Float(), 0.0f);
-    pglareVertices[1] = NiPoint3(-1.0 * *g_011cce50.Float(), -1.0 * *g_011cce50.Float(), 0.0f);
-    pglareVertices[2] = NiPoint3(*g_011cce50.Float(), *g_011cce50.Float(), 0.0f);
-    pglareVertices[3] = NiPoint3(*g_011cce50.Float(), -1.0 * *g_011cce50.Float(), 0.0f);
+    pglareVertices[0] = NiPoint3(-1.0 * *fSunGlareSize.Float(), *fSunGlareSize.Float(), 0.0f);
+    pglareVertices[1] = NiPoint3(-1.0 * *fSunGlareSize.Float(), -1.0 * *fSunGlareSize.Float(), 0.0f);
+    pglareVertices[2] = NiPoint3(*fSunGlareSize.Float(), *fSunGlareSize.Float(), 0.0f);
+    pglareVertices[3] = NiPoint3(*fSunGlareSize.Float(), -1.0 * *fSunGlareSize.Float(), 0.0f);
 
     pglareNormals = new NiPoint3[4];
     pglareNormals[0] = _NiPoint3_ZERO;
@@ -353,7 +357,7 @@ void Sun::Init(NiNode* apSkyRoot)
 
     (NP&)((Sun*)this)->spSunBaseNode = new SunBillboardNode;
     ((SunBillboardNode*)((const NP&)((Sun*)this)->spSunBaseNode).Modelloader_GetReferencedThis())->NiAVObject_SetSelectiveUpdate(true);
-    ((SunBillboardNode*)((const NP&)((Sun*)this)->spSunBaseNode).Modelloader_GetReferencedThis())->SetMode_0051d000(2);
+    ((SunBillboardNode*)((const NP&)((Sun*)this)->spSunBaseNode).Modelloader_GetReferencedThis())->SetMode(2);
     ((SunBillboardNode*)((const NP&)((Sun*)this)->spSunBaseNode).Modelloader_GetReferencedThis())
         ->AttachChildInAvailableSlot((NiTriShape*)((const NP&)((Sun*)this)->spSunBase).Modelloader_GetReferencedThis(), true);
 
@@ -363,7 +367,7 @@ void Sun::Init(NiNode* apSkyRoot)
 
     (NP&)((Sun*)this)->spSunGlareNode = new SunBillboardNode;
     ((SunBillboardNode*)((const NP&)((Sun*)this)->spSunGlareNode).Modelloader_GetReferencedThis())->NiAVObject_SetSelectiveUpdate(true);
-    ((SunBillboardNode*)((const NP&)((Sun*)this)->spSunGlareNode).Modelloader_GetReferencedThis())->SetMode_0051d000(2);
+    ((SunBillboardNode*)((const NP&)((Sun*)this)->spSunGlareNode).Modelloader_GetReferencedThis())->SetMode(2);
     ((SunBillboardNode*)((const NP&)((Sun*)this)->spSunGlareNode).Modelloader_GetReferencedThis())
         ->NiAVObject_SetScale(((Sun*)this)->fGlareScale);
     ((SunBillboardNode*)((const NP&)((Sun*)this)->spSunGlareNode).Modelloader_GetReferencedThis())
@@ -374,9 +378,9 @@ void Sun::Init(NiNode* apSkyRoot)
 
     (NP&)((Sun*)this)->spLight = new SunAllocated<NiDirectionalLight>;
     ((NiPointLight*)((const NP&)((Sun*)this)->spLight).Modelloader_GetReferencedThis())->NiLight_SetDimmer(1.0f);
-    ((NiDirectionalLight*)((const NP&)((Sun*)this)->spLight).Modelloader_GetReferencedThis())->SetAmbientColor(DAT_011a9b7c);
+    ((NiDirectionalLight*)((const NP&)((Sun*)this)->spLight).Modelloader_GetReferencedThis())->SetAmbientColor(g_kBlackColor);
     ((NiPointLight*)((const NP&)((Sun*)this)->spLight).Modelloader_GetReferencedThis())
-        ->SetEffectColor((const NiPoint3&)DAT_011a9b7c);
+        ->SetEffectColor((const NiPoint3&)g_kBlackColor);
     ((NiNode*)((const NP&)((Sun*)this)->spRoot).Modelloader_GetReferencedThis())
         ->AttachChildInAvailableSlot((NiDirectionalLight*)((const NP&)((Sun*)this)->spLight).Modelloader_GetReferencedThis(), true);
 
@@ -387,13 +391,13 @@ void Sun::Init(NiNode* apSkyRoot)
     ((NiPick*)((Sun*)this)->pSunGlarePick)->RadioEntry_Data_SetLastSignalStrength(true);
     ((NiPick*)((Sun*)this)->pSunGlarePick)->SetByteAtOffset17(true);
 
-    ((FUN_00baf3c0_S*)&bsshaderdata)->FUN_00baf3c0();
+    ((BSShaderData_View*)&bsshaderdata)->BSShaderData();
     bsshaderdata.m_iShaderType = 6;
     bsshaderdata.m_iShaderOptionIndex = 0;
-    ((FUN_00bb0180_S*)&bsshaderdata)
+    ((Convert_Class*)&bsshaderdata)
         ->BSShaderData_Convert((NiTriShape*)((const NP&)((Sun*)this)->spSunBase).Modelloader_GetReferencedThis(), 1);
     bsshaderdata.m_iShaderOptionIndex = 1;
-    ((FUN_00bb0180_S*)&bsshaderdata)
+    ((Convert_Class*)&bsshaderdata)
         ->BSShaderData_Convert((NiTriShape*)((const NP&)((Sun*)this)->spSunGlare).Modelloader_GetReferencedThis(), 1);
 }
 
@@ -444,7 +448,7 @@ struct TESWaterForm;
 class TESWorldSpace;
 class bhkWorld;
 class TES;
-namespace fnv_00641830 {
+namespace fnv_Update {
 struct BSFogProperty;
 struct CHUNK;
 struct CellRecord;
@@ -494,11 +498,11 @@ struct SunUpdate : public Sun
 
 struct C3;
 struct V3;
-struct GlobalObject_0044f440
+struct ConstructRegisteredFloatSetting_GlobalObject
 {
-    float FUN_00450410();
+    float real_00450410();
 };
-struct CP_008c48d0
+struct TESObjectCELL_CP
 {
     TESObjectCELL* GetPrevPath();
 };
@@ -526,21 +530,21 @@ float __fastcall Sky_GetSunsetBegin(char*);
 float __fastcall Sky_GetSunsetEnd(void*);
 float __fastcall Sky_GetCurrentWeatherPct(const char*);
 float __fastcall GetFieldEC(const char*);
-void __fastcall _ref_006815c0(void*);
-int __fastcall _ref_0084e3a0(TES*);
-extern Setting originalRuntimeFloatSetting80;
-extern Setting originalRuntimeFloatSetting81;
-extern Setting originalRuntimeFloatSetting82;
-extern Setting originalRuntimeFloatSetting83;
-extern Setting originalRuntimeFloatSetting84;
-extern Setting originalRuntimeFloatSetting85;
+void __fastcall GetItem_ref_006815c0(void*);
+int __fastcall GetFormID_0084e3a0(TES*);
+extern Setting fSunMinimumGlareScale;
+extern Setting fSunReduceGlareSpeed;
+extern Setting fSunAlphaTransTime;
+extern Setting fSunXExtreme;
+extern Setting fSunYExtreme;
+extern Setting fSunZExtreme;
 extern TES* g_TES;
 extern NiPoint3 _NiPoint3_ZERO;
-extern NiMatrix3 DAT_011a9448;
-extern float DAT_0104f2a8;
-extern const double DAT_01023128;
-extern double DAT_01011588;
-extern float _DAT_010162c0;
+extern NiMatrix3 IDENTITY_011a9448_2;
+extern float kFloat_m0p785398;
+extern const double kDouble_0p0174533;
+extern double kDouble_0p5_01011588;
+extern float kFloat_2_010162c0_2;
 
 template <class T> struct SunUninitialized
 {
@@ -551,6 +555,7 @@ template <class T> struct SunUninitialized
 #define SUN_VALUE(type, name) (*reinterpret_cast<type*>(&name))
 
 // @fnv 0x00641830
+// src: XBOX_RETAIL_PDB 0x00641830
 // pdb: Sun::Update | Sun.obj | retail, vtable slot, high
 // pdb params: apSky, afSecondsPassed
 // pdb locals: newLoc, fhour, tempMemContext, pcell, lightDir, rotmat, pLast, fAlphaInEnd, fDiscAlpha, pshadeProperty, fSunriseBegin, fhalftrans, pCurr, fGlareAlpha, fSunsetEnd, fAlphaOutBegin, fAlphaOutEnd, fAlphaInBegin, fCurrPct, ksundirection, newSunRot, fxNewAim, ftemp, origin ...
@@ -565,22 +570,22 @@ void SunUpdate::UpdateSun(Sky* apSky, float afSecondsPassed)
     if (apSky->Sky_GetMode() == 0)
     {
         SunUninitialized<NiMatrix3> lightDir;
-        SUN_VALUE(NiMatrix3, lightDir) = DAT_011a9448;
-        TESObjectCELL* pcell = g_TES ? ((CP_008c48d0*)g_TES)->GetPrevPath() : 0;
+        SUN_VALUE(NiMatrix3, lightDir) = IDENTITY_011a9448_2;
+        TESObjectCELL* pcell = g_TES ? ((TESObjectCELL_CP*)g_TES)->GetPrevPath() : 0;
         if (pcell)
         {
             SunUninitialized<NiMatrix3> rotmat;
-            _ref_006815c0(&SUN_VALUE(NiMatrix3, rotmat));
-            SUN_VALUE(NiMatrix3, lightDir).MakeZRotation(((Cell_S*)pcell)->GetDataDirectionalXY() * DAT_01023128);
-            SUN_VALUE(NiMatrix3, rotmat).MakeYRotation(((Cell_S*)pcell)->GetDirectionalZ() * DAT_01023128);
+            GetItem_ref_006815c0(&SUN_VALUE(NiMatrix3, rotmat));
+            SUN_VALUE(NiMatrix3, lightDir).MakeZRotation(((Cell_S*)pcell)->GetDataDirectionalXY() * kDouble_0p0174533);
+            SUN_VALUE(NiMatrix3, rotmat).MakeYRotation(((Cell_S*)pcell)->GetDirectionalZ() * kDouble_0p0174533);
             SUN_VALUE(NiMatrix3, lightDir) =
                 static_cast<const NiMatrix3&>(SUN_VALUE(NiMatrix3, lightDir)) *
                 SUN_VALUE(NiMatrix3, rotmat);
         }
         else
         {
-            SUN_VALUE(NiMatrix3, lightDir).SetEntry(1, 0, DAT_0104f2a8);
-            SUN_VALUE(NiMatrix3, lightDir).SetEntry(2, 0, DAT_0104f2a8);
+            SUN_VALUE(NiMatrix3, lightDir).SetEntry(1, 0, kFloat_m0p785398);
+            SUN_VALUE(NiMatrix3, lightDir).SetEntry(2, 0, kFloat_m0p785398);
         }
         ((NiAVObject*)((const NP&)spLight).Modelloader_GetReferencedThis())->SetLocalRotation(SUN_VALUE(NiMatrix3, lightDir));
         ((NiDirectionalLight*)((const NP&)spLight).Modelloader_GetReferencedThis())
@@ -588,27 +593,27 @@ void SunUpdate::UpdateSun(Sky* apSky, float afSecondsPassed)
         ((NiPointLight*)((const NP&)spLight).Modelloader_GetReferencedThis())
             ->SetEffectColor(*(const NiPoint3*)((TESObjectTREE*)apSky)->GetData());
         ((NiPointLight*)((const NP&)spLight).Modelloader_GetReferencedThis())
-            ->FUN_0050dd50(*(const NiPoint3*)((TESDataHandler*)apSky)->GetTESCaravanDeckList());
+            ->NiLight_SetSpecularColor(*(const NiPoint3*)((TESDataHandler*)apSky)->GetTESCaravanDeckList());
     }
     else if (apSky->Sky_GetMode() == 1)
     {
         SunUninitialized<NiMatrix3> lightDir;
-        SUN_VALUE(NiMatrix3, lightDir) = DAT_011a9448;
-        TESObjectCELL* pcell = g_TES ? ((CP_008c48d0*)g_TES)->GetPrevPath() : 0;
+        SUN_VALUE(NiMatrix3, lightDir) = IDENTITY_011a9448_2;
+        TESObjectCELL* pcell = g_TES ? ((TESObjectCELL_CP*)g_TES)->GetPrevPath() : 0;
         if (pcell)
         {
             SunUninitialized<NiMatrix3> rotmat;
-            _ref_006815c0(&SUN_VALUE(NiMatrix3, rotmat));
-            SUN_VALUE(NiMatrix3, lightDir).MakeZRotation(((Cell_S*)pcell)->GetDataDirectionalXY() * DAT_01023128);
-            SUN_VALUE(NiMatrix3, rotmat).MakeYRotation(((Cell_S*)pcell)->GetDirectionalZ() * DAT_01023128);
+            GetItem_ref_006815c0(&SUN_VALUE(NiMatrix3, rotmat));
+            SUN_VALUE(NiMatrix3, lightDir).MakeZRotation(((Cell_S*)pcell)->GetDataDirectionalXY() * kDouble_0p0174533);
+            SUN_VALUE(NiMatrix3, rotmat).MakeYRotation(((Cell_S*)pcell)->GetDirectionalZ() * kDouble_0p0174533);
             SUN_VALUE(NiMatrix3, lightDir) =
                 static_cast<const NiMatrix3&>(SUN_VALUE(NiMatrix3, lightDir)) *
                 SUN_VALUE(NiMatrix3, rotmat);
         }
         else
         {
-            SUN_VALUE(NiMatrix3, lightDir).SetEntry(1, 0, DAT_0104f2a8);
-            SUN_VALUE(NiMatrix3, lightDir).SetEntry(2, 0, DAT_0104f2a8);
+            SUN_VALUE(NiMatrix3, lightDir).SetEntry(1, 0, kFloat_m0p785398);
+            SUN_VALUE(NiMatrix3, lightDir).SetEntry(2, 0, kFloat_m0p785398);
         }
         ((NiAVObject*)((const NP&)spLight).Modelloader_GetReferencedThis())->SetLocalRotation(SUN_VALUE(NiMatrix3, lightDir));
         ((NiDirectionalLight*)((const NP&)spLight).Modelloader_GetReferencedThis())
@@ -616,7 +621,7 @@ void SunUpdate::UpdateSun(Sky* apSky, float afSecondsPassed)
         ((NiPointLight*)((const NP&)spLight).Modelloader_GetReferencedThis())
             ->SetEffectColor(*(const NiPoint3*)((TESObjectTREE*)apSky)->GetData());
         ((NiPointLight*)((const NP&)spLight).Modelloader_GetReferencedThis())
-            ->FUN_0050dd50(*(const NiPoint3*)((TESDataHandler*)apSky)->GetTESCaravanDeckList());
+            ->NiLight_SetSpecularColor(*(const NiPoint3*)((TESDataHandler*)apSky)->GetTESCaravanDeckList());
     }
     else if (apSky->Sky_GetMode() == 3 || apSky->Sky_GetMode() == 2)
     {
@@ -624,7 +629,7 @@ void SunUpdate::UpdateSun(Sky* apSky, float afSecondsPassed)
             ->SetAppCulled(!((NiAVObject*)((const NP&)spRoot).Modelloader_GetReferencedThis())->GetDisplayObject());
         float fSunriseBegin = (Sky_GetSunriseEnd((char*)apSky) + Sky_GetSunriseBegin((char*)apSky)) / 2.0;
         float fSunsetEnd = (Sky_GetSunsetEnd(apSky) + Sky_GetSunsetBegin((char*)apSky)) / 2.0;
-        float fhalftrans = *originalRuntimeFloatSetting82.Float() * DAT_01011588;
+        float fhalftrans = *fSunAlphaTransTime.Float() * kDouble_0p5_01011588;
         float fAlphaInBegin = fSunriseBegin - fhalftrans;
         float fAlphaInEnd = fSunriseBegin + fhalftrans;
         float fAlphaOutBegin = fSunsetEnd - fhalftrans;
@@ -678,59 +683,59 @@ void SunUpdate::UpdateSun(Sky* apSky, float afSecondsPassed)
         {
             float fxNewAim = 0.0f;
             SunUninitialized<NiMatrix3> newSunRot;
-            SUN_VALUE(NiMatrix3, newSunRot) = DAT_011a9448;
+            SUN_VALUE(NiMatrix3, newSunRot) = IDENTITY_011a9448_2;
             float ftemp;
             SunUninitialized<NiPoint3> ksundirection;
             if (fAlphaInBegin < fhour && fhour < fAlphaOutEnd)
             {
                 ftemp = (fhour - fAlphaInBegin) / (fAlphaOutEnd - fAlphaInBegin);
-                fxNewAim = (1.0 - 2.0 * ftemp) * *originalRuntimeFloatSetting83.Float();
+                fxNewAim = (1.0 - 2.0 * ftemp) * *fSunXExtreme.Float();
             }
             else if (fhour >= fAlphaOutEnd)
             {
                 ftemp = (fhour - fAlphaOutEnd) / (24.0 - (fAlphaOutEnd - fAlphaInBegin));
-                fxNewAim = (2.0 * ftemp - 1.0) * *originalRuntimeFloatSetting83.Float();
+                fxNewAim = (2.0 * ftemp - 1.0) * *fSunXExtreme.Float();
             }
             else if (fhour <= fAlphaInBegin)
             {
                 ftemp = (24.0 - fAlphaOutEnd + fhour) / (24.0 - (fAlphaOutEnd - fAlphaInBegin));
-                fxNewAim = (2.0 * ftemp - 1.0) * *originalRuntimeFloatSetting83.Float();
+                fxNewAim = (2.0 * ftemp - 1.0) * *fSunXExtreme.Float();
             }
             SUN_VALUE(NiPoint3, newLoc).x = fxNewAim;
-            SUN_VALUE(NiPoint3, newLoc).y = ((GlobalObject_0044f440*)&originalRuntimeFloatSetting84)->FUN_00450410();
-            SUN_VALUE(NiPoint3, newLoc).z = fabsf_00408860(((GlobalObject_0044f440*)&originalRuntimeFloatSetting83)->FUN_00450410()) -
+            SUN_VALUE(NiPoint3, newLoc).y = ((ConstructRegisteredFloatSetting_GlobalObject*)&fSunYExtreme)->real_00450410();
+            SUN_VALUE(NiPoint3, newLoc).z = fabsf_00408860(((ConstructRegisteredFloatSetting_GlobalObject*)&fSunXExtreme)->real_00450410()) -
                        fabsf_00408860(fxNewAim);
             ((NiAVObject*)((const NP&)spRoot).Modelloader_GetReferencedThis())->NiAVObject_SetTranslate((const NiPoint3&)SUN_VALUE(NiPoint3, newLoc));
             ((NiAVObject*)((const NP&)spSunGlareNode).Modelloader_GetReferencedThis())->NiAVObject_SetTranslate((const NiPoint3&)SUN_VALUE(NiPoint3, newLoc));
             ((NiPoint3*)&SUN_VALUE(NiPoint3, ksundirection))
-                ->Set(-fxNewAim, ((GlobalObject_0044f440*)&originalRuntimeFloatSetting84)->FUN_00450410(),
-                      ((GlobalObject_0044f440*)&originalRuntimeFloatSetting85)->FUN_00450410());
+                ->Set(-fxNewAim, ((ConstructRegisteredFloatSetting_GlobalObject*)&fSunYExtreme)->real_00450410(),
+                      ((ConstructRegisteredFloatSetting_GlobalObject*)&fSunZExtreme)->real_00450410());
             SUN_VALUE(NiPoint3, ksundirection).ComputeMagnitude();
             ((Transform::Mat*)&SUN_VALUE(NiMatrix3, newSunRot))
-                ->FUN_004769c0(0, (const NiPoint3&)SUN_VALUE(NiPoint3, ksundirection));
+                ->SetCol(0, (const NiPoint3&)SUN_VALUE(NiPoint3, ksundirection));
             ((NiAVObject*)((const NP&)spLight).Modelloader_GetReferencedThis())->SetLocalRotation(SUN_VALUE(NiMatrix3, newSunRot));
             ((NiDirectionalLight*)((const NP&)spLight).Modelloader_GetReferencedThis())
                 ->SetAmbientColor(*(const NiColor*)((TESDataHandler*)apSky)->GetTESRaceList());
             ((NiPointLight*)((const NP&)spLight).Modelloader_GetReferencedThis())
                 ->SetEffectColor(*(const NiPoint3*)((TESObjectTREE*)apSky)->GetData());
             ((NiPointLight*)((const NP&)spLight).Modelloader_GetReferencedThis())
-                ->FUN_0050dd50(*(const NiPoint3*)((TESDataHandler*)apSky)->GetTESCaravanDeckList());
+                ->NiLight_SetSpecularColor(*(const NiPoint3*)((TESDataHandler*)apSky)->GetTESCaravanDeckList());
         }
-        if (g_TES && _ref_0084e3a0(g_TES))
+        if (g_TES && GetFormID_0084e3a0(g_TES))
         {
             SunUninitialized<NiPoint3> origin;
             SUN_VALUE(NiPoint3, origin) = *(NiPoint3*)((TESDataHandler*)BSSceneGraph_GetCameraRoot(Main_GetWorldSceneGraph()))->GetTESEyesList();
             SunUninitialized<NiPoint3> direction;
             SUN_VALUE(NiPoint3, direction) = SUN_VALUE(NiPoint3, newLoc);
-            float fscaleChange = *originalRuntimeFloatSetting81.Float() * afSecondsPassed;
+            float fscaleChange = *fSunReduceGlareSpeed.Float() * afSecondsPassed;
             SUN_VALUE(NiPoint3, direction).ComputeMagnitude();
             bool bblocked =
                 this->Sun_GetSunOcclusionPercent() >= 1.0 || (((EffectSetting*)g_TES)->GetEffectID(), TESWaterSystem_GetPlayerUnderwater());
-            float fscale = pow_004dd130(1.0f - this->Sun_GetSunOcclusionPercent(), _DAT_010162c0);
+            float fscale = pow_004dd130(1.0f - this->Sun_GetSunOcclusionPercent(), kFloat_2_010162c0_2);
             this->Sun_StopSunOcclusion();
-            if (bblocked || fscale < *originalRuntimeFloatSetting80.Float())
+            if (bblocked || fscale < *fSunMinimumGlareScale.Float())
             {
-                if (this->fGlareScale - fscaleChange < *originalRuntimeFloatSetting80.Float())
+                if (this->fGlareScale - fscaleChange < *fSunMinimumGlareScale.Float())
                 {
                     ((NiAVObject*)((const NP&)spSunGlareNode).Modelloader_GetReferencedThis())->SetAppCulled(true);
                     this->fGlareScale = 0.0f;
@@ -777,7 +782,7 @@ void SunUpdate::UpdateSun(Sky* apSky, float afSecondsPassed)
 #pragma inline_depth()
 
 #undef SUN_VALUE
-}  // namespace fnv_00641830
+}  // namespace fnv_Update
 
 
 // @fnv 0x00642680
@@ -787,6 +792,7 @@ bool Sky::IsFlag4Set()
 }
 
 // @fnv 0x006406a0
+// src: XBOX_RETAIL_PDB 0x006406a0
 // pdb: Sun::~Sun | Sun.obj | retail, upstream name already matches, high
 Sun::~Sun()
 {
@@ -828,6 +834,7 @@ class SunAccumulatorUpdate : public Sun
 };
 
 // @fnv 0x006426a0
+// src: XBOX_DEBUG_PDB 0x006426a0
 // pdb: Sun::CalculateSunGlare | Sun.obj | debug, call graph, medium
 // pdb params: aiTestNumber, apAccumulator, apCamera
 // pdb locals: tempMemContext, paccum, pgeometry

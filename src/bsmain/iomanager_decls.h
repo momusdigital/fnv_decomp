@@ -2,6 +2,6 @@
 #ifndef IOMANAGER_DECLS_H
 #define IOMANAGER_DECLS_H
 
-extern IOManager* DAT_01202d98;
+extern IOManager* reloadAudio_01202d98;
 
 #endif

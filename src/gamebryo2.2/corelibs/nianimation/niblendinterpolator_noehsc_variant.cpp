@@ -36,7 +36,7 @@ struct BlendCopy : NiBlendInterpolator
 };
 
 // @fnv 0x00a37510
-// src: XBOX_PDB 0x00a37510
+// src: XBOX_RETAIL_PDB 0x00a37510
 // pdb: NiBlendInterpolator::CopyMembers | NiBlendInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkDest, kCloning
 // pdb locals: uc, kDestItem, kItem
@@ -82,14 +82,14 @@ void BlendCopy::NiBlendInterpolator_CopyMembers(NiBlendInterpolator* pkDest, Clo
     }
 }
 
-extern unsigned char DAT_011a83ff;
+extern unsigned char g_ucBlendArrayGrowBy;
 
 extern MemoryManager _g_memoryManager;
 
-class FUN_00a370a0 : public NiBlendInterpolator__InterpArrayItem
+class NiBlendInterpolator_InterpArrayItem : public NiBlendInterpolator__InterpArrayItem
 {
   public:
-    __declspec(nothrow) FUN_00a370a0();
+    __declspec(nothrow) NiBlendInterpolator_InterpArrayItem();
     static void* operator new[](unsigned int uiSize)
     {
         return _g_memoryManager.Allocate(uiSize);
@@ -107,24 +107,24 @@ class NiBlendInterpolatorW : public NiBlendInterpolator
 };
 
 // @fnv 0x00a37690
-// src: XBOX_PDB 0x00a37690
+// src: XBOX_RETAIL_PDB 0x00a37690
 // pdb: NiBlendInterpolator::ReallocateArrays | NiBlendInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: ucNewArraySize, uc, pkNewInterpArray
 bool NiBlendInterpolatorW::NiBlendInterpolator_ReallocateArrays()
 {
-    if (DAT_011a83ff == 0)
+    if (g_ucBlendArrayGrowBy == 0)
         return false;
 
-    unsigned char ucNewArraySize = m_ucArraySize + DAT_011a83ff;
+    unsigned char ucNewArraySize = m_ucArraySize + g_ucBlendArrayGrowBy;
     if (ucNewArraySize < 4)
         ucNewArraySize = 4;
 
-    FUN_00a370a0* pkNewInterpArray = new FUN_00a370a0[ucNewArraySize];
+    NiBlendInterpolator_InterpArrayItem* pkNewInterpArray = new NiBlendInterpolator_InterpArrayItem[ucNewArraySize];
     for (unsigned char uc = 0; uc < m_ucArraySize; uc++)
     {
         *(NiBlendInterpolator__InterpArrayItem*)&pkNewInterpArray[uc] = m_pkInterpArray[uc];
     }
-    delete[] (FUN_00a370a0*)m_pkInterpArray;
+    delete[] (NiBlendInterpolator_InterpArrayItem*)m_pkInterpArray;
 
     m_pkInterpArray = pkNewInterpArray;
     m_ucArraySize = ucNewArraySize;
@@ -132,27 +132,27 @@ bool NiBlendInterpolatorW::NiBlendInterpolator_ReallocateArrays()
     return true;
 }
 
-namespace fnv_00a37980 {
+namespace fnv_LoadBinary {
 struct Stream100;
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 
-struct FUN_00a370a0
+struct NiBlendInterpolator_InterpArrayItem
 {
     void* interpolator;
     float weight, normalizedWeight;
     char priority, unk0d, unk0e, unk0f;
     float easeSpinner, updateTime;
-    __declspec(nothrow) FUN_00a370a0();
-    ~FUN_00a370a0()
+    __declspec(nothrow) NiBlendInterpolator_InterpArrayItem();
+    ~NiBlendInterpolator_InterpArrayItem()
     {}
     static void* operator new[](unsigned int n) throw()
     {
-        return DAT_011f6238.Game_DoHeapAlloc(n);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(n);
     }
     void NiBlendInterpolator_InterpArrayItem_LoadBinary(Stream100&);
 };
 
-typedef struct FUN_00a370a0 Item100;
+typedef struct NiBlendInterpolator_InterpArrayItem Item100;
 
 struct Binary100
 {
@@ -464,7 +464,7 @@ struct Stream100
     unsigned int unk248;
 
     Binary100* binary;
-    void* FUN_00a64620();
+    void* NiStream_ResolveLinkID();
 };
 
 struct Blend100
@@ -481,7 +481,7 @@ struct Blend100
 };
 
 // @fnv 0x00a37980
-// src: XBOX_PDB 0x00a37980
+// src: XBOX_RETAIL_PDB 0x00a37980
 // pdb: NiBlendInterpolator::LoadBinary | NiBlendInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: usArraySize, usArrayGrowBy, bOnlyUseHighestWeight, bManagerControlled, uc, usInterpCount, usSingleIndex, iHighPriority, iNextHighPriority
@@ -548,7 +548,7 @@ void Blend100::NiBlendInterpolator_LoadBinary(Stream100& kStream)
 
         if (kStream.version >= 0x0a01006c)
         {
-            singleInterpolator = kStream.FUN_00a64620();
+            singleInterpolator = kStream.NiStream_ResolveLinkID();
             kStream.binary->Read(&singleTime, 4);
         }
 
@@ -592,8 +592,8 @@ void Blend100::NiBlendInterpolator_LoadBinary(Stream100& kStream)
             for (unsigned char i = 0; i < size; ++i)
                 array[i].NiBlendInterpolator_InterpArrayItem_LoadBinary(kStream);
 
-            singleInterpolator = kStream.FUN_00a64620();
+            singleInterpolator = kStream.NiStream_ResolveLinkID();
         }
     }
 }
-}  // namespace fnv_00a37980
+}  // namespace fnv_LoadBinary

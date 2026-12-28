@@ -22,7 +22,7 @@ void __fastcall TargetClass::hkMemoryAllocator_bufFree(void* a2)
  * worker/candidate.cpp — DRAFT ONLY.
  * Not compiled, not compared, no MATCH claimed. Parent owns verification.
  *
- * Unit: pack/pack.json symbol FUN_00cbf280, 67 bytes, __thiscall member of a
+ * Unit: pack/pack.json symbol bufRealloc, 67 bytes, __thiscall member of a
  * five-slot class, three stack parameters, returns a pointer, cleans 0xC.
  *
  * Every identifier below is a placeholder chosen for readability. The binary
@@ -33,7 +33,7 @@ void __fastcall TargetClass::hkMemoryAllocator_bufFree(void* a2)
 
 /*
  * Free helper reached by the unit's only non-virtual call.
- * Canonical mangled symbol: ?FUN_00d2caa0@@YAXPAX0I@Z
+ * Canonical mangled symbol: ?hkMemUtil_memCpy@@YAXPAX0I@Z
  *   @@YAX      -> __cdecl, returns void
  *   PAX, 0     -> void *, void *   (0 back-references the first void *)
  *   I          -> unsigned int
@@ -42,7 +42,7 @@ void __fastcall TargetClass::hkMemoryAllocator_bufFree(void* a2)
  * the call site hands it a destination, a source and a byte count, which is
  * consistent with a bounded copy (inference, not verified).
  */
-void hkMemUtil_memCpy_00d2caa0(void* dest, void* src, unsigned int count);
+void hkMemUtil_memCpy(void* dest, void* src, unsigned int count);
 
 /*
  * Block passed as the unit's third parameter.
@@ -52,7 +52,7 @@ void hkMemUtil_memCpy_00d2caa0(void* dest, void* src, unsigned int count);
  * not decidable from this unit; a named field is the narrower assumption, so
  * it is used here.
  */
-struct SFun00cbf280Args
+struct hkMemoryAllocator_SFunArgs
 {
     int limit; /* +0x00: caller-supplied byte bound, read signed */
 };
@@ -64,24 +64,24 @@ struct SFun00cbf280Args
  * Slot +0x00 is modelled as the destructor, which is the usual MSVC arrangement
  * (inference: this unit gives no evidence about it).
  */
-class CFun00cbf280Owner
+class hkMemoryAllocator_CFunOwner
 {
   public:
-    virtual ~CFun00cbf280Owner();
+    virtual ~hkMemoryAllocator_CFunOwner();
 
     /* +0x04, +0x08: unknown, unreferenced by this unit. */
     virtual void* VtblSlot04();
     virtual void VtblSlot08();
 
     /* +0x0C: takes the argument block, returns a writable destination. */
-    virtual void* Reserve(SFun00cbf280Args* args);
+    virtual void* Reserve(hkMemoryAllocator_SFunArgs* args);
 
     /* +0x10: takes the source and the originally requested size; the unit
      * discards whatever it returns. */
     virtual void Commit(void* src, int size);
 
     /* The unit itself. Non-virtual: it is entered directly, not through a slot. */
-    void* hkMemoryAllocator_bufRealloc(void* pold, int oldNumBytes, SFun00cbf280Args* reqBytesInOut);
+    void* hkMemoryAllocator_bufRealloc(void* pold, int oldNumBytes, hkMemoryAllocator_SFunArgs* reqBytesInOut);
 };
 
 /*
@@ -93,7 +93,7 @@ class CFun00cbf280Owner
  *      honours a limit the callee may have adjusted. It is then clamped
  *      against the caller's `size` with a signed comparison, i.e. the smaller
  *      of the two wins.
- *   3. FUN_00d2caa0 receives (destination from step 1, src, clamped count) in
+ *   3. hkMemUtil_memCpy receives (destination from step 1, src, clamped count) in
  *      that positional order.
  *   4. Commit(src, size) is called with the *unclamped* size, and its result is
  *      dropped.
@@ -106,10 +106,10 @@ class CFun00cbf280Owner
  * established by this unit.
  */
 // @fnv 0x00cbf280
-// src: HAVOK_LIB 0x00cbf280
+// src: XBOX_RETAIL_PDB 0x00cbf280
 // pdb: hkMemoryAllocator::bufRealloc | hkMemoryAllocator.obj | retail, upstream name already matches, high
 // pdb params: pold, oldNumBytes, reqBytesInOut
-void* CFun00cbf280Owner::hkMemoryAllocator_bufRealloc(void* pold, int oldNumBytes, SFun00cbf280Args* reqBytesInOut)
+void* hkMemoryAllocator_CFunOwner::hkMemoryAllocator_bufRealloc(void* pold, int oldNumBytes, hkMemoryAllocator_SFunArgs* reqBytesInOut)
 {
     void* dest = this->Reserve(reqBytesInOut);
 
@@ -117,27 +117,27 @@ void* CFun00cbf280Owner::hkMemoryAllocator_bufRealloc(void* pold, int oldNumByte
     if (oldNumBytes < count)
         count = oldNumBytes;
 
-    hkMemUtil_memCpy_00d2caa0(dest, pold, (unsigned int)count);
+    hkMemUtil_memCpy(dest, pold, (unsigned int)count);
 
     this->Commit(pold, oldNumBytes);
 
     return dest;
 }
 
-extern int DAT_010c3b30;
+extern int hkMemoryAllocator_vtable;
 
-struct FUN_00cbf1a0_cls
+struct ConstructMemoryAllocator_Class
 {
     int m_vptr00;
 
-    void UpdateFields_00cbf1a0();
+    void ConstructMemoryAllocator();
 };
 
 // @fnv 0x00cbf1a0
-// src: GUESS 0x00cbf1a0 (confidence: low)
-void FUN_00cbf1a0_cls::UpdateFields_00cbf1a0()
+// src: GUESS 0x00cbf1a0 (confidence: medium)
+void ConstructMemoryAllocator_Class::ConstructMemoryAllocator()
 {
-    m_vptr00 = (int)&DAT_010c3b30;
+    m_vptr00 = (int)&hkMemoryAllocator_vtable;
 }
 
 struct BhkTarget
@@ -150,12 +150,13 @@ struct BhkTarget
 };
 
 // @fnv 0x00cbf1b0
+// src: XBOX_RETAIL_PDB 0x00cbf1b0
 void* BhkTarget::CallVirtual1WithDereferencedArg(void** p)
 {
     return this->v1(*p);
 }
 
-class FUN_00cbf1e0_cls
+class hkMemoryAllocator
 {
   public:
     virtual void f0();
@@ -166,10 +167,10 @@ class FUN_00cbf1e0_cls
 
 // Calls f1(arg) count times and stores each returned pointer into dest[i].
 // @fnv 0x00cbf1e0
-// src: HAVOK_LIB 0x00cbf1e0
+// src: XBOX_RETAIL_PDB 0x00cbf1e0
 // pdb: hkMemoryAllocator::blockAllocBatch | hkMemoryAllocator.obj | retail, upstream name already matches, high
 // pdb params: ptrsOut, numPtrs, blockSize
-void FUN_00cbf1e0_cls::hkMemoryAllocator_blockAllocBatch(void** ptrsOut, int numPtrs, void* blockSize)
+void hkMemoryAllocator::hkMemoryAllocator_blockAllocBatch(void** ptrsOut, int numPtrs, void* blockSize)
 {
     for (int i = 0; i < numPtrs; ++i)
     {
@@ -187,6 +188,7 @@ struct Visitor
 
 // Iterates over the first count entries of items and calls Visit on each non-null item, passing arg through.
 // @fnv 0x00cbf220
+// src: XBOX_RETAIL_PDB 0x00cbf220
 // pdb: hkMemoryAllocator::blockFreeBatch | hkMemoryAllocator.obj | retail, vtable slot, high
 // pdb params: ptrsIn, numPtrs, blockSize
 void Visitor::VisitAll(void** ptrsIn, int numPtrs, int blockSize)

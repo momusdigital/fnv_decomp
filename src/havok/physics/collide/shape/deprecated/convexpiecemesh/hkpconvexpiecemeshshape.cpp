@@ -28,20 +28,21 @@ struct HkpStandIn
 {
     virtual void v0() = 0;
 
-    void ForwardCall_00e490d0();
-    HkpStandIn* FUN_00e01010(int flags);
+    void InvokePieceMeshShapeDestructor();
+    HkpStandIn* ScalarDeletingDestructor(int flags);
 
     unsigned short value;
 };
 
 HkpRouter* _D1A0E0GetMemoryRouter();
 
-// Calls FUN_00e490d0, then if flags has bit 0 set, releases this through the memory router's allocator with this->value as size, and returns this.
+// Calls InvokePieceMeshShapeDestructor, then if flags has bit 0 set, releases this through the memory router's allocator with this->value as size, and returns this.
 // @fnv 0x00e01010
+// src: EXE 0x00e01010
 // pdb: hkpConvexPieceMeshShape::`scalar deleting destructor' | hkpConvexPieceMeshShapeClass.obj | retail, vtable slot, high
-HkpStandIn* HkpStandIn::FUN_00e01010(int flags)
+HkpStandIn* HkpStandIn::ScalarDeletingDestructor(int flags)
 {
-    this->ForwardCall_00e490d0();
+    this->InvokePieceMeshShapeDestructor();
 
     if (flags & 1)
     {
@@ -53,13 +54,13 @@ HkpStandIn* HkpStandIn::FUN_00e01010(int flags)
     return this;
 }
 
-struct FUN_00e49100_t
+struct GetNextKey_Class
 {
     int GetNextKey(int key);
 };
 
 // @fnv 0x00e49100
-int FUN_00e49100_t::GetNextKey(int key)
+int GetNextKey_Class::GetNextKey(int key)
 {
     void* shape = *(void**)((char*)this + 8);
     int iMaxKey = *(int*)((char*)shape + 0x24) + *(int*)((char*)shape + 0x18);
@@ -69,41 +70,42 @@ int FUN_00e49100_t::GetNextKey(int key)
     return iNextKey;
 }
 
-struct FUN_00e49290_Target
+struct hkpConvexPieceMeshShape_Target
 {
     // Virtual stub that returns 0 for the given int argument.
 // @fnv 0x00e49290
+// src: XBOX_DEBUG_PDB 0x00e49290
 // pdb: hkpConvexPieceMeshShape::getCollisionFilterInfo | hkpConvexPieceMeshShape.obj | debug, upstream name already matches, high
 // pdb params: key
-    virtual int FUN_00e49290_f0(int)
+    virtual int getCollisionFilterInfo_f0(int)
     {
         return 0;
     }
-    virtual int FUN_00e49290_f1(int)
+    virtual int getCollisionFilterInfo_f1(int)
     {
         return 0;
     }
-    virtual int FUN_00e49290_f2(int)
+    virtual int getCollisionFilterInfo_f2(int)
     {
         return 0;
     }
-    virtual int FUN_00e49290_f3(int)
+    virtual int getCollisionFilterInfo_f3(int)
     {
         return 0;
     }
-    virtual int FUN_00e49290_f4(int)
+    virtual int getCollisionFilterInfo_f4(int)
     {
         return 0;
     }
 };
 
-struct FUN_00e49290_Owner
+struct hkpConvexPieceMeshShape_Owner
 {
     unsigned char pad[0x10];
-    FUN_00e49290_Target target;
+    hkpConvexPieceMeshShape_Target target;
 };
 
-struct FUN_00e49290_Data
+struct hkpConvexPieceMeshShape_Data
 {
     unsigned char pad0[8];
     int* p8;
@@ -114,17 +116,17 @@ struct FUN_00e49290_Data
     int* p20;
 };
 
-struct FUN_00e49290_Class
+struct hkpConvexPieceMeshShape_View
 {
     unsigned char pad[8];
-    FUN_00e49290_Data* data;
-    FUN_00e49290_Owner* owner;
+    hkpConvexPieceMeshShape_Data* data;
+    hkpConvexPieceMeshShape_Owner* owner;
 
     int hkpConvexPieceMeshShape_getCollisionFilterInfo(unsigned int key);
 };
 
 // src: HAVOK_LIB 0x00e49290
-int FUN_00e49290_Class::hkpConvexPieceMeshShape_getCollisionFilterInfo(unsigned int key)
+int hkpConvexPieceMeshShape_View::hkpConvexPieceMeshShape_getCollisionFilterInfo(unsigned int key)
 {
     int result;
 
@@ -138,7 +140,7 @@ int FUN_00e49290_Class::hkpConvexPieceMeshShape_getCollisionFilterInfo(unsigned 
         result = this->data->p20[key - this->data->count];
     }
 
-    return this->owner->target.FUN_00e49290_f4(result);
+    return this->owner->target.getCollisionFilterInfo_f4(result);
 }
 
 // @fnv 0x00e49030
@@ -174,17 +176,17 @@ struct D : P, S
     Ptr m1c;
     __forceinline ~D()
     {}
-    void ForwardCall_00e490d0();
+    void InvokePieceMeshShapeDestructor();
 };
 // Destroys the object by invoking its destructor.
 // @fnv 0x00e490d0
-// src: GUESS 0x00e490d0 (confidence: low)
-void D::ForwardCall_00e490d0()
+// src: GUESS 0x00e490d0 (confidence: medium)
+void D::InvokePieceMeshShapeDestructor()
 {
     this->D::~D();
 }
 
-extern hkClass g_01269198;
+extern hkClass hkpShapeCollectionClass;
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size) throw();
 
@@ -214,6 +216,7 @@ class hkpConvexPieceStreamData : public hkReferencedObject
 
 // Adds the three convex-piece stream arrays and the display mesh, then forwards to the collection statistics routine.
 // @fnv 0x00e49410
+// src: XBOX_RETAIL_PDB 0x00e49410
 // pdb: hkpConvexPieceMeshShape::calcContentStatistics | hkpConvexPieceMeshShape.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void hkpConvexPieceMeshShape::calcContentStatistics(hkStatisticsCollector* collector,
@@ -223,7 +226,7 @@ void hkpConvexPieceMeshShape::calcContentStatistics(hkStatisticsCollector* colle
     CollectArray(collector, "Stream", m_convexPieceStream->m_convexPieceSingleTriangles);
     CollectArray(collector, "Stream", m_convexPieceStream->m_convexPieceStream);
     collector->beginObject("DisplayMesh", m_displayMesh, 0);
-    CollectShapeStatistics(collector, &g_01269198);
+    CollectShapeStatistics(collector, &hkpShapeCollectionClass);
 }
 
 // Stores whether bit bitIndex % 31 of word bitIndex / 31, at bits[bits[0] + 1 + word], is set into *found, and returns found.
@@ -241,7 +244,7 @@ unsigned char* __stdcall hkpConvexPieceMeshShape_vertexIsSet(unsigned char* pbRe
 // sub ecx,0x10; jmp target  ==  MSVC adjustor thunk for a virtual declared by both bases.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00e01040();
+    virtual void DeleteConvexPieceViaContainerBase();
     int unk04;
     int unk08;
     int unk0C;
@@ -249,7 +252,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00e01040();
+    virtual void DeleteConvexPieceViaContainerBase();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -257,7 +260,7 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00e01040
 // src: GUESS 0x00e01040 (confidence: low)
-    virtual void AdjustThisAndForward_00e01040();
+    virtual void DeleteConvexPieceViaContainerBase();
 };
 
 Derived::Derived()

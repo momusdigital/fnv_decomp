@@ -15,7 +15,7 @@ struct Entry
     unsigned short unk0C;
     unsigned short unk0E;
 };
-struct FUN_00d97710_class
+struct ClearEntryByKey_Class
 {
     int unk00;
     int unk04;
@@ -30,7 +30,7 @@ struct FUN_00d97710_class
 };
 // Scans entries for one whose identifier (unk06/unk0E) equals key and, if found, sets its unk00-unk04 words to 0xffff and unk08-unk0C to 0.
 // @fnv 0x00d97710
-void FUN_00d97710_class::ClearEntryByKey(int key)
+void ClearEntryByKey_Class::ClearEntryByKey(int key)
 {
     int i = 0;
     int n = count;
@@ -154,7 +154,7 @@ struct D97770IntervalArrayLocalForm : hkArrayBase<D97770Interval>
 };
 
 // @fnv 0x00d97770
-// src: HAVOK_LIB 0x00d97770
+// src: XBOX_RETAIL_PDB 0x00d97770
 // pdb: hkKdTree::initNodeArray | hkKdTree.obj | retail, upstream name already matches, high
 // pdb params: numNodes
 void D97770IntervalArrayLocalForm::hkKdTree_initNodeArray(int numNodes)
@@ -167,12 +167,12 @@ void D97770IntervalArrayLocalForm::hkKdTree_initNodeArray(int numNodes)
     m_data[1].m_kRayStart = 0x7fffffff;
 }
 
-struct FUN_00d97770_base
+struct hkKdTree_base
 {
     void hkKdTree_initNodeArray(unsigned int numNodes);
 };
 
-struct FUN_00d97810_cls
+struct hkKdTree
 {
     volatile unsigned int m_00;
     volatile unsigned int m_04;
@@ -185,7 +185,7 @@ struct FUN_00d97810_cls
     volatile unsigned int m_20;
     volatile unsigned int m_24;
 
-    FUN_00d97810_cls* hkKdTree_ctor(unsigned int prealloc);
+    hkKdTree* hkKdTree_ctor(unsigned int prealloc);
 };
 
 // @fnv 0x00d97810
@@ -193,7 +193,7 @@ struct FUN_00d97810_cls
 // pdb: hkKdTree::hkKdTree | hkKdTree.obj | retail, object-file gap fill, high
 // pdb params: prealloc
 // pdb locals: assertBuf, ostr
-FUN_00d97810_cls* FUN_00d97810_cls::hkKdTree_ctor(unsigned int prealloc)
+hkKdTree* hkKdTree::hkKdTree_ctor(unsigned int prealloc)
 {
     m_00 = 0;
     m_04 = 0;
@@ -202,11 +202,11 @@ FUN_00d97810_cls* FUN_00d97810_cls::hkKdTree_ctor(unsigned int prealloc)
     m_1c = 0;
     m_20 = 0;
     m_24 = 0x80000000u;
-    reinterpret_cast<FUN_00d97770_base*>(this)->hkKdTree_initNodeArray(prealloc);
+    reinterpret_cast<hkKdTree_base*>(this)->hkKdTree_initNodeArray(prealloc);
     return this;
 }
 
-namespace fnv_00d97850 {
+namespace fnv_hkKdTree {
 struct Allocator
 {
     virtual void v00() = 0;
@@ -227,7 +227,7 @@ struct Holder
 
 Holder* hkMemoryRouter_getInstance();
 
-class FUN_00d97850_cls
+class hkKdTree_View
 {
   public:
     void* m_pData00;
@@ -248,7 +248,7 @@ class FUN_00d97850_cls
 // @fnv 0x00d97850
 // src: XBOX_RETAIL_PDB 0x00d97850
 // pdb: hkKdTree::~hkKdTree | hkKdTree.obj | retail, object-file gap fill, high
-void FUN_00d97850_cls::hkKdTree_dtor()
+void hkKdTree_View::hkKdTree_dtor()
 {
     Holder* pAllocHolder = hkMemoryRouter_getInstance();
     Allocator* alloc = pAllocHolder->m_pAllocator;
@@ -272,13 +272,13 @@ void FUN_00d97850_cls::hkKdTree_dtor()
     *(volatile unsigned int*)&m_nFlags08 = 0x80000000u;
     *(void* volatile*)&m_pData00 = 0;
 }
-}  // namespace fnv_00d97850
+}  // namespace fnv_hkKdTree
 
 #include <xmmintrin.h>
-extern float DAT_0104da48;
-extern float DAT_0104e148;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern float emptyMaximum_0104e148;
 
-__declspec(align(16)) struct FUN_00d976d0_cls
+__declspec(align(16)) struct hkKdTreeCinfo_hkKdTreeCinfo_Class
 {
     int m_00;
     unsigned char m_04;
@@ -296,15 +296,15 @@ extern "C" void _ReadWriteBarrier(void);
 // Sets m_00 to -1, m_04 to 2, and m_05 to 1, then broadcasts the two globals into m_10 and m_20.
 // @fnv 0x00d976d0
 // src: XBOX_PDB 0x00d976d0
-void FUN_00d976d0_cls::hkKdTreeCinfo_hkKdTreeCinfo()
+void hkKdTreeCinfo_hkKdTreeCinfo_Class::hkKdTreeCinfo_hkKdTreeCinfo()
 {
-    __m128 v = _mm_set1_ps(DAT_0104da48);
+    __m128 v = _mm_set1_ps(g_D2E9B0MaxDistance_0104da48);
     *(volatile int*)&m_00 = -1;
     *(volatile unsigned char*)&m_04 = 2;
     *(volatile unsigned char*)&m_05 = 1;
     _ReadWriteBarrier();
     m_10 = v;
-    m_20 = _mm_set1_ps(DAT_0104e148);
+    m_20 = _mm_set1_ps(emptyMaximum_0104e148);
 }
 
 struct Cinfo_d978
@@ -358,7 +358,7 @@ struct Tree_d978
 
 // Copies bounds and object count from cinfo, computes node capacity and per-split size, then allocates the node collection.
 // @fnv 0x00d978d0
-// src: XBOX_PDB 0x00d978d0
+// src: XBOX_RETAIL_PDB 0x00d978d0
 // pdb: hkKdTree::reset | hkKdTree.obj | retail, upstream name already matches, high
 // pdb params: cinfo
 // pdb locals: assertBuf, ostr

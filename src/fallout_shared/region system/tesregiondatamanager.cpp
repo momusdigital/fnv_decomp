@@ -147,6 +147,7 @@ template <class T> void BSSimpleList<T>::AddHead(T& item)
 
 // Allocates and returns a new TESRegionData subclass instance matching the given REGION_DATA_ID, or null for unknown IDs.
 // @fnv 0x004f3690
+// src: XBOX_RETAIL_PDB 0x004f3690
 // pdb: TESRegionDataManager::ConstructRegionData | TESRegionDataManager.obj | retail, vtable slot, high
 // pdb params: aType
 // pdb locals: pdata
@@ -179,6 +180,7 @@ TESRegionData* TESRegionDataManager::GetRegionDataForID(REGION_DATA_ID aType)
 
 // Returns apData cast to TESRegionDataWeather if it is non-null and of the weather region data type, otherwise returns 0.
 // @fnv 0x004f38e0
+// src: XBOX_RETAIL_PDB 0x004f38e0
 // pdb: TESRegionDataManager::IsRegionDataWeather | TESRegionDataManager.obj | retail, vtable slot, high
 // pdb params: apData
 TESRegionDataWeather* TESRegionDataManager::GetRegionDataWeather(TESRegionData* apData)
@@ -190,6 +192,7 @@ TESRegionDataWeather* TESRegionDataManager::GetRegionDataWeather(TESRegionData* 
 
 // Returns apData cast to TESRegionDataMap if it is non-null and its type is REGION_DATA_ID_REGION_DATA_MAP_ID, otherwise returns 0.
 // @fnv 0x004f3910
+// src: XBOX_RETAIL_PDB 0x004f3910
 // pdb: TESRegionDataManager::IsRegionDataMap | TESRegionDataManager.obj | retail, vtable slot, high
 // pdb params: apData
 TESRegionDataMap* TESRegionDataManager::GetRegionDataMap(TESRegionData* apData)
@@ -201,6 +204,7 @@ TESRegionDataMap* TESRegionDataManager::GetRegionDataMap(TESRegionData* apData)
 
 // Returns apData cast to TESRegionDataLandscape if its type is REGION_DATA_ID_REGION_DATA_LANDSCAPE_ID, otherwise null.
 // @fnv 0x004f3940
+// src: XBOX_RETAIL_PDB 0x004f3940
 // pdb: TESRegionDataManager::IsRegionDataLandscape | TESRegionDataManager.obj | retail, vtable slot, high
 // pdb params: apData
 TESRegionDataLandscape* TESRegionDataManager::GetRegionDataLandscape(TESRegionData* apData)
@@ -212,6 +216,7 @@ TESRegionDataLandscape* TESRegionDataManager::GetRegionDataLandscape(TESRegionDa
 
 // Returns apData cast to TESRegionDataSound if it is non-null and its type is REGION_DATA_ID_REGION_DATA_SOUND_ID, otherwise returns 0.
 // @fnv 0x004f39a0
+// src: XBOX_RETAIL_PDB 0x004f39a0
 // pdb: TESRegionDataManager::IsRegionDataSound | TESRegionDataManager.obj | retail, vtable slot, high
 // pdb params: apData
 TESRegionDataSound* TESRegionDataManager::GetRegionDataSound(TESRegionData* apData)
@@ -223,6 +228,7 @@ TESRegionDataSound* TESRegionDataManager::GetRegionDataSound(TESRegionData* apDa
 
 // Returns apData cast to TESRegionDataImposter if it is non-null and of type REGION_DATA_ID_REGION_DATA_IMPOSTER_ID, otherwise returns 0.
 // @fnv 0x004f39d0
+// src: XBOX_RETAIL_PDB 0x004f39d0
 // pdb: TESRegionDataManager::IsRegionDataImposter | TESRegionDataManager.obj | retail, vtable slot, high
 // pdb params: apData
 TESRegionDataImposter* TESRegionDataManager::GetRegionDataImposter(TESRegionData* apData)
@@ -233,6 +239,7 @@ TESRegionDataImposter* TESRegionDataManager::GetRegionDataImposter(TESRegionData
 }
 
 // @fnv 0x004f3a00
+// src: XBOX_RETAIL_PDB 0x004f3a00
 // pdb: TESRegionDataManager::LoadRegionData | TESRegionDataManager.obj | retail, vtable slot, high
 // pdb params: apFile, apRegion
 // pdb locals: data, pRegDataWea, pRegDataMap, pRegDataGrass, pRegDataSound, pRegDataLandscape, pRegDataImposter
@@ -293,6 +300,7 @@ struct RegionDataManager_StandIn
     RegionDataBlock* GetRegionObjectsData(TESRegionData* apData);
 };
 // @fnv 0x004f38b0
+// src: XBOX_RETAIL_PDB 0x004f38b0
 // pdb: TESRegionDataManager::IsRegionDataObjects | TESRegionDataManager.obj | retail, vtable slot, high
 // pdb params: apData
 RegionDataBlock* RegionDataManager_StandIn::GetRegionObjectsData(TESRegionData* apData)
@@ -308,6 +316,7 @@ struct MyMgr
 };
 // Returns apData cast to TESRegionDataGrass if it is non-null and its type is REGION_DATA_ID_REGION_DATA_GRASS_ID, otherwise returns 0.
 // @fnv 0x004f3970
+// src: XBOX_RETAIL_PDB 0x004f3970
 // pdb: TESRegionDataManager::IsRegionDataGrass | TESRegionDataManager.obj | retail, vtable slot, high
 // pdb params: apData
 TESRegionDataGrass* MyMgr::GetGrassData(TESRegionData* apData)

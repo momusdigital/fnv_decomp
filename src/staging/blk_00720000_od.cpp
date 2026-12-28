@@ -6,70 +6,72 @@
 #include "../../include/Tile.h"
 #include "../../include/VATSMenu.h"
 
-struct FUN_00726d50_class
+struct MovingText
 {
     void SetFlags(int a, int b);
     void AnimatingText_SetFlash(bool abOn);
 };
 
 // @fnv 0x00726d50
-// src: XBOX_PDB 0x00726d50
+// src: XBOX_DEBUG_PDB 0x00726d50
 // pdb: AnimatingText::SetFlash | MovingText.obj | debug, upstream name already matches, high
 // pdb params: abOn
-void FUN_00726d50_class::AnimatingText_SetFlash(bool abOn)
+void MovingText::AnimatingText_SetFlash(bool abOn)
 {
     SetFlags(2, abOn);
 }
 
-extern int DAT_01070660;
+extern int BSSimpleArray_PAVTESRecipeCategory_vtable;
 
-struct GlobalObject_00869f00
+struct ConstructNavMeshArray_GlobalObject
 {
     void* p;
     void Clear(bool);
     void InitFromGlobal();
 };
 
-void GlobalObject_00869f00::Clear(bool)
+void ConstructNavMeshArray_GlobalObject::Clear(bool)
 {}
 
 // @fnv 0x0072ce90
 // pdb: BSSimpleArray<TESRecipeCategory *,1024>::~BSSimpleArray<TESRecipeCategory *,1024> | RecipeMenu.obj | debug, object-file run extension, low
-void GlobalObject_00869f00::InitFromGlobal()
+void ConstructNavMeshArray_GlobalObject::InitFromGlobal()
 {
-    p = &DAT_01070660;
+    p = &BSSimpleArray_PAVTESRecipeCategory_vtable;
     Clear(true);
 }
 
-extern "C" void __cdecl FUN_00ecbc5b(char* apString, int aiSize);
+extern "C" void __cdecl ConvertStringToLower(char* apString, int aiSize);
 
 // @fnv 0x00730490
-// src: XBOX_PDB 0x00730490
+// src: XBOX_DEBUG_PDB 0x00730490
 // pdb: BSstrupr | BarterMenu.obj | debug, upstream name already matches, high
 // pdb params: apString1, aiSize
 void BSstrupr(char* apString1, int aiSize)
 {
-    FUN_00ecbc5b(apString1, aiSize);
+    ConvertStringToLower(apString1, aiSize);
 }
 
 
 void __cdecl Deallocate(void*);
-struct FUN_00726cf0 : ::BSStringT<char>
+struct AnimatingText : ::BSStringT<char>
 {
     void* m_p;
-    ~FUN_00726cf0();
+    ~AnimatingText();
 };
 // Destructor that deallocates the pointer stored at offset 0x24 of this object.
 // @fnv 0x00726cf0
+// src: XBOX_DEBUG_PDB 0x00726cf0
 // pdb: AnimatingText::~AnimatingText | MovingText.obj | debug, call graph (shared callers), medium
-FUN_00726cf0::~FUN_00726cf0()
+AnimatingText::~AnimatingText()
 {
     Deallocate(*(void**)((char*)this + 0x24));
 }
 
 // @fnv 0x00726d70
+// src: XBOX_DEBUG_PDB 0x00726d70
 // pdb: MovingText::Begin | MovingText.obj | debug, object-file gap fill, medium
-void FUN_00726d50_class::SetFlags(int auiFlags, int abSet)
+void MovingText::SetFlags(int auiFlags, int abSet)
 {
     if (*(unsigned char*)&abSet)
         *(unsigned char*)((char*)this + 0x28) |= auiFlags;
@@ -86,29 +88,29 @@ struct StandIn
     void* vtable;
     StandIn* Initialize();
 };
-// Sets the vtable to DAT_01070660, calls FUN_006b3eb0 with 0 and 0, and returns this.
+// Sets the vtable to BSSimpleArray_PAVTESRecipeCategory_vtable, calls BSSimpleArray_float_1024_InitialSetup with 0 and 0, and returns this.
 // @fnv 0x0072ce30
 // pdb: BSSimpleArray<TESRecipeCategory *,1024>::_Reallocate | RecipeMenu.obj | debug, object-file run extension, low
 // pdb params: apBuffer, aiNewSizeInItem
 StandIn* StandIn::Initialize()
 {
-    vtable = &DAT_01070660;
+    vtable = &BSSimpleArray_PAVTESRecipeCategory_vtable;
     reinterpret_cast<AX*>(this)->BSSimpleArray_float_1024_InitialSetup(0, 0);
     return this;
 }
 
-struct GlobalObject_0072ce30
+struct Initialize_GlobalObject
 {
-    ~GlobalObject_0072ce30();
+    ~Initialize_GlobalObject();
     void* DestroyAndFree(unsigned int flags);
 };
 
 // Runs the destructor on this object, frees it with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x0072ce60
 // pdb: BSSimpleArray<TESRecipeCategory *,1024>::`scalar deleting destructor' | RecipeMenu.obj | retail, vtable slot, high
-void* GlobalObject_0072ce30::DestroyAndFree(unsigned int flags)
+void* Initialize_GlobalObject::DestroyAndFree(unsigned int flags)
 {
-    this->GlobalObject_0072ce30::~GlobalObject_0072ce30();
+    this->Initialize_GlobalObject::~Initialize_GlobalObject();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -122,18 +124,19 @@ struct p07
 {
     static void InterfaceManager_UnregisterListBox(void*);
 };
-struct FUN_007308e0 : public ListX
+struct ListBox_ItemChange : public ListX
 {
-    virtual ~FUN_007308e0();
+    virtual ~ListBox_ItemChange();
     void ListBox_ItemChange_RemoveAll();
 };
-// Calls FUN_00730950, then passes this to p07::FUN_007211c0.
+// Calls RemoveAll, then passes this to p07::UnregisterListBox.
 // @fnv 0x007308e0
+// src: GUESS 0x007308e0 (confidence: medium)
 // pdb: BarterMenu::RemoveTransactItem | BarterMenu.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ListBox<ItemChange *>::~ListBox<ItemChange *>
 // pdb params: aiAmountSelected
 // pdb locals: ptransactItem, ptransactList, ptransactExtra
-FUN_007308e0::~FUN_007308e0()
+ListBox_ItemChange::~ListBox_ItemChange()
 {
     ListBox_ItemChange_RemoveAll();
     p07::InterfaceManager_UnregisterListBox(this);
@@ -162,33 +165,34 @@ int CompareCalendarDays(Calendar** apCalendarA, Calendar** apCalendarB)
         return 0;
 }
 
-struct TileValue_00a0a270
+struct Tile_Value_SetFloat_TileValue
 {
-    void Tile_Value_SetFloat_00a0a270(float a, bool b);
+    void Tile_Value_SetFloat(float a, bool b);
 };
-struct FUN_00726db0_class
+struct SetVisibility_Class
 {
     int m_kPointA;
     int m_kPointB;
     int m_iThirdValue;
-    TileValue_00a0a270* m_t;
+    Tile_Value_SetFloat_TileValue* m_t;
     void AnimatingText_SetVisibility(bool abOn);
 };
-// If m_t is set, calls FUN_00a0a270 on it with 1.0f when a is true and 0.0f otherwise, passing true.
+// If m_t is set, calls Tile_Value_SetFloat on it with 1.0f when a is true and 0.0f otherwise, passing true.
 // @fnv 0x00726db0
-// src: COMMUNITY 0x00726db0
+// src: XBOX_DEBUG_PDB 0x00726db0
 // pdb: AnimatingText::SetVisibility | MovingText.obj | debug, upstream name already matches, high
 // pdb params: abOn
-void FUN_00726db0_class::AnimatingText_SetVisibility(bool abOn)
+void SetVisibility_Class::AnimatingText_SetVisibility(bool abOn)
 {
     if (m_t)
-        m_t->Tile_Value_SetFloat_00a0a270(abOn ? 1.0f : 0.0f, true);
+        m_t->Tile_Value_SetFloat(abOn ? 1.0f : 0.0f, true);
 }
 
 int GetTileValueID(char const*, int);
 
 
 // @fnv 0x00726b40
+// src: XBOX_RETAIL_PDB 0x00726b40
 // pdb: ListBox<unsigned int>::NumUnfiltered | MenuManager.obj | retail, call graph (shared callers), medium
 unsigned int VATSMenu::GetFilteredCount()
 {
@@ -197,7 +201,7 @@ unsigned int VATSMenu::GetFilteredCount()
     return GetSelectedTargetIndex() - (unsigned int)reinterpret_cast<Tile*>(xTemplates.m_pkNext)->GetFloat(numFiltered);
 }
 
-struct FUN_0073ac90_shell
+struct NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead_Class
 {
     void* m_pHead;
     void* NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead();
@@ -205,7 +209,7 @@ struct FUN_0073ac90_shell
 // @fnv 0x0073ac90
 // src: XBOX_PDB 0x0073ac90
 // pdb: BSSimpleList<BlackJackMenu::CardData *>::~BSSimpleList<BlackJackMenu::CardData *> | BlackJackMenu.obj | debug, object-file run extension, low
-void* FUN_0073ac90_shell::NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead()
+void* NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead_Class::NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead()
 {
     return (char*)(void*)*(void**)this + 8;
 }
@@ -223,7 +227,7 @@ struct Node_b9969
     Inner_b9969** Slot();
 };
 
-struct FUN_00725aa0_cls
+struct ListBox_TESReputation
 {
     int unk00;
     int unk04;
@@ -243,9 +247,10 @@ struct FUN_00725aa0_cls
 
 // Resets m_1c and m_20, iterates the node list calling Set(0xfac, m_1c++) and Log on each slot with m_08 == 0, then calls Finish1 and Finish2.
 // @fnv 0x00725aa0
+// src: XBOX_RETAIL_PDB 0x00725aa0
 // pdb: ListBox<TESReputation *>::Synchronize | MenuManager.obj | retail, call graph, medium
 // pdb locals: pnode
-void FUN_00725aa0_cls::ProcessSlots()
+void ListBox_TESReputation::ProcessSlots()
 {
     m_1c = 0;
     m_20 = 0.0f;
@@ -261,11 +266,11 @@ void FUN_00725aa0_cls::ProcessSlots()
     Finish2();
 }
 
-extern double DAT_01012060;
-extern float __cdecl FUN_004e4430(float value);
-extern int __cdecl BSMAX_00647b70(int lower, int upper);
+extern double _gModifierZero_01012060;
+extern float __cdecl RoundScaledValue_004e4430(float value);
+extern int __cdecl MaxI_00647b70(int lower, int upper);
 extern int __cdecl Tile_TextToTrait(const char* name);
-struct FUN_00725f40_shell
+struct ListBox_TESReputation_View
 {
     int unk00;
     int unk04;
@@ -281,10 +286,10 @@ struct FUN_00725f40_shell
 };
 // Reads a float from unk0c, computes a scroll delta from unk20 versus that value, and writes it plus an item count to unk0c and unk14.
 // @fnv 0x00725f40
-// src: GUESS 0x00725f40 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00725f40
 // pdb: ListBox<TESReputation *>::SetTotalListHeight | MenuManager.obj | retail, call graph, medium
 // pdb locals: inumPages, flistHeight
-void FUN_00725f40_shell::UpdateScrollTraits()
+void ListBox_TESReputation_View::UpdateScrollTraits()
 {
     if (unk0c != 0)
     {
@@ -293,12 +298,12 @@ void FUN_00725f40_shell::UpdateScrollTraits()
 
             int iItemCount = 1;
 
-            if (unk20 > DAT_01012060 && iStack_c > DAT_01012060)
+            if (unk20 > _gModifierZero_01012060 && iStack_c > _gModifierZero_01012060)
             {
                 if (unk20 > iStack_c)
                 {
-                    iItemCount = BSMAX_00647b70(
-                        (int)FUN_004e4430((float)(unsigned int)GetUnfilteredItemCount() * (unk20 - iStack_c) / unk20) + 1, 2);
+                    iItemCount = MaxI_00647b70(
+                        (int)RoundScaledValue_004e4430((float)(unsigned int)GetUnfilteredItemCount() * (unk20 - iStack_c) / unk20) + 1, 2);
                 }
                 if (iItemCount > 1)
                 {
@@ -319,7 +324,7 @@ struct FNVNodeLink
     void*** GetRef();
 };
 
-struct FUN_00726090_cls
+struct ListBox_unsigned_int
 {
     int unk00;
     void* m_04;
@@ -340,10 +345,10 @@ struct FUN_00726090_cls
 
 // Clears m_1c and m_20, notifies and removes each linked object whose byte at offset 8 is zero, then calls Flush and Reset.
 // @fnv 0x00726090
-// src: XBOX_PDB 0x00726090
+// src: XBOX_RETAIL_PDB 0x00726090
 // pdb: ListBox<unsigned int>::Synchronize | MenuManager.obj | retail, call graph, high
 // pdb locals: pnode
-void FUN_00726090_cls::ListBox_unsigned_int_Synchronize()
+void ListBox_unsigned_int::ListBox_unsigned_int_Synchronize()
 {
     m_1c = 0;
     m_20 = 0.0f;
@@ -367,20 +372,20 @@ int __cdecl RecipeMenu_GetID()
     return (int)1077u;
 }
 
-struct Fnv72c700Holder
+struct ListBox_TESConditionItem_FnvHolder
 {
     Tile* m_00;
     int m_04;
     unsigned char m_08;
 };
 
-struct Fnv72c700Node
+struct ListBox_TESConditionItem_FnvNode
 {
-    Fnv72c700Node* FUN_00726070();
-    Fnv72c700Holder** FUN_006815c0();
+    ListBox_TESConditionItem_FnvNode* BSstrcat_00726070();
+    ListBox_TESConditionItem_FnvHolder** GetItem_Class_006815c0();
 };
 
-struct FUN_0072c700_cls
+struct ListBox_TESConditionItem
 {
     int unk00;
     int unk04;
@@ -394,37 +399,37 @@ struct FUN_0072c700_cls
     float m_20;
 
     void AccumulateTileHeight(Tile* apNewTile);
-    void UpdateScrollTraits_0072cba0();
+    void SetTotalListHeight();
     void UpdateHighlightTraits();
-    void UpdateEntryMetrics_0072c700();
+    void Synchronize();
 };
 
 // @fnv 0x0072c700
-// src: GUESS 0x0072c700 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x0072c700
 // pdb: ListBox<TESConditionItem *>::Synchronize | RecipeMenu.obj | retail, call graph, medium
 // pdb locals: pnode
-void FUN_0072c700_cls::UpdateEntryMetrics_0072c700()
+void ListBox_TESConditionItem::Synchronize()
 {
     m_1c = 0;
     m_20 = 0.0f;
-    for (Fnv72c700Node* cur = this != 0 ? (Fnv72c700Node*)((char*)this + 4) : 0; cur != 0 && *cur->FUN_006815c0() != 0;
-         cur = cur->FUN_00726070())
+    for (ListBox_TESConditionItem_FnvNode* cur = this != 0 ? (ListBox_TESConditionItem_FnvNode*)((char*)this + 4) : 0; cur != 0 && *cur->GetItem_Class_006815c0() != 0;
+         cur = cur->BSstrcat_00726070())
     {
-        if ((*cur->FUN_006815c0())->m_08 == 0)
+        if ((*cur->GetItem_Class_006815c0())->m_08 == 0)
         {
-            (*cur->FUN_006815c0())->m_00->FUN_00700320(0xfac, m_1c++);
-            AccumulateTileHeight((*cur->FUN_006815c0())->m_00);
+            (*cur->GetItem_Class_006815c0())->m_00->Set_00700320(0xfac, m_1c++);
+            AccumulateTileHeight((*cur->GetItem_Class_006815c0())->m_00);
         }
     }
-    UpdateScrollTraits_0072cba0();
+    SetTotalListHeight();
     UpdateHighlightTraits();
 }
 
-extern double DAT_01012060;
-extern float __cdecl FUN_004e4430(float value);
-extern int __cdecl BSMAX_00647b70(int lower, int upper);
+extern double _gModifierZero_01012060;
+extern float __cdecl RoundScaledValue_004e4430(float value);
+extern int __cdecl MaxI_00647b70(int lower, int upper);
 extern int __cdecl Tile_TextToTrait(const char* name);
-struct FUN_0072cba0_cls
+struct ListBox_TESConditionItem_View
 {
     int unk00;
     int unk04;
@@ -438,25 +443,25 @@ struct FUN_0072cba0_cls
     float m_20;
 
     unsigned int GetVisibleCount();
-    void UpdateScrollTraits_0072cba0();
+    void SetTotalListHeight();
 };
 
 // Computes a scroll item count from the tile's float at 0xfb0 versus m_20 and stores _scroll_delta and _number_of_items on the tiles.
 // @fnv 0x0072cba0
-// src: GUESS 0x0072cba0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x0072cba0
 // pdb: ListBox<TESConditionItem *>::SetTotalListHeight | RecipeMenu.obj | retail, call graph, medium
 // pdb locals: inumPages, flistHeight
-void FUN_0072cba0_cls::UpdateScrollTraits_0072cba0()
+void ListBox_TESConditionItem_View::SetTotalListHeight()
 {
     if (unk0c)
     {
         float fCurrentAmountNext = unk0c->GetFloat(0xfb0);
         int iCount = 1;
-        if (m_20 > DAT_01012060 && fCurrentAmountNext > DAT_01012060)
+        if (m_20 > _gModifierZero_01012060 && fCurrentAmountNext > _gModifierZero_01012060)
         {
             if (m_20 > fCurrentAmountNext)
             {
-                iCount = BSMAX_00647b70((int)FUN_004e4430((float)(GetVisibleCount() * (m_20 - fCurrentAmountNext) / m_20)) + 1, 2);
+                iCount = MaxI_00647b70((int)RoundScaledValue_004e4430((float)(GetVisibleCount() * (m_20 - fCurrentAmountNext) / m_20)) + 1, 2);
             }
             if (iCount > 1)
             {
@@ -581,6 +586,7 @@ struct InvOwner
 
 // Finds the pending inventory entry in the active list, adds aiCount to its count, or creates a new entry with the pending type and extra data and appends it.
 // @fnv 0x0072faa0
+// src: XBOX_DEBUG_PDB 0x0072faa0
 // pdb: BarterMenu::AddTransactItem | BarterMenu.obj | debug, object-file gap fill, medium
 // pdb params: aiAmountSelected
 // pdb locals: ptransactItem, ptransactList, ptransactExtra, pextra

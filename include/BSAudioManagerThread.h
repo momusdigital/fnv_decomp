@@ -11,13 +11,13 @@ public:
     virtual ~BSAudioManagerThread();
     virtual unsigned int ThreadProc();
 
-    void __thiscall ForwardCall_00aa6590(int, int);
-    void ExitThread_00ae7ac0();
+    void __thiscall ExitCurrentThread(int, int);
+    void ExitThread();
     void Suspended();
 
-    BSSemaphore_adf080 doneSemaphore30;
+    BSAudioManager_BSSemaphore doneSemaphore30;
     unsigned int unk38;
-    BSSemaphore_adf080 workSemaphore3c;
+    BSAudioManager_BSSemaphore workSemaphore3c;
     unsigned int unk44;
     bool waiting48;
 };

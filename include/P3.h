@@ -19,10 +19,10 @@ public:
     P3 ApplyScaled(float scale);
     void Set(float fX, float fY, float fZ);
     float Length() const;
-    float FUN_004a7290() const;
+    float BSMultiBound_QShape() const;
 
     __declspec(noalias) void Unitize_004a0c10();
-    void FUN_006815c0();
+    void GetItem_Class_006815c0();
     P3 SubtractIntoVector(P3* rhs);
     NiPoint3 SubtractIntoVector(const NiPoint3& rhs) const;
     P3* GetNegatedVector(P3* rhs);

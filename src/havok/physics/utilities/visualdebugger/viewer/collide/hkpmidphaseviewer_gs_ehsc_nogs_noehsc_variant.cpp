@@ -40,17 +40,17 @@ struct EventStorage {
     unsigned unk08;
     EventStamp* m_pFreeList;
 };
-extern unsigned long DAT_0126835c;
-extern char DAT_010d233c[];
-extern char DAT_010c41f8[];
-extern void* DAT_01269024;
-extern const float DAT_01011d78;
-extern const __m128 DAT_010c7170;
+extern unsigned long g_pMonitorStream_0126835c;
+extern char str_TthkpMidphaseViewer[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
+extern void* g_iMidphaseViewerTag;
+extern const float g_fZeroE36120_01011d78;
+extern const __m128 g_rowMask_010c7170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 static __forceinline void TimerMark(char* marker)
 {
-    EventStorage* s = (EventStorage*)TlsGetValue(DAT_0126835c);
+    EventStorage* s = (EventStorage*)TlsGetValue(g_pMonitorStream_0126835c);
     EventStamp* next = s->m_next;
     if (next < s->m_pFreeList) {
         next->marker = marker;
@@ -76,7 +76,7 @@ struct Elem80 {
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
     int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c;
-    void FUN_00de1210();
+    void hkDisplayAABB();
     void hkDisplayAABB_setExtents(const Vec4& a, const Vec4& b);
 };
 struct ListEntry {
@@ -200,13 +200,13 @@ struct ViewerPrefix { Dispatch* m_dispatch; int unk04; int unk08; int unk0c; };
 struct Viewer : ViewerPrefix, Self {};
 
 // @fnv 0x00d6a2f0
-// src: XBOX_PDB 0x00d6a2f0
+// src: XBOX_RETAIL_PDB 0x00d6a2f0
 // pdb: hkpMidphaseViewer::postSimulationCallback | hkpMidphaseViewer.obj | retail, string-set bridge, high
 // pdb params: world
 // pdb locals: displayGeometries, tmp
 void Self::hkpMidphaseViewer_postSimulationCallback(Param* world)
 {
-    TimerMark(DAT_010d233c);
+    TimerMark(str_TthkpMidphaseViewer);
     hkArrayUtil_destruct(m_aiIndexedValues.m_data, m_aiIndexedValues.m_iElementCount);
     m_aiIndexedValues.m_iElementCount = 0;
     PtrArray* arr = &world->m_arrs[0];
@@ -240,7 +240,7 @@ void Self::hkpMidphaseViewer_postSimulationCallback(Param* world)
                                     float f5 = (float)quantized.max.z;
                                     SetVec(*reinterpret_cast<Vec4*>(&bounds.m_kMaximumCorner.x),f3,f4,f5,0.0f);
                                     __m128 row1 = _mm_load_ps(mat + 8);
-                                    __m128 t = _mm_shuffle_ps(row1, _mm_unpackhi_ps(row1, DAT_010c7170), 0xc4);
+                                    __m128 t = _mm_shuffle_ps(row1, _mm_unpackhi_ps(row1, g_rowMask_010c7170), 0xc4);
                                     __m128 r = _mm_rcp_ps(t);
                                     __m128 inv = _mm_sub_ps(_mm_add_ps(r, r), _mm_mul_ps(_mm_mul_ps(r, t), r));
                                     *(__m128*)&bounds.m_kMinimumCorner.x = _mm_mul_ps(*(__m128*)&bounds.m_kMinimumCorner.x, inv);
@@ -257,7 +257,7 @@ void Self::hkpMidphaseViewer_postSimulationCallback(Param* world)
                                         hkArrayUtil__reserve(&alloc, output, newSize, 0x80);
                                     }
                                     Elem80* elem = &output->m_data[output->m_iElementCount];
-                                    if (elem) elem->FUN_00de1210();
+                                    if (elem) elem->hkDisplayAABB();
                                     output->m_iElementCount++;
                                     output->m_data[oldSize].hkDisplayAABB_setExtents(*reinterpret_cast<const Vec4*>(&bounds.m_kMinimumCorner.x),
                                                                       *reinterpret_cast<const Vec4*>(&bounds.m_kMaximumCorner.x));
@@ -299,8 +299,8 @@ void Self::hkpMidphaseViewer_postSimulationCallback(Param* world)
         indices.m_data[i] = &m_aiIndexedValues.m_data[i];
     }
     Dispatch* disp = static_cast<Viewer*>(this)->m_dispatch;
-    disp->FUN_dispatch(&indices, -0x5b00, 0, DAT_01269024);
-    TimerMark(DAT_010c41f8);
+    disp->FUN_dispatch(&indices, -0x5b00, 0, g_iMidphaseViewerTag);
+    TimerMark(g_CFFCF0TimerEnd_010c41f8);
     hkMemoryAllocator& cleanupAlloc = hkMemoryRouter_getInstance()->heap();
     indices.m_iElementCount = 0;
     if ((indices.m_iCapacityState & 0x80000000u) == 0)

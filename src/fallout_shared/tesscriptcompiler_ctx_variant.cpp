@@ -48,12 +48,12 @@ struct CStringArgument
     BSSimpleList<ScriptReferencedObject*>* BSFile_GetDevice();
     bool ScriptCompileData_GetReferencedObject(ScriptToken*, bool, bool);
 };
-TESForm* FUN_00483a00(const char*);
+TESForm* GetFormByEditorID(const char*);
 TESForm* TESForm_GetFormByNumericID(unsigned int);
 unsigned int BSstrtoul(const char*, char**, int);
 void ReportScriptError(CStringArgument*, const char*, ...);
 // @fnv 0x005afad0
-// src: XBOX_PDB 0x005afad0
+// src: XBOX_RETAIL_PDB 0x005afad0
 // pdb: ScriptCompileData::GetReferencedObject | TESScriptCompiler.obj | retail, upstream name already matches, high
 // pdb params: apCurrentWord, abAddRefVariable, abAllowUnknownRef
 // pdb locals: bFound, pList, n, pRefObject, pstop, iNumericID, pTestRef
@@ -92,10 +92,10 @@ bool CStringArgument::ScriptCompileData_GetReferencedObject(ScriptToken* apCurre
             }
             if (!result)
             {
-                reference->pForm = FUN_00483a00(apCurrentWord->name);
+                reference->pForm = GetFormByEditorID(apCurrentWord->name);
                 if (reference->pForm)
                 {
-                    if (reference->pForm->FUN_00401170() == 3)
+                    if (reference->pForm->GetFormType_00401170() == 3)
                         reference->pForm = 0;
                     else
                         result = true;
@@ -115,7 +115,7 @@ bool CStringArgument::ScriptCompileData_GetReferencedObject(ScriptToken* apCurre
             if (result && runtimeMode != 1)
             {
                 TESObjectREFR* refr = dynamic_cast<TESObjectREFR*>(reference->pForm);
-                if (refr && !refr->TESObjectREFR_GetRefPersists_005653d0())
+                if (refr && !refr->GetRefPersists_005653d0())
                 {
                     ReportScriptError(this, "Non-persistent reference '%s' cannot be used in a script.", apCurrentWord->name);
                     result = false;
@@ -185,7 +185,7 @@ struct CompileVariables
 
 struct CompileScript
 {
-    signed char FUN_005ac6a0(const char*, CompileVariable*);
+    signed char FindVariable(const char*, CompileVariable*);
 };
 
 struct CompileState
@@ -196,7 +196,7 @@ struct CompileState
     unsigned unk28, unk2c, unk30;
     unsigned variableCount;
     bool partial;
-    CompileVariables* ComputeValue_005a8080();
+    CompileVariables* GetRankDataList_005a8080();
     bool ScriptCompileData_GetReferencedObject(CompileWord*, bool, bool);
     ScriptReferencedObject* GetNodeValue(unsigned);
 };
@@ -231,9 +231,9 @@ struct CompileCommand
     unsigned unk20, unk24;
 };
 
-extern CompileCommand DAT_0118e2f0[];
+extern CompileCommand g_scriptBlocks[];
 
-extern unsigned DAT_011cadbc;
+extern unsigned g_uiPendingJumpPatchPosition;
 
 extern const char* g_expressionErrorStrings[];
 
@@ -243,9 +243,9 @@ int BSstricmp(const char*, const char*);
 
 void ReportScriptError(CompileState*, const char*, ...);
 
-int FUN_00406d30(char*, unsigned, const char*);
+int BSstrcpy(char*, unsigned, const char*);
 
-void* FUN_00401460(void*, const void*, unsigned);
+void* __memcpy_00401460(void*, const void*, unsigned);
 
 void* ourMemset(void*, int, unsigned);
 
@@ -255,7 +255,7 @@ bool ScriptCompiler_CheckParentheses(const char*, unsigned);
 
 void ScriptCompiler_SkipWhiteSpace(const char*, unsigned*);
 
-CompileCommand* FUN_005b1120(int);
+CompileCommand* GetFunctionByOpcode_005b1120(int);
 
 struct CompileOperand
 {
@@ -295,7 +295,7 @@ struct LineCompiler
 };
 
 // @fnv 0x005aff40
-// src: COMMUNITY 0x005aff40
+// src: XBOX_RETAIL_PDB 0x005aff40
 // pdb: ScriptCompiler::CompileLine | TESScriptCompiler.obj | retail, upstream name already matches, high
 // pdb params: apScript, apCompileData, apScriptLine
 // pdb locals: ce, postfix, uiOffset, scriptWord, bFound, n, pFunctionDef, lines, pParameterDef, tempLine, sCount, pCompile, ibeginEndJumpDelta, pvarname, pNewVariable, expLine, scriptWord2, uiSize, pRefTest, pScriptRefObj
@@ -324,7 +324,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
 
             for (i = 0; i < 38; ++i)
             {
-                if (!BSstricmp(DAT_0118e2f0[i].name, word6.text) || !BSstricmp(DAT_0118e2f0[i].alias, word6.text))
+                if (!BSstricmp(g_scriptBlocks[i].name, word6.text) || !BSstricmp(g_scriptBlocks[i].alias, word6.text))
                 {
                     found7 = true;
                     break;
@@ -332,7 +332,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
             }
             if (found7)
             {
-                *(unsigned short*)(apScriptLine->output + apScriptLine->outputSize) = (unsigned short)(DAT_0118e2f0[i].opcode);
+                *(unsigned short*)(apScriptLine->output + apScriptLine->outputSize) = (unsigned short)(g_scriptBlocks[i].opcode);
                 apScriptLine->outputSize += 2;
 
                 int length = 0;
@@ -345,11 +345,11 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
                 }
                 *(unsigned*)(apScriptLine->output + apScriptLine->outputSize) = 0x55555555;
 
-                DAT_011cadbc = apCompileData->outputSize + apScriptLine->outputSize;
+                g_uiPendingJumpPatchPosition = apCompileData->outputSize + apScriptLine->outputSize;
 
                 apScriptLine->outputSize += 4;
 
-                CompileCommand* command = &DAT_0118e2f0[i];
+                CompileCommand* command = &g_scriptBlocks[i];
 
                 if (command)
                 {
@@ -368,7 +368,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
 
                         CompileLine parametersLine;
 
-                        FUN_00406d30(parametersLine.input, 512, apScriptLine->input + apScriptLine->inputOffset);
+                        BSstrcpy(parametersLine.input, 512, apScriptLine->input + apScriptLine->inputOffset);
 
                         parametersLine.outputSize = 0;
 
@@ -377,14 +377,14 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
                         if (!blockCallback11(count, blockParameters0, &parametersLine, apCompileData))
                             return false;
 
-                        FUN_00401460(apScriptLine->output + apScriptLine->outputSize, parametersLine.output, parametersLine.outputSize);
+                        __memcpy_00401460(apScriptLine->output + apScriptLine->outputSize, parametersLine.output, parametersLine.outputSize);
 
                         apScriptLine->outputSize += parametersLine.outputSize;
                     }
                 }
-                if (DAT_011cadbc)
+                if (g_uiPendingJumpPatchPosition)
                 {
-                    *(unsigned*)(apScriptLine->output + (DAT_011cadbc - apCompileData->outputSize)) =
+                    *(unsigned*)(apScriptLine->output + (g_uiPendingJumpPatchPosition - apCompileData->outputSize)) =
                         apCompileData->outputSize + apScriptLine->outputSize;
                 }
             }
@@ -402,12 +402,12 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
         break;
 
     case 17:
-        if (DAT_011cadbc)
+        if (g_uiPendingJumpPatchPosition)
         {
-            unsigned start6 = *(unsigned*)(apCompileData->output + (DAT_011cadbc + 4));
+            unsigned start6 = *(unsigned*)(apCompileData->output + (g_uiPendingJumpPatchPosition + 4));
 
-            *(unsigned*)(apCompileData->output + (DAT_011cadbc + 4)) = apCompileData->outputSize - start6;
-            DAT_011cadbc = 0;
+            *(unsigned*)(apCompileData->output + (g_uiPendingJumpPatchPosition + 4)) = apCompileData->outputSize - start6;
+            g_uiPendingJumpPatchPosition = 0;
         }
         else
         {
@@ -435,7 +435,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
 
             variableInfo0->name.Set(variableName1, 0);
 
-            if (apScript->FUN_005ac6a0(variableInfo0->name.String(), variableInfo0))
+            if (apScript->FindVariable(variableInfo0->name.String(), variableInfo0))
             {
             }
             else
@@ -443,7 +443,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
                 apCompileData->variableCount++;
                 variableInfo0->id = apCompileData->variableCount;
             }
-            apCompileData->ComputeValue_005a8080()->AddTail(variableInfo0);
+            apCompileData->GetRankDataList_005a8080()->AddTail(variableInfo0);
 
             if (apScriptLine->kind == 31)
             {
@@ -528,7 +528,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
         *(unsigned short*)(apScriptLine->output + apScriptLine->outputSize) = (unsigned short)(setLength1);
         apScriptLine->outputSize += 2;
 
-        FUN_00401460(apScriptLine->output + apScriptLine->outputSize, expressionCodeVal9, setLength1);
+        __memcpy_00401460(apScriptLine->output + apScriptLine->outputSize, expressionCodeVal9, setLength1);
         apScriptLine->outputSize += setLength1;
     }
     break;
@@ -572,7 +572,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
         *(unsigned short*)(apScriptLine->output + apScriptLine->outputSize) = (unsigned short)(branchLength10);
         apScriptLine->outputSize += 2;
 
-        FUN_00401460(apScriptLine->output + apScriptLine->outputSize, expressionCodeVal9, branchLength10);
+        __memcpy_00401460(apScriptLine->output + apScriptLine->outputSize, expressionCodeVal9, branchLength10);
         apScriptLine->outputSize += branchLength10;
     }
     break;
@@ -598,7 +598,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
         break;
 
     default: {
-        CompileCommand* command = FUN_005b1120(apScriptLine->kind);
+        CompileCommand* command = GetFunctionByOpcode_005b1120(apScriptLine->kind);
 
         if (!command)
         {
@@ -668,7 +668,7 @@ bool LineCompiler::ScriptCompiler_CompileLine(CompileScript* apScript, CompileSt
         *(unsigned short*)(apCompileData->output + apCompileData->outputSize) = (unsigned short)(apScriptLine->outputSize);
         apCompileData->outputSize += 2;
 
-        FUN_00401460(apCompileData->output + apCompileData->outputSize, apScriptLine->output, apScriptLine->outputSize);
+        __memcpy_00401460(apCompileData->output + apCompileData->outputSize, apScriptLine->output, apScriptLine->outputSize);
         apCompileData->outputSize += apScriptLine->outputSize;
     }
     return true;

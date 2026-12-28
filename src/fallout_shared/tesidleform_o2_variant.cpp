@@ -12,53 +12,53 @@ template <int N> struct EndianSizeTag
 {
 };
 void __cdecl BSEndian(unsigned short*, EndianSizeTag<2>);
-struct FUN_005fea20_shell
+struct IDLE_DATA
 {
     void SwapEndian();
 };
-struct FUN_005ff190_shell
+struct TESIdleForm_SetIdleAnimGroupSection_Class
 {
     char pad[0x38];
     unsigned char m_0x38;
     void TESIdleForm_SetIdleAnimGroupSection(bool set);
 };
-struct FUN_005ff1d0_shell : public TESIdleForm
+struct TESIdleForm_GetAllowNoFile_Class : public TESIdleForm
 {
     bool TESIdleForm_GetAllowNoFile();
 };
-struct FUN_005ff200_shell
+struct IsFlag40Set_Class
 {
     unsigned char m_0x38;
     bool IsFlag40Set();
 };
-struct FUN_005ff220_shell
+struct SetFlag40_Class
 {
     void SetFlag40(bool bFlag);
 };
-struct FUN_005ff260_shell
+struct TESIdleForm_GetNoAttacking_Class
 {
     unsigned char m_3e;
     bool TESIdleForm_GetNoAttacking();
 };
-struct FUN_005ff4a0_shell : public TESIdleForm
+struct GetChildCount_Class : public TESIdleForm
 {
     unsigned int TESIdleForm_GetChildCount();
 };
-struct FUN_005ff160_shell : public TESIdleForm
+struct GetFlagsMasked_Class : public TESIdleForm
 {
     int GetFlagsMasked();
 };
-struct FUN_00600d90_shell
+struct NiTStringTemplateMap_NiTMap_char_const_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_View
 {
-    void FUN_00600d90();
+    void NiTStringTemplateMap_NiTMap_char_const_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT();
 };
-struct FUN_00600d70_shell
+struct NiTStringMap_IDLE_ANIM_ROOT_View
 {
     void NiTStringMap_IDLE_ANIM_ROOT_dtor();
 };
 
-// FUN_005ff880 : 8-byte MSVC this-adjusting (virtual) thunk.
-//     sub ecx, 0x18 ; jmp FUN_005fe130
+// ForwardIdleFormModelSlot4 : 8-byte MSVC this-adjusting (virtual) thunk.
+//     sub ecx, 0x18 ; jmp ScalarDeletingDestructor
 //
 // MSVC emits such a stub in the vtable of a class that inherits the same
 // virtual slot through two bases: the slot of the second base holds a tiny
@@ -72,7 +72,7 @@ struct FUN_00600d70_shell
 // adjusting thunk.
 struct IdlePrimaryBase
 {
-    virtual void AdjustThisAndForward_005ff880();
+    virtual void ForwardIdleFormModelSlot4();
     int m_04;
     int m_08;
     int m_0c;
@@ -82,7 +82,7 @@ struct IdlePrimaryBase
 
 struct IdleSecondaryBase
 {
-    virtual void AdjustThisAndForward_005ff880();
+    virtual void ForwardIdleFormModelSlot4();
 };
 
 struct IdleDerived : IdlePrimaryBase, IdleSecondaryBase
@@ -90,7 +90,7 @@ struct IdleDerived : IdlePrimaryBase, IdleSecondaryBase
     IdleDerived();
 // @fnv 0x005ff880
 // src: GUESS 0x005ff880 (confidence: low)
-    virtual void AdjustThisAndForward_005ff880();
+    virtual void ForwardIdleFormModelSlot4();
 };
 
 IdleDerived::IdleDerived()

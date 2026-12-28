@@ -27,7 +27,7 @@ class UnsignedIdHandle
     int type;
     int value;
     int Modelloader_GetReferencedThis();
-    int FUN_00726070();
+    int BSstrcat_00726070();
 };
 class CombatStateValues
 {
@@ -36,6 +36,7 @@ class CombatStateValues
     bool CombatWorldStateArray_IsTrue(int, int);
 };
 // @fnv 0x009843b0
+// src: XBOX_RETAIL_PDB 0x009843b0
 // pdb: CombatGoal::IsActive | CombatGoal.obj | retail, vtable slot, high
 // pdb params: apWorldStateArray
 // pdb locals: plist, estate, ivalue, pstate
@@ -49,7 +50,7 @@ bool CombatGoal::vf00(CombatStateValues* apWorldStateArray)
     {
         value = current->GetItem();
         state = value->Modelloader_GetReferencedThis();
-        type = value->FUN_00726070();
+        type = value->BSstrcat_00726070();
         if (state == 21)
         {
             if (apWorldStateArray->GetCombatGoal(type))

@@ -15,7 +15,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 // Keep the original intrinsic union: the CRT byte arrays change VC9 /GS instrumentation.
 #define _INCLUDED_MM2
-// Exe 0x00e4bbe0 FUN_00e4bbe0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e4bbe0 ReduceEdgeTriangleSimplex: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -97,11 +97,11 @@ __forceinline int hkVector4::lessZero3() const
     return _mm_movemask_ps(_mm_cmplt_ps(m_vComponents, _mm_setzero_ps())) & 7;
 }
 
-extern LocalM128 DAT_010c44d0;
+extern LocalM128 negateMask_010c44d0;
 
 __forceinline void hkVector4::setNeg4(const hkVector4& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0);
 }
 
 static __forceinline int hkDot3LessZero(const hkVector4& a, const hkVector4& b)
@@ -427,16 +427,16 @@ struct State
     hkVector4 direction;
     int ComputeTriangleBarycentricTerms(Shape*, Shape*, hkVector4*);
     int GetTriangleEdgeSignMask(hkVector4*, Shape*, hkVector4*);
-    int ProcessAndReturnValue_00e4bbe0(Shape*, Shape*, int*, int*, unsigned char, int);
+    int ReduceEdgeTriangleSimplex(Shape*, Shape*, int*, int*, unsigned char, int);
 };
 // Branches on flag, updates shape points and anchors, writes through out1 or out2 on selected paths, and returns status values.
 // @fnv 0x00e4bbe0
-// src: GUESS 0x00e4bbe0 (confidence: low)
+// src: GUESS 0x00e4bbe0 (confidence: medium)
 // pdb: hkGsk::processEdgeTriangle | hkGsk.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkGsk::handlePenetration
 // pdb params: vertexA, vertexB, dimA, dimB, comingFromEdgeEdge, supportType
 // pdb locals: edge1, edge0, result0, result1, edgeA
-int State::ProcessAndReturnValue_00e4bbe0(Shape* apShapeA, Shape* apShapeB, int* __restrict apOutCount1, int* __restrict apOutCount2,
+int State::ReduceEdgeTriangleSimplex(Shape* apShapeA, Shape* apShapeB, int* __restrict apOutCount1, int* __restrict apOutCount2,
                         unsigned char flag, int val)
 {
     if (flag)

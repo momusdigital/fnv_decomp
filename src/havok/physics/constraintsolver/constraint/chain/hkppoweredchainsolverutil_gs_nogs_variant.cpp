@@ -11,7 +11,7 @@
 
 // src/havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00df0810_Channel
+struct CopyChannelValue_Channel
 {
     float value1;
     float value2;
@@ -19,12 +19,12 @@ struct FUN_00df0810_Channel
     int unk0c;
     int unk10;
 };
-struct FUN_00df0810_Source
+struct CopyChannelValue_Source
 {
     unsigned char modes;
-    FUN_00df0810_Channel channels[3];
+    CopyChannelValue_Channel channels[3];
 };
-struct FUN_00df0810_Dest
+struct CopyChannelValue_Dest
 {
     int unk00;
     int unk04;
@@ -33,7 +33,7 @@ struct FUN_00df0810_Dest
     float values[3];
     int unk1c;
 };
-void __cdecl CopyChannelValue(int index, int channel, FUN_00df0810_Source* sources, FUN_00df0810_Dest* dests);
+void __cdecl CopyChannelValue(int index, int channel, CopyChannelValue_Source* sources, CopyChannelValue_Dest* dests);
 #include <xmmintrin.h>
 #include "../../../../../../include/hkVector4.h"
 #include "../../../../../../include/hkAabb.h"
@@ -491,13 +491,13 @@ struct __declspec(align(16)) BufB
     float f0bc;
 };
 extern void __cdecl ResetJacobianRows(int a, int b, void* c, void* d);
-extern void __cdecl Object_ProcessEntries_00df07c0(int a, void* b);
+extern void __cdecl ZeroLockedAxisVelocities(int a, void* b);
 extern void __cdecl _hkMatrix6SetTranspose(void* a, void* b);
-extern void __cdecl hkMatrix3_ProcessEntries_00e29470(void* a, void* b, int c);
+extern void __cdecl MultiplyBlockMatrices(void* a, void* b, int c);
 extern void __cdecl Object_SubtractVectorBundles(void* a, void* b);
-extern void __cdecl Runtime_ForwardCall_00e298f0(void* a, void* b);
-extern float DAT_0104da4c;
-void __cdecl Hkppoweredchainsolverutil_UpdateState_00df0870(int arg0, ObjF* __restrict obj, int arg2, __m128* arg3, int* arg4);
+extern void __cdecl InvertSixByMatrix(void* a, void* b);
+extern float LC_EPS;
+void __cdecl FactorPoweredChainRow(int arg0, ObjF* __restrict obj, int arg2, __m128* arg3, int* arg4);
 struct MatrixGroup
 {
     char data0[0xc0];
@@ -513,8 +513,8 @@ struct InputStruct
     char pad2[8];
     hkAabb* aabbs;
 };
-extern "C" void __cdecl hkVector4_ComputeValues_00e29510(void* out, const void* matrix, const void* in);
-void __cdecl hkAabb_ProcessEntries_00df11a0(InputStruct* a, hkAabb* out);
+extern "C" void __cdecl TransformVectorPairByBlockMatrix(void* out, const void* matrix, const void* in);
+void __cdecl ForwardSubstituteChain(InputStruct* a, hkAabb* out);
 
 extern "C" void _ReadBarrier(void);
 __forceinline hkSimdReal::hkSimdReal(const __m128& v) : value(v) {}
@@ -782,7 +782,7 @@ struct BoolValue
     __forceinline BoolValue(bool v) : value(v)
     {}
 };
-extern void __cdecl Hkppoweredchainsolverutil_UpdateState_00df0870(BoolValue, MatrixTriple*, StepRecord*, Mat6*, Mat6**);
+extern void __cdecl FactorPoweredChainRow(BoolValue, MatrixTriple*, StepRecord*, Mat6*, Mat6**);
 static __forceinline void diagonalAt(int row, const CfmRecord& cfm, const LinearJac* __restrict j,
                                      const AngularJac* __restrict ja, OffsetRecord* offsets, const BodyRecord* base,
                                      Mat6& out)
@@ -880,8 +880,8 @@ static __forceinline void nextAt(int row, LinearJac* j, AngularJac* ja, OffsetRe
     }
 }
 // @fnv 0x00df19e0
-// src: GUESS 0x00df19e0 (confidence: low)
-void __cdecl Object_ProcessEntries_00df19e0(int count, const CfmRecord& cfm, StepRecord* motors, LinearJac* j, AngularJac* __restrict ja,
+// src: GUESS 0x00df19e0 (confidence: medium)
+void __cdecl BuildAndFactorChainMatrix(int count, const CfmRecord& cfm, StepRecord* motors, LinearJac* j, AngularJac* __restrict ja,
                           OffsetRecord* offsets, const BodyRecord* base, MatrixTriple* triples, int bufferSize)
 {
     Mat6 previous;
@@ -900,11 +900,11 @@ void __cdecl Object_ProcessEntries_00df19e0(int count, const CfmRecord& cfm, Ste
     {
         BoolValue more(count - 1 - row != 0);
         StepRecord* local = motors + row;
-        Hkppoweredchainsolverutil_UpdateState_00df0870(more, triples + row, local, &previous, &upper);
+        FactorPoweredChainRow(more, triples + row, local, &previous, &upper);
     }
 }
 
-__declspec(align(16)) struct FUN_00df2040_Blk
+__declspec(align(16)) struct RefactorChainMatrixFromLink_Blk
 {
     unsigned int dw00;
     unsigned int dw04;
@@ -956,16 +956,16 @@ __declspec(align(16)) struct FUN_00df2040_Blk
     unsigned int dwbc;
 };
 
-struct FUN_00df0870_Flag
+struct FactorPoweredChainRow_Flag
 {
     bool b;
 };
 
-void __cdecl Hkppoweredchainsolverutil_UpdateState_00df0870(FUN_00df0870_Flag more, char* elem, const char* dst, FUN_00df2040_Blk* buf, char** outPtr);
+void __cdecl FactorPoweredChainRow(FactorPoweredChainRow_Flag more, char* elem, const char* dst, RefactorChainMatrixFromLink_Blk* buf, char** outPtr);
 
 // @fnv 0x00df2040
-// src: GUESS 0x00df2040 (confidence: low)
-void __cdecl Object_ProcessEntries_00df2040(int index, int count, const char* a3, char* a4)
+// src: GUESS 0x00df2040 (confidence: medium)
+void __cdecl RefactorChainMatrixFromLink(int index, int count, const char* a3, char* a4)
 {
     int t = index - 1;
     int i;
@@ -978,7 +978,7 @@ void __cdecl Object_ProcessEntries_00df2040(int index, int count, const char* a3
         throw;
     }
 
-    FUN_00df2040_Blk buf;
+    RefactorChainMatrixFromLink_Blk buf;
     char* ptr;
     if (i != 0)
     {
@@ -1016,8 +1016,8 @@ void __cdecl Object_ProcessEntries_00df2040(int index, int count, const char* a3
 
     for (int k = i; k < count; k++)
     {
-        FUN_00df0870_Flag flag;
+        FactorPoweredChainRow_Flag flag;
         flag.b = (count - 1 - k != 0);
-        Hkppoweredchainsolverutil_UpdateState_00df0870(flag, a4 + k * 0x3c0, a3 + k * 0x40, &buf, &ptr);
+        FactorPoweredChainRow(flag, a4 + k * 0x3c0, a3 + k * 0x40, &buf, &ptr);
     }
 }

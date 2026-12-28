@@ -1,6 +1,6 @@
 
 // src/staging/blk_00dc0000_o2_decl_variant.cpp - declaration variant unit created 2026-10-27 by decl_variants.py for paused function 0x00dcc820: the skeleton of src/staging/blk_00dc0000_o2.cpp
-// with declarations corrected to what the original code does (unit: static __declspec(noinline) unsigned short FUN_00dcc240(unsi -> static __declspec(noinline) __int64 FUN_00dcc240(unsigned ch). Move the function to its real unit once
+// with declarations corrected to what the original code does (unit: static __declspec(noinline) unsigned short readInteger64(unsi -> static __declspec(noinline) __int64 readInteger64(unsigned ch). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/staging/blk_00dc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
@@ -10,11 +10,11 @@
 #include "../../include/hkArray.h"
 #include "../../include/hkBool.h"
 #include "../../include/hkLargeBlockAllocator.h"
-struct FUN_00dd4b10_struct
+struct AssignFromSource_struct
 {
     void __thiscall AssignFromSource(const void* p);
 };
-struct FUN_00dd4b40_Class
+struct SetValues_Class
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -32,7 +32,7 @@ struct FUN_00dd4b40_Class
     unsigned int m_34;
     void __thiscall SetValues(const unsigned int* p);
 };
-struct FUN_00dd5170_class
+struct CopySixInts_Class
 {
     int a;
     int b;
@@ -46,7 +46,7 @@ struct FUN_00dd5170_class
     int j;
     void __thiscall CopySixInts(const int* p);
 };
-struct FUN_00dd8c20_class
+struct SumListValues_Class
 {
     int m_field;
     int SumListValues();
@@ -59,12 +59,12 @@ template <class K, class V, class O> class HashEntryTable
 template <class K> struct KeyMarker
 {
 };
-struct FUN_00ddf050_cls
+struct ClearContainer_Class
 {
     void ClearContainer();
 };
 extern "C" void __cdecl hkpConstraintConstructionKit_computeConstraintInfo(int* commands, int* info);
-struct FUN_00dd0420_Class
+struct hkpGenericConstraintDataScheme
 {
     int m_00;
     int m_04;
@@ -74,27 +74,27 @@ struct FUN_00dd0420_Class
     int m_14;
     int m_18;
     int m_1c;
-    FUN_00dd0420_Class* __thiscall hkpGenericConstraintDataScheme_hkpGenericConstraintDataScheme(int f);
+    hkpGenericConstraintDataScheme* __thiscall hkpGenericConstraintDataScheme_hkpGenericConstraintDataScheme(int f);
 };
-struct FUN_00dd4b70_class
+struct hkpMoppCompiler_enableInterleavedBuilding_Class
 {
     void __thiscall hkpMoppCompiler_enableInterleavedBuilding(unsigned char value);
 };
-extern int DAT_0102e388;
-struct FUN_00dd51d0_class
+extern int hkBaseObject_vtable;
+struct ResetToBaseObject_Class
 {
     int m_00;
     int m_04;
     int m_08;
-    void InitializeFields_00dd51d0();
+    void ResetToBaseObject();
 };
-struct FUN_00ddfb70_cls
+struct hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_hkpShapeDisplayBuilderEnvironment_Class
 {
     int m_00;
     int m_04;
-    FUN_00ddfb70_cls* hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_hkpShapeDisplayBuilderEnvironment();
+    hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_hkpShapeDisplayBuilderEnvironment_Class* hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_hkpShapeDisplayBuilderEnvironment();
 };
-struct FUN_00dccb70_Class
+struct setWeldingInfo_Class
 {
     void SetTableValue(int arg1, unsigned short value);
 };
@@ -106,7 +106,7 @@ struct CountArray
     void __thiscall EnsureCapacity(void* p, int n);
 };
 void* __cdecl _D1A0E0GetMemoryRouter();
-struct FUN_00dc9e70_Class
+struct hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long
 {
     int m_00;
     int m_04;
@@ -115,9 +115,9 @@ struct FUN_00dc9e70_Class
     int m_10;
     int m_14;
     int m_18;
-    FUN_00dc9e70_Class* InitializeFields_00dc9e70();
+    hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long* reserve();
 };
-struct FUN_00dcc5a0_vt
+struct CallSlot4AndReturnSelf_vt
 {
     virtual void v0();
     virtual void v1();
@@ -125,35 +125,35 @@ struct FUN_00dcc5a0_vt
     virtual void v3();
     virtual void v4(int, int);
 };
-struct FUN_00dcc5a0_class
+struct CallSlot4AndReturnSelf_Class
 {
     int m_00;
     int m_04;
-    FUN_00dcc5a0_vt* m_08;
-    FUN_00dcc5a0_class* ProcessAndReturnValue_00dcc5a0(int arg);
+    CallSlot4AndReturnSelf_vt* m_08;
+    CallSlot4AndReturnSelf_Class* CallSlot4AndReturnSelf(int arg);
 };
-struct FUN_00cb0a70
+struct ReturnSelf_Class
 {
     void __thiscall m(int);
 };
-void __cdecl Object_ProcessState_00dccae0(void* a, void* b);
-struct S_00d49310_Lock
+void __cdecl ForwardToEmbeddedMember(void* a, void* b);
+struct detectFormat_Lock
 {
-    ~S_00d49310_Lock();
+    ~detectFormat_Lock();
 };
-void __cdecl Runtime_UpdateState_00dccb10(char* p);
-extern int DAT_010d77b4[];
+void __cdecl DestroyEmbeddedLock(char* p);
+extern int EntitySelector_hkpSaveContactPointsUtil_vtable[];
 extern void __cdecl _Deallocate(void* p);
-struct FUN_00dcd4b0_Class
+struct InitializeAndMaybeFree_Class
 {
     void* m_ppVirtualMethodTable;
-    FUN_00dcd4b0_Class* __thiscall InitializeAndMaybeFree(int flags);
+    InitializeAndMaybeFree_Class* __thiscall InitializeAndMaybeFree(int flags);
 };
 struct DDA7C0OStream
 {
     void __thiscall writeInt32(unsigned int);
 };
-struct FUN_00dda6b0_Class
+struct WriteUInt32Triple_Class
 {
     void __thiscall WriteUInt32Triple(const unsigned int* p);
 };
@@ -161,12 +161,12 @@ struct D2B3D0Map
 {
     void clear();
 };
-struct FUN_00ddf030_Class
+struct ClearMapAt20_Class
 {
     void __thiscall Clear_Thunk(int arg);
 };
-extern int DAT_010d8094;
-struct FUN_00ddfb80_s
+extern int hkpShapeDisplayBuilder_vtable;
+struct hkpShapeDisplayBuilder_hkpShapeDisplayBuilder_Class
 {
     void* m_vt;
     unsigned short m_02;
@@ -176,13 +176,13 @@ struct FUN_00ddfb80_s
     void* m_0c;
     void* m_10;
 };
-FUN_00ddfb80_s* __fastcall hkpShapeDisplayBuilder_hkpShapeDisplayBuilder(FUN_00ddfb80_s* self, int, const void* src);
-int __stdcall Object_ReturnArgument_00dc1660(int a1);
-extern int DAT_011b7b88;
-struct FUN_00dc1670_cls
+hkpShapeDisplayBuilder_hkpShapeDisplayBuilder_Class* __fastcall hkpShapeDisplayBuilder_hkpShapeDisplayBuilder(hkpShapeDisplayBuilder_hkpShapeDisplayBuilder_Class* self, int, const void* src);
+int __stdcall ReturnArgument(int a1);
+extern int g_kHostLayoutRules;
+struct hkStructureLayout_hkStructureLayout_Class
 {
     int m_00;
-    FUN_00dc1670_cls* hkStructureLayout_hkStructureLayout();
+    hkStructureLayout_hkStructureLayout_Class* hkStructureLayout_hkStructureLayout();
 };
 void __stdcall hkIArchive_readArrayGeneric(float* array, int elemsize, int arraySize);
 float hkIArchive_readFloat32();
@@ -209,18 +209,18 @@ struct ArrayHost
     ArrayBlock array;
     void ResizeArray(int n);
 };
-struct FUN_00dcc180_Interface
+struct hkIstream_Interface
 {
-    virtual void FUN_00dcc180_00();
-    virtual void FUN_00dcc180_01();
-    virtual void FUN_00dcc180_02();
-    virtual void FUN_00dcc180_03(unsigned char* value);
+    virtual void isOk_00();
+    virtual void isOk_01();
+    virtual void isOk_02();
+    virtual void isOk_03(unsigned char* value);
 };
-struct FUN_00dcc180_Class
+struct hkIstream_View
 {
     int unk00;
     int unk04;
-    FUN_00dcc180_Interface* unk08;
+    hkIstream_Interface* unk08;
 
     unsigned char* __thiscall hkIstream_isOk(unsigned char* value);
 };
@@ -232,21 +232,21 @@ struct Target
     virtual void v03();
     virtual void Forward(int a);
 };
-struct FUN_00dcc660_cls
+struct ForwardToFlagTarget_Class
 {
     int unk00;
     int unk04;
     Target* m_pFlagTarget;
-    void InvokeVirtualMethod_00dcc660(int a);
+    void ForwardToFlagTarget(int a);
 };
-struct FUN_00dcc670_Manager
+struct hkIstream_Manager
 {
-    virtual void FUN_00dcc670_v0();
-    virtual void FUN_00dcc670_v1();
-    virtual void FUN_00dcc670_v2();
-    virtual int FUN_00dcc670_v3(int* value);
+    virtual void hkIstream_Construct_v0();
+    virtual void hkIstream_Construct_v1();
+    virtual void hkIstream_Construct_v2();
+    virtual int hkIstream_Construct_v3(int* value);
 };
-struct FUN_00dcc670_Class
+struct hkIstream_Class
 {
     void* unk00;
     unsigned short unk04;
@@ -255,25 +255,25 @@ struct FUN_00dcc670_Class
 
     int* __thiscall hkIstream_ctor(int* fname);
 };
-extern int DAT_010d7540;
-extern FUN_00dcc670_Manager* DAT_01268364;
+extern int hkIstream_vtable;
+extern hkIstream_Manager* g_pkFileSystemCD1;
 extern int hkpNamedMeshMaterialClass; // src: XBOX_RETAIL_PDB 0x01269bb4 (old: g_01269bb4/g_unk01269bb4)
-int* __cdecl Object_GetGlobalObjectAddress_00dccb00();
-extern int DAT_01269be4;
-int* __cdecl Runtime_GetDAT01269be4Address();
-struct FUN_00dced30_cls
+int* __cdecl GetNamedMeshMaterialClass();
+extern int hkpMeshMaterialClass;
+int* __cdecl Runtime_GethkpMeshMaterialClassAddress();
+struct cleanupLoadedObjecthkpBreakableConstraintData_Class
 {
     virtual void m_v00(int arg);
 };
-void __cdecl Object_ForwardCall_00dced30(FUN_00dced30_cls* pObject);
+void __cdecl cleanupLoadedObjecthkpBreakableConstraintData(cleanupLoadedObjecthkpBreakableConstraintData_Class* pObject);
 extern int hkpBreakableConstraintDataClass; // src: XBOX_RETAIL_PDB 0x01269c44 (old: DAT_01269c44/g_01269c44)
-int __cdecl Object_ComputeValue_00dced40();
-struct FUN_00d4dfc0_class
+int __cdecl GetBreakableConstraintDataClass();
+struct ConstructBreakableConstraintOnLoad_Class
 {
-    void __thiscall FUN_00d4dfc0(unsigned int value);
+    void __thiscall ConstructBreakableConstraintOnLoad(unsigned int value);
 };
-void __cdecl Runtime_ProcessState_00dced50(FUN_00d4dfc0_class* object, unsigned int value);
-struct S_00dd4bb0_Class
+void __cdecl finishLoadedObjecthkpBreakableConstraintData(ConstructBreakableConstraintOnLoad_Class* object, unsigned int value);
+struct GetPackedValue_Class
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -282,10 +282,10 @@ struct S_00dd4bb0_Class
     unsigned char unk04;
     unsigned int GetPackedValue();
 };
-extern float DAT_0101e2bc;
-extern float DAT_010181bc;
-extern float DAT_0101df44;
-struct FUN_00dd50f0_cls
+extern float kFloat_0p1_0101e2bc;
+extern float kFloat_0p05_010181bc;
+extern float kFloat_0p2_0101df44;
+struct hkpMoppSplitter_hkpMoppSplitParams_hkpMoppSplitParams_Class
 {
     float m_00;
     int m_04;
@@ -293,13 +293,13 @@ struct FUN_00dd50f0_cls
     int m_0c;
     int m_10;
     unsigned char m_14;
-    FUN_00dd50f0_cls* hkpMoppSplitter_hkpMoppSplitParams_hkpMoppSplitParams(int mode);
+    hkpMoppSplitter_hkpMoppSplitParams_hkpMoppSplitParams_Class* hkpMoppSplitter_hkpMoppSplitParams_hkpMoppSplitParams(int mode);
 };
-// FUN_00dd5150: initialises six float members of the object: five of them to
-// 1.0 and the last one to the global float constant DAT_01016248; returns the
+// hkpMoppCostFunction_hkpMoppSplitCostParams_hkpMoppSplitCostParams: initialises six float members of the object: five of them to
+// 1.0 and the last one to the global float constant kFloat_0p5_01016248; returns the
 // object pointer.
-extern float DAT_01016248;
-struct FUN_00dd5150_cls
+extern float kFloat_0p5_01016248;
+struct hkpMoppCostFunction_hkpMoppSplitCostParams_hkpMoppSplitCostParams_Class
 {
     float m_f00;
     float m_f04;
@@ -309,31 +309,31 @@ struct FUN_00dd5150_cls
     float m_f14;
     void* hkpMoppCostFunction_hkpMoppSplitCostParams_hkpMoppSplitCostParams(int arg);
 };
-extern void* DAT_010d7ba8;
-struct FUN_00dd5150_component
+extern void* hkpMoppCostFunction_vtable;
+struct hkpMoppCostFunction_hkpMoppSplitCostParams_hkpMoppSplitCostParams_component
 {
     void hkpMoppCostFunction_hkpMoppSplitCostParams_hkpMoppSplitCostParams(int value);
 };
-struct FUN_00dd51a0
+struct ConstructMoppCostFunction_Class
 {
     void** vftable;
     short unk04;
     short enabled06;
-    FUN_00dd5150_component component08;
+    hkpMoppCostFunction_hkpMoppSplitCostParams_hkpMoppSplitCostParams_component component08;
 
-    FUN_00dd51a0(const int* data);
+    ConstructMoppCostFunction_Class(const int* data);
     void CopySixInts(const int* data);
 };
 unsigned char* __cdecl LessThan(unsigned char* output, const unsigned int* left, const unsigned int* right);
 unsigned char* __cdecl CompareLessThan(unsigned char* outValue, unsigned int left, unsigned int right);
-// Constructor for the object handled by FUN_00dd7110.
+// Constructor for the object handled by Init.
 //
 // The class holds a run of scalar members; every one of them is zeroed by the
 // constructor except m_iUninitialised08, which is left for the caller to fill
 // in later.  The ten members cleared through the initialiser list are stored
 // first (in declaration order), the two cleared in the constructor body are
 // stored afterwards.
-struct FUN_00dd7110_cls
+struct Init_Class
 {
     int m_i00;
     int m_i04;
@@ -348,18 +348,18 @@ struct FUN_00dd7110_cls
     int m_i28;
     int m_i2c;
     int m_i30;
-    FUN_00dd7110_cls();
+    Init_Class();
 };
-struct FUN_00dd8bc0_Node
+struct GetUsedMemory_Node
 {
     int m_00;
-    FUN_00dd8bc0_Node* m_next;
+    GetUsedMemory_Node* m_next;
     int m_08;
     int m_0c;
     unsigned char* m_pRayStart;
     unsigned char* m_kRayEnd;
 };
-struct FUN_00dd8bc0_cls
+struct GetUsedMemory_Class
 {
     int unk00;
     int unk04;
@@ -402,24 +402,24 @@ struct FUN_00dd8bc0_cls
     int unk98;
     int unk9C;
     int unkA0;
-    FUN_00dd8bc0_Node m_kNode;
+    GetUsedMemory_Node m_kNode;
     void _makeTopValid();
     unsigned int GetUsedMemory();
 };
-struct S_00dd8cf0_Ret
+struct AllMatch_Ret
 {
     bool v;
-    S_00dd8cf0_Ret()
+    AllMatch_Ret()
     {}
 };
-struct S_00dd8cf0
+struct AllMatch_Class
 {
     bool __thiscall IsValidChunk(int v);
-    S_00dd8cf0_Ret __thiscall AllMatch(const int* arr, int n);
+    AllMatch_Ret __thiscall AllMatch(const int* arr, int n);
 };
-extern int DAT_010d7c34;
+extern int hkLargeBlockAllocator_vtable;
 // Object built by Construct: it installs its own vtable, clears a couple
-// of members and then hands the object over to FUN_00dd7f10 for a full reset.
+// of members and then hands the object over to InitializeFreeLists for a full reset.
 struct SpawnedObject
 {
     int* m_vptr;
@@ -471,11 +471,11 @@ struct SpawnedObject
     int m_b8;
     int m_bc;
     int m_c0;
-    void _init_00dd7f10();
+    void InitializeFreeLists();
     SpawnedObject* Construct(int value);
 };
 // src: HAVOK_LIB 0x00dd7f10
-void SpawnedObject::_init_00dd7f10()
+void SpawnedObject::InitializeFreeLists()
 {
     m_c0 = 0;
     m_bc = 0;
@@ -520,7 +520,7 @@ void SpawnedObject::_init_00dd7f10()
     m_a8 = (int*)&m_a4;
     m_a4 = (int*)&m_a4;
 }
-struct FUN_00ddfbb0_cls
+struct resetX_Class
 {
     int unk00;
     int unk04;
@@ -529,8 +529,8 @@ struct FUN_00ddfbb0_cls
     int m_10;
     void ClearField10();
 };
-void __cdecl FUN_00c90510();
-struct FUN_00dcc130_Class
+void __cdecl hkReferencedObject_addReference();
+struct hkIstream_hkIstream_Class_00dcc130
 {
     int* m_vtbl;
     unsigned short unk04;
@@ -538,12 +538,12 @@ struct FUN_00dcc130_Class
     int unk08;
     int* __thiscall hkIstream_hkIstream(int* value);
 };
-struct S_00dcc740_Cls
+struct ReadSignedShort_Class
 {
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
-    S_00dcc740_Cls* __thiscall ReadSignedShort(unsigned short* out);
+    ReadSignedShort_Class* __thiscall ReadSignedShort(unsigned short* out);
 };
 struct IniTokenStream
 {
@@ -557,8 +557,8 @@ static __declspec(noinline) unsigned short readInteger64(IniTokenStream* stream,
     ReadIniLine();
     return (unsigned short)(int)(stream != 0);
 }
-extern void(__stdcall* DAT_00fdf05c)(int*);
-extern void(__stdcall* DAT_00fdf100)(int*);
+extern void(__stdcall* g_pEnterCriticalSection)(int*);
+extern void(__stdcall* __imp__LeaveCriticalSection_00fdf100)(int*);
 struct Lock_dd9
 {
     int unk;
@@ -572,66 +572,66 @@ struct Lock_dd9
     int InvokeRecord(int tag, int contexts);
     int hkProcessFactory_createProcess(int iKey, int contexts);
 };
-extern int DAT_010d7db8;
+extern int hkDisplaySerializeOStream_vtable;
 struct Bool1
 {
     char v;
     Bool1(char x) : v(x)
     {}
 };
-struct Base_00d60b40
+struct ConstructArrayStreamOwner_Base
 {
     void* vft;
-    void __thiscall FUN_00d60b40(int a, Bool1 b);
+    void __thiscall ConstructArrayStreamOwner_Class(int a, Bool1 b);
 };
-struct FUN_00dda690 : Base_00d60b40
+struct ConstructDisplaySerializeOStream_Class : ConstructArrayStreamOwner_Base
 {
-    FUN_00dda690(int a);
+    ConstructDisplaySerializeOStream_Class(int a);
 };
-struct S_00dcc240_Reader
+struct readInteger64_Reader
 {
     int unk00;
     int unk04;
     unsigned short unk08;
 };
-struct S_00dcc790_Class
+struct ReadSignedValue_Class
 {
     unsigned int m_00;
     unsigned int m_04;
-    S_00dcc240_Reader* m_08;
+    readInteger64_Reader* m_08;
 
-    S_00dcc790_Class* __thiscall ReadSignedValue(unsigned short* result);
+    ReadSignedValue_Class* __thiscall ReadSignedValue(unsigned short* result);
 };
 extern "C" void __cdecl SkipWhitespace(void);
 // src: HAVOK_LIB 0x00dcc240
-static __declspec(noinline) __int64 readInteger64(unsigned char* ok, S_00dcc240_Reader* reader)
+static __declspec(noinline) __int64 readInteger64(unsigned char* ok, readInteger64_Reader* reader)
 {
     *ok = 0;
     SkipWhitespace();
     return reader->unk08;
 }
 typedef __int64 FNVInt64;
-struct S_00dcc8a0_Reader
+struct ParseSignedInt_Reader
 {
     virtual int read(int count);
     virtual int charAt(int pos);
 };
-struct S_00dcc8a0_Handle
+struct ParseSignedInt_Handle
 {
-    S_00dcc8a0_Reader* reader;
+    ParseSignedInt_Reader* reader;
 };
-struct FUN_00dcc8a0_Class
+struct ParseSignedInt_Class
 {
     int unk00;
     int unk04;
-    S_00dcc8a0_Handle unk08;
+    ParseSignedInt_Handle unk08;
 
-    FUN_00dcc8a0_Class* __thiscall ParseSignedInt(FNVInt64* out);
+    ParseSignedInt_Class* __thiscall ParseSignedInt(FNVInt64* out);
 };
-static __declspec(noinline) FNVInt64 S_00dcc8a0_ParseInt(S_00dcc8a0_Handle h, unsigned char* neg)
+static __declspec(noinline) FNVInt64 ParseSignedInt_ParseInt(ParseSignedInt_Handle h, unsigned char* neg)
 {
     *neg = 0;
-    S_00dcc8a0_Reader* reader = h.reader;
+    ParseSignedInt_Reader* reader = h.reader;
     int count = reader->charAt(0);
     if (count < 3)
         return 0;
@@ -669,11 +669,11 @@ class hkOwnerDCB1
 
     hkRefDCB1 GetEntryRef(int iIndex) const;
 };
-struct S_00dcc600_Inner
+struct hkStreamReader_Inner
 {
     int __thiscall ReadChar();
 };
-static __declspec(noinline) int S_00dcc600_Reset(S_00dcc600_Inner* stream)
+static __declspec(noinline) int ReadUntilValue_Reset(hkStreamReader_Inner* stream)
 {
     int count = 0;
     int c = stream->ReadChar();
@@ -686,17 +686,17 @@ static __declspec(noinline) int S_00dcc600_Reset(S_00dcc600_Inner* stream)
 
     return count;
 }
-struct S_00dcc600_Class
+struct ReadUntilValue_Class
 {
     int m_00;
     int m_04;
-    S_00dcc600_Inner* m_08;
+    hkStreamReader_Inner* m_08;
 
     int __thiscall ReadUntilValue(unsigned char* buffer, int length, signed char value);
 };
 void __cdecl nullsub_121();
 void __cdecl nullsub_122();
-void __cdecl Object_DoNothing_00dd4b00();
+void __cdecl EmptyStub_7();
 struct Bool388
 {
     unsigned char value;
@@ -719,7 +719,7 @@ struct Allocator388
     Block388* lower;
     Bool388 ValidateBlock(Block388* block);
 };
-static void Runtime_UpdateState_00dd8fd0(unsigned char* a, unsigned char* b);
+static void SwapBytes(unsigned char* a, unsigned char* b);
 extern "C" unsigned char* GetPtr();
 void Caller(unsigned char* a);
 namespace hkRouterDDFB {
@@ -748,7 +748,7 @@ class hkOwnerDDFB
 
     void AddPairIfKeyAbsent(void* object, void* key);
 };
-struct S_00dcb0b0_Target
+struct ForwardToMemberSlot6_Target
 {
     virtual void v0();
     virtual void v1();
@@ -758,12 +758,12 @@ struct S_00dcb0b0_Target
     virtual void v5();
     virtual void v6();
 };
-struct S_00dcb0b0_Class
+struct ForwardToMemberSlot6_Class
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00dcb0b0_Target* unk0C;
+    ForwardToMemberSlot6_Target* unk0C;
 
     void __thiscall CallTargetV6();
 };
@@ -788,66 +788,66 @@ float stub_caller(void)
 {
     return readFloat(stub_val());
 }
-class FUN_00dcc5c0_cls
+class GetFloatValue_Class
 {
   public:
     int unk00;
     int unk04;
     int m_08;
 
-    FUN_00dcc5c0_cls* __thiscall GetFloatValue(float* out);
+    GetFloatValue_Class* __thiscall GetFloatValue(float* out);
 };
-// ReadSignedInt: thiscall member returning this; parses an int through FUN_00dcc240
+// ReadSignedInt: thiscall member returning this; parses an int through readInteger64
 // (per-TU private convention: stream on the stack, sign-flag address in EAX),
 // negates it when the flag byte is set, and stores it through the int* argument.
-struct S_00dcc7e0_Stream
+struct ReadSignedInt_Stream
 {
     void* m_vt;
 };
 extern "C" void ReadIniLine(void);
 // src: HAVOK_LIB 0x00dcc240
-static __declspec(noinline) int readInteger64(S_00dcc7e0_Stream* stream, unsigned char* negative)
+static __declspec(noinline) int readInteger64(ReadSignedInt_Stream* stream, unsigned char* negative)
 {
     *negative = 0;
     ReadIniLine();
     return (int)(stream != 0);
 }
-struct FUN_00dcc7e0_Class
+struct ReadSignedInt_Class
 {
     unsigned int m_00;
     unsigned int m_04;
     unsigned int m_08;
 
-    FUN_00dcc7e0_Class* __thiscall ReadSignedInt(int* out);
+    ReadSignedInt_Class* __thiscall ReadSignedInt(int* out);
 };
 typedef __int64 FNVInt64;
-struct S_dcc860_Reader
+struct ReadInt64_Reader
 {
     virtual int read(int count);
     virtual int charAt(int pos);
 };
-struct S_dcc860_Handle
+struct ReadInt64_Handle
 {
-    S_dcc860_Reader* reader;
+    ReadInt64_Reader* reader;
 };
-struct FUN_00dcc860_Class
+struct ReadInt64_Class
 {
     int unk00;
     int unk04;
-    S_dcc860_Handle unk08;
+    ReadInt64_Handle unk08;
 
-    FUN_00dcc860_Class* __thiscall ReadInt64(FNVInt64* out);
+    ReadInt64_Class* __thiscall ReadInt64(FNVInt64* out);
 };
-static __declspec(noinline) FNVInt64 S_dcc860_ParseInt(S_dcc860_Handle h, unsigned char* neg)
+static __declspec(noinline) FNVInt64 ReadInt64_ParseInt(ReadInt64_Handle h, unsigned char* neg)
 {
     *neg = 0;
-    S_dcc860_Reader* reader = h.reader;
+    ReadInt64_Reader* reader = h.reader;
     int count = reader->charAt(0);
     if (count < 3)
         return 0;
     return (FNVInt64)reader->read(count);
 }
-struct S00dcd1b0_Pool
+struct hkpMeshShape_Pool
 {
     virtual void v00();
     virtual void v01();
@@ -855,7 +855,7 @@ struct S00dcd1b0_Pool
     virtual void v03();
     virtual void ReturnMemory(void* p, int size);
 };
-struct S00dcd1b0_Obj
+struct hkpMeshShape
 {
     int unk00;
     int unk04;
@@ -877,7 +877,7 @@ struct S00dcd1b0_Obj
     unsigned char m_4c;
     void hkpMeshShape_initWeldingInfo(int weldingType);
 };
-struct S00dcd270_Rec
+struct hkpMeshShape_Rec
 {
     int unk00;
     int unk04;
@@ -896,15 +896,15 @@ struct S00dcd270_Rec
     int unk30;
     int unk34;
 };
-struct S00dcd270_Arr
+struct hkpMeshShape_Arr
 {
-    S00dcd270_Rec* m_data;
+    hkpMeshShape_Rec* m_data;
     int m_iElementCount;
     int m_cap;
 };
-extern "C" void __cdecl ResizeAudioStream(void*, S00dcd270_Arr*, int);
-extern char DAT_01267e30;
-struct S00dcd270_cls
+extern "C" void __cdecl ResizeAudioStream(void*, hkpMeshShape_Arr*, int);
+extern char g_vZero_01267e30;
+struct hkpMeshShape_View
 {
     int unk00;
     int unk04;
@@ -919,25 +919,25 @@ struct S00dcd270_cls
     int unk28;
     int unk2c;
     int unk30;
-    S00dcd270_Arr arr;
-    S00dcd270_Rec* AddRecord(const S00dcd270_Rec* part);
+    hkpMeshShape_Arr arr;
+    hkpMeshShape_Rec* AddRecord(const hkpMeshShape_Rec* part);
 };
 
-struct S_00dcc820_Class
+struct ReadSignedInteger_Class
 {
     unsigned int m_00;
     unsigned int m_04;
-    S_00dcc240_Reader* m_08;
+    readInteger64_Reader* m_08;
 
-    S_00dcc820_Class* __thiscall ProcessAndReturnValue_00dcc820(int* result);
+    ReadSignedInteger_Class* __thiscall ReadSignedInteger(int* result);
 };
 extern "C" void __cdecl SkipWhitespace(void);
 // @fnv 0x00dcc820
-// src: GUESS 0x00dcc820 (confidence: low)
+// src: GUESS 0x00dcc820 (confidence: medium)
 // pdb: hkIstream::operator>> | hkIStream.obj | retail, object-file run extension, low
 // pdb params: b
 // pdb locals: buf
-S_00dcc820_Class* __thiscall S_00dcc820_Class::ProcessAndReturnValue_00dcc820(int* result)
+ReadSignedInteger_Class* __thiscall ReadSignedInteger_Class::ReadSignedInteger(int* result)
 {
     unsigned char ok;
     int value = readInteger64(&ok, m_08);

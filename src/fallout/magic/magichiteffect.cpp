@@ -19,6 +19,7 @@ void __fastcall ResetMagicHitEffectTarget(MagicHitEffect* apEffect)
 }
 // Constructs a MagicHitEffect: stores the target and effect, derives the cell from the target, and initialises the float and bool members.
 // @fnv 0x0081b700
+// src: XBOX_RETAIL_PDB 0x0081b700
 // pdb: MagicHitEffect::MagicHitEffect | MagicHitEffect.obj | retail, call graph (shared callers), high
 MagicHitEffect::MagicHitEffect(TESObjectREFR* apTarget, ActiveEffect* apEffect) : BSTempEffect(0, 0.0f)
 {
@@ -39,6 +40,7 @@ struct ActiveEffectHitEffectAccess : ActiveEffect
 };
 
 // @fnv 0x0081b830
+// src: XBOX_DEBUG_PDB 0x0081b830
 // pdb: ActiveEffect::RemoveHitEffect | MagicHitEffect.obj | debug, call graph, medium
 // pdb params: apHitEffect
 void ActiveEffectHitEffectAccess::RemoveHitEffect(BSTempEffect* apHitEffect)
@@ -49,7 +51,7 @@ void ActiveEffectHitEffectAccess::RemoveHitEffect(BSTempEffect* apHitEffect)
     }
 }
 
-struct FUN_0081b6c0_shell;
+struct retn4_Class;
 
 // @fnv 0x0081b6c0
 // src: COMMUNITY 0x0081b6c0
@@ -58,61 +60,63 @@ int __fastcall retn4(int)
     return 4;
 }
 
-extern const char* const g_011dc724_arg1;
+extern const char* const MagicModelHitEffect_ms_RTTI_base;
 
-struct FUN_0081b6b0_s
+struct GetArg1Ptr_Class
 {
     const char* const* GetArg1Ptr() const;
 };
 
 // @fnv 0x0081b6b0
-const char* const* FUN_0081b6b0_s::GetArg1Ptr() const
+const char* const* GetArg1Ptr_Class::GetArg1Ptr() const
 {
-    return &g_011dc724_arg1;
+    return &MagicModelHitEffect_ms_RTTI_base;
 }
 
-struct FUN_0081b6d0_s
+struct ScalarDeletingDestructor_Class
 {
-    void FUN_0081b7b0();
-    static void __Dummy_00b6fef0(void* p, unsigned int size);
-    void* FUN_0081b6d0(unsigned int flags);
+    void MagicHitEffect_View();
+    static void BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* p, unsigned int size);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x0081b6d0
+// src: EXE 0x0081b6d0
 // pdb: MagicHitEffect::`scalar deleting destructor' | MagicHitEffect.obj | debug, object-file run extension, low
-void* FUN_0081b6d0_s::FUN_0081b6d0(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_0081b7b0();
+    MagicHitEffect_View();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0x28);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x28);
     return this;
 }
 
-namespace fnv_0081b7b0 {
-struct FUN_0081b7b0 : BSTempEffect
+namespace fnv_MagicHitEffect {
+struct MagicHitEffect_View : BSTempEffect
 {
     ActiveEffect* pEffect;
     TESObjectREFR* pTarget;
-    virtual ~FUN_0081b7b0();
+    virtual ~MagicHitEffect_View();
 };
 
 // Clears pTarget, notifies pEffect via ForwardArgToSubobject if set, then clears pEffect.
 // @fnv 0x0081b7b0
+// src: XBOX_DEBUG_PDB 0x0081b7b0
 // pdb: MagicHitEffect::~MagicHitEffect | MagicHitEffect.obj | debug, call graph, high
-FUN_0081b7b0::~FUN_0081b7b0()
+MagicHitEffect_View::~MagicHitEffect_View()
 {
     pTarget = 0;
     if (pEffect)
         static_cast<ActiveEffectHitEffectAccess*>(pEffect)->RemoveHitEffect(this);
     pEffect = 0;
 }
-}  // namespace fnv_0081b7b0
+}  // namespace fnv_MagicHitEffect
 
 
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-struct FUN_0081bd30_s
+struct GetSaveSize_Class
 {
     unsigned short GetSaveSize(ActiveEffect* apEffect, TESObjectREFR* apTarget);
 };
@@ -121,22 +125,22 @@ struct FUN_0081bd30_s
 // @fnv 0x0081bd30
 // pdb: MagicHitEffect::~MagicHitEffect | MagicHitEffect.obj | retail, object-file run extension, low
 // pdb note: debug build links it to MagicHitEffect::GetSaveSize
-unsigned short FUN_0081bd30_s::GetSaveSize(ActiveEffect* apEffect, TESObjectREFR* apTarget)
+unsigned short GetSaveSize_Class::GetSaveSize(ActiveEffect* apEffect, TESObjectREFR* apTarget)
 {
     unsigned short isize = 0;
     isize += 4;
     isize += 1;
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x72)
+    if (g_TESSaveLoadGame->Version() >= 0x72)
         isize += 4;
     return isize;
 }
 
-namespace fnv_0081bd80 {
+namespace fnv_MagicHitEffect_SaveGame {
 
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-struct FUN_0081bd80_s
+struct MagicHitEffect_SaveGame_Class
 {
     void MagicHitEffect_SaveGame(ActiveEffect* apEffect, TESObjectREFR* apTarget);
 };
@@ -145,17 +149,17 @@ struct FUN_0081bd80_s
 // src: COMMUNITY 0x0081bd80
 // pdb: MagicHitEffect::`scalar deleting destructor' | MagicHitEffect.obj | retail, object-file run extension, low
 // pdb note: debug build links it to MagicHitEffect::SaveGame
-void FUN_0081bd80_s::MagicHitEffect_SaveGame(ActiveEffect* apEffect, TESObjectREFR* apTarget)
+void MagicHitEffect_SaveGame_Class::MagicHitEffect_SaveGame(ActiveEffect* apEffect, TESObjectREFR* apTarget)
 {
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD((char*)this + 0x20, 4);
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD((char*)this + 0x24, 1);
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x72)
+    if (g_TESSaveLoadGame->Version() >= 0x72)
         g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD((char*)this + 8, 4);
 }
-}  // namespace fnv_0081bd80
+}  // namespace fnv_MagicHitEffect_SaveGame
 
 
-struct FUN_0081be50_s
+struct SetTargetCell_Class
 {
     void SetTargetCell(ActiveEffect* apEffect, TESObjectREFR* apTarget);
 };
@@ -164,19 +168,19 @@ struct FUN_0081be50_s
 // @fnv 0x0081be50
 // pdb: MagicHitEffect::InitLoadGame | MagicHitEffect.obj | debug, object-file run extension, low
 // pdb params: apEffect, apTarget
-void FUN_0081be50_s::SetTargetCell(ActiveEffect* apEffect, TESObjectREFR* apTarget)
+void SetTargetCell_Class::SetTargetCell(ActiveEffect* apEffect, TESObjectREFR* apTarget)
 {
     if (apTarget)
         *(TESObjectCELL**)((char*)this + 0xc) = apTarget->GetTarget();
 }
 
 
-struct FUN_00682a30_base
+struct SaveGame_base
 {
-    void FUN_00682a30(BGSSaveFormBuffer* apBuffer);
+    void SaveGame_00682a30(BGSSaveFormBuffer* apBuffer);
 };
 
-struct FUN_0081be80_s : FUN_00682a30_base
+struct MagicHitEffect_SaveGameBGS_Class : SaveGame_base
 {
     void MagicHitEffect_SaveGameBGS(BGSSaveFormBuffer* apSaveGameBuffer);
 };
@@ -186,20 +190,20 @@ struct FUN_0081be80_s : FUN_00682a30_base
 // src: COMMUNITY 0x0081be80
 // pdb: MagicHitEffect::SaveGame | MagicHitEffect.obj | debug, object-file run extension, low
 // pdb params: apSaveGameBuffer
-void FUN_0081be80_s::MagicHitEffect_SaveGameBGS(BGSSaveFormBuffer* apSaveGameBuffer)
+void MagicHitEffect_SaveGameBGS_Class::MagicHitEffect_SaveGameBGS(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    FUN_00682a30(apSaveGameBuffer);
+    SaveGame_00682a30(apSaveGameBuffer);
     apSaveGameBuffer->SaveData((char*)this + 0x20, 4, 0);
     apSaveGameBuffer->SaveData((char*)this + 0x24, 1, 0);
     apSaveGameBuffer->SerializeFormData(*(TESObjectREFR**)((char*)this + 0x1c), 0);
 }
 
-struct FUN_00682a80_shell
+struct LoadGame_Class
 {
-    void FUN_00682a80(BGSLoadFormBuffer* apBuffer);
+    void LoadGame(BGSLoadFormBuffer* apBuffer);
 };
 
-struct FUN_0081bed0_s : FUN_00682a80_shell
+struct LoadFormData_Class : LoadGame_Class
 {
     void LoadFormData(BGSLoadFormBuffer* apLoadGameBuffer);
 };
@@ -207,19 +211,19 @@ struct FUN_0081bed0_s : FUN_00682a80_shell
 // @fnv 0x0081bed0
 // pdb: MagicHitEffect::LoadGame | MagicHitEffect.obj | debug, object-file run extension, low
 // pdb params: apLoadGameBuffer
-void FUN_0081bed0_s::LoadFormData(BGSLoadFormBuffer* apLoadGameBuffer)
+void LoadFormData_Class::LoadFormData(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_00682a80(apLoadGameBuffer);
+    LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->ReadTypedData((char*)this + 0x20, 4u);
     apLoadGameBuffer->ReadTypedData((char*)this + 0x24, 1u);
     apLoadGameBuffer->ReadFormIdentifier((char*)this + 0x1c);
 }
 
-namespace fnv_0081bde0 {
+namespace fnv_SaveLoad {
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-struct FUN_0081bde0_shell
+struct SaveLoad_Class
 {
     char pad[0x18];
     ActiveEffect* pEffect;
@@ -235,20 +239,20 @@ struct FUN_0081bde0_shell
 // @fnv 0x0081bde0
 // pdb: MagicHitEffect::LoadGame | MagicHitEffect.obj | debug, object-file run extension, low
 // pdb params: apEffect, apTarget
-void __thiscall FUN_0081bde0_shell::SaveLoad(ActiveEffect* apActiveEffect, TESObjectREFR* apTarget)
+void __thiscall SaveLoad_Class::SaveLoad(ActiveEffect* apActiveEffect, TESObjectREFR* apTarget)
 {
     g_TESSaveLoadGame->ReadTypedData(reinterpret_cast<char*>(this) + 0x20, 4);
     g_TESSaveLoadGame->ReadTypedData(reinterpret_cast<char*>(this) + 0x24, 1);
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x72)
+    if (g_TESSaveLoadGame->Version() >= 0x72)
     {
         g_TESSaveLoadGame->ReadTypedData(reinterpret_cast<char*>(this) + 8, 4);
     }
     this->pEffect = apActiveEffect;
     this->pTarget = apTarget;
 }
-}  // namespace fnv_0081bde0
+}  // namespace fnv_SaveLoad
 
-struct FUN_0081b860_vt
+struct MagicHitEffect_vt
 {
     virtual void vf00();
     virtual void vf01();
@@ -369,24 +373,25 @@ struct FUN_0081b860_vt
     virtual int vf116();
 };
 
-struct FUN_00440d80_shell
+struct IsDeleted_Class
 {
-    unsigned char FUN_00440d80();
+    unsigned char IsDeleted_00440d80_2();
 };
 
-struct FUN_0081b860_cls : MagicHitEffect
+struct Update_Class : MagicHitEffect
 {
     bool UpdateMagicHitEffect(float afTimeDelta);
 };
 
 // @fnv 0x0081b860
+// src: XBOX_RETAIL_PDB 0x0081b860
 // pdb: MagicHitEffect::Update | MagicHitEffect.obj | retail, call graph (shared callers), high
 // pdb params: afTimeDelta
-bool FUN_0081b860_cls::UpdateMagicHitEffect(float afTimeDelta)
+bool Update_Class::UpdateMagicHitEffect(float afTimeDelta)
 {
     m_fFirstFloatValue += afTimeDelta;
-    if (pTarget == 0 || reinterpret_cast<FUN_0081b860_vt*>(pTarget)->vf116() == 0 ||
-        reinterpret_cast<FUN_00440d80_shell*>(pTarget)->FUN_00440d80() != 0)
+    if (pTarget == 0 || reinterpret_cast<MagicHitEffect_vt*>(pTarget)->vf116() == 0 ||
+        reinterpret_cast<IsDeleted_Class*>(pTarget)->IsDeleted_00440d80_2() != 0)
     {
         return false;
     }
@@ -461,37 +466,37 @@ struct VObj
 
 struct Node
 {
-    void* FUN_008d6f30();
+    void* GetParentCell_008d6f30_2();
     Node* NiAVObject_GetParent();
-    Node* Get3D_00545cb0();
-    VObj* FUN_005497a0();
+    Node* TESObjectCELL_Get3D();
+    VObj* TESObjectCELL_DynamicNode();
 };
 
-struct FUN_0081bc70_s
+struct ShadowSceneNode
 {
-    Node* FUN_00441110();
-    Node* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    void FUN_0041fd00(void* apNode);
+    Node* GetMinLevel_00441110();
+    Node* GetFormID_0084e3a0_2();
+    void QFrozenCamera(void* apNode);
     void MagicHitEffect_UpdateParentCell(Node* apRoot);
 };
 
 // @fnv 0x0081bc70
-// src: COMMUNITY 0x0081bc70
+// src: XBOX_RETAIL_PDB 0x0081bc70
 // pdb: MagicHitEffect::UpdateParentCell | MagicHitEffect.obj | retail, upstream name already matches, high
 // pdb params: apRoot
 // pdb locals: pparentnode
-void FUN_0081bc70_s::MagicHitEffect_UpdateParentCell(Node* apRoot)
+void ShadowSceneNode::MagicHitEffect_UpdateParentCell(Node* apRoot)
 {
-    if (FUN_00441110())
+    if (GetMinLevel_00441110())
     {
-        FUN_0041fd00(FUN_00441110()->FUN_008d6f30());
+        QFrozenCamera(GetMinLevel_00441110()->GetParentCell_008d6f30_2());
         if (apRoot)
         {
-            if (GetHavokWorldObjectCountInSceneGraph_0084e3a0() && GetHavokWorldObjectCountInSceneGraph_0084e3a0()->Get3D_00545cb0())
+            if (GetFormID_0084e3a0_2() && GetFormID_0084e3a0_2()->TESObjectCELL_Get3D())
             {
-                if (!apRoot->NiAVObject_GetParent() || GetHavokWorldObjectCountInSceneGraph_0084e3a0()->Get3D_00545cb0() != apRoot->NiAVObject_GetParent()->NiAVObject_GetParent())
+                if (!apRoot->NiAVObject_GetParent() || GetFormID_0084e3a0_2()->TESObjectCELL_Get3D() != apRoot->NiAVObject_GetParent()->NiAVObject_GetParent())
                 {
-                    VObj* m = GetHavokWorldObjectCountInSceneGraph_0084e3a0()->FUN_005497a0();
+                    VObj* m = GetFormID_0084e3a0_2()->TESObjectCELL_DynamicNode();
                     m->v55(apRoot, 1);
                 }
             }
@@ -542,7 +547,7 @@ class CasterX
   public:
     virtual void v00();
     virtual TESObjectREFR* V04(ActiveEffect* pEffect);
-    Actor* FUN_00822b40();
+    Actor* GetOwnerActor_00822b40();
 };
 unsigned char Main_GetSceneIsComplex();
 class EffBase
@@ -555,37 +560,47 @@ class EffBase
         v0A8(), v0AC(), v0B0(), v0B4(), v0B8(), v0BC(), v0C0();
     virtual bool VC4();
 };
-struct FUN_00aa13e0
+struct Object_DispatchCommandFour_Class
 {
     void* operator new(unsigned int);
 };
-class FUN_0081c630 : public EffBase, public FUN_00aa13e0
+class ConstructMagicModelHitEffect_Class : public EffBase, public Object_DispatchCommandFour_Class
 {
   public:
-    FUN_0081c630(TESObjectREFR* pRef);
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
+
+  private:
+  public:
+    ConstructMagicModelHitEffect_Class(TESObjectREFR* pRef);
     unsigned int unk[14];
 };
-class FUN_0081f350 : public EffBase, public FUN_00aa13e0
+class ConstructMagicShaderHitEffect_Class : public EffBase, public Object_DispatchCommandFour_Class
 {
   public:
-    FUN_0081f350(TESObjectREFR* pRef);
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
+
+  private:
+  public:
+    ConstructMagicShaderHitEffect_Class(TESObjectREFR* pRef);
     unsigned int unk[26];
 };
-class FUN_00470440
+class ConstructSimpleListNode_Class
 {
   public:
-    FUN_00470440(EffBase* const& pItem);
-    void FUN_005ae3d0(EffBase* const& pItem);
+    ConstructSimpleListNode_Class(EffBase* const& pItem);
+    void AddHead_005ae3d0(EffBase* const& pItem);
     EffBase* m_pInventoryEntryData;
-    FUN_00470440* m_pNext;
+    ConstructSimpleListNode_Class* m_pNext;
 };
-extern Setting DAT_011df7f8;
+extern Setting bDisableAllGore_011df7f8;
 class MgrX
 {
   public:
     void ProcessLists_AddTempEffect(EffBase* apTempEffect);
 };
-extern MgrX DAT_011e0e80;
+extern MgrX g_processLists_011e0e80_2;
 
 // Creates effect instances for an ActiveEffect, links successful instances, and may return early based on a setting.
 // @fnv 0x0081b8e0
@@ -593,30 +608,30 @@ extern MgrX DAT_011e0e80;
 // pdb: MagicHitEffect::InstantiateHitEffects | MagicHitEffect.obj | debug, call graph (shared callers), high
 // pdb params: apEffect
 // pdb locals: plist, bgoreCheck, peffect, pcharacter, pcreature
-FUN_00470440* __cdecl MagicHitEffect_InstantiateHitEffects(ActiveEffect* apEffect)
+ConstructSimpleListNode_Class* __cdecl MagicHitEffect_InstantiateHitEffects(ActiveEffect* apEffect)
 {
-    if (apEffect->FUN_0059bb30()->FUN_00822b40())
+    if (apEffect->GetThreadID_0059bb30()->GetOwnerActor_00822b40())
     {
-        TESCreature* pCreature = dynamic_cast<TESCreature*>(apEffect->FUN_0059bb30()->FUN_00822b40()->GetActorBase());
-        Character* pCharacter = dynamic_cast<Character*>(apEffect->FUN_0059bb30()->FUN_00822b40());
+        TESCreature* pCreature = dynamic_cast<TESCreature*>(apEffect->GetThreadID_0059bb30()->GetOwnerActor_00822b40()->GetActorBase());
+        Character* pCharacter = dynamic_cast<Character*>(apEffect->GetThreadID_0059bb30()->GetOwnerActor_00822b40());
         if ((!pCreature || !pCreature->IsHumanoidCreature()) && pCharacter)
             pCharacter->IsCharacter();
     }
-    FUN_00470440* c = 0;
+    ConstructSimpleListNode_Class* c = 0;
     EffBase* a = 0;
     if (0)
     {
     }
-    bool bSkip = apEffect->GetEffectSetting()->IsFlagSet(0x1000) && *DAT_011df7f8.Bool();
+    bool bSkip = apEffect->GetEffectSetting()->IsFlagSet(0x1000) && *bDisableAllGore_011df7f8.Bool();
     if (bSkip)
         return c;
     if (!apEffect->HasFlag(4) && !Main_GetSceneIsComplex())
     {
-        a = new FUN_0081c630(reinterpret_cast<CasterX*>(apEffect->FUN_0059bb30())->V04(apEffect));
+        a = new ConstructMagicModelHitEffect_Class(reinterpret_cast<CasterX*>(apEffect->GetThreadID_0059bb30())->V04(apEffect));
         if (a->VC4())
         {
-            DAT_011e0e80.ProcessLists_AddTempEffect(a);
-            c = new FUN_00470440(a);
+            g_processLists_011e0e80_2.ProcessLists_AddTempEffect(a);
+            c = new ConstructSimpleListNode_Class(a);
         }
         else
         {
@@ -625,14 +640,14 @@ FUN_00470440* __cdecl MagicHitEffect_InstantiateHitEffects(ActiveEffect* apEffec
     }
     if (!apEffect->HasFlag(2))
     {
-        a = new FUN_0081f350(reinterpret_cast<CasterX*>(apEffect->FUN_0059bb30())->V04(apEffect));
+        a = new ConstructMagicShaderHitEffect_Class(reinterpret_cast<CasterX*>(apEffect->GetThreadID_0059bb30())->V04(apEffect));
         if (a->VC4())
         {
-            DAT_011e0e80.ProcessLists_AddTempEffect(a);
+            g_processLists_011e0e80_2.ProcessLists_AddTempEffect(a);
             if (c)
-                c->FUN_005ae3d0(a);
+                c->AddHead_005ae3d0(a);
             else
-                c = new FUN_00470440(a);
+                c = new ConstructSimpleListNode_Class(a);
         }
         else
         {

@@ -81,7 +81,7 @@ struct MeshBuilder
 #include <math.h>
 extern "C" void _ReadWriteBarrier();
 
-extern const ::__m128 DAT_010c71e0;
+extern const ::__m128 g_rotationOffset_010c71e0;
 
 namespace cone_vertex_detail {
 static inline float my_abs(float x)
@@ -186,7 +186,7 @@ static __forceinline ::__m128 rot(const Q& quaternion, const Q& vector)
     ::__m128 cross_w = ::_mm_mul_ps(cross, w);
 
     ::__m128 w2 = ::_mm_mul_ps(w, w);
-    ::__m128 w2_c = ::_mm_add_ps(w2, DAT_010c71e0);
+    ::__m128 w2_c = ::_mm_add_ps(w2, g_rotationOffset_010c71e0);
     ::__m128 term1 = ::_mm_mul_ps(w2_c, v);
 
     ::__m128 dot_splat = ::_mm_shuffle_ps(dot, dot, 0);
@@ -201,7 +201,7 @@ __forceinline void Q::SetRotatedDirection(const Q& quaternion, const Q& vector)
     quad = rot(quaternion, vector);
 }
 // @fnv 0x00de54b0
-// src: XBOX_PDB 0x00de54b0
+// src: XBOX_RETAIL_PDB 0x00de54b0
 // pdb: hkDisplayCone::generateConeVertices | hkDisplayCone.obj | retail, upstream name already matches, high
 // pdb params: conePoints
 // pdb locals: rotationFromNormal, rotationAboutAxis, perpVector

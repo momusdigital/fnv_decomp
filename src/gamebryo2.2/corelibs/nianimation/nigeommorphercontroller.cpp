@@ -21,7 +21,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 int NiStricmp(const char*, const char*);
-extern const NiColorA DAT_011a9430;
+extern const NiColorA g_kInvalidColor;
 
 // Keep the original inline operations while using the shared class declarations.
 inline NiMorphData::MorphTarget* NiMorphData::GetTarget(unsigned int uiIndex) const
@@ -169,7 +169,7 @@ bool NiColorInterpolator::IsColorConstant(unsigned short) const
     if (m_spColorData.m_pObject)
         return false;
 
-    return reinterpret_cast<const NiColorA&>(m_kColorValue) == DAT_011a9430 ? false : true;
+    return reinterpret_cast<const NiColorA&>(m_kColorValue) == g_kInvalidColor ? false : true;
 }
 
 struct CloningProcess
@@ -188,7 +188,7 @@ typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
 #endif
 #line 186
 
-extern bool DAT_011f3724;
+extern bool g_bShareMorpherData;
 
 // Copies interpolator pointers and weights from this controller into pkDest, cloning each interpolator and updating reference counts.
 // @fnv 0x00a3ba70
@@ -201,7 +201,7 @@ void NiGeomMorpherController::CopyMemberData(NiGeomMorpherController* pkDest, Cl
         pkDest->SetMorphData(m_spMorphData.m_pObject, pkDest->m_pkTarget != 0);
     }
 
-    if (DAT_011f3724)
+    if (g_bShareMorpherData)
     {
         m_bAlwaysUpdate = true;
         pkDest->m_bAlwaysUpdate = true;
@@ -236,7 +236,7 @@ char* __fastcall GetMorphTargetName(NiGeomMorpherController* self, int, unsigned
 }
 
 // @fnv 0x00a3a8a0
-// src: GAMEBRYO_LIB 0x00a3a8a0
+// src: XBOX_DEBUG_PDB 0x00a3a8a0
 // pdb: NiGeomMorpherController::GetInterpolator | NiGeomMorpherController.obj | debug, upstream name already matches, high
 // pdb params: usIndex
 void* __fastcall NiGeomMorpherController_GetInterpolator(NiGeomMorpherController* self, int unused, unsigned short idx)
@@ -246,7 +246,7 @@ void* __fastcall NiGeomMorpherController_GetInterpolator(NiGeomMorpherController
 
 // Stores pkInterpolator into the morph controller's interpolator slot at usIndex, releasing the old interpolator and incrementing the new one's ref count.
 // @fnv 0x00a3a8b0
-// src: GAMEBRYO_LIB 0x00a3a8b0
+// src: XBOX_DEBUG_PDB 0x00a3a8b0
 // pdb: NiGeomMorpherController::SetInterpolator | NiGeomMorpherController.obj | debug, upstream name already matches, high
 // pdb params: pkInterpolator, usIndex
 void __fastcall NiGeomMorpherController_SetInterpolator(NiGeomMorpherController* self, int, NiInterpolator* pkInterpolator, unsigned short usIndex)
@@ -275,7 +275,7 @@ NiInterpolator* __fastcall CreateMorphWeightInterpolator(NiGeomMorpherController
         fValue = self->m_pkInterpItems[usIndex].m_fWeight;
     NiFloatInterpolator* p = static_cast<NiFloatInterpolator*>(BSFadeNode::operator new(0x18));
     if (p)
-        return static_cast<NiInterpolator*>(p->FUN_00a3c390(fValue));
+        return static_cast<NiInterpolator*>(p->NiFloatInterpolator_Class(fValue));
     return 0;
 }
 
@@ -338,7 +338,7 @@ struct GeomT
 };
 
 // @fnv 0x00a3aba0
-// src: XBOX_PDB 0x00a3aba0
+// src: XBOX_RETAIL_PDB 0x00a3aba0
 // pdb: NiGeomMorpherController::OnPreDisplay | NiGeomMorpherController.obj | retail, upstream name already matches, high
 // pdb locals: pkAGD, pkData, bLocked, pkMorphedVerts, pdest, istride, usVerts, VertexIterator, vsrc
 void __fastcall NiGeomMorpherController_OnPreDisplay(NiGeomMorpherController* self, int)
@@ -361,14 +361,14 @@ unsigned short NiGeomMorpherController::GetTargetCount() const
     return 0;
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     int pad;
 };
-extern GlobalObjectO2_00a7b610 g_011f3738;
+extern ConstructRtti_GlobalObjectO2 g_pcC940ClassName_011f3738;
 struct DynCastHelper
 {
-    DynCastHelper* DynamicCast(const GlobalObjectO2_00a7b610*);
+    DynCastHelper* DynamicCast(const ConstructRtti_GlobalObjectO2*);
 };
 // Reads a float from the morph data array at usIndex and passes it to the interpolator's SetFloatValue after a dynamic cast.
 // @fnv 0x00a3ae50
@@ -385,47 +385,47 @@ void __fastcall SetMorphPose(NiGeomMorpherController* self, int, NiInterpolator*
     if (!pkInterp)
         pkPoseInterp = 0;
     else
-        pkPoseInterp = (NiFloatInterpolator*)((DynCastHelper*)pkInterp)->DynamicCast(&g_011f3738);
+        pkPoseInterp = (NiFloatInterpolator*)((DynCastHelper*)pkInterp)->DynamicCast(&g_pcC940ClassName_011f3738);
     pkPoseInterp->SetFloatValue(fValue);
 }
 
-namespace fnv_00a3afd0 {
-struct GlobalObjectO2_00a7b610
+namespace fnv_NiGeomMorpherController_GetRTTI {
+struct ConstructRtti_GlobalObjectO2
 {
     int x;
 };
-extern GlobalObjectO2_00a7b610 NiGeomMorpherController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3728 (old: DAT_011f3728/g_011f3728)
+extern ConstructRtti_GlobalObjectO2 NiGeomMorpherController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3728 (old: DAT_011f3728/g_011f3728)
 // @fnv 0x00a3afd0
 // src: COMMUNITY 0x00a3afd0
-GlobalObjectO2_00a7b610* __cdecl NiGeomMorpherController_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiGeomMorpherController_GetRTTI()
 {
     return &NiGeomMorpherController_ms_RTTI;
 }
-}  // namespace fnv_00a3afd0
+}  // namespace fnv_NiGeomMorpherController_GetRTTI
 
-struct FUN_00a3afe0_rtti
+struct IsRTTIDerivedFrom_rtti
 {
     const char* name;
-    const FUN_00a3afe0_rtti* base;
+    const IsRTTIDerivedFrom_rtti* base;
 };
-extern FUN_00a3afe0_rtti g_011f4a48_arg1;
-struct FUN_00a3afe0_tgt
+extern IsRTTIDerivedFrom_rtti NiLines_ms_RTTI_arg1;
+struct IsRTTIDerivedFrom_tgt
 {
     virtual void v0();
     virtual void v1();
-    virtual const FUN_00a3afe0_rtti* GetRTTI();
+    virtual const IsRTTIDerivedFrom_rtti* GetRTTI();
 };
 
-// Walks the RTTI base chain of self->m_pkTarget and returns true if it reaches g_011f4a48_arg1, otherwise false.
+// Walks the RTTI base chain of self->m_pkTarget and returns true if it reaches NiLines_ms_RTTI_arg1, otherwise false.
 // @fnv 0x00a3afe0
 bool __fastcall IsRTTIDerivedFrom(NiGeomMorpherController* self, int)
 {
-    FUN_00a3afe0_tgt* pTgt = reinterpret_cast<FUN_00a3afe0_tgt*>(self->m_pkTarget);
+    IsRTTIDerivedFrom_tgt* pTgt = reinterpret_cast<IsRTTIDerivedFrom_tgt*>(self->m_pkTarget);
     if (pTgt)
     {
-        for (const FUN_00a3afe0_rtti* p = pTgt->GetRTTI(); p; p = p->base)
+        for (const IsRTTIDerivedFrom_rtti* p = pTgt->GetRTTI(); p; p = p->base)
         {
-            if (p == &g_011f4a48_arg1)
+            if (p == &NiLines_ms_RTTI_arg1)
                 return true;
         }
     }
@@ -506,33 +506,33 @@ MorphPoint3* __fastcall GetMorphVertices(NiGeomMorpherController* self, int)
     return pkNew;
 }
 
-extern float DAT_011a854c[5];
-extern float DAT_011a8538[5];
+extern float kPathInterpolatorAbscissaTable[5];
+extern float kPathInterpolatorWeightTable[5];
 
-struct FUN_00a3e680_shell
+struct NiPathInterpolator
 {
     float NiPathInterpolator_PathSpeed(int iI0, int iI1, float fTime);
     float NiPathInterpolator_PathLength(int iI0, int iI1, float fTime);
 };
 
-// Samples SampleLength at five scaled points from DAT_011a854c, weights each by DAT_011a8538, sums them and multiplies by fT.
+// Samples SampleLength at five scaled points from kPathInterpolatorAbscissaTable, weights each by kPathInterpolatorWeightTable, sums them and multiplies by fT.
 // @fnv 0x00a3e680
-// src: XBOX_PDB 0x00a3e680
+// src: XBOX_RETAIL_PDB 0x00a3e680
 // pdb: NiPathInterpolator::PathLength | NiPathInterpolator.obj | retail, upstream name already matches, high
 // pdb params: iI0, iI1, fTime
 // pdb locals: iDegree, fResult, i
-float FUN_00a3e680_shell::NiPathInterpolator_PathLength(int iI0, int iI1, float fTime)
+float NiPathInterpolator::NiPathInterpolator_PathLength(int iI0, int iI1, float fTime)
 {
     float fWeightedSum = 0.0f;
     for (int i = 0; i < 5; i++)
     {
-        float fSampleTime = DAT_011a854c[i] * fTime;
-        fWeightedSum += NiPathInterpolator_PathSpeed(iI0, iI1, fSampleTime) * DAT_011a8538[i];
+        float fSampleTime = kPathInterpolatorAbscissaTable[i] * fTime;
+        fWeightedSum += NiPathInterpolator_PathSpeed(iI0, iI1, fSampleTime) * kPathInterpolatorWeightTable[i];
     }
     return fWeightedSum * fTime;
 }
 
-namespace fnv_00a3aa10 {
+namespace fnv_UpdateMorphWeights {
 struct blob12
 {
     char b[12];
@@ -600,7 +600,7 @@ struct GeomData
 
 void* _fnv_zlib_memset(void*, int, unsigned int);
 void AddScaledPoints(NiPoint3*, float, NiPoint3*, int);
-extern const float runtimeFloatSettingDefault166;
+extern const float kFloat_m0p001_0104ffb8;
 
 // vf58 returns the morph vertex array; its shared declaration currently has no return value.
 inline NiPoint3* GetMorphVertexArray(NiGeomMorpherController* self)
@@ -663,7 +663,7 @@ void __fastcall UpdateMorphWeights(NiGeomMorpherController* self, int, float fTi
         if (self->m_pkInterpItems)
         {
             float fFrac = self->m_pkInterpItems[uiIndex].m_fWeight;
-            if (fFrac >= 0.001f || fFrac <= runtimeFloatSettingDefault166)
+            if (fFrac >= 0.001f || fFrac <= kFloat_m0p001_0104ffb8)
             {
                 NiPoint3* pkDeltaVerts = self->m_spMorphData.m_pObject->m_aMorphTargets[uiIndex].m_aTargetVerts;
                 AddScaledPoints(pkVerts, fFrac, pkDeltaVerts, iVertexDataArraySize);
@@ -674,7 +674,7 @@ void __fastcall UpdateMorphWeights(NiGeomMorpherController* self, int, float fTi
     if (bupdate && reinterpret_cast<TgtV*>(self->m_pkTarget)->IsVis())
         ((GeomData*)*(void**)((char*)self->m_pkTarget + 0xb8))->SetDirtyFlags(1);
 }
-}  // namespace fnv_00a3aa10
+}  // namespace fnv_UpdateMorphWeights
 
 inline unsigned int NiStream::GetFileVersion() const
 {
@@ -683,6 +683,7 @@ inline unsigned int NiStream::GetFileVersion() const
 
 // Links the object to the stream, reads morph data, sets per-target interpolators and key times depending on the stream version.
 // @fnv 0x00a3b5a0
+// src: XBOX_RETAIL_PDB 0x00a3b5a0
 // pdb: NiGeomMorpherController::LinkObject | NiGeomMorpherController.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: ui, uiNumTargets, pkInterp, pkTarget, uiSize
@@ -781,7 +782,7 @@ void __fastcall SetMorphActiveTimeRange(NiGeomMorpherController* self, int, floa
 // The shared base does not declare this RegisterStreamables override yet.
 extern bool __cdecl RegisterInterpStreamables();
 
-struct FUN_00a3a7f0_target
+struct LoadFromStream_target
 {
     virtual void vf00();
     virtual void vf04();
@@ -804,7 +805,7 @@ struct FUN_00a3a7f0_target
     virtual void vf48();
     virtual void vf4C();
     virtual void vf50();
-    virtual void FUN_00a3a7f0_target_call(NiStream* stream);
+    virtual void LoadFromStream_target_call(NiStream* stream);
 };
 
 // @fnv 0x00a3a7f0
@@ -817,7 +818,7 @@ bool __fastcall RegisterMorphStreamables(NiGeomMorpherController* self, int, NiS
 
     if (morphData)
     {
-        reinterpret_cast<FUN_00a3a7f0_target*>(morphData)->FUN_00a3a7f0_target_call(stream);
+        reinterpret_cast<LoadFromStream_target*>(morphData)->LoadFromStream_target_call(stream);
     }
 
     unsigned short index = 0;
@@ -827,7 +828,7 @@ bool __fastcall RegisterMorphStreamables(NiGeomMorpherController* self, int, NiS
 
         if (item)
         {
-            reinterpret_cast<FUN_00a3a7f0_target*>(item)->FUN_00a3a7f0_target_call(stream);
+            reinterpret_cast<LoadFromStream_target*>(item)->LoadFromStream_target_call(stream);
         }
 
         ++index;
@@ -895,8 +896,8 @@ struct TimeFlags
     unsigned char updateAllowed : 1;
     unsigned char upperBits : 2;
 };
-extern const float DAT_01096ce0;
-extern const float DAT_01015f5c;
+extern const float kFloat_3p40282e38_01096ce0;
+extern const float g_fMaxFallDistance80F_01015f5c;
 
 __forceinline unsigned char IsManaged(const NiTimeController* object)
 {
@@ -912,8 +913,8 @@ void __fastcall UpdateKeyTimeRange(NiGeomMorpherController* self, int)
     {
         NiMorphData* morphData = self->m_spMorphData.m_pObject;
         unsigned int numTargets = morphData ? morphData->m_uiNumTargets : 0;
-        self->m_fLoKeyTime = DAT_01096ce0;
-        self->m_fHiKeyTime = DAT_01015f5c;
+        self->m_fLoKeyTime = kFloat_3p40282e38_01096ce0;
+        self->m_fHiKeyTime = g_fMaxFallDistance80F_01015f5c;
 
         unsigned int index = 0;
         if (index < numTargets)
@@ -923,8 +924,8 @@ void __fastcall UpdateKeyTimeRange(NiGeomMorpherController* self, int)
                 NiInterpolator* interpolator = self->GetInterpolator(index);
                 if (interpolator)
                 {
-                    float upper = DAT_01015f5c;
-                    float lower = DAT_01096ce0;
+                    float upper = g_fMaxFallDistance80F_01015f5c;
+                    float lower = kFloat_3p40282e38_01096ce0;
                     reinterpret_cast<InterpolatorCaller*>(interpolator)->GetInterpolatorTimeRange(&lower, &upper);
                     if (lower < self->m_fLoKeyTime)
                     {
@@ -941,7 +942,7 @@ void __fastcall UpdateKeyTimeRange(NiGeomMorpherController* self, int)
     }
 }
 
-extern const NiPoint3 DAT_011f426c;
+extern const NiPoint3 ZERO_011f426c;
 
 struct GeometryData
 {
@@ -980,7 +981,7 @@ void __fastcall UpdateGeometryBound(NiGeomMorpherController* self, int)
     }
     else
     {
-        morphBound.m_kCenter = DAT_011f426c;
+        morphBound.m_kCenter = ZERO_011f426c;
         morphBound.m_fRadius = 0.0f;
     }
     volatile float radiusValue = morphBound.m_fRadius;
@@ -989,7 +990,7 @@ void __fastcall UpdateGeometryBound(NiGeomMorpherController* self, int)
     pBound->m_fRadius = radiusValue;
 }
 
-struct FUN_00a3acb0_elem
+struct ProcessMorphClone_elem
 {
     virtual void v0();
     virtual void v1();
@@ -1020,7 +1021,7 @@ struct FUN_00a3acb0_elem
     virtual void Slot26(void* p);
 };
 
-// Calls FUN_00a6d0c0(p), then forwards p to Slot26 on each non-null item pointer in items up to FUN_008d3ed0().
+// Calls NiTimeController_ProcessClone(p), then forwards p to Slot26 on each non-null item pointer in items up to GetNumTargets().
 // @fnv 0x00a3acb0
 // pdb: NiGeomMorpherController::ProcessClone | NiGeomMorpherController.obj | retail, object-file run extension, low
 // pdb params: kCloning
@@ -1031,7 +1032,7 @@ void __fastcall ProcessMorphClone(NiGeomMorpherController* self, int, void* p)
     unsigned short i;
     for (i = 0; i < self->GetNumTargets(); i++)
     {
-        FUN_00a3acb0_elem* pElem = (FUN_00a3acb0_elem*)self->m_pkInterpItems[i].m_spInterpolator.m_pObject;
+        ProcessMorphClone_elem* pElem = (ProcessMorphClone_elem*)self->m_pkInterpItems[i].m_spInterpolator.m_pObject;
         if (pElem != 0)
         {
             pElem->Slot26(p);
@@ -1052,6 +1053,7 @@ inline NiGeomMorpherController::InterpItem::~InterpItem()
 
 // Releases the morph data pointer and destroys the interpolator item array, then frees its allocation cookie.
 // @fnv 0x00a3af10
+// src: XBOX_RETAIL_PDB 0x00a3af10
 // pdb: NiGeomMorpherController::~NiGeomMorpherController | NiGeomMorpherController.obj | retail, upstream name already matches, high
 NiGeomMorpherController::~NiGeomMorpherController() throw()
 {
@@ -1071,7 +1073,7 @@ NiGeomMorpherController::~NiGeomMorpherController() throw()
     }
 }
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl _delete_00aa1460(void* apMemory, unsigned int auiSize);
 
 // @fnv 0x00a3b530
 // pdb: NiGeomMorpherController::`scalar deleting destructor' | NiGeomMorpherController.obj | retail, object-file gap fill, high
@@ -1080,13 +1082,14 @@ NiGeomMorpherController* __fastcall DeleteMorphController(NiGeomMorpherControlle
     self->NiGeomMorpherController::~NiGeomMorpherController();
     if (acFlags & 1)
     {
-        FUN_00aa1460(self, 0x44);
+        _delete_00aa1460(self, 0x44);
     }
     return self;
 }
 
-// Stores pkMorphData, calls FUN_00a3b460, and if bCanUpdate is set invokes the virtual method at vtable slot v59.
+// Stores pkMorphData, calls AllocateInterpArray, and if bCanUpdate is set invokes the virtual method at vtable slot v59.
 // @fnv 0x00a3ba10
+// src: XBOX_DEBUG_PDB 0x00a3ba10
 // pdb: NiGeomMorpherController::SetMorphData | NiGeomMorpherController.obj | debug, upstream name already matches, high
 // pdb params: pkData, bCalculateMorphBound
 void NiGeomMorpherController::SetMorphData(NiMorphData* pkData, bool bCalculateMorphBound)
@@ -1158,8 +1161,8 @@ struct Mgr
 {
     bool Check(void* pkTask, int ePriority);
 };
-extern Mgr* DAT_011f5b04;
-extern unsigned char DAT_011f3725;
+extern Mgr* g_pParallelUpdateTaskManager;
+extern unsigned char g_bMorpherSetterDisabled;
 extern float NiInterpController_INVALID_TIME; // src: XBOX_RETAIL_PDB 0x01096324 (old: DAT_01096324/INVALID_TIME_A4F/g_fInvalidTimeBC3/kInvalidTime)
 struct Obj56
 {
@@ -1203,8 +1206,8 @@ struct Obj56
     virtual void V25();
     void Attach(void* self, Owner* o);
 };
-bool Free_00714a00();
-Obj56* Free_00a56f90();
+bool NiParallelUpdateTaskManager_IsActive();
+Obj56* PopMorpherUpdateTask();
 struct SetterArg
 {
     float m_00;
@@ -1252,12 +1255,12 @@ void __fastcall ApplySetterArg(NiGeomMorpherController* self, int, SetterArg* a1
     {
         return;
     }
-    reinterpret_cast<void (__thiscall*)(NiGeomMorpherController*, float)>(&fnv_00a3aa10::UpdateMorphWeights)(self, self->m_fScaledTime);
-    if (DAT_011f3725 == 0)
+    reinterpret_cast<void (__thiscall*)(NiGeomMorpherController*, float)>(&fnv_UpdateMorphWeights::UpdateMorphWeights)(self, self->m_fScaledTime);
+    if (g_bMorpherSetterDisabled == 0)
     {
         return;
     }
-    if (!Free_00714a00())
+    if (!NiParallelUpdateTaskManager_IsActive())
     {
         return;
     }
@@ -1265,11 +1268,11 @@ void __fastcall ApplySetterArg(NiGeomMorpherController* self, int, SetterArg* a1
     {
         return;
     }
-    Obj56* obj = Free_00a56f90();
+    Obj56* obj = PopMorpherUpdateTask();
     if (obj != 0)
     {
         obj->Attach(self, reinterpret_cast<Owner*>(self->m_pkTarget));
-        if (!DAT_011f5b04->Check(obj, 2))
+        if (!g_pParallelUpdateTaskManager->Check(obj, 2))
         {
             obj->V25();
         }
@@ -1280,7 +1283,7 @@ void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
 // Allocates a morph controller with no morph data.
 // @fnv 0x00a3b550
-// src: EXE 0x00a3b550
+// src: XBOX_RETAIL_PDB 0x00a3b550
 // pdb: NiGeomMorpherController::CreateObject | NiGeomMorpherController.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiGeomMorpherController* __cdecl NiGeomMorpherController_CreateObject()
@@ -1321,7 +1324,7 @@ bool __fastcall IsMorphEqual(NiGeomMorpherController* self, int, NiObject* pkObj
 }
 
 // 0x00a41590  lea eax,[ecx+4]; ret
-struct C00a41590
+struct NiMorphData_MorphTarget_GetName_Class
 {
     char pad00[0x4];
     int m4;
@@ -1330,7 +1333,7 @@ struct C00a41590
 
 // @fnv 0x00a41590
 // src: XBOX_PDB 0x00a41590
-int* C00a41590::NiMorphData_MorphTarget_GetName()
+int* NiMorphData_MorphTarget_GetName_Class::NiMorphData_MorphTarget_GetName()
 {
     return &m4;
 }
@@ -1363,7 +1366,7 @@ template <class T> inline void SaveStreamValue(NiStream& stream, const T& value)
     output->Write(&value, sizeof(T));
 }
 
-struct S00c27120
+struct NiInterpController_View
 {
     void NiInterpController_SaveBinary(NiStream&);
 };
@@ -1375,14 +1378,15 @@ inline unsigned int GetMorphTargetCountSV(const NiGeomMorpherController* self)
     return 0;
 }
 
-// Calls FUN_00c27120, then saves a value, morph target link, update flag, target count, and interpolator links and weights.
+// Calls SaveBinary, then saves a value, morph target link, update flag, target count, and interpolator links and weights.
 // @fnv 0x00a3b350
+// src: XBOX_RETAIL_PDB 0x00a3b350
 // pdb: NiGeomMorpherController::SaveBinary | NiGeomMorpherController.obj | retail, object-file gap fill, high
 // pdb params: kStream
 // pdb locals: uiArraySize, bAlwaysUpdate, ui
 void __fastcall SaveMorphData(NiGeomMorpherController* self, int, NiStream& stream)
 {
-    reinterpret_cast<S00c27120*>(self)->NiInterpController_SaveBinary(stream);
+    reinterpret_cast<NiInterpController_View*>(self)->NiInterpController_SaveBinary(stream);
     SaveStreamValue(stream, self->m_uFlags);
     stream.SaveLinkID(reinterpret_cast<const NiObject*>(self->m_spMorphData.m_pObject));
     unsigned char bNeedsUpdate = self->m_bAlwaysUpdate;

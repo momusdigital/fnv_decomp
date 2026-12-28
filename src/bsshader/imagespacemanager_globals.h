@@ -3,13 +3,13 @@
 
 // File-scope data of bsshader/imagespacemanager.cpp that the covered functions
 // read or write.
-extern bool DAT_012023f0;
-extern bool DAT_011ad884;
-extern float DAT_011ad87c;
-extern float DAT_011ad880;
-extern float DAT_011f9190;
-extern float DAT_011f918c;
-extern float DAT_011f9188;
-extern float DAT_011f9184;
+extern bool g_bUseSunbeams;
+extern bool m_bHasEndOfFrameEffects_011ad884;
+extern float fLumRamp_011ad87c;
+extern float g_fImageSpaceParamAt34;
+extern float fSunlightDimmer_011f9190;
+extern float g_fTreeDimmer;
+extern float fGrassDimmer_011f9188;
+extern float g_fImageSpaceLightDimmer;
 
 #endif

@@ -7,6 +7,7 @@
 
 // Releases and reallocates the vertex and pixel constant arrays, then registers them with two new NiD3DShaderConstantMap objects.
 // @fnv 0x00b8ab10
+// src: XBOX_RETAIL_PDB 0x00b8ab10
 // pdb: ImageSpaceShaderParam::InitConstantMap | ImageSpaceShaderParam.obj | retail, string-set bridge, high
 // pdb params: aiVSize, aiPSize
 // pdb locals: uiConstantFlags
@@ -51,6 +52,7 @@ void ImageSpaceShaderParam::SetShaderConstantVector4(int index, float x, float y
 }
 
 // @fnv 0x00b8a8d0
+// src: XBOX_DEBUG_PDB 0x00b8a8d0
 // pdb: ImageSpaceShaderParam::SetRenderState | ImageSpaceShaderParam.obj | debug, upstream name already matches, high
 // pdb params: auiState, auiValue
 void ImageSpaceShaderParam::SetRenderState(unsigned int auiState, unsigned int auiValue)
@@ -60,7 +62,7 @@ void ImageSpaceShaderParam::SetRenderState(unsigned int auiState, unsigned int a
 
 // Releases the object references and deallocates the two buffers, clearing each pointer to null.
 // @fnv 0x00b8a7e0
-// src: COMMUNITY 0x00b8a7e0
+// src: XBOX_RETAIL_PDB 0x00b8a7e0
 // pdb: ImageSpaceShaderParam::ClearConstantMap | ImageSpaceShaderParam.obj | retail, call graph, medium
 void ImageSpaceShaderParam::ClearConstantGroups()
 {
@@ -97,7 +99,7 @@ void ImageSpaceShaderParam::CopyParamData(int index, const float* data, unsigned
 // src: COMMUNITY 0x00b8a7c0
 void ImageSpaceShaderParam::SetBlurClearMode()
 {
-    m_eClearFlags = DAT_011f9440 ? NiRenderer::CLEAR_ALL : NiRenderer::CLEAR_NONE;
+    m_eClearFlags = g_bUseClearAllMode ? NiRenderer::CLEAR_ALL : NiRenderer::CLEAR_NONE;
 }
 
 // View of ImageSpaceShaderParam: +0x3C is m_pfVertexShaderConstants (the first three vectors are reserved).
@@ -118,7 +120,7 @@ void ImageSpaceVertexConstantsView::SetFloat4At(int aiIndex, float f0, float f1,
     _pf[idx + 3] = f3;
 }
 
-struct FUN_00b8a860_shell
+struct SetEntry_Class
 {
     char _pad[0x44];
     float* m_44;
@@ -126,7 +128,7 @@ struct FUN_00b8a860_shell
 };
 // Copies the four floats from src into the float array at m_44 at the slot given by idx.
 // @fnv 0x00b8a860
-void FUN_00b8a860_shell::SetEntry(int aiIndex, float* apSource)
+void SetEntry_Class::SetEntry(int aiIndex, float* apSource)
 {
     float fSrc1 = apSource[1];
     float fSrc2 = apSource[2];
@@ -225,7 +227,7 @@ struct ShaderPass_4e30
 
 // Sets a shader reference vector and three parameter vectors, using pPoint coordinates for the first when bUsePoint is set.
 // @fnv 0x00c04e30
-// src: COMMUNITY 0x00c04e30
+// src: XBOX_RETAIL_PDB 0x00c04e30
 // pdb: ImageSpaceEffectCinematic::UpdateParams | ImageSpaceEffectCinematic.obj | retail, upstream name already matches, high
 // pdb params: pParam
 // pdb locals: ffade, pparam, ftint, fbright, fenables

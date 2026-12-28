@@ -20,7 +20,7 @@ NiRenderer* NiXenonRenderer_GetRenderer();
 
 
 BSAudio* BSAudio_QInstance();
-extern unsigned char DAT_011de714;
+extern unsigned char g_bMoviePlaybackActive;
 
 bool is_bEyeFinity();
 bool IsEyefinity();
@@ -29,7 +29,7 @@ float Get_720_();
 unsigned int Renderer_GetScreenWidth();
 unsigned int Renderer_GetScreenHeight();
 
-// InputManager (declared by OSGlobals.h, no shared definition): what g_osGlobals->FUN_00877720 returns here, not the
+// InputManager (declared by OSGlobals.h, no shared definition): what g_osGlobals->GetControls returns here, not the
 // hotkey wheel: 0x00a23010 copies the key-state globals (0x011f35a8.. to 0x011f35b8..), 0x00a24660 tests a control
 class InputManager
 {

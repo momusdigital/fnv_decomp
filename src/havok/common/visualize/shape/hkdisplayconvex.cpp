@@ -24,7 +24,7 @@ void __cdecl nullsub_84()
 {}
 
 // local form of hkMatrix3: 0x00de1d20 needs implicit ctor and inline setIdentity; shared form gives 81 bytes vs exe 72.
-struct S_00de1d20_Matrix3
+struct S__Matrix3_Matrix3
 {
     hkVector4 m_kColumn0;
     hkVector4 m_kColumn1;
@@ -48,25 +48,25 @@ struct S_00de1d20_Matrix3
     }
 };
 
-struct S_00de1d20_Base
+struct S__Matrix3_Base
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    S_00de1d20_Base()
+    S__Matrix3_Base()
     {
         m_sReferenceCount = 1;
     }
     virtual void v0();
 };
 
-struct S_00de1d20_Mid : S_00de1d20_Base
+struct S__Matrix3_Mid : S__Matrix3_Base
 {
     int unk8;
-    S_00de1d20_Matrix3 unk10;
+    S__Matrix3_Matrix3 unk10;
     hkVector4 unk40;
     int unk50;
 
-    __forceinline S_00de1d20_Mid(int a)
+    __forceinline S__Matrix3_Mid(int a)
     {
         unk50 = 6;
         unk10.setIdentity();
@@ -74,9 +74,9 @@ struct S_00de1d20_Mid : S_00de1d20_Base
     }
 };
 
-struct FUN_00de1d20 : S_00de1d20_Mid
+struct hkDisplayConvex : S__Matrix3_Mid
 {
-    FUN_00de1d20(int a);
+    hkDisplayConvex(int a);
     virtual void v1();
 };
 
@@ -84,7 +84,7 @@ struct FUN_00de1d20 : S_00de1d20_Mid
 // @fnv 0x00de1d20
 // pdb: hkDisplayConvex::hkDisplayConvex | hkDisplayConvex.obj | retail, object-file run extension, low
 // pdb params: geom
-FUN_00de1d20::FUN_00de1d20(int aiValue) : S_00de1d20_Mid(aiValue)
+hkDisplayConvex::hkDisplayConvex(int aiValue) : S__Matrix3_Mid(aiValue)
 {
     unk8 = aiValue;
 }
@@ -109,7 +109,7 @@ template <typename T> __forceinline void hkArrayBase<T>::_pushBack(hkMemoryAlloc
     m_iElementCount++;
 }
 
-namespace fnv_00de1d70 {
+namespace fnv_getWireframeGeometry {
 struct TriIndices
 {
     int a;
@@ -127,7 +127,7 @@ struct EdgeBuilder
 
 // For each triangle in the source geometry, appends three vertex pairs (a-b, a-c, b-c) to lines.
 // @fnv 0x00de1d70
-// src: HAVOK_SRC 0x00de1d70
+// src: XBOX_RETAIL_PDB 0x00de1d70
 // pdb: hkDisplayConvex::getWireframeGeometry | hkDisplayConvex.obj | retail, upstream name already matches, high
 // pdb params: lines, a
 void EdgeBuilder::hkDisplayConvex_getWireframeGeometry(hkArray<hkVector4>& lines, hkMemoryAllocator& alloc)
@@ -149,4 +149,4 @@ void EdgeBuilder::hkDisplayConvex_getWireframeGeometry(hkArray<hkVector4>& lines
         }
     }
 }
-}  // namespace fnv_00de1d70
+}  // namespace fnv_getWireframeGeometry

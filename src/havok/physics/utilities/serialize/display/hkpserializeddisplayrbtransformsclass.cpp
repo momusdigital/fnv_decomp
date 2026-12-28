@@ -14,15 +14,16 @@ struct Owner
 {
     unsigned int unk00;
     unsigned short size4, unk06;
-    void FUN_00e3a3d0();
-    Owner* FUN_00dfc490(unsigned int flags);
+    void DestroyConstraintChainMapper_Class();
+    Owner* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00e3a3d0, and if flags has bit 0 set, releases this object through the BSAudio allocator using size4 bytes, then returns this.
+// Calls DestroyConstraintChainMapper_Class, and if flags has bit 0 set, releases this object through the BSAudio allocator using size4 bytes, then returns this.
 // @fnv 0x00dfc490
+// src: EXE 0x00dfc490
 // pdb: hkpSerializedDisplayRbTransforms::`scalar deleting destructor' | hkpSerializedDisplayRbTransformsClass.obj | retail, vtable slot, high
-Owner* Owner::FUN_00dfc490(unsigned int flags)
+Owner* Owner::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e3a3d0();
+    DestroyConstraintChainMapper_Class();
     if (flags & 1u)
     {
         BSAudio* audio = hkMemoryRouter_getInstance();

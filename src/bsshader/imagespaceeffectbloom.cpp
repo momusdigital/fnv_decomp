@@ -19,5 +19,5 @@ void BloomImageSpaceEffect::Setup(ImageSpaceManager* manager, BloomEffectParamLo
     pEffectParamList.SetAt(1, secondParam);
     SetEffectParamAt(1, 2, 0);
     SetEffectAt(1, manager->GetEffect(57), secondParam, 0);
-    secondParam->SetShaderConstantVector4(0, DAT_012023f4, DAT_012023f8, 0.0f, 0.0f);
+    secondParam->SetShaderConstantVector4(0, g_fSunPositionX, g_fSunPositionY, 0.0f, 0.0f);
 }

@@ -12,6 +12,7 @@ struct THREADNAME_INFO
 };
 
 // @fnv 0x00aa2740
+// src: XBOX_RETAIL_PDB 0x00aa2740
 // pdb: SetThreadPriority | xthread.obj | retail, call graph, high
 // pdb params: hThread, nPriority
 // pdb locals: Thread

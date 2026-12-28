@@ -5,7 +5,7 @@
 // src/havok/common/base/algorithm/collide/linesegment/hklinesegmentutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/algorithm/collide/linesegment/hklinesegmentutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00d22e40 FUN_00d22e40: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d22e40 closestLineSegLineSeg: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -150,7 +150,7 @@ struct VectorPairResult
 
 // Computes the closest points on two line segments defined by A/dA and B/dB, storing them and the squared distance in result.
 // @fnv 0x00d22e40
-// src: XBOX_PDB 0x00d22e40
+// src: XBOX_RETAIL_PDB 0x00d22e40
 // pdb: hkLineSegmentUtil::closestLineSegLineSeg | hkLineSegmentUtil.obj | retail, upstream name already matches, high
 // pdb params: A, dA, B, dB, result
 // pdb locals: t, u

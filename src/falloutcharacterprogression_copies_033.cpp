@@ -14,6 +14,7 @@ public:
 };
 
 // @fnv 0x008d0360
+// src: GUESS 0x008d0360 (confidence: low)
 bool NiNodeBooleanState_falloutcharacterprogression_copies_033::GetBooleanValue()
 {
     return true;

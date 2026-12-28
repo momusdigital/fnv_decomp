@@ -1,6 +1,7 @@
 
 #include "navmeshinfo_decls.h"
 // @fnv 0x0069ad00
+// src: XBOX_DEBUG_PDB 0x0069ad00
 // pdb: NavMeshInfo::GetNavMesh | NavMesh_Util.obj | debug, call graph, high
 // pdb params: aReturnNavMeshPtr
 bool NavMeshInfo::ResolveNavMesh(NavMeshPtr& aReturnNavMeshPtr)
@@ -11,6 +12,7 @@ bool NavMeshInfo::ResolveNavMesh(NavMeshPtr& aReturnNavMeshPtr)
     return aReturnNavMeshPtr.Modelloader_GetReferencedThis() ? true : false;
 }
 // @fnv 0x006dd6a0
+// src: XBOX_DEBUG_PDB 0x006dd6a0
 // pdb: PathingLocation::HasNavMeshData | PathingLocation.obj | debug, call graph, high
 bool PathingLocation::HasValidTriangle()
 {

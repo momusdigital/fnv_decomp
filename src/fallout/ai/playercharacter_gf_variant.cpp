@@ -6,48 +6,48 @@
 #include "PlayerCharacter.h"
 
 #include <xmmintrin.h>
-extern float DAT_011e0768;
-extern float DAT_011e07dc;
-extern float DAT_011e0b5c;
-extern unsigned char DAT_011e07c2;
-extern unsigned char DAT_011e07c3;
-extern unsigned char DAT_011e07b9;
-extern unsigned char DAT_011e07b8;
-extern float DAT_011a3b38;
-extern unsigned char DAT_011a3b32;
-extern NiPoint3 DAT_011e0808;
+extern float g_fChaseCameraDistance;
+extern float g_fPlayerCameraSpeed;
+extern float g_fVanityModeWheelDistance;
+extern unsigned char g_bForceVanityCamera;
+extern unsigned char g_bSnapCameraPending;
+extern unsigned char g_bViewTogglePressed;
+extern unsigned char xFirstPerson_011e07b8;
+extern float g_fPerspectiveBlendFactor;
+extern unsigned char g_bChaseCameraBlendBlocked;
+extern NiPoint3 g_kCameraShotTargetPos;
 extern float DAT_0108b0a0f;
-extern NiPoint3* DAT_011e07d0;
+extern NiPoint3* xpCameraB_011e07d0;
 struct SettingShell
 {
-    float* __thiscall Setting_Float_00403e20();
+    float* __thiscall Float_00403e20();
 };
-extern SettingShell DAT_011ccfd8;
-extern SettingShell DAT_011cda94;
-extern SettingShell DAT_011cde14;
-extern SettingShell DAT_011cdd60;
-extern SettingShell DAT_011cd3d8;
-extern SettingShell DAT_011cd288;
-extern SettingShell DAT_011cd568;
-extern SettingShell DAT_011e0934;
-extern SettingShell DAT_011e0a84;
-extern SettingShell DAT_011e09c8;
+extern SettingShell fFirstPersonZoomMinMult;
+extern SettingShell fVanityModeWheelMin;
+extern SettingShell fVanityModeWheelMax;
+extern SettingShell fFirstPersonZoomMaxMult;
+extern SettingShell fChase3rdPersonVanityXYMult;
+extern SettingShell fChase3rdPersonZUnitsPerSecond;
+extern SettingShell fChaseCameraMax;
+extern SettingShell fCameraCasterSize;
+extern SettingShell fZoom3rdPersonSnapDist;
+extern SettingShell fCameraCasterPlayerSize;
 struct TimeShell
 {
-    float __thiscall FUN_0084d030();
+    float __thiscall BSPerformanceTimer_Start();
 };
-extern TimeShell DAT_011f6394;
+extern TimeShell g_timeGlobal_011f6394_2;
 struct VecInit
 {
-    void __thiscall FUN_006815c0();
+    void __thiscall GetItem_Class_006815c0();
 };
 struct PtLen
 {
-    float __thiscall FUN_00457910();
+    float __thiscall NiPoint3_UnitizeGetLength();
 };
 struct StoreShell
 {
-    NiPoint3* __thiscall ComputeValue_0063c8a0(void* p);
+    NiPoint3* __thiscall AddTo_0063c8a0(void* p);
 };
 struct __declspec(align(16)) BigObj
 {
@@ -70,13 +70,13 @@ struct Field21c
     unsigned char __thiscall CameraCaster_Pick(NiPoint3* arFrom, NiPoint3* arTo, BigObj* arPoint);
     unsigned char __thiscall CameraCaster_KeepOutOfCharacter(void* apController, NiPoint3* arPoint, float afRadius, float afScaleOffset);
 };
-struct Obj621ad0
+struct bhkCharacterController_View
 {
     int __thiscall bhkCharacterController_GetWorld();
 };
 struct ModeShell
 {
-    int __thiscall FUN_0044ddc0();
+    int __thiscall GetFlags_0044ddc0_2();
 };
 struct TObjShell
 {
@@ -86,7 +86,7 @@ struct ListShell
 {
     void* __thiscall NiAVObject_GetWorldTranslate();
 };
-extern ModeShell DAT_011f2250;
+extern ModeShell actorVats_011f2250;
 bool __cdecl Interface_IsMenuIDVisible(int a, unsigned int b);
 struct ThisShell
 {
@@ -498,11 +498,11 @@ struct ThisShell
     bool bThirdPerson;
     unsigned char byte64d;
     void __thiscall PlayerCharacter_UpdateChaseCamera(NiPoint3* apCameraPos, NiPoint3* apTargetPos, unsigned char abSnapXY);
-    void __thiscall FUN_008c4640();
-    void* __thiscall FUN_009306d0();
+    void __thiscall UpdateActorPresentation_008c4640();
+    void* __thiscall GetCharController_009306d0();
 };
 // @fnv 0x0094a0c0
-// src: XBOX_PDB 0x0094a0c0
+// src: XBOX_RETAIL_PDB 0x0094a0c0
 // pdb: PlayerCharacter::UpdateChaseCamera | PlayerCharacter.obj | retail, upstream name already matches, high
 // pdb params: apCameraPos, apTargetPos, abSnapXY
 // pdb locals: cameraLocation, dir, fMaxDistance, bfadeOut, newCameraPos, toPos, fzoomingMult, fhitDistance, czoomingMode, fchaseSpeed, from, result, to, pw, fscaleOffset, pcharController, cameraDelta, testDelta
@@ -513,33 +513,33 @@ void ThisShell::PlayerCharacter_UpdateChaseCamera(NiPoint3* apCameraPos, NiPoint
     float f = 1.0f;
     if (state != 0)
     {
-        if (abSnapXY || DAT_011e07c3)
+        if (abSnapXY || g_bSnapCameraPending)
             state = 0;
         else
-            f = *DAT_011ccfd8.Setting_Float_00403e20() + ((DAT_011e0b5c - *DAT_011cda94.Setting_Float_00403e20()) /
-                                                (*DAT_011cde14.Setting_Float_00403e20() - *DAT_011cda94.Setting_Float_00403e20())) *
-                                                   *DAT_011cdd60.Setting_Float_00403e20();
+            f = *fFirstPersonZoomMinMult.Float_00403e20() + ((g_fVanityModeWheelDistance - *fVanityModeWheelMin.Float_00403e20()) /
+                                                (*fVanityModeWheelMax.Float_00403e20() - *fVanityModeWheelMin.Float_00403e20())) *
+                                                   *fFirstPersonZoomMaxMult.Float_00403e20();
     }
-    if (abSnapXY || DAT_011e07c3)
+    if (abSnapXY || g_bSnapCameraPending)
     {
         vec = *apCameraPos;
-        DAT_011e0808 = vec;
+        g_kCameraShotTargetPos = vec;
     }
     else
     {
         vec = *apCameraPos;
-        if (DAT_011e07b9)
+        if (g_bViewTogglePressed)
         {
-            ((StoreShell*)&DAT_011e0808)
-                ->ComputeValue_0063c8a0(&((vec - DAT_011e0808) * *DAT_011cd3d8.Setting_Float_00403e20() * DAT_011f6394.FUN_0084d030()));
-            vec = DAT_011e0808;
+            ((StoreShell*)&g_kCameraShotTargetPos)
+                ->AddTo_0063c8a0(&((vec - g_kCameraShotTargetPos) * *fChase3rdPersonVanityXYMult.Float_00403e20() * g_timeGlobal_011f6394_2.BSPerformanceTimer_Start()));
+            vec = g_kCameraShotTargetPos;
         }
         else
-            DAT_011e0808 = vec;
+            g_kCameraShotTargetPos = vec;
     }
     NiPoint3 v60 = vec - *apTargetPos;
-    float len = ((PtLen*)&v60)->FUN_00457910();
-    DAT_011e07c2 = 0;
+    float len = ((PtLen*)&v60)->NiPoint3_UnitizeGetLength();
+    g_bForceVanityCamera = 0;
     if (field21c)
     {
         NiPoint3 a70 = *apTargetPos;
@@ -548,118 +548,118 @@ void ThisShell::PlayerCharacter_UpdateChaseCamera(NiPoint3* apCameraPos, NiPoint
         big.hkpRootCdPoint_ctor();
         if (field21c->CameraCaster_GetWorld() == 0)
         {
-            int handle = FUN_009306d0() ? ((Obj621ad0*)FUN_009306d0())->bhkCharacterController_GetWorld() : 0;
+            int handle = GetCharController_009306d0() ? ((bhkCharacterController_View*)GetCharController_009306d0())->bhkCharacterController_GetWorld() : 0;
             field21c->CameraCaster_Add(handle);
         }
         if (field21c->CameraCaster_Pick(&a70, &a7c, &big))
         {
             ((PointSubtract*)&a7c)->Subtract(a70);
             if (len - a7c.Length() > 2.0)
-                DAT_011e07c2 = 1;
-            len = a7c.Length() - *DAT_011e0934.Setting_Float_00403e20() * 0.5;
+                g_bForceVanityCamera = 1;
+            len = a7c.Length() - *fCameraCasterSize.Float_00403e20() * 0.5;
         }
     }
-    float scaled = *DAT_011cd288.Setting_Float_00403e20() * DAT_011f6394.FUN_0084d030() * f;
-    float lim = *DAT_011cd568.Setting_Float_00403e20();
-    if (DAT_011e07b8)
-        lim = *DAT_011cde14.Setting_Float_00403e20();
+    float scaled = *fChase3rdPersonZUnitsPerSecond.Float_00403e20() * g_timeGlobal_011f6394_2.BSPerformanceTimer_Start() * f;
+    float lim = *fChaseCameraMax.Float_00403e20();
+    if (xFirstPerson_011e07b8)
+        lim = *fVanityModeWheelMax.Float_00403e20();
     if (state != 0)
     {
-        if (state == 1 && len < DAT_011e0768 + state * scaled)
+        if (state == 1 && len < g_fChaseCameraDistance + state * scaled)
         {
-            DAT_011e0768 = len;
-            DAT_011e07dc = 0.0f;
+            g_fChaseCameraDistance = len;
+            g_fPlayerCameraSpeed = 0.0f;
             state = 0;
         }
         else
-            DAT_011e0768 += state * scaled;
-        if (DAT_011e0768 > lim)
+            g_fChaseCameraDistance += state * scaled;
+        if (g_fChaseCameraDistance > lim)
         {
-            DAT_011e0768 = lim;
-            DAT_011e07dc = 0.0f;
+            g_fChaseCameraDistance = lim;
+            g_fPlayerCameraSpeed = 0.0f;
             state = 0;
         }
-        else if (DAT_011e0768 < 0.0)
+        else if (g_fChaseCameraDistance < 0.0)
         {
-            DAT_011e0768 = 0.0f;
-            DAT_011e07dc = 0.0f;
+            g_fChaseCameraDistance = 0.0f;
+            g_fPlayerCameraSpeed = 0.0f;
             state = 0;
         }
     }
-    else if (abSnapXY || DAT_011e07c3)
+    else if (abSnapXY || g_bSnapCameraPending)
     {
-        DAT_011e0768 = len;
-        DAT_011e07c3 = 0;
+        g_fChaseCameraDistance = len;
+        g_bSnapCameraPending = 0;
     }
     else
     {
-        if (len <= DAT_011e0768)
-            DAT_011e0768 = len;
-        else if (len < DAT_011e0768 + scaled)
-            DAT_011e0768 = len;
+        if (len <= g_fChaseCameraDistance)
+            g_fChaseCameraDistance = len;
+        else if (len < g_fChaseCameraDistance + scaled)
+            g_fChaseCameraDistance = len;
         else
-            DAT_011e0768 += scaled;
-        if (!DAT_011e07c2 && DAT_011e0768 < *DAT_011cda94.Setting_Float_00403e20())
-            DAT_011e0768 = *DAT_011cda94.Setting_Float_00403e20();
-        if (DAT_011e0768 > lim)
-            DAT_011e0768 = lim;
+            g_fChaseCameraDistance += scaled;
+        if (!g_bForceVanityCamera && g_fChaseCameraDistance < *fVanityModeWheelMin.Float_00403e20())
+            g_fChaseCameraDistance = *fVanityModeWheelMin.Float_00403e20();
+        if (g_fChaseCameraDistance > lim)
+            g_fChaseCameraDistance = lim;
     }
-    NiPoint3 v128 = *apTargetPos + v60 * DAT_011e0768;
+    NiPoint3 v128 = *apTargetPos + v60 * g_fChaseCameraDistance;
     bool ok = false;
-    if (state != 0 || DAT_011f2250.FUN_0044ddc0() == 4)
+    if (state != 0 || actorVats_011f2250.GetFlags_0044ddc0_2() == 4)
     {
         if (state < 0)
         {
-            if (DAT_011e0768 < *DAT_011e0a84.Setting_Float_00403e20())
+            if (g_fChaseCameraDistance < *fZoom3rdPersonSnapDist.Float_00403e20())
             {
-                DAT_011e0768 = 0.0f;
-                DAT_011e07dc = 0.0f;
+                g_fChaseCameraDistance = 0.0f;
+                g_fPlayerCameraSpeed = 0.0f;
                 state = 0;
             }
         }
-        else if (DAT_011e0768 < *DAT_011e0a84.Setting_Float_00403e20())
-            DAT_011e0768 = *DAT_011e0a84.Setting_Float_00403e20();
+        else if (g_fChaseCameraDistance < *fZoom3rdPersonSnapDist.Float_00403e20())
+            g_fChaseCameraDistance = *fZoom3rdPersonSnapDist.Float_00403e20();
     }
-    else if (!Interface_IsMenuIDVisible(0x40c, 0) && DAT_011f2250.FUN_0044ddc0() != 4)
+    else if (!Interface_IsMenuIDVisible(0x40c, 0) && actorVats_011f2250.GetFlags_0044ddc0_2() != 4)
     {
-        void* o = FUN_009306d0();
+        void* o = GetCharController_009306d0();
         float ft = ((TObjShell*)this)->GetActorHeight() - 124.0;
-        if (field21c->CameraCaster_KeepOutOfCharacter(o, &v128, *DAT_011e09c8.Setting_Float_00403e20(), ft))
+        if (field21c->CameraCaster_KeepOutOfCharacter(o, &v128, *fCameraCasterPlayerSize.Float_00403e20(), ft))
             ok = true;
     }
     if (ok && !byte64d)
     {
-        if (DAT_011a3b38 > 0.0 && !DAT_011a3b32)
+        if (g_fPerspectiveBlendFactor > 0.0 && !g_bChaseCameraBlendBlocked)
         {
-            DAT_011a3b38 -= DAT_011f6394.FUN_0084d030() * 4.0;
-            if (DAT_011a3b38 < 0.0)
-                DAT_011a3b38 = 0.0f;
-            FUN_008c4640();
+            g_fPerspectiveBlendFactor -= g_timeGlobal_011f6394_2.BSPerformanceTimer_Start() * 4.0;
+            if (g_fPerspectiveBlendFactor < 0.0)
+                g_fPerspectiveBlendFactor = 0.0f;
+            UpdateActorPresentation_008c4640();
         }
     }
     else
     {
-        if (DAT_011a3b38 < 1.0)
+        if (g_fPerspectiveBlendFactor < 1.0)
         {
-            DAT_011a3b38 += DAT_011f6394.FUN_0084d030() * 4.0;
-            if (DAT_011a3b38 > 1.0 || (state != 0 || DAT_011f2250.FUN_0044ddc0() == 4))
-                DAT_011a3b38 = 1.0f;
-            FUN_008c4640();
+            g_fPerspectiveBlendFactor += g_timeGlobal_011f6394_2.BSPerformanceTimer_Start() * 4.0;
+            if (g_fPerspectiveBlendFactor > 1.0 || (state != 0 || actorVats_011f2250.GetFlags_0044ddc0_2() == 4))
+                g_fPerspectiveBlendFactor = 1.0f;
+            UpdateActorPresentation_008c4640();
         }
-        DAT_011a3b32 = 0;
+        g_bChaseCameraBlendBlocked = 0;
     }
-    NiPoint3 v14c = *apTargetPos + v60 * DAT_011e0768;
+    NiPoint3 v14c = *apTargetPos + v60 * g_fChaseCameraDistance;
     if (state != 0)
     {
         NiPoint3 v158 = *apCameraPos - v14c;
-        DAT_011e07dc = v158.Length() / DAT_011f6394.FUN_0084d030();
+        g_fPlayerCameraSpeed = v158.Length() / g_timeGlobal_011f6394_2.BSPerformanceTimer_Start();
         if (state == -1)
         {
-            NiPoint3 v16c = *apCameraPos - *(NiPoint3*)((ListShell*)DAT_011e07d0)->NiAVObject_GetWorldTranslate();
+            NiPoint3 v16c = *apCameraPos - *(NiPoint3*)((ListShell*)xpCameraB_011e07d0)->NiAVObject_GetWorldTranslate();
             if (v158.Length() >= v16c.Length())
             {
-                DAT_011e07dc = 0.0f;
-                DAT_011e0768 = 0.0f;
+                g_fPlayerCameraSpeed = 0.0f;
+                g_fChaseCameraDistance = 0.0f;
             }
         }
     }

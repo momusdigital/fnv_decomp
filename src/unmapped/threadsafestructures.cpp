@@ -7,65 +7,66 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x0044b4b0
+// src: GUESS 0x0044b4b0 (confidence: high)
 InterfacedClass::~InterfacedClass()
 {
 }
 
 int __cdecl FinishScriptRunLock(void*);
-struct FUN_0044b730_Class
+struct LockFreeMap_DecrementCount_Class
 {
     int* p;
     void LockFreeMap_DecrementCount();
 };
 // @fnv 0x0044b730
 // src: COMMUNITY 0x0044b730
-void FUN_0044b730_Class::LockFreeMap_DecrementCount()
+void LockFreeMap_DecrementCount_Class::LockFreeMap_DecrementCount()
 {
     FinishScriptRunLock((char*)this + 0x18);
 }
 
 extern int __cdecl InitScriptRunLock(void*);
 
-struct FUN_0044bbc0_Class
+struct ActorCause
 {
     void ActorCause_IncRefCount();
 };
 
 // @fnv 0x0044bbc0
-// src: COMMUNITY 0x0044bbc0
+// src: XBOX_DEBUG_PDB 0x0044bbc0
 // pdb: ActorCause::IncRefCount | ExtraDataList.obj | debug, upstream name already matches, high
-void FUN_0044bbc0_Class::ActorCause_IncRefCount()
+void ActorCause::ActorCause_IncRefCount()
 {
     InitScriptRunLock((char*)this + 0x18);
 }
 
-struct FUN_0044c1c0_Class
+struct IsGreaterOrEqual_Class
 {
     bool __thiscall IsGreaterOrEqual(unsigned int a, unsigned int b);
 };
 
 // @fnv 0x0044c1c0
-bool __thiscall FUN_0044c1c0_Class::IsGreaterOrEqual(unsigned int auiValue, unsigned int auiThreshold)
+bool __thiscall IsGreaterOrEqual_Class::IsGreaterOrEqual(unsigned int auiValue, unsigned int auiThreshold)
 {
     return auiValue >= auiThreshold;
 }
 
-struct FUN_0044f200_Class
+struct DrainFilteredQueue_Class
 {
     int* p;
-    void DrainFilteredQueue_0044f200();
+    void DrainFilteredQueue();
     void FilterListByQueueData();
 };
 
 // @fnv 0x0044f200
 // src: GUESS 0x0044f200 (confidence: low)
-void FUN_0044f200_Class::DrainFilteredQueue_0044f200()
+void DrainFilteredQueue_Class::DrainFilteredQueue()
 {
     while (reinterpret_cast<int*>(this)[8])
         FilterListByQueueData();
 }
 
-struct FUN_0044bd60_Class
+struct GetAt_Class
 {
     void* m;
     void* n;
@@ -77,13 +78,13 @@ struct FUN_0044bd60_Class
     void* t;
     RecursiveSpinLock lock;
     void* __thiscall LockFreeMap_GetInterface_0(int* a, void* b);
-    bool __thiscall LockFreeMap_T_Key_NiPointer_IOTask_GetAt_0044bd60(void* a, void* b);
+    bool __thiscall GetAt(void* a, void* b);
 };
 bool __fastcall LookupBucket(void*);
-// Locks the object's lock, calls FUN_00449f80 with a and b, passes the result to LookupBucket, unlocks, and returns that bool.
+// Locks the object's lock, calls LockFreeMap_GetInterface_0 with a and b, passes the result to LookupBucket, unlocks, and returns that bool.
 // @fnv 0x0044bd60
-// src: COMMUNITY 0x0044bd60
-bool __thiscall FUN_0044bd60_Class::LockFreeMap_T_Key_NiPointer_IOTask_GetAt_0044bd60(void* a, void* b)
+// src: GUESS 0x0044bd60 (confidence: high)
+bool __thiscall GetAt_Class::GetAt(void* a, void* b)
 {
     lock.Lock(0);
     bool r = LookupBucket(LockFreeMap_GetInterface_0((int*)a, b));
@@ -91,10 +92,10 @@ bool __thiscall FUN_0044bd60_Class::LockFreeMap_T_Key_NiPointer_IOTask_GetAt_004
     return r;
 }
 
-struct CF_0081c630
+struct ConstructMagicModelHitEffect_CF
 {
     int v;
-    CF_0081c630();
+    ConstructMagicModelHitEffect_CF();
 };
 class bhkRigidBody;
 #include "../../include/LockFreeQueue.h"
@@ -109,54 +110,56 @@ template <class T> class ThreadInterfaceManager
 };
 extern const char _kThreadSafeStructuresSourceFile[];
 
-struct FUN_0044c920 : InterfacedClass
+struct ConstructLockFreeHashMap_Class : InterfacedClass
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
-    CF_0081c630* m_pBuckets;
+    ConstructMagicModelHitEffect_CF* m_pBuckets;
     int m_iParam;
     ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>* m_pManager;
     int m_iArrayLength;
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
-    FUN_0044c920(unsigned int a, unsigned int buckets, int c);
+    ConstructLockFreeHashMap_Class(unsigned int a, unsigned int buckets, int c);
 };
 
 // Allocates bucket array, slot array and manager, and initializes the bucket count, parameter and counter fields.
 // @fnv 0x0044c920
-FUN_0044c920::FUN_0044c920(unsigned int auiSlotCount, unsigned int auiBucketCount, int aiParam)
+// src: GUESS 0x0044c920 (confidence: medium)
+ConstructLockFreeHashMap_Class::ConstructLockFreeHashMap_Class(unsigned int auiSlotCount, unsigned int auiBucketCount, int aiParam)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 
     AutoMemHelper mem(6, true, _kThreadSafeStructuresSourceFile, 0x390);
     m_iArrayLength = 0;
     m_uiBuckets = auiBucketCount;
-    m_pBuckets = new CF_0081c630[m_uiBuckets];
+    m_pBuckets = new ConstructMagicModelHitEffect_CF[m_uiBuckets];
     m_pSlots = new unsigned int[auiSlotCount * 3];
     m_iParam = aiParam;
     m_pManager = new ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>(auiSlotCount);
 }
 
-struct FUN_0044c760_class : InterfacedClass
+struct LockFreeMap_BSFileEntry_NiPointer_QueuedTexture : InterfacedClass
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
-    CF_0081c630* m_pBuckets;
+    ConstructMagicModelHitEffect_CF* m_pBuckets;
     int m_iParam;
     ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>* m_pManager;
     int m_iArrayLength;
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
 
-    FUN_0044c760_class(unsigned int aiMaxThreads, unsigned int aiNumBuckets, unsigned int aiDeleteBatchSize);
+    LockFreeMap_BSFileEntry_NiPointer_QueuedTexture(unsigned int aiMaxThreads, unsigned int aiNumBuckets, unsigned int aiDeleteBatchSize);
 };
 
 // Initializes the object: allocates bucket and slot arrays, stores the bucket count and parameter, and creates the manager.
 // @fnv 0x0044c760
+// src: XBOX_RETAIL_PDB 0x0044c760
 // pdb: LockFreeMap<BSFileEntry *,NiPointer<QueuedTexture> >::LockFreeMap<BSFileEntry *,NiPointer<QueuedTexture> > | ModelLoader.obj | retail, call graph, high
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 // pdb locals: tempMemContext
-FUN_0044c760_class::FUN_0044c760_class(unsigned int aiMaxThreads, unsigned int aiNumBuckets, unsigned int aiDeleteBatchSize)
+LockFreeMap_BSFileEntry_NiPointer_QueuedTexture::LockFreeMap_BSFileEntry_NiPointer_QueuedTexture(unsigned int aiMaxThreads, unsigned int aiNumBuckets, unsigned int aiDeleteBatchSize)
     : InterfacedClass()
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
@@ -165,7 +168,7 @@ FUN_0044c760_class::FUN_0044c760_class(unsigned int aiMaxThreads, unsigned int a
 
     m_iArrayLength = 0;
     m_uiBuckets = aiNumBuckets;
-    m_pBuckets = new CF_0081c630[m_uiBuckets];
+    m_pBuckets = new ConstructMagicModelHitEffect_CF[m_uiBuckets];
     m_pSlots = new unsigned int[3 * aiMaxThreads];
     m_iParam = aiDeleteBatchSize;
     m_pManager = new ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>(aiMaxThreads);
@@ -173,26 +176,27 @@ FUN_0044c760_class::FUN_0044c760_class(unsigned int aiMaxThreads, unsigned int a
 
 void* __cdecl operator new(unsigned int);
 
-struct FUN_006ec660 : InterfacedClass
+struct LockFreeMap_PathingRequest_PathingTaskData : InterfacedClass
 {
     int* m_pSlots;
     unsigned int m_uiBuckets;
-    CF_0081c630* m_pBuckets;
+    ConstructMagicModelHitEffect_CF* m_pBuckets;
     int m_iParam;
     ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>* m_pManager;
     int m_iArrayLength;
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
 
-    FUN_006ec660(unsigned int aiMaxThreads, unsigned int aiNumBuckets, int aiDeleteBatchSize);
+    LockFreeMap_PathingRequest_PathingTaskData(unsigned int aiMaxThreads, unsigned int aiNumBuckets, int aiDeleteBatchSize);
 };
 
 // Allocates the bucket array, slot array and manager from the given sizes, storing the counts and parameter.
 // @fnv 0x006ec660
+// src: XBOX_RETAIL_PDB 0x006ec660
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::LockFreeMap<PathingRequest *,PathingTaskData *> | PathManager.obj | retail, object-file run extension, high
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 // pdb locals: tempMemContext
-FUN_006ec660::FUN_006ec660(unsigned int aiMaxThreads, unsigned int aiNumBuckets, int aiDeleteBatchSize)
+LockFreeMap_PathingRequest_PathingTaskData::LockFreeMap_PathingRequest_PathingTaskData(unsigned int aiMaxThreads, unsigned int aiNumBuckets, int aiDeleteBatchSize)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 
@@ -200,7 +204,7 @@ FUN_006ec660::FUN_006ec660(unsigned int aiMaxThreads, unsigned int aiNumBuckets,
 
     m_iArrayLength = 0;
     m_uiBuckets = aiNumBuckets;
-    m_pBuckets = new CF_0081c630[m_uiBuckets];
+    m_pBuckets = new ConstructMagicModelHitEffect_CF[m_uiBuckets];
     m_pSlots = new int[aiMaxThreads * 3];
     m_iParam = aiDeleteBatchSize;
     m_pManager = new ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>(aiMaxThreads);
@@ -208,29 +212,30 @@ FUN_006ec660::FUN_006ec660(unsigned int aiMaxThreads, unsigned int aiNumBuckets,
 
 
 
-typedef LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag FUN_0044b500_LockFreeQueueInterface;
+typedef LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag LockFreeQueue_NiPointer_AttachDistant3DTask_LockFreeQueueInterface;
 
-template <> ThreadInterfaceManager<FUN_0044b500_LockFreeQueueInterface>::ThreadInterfaceManager(unsigned int);
+template <> ThreadInterfaceManager<LockFreeQueue_NiPointer_AttachDistant3DTask_LockFreeQueueInterface>::ThreadInterfaceManager(unsigned int);
 
-struct FUN_0044b500 : public InterfacedClass
+struct LockFreeQueue_NiPointer_AttachDistant3DTask : public InterfacedClass
 {
     LockFreeQueue<NiPointer<QueuedReference> >::LockFreeQueueNode* m_pHead;
     LockFreeQueue<NiPointer<QueuedReference> >::LockFreeQueueNode* m_pTail;
     void* m_pIntegerData;
     unsigned int* m_pSlots;
-    ThreadInterfaceManager<FUN_0044b500_LockFreeQueueInterface>* m_pManager;
+    ThreadInterfaceManager<LockFreeQueue_NiPointer_AttachDistant3DTask_LockFreeQueueInterface>* m_pManager;
     int m_iArrayLength;
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
 
-    FUN_0044b500(unsigned int numBuckets, void* value);
+    LockFreeQueue_NiPointer_AttachDistant3DTask(unsigned int numBuckets, void* value);
 };
 
 // @fnv 0x0044b500
+// src: XBOX_RETAIL_PDB 0x0044b500
 // pdb: LockFreeQueue<NiPointer<AttachDistant3DTask> >::LockFreeQueue<NiPointer<AttachDistant3DTask> > | ModelLoader.obj | retail, call graph, medium
 // pdb params: aiMaxThreads, aiDeleteBatchSize
 // pdb locals: tempMemContext
-FUN_0044b500::FUN_0044b500(unsigned int numBuckets, void* value)
+LockFreeQueue_NiPointer_AttachDistant3DTask::LockFreeQueue_NiPointer_AttachDistant3DTask(unsigned int numBuckets, void* value)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 
@@ -241,28 +246,29 @@ FUN_0044b500::FUN_0044b500(unsigned int numBuckets, void* value)
     m_pTail = m_pHead;
     m_pIntegerData = value;
     m_pSlots = new unsigned int[numBuckets * 2];
-    m_pManager = new ThreadInterfaceManager<FUN_0044b500_LockFreeQueueInterface>(numBuckets);
+    m_pManager = new ThreadInterfaceManager<LockFreeQueue_NiPointer_AttachDistant3DTask_LockFreeQueueInterface>(numBuckets);
 }
 
-struct FUN_00906160 : InterfacedClass
+struct ConstructLipTaskMap_Class : InterfacedClass
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
-    CF_0081c630* m_pBuckets;
+    ConstructMagicModelHitEffect_CF* m_pBuckets;
     int m_iParam;
     ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>* m_pManager;
     int m_iArrayLength;
     int unk1C;
     unsigned char m_kNode[8];
 
-    FUN_00906160(int a, unsigned int b, int c);
+    ConstructLipTaskMap_Class(int a, unsigned int b, int c);
 };
 
 // @fnv 0x00906160
+// src: GUESS 0x00906160 (confidence: medium)
 // pdb: LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMap<MobileObject *,NiPointer<LipTask> > | LipSyncBackgroundManager.obj | debug, object-file run extension, low
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 // pdb locals: tempMemContext
-FUN_00906160::FUN_00906160(int a, unsigned int auiBucketCount, int aiParam)
+ConstructLipTaskMap_Class::ConstructLipTaskMap_Class(int a, unsigned int auiBucketCount, int aiParam)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 
@@ -270,7 +276,7 @@ FUN_00906160::FUN_00906160(int a, unsigned int auiBucketCount, int aiParam)
 
     m_iArrayLength = 0;
     m_uiBuckets = auiBucketCount;
-    m_pBuckets = new CF_0081c630[m_uiBuckets];
+    m_pBuckets = new ConstructMagicModelHitEffect_CF[m_uiBuckets];
     m_pSlots = new unsigned int[a * 3];
     m_iParam = aiParam;
     m_pManager = new ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>(a);
@@ -289,24 +295,24 @@ struct Iteration
     unsigned int value;
     bool LockFreeMap_char_const_Model_LockFreeMapIterator_GetFinished();
     bool IsFlagSet();
-    void FUN_0044de40(bool);
-    void FUN_0044de80(bool);
+    void SetVisible(bool);
+    void SetTravelLocation(bool);
 };
-struct FUN_0044b8d0_Class
+struct ProcessIteration_Class
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     RecursiveSpinLock lock;
     Item* LockFreeMap_GetInterface_0(unsigned int, unsigned int*, unsigned int);
     Item* LockFreeMap_GetInterface_0(unsigned int);
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     bool ProcessIteration(Iteration*, unsigned int*, unsigned int, bool);
 };
-// Locks, walks the iteration to find a matching item via FUN_00449f80, stores its value in result, and returns whether the item passes FUN_00528bb0.
+// Locks, walks the iteration to find a matching item via LockFreeMap_GetInterface_0, stores its value in result, and returns whether the item passes LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt.
 // @fnv 0x0044b8d0
 // pdb: LockFreeMap<TESObjectREFR *,NiPointer<QueuedReference> >::GetNext | ModelLoader.obj | debug, object-file run extension, low
 // pdb params: arIterator, arKey, arData, abSwitchBuckets
 // pdb locals: bresult
-bool FUN_0044b8d0_Class::ProcessIteration(Iteration* pIteration, unsigned int* puiResult, unsigned int extra,
+bool ProcessIteration_Class::ProcessIteration(Iteration* pIteration, unsigned int* puiResult, unsigned int extra,
                                           bool retry)
 {
     lock.Lock(0);
@@ -322,7 +328,7 @@ bool FUN_0044b8d0_Class::ProcessIteration(Iteration* pIteration, unsigned int* p
             if (!pIteration->IsFlagSet())
             {
                 success = LockFreeMap_GetInterface_0(pIteration->index, &pIteration->value, extra)->j_GetFirst_LockFreeMapInterface_LockFreeMap_PAVTESObjectREFR_V_NiPointer_VQueuedReference_QAE_NIAAPAVTESObjectREFR_AAV_NiPointer_VQueuedReference_Z();
-                pIteration->FUN_0044de40(true);
+                pIteration->SetVisible(true);
             }
             else
             {
@@ -331,13 +337,13 @@ bool FUN_0044b8d0_Class::ProcessIteration(Iteration* pIteration, unsigned int* p
             if (!success)
             {
                 pIteration->index++;
-                if (pIteration->index >= FUN_0044ddc0())
+                if (pIteration->index >= GetFlags_0044ddc0_2())
                 {
-                    pIteration->FUN_0044de80(true);
+                    pIteration->SetTravelLocation(true);
                 }
                 else if (retry)
                 {
-                    pIteration->FUN_0044de40(false);
+                    pIteration->SetVisible(false);
                     continue;
                 }
             }
@@ -356,7 +362,7 @@ bool FUN_0044b8d0_Class::ProcessIteration(Iteration* pIteration, unsigned int* p
     return success;
 }
 
-struct FUN_0044c000_Target
+struct LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_SetAt_Target
 {
     virtual void v00() = 0;
     virtual void v01() = 0;
@@ -370,9 +376,9 @@ struct FUN_0044c000_Target
     virtual int v09(unsigned int a, unsigned int b, unsigned int c, unsigned int d) = 0;
 };
 
-struct FUN_0044c000_cls
+struct LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_SetAt_Class
 {
-    FUN_0044c000_Target* m_00;
+    LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_SetAt_Target* m_00;
 
     void InsertOrReplace(int x);
     void LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_SetAt(unsigned int a, unsigned int b, unsigned char c);
@@ -384,52 +390,54 @@ struct FUN_0044c000_cls
 // pdb: LockFreeMap<TESObjectREFR *,NiPointer<QueuedHelmet> >::GetAt | ModelLoader.obj | debug, object-file run extension, low
 // pdb params: aKey, arData
 // pdb locals: bResult
-void FUN_0044c000_cls::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_SetAt(unsigned int uiValue, unsigned int b, unsigned char c)
+void LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_SetAt_Class::LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_SetAt(unsigned int uiValue, unsigned int b, unsigned char c)
 {
     InsertOrReplace(m_00->v09(uiValue, uiValue, b, c));
 }
 
-struct FUN_0044c270 : InterfacedClass
+struct ConstructLockFreeMap_Class : InterfacedClass
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
-    CF_0081c630* m_pBuckets;
+    ConstructMagicModelHitEffect_CF* m_pBuckets;
     int m_iParam;
     ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>* m_pManager;
     int m_iArrayLength;
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
 
-    FUN_0044c270(unsigned int a, unsigned int buckets, int c);
+    ConstructLockFreeMap_Class(unsigned int a, unsigned int buckets, int c);
 };
 
 // Initializes the object: allocates bucket and slot arrays, stores the bucket count and parameter, and creates the manager.
 // @fnv 0x0044c270
-FUN_0044c270::FUN_0044c270(unsigned int a, unsigned int auiBucketCount, int aiParam)
+// src: GUESS 0x0044c270 (confidence: medium)
+ConstructLockFreeMap_Class::ConstructLockFreeMap_Class(unsigned int a, unsigned int auiBucketCount, int aiParam)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 
     AutoMemHelper mem(6, true, _kThreadSafeStructuresSourceFile, 0x390);
     m_iArrayLength = 0;
     m_uiBuckets = auiBucketCount;
-    m_pBuckets = new CF_0081c630[m_uiBuckets];
+    m_pBuckets = new ConstructMagicModelHitEffect_CF[m_uiBuckets];
     m_pSlots = new unsigned int[a * 3];
     m_iParam = aiParam;
     m_pManager = new ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>(a);
 }
 
-struct FUN_0044c3f0 : InterfacedClass
+struct DestroyLockFreeMap_Class : InterfacedClass
 {
     void* first;
     void* unused;
     void* second;
     void ClearBucketsAndRecreateManager(int flag);
-    ~FUN_0044c3f0();
+    ~DestroyLockFreeMap_Class();
 };
-// Calls FUN_0044c480(1), then frees the second and first pointers with operator delete.
+// Calls ClearBucketsAndRecreateManager_Class(1), then frees the second and first pointers with operator delete.
 // @fnv 0x0044c3f0
+// src: GUESS 0x0044c3f0 (confidence: medium)
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::~LockFreeMap<PathingRequest *,PathingTaskData *> | PathManager.obj | debug, object-file run extension, low
-FUN_0044c3f0::~FUN_0044c3f0()
+DestroyLockFreeMap_Class::~DestroyLockFreeMap_Class()
 {
     ClearBucketsAndRecreateManager(1);
     void* savedSecond = second;
@@ -515,12 +523,12 @@ void TSHashTable::ClearBucketsAndRecreateManager(bool bNoRecreate)
     m_lock.Unlock();
 }
 
-struct QueueEntry44c640
+struct LockFreeMap_PathingRequest_PathingTaskData_QueueEntry
 {
     bool TryA();
     bool TryB();
 };
-struct QueueIter44c640
+struct LockFreeMap_PathingRequest_PathingTaskData_QueueIter
 {
     int unk00;
     unsigned int uiIndex;
@@ -530,7 +538,7 @@ struct QueueIter44c640
     void SetVisible(bool);
     void SetFinished(bool);
 };
-struct Queue44c640
+struct LockFreeMap_PathingRequest_PathingTaskData_Queue
 {
     void* unk00;
     void* unk04;
@@ -541,9 +549,9 @@ struct Queue44c640
     void* unk18;
     void* unk1C;
     RecursiveSpinLock lock;
-    QueueEntry44c640* GetEntry(unsigned int idx, void** item, int param);
+    LockFreeMap_PathingRequest_PathingTaskData_QueueEntry* GetEntry(unsigned int idx, void** item, int param);
     unsigned int GetCount();
-    bool LockFreeMap_PathingRequest_PathingTaskData_GetNext(QueueIter44c640* arIterator, void** arKey, int arData, bool abSwitchBuckets);
+    bool LockFreeMap_PathingRequest_PathingTaskData_GetNext(LockFreeMap_PathingRequest_PathingTaskData_QueueIter* arIterator, void** arKey, int arData, bool abSwitchBuckets);
 };
 
 // @fnv 0x0044c640
@@ -551,7 +559,7 @@ struct Queue44c640
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::GetNext | PathManager.obj | retail, call graph (shared callers), high
 // pdb params: arIterator, arKey, arData, abSwitchBuckets
 // pdb locals: bresult
-bool Queue44c640::LockFreeMap_PathingRequest_PathingTaskData_GetNext(QueueIter44c640* arIterator, void** arKey, int arData, bool abSwitchBuckets)
+bool LockFreeMap_PathingRequest_PathingTaskData_Queue::LockFreeMap_PathingRequest_PathingTaskData_GetNext(LockFreeMap_PathingRequest_PathingTaskData_QueueIter* arIterator, void** arKey, int arData, bool abSwitchBuckets)
 {
     lock.Lock(0);
     bool result = false;
@@ -630,9 +638,9 @@ int C44C8E0Map::LookupBucket(int iKey, int iSize)
     return GetBucket(m_pkHasher->Hash(iKey, iKey, iSize));
 }
 
-void __cdecl FormHeapFreeAndLog_00401030(void* apMemory);
+void __cdecl TESFile_FreeDecompressedBuffer(void* apMemory);
 
-struct FUN_0044cae0_cls : InterfacedClass
+struct DestroyLockFreeContainer_Class : InterfacedClass
 {
     int m_04;
     int unk08;
@@ -640,17 +648,18 @@ struct FUN_0044cae0_cls : InterfacedClass
 
     void Shutdown(int aFlag);
 
-    ~FUN_0044cae0_cls();
+    ~DestroyLockFreeContainer_Class();
 };
 
 // @fnv 0x0044cae0
-FUN_0044cae0_cls::~FUN_0044cae0_cls()
+// src: GUESS 0x0044cae0 (confidence: medium)
+DestroyLockFreeContainer_Class::~DestroyLockFreeContainer_Class()
 {
     Shutdown(1);
     void* pC_ = (void*)m_0c;
-    FormHeapFreeAndLog_00401030(pC_);
+    TESFile_FreeDecompressedBuffer(pC_);
     void* p4 = (void*)m_04;
-    FormHeapFreeAndLog_00401030(p4);
+    TESFile_FreeDecompressedBuffer(p4);
 }
 
 struct Dispatch
@@ -668,18 +677,18 @@ struct Dispatch
     virtual void Slot0A(unsigned int value);
     void LockFreeMap_DeleteNode(unsigned int* argument);
 };
-void __cdecl FormHeapFreeAndLog_00401030(void* object);
-// Calls Slot0A with the value pointed to by argument, then passes argument to FUN_00401030.
+void __cdecl TESFile_FreeDecompressedBuffer(void* object);
+// Calls Slot0A with the value pointed to by argument, then passes argument to FreeDecompressedBuffer.
 // @fnv 0x0044dde0
 // src: COMMUNITY 0x0044dde0
 void Dispatch::LockFreeMap_DeleteNode(unsigned int* puiValue)
 {
     Slot0A(*puiValue);
     void* target = puiValue;
-    FormHeapFreeAndLog_00401030(target);
+    TESFile_FreeDecompressedBuffer(target);
 }
 
-struct FUN_0044de20_cls
+struct IsFlagSet_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -688,43 +697,45 @@ struct FUN_0044de20_cls
     bool IsFlagSet();
 };
 // @fnv 0x0044de20
-bool FUN_0044de20_cls::IsFlagSet()
+bool IsFlagSet_Class::IsFlagSet()
 {
     return (this->unk0C & 1) ? true : false;
 }
 
-struct FUN_006661e0 : InterfacedClass
+struct DestroyRefrTreeNodeMap_Class : InterfacedClass
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
-    CF_0081c630* m_pBuckets;
+    ConstructMagicModelHitEffect_CF* m_pBuckets;
     int m_iParam;
     void ClearBucketsAndRecreateManager(int flag);
-    ~FUN_006661e0();
+    ~DestroyRefrTreeNodeMap_Class();
 };
-// Calls FUN_0044c480(1), then deletes m_pBuckets and m_pSlots.
+// Calls ClearBucketsAndRecreateManager_Class(1), then deletes m_pBuckets and m_pSlots.
 // @fnv 0x006661e0
+// src: GUESS 0x006661e0 (confidence: medium)
 // pdb: LockFreeMap<TESObjectREFR *,BSTreeNode *>::~LockFreeMap<TESObjectREFR *,BSTreeNode *> | BSTreeManager.obj | debug, object-file run extension, low
-FUN_006661e0::~FUN_006661e0()
+DestroyRefrTreeNodeMap_Class::~DestroyRefrTreeNodeMap_Class()
 {
     ClearBucketsAndRecreateManager(1);
     delete m_pBuckets;
     delete m_pSlots;
 }
 
-struct FUN_006ec870 : InterfacedClass
+struct DestroyLockFreeHashTable_Class : InterfacedClass
 {
     int* m_pSlots;
     unsigned int m_uiBuckets;
-    CF_0081c630* m_pBuckets;
+    ConstructMagicModelHitEffect_CF* m_pBuckets;
     int m_iParam;
 
     void __thiscall ClearBucketsAndRecreateManager(int value);
-    ~FUN_006ec870();
+    ~DestroyLockFreeHashTable_Class();
 };
 
 // @fnv 0x006ec870
-FUN_006ec870::~FUN_006ec870()
+// src: GUESS 0x006ec870 (confidence: medium)
+DestroyLockFreeHashTable_Class::~DestroyLockFreeHashTable_Class()
 {
     ClearBucketsAndRecreateManager(1);
     delete m_pBuckets;
@@ -766,9 +777,9 @@ Iterator44B* Container44B::CreateBucketIterator(int iBucketIndex)
     return new Iterator44B(this, &m_ppvBuckets[iBucketIndex * 2], &m_ppvBuckets[iBucketIndex * 2 + 1]);
 }
 
-void* __cdecl FUN_00401460(void*, const void*, unsigned int);
+void* __cdecl __memcpy_00401460(void*, const void*, unsigned int);
 
-struct FUN_0044f220_Queue
+struct FilterListByQueueData_Queue
 {
     void* vtable;
     void* m_pData;
@@ -776,15 +787,15 @@ struct FUN_0044f220_Queue
     void __thiscall LockFreeMap_DeleteNode(void*);
 };
 
-struct FUN_0044f220_Node
+struct FilterListByQueueData_Node
 {
     int unk00;
     int unk04;
-    FUN_0044f220_Node* __thiscall FUN_00726070();
-    void __thiscall FUN_006ecd40(void*);
+    FilterListByQueueData_Node* __thiscall BSstrcat_00726070();
+    void __thiscall Initialize_006ecd40(void*);
 };
 
-struct FUN_0044f220_Class : FUN_0044f200_Class
+struct FilterListByQueueData_Class : DrainFilteredQueue_Class
 {
     int unk04;
     int unk08;
@@ -792,24 +803,24 @@ struct FUN_0044f220_Class : FUN_0044f200_Class
     int unk10;
     int unk14;
     int unk18;
-    FUN_0044f220_Node* m_pHead;
+    FilterListByQueueData_Node* m_pHead;
     int m_iArrayLength;
 };
 
 // Copies the queue's data into a temporary array, keeps only list nodes whose address appears in it, relinks them, and stores the kept count.
 // @fnv 0x0044f220
-void FUN_0044f200_Class::FilterListByQueueData()
+void DrainFilteredQueue_Class::FilterListByQueueData()
 {
     AutoMemHelper guard5(6, true, _kThreadSafeStructuresSourceFile, 0x362);
-    int numSlots = ((FUN_0044f220_Queue*)p)->LockFreeMap_GetMaxThreads() * 3;
+    int numSlots = ((FilterListByQueueData_Queue*)p)->LockFreeMap_GetMaxThreads() * 3;
     unsigned int* pArray = new unsigned int[numSlots];
-    FUN_00401460(pArray, ((FUN_0044f220_Queue*)p)->m_pData, numSlots * 4);
-    FUN_0044f220_Node* pTail = 0;
+    __memcpy_00401460(pArray, ((FilterListByQueueData_Queue*)p)->m_pData, numSlots * 4);
+    FilterListByQueueData_Node* pTail = 0;
     int iCount2 = 0;
-    while (((FUN_0044f220_Class*)this)->m_pHead != 0)
+    while (((FilterListByQueueData_Class*)this)->m_pHead != 0)
     {
-        FUN_0044f220_Node* pEntry2 = ((FUN_0044f220_Class*)this)->m_pHead;
-        ((FUN_0044f220_Class*)this)->m_pHead = ((FUN_0044f220_Class*)this)->m_pHead->FUN_00726070();
+        FilterListByQueueData_Node* pEntry2 = ((FilterListByQueueData_Class*)this)->m_pHead;
+        ((FilterListByQueueData_Class*)this)->m_pHead = ((FilterListByQueueData_Class*)this)->m_pHead->BSstrcat_00726070();
         bool found4 = false;
         for (unsigned int i2 = 0; i2 < (unsigned int)numSlots; ++i2)
         {
@@ -821,65 +832,66 @@ void FUN_0044f200_Class::FilterListByQueueData()
         }
         if (found4)
         {
-            pEntry2->FUN_006ecd40(pTail);
+            pEntry2->Initialize_006ecd40(pTail);
             pTail = pEntry2;
             ++iCount2;
         }
         else
         {
-            pEntry2->FUN_006ecd40(0);
-            ((FUN_0044f220_Queue*)p)->LockFreeMap_DeleteNode(pEntry2);
+            pEntry2->Initialize_006ecd40(0);
+            ((FilterListByQueueData_Queue*)p)->LockFreeMap_DeleteNode(pEntry2);
         }
     }
     delete[] pArray;
-    ((FUN_0044f220_Class*)this)->m_pHead = pTail;
-    ((FUN_0044f220_Class*)this)->m_iArrayLength = iCount2;
+    ((FilterListByQueueData_Class*)this)->m_pHead = pTail;
+    ((FilterListByQueueData_Class*)this)->m_iArrayLength = iCount2;
 }
 
-struct FUN_00665cb0 : InterfacedClass
+struct ConstructRefrTreeNodeMap_Class : InterfacedClass
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
-    CF_0081c630* m_pBuckets;
+    ConstructMagicModelHitEffect_CF* m_pBuckets;
     int m_iParam;
     ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>* m_pManager;
     int m_iArrayLength;
     int unk1C;
     unsigned char m_kNode[sizeof(SL)];
 
-    FUN_00665cb0(unsigned int a, unsigned int buckets, int c);
+    ConstructRefrTreeNodeMap_Class(unsigned int a, unsigned int buckets, int c);
 };
 
 // Allocates bucket array, slot array and manager, and stores the bucket count and parameter.
 // @fnv 0x00665cb0
+// src: GUESS 0x00665cb0 (confidence: medium)
 // pdb: LockFreeMap<TESObjectREFR *,BSTreeNode *>::LockFreeMap<TESObjectREFR *,BSTreeNode *> | BSTreeManager.obj | retail, object-file run extension, low
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 // pdb locals: tempMemContext
-FUN_00665cb0::FUN_00665cb0(unsigned int a, unsigned int uiBucketCount, int iParam)
+ConstructRefrTreeNodeMap_Class::ConstructRefrTreeNodeMap_Class(unsigned int a, unsigned int uiBucketCount, int iParam)
 {
     reinterpret_cast<SL*>(m_kNode)->SL::SL();
 
     AutoMemHelper mem(6, true, _kThreadSafeStructuresSourceFile, 0x390);
     m_iArrayLength = 0;
     m_uiBuckets = uiBucketCount;
-    m_pBuckets = new CF_0081c630[m_uiBuckets];
+    m_pBuckets = new ConstructMagicModelHitEffect_CF[m_uiBuckets];
     m_pSlots = new unsigned int[a * 3];
     m_iParam = iParam;
     m_pManager = new ThreadInterfaceManager<LockFreeQueue<bhkRigidBody*>::QueueDeleteManagerTag>(a);
 }
 
-struct HashMap44c1e0 : InterfacedClass
+struct HashMap_HashMap : InterfacedClass
 {
     unsigned int* m_pSlots;
     unsigned int m_uiBuckets;
-    CF_0081c630* m_pBuckets;
+    ConstructMagicModelHitEffect_CF* m_pBuckets;
     int m_iParam;
     void ClearBucketsAndRecreateManager(int flag);
-    ~HashMap44c1e0();
+    ~HashMap_HashMap();
 };
-// Destructor that calls FUN_0044c480(1) and deletes m_pBuckets and m_pSlots.
+// Destructor that calls ClearBucketsAndRecreateManager_Class(1) and deletes m_pBuckets and m_pSlots.
 // @fnv 0x0044c1e0
-HashMap44c1e0::~HashMap44c1e0()
+HashMap_HashMap::~HashMap_HashMap()
 {
     ClearBucketsAndRecreateManager(1);
     delete m_pBuckets;

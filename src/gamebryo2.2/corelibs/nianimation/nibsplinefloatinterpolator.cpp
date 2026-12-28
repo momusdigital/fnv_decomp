@@ -32,6 +32,7 @@ template <class T> void NiBinaryStream::Read(T& value)
 }
 // Calls the base NiBSplineInterpolator::LoadBinary, then reads m_fFloatValue and m_kFloatCPHandle from the stream input.
 // @fnv 0x00a50cd0
+// src: XBOX_RETAIL_PDB 0x00a50cd0
 // pdb: NiBSplineFloatInterpolator::LoadBinary | NiBSplineFloatInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiBSplineFloatInterpolator::LoadBinary(NiStream& kStream)
@@ -81,29 +82,30 @@ struct GlobalObjX
 {
     int x;
 };
-extern GlobalObjX g_011f401c_arg1;
+extern GlobalObjX g_kBSplineCompFloatInterpolatorRTTI_arg1;
 // @fnv 0x00a50b70
 // src: COMMUNITY 0x00a50b70
 GlobalObjX* NiBSplineFloatInterpolator_GetRTTI()
 {
-    return &g_011f401c_arg1;
+    return &g_kBSplineCompFloatInterpolatorRTTI_arg1;
 }
 
 __declspec(noinline) void __fastcall DestroyBSplineInterpolator(NiBSplineInterpolator* self, int);
-void __cdecl __Dummy_00b6fef0(void*, unsigned int);
+void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
 // @fnv 0x00a50b80
-void* __fastcall FUN_00a50b80(void* self, int, unsigned int flags)
+// src: EXE 0x00a50b80
+void* __fastcall ScalarDeletingDestructor(void* self, int, unsigned int flags)
 {
     (((ThisCallStub*)static_cast<NiBSplineInterpolator*>(self))->*MemberCall<void (ThisCallStub::*)()>(DestroyBSplineInterpolator))();
     if (flags & 1)
-        __Dummy_00b6fef0(self, 0x24);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(self, 0x24);
     return self;
 }
 
 void __fastcall NiBSplineInterpolator_ctor(NiBSplineInterpolator* self, int, int, int);
 void __fastcall NiBSplineInterpolator_CopyMembers(NiBSplineInterpolator* pkDest, int, NiBSplineInterpolator* object,
                                        CloningProcess& cloning);
-extern int DAT_010997f4;
+extern int NiBSplineFloatInterpolator_vtable;
 // Allocates a new object, initialises it, copies the float value and handle from this, and returns the clone.
 // @fnv 0x00a50c20
 // pdb: NiBSplineFloatInterpolator::CreateClone | NiBSplineFloatInterpolator.obj | retail, object-file run extension, low
@@ -115,7 +117,7 @@ NiBSplineFloatInterpolator* __fastcall CloneFloatInterpolator(NiBSplineFloatInte
     if (pkObject)
     {
         (((ThisCallStub*)pkObject)->*MemberCall<void (ThisCallStub::*)(int, int)>(NiBSplineInterpolator_ctor))(0, 0);
-        *(void**)pkObject = (void*)&DAT_010997f4;
+        *(void**)pkObject = (void*)&NiBSplineFloatInterpolator_vtable;
         pkObject->m_kFloatCPHandle = 0xffff;
     }
     else
@@ -130,18 +132,19 @@ NiBSplineFloatInterpolator* __fastcall CloneFloatInterpolator(NiBSplineFloatInte
 
 void __fastcall GetBSplineInterpolatorStrings(NiBSplineInterpolator* self, int, StrArr* strings);
 
-char* __cdecl _FUN_00a7d330(char const* value);
+char* __cdecl NiGetViewerString_00a7d330(char const* value);
 char* __cdecl NiGetViewerString_00a7d550(char const* name, float value);
 char* __cdecl NiGetViewerString_00a7d510(char const* name, char const* value);
 
 // @fnv 0x00a50d30
+// src: XBOX_RETAIL_PDB 0x00a50d30
 // pdb: NiBSplineFloatInterpolator::GetViewerStrings | NiBSplineFloatInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall SerializeToStrings(NiBSplineFloatInterpolator* self, int, StrArr* strings)
 {
     (((ThisCallStub*)self)->*MemberCall<void (ThisCallStub::*)(StrArr*)>(GetBSplineInterpolatorStrings))(strings);
 
-    char* value = _FUN_00a7d330(reinterpret_cast<char const*>(g_011f401c_arg1.x));
+    char* value = NiGetViewerString_00a7d330(reinterpret_cast<char const*>(g_kBSplineCompFloatInterpolatorRTTI_arg1.x));
 
     unsigned int index = strings->m_usSize;
     if (index >= strings->m_usMaxSize)
@@ -213,14 +216,15 @@ void __fastcall SaveFloatInterpolator(NiBSplineFloatInterpolator* self, int, NiS
 
 #include <windows.h>
 
-extern int DAT_0109ae8c;
+extern int NiBSplineInterpolator_vtable;
 void __fastcall DestroyInterpolator(NiInterpolator* self, int);
 
 // @fnv 0x00a57f80
+// src: XBOX_RETAIL_PDB 0x00a57f80
 // pdb: NiBSplineInterpolator::~NiBSplineInterpolator | NiBSplineInterpolator.obj | retail, call graph (shared callers), medium
 __declspec(noinline) void __fastcall DestroyBSplineInterpolator(NiBSplineInterpolator* self, int)
 {
-    *(void* volatile*)self = (void*)&DAT_0109ae8c;
+    *(void* volatile*)self = (void*)&NiBSplineInterpolator_vtable;
     NiBSplineBasisData* second = *(NiBSplineBasisData* volatile*)&self->m_spBasisData.m_pObject;
     if (second != 0)
     {

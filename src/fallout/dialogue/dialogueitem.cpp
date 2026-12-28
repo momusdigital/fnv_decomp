@@ -15,6 +15,7 @@
 #include "../../../include/TESSaveLoadGame.h"
 
 // @fnv 0x0083c820
+// src: XBOX_DEBUG_PDB 0x0083c820
 // pdb: DialogueItem::GetCurrentResponse | DialogueItem.obj | debug, call graph, high
 DialogueResponse* DialogueItem::GetActiveResponse()
 {
@@ -31,16 +32,16 @@ TESObjectREFR* __fastcall GetDialogueItemReferenceAt6C(DialogueItem* item)
     return *(TESObjectREFR**)((char*)item + 0x6c);
 }
 
-void* __fastcall _ref_00726070(void* pThis);
+void* __fastcall BSstrcat_00726070_2(void* pThis);
 
 // @fnv 0x0083c7e0
-// src: XBOX_PDB 0x0083c7e0
+// src: XBOX_DEBUG_PDB 0x0083c7e0
 // pdb: DialogueItem::NextResponse | DialogueItem.obj | debug, call graph, high
-bool DialogueItem::NextResponse_0083c7e0()
+bool DialogueItem::DialogueItem_NextResponse()
 {
     if (pCurrentResponse)
     {
-        pCurrentResponse = static_cast<BSSimpleList<DialogueResponse*>*>(_ref_00726070(pCurrentResponse));
+        pCurrentResponse = static_cast<BSSimpleList<DialogueResponse*>*>(BSstrcat_00726070_2(pCurrentResponse));
     }
     return pCurrentResponse != 0;
 }
@@ -53,6 +54,7 @@ struct DialogueDeleteFlags
     unsigned int flags;
 };
 // @fnv 0x005c90d0
+// src: GUESS 0x005c90d0 (confidence: high)
 // pdb: DialogueItem::`scalar deleting destructor' | TESScriptFunctions.obj | debug, call graph, high
 void* __fastcall DeleteDialogueItem(DialogueItem* item, DialogueDeleteFlags argument)
 {
@@ -62,7 +64,7 @@ void* __fastcall DeleteDialogueItem(DialogueItem* item, DialogueDeleteFlags argu
     return item;
 }
 
-namespace fnv_0083c670 {
+namespace fnv_DialogueItem_0083c670 {
 // pdb: class DialogueResponse, size 0x2c, 9 members
 struct DialogueResponse
 {
@@ -71,29 +73,30 @@ struct DialogueResponse
 struct ListX
 {
     ~ListX();
-    bool _ref_008256d0();
-    DialogueResponse** _ref_006815c0();
-    void _ref_0063f7b0();
+    bool IsEmpty_008256d0();
+    DialogueResponse** GetItem_ref_006815c0();
+    void RemoveHead_0063f7b0();
 };
-}  // namespace fnv_0083c670
+}  // namespace fnv_DialogueItem_0083c670
 
 // Destructor that repeatedly deletes the list's current DialogueResponse and advances until the list reports empty.
 // @fnv 0x0083c670
+// src: XBOX_RETAIL_PDB 0x0083c670
 // pdb: DialogueItem::~DialogueItem | DialogueItem.obj | retail, upstream name already matches, high
 // pdb locals: pList
 DialogueItem::~DialogueItem()
 {
-    fnv_0083c670::ListX* pList = reinterpret_cast<fnv_0083c670::ListX*>(&lResponses);
-    while (pList && !pList->_ref_008256d0())
+    fnv_DialogueItem_0083c670::ListX* pList = reinterpret_cast<fnv_DialogueItem_0083c670::ListX*>(&lResponses);
+    while (pList && !pList->IsEmpty_008256d0())
     {
-        delete *pList->_ref_006815c0();
-        pList->_ref_0063f7b0();
+        delete *pList->GetItem_ref_006815c0();
+        pList->RemoveHead_0063f7b0();
     }
 }
 
-struct FUN_0083c9e0_resp
+struct DialogueResponse_resp
 {
-    unsigned short ProcessAndReturnValue_0083d420();
+    unsigned short GetSaveSize();
 };
 // @fnv 0x0083c9e0
 // pdb: DialogueItem::GetSaveSize | DialogueItem.obj | debug, object-file run extension, low
@@ -105,8 +108,8 @@ unsigned short __fastcall GetDialogueItemSaveSize(DialogueItem* item)
     BSSimpleList<DialogueResponse*>* pIter = &item->lResponses;
     while (pIter && !pIter->IsEmpty())
     {
-        FUN_0083c9e0_resp* pResponse = reinterpret_cast<FUN_0083c9e0_resp*>(pIter->GetItem());
-        usSize += pResponse->ProcessAndReturnValue_0083d420();
+        DialogueResponse_resp* pResponse = reinterpret_cast<DialogueResponse_resp*>(pIter->GetItem());
+        usSize += pResponse->GetSaveSize();
         pIter = pIter->GetNext();
     }
     usSize += 1;
@@ -163,9 +166,9 @@ DialogueResponse* DialogueItem::GetResponseByIndex(short index)
     return 0;
 }
 
-bool __fastcall _ref_008256d0(void*);
-DialogueResponse*& __fastcall _ref_006815c0(void*);
-void* __fastcall _ref_00726070(void*);
+bool __fastcall IsEmpty_008256d0(void*);
+DialogueResponse*& __fastcall GetItem_ref_006815c0(void*);
+void* __fastcall BSstrcat_00726070_2(void*);
 struct DialogueResponseArgument
 {
     DialogueResponse* response;
@@ -177,14 +180,14 @@ struct DialogueResponseArgument
 void __fastcall SetActiveDialogueResponse(DialogueItem* item, DialogueResponseArgument argument)
 {
     void* pCurrentElementNext = (void*)item;
-    while (pCurrentElementNext && !_ref_008256d0(pCurrentElementNext))
+    while (pCurrentElementNext && !IsEmpty_008256d0(pCurrentElementNext))
     {
-        if (argument.response == _ref_006815c0(pCurrentElementNext))
+        if (argument.response == GetItem_ref_006815c0(pCurrentElementNext))
         {
             item->pCurrentResponse = static_cast<BSSimpleList<DialogueResponse*>*>(pCurrentElementNext);
             break;
         }
-        pCurrentElementNext = _ref_00726070(pCurrentElementNext);
+        pCurrentElementNext = BSstrcat_00726070_2(pCurrentElementNext);
     }
 }
 
@@ -239,6 +242,7 @@ void __fastcall SaveDialogueItemToSave(DialogueItem* item)
 
 TESForm* GetFormByID(unsigned int);
 // @fnv 0x0083cdf0
+// src: XBOX_DEBUG_PDB 0x0083cdf0
 // pdb: DialogueItem::InitLoadGame | DialogueItem.obj | debug, object-file gap fill, medium
 // pdb locals: ispeakerID
 void __fastcall ResolveDialogueItemSpeaker(DialogueItem* item)
@@ -285,7 +289,7 @@ void __fastcall DialogueItem_SaveGame(DialogueItem* item, DialogueSaveBufferArgu
         }
         pCurrentElementNext = pCurrentElementNext->GetNext();
     }
-    argument.buffer->SaveVariableSizedValue_00865ff0(isaveGameCount, isaveGameBufferPos);
+    argument.buffer->BGSSaveGameBuffer_SaveVariableSizedValue(isaveGameCount, isaveGameBufferPos);
     scurrentResponse = item->pCurrentResponse ? item->GetResponseIndex(item->pCurrentResponse->GetItem()) : -1;
     argument.buffer->SaveData(static_cast<void*>(&scurrentResponse), 2, 0);
     argument.buffer->SerializeFormData(static_cast<void*>(item->pInfo), 0);
@@ -295,7 +299,7 @@ void __fastcall DialogueItem_SaveGame(DialogueItem* item, DialogueSaveBufferArgu
 }
 
 
-namespace fnv_0083c520 {
+namespace fnv_DialogueItem {
 struct DialogueResponse
 {
     DialogueResponse(TESQuest*, TESTopic*, TESTopicInfo*, TESObjectREFR*, TESResponse*);
@@ -313,10 +317,11 @@ struct DialogueResponse
     TESQuest* pQuest;
     TESObjectREFR* m_pDialogueSpeaker;
 };
-}  // namespace fnv_0083c520
+}  // namespace fnv_DialogueItem
 
 // Constructs a dialogue response list by iterating over TESResponse entries from apInfo and appending a DialogueResponse for each.
 // @fnv 0x0083c520
+// src: XBOX_RETAIL_PDB 0x0083c520
 // pdb: DialogueItem::DialogueItem | DialogueItem.obj | retail, upstream name already matches, high
 DialogueItem::DialogueItem(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo, TESObjectREFR* apSpeaker)
 {
@@ -333,7 +338,7 @@ DialogueItem::DialogueItem(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* a
         TESResponse* presponse = (TESResponse*)(unsigned int)responseList;
         while (presponse)
         {
-            DialogueResponse* pResponse = reinterpret_cast<DialogueResponse*>(new fnv_0083c520::DialogueResponse(apQuest, apTopic, apInfo, apSpeaker, presponse));
+            DialogueResponse* pResponse = reinterpret_cast<DialogueResponse*>(new fnv_DialogueItem::DialogueResponse(apQuest, apTopic, apInfo, apSpeaker, presponse));
             lResponses.AddTail(pResponse);
             presponse = (TESResponse*)presponse->GetNext();
         }
@@ -388,15 +393,15 @@ void __fastcall DialogueItem_LoadGame(DialogueItem* item)
     else
         item->pCurrentResponse = 0;
 
-    g_TESSaveLoadGame->FUN_00857aa0(&aIInfoID, 4);
+    g_TESSaveLoadGame->LoadNumericID_Class(&aIInfoID, 4);
     if (aIInfoID)
         item->pInfo = dynamic_cast<TESTopicInfo*>(::GetFormByID(aIInfoID));
-    g_TESSaveLoadGame->FUN_00857aa0(&m_uiTopicFormID, 4);
+    g_TESSaveLoadGame->LoadNumericID_Class(&m_uiTopicFormID, 4);
     if (m_uiTopicFormID)
         item->pTopic = dynamic_cast<TESTopic*>(::GetFormByID(m_uiTopicFormID));
-    g_TESSaveLoadGame->FUN_00857aa0(&iQuestID_2, 4);
+    g_TESSaveLoadGame->LoadNumericID_Class(&iQuestID_2, 4);
     if (iQuestID_2)
         item->pQuest = dynamic_cast<TESQuest*>(::GetFormByID(iQuestID_2));
-    g_TESSaveLoadGame->FUN_00857aa0(&iSpeakerID, 4);
+    g_TESSaveLoadGame->LoadNumericID_Class(&iSpeakerID, 4);
     item->pSpeaker = (::TESObjectREFR*)iSpeakerID;
 }

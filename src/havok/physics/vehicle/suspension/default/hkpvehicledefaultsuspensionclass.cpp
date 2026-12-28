@@ -22,7 +22,7 @@ struct VecList
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, VecList* array, unsigned int sizeElem);
 
-struct FUN_00e3afb0_cls
+struct Push_Class
 {
     int unk00;
     int unk04;
@@ -39,7 +39,7 @@ struct FUN_00e3afb0_cls
 // @fnv 0x00e3afb0
 // pdb: hkpStiffSpringChainData::addConstraintInfoInBodySpace | hkpStiffSpringChainData.obj | retail, object-file run extension, low
 // pdb params: pivotInA, pivotInB, springLength
-void FUN_00e3afb0_cls::Push(const __m128* apFirst, const __m128* apSecond, float afValue)
+void Push_Class::Push(const __m128* apFirst, const __m128* apSecond, float afValue)
 {
     VecList* list = &m_kNode;
     hkMemoryRouter* holder = hkMemoryRouter_getInstance();
@@ -55,7 +55,7 @@ void FUN_00e3afb0_cls::Push(const __m128* apFirst, const __m128* apSecond, float
     slot->m_kPointB = bv;
 }
 
-namespace fnv_00dfbff0 {
+namespace fnv_ScalarDeletingDestructor {
 struct DFBFF0Allocator
 {
     virtual void unk00();
@@ -70,24 +70,25 @@ inline DFBFF0Allocator& heap(hkMemoryRouter& holder)
     return *reinterpret_cast<DFBFF0Allocator*>(holder.m_heap);
 }
 
-struct FUN_00dfbff0
+struct hkBaseObject
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00dfbff0();
-    virtual ~FUN_00dfbff0();
+    hkBaseObject();
+    virtual ~hkBaseObject();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00dfbff0* b = static_cast<FUN_00dfbff0*>(p);
+        hkBaseObject* b = static_cast<hkBaseObject*>(p);
         heap(hkMemoryRouter_getInstance()).ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
-// Empty default constructor; the class's operator delete releases the block through the heap allocator of FUN_00c85750.
+// Empty default constructor; the class's operator delete releases the block through the heap allocator of hkMemoryRouter_getInstance.
 // @fnv 0x00dfbff0
+// src: EXE 0x00dfbff0
 // pdb: hkpVehicleDefaultSuspension::`scalar deleting destructor' | hkpVehicleDefaultSuspensionClass.obj | retail, vtable slot, high
-FUN_00dfbff0::FUN_00dfbff0()
+hkBaseObject::hkBaseObject()
 {}
-}  // namespace fnv_00dfbff0
+}  // namespace fnv_ScalarDeletingDestructor

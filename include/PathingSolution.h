@@ -90,16 +90,16 @@ public:
     void DecRefCount();
     bool IsEmpty() const;
 
-    unsigned int FUN_00441110();
+    unsigned int GetMinLevel_00441110();
     unsigned int PathingSolution_GetVirtualNodeCount();
     PathingGraphNode* PathingSolution_GetLastNode();
     bool IsIncomplete();
-    void* FUN_006c90d0(const PathingLocation&);
+    void* PathingSolution_AddVirtualPathingNode(const PathingLocation&);
     void RemoveLastNode();
     void PathingSolution_ClearCurrentDetailedPath();
-    LocationDescriptor* GetVirtualNode_006e78b0(unsigned int);
-    BaseProcess* GetVirtualNode_006e78b0(unsigned int, NiPoint3&);
-    const PathingGraphNode* GetNode_006e7970(unsigned int);
+    LocationDescriptor* PathingSolution_GetVirtualNode(unsigned int);
+    BaseProcess* PathingSolution_GetVirtualNode(unsigned int, NiPoint3&);
+    const PathingGraphNode* PathingSolution_GetNode(unsigned int);
     float ComputeSplineLength(int);
     bool FindPointOnPath(float, float, bool, float*, NiPoint3*);
     bool FindPointOnPath(float, float, int, int*, NiPoint3*);

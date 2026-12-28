@@ -18,7 +18,7 @@
 
 // src/havok/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00e41080_Obj
+struct GetUnk30_Class
 {
     int unk00;
     int unk04;
@@ -105,7 +105,7 @@ struct Motion363
 };
 
 // @fnv 0x00e41220
-// src: XBOX_PDB 0x00e41220
+// src: XBOX_RETAIL_PDB 0x00e41220
 // pdb: hkaDefaultAnimatedReferenceFrame::project | hkaDefaultAnimatedReferenceFrame.obj | retail, upstream name already matches, high
 // pdb params: options, transform, previousProjection, projectionOut
 // pdb locals: rest, angle
@@ -251,8 +251,8 @@ inline void hkVector4::setXYZW(const hkVector4& a, const hkVector4& b)
     m_vComponents = _mm_shuffle_ps(a.m_vComponents, high, 0xc4);
 }
 
-extern const hkVector4 DAT_010c71e0, DAT_010c7170;
-extern const hkVector4 DAT_010c4c10, DAT_010c4c00, DAT_010c44d0;
+extern const hkVector4 g_rotationOffset_010c71e0, g_rowMask_010c7170;
+extern const hkVector4 g_absMask_010c4c10, negateMask_010c4c00, negateMask_010c44d0;
 inline __m128 reciprocal(__m128 x)
 {
     __m128 r = _mm_rcp_ps(x);
@@ -261,22 +261,22 @@ inline __m128 reciprocal(__m128 x)
 inline void hkVector4::setReciprocal3(const hkVector4& a)
 {
     hkVector4 one;
-    one.getQuad() = DAT_010c7170.getQuad();
+    one.getQuad() = g_rowMask_010c7170.getQuad();
     hkVector4 joined;
     joined.setXYZW(a, one);
     m_vComponents = reciprocal(joined.m_vComponents);
 }
 inline void hkVector4::setXYZ0(const hkVector4& a)
 {
-    m_vComponents = _mm_and_ps(a, DAT_010c4c10.m_vComponents);
+    m_vComponents = _mm_and_ps(a, g_absMask_010c4c10.m_vComponents);
 }
 inline void hkVector4::setNeg4(const hkVector4& a)
 {
-    m_vComponents = _mm_xor_ps(a.m_vComponents, DAT_010c44d0.m_vComponents);
+    m_vComponents = _mm_xor_ps(a.m_vComponents, negateMask_010c44d0.m_vComponents);
 }
 inline void hkVector4::setNeg3(const hkVector4& a)
 {
-    m_vComponents = _mm_xor_ps(a.m_vComponents, DAT_010c4c00.m_vComponents);
+    m_vComponents = _mm_xor_ps(a.m_vComponents, negateMask_010c4c00.m_vComponents);
 }
 inline hkQuaternion::hkQuaternion()
 {}
@@ -313,7 +313,7 @@ inline void hkQuaternion::setMul(const hkQuaternion& a, const hkQuaternion& b)
 __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& q, const hkVector4& direction)
 {
     hkVector4 half;
-    half.getQuad() = DAT_010c71e0.getQuad();
+    half.getQuad() = g_rotationOffset_010c71e0.getQuad();
     hkVector4 real;
     real.setBroadcast(q.getImag(), 3);
     hkVector4 factor;
@@ -332,7 +332,7 @@ __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& q, const h
 __forceinline void hkVector4::setRotatedInverseDir(const hkQuaternion& q, const hkVector4& direction)
 {
     hkVector4 half;
-    half.getQuad() = DAT_010c71e0.getQuad();
+    half.getQuad() = g_rotationOffset_010c71e0.getQuad();
     hkVector4 real;
     real.setBroadcast(q.getImag(), 3);
     hkVector4 factor;
@@ -391,7 +391,7 @@ struct AnimatedFrame
     void hkaDefaultAnimatedReferenceFrame_getDeltaReferenceFrame(float time, float nextTime, int loops, hkQsTransform& output) const;
 };
 // @fnv 0x00e413d0
-// src: HAVOK_SRC 0x00e413d0
+// src: XBOX_RETAIL_PDB 0x00e413d0
 // pdb: hkaDefaultAnimatedReferenceFrame::getDeltaReferenceFrame | hkaDefaultAnimatedReferenceFrame.obj | retail, upstream name already matches, high
 // pdb params: time, nextTime, loops, output
 // pdb locals: curMotion, futMotion, fullCycle

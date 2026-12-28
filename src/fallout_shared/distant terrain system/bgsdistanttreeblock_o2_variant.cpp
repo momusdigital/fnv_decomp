@@ -7,19 +7,19 @@
 #include "../../../include/BGSDistantTreeBlockLoadTask.h"
 #include "../../../include/NP.h"
 
-extern NP DAT_012007c4;
+extern NP g_spDistantTreeTextureAtlas_012007c4;
 void BSDistantTreeShader_SetTextureAtlas(void* apTextureAtlas);
 void* __cdecl _Deallocate(void*);
 
 extern int _fnv_particle_shader_renderer_level;
-extern unsigned int DAT_012007b8;
+extern unsigned int g_uiDistantTreeInstanceCount;
 
 // @fnv 0x00bb6030
-// src: XBOX_PDB 0x00bb6030
+// src: XBOX_DEBUG_PDB 0x00bb6030
 // pdb: BSDistantTreeShader::GetMaxInstances | BSDistantTreeShader.obj | debug, upstream name already matches, high
 unsigned int __cdecl BSDistantTreeShader_GetMaxInstances()
 {
-    if (!DAT_012007b8)
-        DAT_012007b8 = 40 + ((_fnv_particle_shader_renderer_level < 2) ? 0 : 74);
-    return DAT_012007b8;
+    if (!g_uiDistantTreeInstanceCount)
+        g_uiDistantTreeInstanceCount = 40 + ((_fnv_particle_shader_renderer_level < 2) ? 0 : 74);
+    return g_uiDistantTreeInstanceCount;
 }

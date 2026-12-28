@@ -1,6 +1,6 @@
 
 // src/havok/physics/utilities/constraint/chain/hkppoweredchainmapper_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00e3a440: the skeleton of src/havok/physics/utilities/constraint/chain/hkppoweredchainmapper.cpp
-// with declarations corrected to what the original code does (hkpPoweredChainMapper.h: hkpPoweredChainMapper += void FUN_00e3a440(int linkIndex, int motorIndex, class hkpConstraintMotor* motor);; hkReferencedObject.h: hkReferencedObject += void RetainReference() const; void removeReference() const;). Move the function to its real unit once
+// with declarations corrected to what the original code does (hkpPoweredChainMapper.h: hkpPoweredChainMapper += void setMotors(int linkIndex, int motorIndex, class hkpConstraintMotor* motor);; hkReferencedObject.h: hkReferencedObject += void RetainReference() const; void removeReference() const;). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/havok/physics/utilities/constraint/chain/hkppoweredchainmapper.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/constraint/chain/hkppoweredchainmapper.cpp).
@@ -37,7 +37,7 @@ class hkpPoweredChainMapperTarget
 // The approved mapper header does not yet declare this variant's function.
 class hkpConstraintChainInstance;
 // @fnv 0x00e3a440
-// src: HAVOK_LIB 0x00e3a440
+// src: XBOX_RETAIL_PDB 0x00e3a440
 // pdb: hkpPoweredChainMapper::setMotors | hkpPoweredChainMapper.obj | retail, upstream name already matches, high
 // pdb params: linkIndex, coordinateIndex, newMotor
 // pdb locals: assertBuf, ostr

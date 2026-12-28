@@ -1,6 +1,6 @@
 
 // src/fallout_shared/extradataobjects_rtti_variant_decl_variant2.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00433db0: the skeleton of src/fallout_shared/extradataobjects_rtti_variant.cpp
-// with declarations corrected to what the original code does (extradataobjects_private_packet_rtti_variant.h: class TESObjectREFR { public: virtual ~TESObje -> class TESObjectREFR : public TESForm { public:; extradataobjects_private_packet_rtti_variant.h: TESForm += TESFile* FUN_00484e60(int index);; extradataobjects_additions.h: ExtraDecalRefs += void FUN_004). Move the function to its real unit once
+// with declarations corrected to what the original code does (extradataobjects_private_packet_rtti_variant.h: class TESObjectREFR { public: virtual ~TESObje -> class TESObjectREFR : public TESForm { public:; extradataobjects_private_packet_rtti_variant.h: TESForm += TESFile* TESForm_GetFile(int index);; extradataobjects_additions.h: ExtraDecalRefs += void FUN_004). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/fallout_shared/extradataobjects_rtti_variant.cpp - RTTI variant unit created 2026-10-24 by rtti_variants.py for paused functions whose original code needs
@@ -39,6 +39,7 @@
 #include "../../include/NiTArray.h"
 #include "extradataobjects_private_packet_rtti_variant_decl_extradataobjects_rtti_variant2.h"
 // @fnv 0x00877a30
+// src: XBOX_DEBUG_PDB 0x00877a30
 // pdb: NiTArray<NiTexturingProperty::Map *,NiTMallocInterface<NiTexturingProperty::Map *> >::GetAt | TESDataHandler.obj | debug, call graph, medium
 // pdb params: uiIndex
 template <> TESObjectREFR*& NiTArray<TESObjectREFR*, NiTNewInterface<TESObjectREFR*> >::GetAt(unsigned int index)
@@ -74,6 +75,7 @@ int LockExtraData::EnumToNumericValue(LOCK_LEVEL level)
 }
 // Copies source into pString, reallocating when needed, and returns whether the resulting string is non-empty.
 // @fnv 0x00438470
+// src: XBOX_RETAIL_PDB 0x00438470
 // pdb: BSStringT<char>::Set | ExtraDataObjects.obj | retail, call graph, medium
 // pdb params: arString
 // pdb locals: inewLen, pold
@@ -113,11 +115,11 @@ void __cdecl operator delete(void*);
 
 // Walks m_kDecalReferences, resolving each decal's m_pHitReference form ID against the given TESForm and removing entries that cannot be resolved.
 // @fnv 0x00433db0
-// src: XBOX_PDB 0x00433db0
+// src: XBOX_DEBUG_PDB 0x00433db0
 // pdb: ExtraDecalRefs::InitItem | ExtraDataObjects.obj | debug, unique string literal, high
 // pdb params: apOwner
 // pdb locals: preflist, plastlist, badvanced, pdata, pdecal, tempint
-void ExtraDecalRefs::InitItem_00433db0(TESForm* apOwner)
+void ExtraDecalRefs::ExtraDecalRefs_InitItem(TESForm* apOwner)
 {
     BSSimpleList<ReferenceIntersectionData*>* position = &m_kDecalReferences;
     BSSimpleList<ReferenceIntersectionData*>* previous = 0;
@@ -126,7 +128,7 @@ void ExtraDecalRefs::InitItem_00433db0(TESForm* apOwner)
         bool removed = false;
         ReferenceIntersectionData* decal = position->GetItem();
         unsigned int formID = reinterpret_cast<unsigned int>(decal->m_pHitReference);
-        ResolveFormID(&formID, apOwner->FUN_00484e60(-1));
+        ResolveFormID(&formID, apOwner->TESForm_GetFile(-1));
         TESObjectREFR* resolvedB = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID));
         if (!resolvedB)
         {

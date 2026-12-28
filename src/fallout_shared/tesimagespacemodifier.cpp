@@ -30,7 +30,7 @@ class TimedFloatKey : public TimedAnimationKey
     TimedFloatKey();
     ~TimedFloatKey();
     void TESRegionPoint_SetX(float);
-    void FUN_004f5d90(float);
+    void SetValue(float);
 };
 class ColorAnimationKey
 {
@@ -54,16 +54,17 @@ class TESImageSpaceColorDataPointer
 FNV_STATIC_ASSERT(sizeof(TESImageSpaceModifier::ImageSpaceModifierEffectData) == 0xf4);
 FNV_STATIC_ASSERT(offsetof(TESImageSpaceModifier, m_akFloatInterpolators) == 0x114);
 FNV_STATIC_ASSERT(offsetof(TESImageSpaceModifier, pEffectEntryTable) == 0x654);
-extern float DAT_0118aba0[2];
-extern float DAT_0118aba8[2];
+extern float g_afDefaultKeyTimes[2];
+extern float g_afDefaultKeyValues[2];
 
-extern float DAT_011c96fc;
-extern const float DAT_01018f98;
+extern float g_fImageSpaceModifierTime;
+extern const float kFloat_7_01018f98;
 void BSClamp_float(float&, float, float);
-extern TESImageSpaceModifier DAT_011c9750;
+extern TESImageSpaceModifier g_kDefaultImageSpaceModifier;
 int __cdecl Warning(const char*, ...);
 // Loads an IMAD record: reads the header, EDID/OBND/DNAM chunks and per-chunk arrays of entries, converting endianness and filling the linked lists.
 // @fnv 0x0052d510
+// src: XBOX_RETAIL_PDB 0x0052d510
 // pdb: TESImageSpaceModifier::Load | TESImageSpaceModifier.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, bdataread, formid, pMessage, uisize, pendianData, i, itempint, iindex, iop
@@ -304,6 +305,7 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
 }
 
 // @fnv 0x0052bd40
+// src: XBOX_RETAIL_PDB 0x0052bd40
 // pdb: TESImageSpaceModifier::InitializeData | TESImageSpaceModifier.obj | retail, vtable slot, high
 // pdb locals: j, k, i
 void TESImageSpaceModifier::ResetFormData()
@@ -323,8 +325,8 @@ void TESImageSpaceModifier::ResetFormData()
             pEffectEntryTable[i][j] = new TimedFloatKey[2];
             for (kKey = 0; kKey < 2; ++kKey)
             {
-                pEffectEntryTable[i][j][kKey].TESRegionPoint_SetX(DAT_0118aba0[kKey]);
-                pEffectEntryTable[i][j][kKey].FUN_004f5d90(DAT_0118aba8[j]);
+                pEffectEntryTable[i][j][kKey].TESRegionPoint_SetX(g_afDefaultKeyTimes[kKey]);
+                pEffectEntryTable[i][j][kKey].SetValue(g_afDefaultKeyValues[j]);
             }
             m_akFloatInterpolators[i][j].SetAnimationKeys(
                 pEffectEntryTable[i][j], Data.m_auiKeyframeCountsByTypeAndChannel[i][j], NiAnimationKey::LINKEY);
@@ -333,7 +335,7 @@ void TESImageSpaceModifier::ResetFormData()
     pTintColorKey = new AlphaColor[2];
     for (i = 0; i < 2; ++i)
     {
-        pTintColorKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
+        pTintColorKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
         pTintColorKey[i].NiColorKey_SetColor(NiColorA(1.0f, 1.0f, 1.0f, 0.0f));
     }
     TintColorInterpolator.ReplaceKeys(pTintColorKey, Data.m_uiEffectEntryCountFirst,
@@ -342,7 +344,7 @@ void TESImageSpaceModifier::ResetFormData()
     pFadeColorKey = new AlphaColor[2];
     for (i = 0; i < 2; ++i)
     {
-        pFadeColorKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
+        pFadeColorKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
         pFadeColorKey[i].NiColorKey_SetColor(NiColorA(1.0f, 1.0f, 1.0f, 0.0f));
     }
     FadeColorInterpolator.ReplaceKeys(pFadeColorKey, Data.m_uiEffectEntryCountTwelfth,
@@ -351,8 +353,8 @@ void TESImageSpaceModifier::ResetFormData()
     pBlurFloatKey = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pBlurFloatKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
-        pBlurFloatKey[i].FUN_004f5d90(0.0f);
+        pBlurFloatKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
+        pBlurFloatKey[i].SetValue(0.0f);
     }
     BlurInterpolator.SetAnimationKeys(pBlurFloatKey, Data.m_uiEffectEntryCountSecond,
                                              NiAnimationKey::LINKEY);
@@ -360,16 +362,16 @@ void TESImageSpaceModifier::ResetFormData()
     pDoubleFloatKey = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pDoubleFloatKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
-        pDoubleFloatKey[i].FUN_004f5d90(0.0f);
+        pDoubleFloatKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
+        pDoubleFloatKey[i].SetValue(0.0f);
     }
     DoubleInterpolator.SetAnimationKeys(pDoubleFloatKey, Data.m_uiEffectEntryCountThird, NiAnimationKey::LINKEY);
     Data.m_uiEffectEntryCountFourth = 2;
     pRadialBlurStrengthFloatKey = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pRadialBlurStrengthFloatKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
-        pRadialBlurStrengthFloatKey[i].FUN_004f5d90(0.0f);
+        pRadialBlurStrengthFloatKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
+        pRadialBlurStrengthFloatKey[i].SetValue(0.0f);
     }
     RadialBlurStrengthInterpolator.SetAnimationKeys(pRadialBlurStrengthFloatKey, Data.m_uiEffectEntryCountFourth,
                                               NiAnimationKey::LINKEY);
@@ -377,8 +379,8 @@ void TESImageSpaceModifier::ResetFormData()
     pRadialBlurRampupFloatKey = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pRadialBlurRampupFloatKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
-        pRadialBlurRampupFloatKey[i].FUN_004f5d90(0.0f);
+        pRadialBlurRampupFloatKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
+        pRadialBlurRampupFloatKey[i].SetValue(0.0f);
     }
     RadialBlurRampupInterpolator.SetAnimationKeys(pRadialBlurRampupFloatKey, Data.m_uiEffectEntryCountFifth,
                                              NiAnimationKey::LINKEY);
@@ -386,8 +388,8 @@ void TESImageSpaceModifier::ResetFormData()
     pRadialBlurStartFloatKey = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pRadialBlurStartFloatKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
-        pRadialBlurStartFloatKey[i].FUN_004f5d90(0.0f);
+        pRadialBlurStartFloatKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
+        pRadialBlurStartFloatKey[i].SetValue(0.0f);
     }
     RadialBlurStartInterpolator.SetAnimationKeys(pRadialBlurStartFloatKey, Data.m_uiEffectEntryCountSixth,
                                                 NiAnimationKey::LINKEY);
@@ -395,8 +397,8 @@ void TESImageSpaceModifier::ResetFormData()
     pRadialBlurRampDownFloatKey = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pRadialBlurRampDownFloatKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
-        pRadialBlurRampDownFloatKey[i].FUN_004f5d90(0.0f);
+        pRadialBlurRampDownFloatKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
+        pRadialBlurRampDownFloatKey[i].SetValue(0.0f);
     }
     RadialBlurRampDownInterpolator.SetAnimationKeys(pRadialBlurRampDownFloatKey, Data.m_uiEffectEntryCountTenth,
                                                NiAnimationKey::LINKEY);
@@ -404,8 +406,8 @@ void TESImageSpaceModifier::ResetFormData()
     pRadialBlurDownStartFloatKey = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pRadialBlurDownStartFloatKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
-        pRadialBlurDownStartFloatKey[i].FUN_004f5d90(0.0f);
+        pRadialBlurDownStartFloatKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
+        pRadialBlurDownStartFloatKey[i].SetValue(0.0f);
     }
     RadialBlurDownStartInterpolator.SetAnimationKeys(pRadialBlurDownStartFloatKey, Data.m_uiEffectEntryCountEleventh,
                                               NiAnimationKey::LINKEY);
@@ -413,8 +415,8 @@ void TESImageSpaceModifier::ResetFormData()
     pDepthOfFieldStrengthFloatKey = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pDepthOfFieldStrengthFloatKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
-        pDepthOfFieldStrengthFloatKey[i].FUN_004f5d90(0.0f);
+        pDepthOfFieldStrengthFloatKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
+        pDepthOfFieldStrengthFloatKey[i].SetValue(0.0f);
     }
     DepthOfFieldStrengthInterpolator.SetAnimationKeys(pDepthOfFieldStrengthFloatKey, Data.m_uiEffectEntryCountSeventh,
                                               NiAnimationKey::LINKEY);
@@ -422,8 +424,8 @@ void TESImageSpaceModifier::ResetFormData()
     pDepthOfFieldDistanceFloatKey = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pDepthOfFieldDistanceFloatKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
-        pDepthOfFieldDistanceFloatKey[i].FUN_004f5d90(0.0f);
+        pDepthOfFieldDistanceFloatKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
+        pDepthOfFieldDistanceFloatKey[i].SetValue(0.0f);
     }
     DepthOfFieldDistanceInterpolator.SetAnimationKeys(pDepthOfFieldDistanceFloatKey, Data.m_uiEffectEntryCountEighth,
                                              NiAnimationKey::LINKEY);
@@ -431,8 +433,8 @@ void TESImageSpaceModifier::ResetFormData()
     pDepthOfFieldRangeFloatKey = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pDepthOfFieldRangeFloatKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
-        pDepthOfFieldRangeFloatKey[i].FUN_004f5d90(0.0f);
+        pDepthOfFieldRangeFloatKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
+        pDepthOfFieldRangeFloatKey[i].SetValue(0.0f);
     }
     DepthOfFieldRangeInterpolator.SetAnimationKeys(pDepthOfFieldRangeFloatKey, Data.m_uiEffectEntryCountNinth,
                                                NiAnimationKey::LINKEY);
@@ -440,8 +442,8 @@ void TESImageSpaceModifier::ResetFormData()
     pMotionBlurStrengthFloatKey = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pMotionBlurStrengthFloatKey[i].TESRegionPoint_SetX(DAT_0118aba0[i]);
-        pMotionBlurStrengthFloatKey[i].FUN_004f5d90(0.0f);
+        pMotionBlurStrengthFloatKey[i].TESRegionPoint_SetX(g_afDefaultKeyTimes[i]);
+        pMotionBlurStrengthFloatKey[i].SetValue(0.0f);
     }
     MotionBlurStrengthInterpolator.SetAnimationKeys(pMotionBlurStrengthFloatKey, Data.m_uiEffectEntryCountThirteenth,
                                                NiAnimationKey::LINKEY);
@@ -450,6 +452,7 @@ void TESImageSpaceModifier::ResetFormData()
 }
 
 // @fnv 0x00531720
+// src: XBOX_RETAIL_PDB 0x00531720
 // pdb: TESImageSpaceModifier::Apply | TESImageSpaceModifier.obj | retail, upstream name already matches, high
 // pdb params: afStartTime, afStrength, apTarget
 // pdb locals: pmanager, fmbstr, fradialblurrampdown, fradialblurstart, ftime, fradialblurrampup, fdofrange, fdoubleval, fradialblurstr, fdofdistance, fradialblurdownstart, fval, fdofstrength, colval, fblurval, i, j
@@ -457,7 +460,7 @@ void TESImageSpaceModifier::Apply(float afStartTime, float afStrength, NiAVObjec
 {
     float effectTime;
     if (Data.m_bOverride)
-        effectTime = (DAT_011c96fc - afStartTime) / Data.fDuration;
+        effectTime = (g_fImageSpaceModifierTime - afStartTime) / Data.fDuration;
     else
         effectTime = 0.0f;
     BSClamp_float(effectTime, 0.0f, 1.0f);
@@ -478,11 +481,11 @@ void TESImageSpaceModifier::Apply(float afStartTime, float afStrength, NiAVObjec
     TintColorInterpolator.UpdateColorA(effectTime, 0, kCurrentColor);
     kCurrentColor.a *= afStrength;
     BSClamp_float(kCurrentColor.a, 0.0f, 1.0f);
-    pManager->FUN_00b8b540(kCurrentColor);
+    pManager->ImageSpaceManager_ApplyTintColorParamModifier(kCurrentColor);
     FadeColorInterpolator.UpdateColorA(effectTime, 0, kCurrentColor);
     kCurrentColor.a *= afStrength;
     BSClamp_float(kCurrentColor.a, 0.0f, 1.0f);
-    pManager->FUN_00b8b610(kCurrentColor);
+    pManager->ApplyFadeColorParamModifier(kCurrentColor);
     float interpolatedBlur;
     BlurInterpolator.UpdateFloat(effectTime, 0, interpolatedBlur);
     float localDouble;
@@ -506,7 +509,7 @@ void TESImageSpaceModifier::Apply(float afStartTime, float afStrength, NiAVObjec
     float motionBlurSample;
     MotionBlurStrengthInterpolator.UpdateFloat(effectTime, 0, motionBlurSample);
     interpolatedBlur *= afStrength;
-    BSClamp_float(interpolatedBlur, 0.0f, DAT_01018f98);
+    BSClamp_float(interpolatedBlur, 0.0f, kFloat_7_01018f98);
     pManager->RaiseHighestBlurRadius(interpolatedBlur);
     pManager->ApplyDoubleVisionParamModifier_00b8afb0(localDouble * afStrength);
     if (Data.m_bUseRadialBlur && apTarget)
@@ -547,7 +550,7 @@ void TESImageSpaceModifier::EvaluateInterpolators(float startTime, float strengt
 {
     float effectTime;
     if (Data.m_bOverride)
-        effectTime = (DAT_011c96fc - startTime) / Data.fDuration;
+        effectTime = (g_fImageSpaceModifierTime - startTime) / Data.fDuration;
     else
         effectTime = 0.0f;
     ImageSpaceManager* pManager = ImageSpaceManager::BSShaderManager_GetImageSpaceManager();
@@ -566,10 +569,10 @@ void TESImageSpaceModifier::EvaluateInterpolators(float startTime, float strengt
     NiColorA kCurrentColor(0.0f, 0.0f, 0.0f, 0.0f);
     TintColorInterpolator.UpdateColorA(effectTime, 0, kCurrentColor);
     kCurrentColor *= strength;
-    pManager->FUN_00b8b5c0(kCurrentColor);
+    pManager->ImageSpaceManager_ApplyTintColorParamModifierWeather(kCurrentColor);
     FadeColorInterpolator.UpdateColorA(effectTime, 0, kCurrentColor);
     kCurrentColor *= strength;
-    pManager->FUN_00b8b690(kCurrentColor);
+    pManager->ImageSpaceManager_ApplyFadeColorParamModifierWeather(kCurrentColor);
     float interpolatedBlur;
     BlurInterpolator.UpdateFloat(effectTime, 0, interpolatedBlur);
     float localDouble;
@@ -594,16 +597,17 @@ void TESImageSpaceModifier::EvaluateInterpolators(float startTime, float strengt
     MotionBlurStrengthInterpolator.UpdateFloat(effectTime, 0, motionBlurSample);
     pManager->ApplyBlurRadiusParamModifierWeather_00b8af40(interpolatedBlur * strength);
     pManager->AddDoubleVision(localDouble * strength);
-    pManager->FUN_00b8b6e0(interpolatedRadialBlurStrength * strength, fRadialBlurRampupResult * strength,
+    pManager->ImageSpaceManager_ApplyRadialBlurParamModifierWeather(interpolatedRadialBlurStrength * strength, fRadialBlurRampupResult * strength,
                            radialBlurStartOutput * strength, fRadialBlurRampDownSample * strength,
                            radialBlurDownStartParameter * strength, Data.m_kRadialBlurCenter * strength);
-    pManager->FUN_00b8b130(sampledDepthOfFieldStrength * strength, Data.m_ucEffectMode, 0.0f,
+    pManager->ApplyDepthOfFieldParamModifierWeather_00b8b130(sampledDepthOfFieldStrength * strength, Data.m_ucEffectMode, 0.0f,
                            fDepthOfFieldDistanceOutput * strength, fCurrentDepthOfFieldRange * strength);
     pManager->ApplyMotionBlurStrengthParamModifierWeather_00b8af90(motionBlurSample * strength);
 }
 
-// Sets the form type to IMAD, calls the initializer, and if this is the global instance DAT_011c9750 calls the second initializer.
+// Sets the form type to IMAD, calls the initializer, and if this is the global instance g_kDefaultImageSpaceModifier calls the second initializer.
 // @fnv 0x0052b8f0
+// src: XBOX_RETAIL_PDB 0x0052b8f0
 // pdb: TESImageSpaceModifier::TESImageSpaceModifier | TESImageSpaceModifier.obj | retail, upstream name already matches, high
 TESImageSpaceModifier::TESImageSpaceModifier()
     : BlurInterpolator(0), DoubleInterpolator(0),
@@ -613,35 +617,37 @@ TESImageSpaceModifier::TESImageSpaceModifier()
 {
     SetFormType(ENUM_FORM_ID_IMAD_ID);
     ResetFormData();
-    if (this == &DAT_011c9750)
+    if (this == &g_kDefaultImageSpaceModifier)
         NotifySaveLoadGameOfFormChange();
 }
 // @fnv 0x0052d260
+// src: XBOX_RETAIL_PDB 0x0052d260
 // pdb: TESImageSpaceModifier::ClearData | TESImageSpaceModifier.obj | retail, upstream name already matches, high
 // pdb locals: i, j
 void TESImageSpaceModifier::ClearData()
 {
     for (int i = 0; i < 21; ++i)
         for (int j = 0; j < 2; ++j)
-            m_akFloatInterpolators[i][j].FUN_007fc2b0(0);
+            m_akFloatInterpolators[i][j].SetFloatData(0);
     TintColorInterpolator.SetColorData(0);
     FadeColorInterpolator.SetColorData(0);
-    BlurInterpolator.FUN_007fc2b0(0);
-    DoubleInterpolator.FUN_007fc2b0(0);
-    RadialBlurStrengthInterpolator.FUN_007fc2b0(0);
-    RadialBlurRampupInterpolator.FUN_007fc2b0(0);
-    RadialBlurStartInterpolator.FUN_007fc2b0(0);
-    RadialBlurRampDownInterpolator.FUN_007fc2b0(0);
-    RadialBlurDownStartInterpolator.FUN_007fc2b0(0);
-    DepthOfFieldStrengthInterpolator.FUN_007fc2b0(0);
-    DepthOfFieldDistanceInterpolator.FUN_007fc2b0(0);
-    DepthOfFieldRangeInterpolator.FUN_007fc2b0(0);
-    MotionBlurStrengthInterpolator.FUN_007fc2b0(0);
+    BlurInterpolator.SetFloatData(0);
+    DoubleInterpolator.SetFloatData(0);
+    RadialBlurStrengthInterpolator.SetFloatData(0);
+    RadialBlurRampupInterpolator.SetFloatData(0);
+    RadialBlurStartInterpolator.SetFloatData(0);
+    RadialBlurRampDownInterpolator.SetFloatData(0);
+    RadialBlurDownStartInterpolator.SetFloatData(0);
+    DepthOfFieldStrengthInterpolator.SetFloatData(0);
+    DepthOfFieldDistanceInterpolator.SetFloatData(0);
+    DepthOfFieldRangeInterpolator.SetFloatData(0);
+    MotionBlurStrengthInterpolator.SetFloatData(0);
     TESForm::ClearData();
     pIntroSound = 0;
     pOutroSound = 0;
 }
 // @fnv 0x0052d3d0
+// src: XBOX_RETAIL_PDB 0x0052d3d0
 // pdb: TESImageSpaceModifier::InitItem | TESImageSpaceModifier.obj | retail, string-set bridge, high
 // pdb locals: itempint
 void TESImageSpaceModifier::InitItem()
@@ -675,7 +681,7 @@ bool TESImageSpaceModifier::IsExpired(float startTime)
         return false;
     if (startTime < -10000.0)
         return false;
-    return DAT_011c96fc - startTime > Data.fDuration;
+    return g_fImageSpaceModifierTime - startTime > Data.fDuration;
 }
 // @fnv 0x005330a0
 // pdb: OBJ_LAND::Endian | TESLand.obj | debug, object-file run extension, low
@@ -683,7 +689,7 @@ void TESImageSpaceModifier::InitializeModifierData()
 {
     InitializeComponent();
     Data.m_bOverride = true;
-    pDoubleFloatKey->FUN_004f5d90(0.005f);
+    pDoubleFloatKey->SetValue(0.005f);
 }
 
 // NiColorA::operator*=(float) (community FalloutNV.pdb public symbol at this address).
@@ -701,6 +707,7 @@ NiColorA& NiColorA::operator*=(float scale)
 ImageSpaceModifierEffectData::ImageSpaceModifierEffectData()
 {}
 // @fnv 0x0052d3b0
+// src: XBOX_DEBUG_PDB 0x0052d3b0
 // pdb: NiColorInterpolator::SetColorData | TESImageSpaceModifier.obj | debug, upstream name already matches, high
 // pdb params: pkColorData
 void NiColorInterpolator::SetColorData(NiColorData* pkColorData)
@@ -708,6 +715,7 @@ void NiColorInterpolator::SetColorData(NiColorData* pkColorData)
     reinterpret_cast<TESImageSpaceColorDataPointer&>(m_spColorData) = pkColorData;
 }
 // @fnv 0x00532fd0
+// src: GUESS 0x00532fd0 (confidence: high)
 NiPoint2 operator*(float scale, const NiPoint2& arPoint)
 {
     return arPoint * scale;
@@ -715,7 +723,7 @@ NiPoint2 operator*(float scale, const NiPoint2& arPoint)
 // @fnv 0x00532ff0
 TESImageSpaceModifier* TESImageSpaceModifier::QDefault()
 {
-    return &DAT_011c9750;
+    return &g_kDefaultImageSpaceModifier;
 }
 
 struct NiStream;
@@ -753,16 +761,17 @@ typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 
 struct Obj52 : NiMemObject
 {
-    void FUN_00a3cc80();
-    void* FUN_0052cf90(unsigned int);
+    void DestroyFloatData();
+    void* ScalarDeletingDestructor(unsigned int);
     static void operator delete(void*, unsigned int);
 };
-// Calls FUN_00a3cc80, deletes this with size 0x18 when flags has bit 0 set, and returns this.
+// Calls DestroyFloatData, deletes this with size 0x18 when flags has bit 0 set, and returns this.
 // @fnv 0x0052cf90
+// src: EXE 0x0052cf90
 // pdb: NiFloatData::`scalar deleting destructor' | TESImageSpaceModifier.obj | retail, vtable slot, high
-void* Obj52::FUN_0052cf90(unsigned int flags)
+void* Obj52::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a3cc80();
+    DestroyFloatData();
     if (flags & 1)
         Obj52::operator delete(this, 0x18);
     return this;
@@ -796,16 +805,17 @@ void __cdecl BSClamp_float(float* aVal, float aMin, float aMax)
         *aVal = aMin;
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiFloatData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3748 (old: g_011f3748)
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiFloatData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3748 (old: g_011f3748)
 
-struct FUN_0052cf80_shell
+struct NiObject_View
 {
-    GlobalObjectO2_00a7b610* GetGlobalObject();
+    ConstructRtti_GlobalObjectO2* GetGlobalObject();
 };
 
 // @fnv 0x0052cf80
-GlobalObjectO2_00a7b610* FUN_0052cf80_shell::GetGlobalObject()
+// src: EXE 0x0052cf80
+ConstructRtti_GlobalObjectO2* NiObject_View::GetGlobalObject()
 {
     return &NiFloatData_ms_RTTI;
 }
@@ -836,13 +846,13 @@ void* __thiscall ImageSpaceModifierDeleting::Destroy(unsigned int flags)
     return this;
 }
 
-struct FUN_00533060_shell
+struct NiFloatData_GetAnim_Class
 {
     void* __thiscall NiFloatData_GetAnim(void** a, void** b, char* c);
 };
 // @fnv 0x00533060
 // src: COMMUNITY 0x00533060
-void* __thiscall FUN_00533060_shell::NiFloatData_GetAnim(void** apFirst, void** apSecond, char* c)
+void* __thiscall NiFloatData_GetAnim_Class::NiFloatData_GetAnim(void** apFirst, void** apSecond, char* c)
 {
     *apFirst = *(void**)((char*)this + 8);
     *apSecond = *(void**)((char*)this + 0x10);
@@ -850,56 +860,57 @@ void* __thiscall FUN_00533060_shell::NiFloatData_GetAnim(void** apFirst, void** 
     return *(void**)((char*)this + 0xc);
 }
 
-namespace fnv_00533000 {
+namespace fnv_NiFloatInterpolator_GetKeys_0 {
 struct Flt
 {
     operator unsigned int();
 };
-struct FUN_00533060_shell
+struct NiFloatData_GetAnim_Class
 {
     void* NiFloatData_GetAnim(void**, void**, char*);
 };
-struct FUN_00533000_shell
+struct NiFloatInterpolator_GetKeys_0_Class
 {
     char _pad[16];
     Flt m_kHandle;
     void* NiFloatInterpolator_GetKeys_0(void**, void**, char*);
 };
-// If the stored pointer is non-null, forwards to FUN_00533060; otherwise zeroes the three output pointers and returns null.
+// If the stored pointer is non-null, forwards to NiFloatData_GetAnim; otherwise zeroes the three output pointers and returns null.
 // @fnv 0x00533000
 // src: COMMUNITY 0x00533000
-void* FUN_00533000_shell::NiFloatInterpolator_GetKeys_0(void** a, void** b, char* c)
+void* NiFloatInterpolator_GetKeys_0_Class::NiFloatInterpolator_GetKeys_0(void** a, void** b, char* c)
 {
     if ((unsigned int)m_kHandle)
-        return ((FUN_00533060_shell*)(unsigned int)m_kHandle)->NiFloatData_GetAnim(a, b, c);
+        return ((NiFloatData_GetAnim_Class*)(unsigned int)m_kHandle)->NiFloatData_GetAnim(a, b, c);
     *a = 0;
     *b = 0;
     *c = 0;
     return 0;
 }
-}  // namespace fnv_00533000
+}  // namespace fnv_NiFloatInterpolator_GetKeys_0
 
 // Destructor that calls TESImageSpaceModifier::ClearData on this object.
 // @fnv 0x0052bbd0
+// src: XBOX_RETAIL_PDB 0x0052bbd0
 // pdb: TESImageSpaceModifier::~TESImageSpaceModifier | TESImageSpaceModifier.obj | retail, upstream name already matches, high
 TESImageSpaceModifier::~TESImageSpaceModifier()
 {
     TESImageSpaceModifier::ClearData();
 }
 
-struct FUN_00532e40_s
+struct AddDelta_Class
 {
     float x;
     float y;
     float z;
     float w;
-    FUN_00532e40_s* AddDelta(FUN_00532e40_s* result, float* delta);
+    AddDelta_Class* AddDelta(AddDelta_Class* result, float* delta);
 };
 
 // @fnv 0x00532e40
-FUN_00532e40_s* FUN_00532e40_s::AddDelta(FUN_00532e40_s* result, float* delta)
+AddDelta_Class* AddDelta_Class::AddDelta(AddDelta_Class* result, float* delta)
 {
-    FUN_00532e40_s temp = *this;
+    AddDelta_Class temp = *this;
     temp.x += delta[0];
     temp.y += delta[1];
     temp.z += delta[2];
@@ -908,22 +919,23 @@ FUN_00532e40_s* FUN_00532e40_s::AddDelta(FUN_00532e40_s* result, float* delta)
     return result;
 }
 
-struct FUN_00532ec0_v4
+struct SubtractFourFloats_v4
 {
     float x;
     float y;
     float z;
     float w;
 };
-struct FUN_00532ec0
+struct SubtractFourFloats_Class
 {
-    FUN_00532ec0_v4* SUB(FUN_00532ec0_v4* result, const FUN_00532ec0_v4& sub);
+    SubtractFourFloats_v4* SUB(SubtractFourFloats_v4* result, const SubtractFourFloats_v4& sub);
 };
 // Subtracts the components of sub from this vector and stores the result in result, returning result.
 // @fnv 0x00532ec0
-FUN_00532ec0_v4* FUN_00532ec0::SUB(FUN_00532ec0_v4* result, const FUN_00532ec0_v4& sub)
+// src: GUESS 0x00532ec0 (confidence: high)
+SubtractFourFloats_v4* SubtractFourFloats_Class::SUB(SubtractFourFloats_v4* result, const SubtractFourFloats_v4& sub)
 {
-    FUN_00532ec0_v4 tmp = *(FUN_00532ec0_v4*)this;
+    SubtractFourFloats_v4 tmp = *(SubtractFourFloats_v4*)this;
     tmp.x -= sub.x;
     tmp.y -= sub.y;
     tmp.z -= sub.z;
@@ -935,11 +947,12 @@ FUN_00532ec0_v4* FUN_00532ec0::SUB(FUN_00532ec0_v4* result, const FUN_00532ec0_v
 extern "C" void __fastcall TESImageSpaceModifier_FlushData(TESImageSpaceModifier*);
 
 int __cdecl _memcmp(const void* left, const void* right, unsigned int count);
-void* __cdecl FUN_00ec43fb(void* object, unsigned int type, void* data, const void* typeInfo, unsigned char option);
-extern char _DAT_01183028;
+void* __cdecl FNV_DynamicCast_00ec43fb(void* object, unsigned int type, void* data, const void* typeInfo, unsigned char option);
+extern char FNV_RTTI_TESForm;
 
 // Looks up the TESImageSpaceModifier matching form, updates both objects, and returns false only if all compared fields and arrays are identical.
 // @fnv 0x005310b0
+// src: XBOX_RETAIL_PDB 0x005310b0
 // pdb: TESImageSpaceModifier::Compare | TESImageSpaceModifier.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp, i, j
@@ -950,7 +963,7 @@ bool TESImageSpaceModifier::Compare(TESForm* form)
     int j;
 
     imageSpaceModifier =
-        static_cast<TESImageSpaceModifier*>(FUN_00ec43fb(form, 0, &_DAT_01183028, &typeid(TESImageSpaceModifier), 0));
+        static_cast<TESImageSpaceModifier*>(FNV_DynamicCast_00ec43fb(form, 0, &FNV_RTTI_TESForm, &typeid(TESImageSpaceModifier), 0));
 
     if (!imageSpaceModifier)
         return true;
@@ -1052,6 +1065,7 @@ bool TESImageSpaceModifier::Compare(TESForm* form)
 }
 
 // @fnv 0x00531490
+// src: XBOX_RETAIL_PDB 0x00531490
 // pdb: TESImageSpaceModifier::ImageSpaceModifierData::Endian | TESImageSpaceModifier.obj | retail, call graph (shared callers), medium
 // pdb locals: j, i
 void ImageSpaceModifierEffectData::Endian()
@@ -1087,37 +1101,38 @@ void ImageSpaceModifierEffectData::Endian()
     BSEndian(&m_uiEffectEntryCountThirteenth, EndianSizeTag<4>());
 }
 
-struct FUN_0045cec0
+struct ImageSpaceManager_View
 {
-    ~FUN_0045cec0();
+    ~ImageSpaceManager_View();
 };
 
-struct FUN_00a3ca30
+struct BaseCleanup_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
 
-    ~FUN_00a3ca30();
+    ~BaseCleanup_Class();
 };
 
-struct FUN_0052bb10 : public FUN_00a3ca30
+struct NiFloatInterpolator_View : public BaseCleanup_Class
 {
-    FUN_0045cec0 unk10;
+    ImageSpaceManager_View unk10;
 
-    ~FUN_0052bb10();
+    ~NiFloatInterpolator_View();
 };
 
-FUN_0045cec0::~FUN_0045cec0()
+ImageSpaceManager_View::~ImageSpaceManager_View()
 {}
 
-FUN_00a3ca30::~FUN_00a3ca30()
+BaseCleanup_Class::~BaseCleanup_Class()
 {}
 
 // @fnv 0x0052bb10
+// src: XBOX_RETAIL_PDB 0x0052bb10
 // pdb: NiFloatInterpolator::~NiFloatInterpolator | TESImageSpaceModifier.obj | retail, call graph, medium
-FUN_0052bb10::~FUN_0052bb10()
+NiFloatInterpolator_View::~NiFloatInterpolator_View()
 {}
 
 namespace Real {
@@ -1137,15 +1152,16 @@ struct ColorDataReference
     void* colorData;
     ~ColorDataReference();
 };
-struct FUN_0052bb70 : InterpolatorBase
+struct NiColorInterpolator_View : InterpolatorBase
 {
     ColorDataReference colorData;
-    ~FUN_0052bb70();
+    ~NiColorInterpolator_View();
 };
 // Destructor for an interpolator that owns a ColorDataReference; the body is empty.
 // @fnv 0x0052bb70
+// src: XBOX_RETAIL_PDB 0x0052bb70
 // pdb: NiColorInterpolator::~NiColorInterpolator | TESImageSpaceModifier.obj | retail, call graph, medium
-FUN_0052bb70::~FUN_0052bb70()
+NiColorInterpolator_View::~NiColorInterpolator_View()
 {}
 }
 
@@ -1155,14 +1171,14 @@ struct SpawnedObject
 };
 
 // @fnv 0x00532f40
-// src: GUESS 0x00532f40 (confidence: low)
-float* __cdecl Object_ProcessAndReturnValue_00532f40(float* pOut, float f, SpawnedObject* pObj)
+// src: GUESS 0x00532f40 (confidence: medium)
+float* __cdecl ReturnScaledValue(float* pOut, float f, SpawnedObject* pObj)
 {
     pObj->Method(pOut, f);
     return pOut;
 }
 
-struct FUN_00532f60_vec4
+struct ScaleVector4_vec4
 {
     float x;
     float y;
@@ -1170,21 +1186,21 @@ struct FUN_00532f60_vec4
     float w;
 };
 
-class FUN_00532f60_cls
+class ScaleVector4_Class
 {
   public:
     float m_uiX;
     float m_uiY;
     float m_uiZ;
     float m_w;
-    FUN_00532f60_vec4* ScaleVector4(FUN_00532f60_vec4* out, float scale);
+    ScaleVector4_vec4* ScaleVector4(ScaleVector4_vec4* out, float scale);
 };
 
 // Multiplies the four floats of this object by scale and writes the result to out, returning out.
 // @fnv 0x00532f60
-FUN_00532f60_vec4* FUN_00532f60_cls::ScaleVector4(FUN_00532f60_vec4* out, float scale)
+ScaleVector4_vec4* ScaleVector4_Class::ScaleVector4(ScaleVector4_vec4* out, float scale)
 {
-    FUN_00532f60_vec4 vecScaled = *(FUN_00532f60_vec4*)this;
+    ScaleVector4_vec4 vecScaled = *(ScaleVector4_vec4*)this;
     vecScaled.x *= scale;
     vecScaled.y *= scale;
     vecScaled.z *= scale;
@@ -1238,10 +1254,11 @@ extern "C" void __fastcall TESImageSpaceModifier_FlushData(TESImageSpaceModifier
 
 bool TESForm_QEndianSwapOnSave();
 void AppendChunk(unsigned int, void*, unsigned int);
-void TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void AddChunk_00485910(unsigned int, unsigned int);
 void* __memcpy(void*, const void*, unsigned int);
 // Serializes the image space modifier: writes a header, then each data array (endian-swapped when needed) with its tag, plus intro/outro sound form IDs.
 // @fnv 0x0052f250
+// src: XBOX_RETAIL_PDB 0x0052f250
 // pdb: TESImageSpaceModifier::Save | TESImageSpaceModifier.obj | retail, upstream name already matches, high
 // pdb locals: itypesizeM, pendiandataM, iendiansizeM, iM, i, j, chunkid, itempint
 void TESImageSpaceModifier::Save()
@@ -1413,18 +1430,18 @@ void TESImageSpaceModifier::Save()
     if (pIntroSound)
     {
         unsigned int intro = pIntroSound->GetFormID();
-        TESForm_AddChunk_00485910(0x44534452, intro);
+        AddChunk_00485910(0x44534452, intro);
     }
     if (pOutroSound)
     {
         unsigned int outro = pOutroSound->GetFormID();
-        TESForm_AddChunk_00485910(0x49534452, outro);
+        AddChunk_00485910(0x49534452, outro);
     }
     TESForm::FinishFormRecord();
 }
 
-extern char _DAT_011862b8;
-extern "C" void* __cdecl FUN_00401460(void*, const void*, unsigned int);
+extern char RTTI_TESImageSpaceModifier;
+extern "C" void* __cdecl __memcpy_00401460(void*, const void*, unsigned int);
 struct PassPtr
 {
     TESImageSpaceModifier* value;
@@ -1432,13 +1449,14 @@ struct PassPtr
 extern "C" void __fastcall TESForm_CopyAllComponents(TESImageSpaceModifier*, PassPtr);
 // Looks up a TESImageSpaceModifier by form, clears this object's data, then copies its sounds, Data struct and all list arrays into newly allocated storage.
 // @fnv 0x00530160
+// src: XBOX_RETAIL_PDB 0x00530160
 // pdb: TESImageSpaceModifier::Copy | TESImageSpaceModifier.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: j, pcopy, uisize, i
 void TESImageSpaceModifier::Copy(TESForm* form)
 {
     unsigned int count;
-    TESImageSpaceModifier* source = (TESImageSpaceModifier*)FUN_00ec43fb(form, 0, &_DAT_01183028, &_DAT_011862b8, 0);
+    TESImageSpaceModifier* source = (TESImageSpaceModifier*)FNV_DynamicCast_00ec43fb(form, 0, &FNV_RTTI_TESForm, &RTTI_TESImageSpaceModifier, 0);
     if (!source)
         return;
     TESImageSpaceModifier_FlushData(source);
@@ -1446,58 +1464,58 @@ void TESImageSpaceModifier::Copy(TESForm* form)
     ClearData();
     pIntroSound = source->pIntroSound;
     pOutroSound = source->pOutroSound;
-    FUN_00401460(&Data, &source->Data, sizeof(Data));
+    __memcpy_00401460(&Data, &source->Data, sizeof(Data));
     count = Data.m_uiEffectEntryCountSecond;
     pBlurFloatKey = new TimedFloatKey[count];
-    FUN_00401460(pBlurFloatKey, source->pBlurFloatKey, count * sizeof(TimedFloatKey));
+    __memcpy_00401460(pBlurFloatKey, source->pBlurFloatKey, count * sizeof(TimedFloatKey));
     BlurInterpolator.SetAnimationKeys(pBlurFloatKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountThird;
     pDoubleFloatKey = new TimedFloatKey[count];
-    FUN_00401460(pDoubleFloatKey, source->pDoubleFloatKey, count * sizeof(TimedFloatKey));
+    __memcpy_00401460(pDoubleFloatKey, source->pDoubleFloatKey, count * sizeof(TimedFloatKey));
     DoubleInterpolator.SetAnimationKeys(pDoubleFloatKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountFirst;
     pTintColorKey = new AlphaColor[count];
-    FUN_00401460(pTintColorKey, source->pTintColorKey, count * sizeof(AlphaColor));
+    __memcpy_00401460(pTintColorKey, source->pTintColorKey, count * sizeof(AlphaColor));
     TintColorInterpolator.ReplaceKeys(pTintColorKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountTwelfth;
     pFadeColorKey = new AlphaColor[count];
-    FUN_00401460(pFadeColorKey, source->pFadeColorKey, count * sizeof(AlphaColor));
+    __memcpy_00401460(pFadeColorKey, source->pFadeColorKey, count * sizeof(AlphaColor));
     FadeColorInterpolator.ReplaceKeys(pFadeColorKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountFourth;
     pRadialBlurStrengthFloatKey = new TimedFloatKey[count];
-    FUN_00401460(pRadialBlurStrengthFloatKey, source->pRadialBlurStrengthFloatKey, count * sizeof(TimedFloatKey));
+    __memcpy_00401460(pRadialBlurStrengthFloatKey, source->pRadialBlurStrengthFloatKey, count * sizeof(TimedFloatKey));
     RadialBlurStrengthInterpolator.SetAnimationKeys(pRadialBlurStrengthFloatKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountFifth;
     pRadialBlurRampupFloatKey = new TimedFloatKey[count];
-    FUN_00401460(pRadialBlurRampupFloatKey, source->pRadialBlurRampupFloatKey, count * sizeof(TimedFloatKey));
+    __memcpy_00401460(pRadialBlurRampupFloatKey, source->pRadialBlurRampupFloatKey, count * sizeof(TimedFloatKey));
     RadialBlurRampupInterpolator.SetAnimationKeys(pRadialBlurRampupFloatKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountSixth;
     pRadialBlurStartFloatKey = new TimedFloatKey[count];
-    FUN_00401460(pRadialBlurStartFloatKey, source->pRadialBlurStartFloatKey, count * sizeof(TimedFloatKey));
+    __memcpy_00401460(pRadialBlurStartFloatKey, source->pRadialBlurStartFloatKey, count * sizeof(TimedFloatKey));
     RadialBlurStartInterpolator.SetAnimationKeys(pRadialBlurStartFloatKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountTenth;
     pRadialBlurRampDownFloatKey = new TimedFloatKey[count];
-    FUN_00401460(pRadialBlurRampDownFloatKey, source->pRadialBlurRampDownFloatKey, count * sizeof(TimedFloatKey));
+    __memcpy_00401460(pRadialBlurRampDownFloatKey, source->pRadialBlurRampDownFloatKey, count * sizeof(TimedFloatKey));
     RadialBlurRampDownInterpolator.SetAnimationKeys(pRadialBlurRampDownFloatKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountEleventh;
     pRadialBlurDownStartFloatKey = new TimedFloatKey[count];
-    FUN_00401460(pRadialBlurDownStartFloatKey, source->pRadialBlurDownStartFloatKey, count * sizeof(TimedFloatKey));
+    __memcpy_00401460(pRadialBlurDownStartFloatKey, source->pRadialBlurDownStartFloatKey, count * sizeof(TimedFloatKey));
     RadialBlurDownStartInterpolator.SetAnimationKeys(pRadialBlurDownStartFloatKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountSeventh;
     pDepthOfFieldStrengthFloatKey = new TimedFloatKey[count];
-    FUN_00401460(pDepthOfFieldStrengthFloatKey, source->pDepthOfFieldStrengthFloatKey, count * sizeof(TimedFloatKey));
+    __memcpy_00401460(pDepthOfFieldStrengthFloatKey, source->pDepthOfFieldStrengthFloatKey, count * sizeof(TimedFloatKey));
     DepthOfFieldStrengthInterpolator.SetAnimationKeys(pDepthOfFieldStrengthFloatKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountEighth;
     pDepthOfFieldDistanceFloatKey = new TimedFloatKey[count];
-    FUN_00401460(pDepthOfFieldDistanceFloatKey, source->pDepthOfFieldDistanceFloatKey, count * sizeof(TimedFloatKey));
+    __memcpy_00401460(pDepthOfFieldDistanceFloatKey, source->pDepthOfFieldDistanceFloatKey, count * sizeof(TimedFloatKey));
     DepthOfFieldDistanceInterpolator.SetAnimationKeys(pDepthOfFieldDistanceFloatKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountNinth;
     pDepthOfFieldRangeFloatKey = new TimedFloatKey[count];
-    FUN_00401460(pDepthOfFieldRangeFloatKey, source->pDepthOfFieldRangeFloatKey, count * sizeof(TimedFloatKey));
+    __memcpy_00401460(pDepthOfFieldRangeFloatKey, source->pDepthOfFieldRangeFloatKey, count * sizeof(TimedFloatKey));
     DepthOfFieldRangeInterpolator.SetAnimationKeys(pDepthOfFieldRangeFloatKey, count, NiAnimationKey::LINKEY);
     count = Data.m_uiEffectEntryCountThirteenth;
     pMotionBlurStrengthFloatKey = new TimedFloatKey[count];
-    FUN_00401460(pMotionBlurStrengthFloatKey, source->pMotionBlurStrengthFloatKey, count * sizeof(TimedFloatKey));
+    __memcpy_00401460(pMotionBlurStrengthFloatKey, source->pMotionBlurStrengthFloatKey, count * sizeof(TimedFloatKey));
     MotionBlurStrengthInterpolator.SetAnimationKeys(pMotionBlurStrengthFloatKey, count, NiAnimationKey::LINKEY);
     {
         int j;
@@ -1507,7 +1525,7 @@ void TESImageSpaceModifier::Copy(TESForm* form)
             {
                 count = Data.m_auiKeyframeCountsByTypeAndChannel[i][j];
                 pEffectEntryTable[i][j] = new TimedFloatKey[count];
-                FUN_00401460(pEffectEntryTable[i][j], source->pEffectEntryTable[i][j], count * sizeof(TimedFloatKey));
+                __memcpy_00401460(pEffectEntryTable[i][j], source->pEffectEntryTable[i][j], count * sizeof(TimedFloatKey));
                 m_akFloatInterpolators[i][j].SetAnimationKeys(pEffectEntryTable[i][j], count, NiAnimationKey::LINKEY);
             }
         }
@@ -1518,10 +1536,10 @@ struct BlendColor
 {
     float r, g, b, a;
     BlendColor(float, float, float, float);
-    BlendColor FUN_00532ec0(const BlendColor&) const;
+    BlendColor SubtractFourFloats_Class(const BlendColor&) const;
     BlendColor AddDelta(const BlendColor&) const;
 };
-BlendColor Object_ProcessAndReturnValue_00532f40(float, const BlendColor&);
+BlendColor ReturnScaledValue(float, const BlendColor&);
 struct BlendPoint
 {
     float x, y;
@@ -1530,7 +1548,7 @@ struct BlendPoint
     BlendPoint Subtract(const BlendPoint&) const;
     BlendPoint AddPointComponents(const BlendPoint&) const;
 };
-BlendPoint FUN_00532fd0(float, const BlendPoint&);
+BlendPoint ScalePoint2(float, const BlendPoint&);
 // Interpolates two TESImageSpaceModifiers by blend and strength and pushes the blended values into the ImageSpaceManager.
 // @fnv 0x00532220
 void TESImageSpaceModifier::BlendModifiers(float blend, TESImageSpaceModifier* pPreviousModifier,
@@ -1564,16 +1582,16 @@ void TESImageSpaceModifier::BlendModifiers(float blend, TESImageSpaceModifier* p
     BlendColor color(0, 0, 0, 0), aFirstColor(0, 0, 0, 0), secondColor(0, 0, 0, 0);
     pPreviousModifier->TintColorInterpolator.UpdateColorA(time, 0, (NiColorA&)aFirstColor);
     pNextModifier->TintColorInterpolator.UpdateColorA(time, 0, (NiColorA&)secondColor);
-    color = aFirstColor.AddDelta(Object_ProcessAndReturnValue_00532f40(blend, secondColor.FUN_00532ec0(aFirstColor)));
+    color = aFirstColor.AddDelta(ReturnScaledValue(blend, secondColor.SubtractFourFloats_Class(aFirstColor)));
     color.a *= strength_15;
     BSClamp_float(color.a, 0.0f, 1.0f);
-    manager4->FUN_00b8b540((NiColorA&)color);
+    manager4->ImageSpaceManager_ApplyTintColorParamModifier((NiColorA&)color);
     pPreviousModifier->FadeColorInterpolator.UpdateColorA(time, 0, (NiColorA&)aFirstColor);
     pNextModifier->FadeColorInterpolator.UpdateColorA(time, 0, (NiColorA&)secondColor);
-    color = aFirstColor.AddDelta(Object_ProcessAndReturnValue_00532f40(blend, secondColor.FUN_00532ec0(aFirstColor)));
+    color = aFirstColor.AddDelta(ReturnScaledValue(blend, secondColor.SubtractFourFloats_Class(aFirstColor)));
     color.a *= strength_15;
     BSClamp_float(color.a, 0.0f, 1.0f);
-    manager4->FUN_00b8b610((NiColorA&)color);
+    manager4->ApplyFadeColorParamModifier((NiColorA&)color);
     float firstValue, secondValue3;
     pPreviousModifier->BlurInterpolator.UpdateFloat(time, 0, firstValue);
     pNextModifier->BlurInterpolator.UpdateFloat(time, 0, secondValue3);
@@ -1626,7 +1644,7 @@ void TESImageSpaceModifier::BlendModifiers(float blend, TESImageSpaceModifier* p
         aFirstCenter = (const BlendPoint&)pPreviousModifier->Data.m_kRadialBlurCenter;
     if (!pNextModifier->Data.m_bUseRadialBlur)
         secondCenter5 = (const BlendPoint&)pNextModifier->Data.m_kRadialBlurCenter;
-    center7 = aFirstCenter.AddPointComponents(FUN_00532fd0(blend, secondCenter5.Subtract(aFirstCenter)));
+    center7 = aFirstCenter.AddPointComponents(ScalePoint2(blend, secondCenter5.Subtract(aFirstCenter)));
     manager4->SetRadialBlurParameters(kRadialStrength * strength_15, radialRampUp_19, radialStart_8, radialRampDown_15,
                                       radialDownStart_3, (const NiPoint2&)center7);
     BlendPoint firstDepthB(0, 0), secondDepth(0, 0), depth5;
@@ -1644,7 +1662,7 @@ void TESImageSpaceModifier::BlendModifiers(float blend, TESImageSpaceModifier* p
         firstDepthB = BlendPoint(firstDepthDistance_, firstDepthRange_2);
     if (!pNextModifier->Data.m_bUseEffectEntries)
         secondDepth = BlendPoint(secondDepthDistance, secondDepthRange_12);
-    depth5 = firstDepthB.AddPointComponents(FUN_00532fd0(blend, secondDepth.Subtract(firstDepthB)));
+    depth5 = firstDepthB.AddPointComponents(ScalePoint2(blend, secondDepth.Subtract(firstDepthB)));
     manager4->SetDepthOfFieldParameters(depthStrength_4 * strength_15,
                                         blend < 0.5 ? pPreviousModifier->Data.m_ucEffectMode
                                                     : pNextModifier->Data.m_ucEffectMode,

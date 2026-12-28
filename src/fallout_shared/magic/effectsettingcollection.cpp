@@ -32,7 +32,7 @@ class EffectSettingCollection
                                               ActorValueIndex aiResistVariable, int aiEffectArchetype);
 };
 
-extern "C" EffectSetting* DAT_011c33f4;
+extern "C" EffectSetting* g_pUsageMonitorEffect;
 
 // @fnv 0x00471D00
 // pdb: NiFile::InvokeReadErrorFunc | NiFile_Xenon.obj | debug, call graph, medium
@@ -84,17 +84,17 @@ void EffectSettingCollection::CreateDefaultEffects()
     CreateDefaultEffect(0x14C, "FrostDamage", "Frost Damage", -1, 0.0f, 0x10, 0x20000475, -1, 0);
     CreateDefaultEffect(0x14D, "ShockDamage", "Shock Damage", -1, 0.0f, 0x10, 0x20000475, -1, 0);
     CreateDefaultEffect(0x14E, "RestoreHealth", "Restore Health", -1, 0.0f, 0x10, 0x70, -1, 0);
-    DAT_011c33f4 = CreateDefaultEffect(0x14F, "UMON", "Usage Monitor Effect", -1, 0.0f, -1, 0x12, -1, 1);
+    g_pUsageMonitorEffect = CreateDefaultEffect(0x14F, "UMON", "Usage Monitor Effect", -1, 0.0f, -1, 0x12, -1, 1);
 }
 
 struct G2
 {
     void AddHead(int**);
 };
-struct GlobalObject_00680890 : public G2
+struct TESCondition_GlobalObject : public G2
 {
 };
-extern GlobalObject_00680890 g_011c3400;
+extern TESCondition_GlobalObject g_kEffectSettingList;
 // @fnv 0x00409060
 // src: XBOX_DEBUG_PDB 0x00409060
 // pdb: EffectSettingCollection::AddEffect | EffectSettingCollection.obj | debug, call graph, high
@@ -102,20 +102,20 @@ extern GlobalObject_00680890 g_011c3400;
 void EffectSettingCollection_AddEffect(int* apSetting)
 {
     if (apSetting)
-        g_011c3400.AddHead(&apSetting);
+        g_kEffectSettingList.AddHead(&apSetting);
 }
 
-struct FUN_00408b60
+struct DestroyItemList_Class
 {
     void DestroyAllItems(void);
 };
 
 // @fnv 0x00408de0
-// src: COMMUNITY 0x00408de0
+// src: XBOX_DEBUG_PDB 0x00408de0
 // pdb: EffectSettingCollection::Reset | EffectSettingCollection.obj | debug, call graph (shared callers), medium
 void __cdecl EffectSettingCollection_Destroy()
 {
-    ((FUN_00408b60*)&g_011c3400)->DestroyAllItems();
+    ((DestroyItemList_Class*)&g_kEffectSettingList)->DestroyAllItems();
 }
 
 // Save-game header of the form being sized: formID, change type byte, then (packed) change flags.
@@ -127,18 +127,18 @@ struct ChangedForm
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011de4e8;
+extern ConstructBoolSetting_GlobalObject bDebugSaveBuffer;
 
 TESForm* TESForm_GetFormByNumericID(unsigned int formID);
 void ProgramFlow(const char* format, ...);
 
 // Computes the save size of the effect setting collection, adding 4/2 bytes for save-load state and 4 bytes per flagged EffectSetting, then logs the result.
 // @fnv 0x00408c30
-// src: COMMUNITY 0x00408c30
+// src: XBOX_RETAIL_PDB 0x00408c30
 // pdb: EffectSettingCollection::GetKnownEffectsSaveSize | EffectSettingCollection.obj | retail, upstream name already matches, high
 // pdb locals: isize, itempStartSize, psetting, pnode, pheader, pform
 unsigned int EffectSettingCollection_GetKnownEffectsSaveSize()
@@ -152,15 +152,15 @@ unsigned int EffectSettingCollection_GetKnownEffectsSaveSize()
         size += 2;
     }
     size += 4;
-    for (BSSimpleList<EffectSetting*>* node = (BSSimpleList<EffectSetting*>*)&g_011c3400;
+    for (BSSimpleList<EffectSetting*>* node = (BSSimpleList<EffectSetting*>*)&g_kEffectSettingList;
          node && (mgef = node->GetItem()) != 0; node = node->GetNext())
     {
         if (mgef->IsFlagSet(0x200000))
             size += 4;
     }
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
-        ChangedForm* changed = (ChangedForm*)g_TESSaveLoadGame->FUN_004fd3e0();
+        ChangedForm* changed = (ChangedForm*)g_TESSaveLoadGame->GetHitSound_004fd3e0();
         if (changed)
         {
             TESForm* form = TESForm_GetFormByNumericID(changed->formID);

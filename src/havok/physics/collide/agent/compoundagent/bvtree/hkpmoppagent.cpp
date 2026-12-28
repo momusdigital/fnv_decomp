@@ -7,10 +7,10 @@
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-extern int DAT_010ce8f4;
-extern int DAT_0102e388;
+extern int hkpBvTreeAgent_vtable;
+extern int hkBaseObject_vtable;
 
-struct FUN_00d2f380_cls
+struct DestroyArray_Class
 {
     int m_vptr00;
     int unk04;
@@ -26,9 +26,9 @@ struct FUN_00d2f380_cls
 // @fnv 0x00d2f380
 // pdb: hkpBvTreeAgent::~hkpBvTreeAgent | hkpMoppAgent.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkArray<hkpBvTreeAgent::hkpBvAgentEntryInfo,hkContainerHeapAllocator>::clearAndDeallocate
-void FUN_00d2f380_cls::DestroyArray()
+void DestroyArray_Class::DestroyArray()
 {
-    m_vptr00 = (int)&DAT_010ce8f4;
+    m_vptr00 = (int)&hkpBvTreeAgent_vtable;
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
     unsigned int uCapBits = m_uCapBits;
@@ -41,5 +41,5 @@ void FUN_00d2f380_cls::DestroyArray()
     }
     m_pData = 0;
     m_uCapBits = 0x80000000u;
-    m_vptr00 = (int)&DAT_0102e388;
+    m_vptr00 = (int)&hkBaseObject_vtable;
 }

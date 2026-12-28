@@ -22,8 +22,8 @@ struct ScriptLineBuffer
     unsigned int m_uiTrailingValue;
 };
 
-extern char DAT_01183028[];
-extern char DAT_011841cc[];
+extern char FNV_RTTI_TESForm[];
+extern char _FNV_RTTI_TESObjectREFR[];
 extern "C" void* _FNV_DynamicCast(void*, int, void*, void*, int);
 
 struct BGSNote;
@@ -42,7 +42,7 @@ struct TESIdleForm;
 
 struct EncodeCellView
 {
-    bool FUN_00425fd0();
+    bool GetSeenData();
 };
 
 struct TESObject;
@@ -67,22 +67,22 @@ struct SpellItem;
 
 struct MagicItem;
 
-extern char DAT_01183fb4[];
-extern char DAT_01183060[];
-extern char DAT_0118a650[];
-extern char DAT_011840dc[];
-extern char DAT_01186a18[];
-extern char DAT_011863d4[];
-extern char DAT_011863f0[];
-extern char DAT_011861dc[];
-extern char DAT_0118640c[];
-extern char DAT_01183fd0[];
-extern char DAT_01183140[];
-extern char DAT_011837c4[];
-extern char DAT_01183128[];
-extern char DAT_011846e8[];
-extern char DAT_011846a0[];
-extern char DAT_0118627c[];
+extern char RTTI_TESObjectCELL[];
+extern char RTTI_SpellItem[];
+extern char RTTI_TESObjectBOOK[];
+extern char RTTI_BGSEncounterZone[];
+extern char RTTI_TESIdleForm[];
+extern char RTTI_BGSListForm[];
+extern char RTTI_BGSMenuIcon[];
+extern char RTTI_BGSPerk[];
+extern char RTTI_BGSNote[];
+extern char _FNV_RTTI_TESWorldSpace[];
+extern char RTTI_MagicItem[];
+extern char RTTI_EffectSetting[];
+extern char RTTI_TESObject[];
+extern char RTTI_TESActorBase[];
+extern char RTTI_TESPackage[];
+extern char RTTI_TESCombatStyle[];
 
 struct EncodeWord
 {
@@ -115,39 +115,39 @@ struct EncodeKind
     unsigned short reserved;
 };
 
-extern EncodeKind DAT_0118cdd0[];
+extern EncodeKind g_aScriptParamTypeInfo[];
 
-extern TESForm* DAT_011ca224;
+extern TESForm* g_pMapMarkerStatic;
 
-bool FUN_00481f30(int);
+bool TESContainer_Compare(int);
 
 int ScriptCompiler_GetNextWord(EncodeCompiler*, EncodeWord*, char*, unsigned*, unsigned char, int);
 
-void FUN_005aea90(EncodeCompiler*, const char*, ...);
+void ScriptError(EncodeCompiler*, const char*, ...);
 
 void Warning_005b5e40(const char*, ...);
 
 int BSstricmp(const char*, const char*);
 
-void* FUN_00401460(void*, const void*, unsigned);
+void* __memcpy_00401460(void*, const void*, unsigned);
 
 int IsAFloat(const char*);
 
-int FUN_004b1230(const char*);
+int IsIntegerString(const char*);
 
-int FUN_0066eb40(const char*);
+int FindEntryIndexByName(const char*);
 
 int MiscStatManager_GetIDByName(const char*);
 
-extern const char* DAT_01186cf4[];
+extern const char* g_apAlignmentNames[];
 
-extern const char* DAT_0119bbb0[];
+extern const char* g_apCritStageNames[];
 
-extern const char* DAT_011869bc[];
+extern const char* g_iconNames[];
 
-extern const char* DAT_01199e8c;
+extern const char* xg_SexNames;
 
-extern const char* DAT_01199e90;
+extern const char* g_pCompilerCompareKeyword;
 
 struct EncodeAnimation
 {
@@ -162,14 +162,14 @@ struct EncodeAnimation
     int unk20;
 };
 
-extern EncodeAnimation DAT_011977d8[];
+extern EncodeAnimation g_animGroupInfo_011977d8[];
 
-extern const char* DAT_0118a2d8[];
+extern const char* typeNames[];
 
-extern unsigned char DAT_0118a598[];
+extern unsigned char modelTypes[];
 
 // @fnv 0x005b1ba0
-// src: EXE 0x005b1ba0
+// src: XBOX_RETAIL_PDB 0x005b1ba0
 // pdb: ScriptCompiler::StandardCompile | TESScriptCompiler.obj | retail, upstream name already matches, high
 // pdb params: asParamCount, apParameters, apScriptLine, apCompileData
 // pdb locals: sCurrentParam, pActualParams, bLookForVariable, size, currentWord, pOutput, pRef, pCell, pzone, pidle, pformlist, picon, pperk, index, speed, efindActorValue, sval, eid, axis, eSex, egroup, animGroup, etype, iobj
@@ -191,7 +191,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
     for (index4 = 0; index4 < asParamCount; ++index4)
     {
 
-        unsigned char kindX = DAT_0118cdd0[apParameters[index4].type].kind;
+        unsigned char kindX = g_aScriptParamTypeInfo[apParameters[index4].type].kind;
 
         EncodeWord word7;
 
@@ -202,7 +202,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             if (!apParameters[index4].optional)
             {
-                FUN_005aea90(apCompileData, "Missing parameter %s.\r\nCompiled script not saved!", apParameters[index4].name);
+                ScriptError(apCompileData, "Missing parameter %s.\r\nCompiled script not saved!", apParameters[index4].name);
                 return false;
             }
 
@@ -215,20 +215,20 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
         if (kindX == 0 && (word7.refIndex > 0 || word7.variableType != 0))
         {
-            FUN_005aea90(apCompileData, "Parameter %s may not be a variable.\r\nCompiled script not saved!",
+            ScriptError(apCompileData, "Parameter %s may not be a variable.\r\nCompiled script not saved!",
                          apParameters[index4].name);
             return false;
         }
 
-        if (DAT_0118cdd0[apParameters[index4].type].isReference &&
+        if (g_aScriptParamTypeInfo[apParameters[index4].type].isReference &&
             (!apCompileData->ScriptCompileData_GetReferencedObject(&word7, false, false) || !word7.refIndex))
         {
-            FUN_005aea90(apCompileData, "Item '%s' not found for parameter %s.\r\nCompiled script not saved!", &word7,
+            ScriptError(apCompileData, "Item '%s' not found for parameter %s.\r\nCompiled script not saved!", &word7,
                          apParameters[index4].name);
             return false;
         }
 
-        if (DAT_0118cdd0[apParameters[index4].type].isReference)
+        if (g_aScriptParamTypeInfo[apParameters[index4].type].isReference)
         {
 
             switch (apParameters[index4].type)
@@ -236,9 +236,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 3: {
 
-                if (!word7.variableID && (!word7.form || !FUN_00481f30(word7.form->FUN_00401170())))
+                if (!word7.variableID && (!word7.form || !TESContainer_Compare(word7.form->GetFormType_00401170())))
                 {
-                    FUN_005aea90(apCompileData,
+                    ScriptError(apCompileData,
                                  "Invalid inventory object '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
@@ -249,9 +249,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 50: {
 
                 if (!word7.variableID &&
-                    (!word7.form || (!FUN_00481f30(word7.form->FUN_00401170()) && word7.form->FUN_00401170() != 85)))
+                    (!word7.form || (!TESContainer_Compare(word7.form->GetFormType_00401170()) && word7.form->GetFormType_00401170() != 85)))
                 {
-                    FUN_005aea90(apCompileData,
+                    ScriptError(apCompileData,
                                  "Invalid inventory object '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
@@ -263,9 +263,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 if (!word7.variableID &&
                     (!word7.form || (!word7.form->IsBoundObject() &&
-                                     word7.form->FUN_00401170() != 85)))
+                                     word7.form->GetFormType_00401170() != 85)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -280,11 +280,11 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
                 if (!word7.variableID)
                 {
                     EncodeReferenceView* reference =
-                        (EncodeReferenceView*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_011841cc, 0);
+                        (EncodeReferenceView*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, _FNV_RTTI_TESObjectREFR, 0);
 
                     if (!reference)
                     {
-                        FUN_005aea90(apCompileData,
+                        ScriptError(apCompileData,
                                      "Invalid object reference '%s' for parameter %s.\r\nCompiled script not saved!",
                                      &word7, apParameters[index4].name);
                         return false;
@@ -296,7 +296,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
                     case 26:
                         if (!reference->TESObjectREFR_HasContainer())
                         {
-                            FUN_005aea90(
+                            ScriptError(
                                 apCompileData,
                                 "Invalid container reference '%s' for parameter %s.\r\nCompiled script not saved!",
                                 &word7, apParameters[index4].name);
@@ -305,9 +305,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
                         break;
 
                     case 24:
-                        if (reference->BGSSaveFormBuffer_GetForm() != DAT_011ca224)
+                        if (reference->BGSSaveFormBuffer_GetForm() != g_pMapMarkerStatic)
                         {
-                            FUN_005aea90(apCompileData,
+                            ScriptError(apCompileData,
                                          "Invalid map marker '%s' for parameter %s.\r\nCompiled script not saved!",
                                          &word7, apParameters[index4].name);
                             return false;
@@ -317,7 +317,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
                     case 6:
                         if (!reference->IsActor())
                         {
-                            FUN_005aea90(apCompileData, "Invalid actor '%s' for parameter %s.\r\nCompiled script not saved!",
+                            ScriptError(apCompileData, "Invalid actor '%s' for parameter %s.\r\nCompiled script not saved!",
                                          &word7, apParameters[index4].name);
                             return false;
                         }
@@ -330,10 +330,10 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 7: {
 
                 if (!word7.variableID &&
-                    (!word7.form || (!(SpellItem*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_01183060, 0) &&
-                                     !(TESObjectBOOK*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_0118a650, 0))))
+                    (!word7.form || (!(SpellItem*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_SpellItem, 0) &&
+                                     !(TESObjectBOOK*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_TESObjectBOOK, 0))))
                 {
-                    FUN_005aea90(apCompileData, "Invalid spell item '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid spell item '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -343,11 +343,11 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 9: {
 
                 EncodeCellView* object =
-                    (EncodeCellView*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_01183fb4, 0);
+                    (EncodeCellView*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_TESObjectCELL, 0);
 
-                if (!word7.variableID && (!object || !object->FUN_00425fd0()))
+                if (!word7.variableID && (!object || !object->GetSeenData()))
                 {
-                    FUN_005aea90(apCompileData, "Invalid interior cell '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid interior cell '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -357,11 +357,11 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 47: {
 
                 BGSEncounterZone* object =
-                    (BGSEncounterZone*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_011840dc, 0);
+                    (BGSEncounterZone*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_BGSEncounterZone, 0);
 
                 if (!word7.variableID && !object)
                 {
-                    FUN_005aea90(apCompileData,
+                    ScriptError(apCompileData,
                                  "Invalid encounter zone '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
@@ -371,11 +371,11 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 48: {
 
-                TESIdleForm* object = (TESIdleForm*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_01186a18, 0);
+                TESIdleForm* object = (TESIdleForm*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_TESIdleForm, 0);
 
                 if (!word7.variableID && !object)
                 {
-                    FUN_005aea90(apCompileData, "Invalid Idle form'%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid Idle form'%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -384,11 +384,11 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 37: {
 
-                BGSListForm* object = (BGSListForm*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_011863d4, 0);
+                BGSListForm* object = (BGSListForm*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_BGSListForm, 0);
 
                 if (!word7.variableID && !object)
                 {
-                    FUN_005aea90(apCompileData, "Invalid form list '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid form list '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -397,11 +397,11 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 38: {
 
-                BGSMenuIcon* object = (BGSMenuIcon*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_011863f0, 0);
+                BGSMenuIcon* object = (BGSMenuIcon*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_BGSMenuIcon, 0);
 
                 if (!word7.variableID && !object)
                 {
-                    FUN_005aea90(apCompileData, "Invalid menu icon '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid menu icon '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -410,11 +410,11 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 39: {
 
-                BGSPerk* object = (BGSPerk*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_011861dc, 0);
+                BGSPerk* object = (BGSPerk*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_BGSPerk, 0);
 
                 if (!word7.variableID && !object)
                 {
-                    FUN_005aea90(apCompileData, "Invalid perk '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
+                    ScriptError(apCompileData, "Invalid perk '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
                 }
@@ -423,11 +423,11 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 40: {
 
-                BGSNote* object = (BGSNote*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_0118640c, 0);
+                BGSNote* object = (BGSNote*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_BGSNote, 0);
 
                 if (!word7.variableID && !object)
                 {
-                    FUN_005aea90(apCompileData, "Invalid note '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
+                    ScriptError(apCompileData, "Invalid note '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
                 }
@@ -437,9 +437,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 27: {
 
                 if (!word7.variableID &&
-                    (!word7.form || !(TESWorldSpace*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_01183fd0, 0)))
+                    (!word7.form || !(TESWorldSpace*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, _FNV_RTTI_TESWorldSpace, 0)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid worldspace '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid worldspace '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -449,9 +449,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 11: {
 
                 if (!word7.variableID &&
-                    (!word7.form || !(MagicItem*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_01183140, 0)))
+                    (!word7.form || !(MagicItem*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_MagicItem, 0)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid magic item '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid magic item '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -461,9 +461,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 31: {
 
                 if (!word7.variableID &&
-                    (!word7.form || !(EffectSetting*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_011837c4, 0)))
+                    (!word7.form || !(EffectSetting*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_EffectSetting, 0)))
                 {
-                    FUN_005aea90(apCompileData,
+                    ScriptError(apCompileData,
                                  "Invalid effect setting '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
@@ -473,9 +473,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 12: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 13)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 13)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid sound '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
+                    ScriptError(apCompileData, "Invalid sound '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
                 }
@@ -484,9 +484,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 54: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 102)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 102)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid music type '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid music type '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -495,9 +495,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 13: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 69)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 69)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid topic '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
+                    ScriptError(apCompileData, "Invalid topic '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
                 }
@@ -506,9 +506,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 14: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 71)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 71)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid info '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
+                    ScriptError(apCompileData, "Invalid info '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
                 }
@@ -517,9 +517,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 15: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 12)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 12)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid race '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
+                    ScriptError(apCompileData, "Invalid race '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
                 }
@@ -528,9 +528,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 16: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 7)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 7)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid class '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
+                    ScriptError(apCompileData, "Invalid class '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
                 }
@@ -539,9 +539,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 17: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 8)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 8)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid faction '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid faction '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -550,9 +550,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 62: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 104)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 104)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid reputation '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid reputation '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -561,9 +561,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 65: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 113)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 113)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid challenge '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid challenge '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -572,9 +572,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 63: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 109)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 109)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid casino '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid casino '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -583,9 +583,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 64: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 108)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 108)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid casino chip '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid casino chip '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -594,9 +594,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 66: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 116)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 116)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid caravan money '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid caravan money '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -605,9 +605,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 67: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 115)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 115)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid caravan card '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid caravan card '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -616,9 +616,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 68: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 117)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 117)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid caravan card '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid caravan card '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -627,9 +627,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 69: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 55)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 55)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid region '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid region '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -638,9 +638,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 19: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 6)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 6)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid global '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid global '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -650,9 +650,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 20: {
 
                 if (!word7.variableID &&
-                    (!word7.form || (word7.form->FUN_00401170() != 39 && word7.form->FUN_00401170() != 85)))
+                    (!word7.form || (word7.form->GetFormType_00401170() != 39 && word7.form->GetFormType_00401170() != 85)))
                 {
-                    FUN_005aea90(apCompileData,
+                    ScriptError(apCompileData,
                                  "Invalid furniture object/list '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
@@ -663,9 +663,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 21: {
 
                 if (!word7.variableID &&
-                    (!word7.form || !(TESObject*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_01183128, 0)))
+                    (!word7.form || !(TESObject*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_TESObject, 0)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -675,9 +675,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 25: {
 
                 if (!word7.variableID &&
-                    (!word7.form || !(TESActorBase*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_011846e8, 0)))
+                    (!word7.form || !(TESActorBase*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_TESActorBase, 0)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid actor base '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid actor base '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -687,9 +687,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 29: {
 
                 if (!word7.variableID &&
-                    (!word7.form || !(TESPackage*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_011846a0, 0)))
+                    (!word7.form || !(TESPackage*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_TESPackage, 0)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid package '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid package '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -699,9 +699,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 30: {
 
                 if (!word7.variableID &&
-                    (!word7.form || !(TESCombatStyle*)_FNV_DynamicCast(word7.form, 0, DAT_01183028, DAT_0118627c, 0)))
+                    (!word7.form || !(TESCombatStyle*)_FNV_DynamicCast(word7.form, 0, FNV_RTTI_TESForm, RTTI_TESCombatStyle, 0)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid combat style '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid combat style '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -710,9 +710,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 33: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 53)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 53)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid weather '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid weather '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -721,9 +721,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 42: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 84)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 84)))
                 {
-                    FUN_005aea90(apCompileData,
+                    ScriptError(apCompileData,
                                  "Invalid Imagespace Modifier '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
@@ -733,9 +733,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 43: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 83)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 83)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid Imagespace '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid Imagespace '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -744,9 +744,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 34: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 42)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 42)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid NPC '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
+                    ScriptError(apCompileData, "Invalid NPC '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
                 }
@@ -756,9 +756,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 35: {
 
                 if (!word7.variableID &&
-                    (!word7.form || (word7.form->FUN_00401170() != 42 && word7.form->FUN_00401170() != 8)))
+                    (!word7.form || (word7.form->GetFormType_00401170() != 42 && word7.form->GetFormType_00401170() != 8)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid owner '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
+                    ScriptError(apCompileData, "Invalid owner '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
                 }
@@ -767,9 +767,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 36: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 79)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 79)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid Effect Shader '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid Effect Shader '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -778,9 +778,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 49: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 98)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 98)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid message '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid message '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -790,9 +790,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 56: {
 
                 if (!word7.variableID &&
-                    (!word7.form || (word7.form->FUN_00401170() != 42 && word7.form->FUN_00401170() != 45)))
+                    (!word7.form || (word7.form->GetFormType_00401170() != 42 && word7.form->GetFormType_00401170() != 45)))
                 {
-                    FUN_005aea90(apCompileData,
+                    ScriptError(apCompileData,
                                  "Invalid NPC or LeveledCharacter '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
@@ -803,9 +803,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
             case 57: {
 
                 if (!word7.variableID &&
-                    (!word7.form || (word7.form->FUN_00401170() != 43 && word7.form->FUN_00401170() != 44)))
+                    (!word7.form || (word7.form->GetFormType_00401170() != 43 && word7.form->GetFormType_00401170() != 44)))
                 {
-                    FUN_005aea90(
+                    ScriptError(
                         apCompileData,
                         "Invalid Creature or LeveledCreature '%s' for parameter %s.\r\nCompiled script not saved!",
                         &word7, apParameters[index4].name);
@@ -816,9 +816,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 58: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 45)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 45)))
                 {
-                    FUN_005aea90(apCompileData,
+                    ScriptError(apCompileData,
                                  "Invalid LeveledCharacter '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
@@ -828,9 +828,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 59: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 44)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 44)))
                 {
-                    FUN_005aea90(apCompileData,
+                    ScriptError(apCompileData,
                                  "Invalid LeveledCreature '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
@@ -840,9 +840,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 60: {
 
-                if (!word7.variableID && (!word7.form || (word7.form->FUN_00401170() != 52)))
+                if (!word7.variableID && (!word7.form || (word7.form->GetFormType_00401170() != 52)))
                 {
-                    FUN_005aea90(apCompileData, "Invalid LeveledItem '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid LeveledItem '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -853,7 +853,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 if (!word7.variableID && !word7.form)
                 {
-                    FUN_005aea90(apCompileData, "Invalid form '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
+                    ScriptError(apCompileData, "Invalid form '%s' for parameter %s.\r\nCompiled script not saved!", &word7,
                                  apParameters[index4].name);
                     return false;
                 }
@@ -886,7 +886,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 apScriptLine->m_uiValueAfterSecondBuffer += 2;
 
-                FUN_00401460(apScriptLine->cOutput + apScriptLine->m_uiValueAfterSecondBuffer, &word7, lengthVal);
+                __memcpy_00401460(apScriptLine->cOutput + apScriptLine->m_uiValueAfterSecondBuffer, &word7, lengthVal);
 
                 apScriptLine->m_uiValueAfterSecondBuffer += lengthVal;
 
@@ -932,9 +932,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
                     else if (apParameters[index4].type == 1 || apParameters[index4].type == 23)
                     {
 
-                        if (!FUN_004b1230(word7.text))
+                        if (!IsIntegerString(word7.text))
                         {
-                            FUN_005aea90(apCompileData,
+                            ScriptError(apCompileData,
                                          "Unknown variable '%s' for parameter %s.\r\nCompiled script not saved!",
                                          &word7, apParameters[index4].name);
                             return false;
@@ -956,7 +956,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                         if (!IsAFloat(word7.text))
                         {
-                            FUN_005aea90(apCompileData,
+                            ScriptError(apCompileData,
                                          "Unknown variable '%s' for parameter %s.\r\nCompiled script not saved!",
                                          &word7, apParameters[index4].name);
                             return false;
@@ -979,7 +979,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 5: {
 
-                int value = FUN_0066eb40(word7.text);
+                int value = FindEntryIndexByName(word7.text);
 
                 if (value != 77)
                 {
@@ -991,7 +991,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
                 }
                 else
                 {
-                    FUN_005aea90(apCompileData, "Invalid actor value '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid actor value '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -1004,7 +1004,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 for (value = 0; value < 5; ++value)
                 {
-                    if (!BSstricmp(DAT_01186cf4[value], word7.text))
+                    if (!BSstricmp(g_apAlignmentNames[value], word7.text))
                         break;
                 }
 
@@ -1017,7 +1017,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 else
                 {
-                    FUN_005aea90(apCompileData, "Invalid alignment '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid alignment '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -1030,7 +1030,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 for (value = 0; value < 5; ++value)
                 {
-                    if (!BSstricmp(DAT_0119bbb0[value], word7.text))
+                    if (!BSstricmp(g_apCritStageNames[value], word7.text))
                         break;
                 }
 
@@ -1043,7 +1043,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 else
                 {
-                    FUN_005aea90(apCompileData, "Invalid CriticalStage '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid CriticalStage '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -1056,7 +1056,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 for (value = 0; value < 14; ++value)
                 {
-                    if (!BSstricmp(DAT_011869bc[value], word7.text))
+                    if (!BSstricmp(g_iconNames[value], word7.text))
                         break;
                 }
 
@@ -1069,7 +1069,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 else
                 {
-                    FUN_005aea90(apCompileData, "Invalid EquipType '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid EquipType '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -1082,7 +1082,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 if (value == 43)
                 {
-                    FUN_005aea90(apCompileData, "Invalid misc stat '%s' for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Invalid misc stat '%s' for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -1098,9 +1098,9 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
             case 28: {
 
-                if (!FUN_004b1230(word7.text))
+                if (!IsIntegerString(word7.text))
                 {
-                    FUN_005aea90(
+                    ScriptError(
                         apCompileData,
                         "Invalid crime type '%s' for parameter %s.  Crime type must be a numeric value from 0-%d.\r\nCompiled script not saved!",
                         &word7, apParameters[index4].name, 4);
@@ -1111,7 +1111,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 if (value < 0 || value >= 5)
                 {
-                    FUN_005aea90(
+                    ScriptError(
                         apCompileData,
                         "Invalid crime type '%s' for parameter %s.  Crime type must be a numeric value from 0-%d.\r\nCompiled script not saved!",
                         &word7, apParameters[index4].name, 4);
@@ -1130,7 +1130,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 if (axis4Probe2 != 'X' && axis4Probe2 != 'Y' && axis4Probe2 != 'Z')
                 {
-                    FUN_005aea90(apCompileData, "Axis (X,Y,Z) required for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Axis (X,Y,Z) required for parameter %s.\r\nCompiled script not saved!",
                                  apParameters[index4].name);
                     return false;
                 }
@@ -1145,15 +1145,15 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 int value = 2;
 
-                if (!BSstricmp(word7.text, DAT_01199e8c))
+                if (!BSstricmp(word7.text, xg_SexNames))
                     value = 0;
 
-                else if (!BSstricmp(word7.text, DAT_01199e90))
+                else if (!BSstricmp(word7.text, g_pCompilerCompareKeyword))
                     value = 1;
 
                 if (value == 2)
                 {
-                    FUN_005aea90(apCompileData,
+                    ScriptError(apCompileData,
                                  "Sex (Male, Female) required for parameter %s.\r\nCompiled script not saved!",
                                  apParameters[index4].name);
                     return false;
@@ -1173,7 +1173,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 for (jProbe3 = 0; jProbe3 < 245; ++jProbe3)
                 {
-                    if (!BSstricmp(word7.text, DAT_011977d8[jProbe3].name))
+                    if (!BSstricmp(word7.text, g_animGroupInfo_011977d8[jProbe3].name))
                     {
                         value = jProbe3;
                         break;
@@ -1182,7 +1182,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 if (value == 255)
                 {
-                    FUN_005aea90(apCompileData,
+                    ScriptError(apCompileData,
                                  "Animation group \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
@@ -1200,16 +1200,16 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
                 for (int j = 0; j < 87; ++j)
                 {
-                    if (!BSstricmp(word7.text, DAT_0118a2d8[j]))
+                    if (!BSstricmp(word7.text, typeNames[j]))
                     {
-                        value = DAT_0118a598[j];
+                        value = modelTypes[j];
                         break;
                     }
                 }
 
                 if (!value)
                 {
-                    FUN_005aea90(apCompileData, "Form Type \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
+                    ScriptError(apCompileData, "Form Type \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
                                  &word7, apParameters[index4].name);
                     return false;
                 }
@@ -1229,7 +1229,7 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short asParamCount, const E
 
     if (apScriptLine->uiElapsedMilliseconds < apScriptLine->uiSize)
     {
-        FUN_005aea90(apCompileData, "Expected end of line.\r\nCompiled script not saved!", apParameters[index4].name);
+        ScriptError(apCompileData, "Expected end of line.\r\nCompiled script not saved!", apParameters[index4].name);
         return false;
     }
 

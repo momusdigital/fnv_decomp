@@ -2,7 +2,7 @@
 // src/havok/common/base/monitor/hkmonitorstream.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/monitor/hkmonitorstream.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00cb0da0
+struct hkMonitorStream_reset_Class
 {
     int m_00;
     int m_04;
@@ -10,7 +10,7 @@ struct S_00cb0da0
 
 // @fnv 0x00cb0da0
 // src: XBOX_PDB 0x00cb0da0
-void hkMonitorStream_reset(S_00cb0da0* p)
+void hkMonitorStream_reset(hkMonitorStream_reset_Class* p)
 {
     p->m_04 = p->m_00;
 }
@@ -24,7 +24,7 @@ void hkMonitorStream_reset(S_00cb0da0* p)
 //   +0x0c  m_0c  end - 0x20 (the reserved tail)
 //   +0x10  m_10  "the allocation is live" flag
 //
-// FUN_00c85750 is hkMemoryRouter::getInstancePtr(); the router's debug allocator
+// hkMemoryRouter_getInstance is hkMemoryRouter::getInstancePtr(); the router's debug allocator
 // (+0x14) grows the buffer with bufAlloc (slot 3, in/out size) and releases it
 // with bufFree (slot 4).
 
@@ -85,8 +85,8 @@ void hkMonitorStream_resize(SpawnedBuffer* pBuffer, int iSize)
 }
 
 #include <windows.h>
-namespace fnv_00cb0db0 {
-extern DWORD DAT_0126835c;
+namespace fnv_init {
+extern DWORD g_pMonitorStream_0126835c;
 
 
 
@@ -103,24 +103,24 @@ struct SpawnedObject
 
 // Allocates a SpawnedObject from the router's debug allocator (blockAlloc), stores it in TLS, and zeroes its fields.
 // @fnv 0x00cb0db0
-// src: HAVOK_LIB 0x00cb0db0
+// src: XBOX_RETAIL_PDB 0x00cb0db0
 // pdb: hkMonitorStream::init | hkMonitorStream.obj | retail, upstream name already matches, high
 void __cdecl hkMonitorStream_init()
 {
     hkMemoryRouter* holder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* alloc = holder->m_debug;
     SpawnedObject* obj = (SpawnedObject*)alloc->blockAlloc(0x14);
-    TlsSetValue(DAT_0126835c, obj);
+    TlsSetValue(g_pMonitorStream_0126835c, obj);
     obj->m_10 = 0;
     obj->m_00 = 0;
     obj->m_08 = 0;
     obj->m_04 = 0;
     obj->m_0c = 0;
 }
-}  // namespace fnv_00cb0db0
+}  // namespace fnv_init
 
-namespace fnv_00cb0df0 {
-extern DWORD DAT_0126835c;
+namespace fnv_quit {
+extern DWORD g_pMonitorStream_0126835c;
 
 
 
@@ -137,11 +137,11 @@ struct GrowBuffer
 
 // Frees the owned record buffer (bufFree) and the TLS block (blockFree) through the debug allocator, then clears the TLS slot.
 // @fnv 0x00cb0df0
-// src: HAVOK_LIB 0x00cb0df0
+// src: XBOX_RETAIL_PDB 0x00cb0df0
 // pdb: hkMonitorStream::quit | hkMonitorStream.obj | retail, upstream name already matches, high
 void __cdecl hkMonitorStream_quit(GrowBuffer* apBuffer)
 {
-    void* pThreadData = TlsGetValue(DAT_0126835c);
+    void* pThreadData = TlsGetValue(g_pMonitorStream_0126835c);
 
     char* pBegin = apBuffer->m_pBegin;
     if (pBegin != 0 && apBuffer->m_bOwned != 0)
@@ -156,6 +156,6 @@ void __cdecl hkMonitorStream_quit(GrowBuffer* apBuffer)
     hkMemoryAllocator* pAllocator2 = pHolder2->m_debug;
     pAllocator2->blockFree(pThreadData, 0x14);
 
-    TlsSetValue(DAT_0126835c, 0);
+    TlsSetValue(g_pMonitorStream_0126835c, 0);
 }
-}  // namespace fnv_00cb0df0
+}  // namespace fnv_quit

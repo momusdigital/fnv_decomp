@@ -28,7 +28,7 @@ public:
     bool Load(TESFile* apFile);
     void BGSTerminal_SetPassword(BGSNote* note);
     void AddMenuItem(TerminalMenuItem* apItem);
-    BSSimpleList<TerminalMenuItem*>* FUN_00461150();
+    BSSimpleList<TerminalMenuItem*>* GetTESChallengeList_00461150();
 
     BSSimpleList<TerminalMenuItem*> m_kMenuItems;
     BGSNote* pPassword;

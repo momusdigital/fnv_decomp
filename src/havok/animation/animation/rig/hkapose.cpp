@@ -6,7 +6,7 @@
 // Retain the original intrinsic layout: the CRT's extra __m128 byte arrays
 // change VC9's stack-slot ordering. This unit supplies its required intrinsics.
 #define _INCLUDED_MM2
-// Exe 0x00cda180 FUN_00cda180: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cda180 calculateBoneModelSpace: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -29,7 +29,7 @@ extern "C"
 typedef short hkInt16;
 typedef unsigned int hkUint32;
 
-extern "C" LocalM128 DAT_010c71e0;
+extern "C" LocalM128 g_rotationOffset_010c71e0;
 
 __forceinline hkSimdReal::hkSimdReal()
 {
@@ -82,7 +82,7 @@ __forceinline void hkVector4::SetRotatedDirection(const hkQuaternion& quat, cons
     hkVector4 qreal;
     qreal.setBroadcast3(quat.getImag());
     hkVector4 q2minus1;
-    q2minus1.m_vComponents = _mm_add_ps(_mm_mul_ps(qreal.m_vComponents, qreal.m_vComponents), DAT_010c71e0);
+    q2minus1.m_vComponents = _mm_add_ps(_mm_mul_ps(qreal.m_vComponents, qreal.m_vComponents), g_rotationOffset_010c71e0);
 
     hkVector4 ret;
     ret.setMul4(q2minus1, direction);
@@ -148,7 +148,7 @@ struct SkeletonPoseData
 };
 
 // @fnv 0x00cda180
-// src: COMMUNITY 0x00cda180
+// src: XBOX_RETAIL_PDB 0x00cda180
 // pdb: hkaPose::calculateBoneModelSpace | hkaPose.obj | retail, upstream name already matches, high
 // pdb params: theBoneIdx
 // pdb locals: assertBuf, ostr

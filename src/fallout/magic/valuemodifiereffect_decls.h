@@ -335,12 +335,12 @@ class PlayerCharacter
     char padding00[148];
     MagicTarget target;
 };
-class GlobalObject_0040c150
+class Setting_GlobalObject
 {
   public:
     char padding00[12];
 };
-extern GlobalObject_0040c150 g_011d21a8, g_011d4a5c, g_011d2ce8;
+extern Setting_GlobalObject sAttributeDrained, sAttributeDamaged, sYour;
 class SettingT_GameSettingCollection_
 {
   public:

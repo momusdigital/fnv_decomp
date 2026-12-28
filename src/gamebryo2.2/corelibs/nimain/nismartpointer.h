@@ -42,6 +42,7 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(const NiPointer<
 }
 
 // @fnv 0x0044b070
+// src: GUESS 0x0044b070 (confidence: high)
 // pdb: NiPointer<KFModel>::operator= | ModelLoader.obj | debug, call graph, high
 // pdb params: pObject
 template <> NiPointer<KFModel>& NiPointer<KFModel>::operator=(KFModel* pObject)
@@ -103,10 +104,11 @@ MemoryManager* MemoryManager_Instance()
 // pdb params: ptr
 NavMeshPtr& NavMeshPtr::operator=(const NavMeshPtr& other)
 {
-    return AssignRetainedObject_0042fdc0(other);
+    return AssignRetainedObject(other);
 }
 
 // @fnv 0x006d1bc0
+// src: XBOX_DEBUG_PDB 0x006d1bc0
 // pdb: PathingRequest::SetDestination | TESScriptFunctions.obj | debug, upstream name already matches, high
 // pdb params: aDestination
 void PathingRequest::SetDestination(PathingLocation* aDestination)
@@ -115,6 +117,7 @@ void PathingRequest::SetDestination(PathingLocation* aDestination)
 }
 
 // @fnv 0x006d61e0
+// src: XBOX_DEBUG_PDB 0x006d61e0
 // pdb: PathingRequest::SetAvoidNodeArray | Pathfind.obj | debug, upstream name already matches, high
 // pdb params: apAvoidNodeArray
 void PathingRequest::SetAvoidNodeArray(BSSimpleArray<void*, 1024>* apAvoidNodeArray)
@@ -186,7 +189,7 @@ void NiGPUProgramOwner::SetProgram(NiGPUProgram* object)
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::AddUninitialized | HighProcess.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ActorPathingMessageQueue::ActorPathingMessageQueue
 // pdb locals: inewSize
-ActorPathingMessageQueue::ActorPathingMessageQueue() : BSTCommonLLMessageQueue<QueuedMessage>(&g_011d77f0)
+ActorPathingMessageQueue::ActorPathingMessageQueue() : BSTCommonLLMessageQueue<QueuedMessage>(&g_kActorPathingMessageFreeList)
 {}
 
 #endif

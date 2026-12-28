@@ -3,7 +3,7 @@
 
 struct Base1
 {
-    virtual void FUN_004f9c90();
+    virtual void ForwardItemKeyValueVirtual5();
     int unk04;
     int unk08;
     int unk0C;
@@ -35,23 +35,24 @@ struct Base1
 };
 struct Base2
 {
-    virtual void FUN_004f9c90();
+    virtual void ForwardItemKeyValueVirtual5();
 };
 struct Derived : Base1, Base2
 {
     Derived();
 // @fnv 0x004f9c90
-    virtual void FUN_004f9c90();
+// src: GUESS 0x004f9c90 (confidence: low)
+    virtual void ForwardItemKeyValueVirtual5();
 };
 Derived::Derived()
 {}
 
-namespace fnv_004f9ca0 {
-// sub ecx,0x74; jmp FUN_0051b020 == MSVC adjustor thunk: Derived overrides a virtual that both bases declare;
+namespace fnv_ForwardItemKeyValueVirtual4 {
+// sub ecx,0x74; jmp GetSaveSize == MSVC adjustor thunk: Derived overrides a virtual that both bases declare;
 // the secondary base's vtable gets a thunk moving this back by sizeof(PrimaryBase) = 0x74.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_004f9ca0();
+    virtual void ForwardItemKeyValueVirtual4();
     int unk04;
     int unk08;
     int unk0C;
@@ -84,7 +85,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_004f9ca0();
+    virtual void ForwardItemKeyValueVirtual4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -92,19 +93,19 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x004f9ca0
 // src: GUESS 0x004f9ca0 (confidence: low)
-    virtual void AdjustThisAndForward_004f9ca0();
+    virtual void ForwardItemKeyValueVirtual4();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_004f9ca0
+}  // namespace fnv_ForwardItemKeyValueVirtual4
 
-namespace fnv_004f9cc0 {
+namespace fnv_ForwardItemKeyValueVirtual6 {
 // sub ecx,0x74; jmp target == MSVC adjustor thunk: Derived overrides a virtual shared by two bases,
 // the secondary base's thunk moves `this` back by sizeof(PrimaryBase) == 0x74.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_004f9cc0();
+    virtual void ForwardItemKeyValueVirtual6();
     int unk04;
     int unk08;
     int unk0C;
@@ -137,7 +138,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_004f9cc0();
+    virtual void ForwardItemKeyValueVirtual6();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -145,17 +146,17 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x004f9cc0
 // src: GUESS 0x004f9cc0 (confidence: low)
-    virtual void AdjustThisAndForward_004f9cc0();
+    virtual void ForwardItemKeyValueVirtual6();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_004f9cc0
+}  // namespace fnv_ForwardItemKeyValueVirtual6
 
-namespace fnv_00503bc0 {
+namespace fnv_ForwardAmmoValueVirtual4 {
 struct Base1
 {
-    virtual void AdjustThisAndForward_00503bc0();
+    virtual void ForwardAmmoValueVirtual4();
     int unk04;
     int unk08;
     int unk0C;
@@ -188,23 +189,23 @@ struct Base1
 };
 struct Base2
 {
-    virtual void AdjustThisAndForward_00503bc0();
+    virtual void ForwardAmmoValueVirtual4();
 };
 struct Derived : Base1, Base2
 {
     Derived();
 // @fnv 0x00503bc0
 // src: GUESS 0x00503bc0 (confidence: low)
-    virtual void AdjustThisAndForward_00503bc0();
+    virtual void ForwardAmmoValueVirtual4();
 };
 Derived::Derived()
 {}
-}  // namespace fnv_00503bc0
+}  // namespace fnv_ForwardAmmoValueVirtual4
 
-namespace fnv_00504fe0 {
+namespace fnv_ForwardAmmoValueVirtual6 {
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00504fe0();
+    virtual void ForwardAmmoValueVirtual6();
     int unk04;
     int unk08;
     int unk0C;
@@ -238,7 +239,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00504fe0();
+    virtual void ForwardAmmoValueVirtual6();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -246,47 +247,48 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00504fe0
 // src: GUESS 0x00504fe0 (confidence: low)
-    virtual void AdjustThisAndForward_00504fe0();
+    virtual void ForwardAmmoValueVirtual6();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00504fe0
+}  // namespace fnv_ForwardAmmoValueVirtual6
 
-// FUN_005144f0 : MSVC this-adjusting thunk  (sub ecx, 0x58 ; jmp <impl>)
-struct A1_005144f0
+// ForwardApparelValueVirtual4 : MSVC this-adjusting thunk  (sub ecx, 0x58 ; jmp <impl>)
+struct ForwardApparelValueVirtual4_A1
 {
-    A1_005144f0();
-    virtual void FUN_005144f0();
+    ForwardApparelValueVirtual4_A1();
+    virtual void ForwardApparelValueVirtual4();
     char pad[0x54];
 };
-struct A2_005144f0
+struct ForwardApparelValueVirtual4_A2
 {
-    A2_005144f0();
-    virtual void FUN_005144f0();
+    ForwardApparelValueVirtual4_A2();
+    virtual void ForwardApparelValueVirtual4();
 };
-struct Own_005144f0 : A1_005144f0, A2_005144f0
+struct TESObjectCLOT_Own : ForwardApparelValueVirtual4_A1, ForwardApparelValueVirtual4_A2
 {
-    Own_005144f0();
+    TESObjectCLOT_Own();
     virtual void key_fn();
 // @fnv 0x005144f0
-    void FUN_005144f0();
+// src: GUESS 0x005144f0 (confidence: low)
+    void ForwardApparelValueVirtual4();
 };
-Own_005144f0::Own_005144f0()
+TESObjectCLOT_Own::TESObjectCLOT_Own()
 {}
-void Own_005144f0::key_fn()
+void TESObjectCLOT_Own::key_fn()
 {}
-Own_005144f0* make_005144f0()
+TESObjectCLOT_Own* ForwardApparelValueVirtual4_005144f0()
 {
-    static Own_005144f0 o;
+    static TESObjectCLOT_Own o;
     return &o;
 }
 
-namespace fnv_00515410 {
+namespace fnv_ForwardBookValueVirtual6 {
 // sub ecx,0x84; jmp target == MSVC adjustor thunk: Derived overrides a virtual shared by both bases; the second base sits at +0x84.
 struct PrimaryBase
 {
-    virtual void FUN_00515410();
+    virtual void ForwardBookValueVirtual6();
     int unk04;
     int unk08;
     int unk0C;
@@ -323,26 +325,27 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00515410();
+    virtual void ForwardBookValueVirtual6();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00515410
-    virtual void FUN_00515410();
+// src: GUESS 0x00515410 (confidence: low)
+    virtual void ForwardBookValueVirtual6();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00515410
+}  // namespace fnv_ForwardBookValueVirtual6
 
-namespace fnv_00515420 {
-// sub ecx,0x84; jmp FUN_00515290  ==  MSVC adjustor thunk for the second base's vtable.
+namespace fnv_ForwardBookValueVirtual5 {
+// sub ecx,0x84; jmp SaveGame  ==  MSVC adjustor thunk for the second base's vtable.
 // PrimaryBase is vptr + 32 int fields = 0x84 bytes.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00515420();
+    virtual void ForwardBookValueVirtual5();
     int unk04;
     int unk08;
     int unk0C;
@@ -379,7 +382,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00515420();
+    virtual void ForwardBookValueVirtual5();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -387,14 +390,14 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00515420
 // src: GUESS 0x00515420 (confidence: low)
-    virtual void AdjustThisAndForward_00515420();
+    virtual void ForwardBookValueVirtual5();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00515420
+}  // namespace fnv_ForwardBookValueVirtual5
 
-// FUN_005160d0 - MSVC 2008 adjustor thunk for a *secondary* base.
+// ForwardApparelValueVirtual6 - MSVC 2008 adjustor thunk for a *secondary* base.
 //
 // The original code is exactly:
 //     005160d0  83 e9 58        sub ecx, 0x58
@@ -416,7 +419,7 @@ Derived::Derived()
 struct ThunkPrimaryBase
 {
     ThunkPrimaryBase();
-    virtual void FUN_005160d0(int flag, int value);
+    virtual void ForwardApparelValueVirtual6(int flag, int value);
     int unk04;
     int unk08;
     int unk0c;
@@ -444,13 +447,14 @@ struct ThunkSecondaryBase
 {
     ThunkSecondaryBase();
 // @fnv 0x005160d0
-    virtual void FUN_005160d0(int flag, int value);
+// src: GUESS 0x005160d0 (confidence: low)
+    virtual void ForwardApparelValueVirtual6(int flag, int value);
 };
 
 struct ThunkDerived : public ThunkPrimaryBase, public ThunkSecondaryBase
 {
     ThunkDerived();
-    virtual void FUN_005160d0(int aiFlags, int aiCurrentFlags);  // declared, never defined
+    virtual void ForwardApparelValueVirtual6(int aiFlags, int aiCurrentFlags);  // declared, never defined
 };
 
 ThunkPrimaryBase::ThunkPrimaryBase()
@@ -465,7 +469,7 @@ ThunkDerived::ThunkDerived() : ThunkPrimaryBase(), ThunkSecondaryBase()
 class X160E0Primary
 {
   public:
-    virtual void AdjustThisAndForward_005160e0(unsigned int uiValue);
+    virtual void ForwardApparelValueVirtual5(unsigned int uiValue);
     int unk04;
     int unk08;
     int unk0C;
@@ -492,7 +496,7 @@ class X160E0Primary
 class X160E0Secondary
 {
   public:
-    virtual void AdjustThisAndForward_005160e0(unsigned int uiValue);
+    virtual void ForwardApparelValueVirtual5(unsigned int uiValue);
 };
 
 class X160E0Derived : public X160E0Primary, public X160E0Secondary
@@ -501,47 +505,47 @@ class X160E0Derived : public X160E0Primary, public X160E0Secondary
     X160E0Derived();
 // @fnv 0x005160e0
 // src: GUESS 0x005160e0 (confidence: low)
-    virtual void AdjustThisAndForward_005160e0(unsigned int uiValue);
+    virtual void ForwardApparelValueVirtual5(unsigned int uiValue);
 };
 
 X160E0Derived::X160E0Derived()
 {}
 
-// FUN_0051a660 : MSVC this-adjusting thunk  (sub ecx, 0x7c ; jmp <impl>)
-struct A1_0051a660
+// ForwardItemModValueVirtual4 : MSVC this-adjusting thunk  (sub ecx, 0x7c ; jmp <impl>)
+struct ForwardItemModValueVirtual4_A1
 {
-    A1_0051a660();
-    virtual void AdjustThisAndForward_0051a660();
+    ForwardItemModValueVirtual4_A1();
+    virtual void ForwardItemModValueVirtual4_0051a660();
     char pad[0x78];
 };
-struct A2_0051a660
+struct ForwardItemModValueVirtual4_A2
 {
-    A2_0051a660();
-    virtual void AdjustThisAndForward_0051a660();
+    ForwardItemModValueVirtual4_A2();
+    virtual void ForwardItemModValueVirtual4_0051a660();
 };
-struct Own_0051a660 : A1_0051a660, A2_0051a660
+struct TESObjectIMOD_Own : ForwardItemModValueVirtual4_A1, ForwardItemModValueVirtual4_A2
 {
-    Own_0051a660();
+    TESObjectIMOD_Own();
     virtual void key_fn();
 // @fnv 0x0051a660
 // src: GUESS 0x0051a660 (confidence: low)
-    void AdjustThisAndForward_0051a660();
+    void ForwardItemModValueVirtual4_0051a660();
 };
-Own_0051a660::Own_0051a660()
+TESObjectIMOD_Own::TESObjectIMOD_Own()
 {}
-void Own_0051a660::key_fn()
+void TESObjectIMOD_Own::key_fn()
 {}
-Own_0051a660* make_0051a660()
+TESObjectIMOD_Own* ForwardItemModValueVirtual4()
 {
-    static Own_0051a660 o;
+    static TESObjectIMOD_Own o;
     return &o;
 }
 
-// sub ecx,0x7c; jmp FUN_0051a5d0: adjustor thunk from multiple inheritance.
+// sub ecx,0x7c; jmp LoadGame: adjustor thunk from multiple inheritance.
 // PrimaryBase is vptr + 30 dwords = 0x7c bytes.
 struct PrimaryBase
 {
-    virtual void FUN_0051a670();
+    virtual void ForwardItemModValueVirtual6();
     int unk04;
     int unk08;
     int unk0C;
@@ -576,26 +580,28 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_0051a670();
+    virtual void ForwardItemModValueVirtual6();
 };
 
 struct AdjustedObject : PrimaryBase, SecondaryBase
 {
     AdjustedObject();
 // @fnv 0x0051a670
-    virtual void FUN_0051a670();
+// src: GUESS 0x0051a670 (confidence: low)
+    virtual void ForwardItemModValueVirtual6();
 };
 
 AdjustedObject::AdjustedObject()
 {}
 
-// 0x51a690 = VC9 adjustor thunk (sub ecx,0x7c; jmp ?FUN_0051a5a0@...@@QAEXI@Z).
+// 0x51a690 = VC9 adjustor thunk (sub ecx,0x7c; jmp ?SaveGame@...@@QAEXI@Z).
 // Recipe: primary base of size 0x7c, secondary base re-declaring the same virtual,
 // derived override declared-only, static instance forces both vftables -> thunk comdat.
 struct AdjPrim
 {
 // @fnv 0x0051a690
-    virtual void FUN_0051a690();
+// src: GUESS 0x0051a690 (confidence: low)
+    virtual void ForwardItemModValueVirtual5();
     int p04;
     int p08;
     int p0C;
@@ -629,20 +635,20 @@ struct AdjPrim
 };
 struct AdjB1
 {
-    virtual void FUN_0051a690();
+    virtual void ForwardItemModValueVirtual5();
 };
 struct AdjTO : AdjPrim, AdjB1
 {
-    virtual void FUN_0051a690();
+    virtual void ForwardItemModValueVirtual5();
 };
 static AdjTO g_adjThunk;
 
-// FUN_00525c10: MSVC adjustor thunk (sub ecx,0x84; jmp target) emitted for a virtual that
+// ForwardWeaponValueVirtual5: MSVC adjustor thunk (sub ecx,0x84; jmp target) emitted for a virtual that
 // lives in the first base but is reached through the second base's vtable slot.
 // 0x84 = sizeof(AdjustPrimaryBase) = vptr + 32 int fields.
 struct AdjustPrimaryBase
 {
-    virtual void FUN_00525c10();
+    virtual void ForwardWeaponValueVirtual5();
     int unk04;
     int unk08;
     int unk0C;
@@ -679,23 +685,24 @@ struct AdjustPrimaryBase
 
 struct AdjustSecondaryBase
 {
-    virtual void FUN_00525c10();
+    virtual void ForwardWeaponValueVirtual5();
 };
 
 struct AdjustDerived : AdjustPrimaryBase, AdjustSecondaryBase
 {
     AdjustDerived();
 // @fnv 0x00525c10
-    virtual void FUN_00525c10();
+// src: GUESS 0x00525c10 (confidence: low)
+    virtual void ForwardWeaponValueVirtual5();
 };
 
 AdjustDerived::AdjustDerived()
 {}
 
-// sub ecx,0x84; jmp FUN_00523020 == MSVC adjustor thunk (multiple inheritance).
+// sub ecx,0x84; jmp GetSaveSize == MSVC adjustor thunk (multiple inheritance).
 struct AdjPrimaryBase
 {
-    virtual void AdjustThisAndForward_00525c20();
+    virtual void ForwardWeaponValueVirtual4();
     int unk08;
     int unk0C;
     int unk10;
@@ -732,7 +739,7 @@ struct AdjPrimaryBase
 
 struct AdjSecondaryBase
 {
-    virtual void AdjustThisAndForward_00525c20();
+    virtual void ForwardWeaponValueVirtual4();
 };
 
 struct AdjDerived : AdjPrimaryBase, AdjSecondaryBase
@@ -740,7 +747,7 @@ struct AdjDerived : AdjPrimaryBase, AdjSecondaryBase
     AdjDerived();
 // @fnv 0x00525c20
 // src: GUESS 0x00525c20 (confidence: low)
-    virtual void AdjustThisAndForward_00525c20();
+    virtual void ForwardWeaponValueVirtual4();
 };
 
 AdjDerived::AdjDerived()
@@ -751,7 +758,7 @@ AdjDerived::AdjDerived()
 class C5C30Primary
 {
   public:
-    virtual void FUN_00525c30(unsigned int uiA, unsigned int uiB);
+    virtual void ForwardWeaponValueVirtual6(unsigned int uiA, unsigned int uiB);
     int unk04;
     int unk08;
     int unk0C;
@@ -789,7 +796,7 @@ class C5C30Primary
 class C5C30Secondary
 {
   public:
-    virtual void FUN_00525c30(unsigned int uiA, unsigned int uiB);
+    virtual void ForwardWeaponValueVirtual6(unsigned int uiA, unsigned int uiB);
 };
 
 class C5C30Derived : public C5C30Primary, public C5C30Secondary
@@ -797,7 +804,8 @@ class C5C30Derived : public C5C30Primary, public C5C30Secondary
   public:
     C5C30Derived();
 // @fnv 0x00525c30
-    virtual void FUN_00525c30(unsigned int uiA, unsigned int uiB);
+// src: GUESS 0x00525c30 (confidence: low)
+    virtual void ForwardWeaponValueVirtual6(unsigned int uiA, unsigned int uiB);
 };
 
 C5C30Derived::C5C30Derived()
@@ -806,7 +814,7 @@ C5C30Derived::C5C30Derived()
 struct BF50Primary
 {
     virtual void vfunc00();
-    virtual void FUN_0059bf50(unsigned int a, unsigned int b);
+    virtual void ForwardCaravanCardValueVirtual6(unsigned int a, unsigned int b);
 
     int unk04;
     int unk08;
@@ -841,7 +849,7 @@ struct BF50Primary
 
 struct BF50Secondary
 {
-    virtual void FUN_0059bf50(unsigned int a, unsigned int b);
+    virtual void ForwardCaravanCardValueVirtual6(unsigned int a, unsigned int b);
 };
 
 struct BF50Object : BF50Primary, BF50Secondary
@@ -849,57 +857,58 @@ struct BF50Object : BF50Primary, BF50Secondary
     BF50Object();
 
 // @fnv 0x0059bf50
-    virtual void FUN_0059bf50(unsigned int a, unsigned int b);
+// src: GUESS 0x0059bf50 (confidence: low)
+    virtual void ForwardCaravanCardValueVirtual6(unsigned int a, unsigned int b);
 };
 
 BF50Object::BF50Object()
 {}
 
-// FUN_0059bf60 : MSVC this-adjusting thunk  (sub ecx, 0x78 ; jmp <impl>)
+// ForwardCaravanCardValueVirtual5 : MSVC this-adjusting thunk  (sub ecx, 0x78 ; jmp <impl>)
 //
 // Two bases declare the same virtual, so the derived class overrides one
 // function for both of them and the compiler emits one adjustor thunk per
 // secondary base.  The first base is padded to 120 bytes so the second
 // base lands at +0x78.  The override is DECLARED ONLY, so this thunk
-// is the single defined function symbol carrying the name FUN_0059bf60; a defined
+// is the single defined function symbol carrying the name ForwardCaravanCardValueVirtual5; a defined
 // key function makes the vftable that references the thunk be emitted here.
-struct A1_0059bf60
+struct ForwardCaravanCardValueVirtual5_A1
 {
-    A1_0059bf60();
-    virtual void AdjustThisAndForward_0059bf60();
+    ForwardCaravanCardValueVirtual5_A1();
+    virtual void ForwardCaravanCardValueVirtual5_0059bf60();
     char pad[0x74];
 };
 
-struct A2_0059bf60
+struct ForwardCaravanCardValueVirtual5_A2
 {
-    A2_0059bf60();
+    ForwardCaravanCardValueVirtual5_A2();
 // @fnv 0x0059bf60
 // src: GUESS 0x0059bf60 (confidence: low)
-    virtual void AdjustThisAndForward_0059bf60();
+    virtual void ForwardCaravanCardValueVirtual5_0059bf60();
 };
 
-struct Own_0059bf60 : A1_0059bf60, A2_0059bf60
+struct TESForm_Own : ForwardCaravanCardValueVirtual5_A1, ForwardCaravanCardValueVirtual5_A2
 {
-    Own_0059bf60();
+    TESForm_Own();
     virtual void key_fn();  // key function - defined, so the vftable is emitted
-    void AdjustThisAndForward_0059bf60();    // the shared override - declared only
+    void ForwardCaravanCardValueVirtual5_0059bf60();    // the shared override - declared only
 };
 
-Own_0059bf60::Own_0059bf60()
+TESForm_Own::TESForm_Own()
 {}
-void Own_0059bf60::key_fn()
+void TESForm_Own::key_fn()
 {}
 
-Own_0059bf60* make_0059bf60()
+TESForm_Own* ForwardCaravanCardValueVirtual5()
 {
-    static Own_0059bf60 o;
+    static TESForm_Own o;
     return &o;
 }
 
-namespace fnv_0059bf80 {
+namespace fnv_ForwardCaravanCardValueVirtual4 {
 struct Base1
 {
-    virtual void AdjustThisAndForward_0059bf80();
+    virtual void ForwardCaravanCardValueVirtual4();
     int unk04;
     int unk08;
     int unk0C;
@@ -932,22 +941,22 @@ struct Base1
 };
 struct Base2
 {
-    virtual void AdjustThisAndForward_0059bf80();
+    virtual void ForwardCaravanCardValueVirtual4();
 };
 struct Derived : Base1, Base2
 {
     Derived();
 // @fnv 0x0059bf80
 // src: GUESS 0x0059bf80 (confidence: low)
-    virtual void AdjustThisAndForward_0059bf80();
+    virtual void ForwardCaravanCardValueVirtual4();
 };
 Derived::Derived()
 {}
-}  // namespace fnv_0059bf80
+}  // namespace fnv_ForwardCaravanCardValueVirtual4
 
-struct S_0059bf90_Base1
+struct ForwardAmmoValueVirtual5_Base1
 {
-    virtual void FUN_0059bf90();
+    virtual void ForwardAmmoValueVirtual5();
     int unk04;
     int unk08;
     int unk0c;
@@ -979,17 +988,18 @@ struct S_0059bf90_Base1
     int unk74;
 };
 
-struct S_0059bf90_Base2
+struct ForwardAmmoValueVirtual5_Base2
 {
-    virtual void FUN_0059bf90();
+    virtual void ForwardAmmoValueVirtual5();
 };
 
-struct S_0059bf90_Derived : S_0059bf90_Base1, S_0059bf90_Base2
+struct TESCaravanMoney_Derived : ForwardAmmoValueVirtual5_Base1, ForwardAmmoValueVirtual5_Base2
 {
-    S_0059bf90_Derived();
+    TESCaravanMoney_Derived();
 // @fnv 0x0059bf90
-    virtual void FUN_0059bf90();
+// src: GUESS 0x0059bf90 (confidence: low)
+    virtual void ForwardAmmoValueVirtual5();
 };
 
-S_0059bf90_Derived::S_0059bf90_Derived()
+TESCaravanMoney_Derived::TESCaravanMoney_Derived()
 {}

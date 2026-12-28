@@ -7,14 +7,14 @@
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 
 struct FreeableItem
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
-struct FUN_00e01f70_cls
+struct Destroy_Class
 {
     int m_vptr;
     int unk04;
@@ -32,7 +32,7 @@ struct FUN_00e01f70_cls
 
 // @fnv 0x00e01f70
 // pdb: hkxMeshSection::~hkxMeshSection | hkxMeshSectionClass.obj | retail, object-file run extension, low
-void FUN_00e01f70_cls::Destroy()
+void Destroy_Class::Destroy()
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -42,7 +42,7 @@ void FUN_00e01f70_cls::Destroy()
     {
         if (ppItems[i] != 0)
         {
-            ppItems[i]->FUN_00c905b0();
+            ppItems[i]->hkReferencedObject_removeReference();
         }
         ppItems[i] = 0;
     }
@@ -61,7 +61,7 @@ void FUN_00e01f70_cls::Destroy()
     FreeableItem* pItem18 = *(FreeableItem* volatile*)&m_pObj18;
     if (pItem18 != 0)
     {
-        pItem18->FUN_00c905b0();
+        pItem18->hkReferencedObject_removeReference();
     }
     m_pObj18 = 0;
 
@@ -73,7 +73,7 @@ void FUN_00e01f70_cls::Destroy()
     {
         if (ppItems[j] != 0)
         {
-            ppItems[j]->FUN_00c905b0();
+            ppItems[j]->hkReferencedObject_removeReference();
         }
         ppItems[j] = 0;
     }
@@ -91,25 +91,25 @@ void FUN_00e01f70_cls::Destroy()
     FreeableItem* pItem08 = *(FreeableItem* volatile*)&m_pObj08;
     if (pItem08 != 0)
     {
-        pItem08->FUN_00c905b0();
+        pItem08->hkReferencedObject_removeReference();
     }
     m_pObj08 = 0;
-    m_vptr = (int)&DAT_0102e388;
+    m_vptr = (int)&hkBaseObject_vtable;
 }
 
-namespace fnv_00e02090 {
+namespace fnv_ScalarDeletingDestructor {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00e02090
+struct hkBaseObject
 {
     unsigned short m_u04;
     unsigned short m_u06;
-    FUN_00e02090();
-    virtual ~FUN_00e02090();
+    hkBaseObject();
+    virtual ~hkBaseObject();
     static void operator delete(void* apMemory)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
-        unsigned int uiSize = ((FUN_00e02090*)apMemory)->m_u04;
+        unsigned int uiSize = ((hkBaseObject*)apMemory)->m_u04;
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
         // Preserve the allocator's original virtual Free slot.
         reinterpret_cast<void (__thiscall*)(hkMemoryAllocator*, void*, unsigned int)>(
@@ -119,10 +119,11 @@ struct FUN_00e02090
 
 // Constructor that zeroes m_u04 and m_u06.
 // @fnv 0x00e02090
+// src: EXE 0x00e02090
 // pdb: hkxMeshSection::`scalar deleting destructor' | hkxMeshSectionClass.obj | retail, vtable slot, high
-FUN_00e02090::FUN_00e02090()
+hkBaseObject::hkBaseObject()
 {
     m_u04 = 0;
     m_u06 = 0;
 }
-}  // namespace fnv_00e02090
+}  // namespace fnv_ScalarDeletingDestructor

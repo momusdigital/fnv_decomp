@@ -10,13 +10,13 @@
 // src/gamebryo2.2/corelibs/nianimation/bsanimnote.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsanimnote.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern "C" void* g_011f3f00;
+extern "C" void* g_kBSAnimNotesRTTI;
 
 // @fnv 0x00a44920
 // src: COMMUNITY 0x00a44920
 void* __cdecl BSAnimNotes_GetRTTI()
 {
-    return &g_011f3f00;
+    return &g_kBSAnimNotesRTTI;
 }
 
 struct TimedTextEntry
@@ -25,6 +25,7 @@ struct TimedTextEntry
 };
 
 // @fnv 0x00a44930
+// src: GUESS 0x00a44930 (confidence: medium)
 // pdb: BSAnimNote::ParseTextKey | BSAnimNote.obj | debug, call graph (shared callers), low
 // pdb params: apTextKey
 bool __thiscall BSAnimNote::vf35(const TimedTextEntry* apTextKey)
@@ -33,12 +34,12 @@ bool __thiscall BSAnimNote::vf35(const TimedTextEntry* apTextKey)
     return true;
 }
 
-extern int DAT_01097dd4;
+extern int BSAnimNotes_vtable;
 inline void* operator new(unsigned int, void* storage) { return storage; }
 
-// Allocates a 0x10-byte BSFadeNode, calls Init on it, sets its vtable to DAT_01097dd4, and returns the pointer or 0.
+// Allocates a 0x10-byte BSFadeNode, calls Init on it, sets its vtable to BSAnimNotes_vtable, and returns the pointer or 0.
 // @fnv 0x00a44940
-// src: EXE 0x00a44940
+// src: XBOX_RETAIL_PDB 0x00a44940
 // pdb: BSAnimNotes::CreateObject | BSAnimNote.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl BSAnimNotes_CreateObject()
@@ -47,7 +48,7 @@ void* __cdecl BSAnimNotes_CreateObject()
     if (p)
     {
         ::new (p) NiObject;
-        *(void**)(p) = &DAT_01097dd4;
+        *(void**)(p) = &BSAnimNotes_vtable;
         return p;
     }
     return 0;
@@ -74,6 +75,7 @@ bool __fastcall AnimNoteMatches(BSAnimNote* self, void*, NiObject* apObject)
 }
 
 // @fnv 0x00a448c0
+// src: XBOX_RETAIL_PDB 0x00a448c0
 // pdb: BSAnimNotes::RegisterStreamables | BSAnimNote.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: bret, i
@@ -97,7 +99,7 @@ extern MemoryManager g_memoryManager;
 // pdb locals: ui
 void BSAnimNotes::BSAnimNotes_dtor()
 {
-    *(void**)this = (void*)&DAT_01097dd4;
+    *(void**)this = (void*)&BSAnimNotes_vtable;
     for (unsigned int i = 0; i < usNumNotes; ++i)
     {
         NiRefObject* p = NoteA[i];
@@ -120,7 +122,7 @@ void* BSAnimNotes::DestroyIfFlagged(unsigned int auiFlags)
     return this;
 }
 
-// FUN_00a84c70 - forwards its single argument to the helper and reports the
+// RegisterStreamables - forwards its single argument to the helper and reports the
 // helper's byte sized result as a bool.
 //
 // Original body (18 bytes):
@@ -134,21 +136,22 @@ void* BSAnimNotes::DestroyIfFlagged(unsigned int auiFlags)
 // The helper is declared here with a byte sized result because the original
 // only inspects AL.
 
-extern "C" unsigned char __stdcall MyHelper00a5d2f0(void* pObject);
+extern "C" unsigned char __stdcall NiObject_RegisterStreamables(void* pObject);
 
 // @fnv 0x00a84c70
-// src: XBOX_PDB 0x00a84c70
+// src: XBOX_DEBUG_PDB 0x00a84c70
 // pdb: BSAnimNote::RegisterStreamables | BSAnimNote.obj | debug, upstream name already matches, high
 // pdb params: arStream
 bool __stdcall BSAnimNote_RegisterStreamables(void* arStream)
 {
-    return MyHelper00a5d2f0(arStream);
+    return NiObject_RegisterStreamables(arStream);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* plAddend);
 
 // Links the base object from the stream, then fills self->m_ppNotes with objects from the stream and increments each one's ref count.
 // @fnv 0x00a449c0
+// src: XBOX_RETAIL_PDB 0x00a449c0
 // pdb: BSAnimNotes::LinkObject | BSAnimNote.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: i
@@ -186,6 +189,7 @@ template <class T> inline void A4AF0LoadBinary(NiBinaryStream& kStream, T& rValu
 }
 
 // @fnv 0x00a44af0
+// src: XBOX_RETAIL_PDB 0x00a44af0
 // pdb: BSAnimNotes::LoadBinary | BSAnimNote.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: i
@@ -233,6 +237,7 @@ char* __cdecl C4BF0GetViewerString(const char* pcPrefix, float fValue);
 char* __cdecl C4BF0GetViewerString(const char* pcPrefix, const char* pcValue);
 
 // @fnv 0x00a44bf0
+// src: XBOX_RETAIL_PDB 0x00a44bf0
 // pdb: BSAnimNote::GetViewerStrings | BSAnimNote.obj | retail, string-set bridge, high
 // pdb params: apStrings
 void BSAnimNote::GetViewerStrings(NiViewerStringsArray* apStrings)
@@ -252,7 +257,7 @@ void BSAnimNote::GetViewerStrings(NiViewerStringsArray* apStrings)
 void __cdecl AppendCameraPathEntries();
 
 // @fnv 0x00a44910
-// src: XBOX_PDB 0x00a44910
+// src: XBOX_DEBUG_PDB 0x00a44910
 // pdb: BSAnimNotes::GetViewerStrings | BSAnimNote.obj | debug, upstream name already matches, high
 // pdb params: apStrings
 void __cdecl BSAnimNotes_GetViewerStrings()
@@ -281,6 +286,7 @@ template <class T> inline void WriteBinaryValue(NiStream& kStream, const T& valu
 
 // Calls the base routine, then writes the note type and time to the output stream.
 // @fnv 0x00a44a90
+// src: XBOX_RETAIL_PDB 0x00a44a90
 // pdb: BSAnimNote::SaveBinary | BSAnimNote.obj | retail, object-file gap fill, high
 // pdb params: arStream
 void __fastcall LinkAnimNote(BSAnimNote* self, void*, NiStream& kStream)
@@ -298,6 +304,7 @@ template <class T> inline void B80SaveBinary(NiBinaryStream& kStream, const T& r
 
 // Saves the B80Notes object by calling the base B80Object save, writing self->m_usNumAnimNotes, and saving each NiObject link ID in self->m_ppNotes.
 // @fnv 0x00a44b80
+// src: XBOX_RETAIL_PDB 0x00a44b80
 // pdb: BSAnimNotes::SaveBinary | BSAnimNote.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: ui
@@ -317,6 +324,7 @@ template <class T> inline void StreamLoadBinary(NiBinaryStream& bs, T& val)
 
 // Reads a group from the load stream, then binary-reads two unsigned int fields (unk08, unk0C) into the object.
 // @fnv 0x00a44a30
+// src: XBOX_RETAIL_PDB 0x00a44a30
 // pdb: BSAnimNote::LoadBinary | BSAnimNote.obj | retail, object-file gap fill, high
 // pdb params: arStream
 void __fastcall LoadAnimNote(BSAnimNote* self, void*, NiStream* apLoadStream)

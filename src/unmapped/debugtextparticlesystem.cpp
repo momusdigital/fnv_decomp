@@ -18,15 +18,15 @@ void* __cdecl hkPackedNiTriStripsData_GetRTTI()
     return &hkPackedNiTriStripsData_ms_RTTI;
 }
 
-extern int DAT_0102e388;
-extern int DAT_010c6fb0;
+extern int hkBaseObject_vtable;
+extern int hkpShapeContainerD5E0_vtable;
 
 // @fnv 0x00ca3560
-// src: GUESS 0x00ca3560 (confidence: low)
-void __fastcall Object_UpdateFields_00ca3560(int** self, int)
+// src: GUESS 0x00ca3560 (confidence: medium)
+void __fastcall DestroyShapeContainer(int** self, int)
 {
-    self[4] = &DAT_010c6fb0;
-    self[0] = &DAT_0102e388;
+    self[4] = &hkpShapeContainerD5E0_vtable;
+    self[0] = &hkBaseObject_vtable;
 }
 
 class CA34C0Object
@@ -54,6 +54,11 @@ class CA34C0Base : public CA34C0Object
 
 class CA34C0Derived : public CA34C0Base
 {
+  public:
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
+
+  private:
   public:
     CA34C0Derived()
     {
@@ -92,22 +97,23 @@ struct Allocator
 {
     void MemoryManager_Deallocate(void* apMem);
 };
-extern Allocator DAT_011f6238;
+extern Allocator g_memoryManager_011f6238_2;
 struct Special
 {
-    void FUN_00ca2140();
-    Special* FUN_00ca2aa0(unsigned int flags);
+    void bhkRagdollPenetrationUtil_View();
+    Special* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00ca2140, then if flags bit 0 is set and this is non-null, frees the block at this minus the byte stored before it, and returns this.
+// Calls bhkRagdollPenetrationUtil_View, then if flags bit 0 is set and this is non-null, frees the block at this minus the byte stored before it, and returns this.
 // @fnv 0x00ca2aa0
+// src: EXE 0x00ca2aa0
 // pdb: bhkRagdollPenetrationUtil::`scalar deleting destructor' | bhkRagdollPenetrationUtil.obj | retail, object-file gap fill, high
-Special* Special::FUN_00ca2aa0(unsigned int flags)
+Special* Special::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00ca2140();
+    bhkRagdollPenetrationUtil_View();
     if ((flags & 1) && this)
     {
         unsigned char shift = *((unsigned char*)this - 1);
-        DAT_011f6238.MemoryManager_Deallocate((char*)this - shift);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate((char*)this - shift);
     }
     return this;
 }
@@ -130,11 +136,11 @@ struct MemoryAllocator
 };
 extern "C" hkMemoryRouter& hkMemoryRouter_getInstance();
 extern "C" void __cdecl hkArrayUtil__reserve(MemoryAllocator*, void*, int, int);
-const char* __cdecl hkString_strDup_00cb1410(const char*);
-extern "C" void FUN_00ec8d5f(char*, unsigned int, const char*, unsigned int);
+const char* __cdecl strDup(const char*);
+extern "C" void _fnv_CopyFilePath(char*, unsigned int, const char*, unsigned int);
 inline hkStringPtr::~hkStringPtr() throw()
 {
-    Object_UpdateFields_00cb0c00();
+    release_00cb0c00();
 }
 
 struct HavokBool
@@ -158,18 +164,18 @@ struct BoneName : hkStringPtr
     BoneName() : hkStringPtr(), locked(false)
     {}
 };
-extern const char DAT_010c7384[];
-extern const char DAT_010c7338[];
-extern const char DAT_010c732c[];
-extern const char DAT_010c30bc[];
-extern const __m128 DAT_010c71e0;
-extern const __m128 DAT_010c7170;
-extern const __m128 DAT_010c44d0;
-extern const __m128 DAT_010c4c00;
-extern const __m128 DAT_010c4c10;
-extern const __m128 DAT_010c71b0;
-extern const float DAT_01012068;
-extern void* DAT_010c4dec;
+extern const char str_RigidBodyNameCouldNotBeFound[];
+extern const char str_DFallout3PlatformsCommonCodeBSHavok[];
+extern const char str_Nub[];
+extern const char str_NoName[];
+extern const __m128 g_rotationOffset_010c71e0;
+extern const __m128 g_rowMask_010c7170;
+extern const __m128 negateMask_010c44d0;
+extern const __m128 negateMask_010c4c00;
+extern const __m128 g_absMask_010c4c10;
+extern const __m128 g_hkQuadZero_010c71b0;
+extern const float kFloat_1;
+extern void* hkaSkeleton_vtable;
 struct SimdScalar
 {
     __m128 value;
@@ -308,7 +314,7 @@ __declspec(noinline) void Rotation::setMul(const Rotation* left, const Rotation*
 __forceinline void ShapeVector::setRotated(const Rotation& quaternion, const ShapeVector& direction, bool inverse)
 {
     const ShapeVector& q = quaternion.value;
-    ShapeVector minusHalf(DAT_010c71e0);
+    ShapeVector minusHalf(g_rotationOffset_010c71e0);
     ShapeVector qreal;
     qreal.setBroadcast3(q);
     ShapeVector q2minus1;
@@ -336,19 +342,19 @@ struct SkeletonQsTransform
     __forceinline void setIdentity()
     {
         translation.value = _mm_setzero_ps();
-        rotation.value.value = DAT_010c71b0;
-        scale.value = _mm_load1_ps(&DAT_01012068);
+        rotation.value.value = g_hkQuadZero_010c71b0;
+        scale.value = _mm_load1_ps(&kFloat_1);
     }
     __forceinline void SetConjugate(const SkeletonQsTransform& source)
     {
         translation.setRotated(source.rotation, source.translation, true);
-        translation.value = _mm_xor_ps(translation.value, DAT_010c44d0);
-        rotation.value.value = _mm_xor_ps(source.rotation.value.value, DAT_010c4c00);
-        __m128 mixed = _mm_shuffle_ps(source.scale.value, _mm_unpackhi_ps(source.scale.value, DAT_010c7170), 196);
+        translation.value = _mm_xor_ps(translation.value, negateMask_010c44d0);
+        rotation.value.value = _mm_xor_ps(source.rotation.value.value, negateMask_010c4c00);
+        __m128 mixed = _mm_shuffle_ps(source.scale.value, _mm_unpackhi_ps(source.scale.value, g_rowMask_010c7170), 196);
         __m128 reciprocal = _mm_rcp_ps(mixed);
         reciprocal =
             _mm_sub_ps(_mm_add_ps(reciprocal, reciprocal), _mm_mul_ps(_mm_mul_ps(reciprocal, mixed), reciprocal));
-        scale.value = _mm_and_ps(reciprocal, DAT_010c4c10);
+        scale.value = _mm_and_ps(reciprocal, g_absMask_010c4c10);
     }
     __forceinline void SetProduct(const SkeletonQsTransform& a, const SkeletonQsTransform& b)
     {
@@ -364,15 +370,15 @@ struct ErrorStream
     int unk00, unk04, unk08, unk0C;
     ErrorStream(char* b, int n)
     {
-        FUN_00cb1600(b, n);
+        hkErrStream_View(b, n);
     }
-    void FUN_00cb1600(char*, int);
-    void ProcessAndReturnValue_00cc01c0(const char*);
+    void hkErrStream_View(char*, int);
+    void Append(const char*);
     ~ErrorStream()
     {
-        FUN_00cc00e0();
+        hkOstream_View();
     }
-    void FUN_00cc00e0();
+    void hkOstream_View();
 };
 struct ErrorHandler
 {
@@ -381,7 +387,7 @@ struct ErrorHandler
     virtual void unused2();
     virtual void report(int, unsigned int, const char*, const char*, int);
 };
-extern ErrorHandler* DAT_01268360;
+extern ErrorHandler* s_instance_01268360;
 template <class T> static __forceinline void arrayDestruct(T* p, int count)
 {
     for (int i = 0; i < count; ++i)
@@ -604,7 +610,7 @@ static __forceinline float vectorLength4(const __m128& v)
 }
 static __forceinline void copyName(char* d, const char* s)
 {
-    FUN_00ec8d5f(d, 41, s, 40);
+    _fnv_CopyFilePath(d, 41, s, 40);
 }
 // Builds an hkaSkeleton rig from scene nodes and attachments, computing parent links, relative transforms, bone names, and shape-derived attachment positions.
 // @fnv 0x00ca21c0
@@ -667,15 +673,15 @@ Rig* __stdcall bhkRagdollPenetrationUtil_CreateSkeletonForRagdoll(NodeList* arRi
             if (text)
             {
                 hkStringPtr& boneName = rig->getBones().data[i];
-                boneName = hkString_strDup_00cb1410(text);
+                boneName = strDup(text);
             }
             else
             {
                 char buffer[512];
                 {
                     ErrorStream stream(buffer, 512);
-                    stream.ProcessAndReturnValue_00cc01c0(DAT_010c7384);
-                    DAT_01268360->report(1, 0xabbacc14, buffer, DAT_010c7338, 721);
+                    stream.Append(str_RigidBodyNameCouldNotBeFound);
+                    s_instance_01268360->report(1, 0xabbacc14, buffer, str_DFallout3PlatformsCommonCodeBSHavok, 721);
                 }
                 rig->getBones().data[i] = (const char*)0;
             }
@@ -714,11 +720,11 @@ Rig* __stdcall bhkRagdollPenetrationUtil_CreateSkeletonForRagdoll(NodeList* arRi
                 name[40] = 0;
             }
             else
-                strcpy_s(name, 40, DAT_010c30bc);
-            strcat_s(name, 45, DAT_010c732c);
+                strcpy_s(name, 40, str_NoName);
+            strcat_s(name, 45, str_Nub);
             unsigned long index = i + baseCount;
             hkStringPtr& boneName = rig->getBones().data[index];
-            boneName = hkString_strDup_00cb1410(name);
+            boneName = strDup(name);
             rig->getBones().data[index].locked = true;
             rig->getParents().data[index] = (short)parentIndex;
             ((PoseArray&)rig->getPose()).data[index].setIdentity();
@@ -726,7 +732,7 @@ Rig* __stdcall bhkRagdollPenetrationUtil_CreateSkeletonForRagdoll(NodeList* arRi
         }
     }
     if (!rig->getBones().isEmpty())
-        rig->m_name.UpdateState_00cb0c30(rig->getBones().data);
+        rig->m_name.CopyFrom_00cb0c30(rig->getBones().data);
     else
         rig->m_name = (const char*)0;
     return rig;
@@ -1208,7 +1214,7 @@ struct Item
     unsigned char active;
     Item();
     static void* operator new(unsigned int);
-    void FUN_00ca2020();
+    void DestroyShapeBodyHolder();
 };
 struct AllocatorExtended : Allocator
 {
@@ -1231,11 +1237,11 @@ struct Appender
 {
     unsigned int BSSimpleArray_GetNextIndex_2();
 };
-extern int DAT_01071aec;
-extern int DAT_010c7310;
-extern int DAT_0104e190;
-extern float DAT_0104e148;
-extern float DAT_0104da48;
+extern int _BSSimpleArray_PAVNiAVObject_vtable;
+extern int _BSSimpleArray_PAUConstrainedSystem_bhkRagdollPenetrationUtil_vtable;
+extern int BSSimpleArray_PAVbhkRigidBody_vtable;
+extern float emptyMaximum_0104e148;
+extern float g_D2E9B0MaxDistance_0104da48;
 struct Pair8;
 static __forceinline void free8(Provider* a, void* ptr, int n)
 {
@@ -1275,7 +1281,7 @@ struct SceneRecord
         kind = 2;
     }
 };
-struct FUN_0056e550;
+struct bhkAabbPhantom_View;
 struct BoundTable
 {
     void* unk00;
@@ -1317,20 +1323,20 @@ struct BoundTable
     void* unk90;
     void* unk94;
     void* unk98;
-    void(__thiscall* attach)(FUN_0056e550*, void*);
+    void(__thiscall* attach)(bhkAabbPhantom_View*, void*);
 };
-struct FUN_0056e550
+struct bhkAabbPhantom_View
 {
     BoundTable* vtbl;
     unsigned unk04;
     void* resource;
-    FUN_0056e550(SceneRecord*);
+    bhkAabbPhantom_View(SceneRecord*);
     unsigned unk0c, unk10, unk14;
     static __forceinline void* operator new(unsigned n)
     {
         return Object_DispatchCommandFour(n);
     }
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
 };
 struct PayloadArgs
 {
@@ -1338,25 +1344,25 @@ struct PayloadArgs
     Manager* owner;
     void* resource;
 };
-struct FUN_00d1fa50
+struct ConstructRagdollPenetrationDetector_Class
 {
     unsigned unk00;
     unsigned short size;
     unsigned short flags;
     unsigned int unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
-    FUN_00d1fa50(PayloadArgs*);
+    ConstructRagdollPenetrationDetector_Class(PayloadArgs*);
     void ResetEntries();
     static __forceinline void* operator new(unsigned int size)
     {
         hkMemoryRouter* alloc = (&hkMemoryRouter::getInstance());
-        FUN_00d1fa50* p = (FUN_00d1fa50*)((Provider*)alloc->m_heap)->vtbl->allocate(((Provider*)alloc->m_heap), size);
+        ConstructRagdollPenetrationDetector_Class* p = (ConstructRagdollPenetrationDetector_Class*)((Provider*)alloc->m_heap)->vtbl->allocate(((Provider*)alloc->m_heap), size);
         p->size = (unsigned short)size;
         return p;
     }
     static void operator delete(void*);
 };
-extern float DAT_012682b4;
-extern float DAT_011ac39c;
+extern float g_fCA0CD0StepTime;
+extern float g_fTimerTicksPerMillisecond;
 
 struct PrecisionTimer
 {
@@ -1364,7 +1370,7 @@ struct PrecisionTimer
     __forceinline void reset(float elapsed)
     {
         started = BSPrecisionTimer_GetTimer();
-        finished = (__int64)(elapsed * DAT_011ac39c);
+        finished = (__int64)(elapsed * g_fTimerTicksPerMillisecond);
     }
 };
 struct Manager
@@ -1428,15 +1434,15 @@ template <class T> __forceinline LocalArray<T>::~LocalArray()
         this->clear();
     release_stack(last);
 }
-__forceinline SourceVec::SourceVec() : vtbl(&DAT_01071aec), data(0), count(0), capacity(0)
+__forceinline SourceVec::SourceVec() : vtbl(&_BSSimpleArray_PAVNiAVObject_vtable), data(0), count(0), capacity(0)
 {}
-__forceinline PointerVec::PointerVec() : vtbl(&DAT_010c7310), data(0), size(0), capacity(0)
+__forceinline PointerVec::PointerVec() : vtbl(&_BSSimpleArray_PAUConstrainedSystem_bhkRagdollPenetrationUtil_vtable), data(0), size(0), capacity(0)
 {}
-__forceinline Builder::Builder() : vtable(&DAT_0104e190), handle(0), count(0), capacity(0)
+__forceinline Builder::Builder() : vtable(&BSSimpleArray_PAVbhkRigidBody_vtable), handle(0), count(0), capacity(0)
 {}
 __forceinline SourceVec::~SourceVec()
 {
-    vtbl = &DAT_01071aec;
+    vtbl = &_BSSimpleArray_PAVNiAVObject_vtable;
     if (data)
     {
         ((VecTable*)vtbl)->free(this, data);
@@ -1444,7 +1450,7 @@ __forceinline SourceVec::~SourceVec()
 }
 __forceinline PointerVec::~PointerVec()
 {
-    vtbl = &DAT_010c7310;
+    vtbl = &_BSSimpleArray_PAUConstrainedSystem_bhkRagdollPenetrationUtil_vtable;
     if (data)
     {
         ((VecTable*)vtbl)->free(this, data);
@@ -1454,7 +1460,7 @@ __forceinline PointerVec::~PointerVec()
 }
 __forceinline Builder::~Builder()
 {
-    vtable = &DAT_0104e190;
+    vtable = &BSSimpleArray_PAVbhkRigidBody_vtable;
     if (handle)
     {
         ((VecTable*)vtable)->free(this, (void*)handle);
@@ -1468,7 +1474,7 @@ __forceinline Item::Item()
 {}
 __forceinline void* Item::operator new(unsigned int n)
 {
-    return ((AllocatorExtended*)&DAT_011f6238)->Game_DoHeapAlloc(n);
+    return ((AllocatorExtended*)&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(n);
 }
 static __forceinline void add_pointer(PointerVec& vec, Item* const& ptr)
 {
@@ -1554,7 +1560,7 @@ static __forceinline void setResource(SceneRecord& r, unsigned int opt)
 }
 // Rebuilds the storage list from source data, reusing existing items, creating new ones with bounding boxes, and removing stale entries.
 // @fnv 0x00ca2ad0
-// src: COMMUNITY 0x00ca2ad0
+// src: XBOX_RETAIL_PDB 0x00ca2ad0
 // pdb: bhkRagdollPenetrationUtil::Initialize | bhkRagdollPenetrationUtil.obj | retail, upstream name already matches, high
 // pdb params: apRoot, aiGroup
 // pdb locals: systemRoots, newSystems, bsystemsExist, bragdollFail, ui, ires, rbarray, constarray, pconstrainedSystem, bsystemMatch, systemLeaves, uj, minExtent, maxExtent, setup, rayflt, pworld, cinfo, ragdollAabb, i, pcol, pbhkWorld, pbhkRB, prb ...
@@ -1607,9 +1613,9 @@ bool Manager::bhkRagdollPenetrationUtil_Initialize(void* apRoot, unsigned int ai
                 {
                     RenderContext* context = obj ? obj->context : 0;
                     Float4 maxv;
-                    maxv.splat(DAT_0104e148);
+                    maxv.splat(emptyMaximum_0104e148);
                     Float4 minv;
-                    minv.splat(DAT_0104da48);
+                    minv.splat(g_D2E9B0MaxDistance_0104da48);
                     Float4 boxStorage[sizeof(hkAabb) / sizeof(Float4)];
                     hkAabb& box = reinterpret_cast<hkAabb&>(boxStorage);
                     for (work = 0; work < (int)left.count; ++work)
@@ -1628,21 +1634,21 @@ bool Manager::bhkRagdollPenetrationUtil_Initialize(void* apRoot, unsigned int ai
                     setResource(record, option);
                     record.minimum = reinterpret_cast<const Float4&>(box.m_kMinimumCorner.x);
                     record.maximum = reinterpret_cast<const Float4&>(box.m_kMaximumCorner.x);
-                    entry->bounding = new FUN_0056e550(&record);
+                    entry->bounding = new bhkAabbPhantom_View(&record);
                     Inner* attachObj = (Inner*)((Collection*)entry->collection)->nodes[0];
                     if (attachObj && attachObj->context)
                     {
                         Inner* o2 = (Inner*)((Collection*)entry->collection)->nodes[0];
                         void* attachment = o2 && o2->context ? o2->context->attachment : 0;
-                        FUN_0056e550* bound = (FUN_0056e550*)entry->bounding;
+                        bhkAabbPhantom_View* bound = (bhkAabbPhantom_View*)entry->bounding;
                         if (bound)
                             bound->vtbl->attach(bound, attachment);
                     }
                     PayloadArgs args = {((Collection*)entry->collection)->counter, this,
-                                        ((FUN_0056e550*)entry->bounding)->resource};
-                    entry->payload = new FUN_00d1fa50(&args);
-                    ((FUN_00d1fa50*)entry->payload)->ResetEntries();
-                    timer.reset(DAT_012682b4 * 1000.0);
+                                        ((bhkAabbPhantom_View*)entry->bounding)->resource};
+                    entry->payload = new ConstructRagdollPenetrationDetector_Class(&args);
+                    ((ConstructRagdollPenetrationDetector_Class*)entry->payload)->ResetEntries();
+                    timer.reset(g_fCA0CD0StepTime * 1000.0);
                 }
             }
         }
@@ -1655,8 +1661,8 @@ bool Manager::bhkRagdollPenetrationUtil_Initialize(void* apRoot, unsigned int ai
         }
         else
         {
-            entry->FUN_00ca2020();
-            DAT_011f6238.MemoryManager_Deallocate(entry);
+            entry->DestroyShapeBodyHolder();
+            g_memoryManager_011f6238_2.MemoryManager_Deallocate(entry);
         }
     }
     for (inner = 0; (unsigned int)inner < storageCount(); ++inner)
@@ -1676,8 +1682,8 @@ bool Manager::bhkRagdollPenetrationUtil_Initialize(void* apRoot, unsigned int ai
             Item* p = previous;
             if (p)
             {
-                p->FUN_00ca2020();
-                DAT_011f6238.MemoryManager_Deallocate(p);
+                p->DestroyShapeBodyHolder();
+                g_memoryManager_011f6238_2.MemoryManager_Deallocate(p);
             }
         }
     }

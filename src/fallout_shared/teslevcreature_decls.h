@@ -34,4 +34,4 @@ struct LeveledEntry
     unsigned int a, b;
     ContainerItemExtra* extra;
 };
-extern LeveledEntry* DAT_011c8eec;
+extern LeveledEntry* g_pLoadingLevCreatureEntry;

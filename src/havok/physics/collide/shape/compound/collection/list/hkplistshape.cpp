@@ -3,7 +3,7 @@
 
 // Keep the unit's original intrinsic type; the CRT adds byte arrays that alter /GS analysis.
 #define _INCLUDED_MM2
-// Exe 0x00cf5590 FUN_00cf5590: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cf5590 getAabbImpl: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -45,15 +45,16 @@ void __thiscall hkPListShape::SetChildShape(int index, void* shape)
     *(void**)((char*)*(int*)((char*)this + 0x18) + (index << 4) + 4) = shape;
 }
 
-struct FUN_00cf5070_class
+struct getChildShape_Class
 {
     void* GetShapeAt(int index, void* buffer);
 };
 
 // @fnv 0x00cf5070
+// src: XBOX_DEBUG_PDB 0x00cf5070
 // pdb: hkpListShape::getChildShape | hkpListShape.obj | debug, vtable slot, medium
 // pdb params: key, buffer
-void* FUN_00cf5070_class::GetShapeAt(int index, void* buffer)
+void* getChildShape_Class::GetShapeAt(int index, void* buffer)
 {
     void** shapes = *(void***)((char*)this + 8);
     return *(void**)((char*)shapes + (index << 4));
@@ -65,6 +66,7 @@ struct hkPListShape2
 };
 
 // @fnv 0x00cf5080
+// src: XBOX_DEBUG_PDB 0x00cf5080
 // pdb: hkpListShape::getCollisionFilterInfo | hkpListShape.obj | debug, vtable slot, medium
 // pdb params: key
 int hkPListShape2::GetElementAt(int index)
@@ -72,7 +74,7 @@ int hkPListShape2::GetElementAt(int index)
     return *(int*)(*(int*)((char*)this + 8) + (index << 4) + 4);
 }
 
-struct S_00cf5880
+struct hkpListShape_View
 {
     int unk0;
     void FindNextEnabledChild(int a);
@@ -80,7 +82,7 @@ struct S_00cf5880
 };
 // @fnv 0x00cf5880
 // src: GUESS 0x00cf5880 (confidence: medium)
-void S_00cf5880::FindNextEnabledChild_Thunk()
+void hkpListShape_View::FindNextEnabledChild_Thunk()
 {
     FindNextEnabledChild(-1);
 }
@@ -97,29 +99,29 @@ struct __declspec(align(16)) BufAligned32
     int unk1C;
 };
 
-struct FUN_00cf4fb0_Obj
+struct ComputeShapesBounds_Class
 {
-    void ProcessEntries_00cf4fb0(void* a1);
+    void ComputeShapesBounds(void* a1);
 };
 
-struct FUN_00cf5420_class
+struct recalcAabbExtents_Class
 {
     void hkpListShape_recalcAabbExtents();
 };
 
 // @fnv 0x00cf5420
-// src: HAVOK_LIB 0x00cf5420
+// src: XBOX_RETAIL_PDB 0x00cf5420
 // pdb: hkpListShape::recalcAabbExtents | hkpListShape.obj | retail, object-file gap fill, high
 // pdb params: aabb
 // pdb locals: t
-void FUN_00cf5420_class::hkpListShape_recalcAabbExtents()
+void recalcAabbExtents_Class::hkpListShape_recalcAabbExtents()
 {
     BufAligned32 bufAligned;
-    FUN_00cf4fb0_Obj* obj = (FUN_00cf4fb0_Obj*)this;
-    obj->ProcessEntries_00cf4fb0(&bufAligned);
+    ComputeShapesBounds_Class* obj = (ComputeShapesBounds_Class*)this;
+    obj->ComputeShapesBounds(&bufAligned);
 }
 
-extern const hkClass DAT_01269198;
+extern const hkClass hkpShapeCollectionClass;
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size) throw();
 
@@ -144,6 +146,7 @@ class ListShapeStatistics : public hkpListShape
 };
 
 // @fnv 0x00cf5440
+// src: XBOX_RETAIL_PDB 0x00cf5440
 // pdb: hkpListShape::calcContentStatistics | hkpListShape.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void ListShapeStatistics::AddChildObjectsToCollector(hkStatisticsCollector* collector, const hkClass* cls) const
@@ -152,7 +155,7 @@ void ListShapeStatistics::AddChildObjectsToCollector(hkStatisticsCollector* coll
     collector->addArray("ChildPtrs", m_childInfo);
     for (int i = 0; i < m_childInfo.GetLogicalSize(); i++)
         collector->beginObject("Child", m_childInfo.m_data[i].m_pCollisionShape, 0);
-    CollectBaseStatistics(collector, &DAT_01269198);
+    CollectBaseStatistics(collector, &hkpShapeCollectionClass);
 }
 
 // These shared constructor bodies preserve the finishing constructor's uninitialized storage.
@@ -183,16 +186,16 @@ class ShapeCollectionFinishing : public hkpShape, public hkpShapeContainer
     }
 };
 
-class FUN_00cf56f0 : public ShapeCollectionFinishing
+class Forward_Class : public ShapeCollectionFinishing
 {
   public:
-    FUN_00cf56f0(FinishingFlag flag) throw();
-    virtual ~FUN_00cf56f0() throw();
+    Forward_Class(FinishingFlag flag) throw();
+    virtual ~Forward_Class() throw();
     virtual void i0();
 };
 
 // @fnv 0x00cf56f0
-FUN_00cf56f0::FUN_00cf56f0(FinishingFlag aFinishFlag) throw() : ShapeCollectionFinishing(aFinishFlag)
+Forward_Class::Forward_Class(FinishingFlag aFinishFlag) throw() : ShapeCollectionFinishing(aFinishFlag)
 {
     if (aFinishFlag.m_bFinishing)
     {
@@ -233,6 +236,7 @@ struct hkListShapeCF58
 
 // Scans child indices after oldKey up to m_childInfoSize and returns the first enabled one, or -1 if none.
 // @fnv 0x00cf5840
+// src: XBOX_DEBUG_PDB 0x00cf5840
 // pdb: hkpListShape::getNextKey | hkpListShape.obj | debug, vtable slot, medium
 // pdb params: key
 int hkListShapeCF58::FindNextEnabledChild(int oldKey) const
@@ -246,19 +250,19 @@ int hkListShapeCF58::FindNextEnabledChild(int oldKey) const
 }
 
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct FnvCpu_FUN_00cf5890_CpuObject
+struct Destroy_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00cf5750();
-    FnvCpu_FUN_00cf5890_CpuObject* Destroy(unsigned int flags);
+    void DestroyListShape_Class();
+    Destroy_FnvCpu_FUN_CpuObject* Destroy(unsigned int flags);
 };
-// Calls FUN_00cf5750, then if flags has bit 0 set, invokes the allocator from FUN_00c85750 on this with size, and returns this.
+// Calls DestroyListShape_Class, then if flags has bit 0 set, invokes the allocator from hkMemoryRouter_getInstance on this with size, and returns this.
 // @fnv 0x00cf5890
 // pdb: hkpListShape::`scalar deleting destructor' | hkpListShape.obj | retail, vtable slot, high
-FnvCpu_FUN_00cf5890_CpuObject* FnvCpu_FUN_00cf5890_CpuObject::Destroy(unsigned int flags)
+Destroy_FnvCpu_FUN_CpuObject* Destroy_FnvCpu_FUN_CpuObject::Destroy(unsigned int flags)
 {
-    FUN_00cf5750();
+    DestroyListShape_Class();
     if (flags & 1)
     {
         hkMemoryRouter* pAllocatorHolder = hkMemoryRouter_getInstance();
@@ -306,7 +310,7 @@ class ShapeCollectionConstruction : public hkpShapeCollection
     ShapeCollectionConstruction(int iType, int iFlags) throw();
 };
 
-class FUN_00cf5640 : public ShapeCollectionConstruction
+class ConstructListShape_Class : public ShapeCollectionConstruction
 {
   public:
     hkArray<hkVector4> m_kPoints;
@@ -315,15 +319,16 @@ class FUN_00cf5640 : public ShapeCollectionConstruction
     int unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C;
     int m_aiIds[8];
 
-    FUN_00cf5640(int iA, int iB, int iC) throw();
+    ConstructListShape_Class(int iA, int iB, int iC) throw();
     void hkpListShape_setShapes(int shapeArray, int numShapes, int filterInfo, int ref) throw();
 };
 
-// Constructs a shape by reserving 4 points, calling FUN_00cf54d0 with iA, iB, 0, iC, and initializing m_aiIds to -1 and flags to 0.
+// Constructs a shape by reserving 4 points, calling setShapes with iA, iB, 0, iC, and initializing m_aiIds to -1 and flags to 0.
 // @fnv 0x00cf5640
+// src: GUESS 0x00cf5640 (confidence: high)
 // pdb: hkpListShape::hkpListShape | hkpListShape.obj | retail, object-file run extension, low
 // pdb params: shapeArray, numShapes, ref
-FUN_00cf5640::FUN_00cf5640(int iA, int iB, int iC) throw() : ShapeCollectionConstruction(9, 0)
+ConstructListShape_Class::ConstructListShape_Class(int iA, int iB, int iC) throw() : ShapeCollectionConstruction(9, 0)
 {
     m_kPoints.reserve(4);
     hkpListShape_setShapes(iA, iB, 0, iC);
@@ -345,7 +350,7 @@ struct ListShapeCF
     int hkpListShape_calcSizeForSpu(const bool& input, int spuBufferSizeLeft);
 };
 // @fnv 0x00cf50c0
-// src: HAVOK_LIB 0x00cf50c0
+// src: XBOX_RETAIL_PDB 0x00cf50c0
 // pdb: hkpListShape::calcSizeForSpu | hkpListShape.obj | retail, upstream name already matches, high
 // pdb params: input, spuBufferSizeLeft
 // pdb locals: assertBuf, ostr
@@ -374,9 +379,9 @@ struct ListShapeCF54 : public hkpListShape
     void hkpListShape_setShapes(int* shapeArray, int numShapes, int* filterInfo, int ref);
 };
 
-// Copies shape and filter data into m_kChildInfoList, growing capacity as needed, then calls FUN_00cf5420.
+// Copies shape and filter data into m_kChildInfoList, growing capacity as needed, then calls recalcAabbExtents.
 // @fnv 0x00cf54d0
-// src: HAVOK_LIB 0x00cf54d0
+// src: XBOX_RETAIL_PDB 0x00cf54d0
 // pdb: hkpListShape::setShapes | hkpListShape.obj | retail, upstream name already matches, high
 // pdb params: shapeArray, numShapes, filterInfo, ref
 // pdb locals: assertBuf, ostr
@@ -436,13 +441,13 @@ __forceinline int hkVector4q::compareLessThanEqual4(const hkVector4q& v) const
     return _mm_movemask_ps(_mm_cmple_ps(m_vComponents, v.m_vComponents));
 }
 
-extern const hkVector4q DAT_01267e30;  // HK_QUADREAL_MINUS1
-extern const float DAT_010cc3b0;       // HK_REAL_MAX
-extern const hkVector4q DAT_010c44d0;  // sign mask
+extern const hkVector4q g_vZero_01267e30;  // HK_QUADREAL_MINUS1
+extern const float kFloat_1p70141e38;       // HK_REAL_MAX
+extern const hkVector4q negateMask_010c44d0;  // sign mask
 
 __forceinline void hkVector4q::setNeg4(const hkVector4q& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0.m_vComponents);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0.m_vComponents);
 }
 
 struct hkAabbq
@@ -474,13 +479,13 @@ class hkpListShapeq
 
 // Computes the combined AABB of all child shapes by querying each child's AABB and merging the min and max corners.
 // @fnv 0x00cf5590
-// src: XBOX_PDB 0x00cf5590
+// src: XBOX_RETAIL_PDB 0x00cf5590
 // pdb: hkpListShape::getAabbImpl | hkpListShape.obj | retail, vtable slot, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: t
 void hkpListShapeq::hkpListShape_getAabb(const hkTransform& localToWorld, float tolerance, hkAabbq& out)
 {
-    if (m_kAabbHalfExtents.compareLessThanEqual4(DAT_01267e30) == 15)
+    if (m_kAabbHalfExtents.compareLessThanEqual4(g_vZero_01267e30) == 15)
     {
         hkpListShape_recalcAabbExtents();
     }
@@ -502,11 +507,11 @@ extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
-extern const char str_010cc398[];
-extern const char str_010c41f8[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern const char str_TtrcList[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 
-struct S00cf5140_Input
+struct hkpListShape_Input
 {
     int unk00;
     int unk04;
@@ -517,10 +522,10 @@ struct S00cf5140_Input
     int unk18;
     int unk1c;
     int unk20;
-    const struct S00cf5140_Filter* m_pRayShapeCollectionFilter;
+    const struct hkpListShape_Filter* m_pRayShapeCollectionFilter;
 };
 
-struct S00cf5140_Output
+struct hkpListShape_Output
 {
     int unk00;
     int unk04;
@@ -534,13 +539,13 @@ struct S00cf5140_Output
     int m_uiShapeKeyIndex;
 };
 
-struct S00cf5140_Filter
+struct hkpListShape_Filter
 {
-    virtual hkBool IsCollisionEnabled(const S00cf5140_Input& aInput, const hkpShape& shape,
+    virtual hkBool IsCollisionEnabled(const hkpListShape_Input& aInput, const hkpShape& shape,
                                               const hkpShapeContainer& container, unsigned int aKey) const;
 };
 
-struct S00cf5140_Stream
+struct hkpListShape_Stream
 {
     int unk0;
     char* m_curr;
@@ -569,7 +574,7 @@ struct S00cf5140_Stream
         char* p = m_curr;
         if (p < m_kRayEnd)
         {
-            *(const char**)p = str_010c41f8;
+            *(const char**)p = g_CFFCF0TimerEnd_010c41f8_2;
             _ReadWriteBarrier();
             unsigned int te = (unsigned int)__rdtsc();
             _ReadWriteBarrier();
@@ -582,7 +587,7 @@ struct S00cf5140_Stream
     }
 };
 
-struct S00cf5140_Obj : public hkpListShape
+struct castRayImpl_Class : public hkpListShape
 {
     unsigned int isChildEnabled(unsigned int i) const
     {
@@ -593,17 +598,17 @@ struct S00cf5140_Obj : public hkpListShape
         return 1;
     }
 
-    hkBool hkpListShape_castRayImpl(const S00cf5140_Input& input, S00cf5140_Output& results) const;
+    hkBool hkpListShape_castRayImpl(const hkpListShape_Input& input, hkpListShape_Output& results) const;
 };
 
 // Performs a ray cast against all enabled child shapes of this list shape, recording the hit child index in the output and returning whether any child was hit.
 // @fnv 0x00cf5140
-// src: HAVOK_LIB 0x00cf5140
+// src: XBOX_RETAIL_PDB 0x00cf5140
 // pdb: hkpListShape::castRayImpl | hkpListShape.obj | retail, upstream name already matches, high
 // pdb params: input, results
-hkBool S00cf5140_Obj::hkpListShape_castRayImpl(const S00cf5140_Input& input, S00cf5140_Output& results) const
+hkBool castRayImpl_Class::hkpListShape_castRayImpl(const hkpListShape_Input& input, hkpListShape_Output& results) const
 {
-    ((S00cf5140_Stream*)TlsGetValue(DAT_0126835c))->timerBegin(str_010cc398);
+    ((hkpListShape_Stream*)TlsGetValue(g_pMonitorStream_0126835c))->timerBegin(str_TtrcList);
 
     results.m_uiShapeKeyIndex++;
     int hitChild = -1;
@@ -649,7 +654,7 @@ hkBool S00cf5140_Obj::hkpListShape_castRayImpl(const S00cf5140_Input& input, S00
         results.m_uiShapeKeys[results.m_uiShapeKeyIndex] = hitChild;
     }
 
-    ((S00cf5140_Stream*)TlsGetValue(DAT_0126835c))->timerEnd();
+    ((hkpListShape_Stream*)TlsGetValue(g_pMonitorStream_0126835c))->timerEnd();
     return hitChild != -1;
 }
 
@@ -657,7 +662,7 @@ hkBool S00cf5140_Obj::hkpListShape_castRayImpl(const S00cf5140_Input& input, S00
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x10).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00cf5820();
+    virtual void ForwardToListShapeContainer();
     int unk04;
     int unk08;
     int unk0C;
@@ -665,7 +670,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00cf5820();
+    virtual void ForwardToListShapeContainer();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -673,7 +678,7 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00cf5820
 // src: GUESS 0x00cf5820 (confidence: low)
-    virtual void AdjustThisAndForward_00cf5820();
+    virtual void ForwardToListShapeContainer();
 };
 
 Derived::Derived()
@@ -681,18 +686,19 @@ Derived::Derived()
 
 inline hkpShapeContainer::~hkpShapeContainer() {}
 
-namespace fnv_00cf5750 {
-class FUN_00cf5750 : public hkpShapeCollection
+namespace fnv_DestroyListShape {
+class DestroyListShape_Class : public hkpShapeCollection
 {
   public:
     hkArray<hkpListShapeChildInfo> m_kChildInfoList;
 
-    virtual ~FUN_00cf5750() throw();
+    virtual ~DestroyListShape_Class() throw();
 };
 
-// Destructor that calls FUN_00c905b0 on each child's m_pCollisionShape in m_kChildInfoList.
+// Destructor that calls hkReferencedObject_removeReference on each child's m_pCollisionShape in m_kChildInfoList.
 // @fnv 0x00cf5750
-FUN_00cf5750::~FUN_00cf5750() throw()
+// src: GUESS 0x00cf5750 (confidence: high)
+DestroyListShape_Class::~DestroyListShape_Class() throw()
 {
     for (int i = 0; i < m_kChildInfoList.m_iElementCount; i++)
     {
@@ -700,29 +706,29 @@ FUN_00cf5750::~FUN_00cf5750() throw()
         info.m_pCollisionShape->removeReference();
     }
 }
-}  // namespace fnv_00cf5750
+}  // namespace fnv_DestroyListShape
 
 struct hkpRayHitCollector;
 
 // Preserve the original uninitialized body construction.
 inline hkpCdBody::hkpCdBody() {}
 
-struct S00cf52c0_Obj : public S00cf5140_Obj
+struct castRayWithCollectorImpl_Class : public castRayImpl_Class
 {
-    void hkpListShape_castRayWithCollectorImpl(const S00cf5140_Input& input, const hkpCdBody& cdBody, hkpRayHitCollector& collector) const;
+    void hkpListShape_castRayWithCollectorImpl(const hkpListShape_Input& input, const hkpCdBody& cdBody, hkpRayHitCollector& collector) const;
 };
 
 // Iterates enabled children, optionally filtering via m_pRayShapeCollectionFilter, and casts a ray on each child's collision shape into the collector.
 // @fnv 0x00cf52c0
-// src: HAVOK_LIB 0x00cf52c0
+// src: XBOX_RETAIL_PDB 0x00cf52c0
 // pdb: hkpListShape::castRayWithCollectorImpl | hkpListShape.obj | retail, upstream name already matches, high
 // pdb params: input, cdBody, collector
 // pdb locals: childBody
-void S00cf52c0_Obj::hkpListShape_castRayWithCollectorImpl(const S00cf5140_Input& input, const hkpCdBody& cdBody,
+void castRayWithCollectorImpl_Class::hkpListShape_castRayWithCollectorImpl(const hkpListShape_Input& input, const hkpCdBody& cdBody,
                                  hkpRayHitCollector& collector) const
 {
     hkpCdBody child;
-    ((S00cf5140_Stream*)TlsGetValue(DAT_0126835c))->timerBegin("TtrcList");
+    ((hkpListShape_Stream*)TlsGetValue(g_pMonitorStream_0126835c))->timerBegin("TtrcList");
 
     if (!input.m_pRayShapeCollectionFilter)
     {
@@ -760,5 +766,5 @@ void S00cf52c0_Obj::hkpListShape_castRayWithCollectorImpl(const S00cf5140_Input&
         }
     }
 
-    ((S00cf5140_Stream*)TlsGetValue(DAT_0126835c))->timerEnd();
+    ((hkpListShape_Stream*)TlsGetValue(g_pMonitorStream_0126835c))->timerEnd();
 }

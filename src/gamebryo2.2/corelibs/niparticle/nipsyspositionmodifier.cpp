@@ -43,17 +43,17 @@ void* __cdecl NiPSysPositionModifier_GetRTTI()
     return &NiPSysPositionModifier_ms_RTTI;
 }
 
-void __cdecl FUN_00c31750(void);
+void __cdecl DestroyPSysModifier(void);
 void __cdecl _delete(void*, unsigned int);
 struct Helper
 {
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_00c31750, then deletes this with size 0x18 when bit 0 of flags is set, and returns this.
+// Calls DestroyPSysModifier, then deletes this with size 0x18 when bit 0 of flags is set, and returns this.
 // @fnv 0x00c28ba0
 void* Helper::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00c31750();
+    DestroyPSysModifier();
     if (flags & 1)
         _delete(this, 0x18);
     return this;
@@ -212,7 +212,7 @@ PositionModifierOperations* PositionModifierOperations::Clone(CloningProcess& kC
 }
 
 // @fnv 0x00c28b50
-// src: XBOX_PDB 0x00c28b50
+// src: XBOX_DEBUG_PDB 0x00c28b50
 // pdb: NiPSysPositionModifier::LoadBinary | NiPSysPositionModifier.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiPSysModifier::NiPSysPositionModifier_LoadBinary(NiStream& kStream)
@@ -220,23 +220,23 @@ void NiPSysModifier::NiPSysPositionModifier_LoadBinary(NiStream& kStream)
     NiPSysModifier::LoadBinary(kStream);
 }
 
-void __cdecl FUN_00c31830();
+void __cdecl NiPSysModifier_IsEqual();
 // @fnv 0x00c28b80
-// src: XBOX_PDB 0x00c28b80
+// src: XBOX_DEBUG_PDB 0x00c28b80
 // pdb: NiPSysPositionModifier::IsEqual | NiPSysPositionModifier.obj | debug, upstream name already matches, high
 // pdb params: pkObject
 void __cdecl NiPSysPositionModifier_IsEqual()
 {
-    FUN_00c31830();
+    NiPSysModifier_IsEqual();
 }
 
-void __cdecl FUN_00c31950();
+void __cdecl NiPSysModifier_SaveBinary();
 
 // @fnv 0x00c28b70
-// src: XBOX_PDB 0x00c28b70
+// src: XBOX_DEBUG_PDB 0x00c28b70
 // pdb: NiPSysPositionModifier::SaveBinary | NiPSysPositionModifier.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void __cdecl NiPSysPositionModifier_SaveBinary()
 {
-    FUN_00c31950();
+    NiPSysModifier_SaveBinary();
 }

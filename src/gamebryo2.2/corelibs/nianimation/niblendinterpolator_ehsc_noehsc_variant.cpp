@@ -7,7 +7,7 @@
 #include "niblendinterpolator_types_NiBlendInterpolator__InterpArrayItem.h"
 #include "niblendinterpolator_types_NiCloningProcess.h"
 
-struct S_00a370b0_Class
+struct NiInterpolator_View
 {
     int* unk00;
     unsigned char unk04;
@@ -34,18 +34,18 @@ struct S_00a370b0_Class
     float m_fNextHighSumOfWeights;
     float m_fTrailingValue;
 
-    void FUN_00a56ff0();
-    S_00a370b0_Class* NiBlendInterpolator_NiBlendInterpolator_00a370b0(bool bFlags, float fWeightThreshold, unsigned char volatile ucArraySize);
+    void NiInterpolator_Construct();
+    NiInterpolator_View* NiBlendInterpolator_Construct(bool bFlags, float fWeightThreshold, unsigned char volatile ucArraySize);
 };
 
-struct S_00a370b0_Allocator
+struct MemoryManager_Allocator
 {
     void* Game_DoHeapAlloc(unsigned int nSize);
 };
 
-extern float DAT_0109696c;
-extern int DAT_0109697c;
-extern S_00a370b0_Allocator DAT_011f6238;
+extern float INVALID_TIME_0109696c;
+extern int NiBlendInterpolator_vtable;
+extern MemoryManager_Allocator g_memoryManager_011f6238_2;
 
 struct BlendItem
 {
@@ -59,31 +59,31 @@ struct BlendItem
     ~BlendItem() throw();
     static void* operator new[](unsigned int size)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(size);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
     }
 };
 
 // @fnv 0x00a370b0
-// src: EXE 0x00a370b0
+// src: XBOX_RETAIL_PDB 0x00a370b0
 // pdb: NiBlendInterpolator::NiBlendInterpolator | NiBlendInterpolator.obj | retail, call graph (shared callers), medium
 // pdb params: bManagerControlled, fWeightThreshold, ucArraySize
-S_00a370b0_Class* __thiscall S_00a370b0_Class::NiBlendInterpolator_NiBlendInterpolator_00a370b0(bool bFlags, float fWeightThreshold,
+NiInterpolator_View* __thiscall NiInterpolator_View::NiBlendInterpolator_Construct(bool bFlags, float fWeightThreshold,
                                                             unsigned char volatile ucArraySize)
 {
     unsigned int nCount;
     unsigned int nSize;
 
-    FUN_00a56ff0();
+    NiInterpolator_Construct();
     unsigned char arraySize = ucArraySize;
 
     m_fWeightThreshold = fWeightThreshold;
-    m_fSingleInterpolatorTime = DAT_0109696c;
-    m_fHighSumOfWeights = DAT_0109696c;
+    m_fSingleInterpolatorTime = INVALID_TIME_0109696c;
+    m_fHighSumOfWeights = INVALID_TIME_0109696c;
     m_cHighPriority = (char)0x80;
-    m_fNextHighSumOfWeights = DAT_0109696c;
+    m_fNextHighSumOfWeights = INVALID_TIME_0109696c;
     m_cNextHighPriority = (char)0x80;
-    m_fTrailingValue = DAT_0109696c;
-    unk00 = &DAT_0109697c;
+    m_fTrailingValue = INVALID_TIME_0109696c;
+    unk00 = &NiBlendInterpolator_vtable;
     m_ucArraySize = arraySize;
     m_ucInterpCount = 0;
     m_ucSingleIdx = 0xff;

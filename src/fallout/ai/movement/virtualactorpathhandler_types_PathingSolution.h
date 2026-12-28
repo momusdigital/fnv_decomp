@@ -389,8 +389,8 @@ FNV_STATIC_ASSERT(offsetof(PathingGraphNode, m_pDoorRef) == 56);
 class PathingSolution : public NiRefObject
 {
   public:
-    LocationDescriptor* GetVirtualNode_006e78b0(unsigned int);
-    BaseProcess* GetVirtualNode_006e78b0(unsigned int, NiPoint3&);
+    LocationDescriptor* PathingSolution_GetVirtualNode(unsigned int);
+    BaseProcess* PathingSolution_GetVirtualNode(unsigned int, NiPoint3&);
     unsigned int PathingSolution_GetVirtualNodeCount();
     float CalculatePathLength();
     // base NiRefObject at +0x0, size 8

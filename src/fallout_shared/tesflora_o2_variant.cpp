@@ -4,42 +4,42 @@
 
 // src/fallout_shared/tesflora.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/tesflora.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct S_00477f20
+struct BGSDestructibleObjectForm_View
 {
-    void FUN_00477f20();
+    void BGSDestructibleObjectForm_Save();
 };
-struct FUN_004855a0
-{
-    void M();
-};
-struct FUN_00485680
+struct StartForm_Class
 {
     void M();
 };
-struct S_00487010
+struct CloseForm_Class
 {
-    void Save_00487010();
+    void M();
 };
-struct S_0048a520
+struct SaveName_Class
+{
+    void SaveName_00487010();
+};
+struct TESModelTextureSwap_View
 {
     void ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct S_0048cca0
+struct TESScriptableForm_View
 {
-    void Save_0048cca0();
+    void TESScriptableForm_Save();
 };
-struct FUN_0048b5c0_shell
+struct TESProduceForm_View
 {
-    void FUN_0048b5c0();
+    void TESProduceForm_Save();
 };
-struct FUN_00508920_obj
+struct TESFlora_View
 {
     void TESFlora_Save();
 };
 
-struct Prim_508db0
+struct TESModel_Prim
 {
-    virtual void FUN_00508db0();
+    virtual void ScalarDeletingDestructor();
     int p04;
     int p08;
     int p0c;
@@ -59,38 +59,40 @@ struct Prim_508db0
     int p44;
 };
 
-struct B1_508db0
+struct TESModel
 {
-    virtual void FUN_00508db0();
+    virtual void ScalarDeletingDestructor();
 };
 
-struct TO_508db0 : Prim_508db0, B1_508db0
+struct TESModel_TO : TESModel_Prim, TESModel
 {
 // @fnv 0x00508db0
-    virtual void FUN_00508db0();
+// src: EXE 0x00508db0
+    virtual void ScalarDeletingDestructor();
 };
 
-static TO_508db0 g_thunk;
+static TESModel_TO g_thunk;
 
 // sub ecx,0xc; jmp target  ==  MSVC adjustor thunk: Derived overrides a virtual that both of its bases
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0xc).
 struct PrimaryBase
 {
-    virtual void FUN_00508df0();
+    virtual void ForwardFloraFormSlot4();
     int unk04;
     int unk08;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00508df0();
+    virtual void ForwardFloraFormSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00508df0
-    virtual void FUN_00508df0();
+// src: GUESS 0x00508df0 (confidence: low)
+    virtual void ForwardFloraFormSlot4();
 };
 
 Derived::Derived()

@@ -51,7 +51,7 @@ class BlendInterp
 };
 
 // @fnv 0x00a2feb0
-// src: XBOX_PDB 0x00a2feb0
+// src: XBOX_RETAIL_PDB 0x00a2feb0
 // pdb: NiMultiTargetTransformController::AllocateStorage | NiMultiTargetTransformController.obj | retail, upstream name already matches, high
 // pdb params: usCount
 // pdb locals: us
@@ -79,9 +79,9 @@ struct SNAEntry
     static void* operator new[](unsigned int size) throw();
 };
 
-struct FUN_00a409b0_class : public SNAEntry
+struct ConstructBlendTransformInterpolator_Class : public SNAEntry
 {
-    virtual ~FUN_00a409b0_class() throw();
+    virtual ~ConstructBlendTransformInterpolator_Class() throw();
     void* m_pkUnk04;
     int unk08;
     int unk0c;
@@ -93,13 +93,13 @@ struct FUN_00a409b0_class : public SNAEntry
     int unk24;
     int unk28;
     int unk2c;
-    FUN_00a409b0_class() throw();
+    ConstructBlendTransformInterpolator_Class() throw();
 };
 
-extern void(__stdcall* DAT_00fdf1c0)(void*);
+extern void(__stdcall* g_pfnInterlockedIncrement)(void*);
 
 // @fnv 0x00a30160
-// src: XBOX_PDB 0x00a30160
+// src: XBOX_RETAIL_PDB 0x00a30160
 // pdb: NiMultiTargetTransformController::ClearInterpolators | NiMultiTargetTransformController.obj | retail, upstream name already matches, high
 // pdb locals: us
 void NiMultiTargetTransformController::ClearInterpolators()
@@ -109,14 +109,14 @@ void NiMultiTargetTransformController::ClearInterpolators()
     if (m_pkBlendInterpolators == 0)
         return;
 
-    delete[] (FUN_00a409b0_class*)m_pkBlendInterpolators;
+    delete[] (ConstructBlendTransformInterpolator_Class*)m_pkBlendInterpolators;
 
-    m_pkBlendInterpolators = (NiBlendTransformInterpolator*)new FUN_00a409b0_class[m_usNumInterps];
+    m_pkBlendInterpolators = (NiBlendTransformInterpolator*)new ConstructBlendTransformInterpolator_Class[m_usNumInterps];
 
     unsigned short i = 0;
     if (i < m_usNumInterps)
     {
-        void(__stdcall * fn)(void*) = DAT_00fdf1c0;
+        void(__stdcall * fn)(void*) = g_pfnInterlockedIncrement;
         do
         {
             fn((char*)m_pkBlendInterpolators + 4 + i * 0x30);

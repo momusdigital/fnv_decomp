@@ -16,7 +16,7 @@ public:
     unsigned int m_pRayCursor;
 
     void Realloc(unsigned int);
-    void ProcessEntries_00a56e60(unsigned int ItemUpdateArray);
+    void GrowUpdateTaskPool(unsigned int ItemUpdateArray);
     unsigned int Find(Item* item);
     int Find(unsigned int value);
     void Add(Item* item);
@@ -36,29 +36,29 @@ const NiRTTI* NiGeomMorpherUpdateTask::GetRTTI() const
     return reinterpret_cast<const NiRTTI*>(&NiGeomMorpherUpdateTask_ms_RTTI);
 }
 
-extern int DAT_011a9414;
-extern int DAT_011a941c;
-extern NiGeomMorpherUpdateTask** DAT_011a940c;
-extern int DAT_011f4180;
+extern int g_iFreeMorpherTaskCount;
+extern int g_iMorpherTaskPoolSize;
+extern NiGeomMorpherUpdateTask** g_ppFreeMorpherTasks;
+extern int g_kMorpherTaskPoolLock;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 // @fnv 0x00a56f90
 NiGeomMorpherUpdateTask* __cdecl PopMorpherUpdateTask()
 {
-    EnterCriticalSection((void*)&DAT_011f4180);
-    if (DAT_011a9414 == 0)
+    EnterCriticalSection((void*)&g_kMorpherTaskPoolLock);
+    if (g_iFreeMorpherTaskCount == 0)
     {
-        ((NiStreamLinkIDSet_nigeommorpherupdatetask*)&DAT_011a940c)->ProcessEntries_00a56e60(DAT_011a941c);
-        DAT_011a941c *= 2;
+        ((NiStreamLinkIDSet_nigeommorpherupdatetask*)&g_ppFreeMorpherTasks)->GrowUpdateTaskPool(g_iMorpherTaskPoolSize);
+        g_iMorpherTaskPoolSize *= 2;
     }
-    NiGeomMorpherUpdateTask* pkTask = DAT_011a940c[0];
-    DAT_011a9414--;
-    DAT_011a940c[0] = DAT_011a940c[DAT_011a9414];
-    LeaveCriticalSection((void*)&DAT_011f4180);
+    NiGeomMorpherUpdateTask* pkTask = g_ppFreeMorpherTasks[0];
+    g_iFreeMorpherTaskCount--;
+    g_ppFreeMorpherTasks[0] = g_ppFreeMorpherTasks[g_iFreeMorpherTaskCount];
+    LeaveCriticalSection((void*)&g_kMorpherTaskPoolLock);
     return pkTask;
 }
 
-extern unsigned char DAT_011f5b08;
+extern unsigned char g_bDeferUpdateTaskRelease;
 struct FakeGeo
 {
     int __vt;
@@ -112,25 +112,26 @@ struct MorphController
 };
 // If the global flag is clear and the geometry's reference count exceeds one, calls MorphFunc on the morph controller, then releases the task.
 // @fnv 0x00a56bb0
+// src: GUESS 0x00a56bb0 (confidence: low)
 // pdb: NiAlphaController::`scalar deleting destructor' | NiAlphaController.obj | debug, object-file run extension, low
 void NiGeomMorpherUpdateTask::vf35()
 {
-    if (!DAT_011f5b08 && m_spTarget->m_ref > 1)
+    if (!g_bDeferUpdateTaskRelease && m_spTarget->m_ref > 1)
         m_spMorphController->MorphFunc();
     vf37();
 }
 
-extern int(__stdcall* DAT_00fdf1c4)(void*);
-extern int DAT_01069674;
+extern int(__stdcall* LocalDecrement_00fdf1c4)(void*);
+extern int NiTask_vtable;
 
 // These helpers use the shared task layout. The unused EDX parameter keeps ECX
 // and the stack arguments in their original locations. The release call uses a
 // thiscall pointer so it passes only the original arguments.
-// Releases the two NiRefObject pointers via DAT_00fdf1c4 and, when the refcount reaches zero, calls their DeleteThis, then resets the vtable and destroys the base.
+// Releases the two NiRefObject pointers via LocalDecrement_00fdf1c4 and, when the refcount reaches zero, calls their DeleteThis, then resets the vtable and destroys the base.
 // @fnv 0x00a56c10
 void __fastcall ReleaseMorpherRefObjects(NiGeomMorpherUpdateTask* task, void*)
 {
-    int(__stdcall * f)(void*) = DAT_00fdf1c4;
+    int(__stdcall * f)(void*) = LocalDecrement_00fdf1c4;
     NiRefObject* p = reinterpret_cast<NiRefObject*>(task->m_spTarget);
     if (p)
     {
@@ -143,16 +144,16 @@ void __fastcall ReleaseMorpherRefObjects(NiGeomMorpherUpdateTask* task, void*)
         if (f(&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
-    *(void**)task = &DAT_01069674;
+    *(void**)task = &NiTask_vtable;
     ((NiRefObject*)task)->NiRefObject::~NiRefObject();
 }
 
-extern int(__stdcall* DAT_00fdf1c0)(void*);
+extern int(__stdcall* g_pfnInterlockedIncrement)(void*);
 
 // @fnv 0x00a56c60
 void __fastcall SetMorpherRefObjects(NiGeomMorpherUpdateTask* task, void*, NiRefObject* nextFirst, NiRefObject* nextSecond)
 {
-    int(__stdcall * decrement)(void*) = DAT_00fdf1c4;
+    int(__stdcall * decrement)(void*) = LocalDecrement_00fdf1c4;
     NiRefObject* previous = reinterpret_cast<NiRefObject*>(task->m_spMorphController);
     if (previous != nextFirst)
     {
@@ -163,7 +164,7 @@ void __fastcall SetMorpherRefObjects(NiGeomMorpherUpdateTask* task, void*, NiRef
         }
         task->m_spMorphController = reinterpret_cast<MorphController*>(nextFirst);
         if (nextFirst != 0)
-            DAT_00fdf1c0(&nextFirst->m_uiRefCount);
+            g_pfnInterlockedIncrement(&nextFirst->m_uiRefCount);
     }
 
     previous = reinterpret_cast<NiRefObject*>(task->m_spTarget);
@@ -176,12 +177,12 @@ void __fastcall SetMorpherRefObjects(NiGeomMorpherUpdateTask* task, void*, NiRef
         }
         task->m_spTarget = reinterpret_cast<FakeGeo*>(nextSecond);
         if (nextSecond != 0)
-            DAT_00fdf1c0(&nextSecond->m_uiRefCount);
+            g_pfnInterlockedIncrement(&nextSecond->m_uiRefCount);
     }
 }
 
-extern "C" void __cdecl FUN_00aa1460(void* apMemory, unsigned int aiSize);
-extern "C" void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* apMemory, unsigned int aiSize);
+extern "C" void __cdecl _delete_00aa1460(void* apMemory, unsigned int aiSize);
+extern "C" void __cdecl FreeNiAlignedBlock_00aa1490(void* apMemory, unsigned int aiSize);
 
 // @fnv 0x00a56d40
 NiGeomMorpherUpdateTask* __fastcall DestroyMorpherUpdateTask(NiGeomMorpherUpdateTask* task, void*, unsigned char acFlags)
@@ -198,22 +199,22 @@ NiGeomMorpherUpdateTask* __fastcall DestroyMorpherUpdateTask(NiGeomMorpherUpdate
             {
                 p = (NiGeomMorpherUpdateTask*)((char*)p - sizeof(NiGeomMorpherUpdateTask));
                 NiRefObject* a = reinterpret_cast<NiRefObject*>(p->m_spTarget);
-                if (a != 0 && DAT_00fdf1c4(&a->m_uiRefCount) == 0)
+                if (a != 0 && LocalDecrement_00fdf1c4(&a->m_uiRefCount) == 0)
                 {
                     a->DeleteThis();
                 }
                 NiRefObject* b = reinterpret_cast<NiRefObject*>(p->m_spMorphController);
-                if (b != 0 && DAT_00fdf1c4(&b->m_uiRefCount) == 0)
+                if (b != 0 && LocalDecrement_00fdf1c4(&b->m_uiRefCount) == 0)
                 {
                     b->DeleteThis();
                 }
-                *(void**)p = &DAT_01069674;
-                p->FUN_00a5d3d0();
+                *(void**)p = &NiTask_vtable;
+                p->NiRefObject_Class_00a5d3d0();
             } while (--i >= 0);
         }
         if (acFlags & 1)
         {
-            NiMemObject_ReleaseStorage_00aa1490(base, sizeof(NiGeomMorpherUpdateTask));
+            FreeNiAlignedBlock_00aa1490(base, sizeof(NiGeomMorpherUpdateTask));
         }
         return (NiGeomMorpherUpdateTask*)base;
     }
@@ -222,7 +223,7 @@ NiGeomMorpherUpdateTask* __fastcall DestroyMorpherUpdateTask(NiGeomMorpherUpdate
     reinterpret_cast<ReleaseRefs>(&ReleaseMorpherRefObjects)(task);
     if (acFlags & 1)
     {
-        FUN_00aa1460(task, sizeof(NiGeomMorpherUpdateTask));
+        _delete_00aa1460(task, sizeof(NiGeomMorpherUpdateTask));
     }
     return task;
 }
@@ -266,18 +267,18 @@ struct A56DF0Registry
     A56DF0Cache* m_pkCache;
 };
 
-extern int DAT_011a9414;
-extern A56DF0Registry* DAT_011a9418;
-extern int DAT_011a941c;
-extern int DAT_011a9420;
+extern int g_iFreeMorpherTaskCount;
+extern A56DF0Registry* g_pMorpherTaskRegistry;
+extern int g_iMorpherTaskPoolSize;
+extern int g_iMorpherTaskInitialPoolSize;
 
-// Clears DAT_011a9414, deletes the registry at DAT_011a9418, and copies DAT_011a9420 into DAT_011a941c.
+// Clears g_iFreeMorpherTaskCount, deletes the registry at g_pMorpherTaskRegistry, and copies g_iMorpherTaskInitialPoolSize into g_iMorpherTaskPoolSize.
 // @fnv 0x00a56df0
 void ResetRegistry()
 {
-    DAT_011a9414 = 0;
-    delete DAT_011a9418;
-    DAT_011a941c = DAT_011a9420;
+    g_iFreeMorpherTaskCount = 0;
+    delete g_pMorpherTaskRegistry;
+    g_iMorpherTaskPoolSize = g_iMorpherTaskInitialPoolSize;
 }
 
 struct MorpherTaskList
@@ -288,7 +289,7 @@ struct MorpherTaskList
 // @fnv 0x00a56f10
 bool NiGeomMorpherUpdateTask::vf37()
 {
-    int(__stdcall * dec)(void*) = DAT_00fdf1c4;
+    int(__stdcall * dec)(void*) = LocalDecrement_00fdf1c4;
     NiRefObject* a = reinterpret_cast<NiRefObject*>(m_spMorphController);
     if (a)
     {
@@ -303,17 +304,17 @@ bool NiGeomMorpherUpdateTask::vf37()
             b->DeleteThis();
         m_spTarget = 0;
     }
-    EnterCriticalSection(&DAT_011f4180);
+    EnterCriticalSection(&g_kMorpherTaskPoolLock);
     NiGeomMorpherUpdateTask* self = this;
-    reinterpret_cast<MorpherTaskList*>(&DAT_011a940c)->FindOrAdd(&self);
-    LeaveCriticalSection(&DAT_011f4180);
+    reinterpret_cast<MorpherTaskList*>(&g_ppFreeMorpherTasks)->FindOrAdd(&self);
+    LeaveCriticalSection(&g_kMorpherTaskPoolLock);
     return true;
 }
 
 class MemoryManager;
 extern MemoryManager g_memoryManager;
 
-class FUN_00a5e3a0_Helper
+class MemoryManager_Helper
 {
   public:
     void* Game_DoHeapAlloc(unsigned int uiSize);
@@ -341,7 +342,7 @@ struct TaskBlock
 
     static void* operator new(unsigned int uiSize)
     {
-        return ((FUN_00a5e3a0_Helper*)&g_memoryManager)->Game_DoHeapAlloc(uiSize);
+        return ((MemoryManager_Helper*)&g_memoryManager)->Game_DoHeapAlloc(uiSize);
     }
     static void operator delete(void*, int, int);
 };
@@ -354,8 +355,8 @@ inline void NiStreamLinkIDSet_nigeommorpherupdatetask::Add(NiGeomMorpherUpdateTa
 }
 
 // @fnv 0x00a56e60
-// src: GUESS 0x00a56e60 (confidence: low)
-void NiStreamLinkIDSet_nigeommorpherupdatetask::ProcessEntries_00a56e60(unsigned int uiTaskCount)
+// src: GUESS 0x00a56e60 (confidence: high)
+void NiStreamLinkIDSet_nigeommorpherupdatetask::GrowUpdateTaskPool(unsigned int uiTaskCount)
 {
     TaskBlock* pkBlock = new TaskBlock(uiTaskCount);
     for (unsigned int i = 0; i < uiTaskCount; i++)

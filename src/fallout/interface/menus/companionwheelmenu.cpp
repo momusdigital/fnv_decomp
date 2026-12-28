@@ -33,10 +33,11 @@ public:
 #include "../../../../include/BSSoundHandle.h"
 #include "../../../../include/MagicCaster.h"
 #include "../../../../include/Setting.h"
-// Constructor: sets the menu state of FUN_004b7210() to 255 and initializes the message count to 0.
+// Constructor: sets the menu state of GetMaximumDepth() to 255 and initializes the message count to 0.
 // @fnv 0x007a8a10
+// src: XBOX_DEBUG_PDB 0x007a8a10
 // pdb: MessageMenu::MessageMenu | MessageMenu.obj | debug, call graph, high
-MessageMenu_007a8a10::MessageMenu_007a8a10()
+MessageMenu_MessageMenu::MessageMenu_MessageMenu()
 {
     InterfaceManager_GetSingleton()->ucMsgBoxButton = 255;
     messageCount = 0;
@@ -48,14 +49,14 @@ int CompanionWheelMenu::GetClass()
     return 0x433;
 }
 
-struct FUN_00884480_shell
+struct CanSpeak_Class
 {
     bool __thiscall Actor_CanSpeak(void);
 };
 extern Actor* g_thePlayer;
 
 // @fnv 0x00754d90
-// src: COMMUNITY 0x00754d90
+// src: XBOX_RETAIL_PDB 0x00754d90
 // pdb: CompanionWheelMenu::GetShouldCompanionWheelOpen | CompanionWheelMenu.obj | retail, upstream name already matches, high
 // pdb params: apCompanion
 // pdb locals: eReaction
@@ -63,7 +64,7 @@ bool CompanionWheelMenu_GetShouldCompanionWheelOpen(Actor* apCompanion)
 {
     if (!apCompanion)
         return false;
-    if (!static_cast<FUN_00884480_shell*>(static_cast<void*>(apCompanion))->Actor_CanSpeak())
+    if (!static_cast<CanSpeak_Class*>(static_cast<void*>(apCompanion))->Actor_CanSpeak())
         return false;
     int tmp;
     if (apCompanion->IsHostileToActor(g_thePlayer, 0, &tmp, false))
@@ -81,7 +82,7 @@ int __cdecl return_1075()
 extern "C" float __cdecl LogFloat(float);
 
 // @fnv 0x00755660
-// src: XBOX_PDB 0x00755660
+// src: XBOX_DEBUG_PDB 0x00755660
 // pdb: NiATan | CompanionWheelMenu.obj | debug, upstream name already matches, high
 // pdb params: fValue
 float NiATan(float fValue)
@@ -92,7 +93,7 @@ float NiATan(float fValue)
 extern "C" void __cdecl CompanionWheelMenu_Close(int);
 
 // @fnv 0x00756960
-// src: XBOX_PDB 0x00756960
+// src: XBOX_DEBUG_PDB 0x00756960
 // pdb: CompanionWheelMenu::Do_Talk | CompanionWheelMenu.obj | debug, upstream name already matches, high
 void __fastcall CompanionWheelMenu_Do_Talk(CompanionWheelMenu* apMenu)
 {
@@ -100,36 +101,37 @@ void __fastcall CompanionWheelMenu_Do_Talk(CompanionWheelMenu* apMenu)
     CompanionWheelMenu_Close(1);
 }
 
-extern bool __cdecl _FUN_004b71d0();
+extern bool __cdecl InterfaceManager_Has360Controller_004b71d0();
 
-struct FUN_00755680_shell
+struct InterfaceManager_View
 {
     bool __thiscall InterfaceManager_GetMouseVisible();
 };
 
-// Returns true if _FUN_004b71d0 is false or the byte at offset 0x7d equals 1; otherwise returns false.
+// Returns true if InterfaceManager_Has360Controller_004b71d0 is false or the byte at offset 0x7d equals 1; otherwise returns false.
 // @fnv 0x00755680
-// src: XBOX_PDB 0x00755680
+// src: XBOX_DEBUG_PDB 0x00755680
 // pdb: InterfaceManager::GetMouseVisible | CompanionWheelMenu.obj | debug, upstream name already matches, high
-bool __thiscall FUN_00755680_shell::InterfaceManager_GetMouseVisible()
+bool __thiscall InterfaceManager_View::InterfaceManager_GetMouseVisible()
 {
-    if (!_FUN_004b71d0() || ((unsigned char*)this)[0x7d] == 1)
+    if (!InterfaceManager_Has360Controller_004b71d0() || ((unsigned char*)this)[0x7d] == 1)
         return true;
     return false;
 }
 
-struct MyStandin754c30
+struct CompanionWheelMenu_MyStandin
 {
-    void __thiscall FUN_00754c60();
-    void* __thiscall FUN_00754c30(unsigned int);
+    void __thiscall CompanionWheelMenu_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _Deallocate(void*);
-// Calls FUN_00754c60, then frees this with _Deallocate when flags has bit 1 set, and returns this.
+// Calls CompanionWheelMenu_Destruct, then frees this with _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x00754c30
+// src: EXE 0x00754c30
 // pdb: CompanionWheelMenu::`scalar deleting destructor' | CompanionWheelMenu.obj | retail, vtable slot, high
-void* __thiscall MyStandin754c30::FUN_00754c30(unsigned int flags)
+void* __thiscall CompanionWheelMenu_MyStandin::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_00754c60();
+    this->CompanionWheelMenu_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -137,6 +139,7 @@ void* __thiscall MyStandin754c30::FUN_00754c30(unsigned int flags)
 
 // If tile 9 is set, calls its Set with id 0xFC4, the given string and true.
 // @fnv 0x00755d90
+// src: XBOX_DEBUG_PDB 0x00755d90
 // pdb: CompanionWheelMenu::SetButtonPreviewText | CompanionWheelMenu.obj | debug, object-file gap fill, medium
 // pdb params: asText
 void CompanionWheelMenu::SetTileText(const char* acText)
@@ -145,17 +148,17 @@ void CompanionWheelMenu::SetTileText(const char* acText)
         pTiles[9]->Set(0xFC4, acText, true);
 }
 
-struct FUN_008a7760_holder
+struct Actor_holder
 {
     void __thiscall OpenDialogMenu();
 };
 // @fnv 0x00756930
-// src: XBOX_PDB 0x00756930
+// src: XBOX_DEBUG_PDB 0x00756930
 // pdb: CompanionWheelMenu::Do_Backup | CompanionWheelMenu.obj | debug, upstream name already matches, high
 void CompanionWheelMenu::Do_Backup()
 {
     if (m_pRelatedCompanion)
-        ((FUN_008a7760_holder*)m_pRelatedCompanion)->OpenDialogMenu();
+        ((Actor_holder*)m_pRelatedCompanion)->OpenDialogMenu();
     CompanionWheelMenu_Close(1);
 }
 
@@ -218,25 +221,27 @@ void CompanionWheelMenu::RunTopicResultScripts(TESTopic* aRelatedTopic)
 }
 
 
-MagicCaster* __cdecl _FUN_004b7210();
-extern CompanionWheelMenu* DAT_011d92b8;
+MagicCaster* __cdecl GetMaximumDepth();
+extern CompanionWheelMenu* g_pkMenu755_011d92b8;
 
 // @fnv 0x00754c60
+// src: XBOX_DEBUG_PDB 0x00754c60
 // pdb: CompanionWheelMenu::~CompanionWheelMenu | CompanionWheelMenu.obj | debug, upstream name already matches, high
 CompanionWheelMenu::~CompanionWheelMenu()
 {
     if (bTalkToOnClose)
     {
-        _FUN_004b7210()->SetSelectedMagicItem(1);
+        GetMaximumDepth()->SetSelectedMagicItem(1);
         UpdateCompanionInteraction();
     }
 
-    DAT_011d92b8 = 0;
+    g_pkMenu755_011d92b8 = 0;
 }
 
 void __cdecl InterfaceManager_PlayMenuSound(int);
 
 // @fnv 0x007552e0
+// src: XBOX_RETAIL_PDB 0x007552e0
 // pdb: CompanionWheelMenu::DoClick | CompanionWheelMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
 void CompanionWheelMenu::HandleSelection(int aiID, Tile* apTarget)
@@ -301,8 +306,8 @@ void CompanionWheelMenu::HandleSelection(int aiID, Tile* apTarget)
     }
 }
 
-extern char str_01071f24[];
-extern char str_01071f40[];
+extern char str_FollowersTacticsCombatMelee[];
+extern char str_FollowersTacticsCombatRanged[];
 
 // @fnv 0x007562b0
 // src: XBOX_RETAIL_PDB 0x007562b0
@@ -318,7 +323,7 @@ void CompanionWheelMenu::Do_ToggleRangedMelee()
 
         if (m_bRangedCombat)
         {
-            TESTopic* pRelatedTopic = dynamic_cast<TESTopic*>(TESForm::LookupFormByEditorID(str_01071f40));
+            TESTopic* pRelatedTopic = dynamic_cast<TESTopic*>(TESForm::LookupFormByEditorID(str_FollowersTacticsCombatRanged));
 
             PlayTopicResponse(pRelatedTopic);
             RunTopicResultScripts(pRelatedTopic);
@@ -326,7 +331,7 @@ void CompanionWheelMenu::Do_ToggleRangedMelee()
         }
         else
         {
-            TESTopic* pRelatedTopic = dynamic_cast<TESTopic*>(TESForm::LookupFormByEditorID(str_01071f24));
+            TESTopic* pRelatedTopic = dynamic_cast<TESTopic*>(TESForm::LookupFormByEditorID(str_FollowersTacticsCombatMelee));
 
             PlayTopicResponse(pRelatedTopic);
             RunTopicResultScripts(pRelatedTopic);
@@ -336,26 +341,27 @@ void CompanionWheelMenu::Do_ToggleRangedMelee()
         if (bSuccess)
         {
             if (pTiles[7])
-                pTiles[7]->Set(0x100f, DAT_011d92b8->m_bRangedCombat);
+                pTiles[7]->Set(0x100f, g_pkMenu755_011d92b8->m_bRangedCombat);
         }
     }
 }
 
 unsigned int __cdecl gm_GetTickCount(void);
 float __cdecl NiATan(float fValue);
-int __cdecl _FUN_00ec7d40(int value);
+int __cdecl ConvertFloatToInt(int value);
 
 extern char $SG3295[];
-extern double _DAT_01012060;
-extern double DAT_01071e20;
-extern float DAT_01071e28;
-extern float DAT_01071e2c;
-extern double _DAT_0104eea0;
-extern short DAT_011d8a5c;
-extern short DAT_011d8a5e;
-extern short DAT_011d8a74;
+extern double _gModifierZero_01012060_2;
+extern double kDouble_3p14159;
+extern float kFloat_4p71238;
+extern float kFloat_1p57075;
+extern double kDouble_6p28318;
+extern short g_sPreviousThumbLX;
+extern short g_sPreviousThumbLY;
+extern short g_sCurrentThumbLX;
 
 // @fnv 0x00755480
+// src: XBOX_RETAIL_PDB 0x00755480
 // pdb: CompanionWheelMenu::DoIdle | CompanionWheelMenu.obj | retail, vtable slot, high
 // pdb locals: fInputVectorY, fInputAngle, bSufficientMagnitude, fInputVectorX, iy, ix, pcontrols
 void CompanionWheelMenu::UpdateDialog()
@@ -380,21 +386,21 @@ void CompanionWheelMenu::UpdateDialog()
     if (!InterfaceH_companionwheelmenu::GetSelectedTargetIndex(0x433))
         return;
 
-    _FUN_004b7210();
-    if (_FUN_004b71d0())
+    GetMaximumDepth();
+    if (InterfaceManager_Has360Controller_004b71d0())
     {
-        if (!((FUN_00755680_shell*)_FUN_004b7210())->InterfaceManager_GetMouseVisible())
+        if (!((InterfaceManager_View*)GetMaximumDepth())->InterfaceManager_GetMouseVisible())
         {
-            _FUN_004b7210();
-            if (_FUN_004b71d0())
+            GetMaximumDepth();
+            if (InterfaceManager_Has360Controller_004b71d0())
             {
-                if (!((FUN_00755680_shell*)_FUN_004b7210())->InterfaceManager_GetMouseVisible())
+                if (!((InterfaceManager_View*)GetMaximumDepth())->InterfaceManager_GetMouseVisible())
                 {
-                    if (_FUN_00ec7d40(DAT_011d8a5e) > 0x1EA9 || _FUN_00ec7d40(DAT_011d8a74) > 0x1EA9)
+                    if (ConvertFloatToInt(g_sPreviousThumbLY) > 0x1EA9 || ConvertFloatToInt(g_sCurrentThumbLX) > 0x1EA9)
                     {
                         bSufficientMagnitude = true;
-                        fInputVectorX = DAT_011d8a5c;
-                        fInputVectorY = DAT_011d8a5e;
+                        fInputVectorX = g_sPreviousThumbLX;
+                        fInputVectorY = g_sPreviousThumbLY;
                     }
                 }
             }
@@ -411,18 +417,18 @@ void CompanionWheelMenu::UpdateDialog()
         }
         else if (fInputVectorX > 0.0f)
         {
-            fInputAngle = DAT_01071e2c;
+            fInputAngle = kFloat_1p57075;
         }
         else
         {
-            fInputAngle = DAT_01071e28;
+            fInputAngle = kFloat_4p71238;
         }
 
         if (fInputVectorY > 0.0f)
-            fInputAngle = fInputAngle + DAT_01071e20;
+            fInputAngle = fInputAngle + kDouble_3p14159;
 
         if (fInputVectorX < 0.0f && fInputVectorY < 0.0f)
-            fInputAngle = fInputAngle + _DAT_0104eea0;
+            fInputAngle = fInputAngle + kDouble_6p28318;
 
         SetButtonAsHighlighted(fInputAngle);
     }
@@ -450,27 +456,27 @@ bool __cdecl DestroyCompanionWheelMenu(int value)
     return false;
 }
 
-namespace fnv_00754de0 {
-extern const char DAT_01071dfc[];
-extern const char DAT_01071de0[];
-extern const char DAT_01071dd0[];
-extern const char DAT_01071dbc[];
-extern const char DAT_01011584[];
+namespace fnv_Create {
+extern const char str_DataMenusCompanionWheelMenuXml[];
+extern const char str_FollowerSwitchAggressive[];
+extern const char str_IsFollowingLong[];
+extern const char str_CombatStyleRanged[];
+extern const char g_emptyTopicInfoPrompt_01011584[];
 struct ResourceProvider
 {
     Tile* CombatController_GetCombatState();
 };
-extern Setting DAT_011d3534, DAT_011d33fc, DAT_011d3ec8, DAT_011d27d8;
+extern Setting sCWheelTitle, sExit, sSelect, sNavigate;
 extern CompanionWheelMenu* companionMenu;
 // 0x007b78a0 validates the loaded menu; shared CompanionWheelMenu has no declaration.
 bool __fastcall ValidateLoadedMenu(CompanionWheelMenu*);
 CompanionWheelMenu* Tile_GetMenuByClass(int);
 BSAudio* BSAudio_QInstance();
-float __stdcall FUN_00a01530(bool);
+float __stdcall GetInterfaceScale_00a01530(bool);
 void Warning_005b5e40(const char*, ...);
-extern const char DAT_01071d58[];
-extern const char DAT_01025cc4[];
-extern const char DAT_01071db4[];
+extern const char str_MENUSCompanionWheelMenuCreation[];
+extern const char str_UIPopUpMessageGeneral[];
+extern const char str_Waiting[];
 // @fnv 0x00754de0
 // src: XBOX_RETAIL_PDB 0x00754de0
 // pdb: CompanionWheelMenu::Create | CompanionWheelMenu.obj | retail, unique string literal, high
@@ -482,17 +488,17 @@ Tile* CompanionWheelMenu_Create(Actor* apRelatedCompanion)
     CompanionWheelMenu* p = Tile_GetMenuByClass(return_1075());
     if (p)
         delete p;
-    Tile* h = a->CombatController_GetCombatState()->ReadFile(DAT_01071dfc);
+    Tile* h = a->CombatController_GetCombatState()->ReadFile(str_DataMenusCompanionWheelMenuXml);
     companionMenu = (CompanionWheelMenu*)h->GetMenu();
     if (companionMenu && companionMenu->GetClass() == return_1075())
     {
         companionMenu->m_pRelatedCompanion = apRelatedCompanion;
         if (companionMenu->m_pRelatedCompanion)
         {
-            companionMenu->m_bAggressiveStance = companionMenu->m_pRelatedCompanion->ComputeFromNode(DAT_01071de0) == 1.0;
-            companionMenu->m_bFollowingLong = companionMenu->m_pRelatedCompanion->ComputeFromNode(DAT_01071dd0) == 1.0;
-            companionMenu->m_bRangedCombat = companionMenu->m_pRelatedCompanion->ComputeFromNode(DAT_01071dbc) == 1.0;
-            companionMenu->m_bFollowing = companionMenu->m_pRelatedCompanion->ComputeFromNode(DAT_01071db4) == 0.0;
+            companionMenu->m_bAggressiveStance = companionMenu->m_pRelatedCompanion->ComputeFromNode(str_FollowerSwitchAggressive) == 1.0;
+            companionMenu->m_bFollowingLong = companionMenu->m_pRelatedCompanion->ComputeFromNode(str_IsFollowingLong) == 1.0;
+            companionMenu->m_bRangedCombat = companionMenu->m_pRelatedCompanion->ComputeFromNode(str_CombatStyleRanged) == 1.0;
+            companionMenu->m_bFollowing = companionMenu->m_pRelatedCompanion->ComputeFromNode(str_Waiting) == 0.0;
         }
         if (companionMenu->pTiles[0])
             companionMenu->pTiles[0]->Set(0x100f, (int)companionMenu->m_bAggressiveStance);
@@ -503,38 +509,39 @@ Tile* CompanionWheelMenu_Create(Actor* apRelatedCompanion)
         if (companionMenu->pTiles[7])
             companionMenu->pTiles[7]->Set(0x100f, (int)companionMenu->m_bRangedCombat);
         if (companionMenu->pTiles[12])
-            companionMenu->pTiles[12]->Set(0xfc4, DAT_01011584, true);
+            companionMenu->pTiles[12]->Set(0xfc4, g_emptyTopicInfoPrompt_01011584, true);
         if (companionMenu->pTiles[8])
-            companionMenu->pTiles[8]->Set(0xfc4, DAT_011d3534.FUN_00403df0(), true);
+            companionMenu->pTiles[8]->Set(0xfc4, sCWheelTitle.String_00403df0(), true);
         if (companionMenu->pTiles[13])
-            companionMenu->pTiles[13]->Set(0xfc4, DAT_011d33fc.FUN_00403df0(), true);
+            companionMenu->pTiles[13]->Set(0xfc4, sExit.String_00403df0(), true);
         if (companionMenu->pTiles[14])
-            companionMenu->pTiles[14]->Set(0xfc4, DAT_011d3ec8.FUN_00403df0(), true);
+            companionMenu->pTiles[14]->Set(0xfc4, sSelect.String_00403df0(), true);
         if (companionMenu->pTiles[15])
-            companionMenu->pTiles[15]->Set(0xfc4, DAT_011d27d8.FUN_00403df0(), true);
-        companionMenu->FUN_00a1dc70((TileMenu*)h, false);
+            companionMenu->pTiles[15]->Set(0xfc4, sNavigate.String_00403df0(), true);
+        companionMenu->Menu_SetMenuTile((TileMenu*)h, false);
         if (!ValidateLoadedMenu(companionMenu))
         {
-            Warning_005b5e40(DAT_01071d58);
+            Warning_005b5e40(str_MENUSCompanionWheelMenuCreation);
             return 0;
         }
-        BSAudio_QInstance()->GetSoundHandleByEditorID(DAT_01025cc4, 0x121).Play(false);
-        if (h->FUN_00a011b0(0xfa7) == 6006.0 || h->FUN_00a011b0(0xfa7) == 102.0)
-            h->Tile_Set(0xfad, FUN_00a01530(true));
-        companionMenu->FUN_00a1dc20(false);
+        BSAudio_QInstance()->GetSoundHandleByEditorID(str_UIPopUpMessageGeneral, 0x121).Play(false);
+        if (h->GetFloat_00a011b0(0xfa7) == 6006.0 || h->GetFloat_00a011b0(0xfa7) == 102.0)
+            h->Tile_Set(0xfad, GetInterfaceScale_00a01530(true));
+        companionMenu->Menu_PrepForVisibility(false);
         return h;
     }
-    else if (companionMenu && companionMenu->FUN_00726070())
+    else if (companionMenu && companionMenu->BSstrcat_00726070())
         delete companionMenu;
     return 0;
 }
-}  // namespace fnv_00754de0
+}  // namespace fnv_Create
 
 extern "C" bool __cdecl Interface_IsTopMenuID(int);
 
 // If menu 0x433 is active, dispatches HandleSelection for input 9 (the selected tile, else tile 11) or 10 (tile 11)
 // and returns whether it dispatched.
 // @fnv 0x007556b0
+// src: XBOX_RETAIL_PDB 0x007556b0
 // pdb: CompanionWheelMenu::DoGamepad | CompanionWheelMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: bhandled
@@ -577,7 +584,7 @@ struct WheelHost
 bool __cdecl Interface_IsTopMenuID(int);
 
 // @fnv 0x00755760
-// src: XBOX_PDB 0x00755760
+// src: XBOX_RETAIL_PDB 0x00755760
 // pdb: CompanionWheelMenu::DoEnter | CompanionWheelMenu.obj | retail, upstream name already matches, high
 // pdb params: aiID, apTarget
 void __thiscall WheelHost::CompanionWheelMenu_DoEnter(int aiID, int apTarget)
@@ -613,7 +620,7 @@ void __thiscall WheelHost::CompanionWheelMenu_DoEnter(int aiID, int apTarget)
 struct InteractionActor;
 struct PackageNode
 {
-    PackageNode* FUN_00726070();
+    PackageNode* BSstrcat_00726070();
 };
 struct ActorLevelInfo
 {
@@ -640,7 +647,7 @@ struct ActorExtraData
 };
 struct ActorLock
 {
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
 struct InteractionActor
 {
@@ -1068,17 +1075,17 @@ struct InteractionActor
     unsigned int unk80;
     unsigned int unk84;
     ActorExtraData extras;
-    InteractionActor* FUN_008d8520();
+    InteractionActor* BSShaderNoLightingProperty_GetBaseTexture();
     bool Actor_IsInCombat();
-    bool FUN_00566950();
+    bool IsPlayerTeammate();
     bool Actor_IsReanimated();
     bool GetEssential();
-    TESPackage* FUN_009344a0();
-    bool FUN_004997b0();
-    bool GetGhost_008ace90();
+    TESPackage* MobileObject_GetCurrentPackage();
+    bool Actor_IsSneaking();
+    bool Actor_GetGhost();
     void StartDialog(DialogueManager*, int, int);
     void Actor_RequestRotate(ActorPosition);
-    bool FUN_008b3bb0();
+    bool Actor_IsPathingComplete();
     bool Actor_IsRotating();
     void Actor_StopAttack();
     void Actor_ForceIdleAnimation();
@@ -1093,13 +1100,13 @@ extern DialogueDisplay dialogueDisplay;
 void Interface_QueueMenuCreate(int, InteractionActor*, unsigned int, int, int, int);
 struct InputState
 {
-    void FUN_00ad8780();
+    void SetAudioState_00ad8780();
 };
 InputState* __stdcall BSAudio_QInstance(int);
 int Interface_GetMenuModeType();
 struct MessageSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
 extern MessageSetting lockedMessage;
 int sprintf(char*, const char*, ...);
@@ -1146,18 +1153,18 @@ void InteractionMenu::UpdateCompanionInteraction()
     InteractionActor* aTarget = companion;
     if (!aTarget || aTarget->IsDead())
         return;
-    InteractionActor* actor2 = aTarget->FUN_008d8520();
+    InteractionActor* actor2 = aTarget->BSShaderNoLightingProperty_GetBaseTexture();
     if (!actor2)
         return;
     if (actor2 && actor2->IsRestricted() && !aTarget->IsUnavailable(0))
         return;
     if (actor2 && actor2->IsBusy())
         return;
-    TESPackage* playerPackage8 = player2->FUN_008d8520()->GetAssignedPackage();
+    TESPackage* playerPackage8 = player2->BSShaderNoLightingProperty_GetBaseTexture()->GetAssignedPackage();
     TESPackage* targetPackageB = actor2->GetAssignedPackage();
     if (player2)
     {
-        if (aTarget->Actor_IsInCombat() && player2 == interactionPlayer && aTarget->FUN_00566950())
+        if (aTarget->Actor_IsInCombat() && player2 == interactionPlayer && aTarget->IsPlayerTeammate())
         {
             dialogueDisplay.QuitVATSPlayback(0, 0);
             Interface_QueueMenuCreate(4, aTarget, 0, 0, 1, 0);
@@ -1166,7 +1173,7 @@ void InteractionMenu::UpdateCompanionInteraction()
         if (aTarget && (!aTarget->Actor_IsInCombat() || aTarget->CanInteract()) &&
             (player2 != interactionPlayer || !aTarget->GetState() || aTarget->GetState() == 9 ||
              aTarget->GetState() == 4 ||
-             (aTarget->FUN_008d8520()->GetLevelInfo() && aTarget->FUN_008d8520()->GetLevelInfo()->level > 19)))
+             (aTarget->BSShaderNoLightingProperty_GetBaseTexture()->GetLevelInfo() && aTarget->BSShaderNoLightingProperty_GetBaseTexture()->GetLevelInfo()->level > 19)))
         {
             if (aTarget->Actor_IsReanimated())
                 return;
@@ -1178,33 +1185,33 @@ void InteractionMenu::UpdateCompanionInteraction()
                 }
                 else if (player2 == interactionPlayer ||
                          (aTarget == interactionPlayer &&
-                          (player2->FUN_009344a0()->FUN_00678610() || !player2->FUN_009344a0()->FUN_0041ca90() ||
-                           player2->FUN_009344a0()->FUN_0041ca90() == 9)))
+                          (player2->MobileObject_GetCurrentPackage()->IsInterruptPackage() || !player2->MobileObject_GetCurrentPackage()->GetPackType_Class() ||
+                           player2->MobileObject_GetCurrentPackage()->GetPackType_Class() == 9)))
                 {
                     if (player2 == interactionPlayer &&
-                        (aTarget->CanInteract() || (interactionPlayer->FUN_004997b0() && !aTarget->FUN_00566950())) &&
-                        !aTarget->GetGhost_008ace90())
+                        (aTarget->CanInteract() || (interactionPlayer->Actor_IsSneaking() && !aTarget->IsPlayerTeammate())) &&
+                        !aTarget->Actor_GetGhost())
                     {
                     }
                     else
                     {
                         DialogueManager* manager = 0;
-                        if (player2 == interactionPlayer || player2->FUN_008d8520()->CanDialogue())
+                        if (player2 == interactionPlayer || player2->BSShaderNoLightingProperty_GetBaseTexture()->CanDialogue())
                             manager = GetTopicSubTypeName(0, 0);
                         DialogueItem* item3 = 0;
                         if (manager)
                         {
                             if (player2 == interactionPlayer)
                                 item3 = manager->TESTopic_CreateDialogueItem(aTarget, interactionPlayer, 0, 0, 0);
-                            else if (player2->FUN_008d8520()->CanDialogue())
+                            else if (player2->BSShaderNoLightingProperty_GetBaseTexture()->CanDialogue())
                                 item3 = manager->TESTopic_CreateDialogueItem(player2, interactionPlayer, 0, 0, 0);
                         }
-                        if (item3 && item3->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->TESTopic_IsRemappedRumors() && item3->FUN_0083c7b0() &&
-                            !item3->NextResponse_0083c7e0())
+                        if (item3 && item3->GetFormID_0084e3a0_2()->TESTopic_IsRemappedRumors() && item3->FirstResponse() &&
+                            !item3->DialogueItem_NextResponse())
                         {
                             if (aTarget->GetState() == 9)
                             {
-                                aTarget->FUN_008d8520()->SetDialogue(true);
+                                aTarget->BSShaderNoLightingProperty_GetBaseTexture()->SetDialogue(true);
                                 aTarget->ResetDialogue();
                                 return;
                             }
@@ -1218,33 +1225,33 @@ void InteractionMenu::UpdateCompanionInteraction()
                         }
                         else
                         {
-                            if (aTarget->FUN_008d8520()->GetLevelInfo() &&
-                                aTarget->FUN_008d8520()->GetLevelInfo()->level > 19)
-                                aTarget->FUN_008d8520()->SetFlags(512);
+                            if (aTarget->BSShaderNoLightingProperty_GetBaseTexture()->GetLevelInfo() &&
+                                aTarget->BSShaderNoLightingProperty_GetBaseTexture()->GetLevelInfo()->level > 19)
+                                aTarget->BSShaderNoLightingProperty_GetBaseTexture()->SetFlags(512);
                             if (!aTarget->GetState())
                                 aTarget->Actor_RequestRotate(*player2->GetPosition(0));
                             unsigned int topic = 0;
                             InteractionActor* participant = 0;
                             if (player2 == interactionPlayer)
                             {
-                                if (!aTarget->FUN_008b3bb0() && !aTarget->Actor_IsRotating())
-                                    aTarget->FUN_008d8520()->Prepare(aTarget);
+                                if (!aTarget->Actor_IsPathingComplete() && !aTarget->Actor_IsRotating())
+                                    aTarget->BSShaderNoLightingProperty_GetBaseTexture()->Prepare(aTarget);
                                 player2->Actor_StopAttack();
                                 aTarget->Actor_StopAttack();
-                                DialoguePackage* package = dynamic_cast<DialoguePackage*>(player2->FUN_009344a0());
+                                DialoguePackage* package = dynamic_cast<DialoguePackage*>(player2->MobileObject_GetCurrentPackage());
                                 if (package)
                                     topic = package->topic;
                                 participant = companion;
                                 if (aTarget->GetRelated() == interactionPlayer && targetPackageB &&
-                                    !targetPackageB->FUN_0041ca90())
+                                    !targetPackageB->GetPackType_Class())
                                 {
                                     if (targetPackageB->TESPackage_GetPackageSchedule() &&
-                                        !((PackageNode*)targetPackageB->TESPackage_GetPackageSchedule())->FUN_00726070())
+                                        !((PackageNode*)targetPackageB->TESPackage_GetPackageSchedule())->BSstrcat_00726070())
                                         actor2->SetPackage(player2, 2);
                                     else
                                         actor2->SetPackage(aTarget, 1);
                                 }
-                                BSAudio_QInstance(4)->FUN_00ad8780();
+                                BSAudio_QInstance(4)->SetAudioState_00ad8780();
                                 aTarget->extras.InterruptCast();
                                 if (aTarget->GetState() != 9)
                                 {
@@ -1256,37 +1263,37 @@ void InteractionMenu::UpdateCompanionInteraction()
                                 }
                                 else
                                 {
-                                    aTarget->FUN_008d8520()->SetDialogue(true);
+                                    aTarget->BSShaderNoLightingProperty_GetBaseTexture()->SetDialogue(true);
                                     aTarget->ResetDialogue();
                                 }
                             }
                             else if (Interface_GetMenuModeType() != 1009)
                             {
-                                if (!interactionPlayer->FUN_008d8520()->AllowTarget(player2))
+                                if (!interactionPlayer->BSShaderNoLightingProperty_GetBaseTexture()->AllowTarget(player2))
                                     return;
-                                BSAudio_QInstance(4)->FUN_00ad8780();
+                                BSAudio_QInstance(4)->SetAudioState_00ad8780();
                                 player2->Actor_StopAttack();
                                 aTarget->Actor_StopAttack();
                                 participant = player2;
                                 if (!player2->Actor_IsInCombat())
                                 {
-                                    DialoguePackage* package = dynamic_cast<DialoguePackage*>(player2->FUN_009344a0());
+                                    DialoguePackage* package = dynamic_cast<DialoguePackage*>(player2->MobileObject_GetCurrentPackage());
                                     if (package)
                                         topic = package->topic;
                                 }
-                                if (playerPackage8->TESPackage_GetPackageSchedule() && !((PackageNode*)playerPackage8->TESPackage_GetPackageSchedule())->FUN_00726070())
-                                    player2->FUN_008d8520()->SetPackage(player2, 2);
+                                if (playerPackage8->TESPackage_GetPackageSchedule() && !((PackageNode*)playerPackage8->TESPackage_GetPackageSchedule())->BSstrcat_00726070())
+                                    player2->BSShaderNoLightingProperty_GetBaseTexture()->SetPackage(player2, 2);
                                 else
-                                    player2->FUN_008d8520()->SetPackage(player2, 1);
+                                    player2->BSShaderNoLightingProperty_GetBaseTexture()->SetPackage(player2, 1);
                                 aTarget->extras.InterruptCast();
                                 if (aTarget == interactionPlayer)
                                     aTarget->Actor_ForceIdleAnimation();
                                 else
-                                    aTarget->FUN_008d8520()->SetFlags(1024);
+                                    aTarget->BSShaderNoLightingProperty_GetBaseTexture()->SetFlags(1024);
                                 if (player2 == interactionPlayer)
                                     player2->Actor_ForceIdleAnimation();
                                 else
-                                    player2->FUN_008d8520()->SetFlags(1024);
+                                    player2->BSShaderNoLightingProperty_GetBaseTexture()->SetFlags(1024);
                                 dialogueDisplay.QuitVATSPlayback(0, 0);
                                 InteractionActor* speaker = player2;
                                 if (speaker == interactionPlayer)
@@ -1299,10 +1306,10 @@ void InteractionMenu::UpdateCompanionInteraction()
                 }
             }
         }
-        else if (aTarget && aTarget->GetLock() && player2 == interactionPlayer && aTarget->GetLock()->FUN_0047c850())
+        else if (aTarget && aTarget->GetLock() && player2 == interactionPlayer && aTarget->GetLock()->GetCanBeAllRaces())
         {
             char message[200];
-            sprintf(message, "%s %s", aTarget->TESObjectREFR_GetFullName(), lockedMessage.FUN_00403df0());
+            sprintf(message, "%s %s", aTarget->TESObjectREFR_GetFullName(), lockedMessage.String_00403df0());
             DispatchMessageToSink(message, 0, 0, 0, messageDuration, 0);
         }
     }
@@ -1593,56 +1600,56 @@ void CompanionWheelStandin::PlayTopicResponse(TESTopic* topic)
     }
 }
 
-struct CStringArg_757690
+struct ImageSpaceManager_CStringArg
 {
     unsigned data;
     unsigned length;
-    ~CStringArg_757690();
+    ~ImageSpaceManager_CStringArg();
     unsigned __thiscall BSStringT_char_Length();
     int __thiscall Modelloader_GetReferencedThis();
     int __thiscall Modelloader_GetReferencedThis(int);
 };
-struct CInterface_757690
+struct SetItemTextAndValue_CInterface
 {
-    unsigned char* __thiscall FUN_00408d60();
+    unsigned char* __thiscall Bool_00408d60();
 };
-struct CRandom_757690
+struct SetItemTextAndValue_CRandom
 {
-    float* __thiscall Setting_Float_00403e20();
+    float* __thiscall Float_00403e20();
 };
-extern CInterface_757690 DAT_011d8928;
-extern CRandom_757690 DAT_011d2178;
-extern double DAT_01012060;
-extern double DAT_01017b70;
-unsigned __cdecl FUN_00ec6130(int);
+extern SetItemTextAndValue_CInterface bGeneralSubtitles;
+extern SetItemTextAndValue_CRandom fNoticeTextTimePerCharacter;
+extern double _gModifierZero_01012060;
+extern double kDouble_1000;
+unsigned __cdecl _strlen_00ec6130(int);
 unsigned __cdecl Cmd_GetSessionTime_Execute();
 // The CompanionWheelMenu's text-and-timeout setter.
-struct CWheelMenu_757690
+struct SetItemTextAndValue_CWheelMenu
 {
-    void __thiscall SetItemTextAndValue(CStringArg_757690 text, BSSoundHandle value);
+    void __thiscall SetItemTextAndValue(ImageSpaceManager_CStringArg text, BSSoundHandle value);
 };
 // @fnv 0x00757690
 // pdb: ComputersMenu::Redisplay | ComputersMenu.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CompanionWheelMenu::DisplayCompanionWheelSubtitle
 // pdb params: apTile, apMenuItem
 // pdb locals: idefault, strtmp, bgo
-void __thiscall CWheelMenu_757690::SetItemTextAndValue(CStringArg_757690 text, BSSoundHandle value)
+void __thiscall SetItemTextAndValue_CWheelMenu::SetItemTextAndValue(ImageSpaceManager_CStringArg text, BSSoundHandle value)
 {
     float shift = 0.0f;
     if (text.BSStringT_char_Length() > 0)
     {
-        if (*DAT_011d8928.FUN_00408d60() || (reinterpret_cast<CompanionWheelMenu*>(this)->m_pRelatedCompanion != 0 &&
-                                             reinterpret_cast<CompanionWheelMenu*>(this)->m_pRelatedCompanion->BSSoundHandle_BSSoundHandle_008c1bc0()))
+        if (*bGeneralSubtitles.Bool_00408d60() || (reinterpret_cast<CompanionWheelMenu*>(this)->m_pRelatedCompanion != 0 &&
+                                             reinterpret_cast<CompanionWheelMenu*>(this)->m_pRelatedCompanion->Check_008c1bc0()))
         {
             if (reinterpret_cast<CompanionWheelMenu*>(this)->pTiles[12])
             {
                 reinterpret_cast<CompanionWheelMenu*>(this)->pTiles[12]->Set(0xfc4, (const char*)text.Modelloader_GetReferencedThis(1));
             }
             shift = (float)value.GetDuration();
-            if (shift == DAT_01012060)
+            if (shift == _gModifierZero_01012060)
             {
                 shift =
-                    (float)((double)FUN_00ec6130(text.Modelloader_GetReferencedThis()) * (*DAT_011d2178.Setting_Float_00403e20()) * DAT_01017b70);
+                    (float)((double)_strlen_00ec6130(text.Modelloader_GetReferencedThis()) * (*fNoticeTextTimePerCharacter.Float_00403e20()) * kDouble_1000);
             }
             reinterpret_cast<CompanionWheelMenu*>(this)->m_nTimeToClearSubtitle = (unsigned)((double)Cmd_GetSessionTime_Execute() + shift);
         }
@@ -1658,15 +1665,15 @@ struct ResultList
 {
     int head, tail, count;
     ~ResultList();
-    void FUN_00ad8e60(void (*)(unsigned int), unsigned int);
+    void SetCompletionCallback(void (*)(unsigned int), unsigned int);
 };
 void TESObjectREFR_SayToCallBack(unsigned int);
 struct Sequence
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    void FUN_0083c7b0();
-    int FUN_0083c820();
-    void FUN_0083c850(int);
+    unsigned int GetFormID_0084e3a0_2();
+    void FirstResponse();
+    int GetCurrentResponse();
+    void RunResult_Class(int);
     ~Sequence();
 };
 struct Idle
@@ -1935,10 +1942,10 @@ struct Reference
     virtual void v257();
     virtual ResultList PlayActor(Idle*, Actor*, bool, bool, int, int);
     void TESObjectREFR_SetSayToTopic(Idle*);
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     void TESObjectREFR_SetSayToTopicInfo(unsigned int);
-    Reference* FUN_005e3fa0();
-    void FUN_00484490();
+    Reference* GetProgressValue_005e3fa0();
+    void TESForm_SetTemporary();
     void TESObjectREFR_SetObjectReference(void*);
     void TESObjectREFR_SetLocationOnReference(void*);
 };
@@ -2358,13 +2365,13 @@ struct Process
     virtual void v411();
     virtual void v412();
     virtual int GetState(int);
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
 };
-extern Actor* DAT_011dea3c;
-extern Setting DAT_011cd378;
-extern const float DAT_01012054;
-extern const char DAT_011846d4, DAT_011841cc;
-Actor* FUN_00ec43fb(Reference*, int, const void*, const void*, int);
+extern Actor* g_thePlayer_011dea3c_2;
+extern Setting iSpeakSoundLipDistance;
+extern const float kFloat_m1_01012054;
+extern const char RTTI_Actor, _FNV_RTTI_TESObjectREFR;
+Actor* FNV_DynamicCast_00ec43fb(Reference*, int, const void*, const void*, int);
 void Script_SetActionFlag(Idle*, void*, int);
 int __fastcall GetActorKnockState(::Actor*);
 Reference* TESObjectREFR_CreateReference(int, int);
@@ -2396,83 +2403,83 @@ bool Cmd_Say_Execute(void* paramInfo, void* scriptData, Reference* source, void*
         forceFlag4 = true;
     if (_usePriority > 0)
         priorityFlag = true;
-    Actor* actor = FUN_00ec43fb(source, 0, &DAT_011841cc, &DAT_011846d4, 0);
-    int previous = *DAT_011cd378.Setting_Int();
-    DAT_011cd378.ProcessAndReturnValue_0045ce80(0x7fffffff);
+    Actor* actor = FNV_DynamicCast_00ec43fb(source, 0, &_FNV_RTTI_TESObjectREFR, &RTTI_Actor, 0);
+    int previous = *iSpeakSoundLipDistance.Setting_Int();
+    iSpeakSoundLipDistance.SetValue_0045ce80(0x7fffffff);
     if (idleVal)
     {
         if (actor)
         {
-            if (actor->FUN_008d8520() && !((Reference*)actor)->IsDead(1))
+            if (actor->BSShaderNoLightingProperty_GetBaseTexture() && !((Reference*)actor)->IsDead(1))
             {
-                actor->fSayToFailVoiceTimer = DAT_01012054;
-                ((Process*)actor->FUN_008d8520())->SetAlert(0);
-                ((Process*)actor->FUN_008d8520())->Reset();
-                if (!actor->FUN_00931850())
+                actor->fSayToFailVoiceTimer = kFloat_m1_01012054;
+                ((Process*)actor->BSShaderNoLightingProperty_GetBaseTexture())->SetAlert(0);
+                ((Process*)actor->BSShaderNoLightingProperty_GetBaseTexture())->Reset();
+                if (!actor->GetCurrentProcessLevel_00931850())
                 {
-                    int state = ((Process*)actor->FUN_008d8520())->GetState(2);
-                    ((Process*)actor->FUN_008d8520())->SetState(0);
-                    ((Process*)actor->FUN_008d8520())->RestoreState(state);
-                    ((Process*)actor->FUN_008d8520())->Update();
+                    int state = ((Process*)actor->BSShaderNoLightingProperty_GetBaseTexture())->GetState(2);
+                    ((Process*)actor->BSShaderNoLightingProperty_GetBaseTexture())->SetState(0);
+                    ((Process*)actor->BSShaderNoLightingProperty_GetBaseTexture())->RestoreState(state);
+                    ((Process*)actor->BSShaderNoLightingProperty_GetBaseTexture())->Update();
                 }
                 else if (immediateA)
                 {
                     actor->TESObjectREFR_SetSayToTopic(idleVal);
                     Sequence* chosen = idleVal->TESTopic_CreateDialogueItem((Reference*)actor, 0, 0, 0, 0);
                     if (chosen)
-                        source->TESObjectREFR_SetSayToTopicInfo(chosen->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                        source->TESObjectREFR_SetSayToTopicInfo(chosen->GetFormID_0084e3a0_2());
                     ResultList events = actor->PlayActor(idleVal, actor, immediateFlag4, priorityFlag, 0, 0);
-                    events.FUN_00ad8e60(TESObjectREFR_SayToCallBack, source->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                    events.SetCompletionCallback(TESObjectREFR_SayToCallBack, source->GetFormID_0084e3a0_2());
                     return true;
                 }
-                if (DAT_011dea3c->FUN_0094df60() || ((Process*)actor->FUN_008d8520())->FUN_0045cd60() != 0 ||
+                if (g_thePlayer_011dea3c_2->IsSleepingOrResting_0094df60() || ((Process*)actor->BSShaderNoLightingProperty_GetBaseTexture())->GetNext_0045cd60() != 0 ||
                     (actor->GetEssential() && GetActorKnockState(actor) == 6))
                 {
                     Sequence* selected = idleVal->TESTopic_CreateDialogueItem((Reference*)actor, 0, 0, 0, 1);
                     if (selected)
                     {
-                        selected->FUN_0083c7b0();
-                        int unused = selected->FUN_0083c820();
-                        selected->FUN_0083c850(0);
-                        selected->FUN_0083c850(1);
+                        selected->FirstResponse();
+                        int unused = selected->GetCurrentResponse();
+                        selected->RunResult_Class(0);
+                        selected->RunResult_Class(1);
                         Script_SetActionFlag(idleVal, actor->BSFile_GetDevice(), 0x40000);
                         delete selected;
                     }
                 }
                 else
-                    ((Process*)actor->FUN_008d8520())->Play(actor, idleVal, forceFlag4, 0, 1, 1);
+                    ((Process*)actor->BSShaderNoLightingProperty_GetBaseTexture())->Play(actor, idleVal, forceFlag4, 0, 1, 1);
             }
-            else if (actor->FUN_008d8520())
+            else if (actor->BSShaderNoLightingProperty_GetBaseTexture())
             {
                 Script_SetActionFlag(idleVal, actor->BSFile_GetDevice(), 0x40000);
-                ((Process*)actor->FUN_008d8520())->Clear(0);
+                ((Process*)actor->BSShaderNoLightingProperty_GetBaseTexture())->Clear(0);
             }
         }
         else if (source && object4)
         {
             Reference* created = TESObjectREFR_CreateReference(59, 0);
-            created->FUN_00484490();
+            created->TESForm_SetTemporary();
             created->TESObjectREFR_SetObjectReference(object4);
             created->TESObjectREFR_SetLocationOnReference(source->GetParent());
             source->TESObjectREFR_SetSayToTopic(idleVal);
             Sequence* chosen2 = idleVal->TESTopic_CreateDialogueItem(created, 0, 0, 0, 0);
             if (chosen2)
-                source->TESObjectREFR_SetSayToTopicInfo(chosen2->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                source->TESObjectREFR_SetSayToTopicInfo(chosen2->GetFormID_0084e3a0_2());
             ResultList events7 = created->Play(idleVal, created, immediateFlag4, priorityFlag, 0, 0, forceFlag4);
-            events7.FUN_00ad8e60(TESObjectREFR_SayToCallBack, source->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            events7.SetCompletionCallback(TESObjectREFR_SayToCallBack, source->GetFormID_0084e3a0_2());
             delete created;
         }
-        else if (source->GetNode() || (source->IsSpecial() && source->FUN_005e3fa0()->GetNode()))
+        else if (source->GetNode() || (source->IsSpecial() && source->GetProgressValue_005e3fa0()->GetNode()))
         {
             source->TESObjectREFR_SetSayToTopic(idleVal);
             Sequence* chosen3 = idleVal->TESTopic_CreateDialogueItem(source, 0, 0, 0, 0);
             if (chosen3)
-                source->TESObjectREFR_SetSayToTopicInfo(chosen3->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                source->TESObjectREFR_SetSayToTopicInfo(chosen3->GetFormID_0084e3a0_2());
             ResultList events3 = source->Play(idleVal, 0, immediateFlag4, priorityFlag, 0, 0, forceFlag4);
-            events3.FUN_00ad8e60(TESObjectREFR_SayToCallBack, source->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            events3.SetCompletionCallback(TESObjectREFR_SayToCallBack, source->GetFormID_0084e3a0_2());
         }
     }
-    DAT_011cd378.ProcessAndReturnValue_0045ce80(previous);
+    iSpeakSoundLipDistance.SetValue_0045ce80(previous);
     return true;
 }
 }
@@ -2605,7 +2612,7 @@ void Wheel256::CompanionWheelMenu_Do_ToggleAggressivePassive()
         PlayTopicResponse(pPassiveTopic);
         RunTopicResultScripts(pPassiveTopic);
     }
-    reinterpret_cast<MenuGlobal256*>(DAT_011d92b8)->script->Actor_SetLocalVariableOnActor("FollowerSwitchAggressive", aggressive ? 1.0f : 0.0f);
+    reinterpret_cast<MenuGlobal256*>(g_pkMenu755_011d92b8)->script->Actor_SetLocalVariableOnActor("FollowerSwitchAggressive", aggressive ? 1.0f : 0.0f);
     if (tile)
         tile->Set(0x100f, aggressive);
 }
@@ -2616,13 +2623,13 @@ struct HealingExtra
 };
 struct HealingExtraList
 {
-    HealingExtra*& FUN_006815c0();
+    HealingExtra*& GetItem_Class_006815c0();
 };
 struct HealingInventoryEntry
 {
     HealingExtraList* Modelloader_GetReferencedThis();
-    TESBoundObject* FUN_0044ddc0();
-    void* FUN_004459e0(unsigned int);
+    TESBoundObject* GetFlags_0044ddc0_2();
+    void* ItemChange_View(unsigned int);
 };
 struct HealingActorBase
 {
@@ -2770,18 +2777,18 @@ struct HealingActorValues
 struct HealingActor : HealingActorBase, HealingActorValues
 {
     float GetHealthPercentage();
-    HealingInventoryEntry* TESObjectREFR_GetInventoryItem_00576260(void*, int);
+    HealingInventoryEntry* TESObjectREFR_GetInventoryItem(void*, int);
     void EquipItemWithCaster(void*, HealingExtra*, int);
-    void FUN_008c3c40(int, int);
+    void Actor_UpdateMagic(int, int);
     void Actor_RestoreActorValue(int, float);
 };
-extern HealingActor* DAT_011dea3c;
-extern char DAT_01183108, DAT_01183028, DAT_011830cc;
-extern double DAT_01012060, DAT_01012070;
-extern float DAT_01013974;
-TESForm* FUN_0058db10(int);
-void* FUN_00ec43fb(void*, int, void*, void*, int);
-float FUN_00646800(HealingActorValues*, int, int);
+extern HealingActor* g_thePlayer_011dea3c_2;
+extern char RTTI_TESBoundObject, FNV_RTTI_TESForm, RTTI_AlchemyItem;
+extern double _gModifierZero_01012060, g_maxLen_01012070;
+extern float kFloat_1000_01013974;
+TESForm* GetDefaultObject(int);
+void* FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
+float GetBodyPartCondition(HealingActorValues*, int, int);
 void* FollowerBarks_GetBarkTopicByType(int);
 struct CompanionHealingMenu
 {
@@ -2816,75 +2823,76 @@ struct CompanionHealingMenu
     void HealCompanion();
 };
 // @fnv 0x00756490
+// src: XBOX_DEBUG_PDB 0x00756490
 // pdb: CompanionWheelMenu::Do_UseStim | CompanionWheelMenu.obj | debug, call graph, medium
 // pdb locals: pStimArchetype, pStimPack, fhealthPct, pRelatedTopic
 void CompanionHealingMenu::HealCompanion()
 {
-    if (companion && DAT_011dea3c)
+    if (companion && g_thePlayer_011dea3c_2)
     {
-        TESBoundObject* item = dynamic_cast<TESBoundObject*>(FUN_0058db10(0));
+        TESBoundObject* item = dynamic_cast<TESBoundObject*>(GetDefaultObject(0));
         if (item)
         {
-            HealingInventoryEntry* entry = DAT_011dea3c->TESObjectREFR_GetInventoryItem_00576260(item, 0);
+            HealingInventoryEntry* entry = g_thePlayer_011dea3c_2->TESObjectREFR_GetInventoryItem(item, 0);
             if (entry)
             {
                 float healthX = companion->GetHealthPercentage();
                 int crippled = 0;
-                float leftArm = FUN_00646800(companion, 27, 0);
-                if (leftArm == DAT_01012060)
+                float leftArm = GetBodyPartCondition(companion, 27, 0);
+                if (leftArm == _gModifierZero_01012060)
                     ++crippled;
-                float _leftLeg = FUN_00646800(companion, 29, 0);
-                if (_leftLeg == DAT_01012060)
+                float _leftLeg = GetBodyPartCondition(companion, 29, 0);
+                if (_leftLeg == _gModifierZero_01012060)
                     ++crippled;
-                float rightLeg = FUN_00646800(companion, 30, 0);
-                if (rightLeg == DAT_01012060)
+                float rightLeg = GetBodyPartCondition(companion, 30, 0);
+                if (rightLeg == _gModifierZero_01012060)
                     ++crippled;
-                float rightArmX = FUN_00646800(companion, 28, 0);
-                if (rightArmX == DAT_01012060)
+                float rightArmX = GetBodyPartCondition(companion, 28, 0);
+                if (rightArmX == _gModifierZero_01012060)
                     ++crippled;
-                float head_3 = FUN_00646800(companion, 25, 0);
-                if (head_3 == DAT_01012060)
+                float head_3 = GetBodyPartCondition(companion, 25, 0);
+                if (head_3 == _gModifierZero_01012060)
                     ++crippled;
-                float torso = FUN_00646800(companion, 26, 0);
-                if (torso == DAT_01012060)
+                float torso = GetBodyPartCondition(companion, 26, 0);
+                if (torso == _gModifierZero_01012060)
                     ++crippled;
-                if (healthX < DAT_01012070 || crippled > 0)
+                if (healthX < g_maxLen_01012070 || crippled > 0)
                 {
-                    if (healthX < DAT_01012070)
+                    if (healthX < g_maxLen_01012070)
                         companion->EquipItemWithCaster(
-                            dynamic_cast<AlchemyItem*>(entry->FUN_0044ddc0()),
-                            entry->Modelloader_GetReferencedThis() ? entry->Modelloader_GetReferencedThis()->FUN_006815c0() : 0, 1);
-                    DAT_011dea3c->RemoveItem(entry->FUN_0044ddc0(),
-                                             entry->Modelloader_GetReferencedThis() ? entry->Modelloader_GetReferencedThis()->FUN_006815c0() : 0, 1, 0, 0,
+                            dynamic_cast<AlchemyItem*>(entry->GetFlags_0044ddc0_2()),
+                            entry->Modelloader_GetReferencedThis() ? entry->Modelloader_GetReferencedThis()->GetItem_Class_006815c0() : 0, 1);
+                    g_thePlayer_011dea3c_2->RemoveItem(entry->GetFlags_0044ddc0_2(),
+                                             entry->Modelloader_GetReferencedThis() ? entry->Modelloader_GetReferencedThis()->GetItem_Class_006815c0() : 0, 1, 0, 0,
                                              0, 0, 0, 1, 0);
-                    companion->FUN_008c3c40(0, 1);
-                    companion->Actor_RestoreActorValue(31, DAT_01013974);
-                    companion->Actor_RestoreActorValue(29, DAT_01013974);
-                    companion->Actor_RestoreActorValue(30, DAT_01013974);
-                    companion->Actor_RestoreActorValue(27, DAT_01013974);
-                    companion->Actor_RestoreActorValue(28, DAT_01013974);
-                    companion->Actor_RestoreActorValue(26, DAT_01013974);
-                    companion->Actor_RestoreActorValue(25, DAT_01013974);
+                    companion->Actor_UpdateMagic(0, 1);
+                    companion->Actor_RestoreActorValue(31, kFloat_1000_01013974);
+                    companion->Actor_RestoreActorValue(29, kFloat_1000_01013974);
+                    companion->Actor_RestoreActorValue(30, kFloat_1000_01013974);
+                    companion->Actor_RestoreActorValue(27, kFloat_1000_01013974);
+                    companion->Actor_RestoreActorValue(28, kFloat_1000_01013974);
+                    companion->Actor_RestoreActorValue(26, kFloat_1000_01013974);
+                    companion->Actor_RestoreActorValue(25, kFloat_1000_01013974);
                     void* topic = FollowerBarks_GetBarkTopicByType(13);
                     PlayTopicResponse(topic);
                 }
                 {
                     HealingInventoryEntry* deleteEntry = entry;
                     HealingInventoryEntry* deleting2 = deleteEntry;
-                    deleting2 ? deleting2->FUN_004459e0(1) : 0;
+                    deleting2 ? deleting2->ItemChange_View(1) : 0;
                 }
             }
         }
     }
 }
 
-extern const char str_01019f08[];
+extern const char ammoStringFormat[];
 // 0x00755dc0  unit_929b7ab49562.cpp  /MT /Od /Oy- /GS /EHsc /Gy
 extern "C" int sprintf_s(char* buf, size_t size, const char* fmt, ...);
 
-extern Setting DAT_011d300c;
-extern Setting DAT_011d2568;
-extern Setting DAT_011d1e60;
+extern Setting sHitPointsShort;
+extern Setting sStimpak;
+extern Setting sInventoryWeight;
 
 
 struct Cast755d
@@ -3187,8 +3195,8 @@ float __cdecl Actor_GetInventoryWeight(ActorValueOwner* owner, int value);
 
 struct InvEntry755d
 {
-    int FUN_00726070();
-    int FUN_004459e0(unsigned int flags);
+    int BSstrcat_00726070();
+    int ItemChange_View(unsigned int flags);
 };
 
 struct Wheel755d
@@ -3225,7 +3233,7 @@ struct Wheel755d
 
 // Builds a string for selected modes and writes it to the tile's 0xfc4 string field.
 // @fnv 0x00755dc0
-// src: XBOX_PDB 0x00755dc0
+// src: XBOX_RETAIL_PDB 0x00755dc0
 // pdb: CompanionWheelMenu::SetButtonContextText | CompanionWheelMenu.obj | retail, upstream name already matches, high
 // pdb params: aiID
 // pdb locals: sContextText, nNumPaks, nHealth, pStimArchetype, nMaxHealth, pStimPack, pitem, nMaxWeight, nWeight
@@ -3252,19 +3260,19 @@ void Wheel755d::CompanionWheelMenu_SetButtonContextText(int aiID)
                 b = (int)(*(ActorValueOwner*)((char*)actor + sizeof(CompanionStatsPrimaryObject))).GetCurrentActorValue((ActorValue::Index)0x10);
                 rlBTmp = (*(ActorValueOwner*)((char*)actor + sizeof(CompanionStatsPrimaryObject))).GetBaseActorValue((ActorValue::Index)0x10);
                 rlV = 0;
-                rlObj = dynamic_cast<TESBoundObject*>(FUN_0058db10(0));
+                rlObj = dynamic_cast<TESBoundObject*>(GetDefaultObject(0));
                 if (rlObj)
                 {
-                    _rlQ1 = (InvEntry755d*)DAT_011dea3c->TESObjectREFR_GetInventoryItem_00576260(rlObj, 0);
+                    _rlQ1 = (InvEntry755d*)g_thePlayer_011dea3c_2->TESObjectREFR_GetInventoryItem(rlObj, 0);
                     if (_rlQ1)
                     {
-                        rlV = _rlQ1->FUN_00726070();
+                        rlV = _rlQ1->BSstrcat_00726070();
                         rlP1 = _rlQ1;
                         rlQ2 = rlP1;
-                        rlQ2 ? rlQ2->FUN_004459e0(1) : 0;
+                        rlQ2 ? rlQ2->ItemChange_View(1) : 0;
                     }
                 }
-                sprintf_s(rltxt, 260, "%s  %d/%d\n%s  %d", DAT_011d300c.String(), b, rlBTmp, DAT_011d2568.String(),
+                sprintf_s(rltxt, 260, "%s  %d/%d\n%s  %d", sHitPointsShort.String(), b, rlBTmp, sStimpak.String(),
                           rlV);
             }
             break;
@@ -3274,7 +3282,7 @@ void Wheel755d::CompanionWheelMenu_SetButtonContextText(int aiID)
                 rlQTmp = (Cast755d*)actor->v239(6);
                 if (rlQTmp)
                 {
-                    sprintf_s(rltxt, 260, str_01019f08, rlQTmp->GetTargetFullName());
+                    sprintf_s(rltxt, 260, ammoStringFormat, rlQTmp->GetTargetFullName());
                 }
             }
             break;
@@ -3283,7 +3291,7 @@ void Wheel755d::CompanionWheelMenu_SetButtonContextText(int aiID)
             {
                 rlA5 = (int)Actor_GetInventoryWeight(actor, 0xd);
                 a2 = (int)actor->Actor_GetMaxCarryWeight();
-                sprintf_s(rltxt, 260, "%s  %d/%d", DAT_011d1e60.String(), rlA5, a2);
+                sprintf_s(rltxt, 260, "%s  %d/%d", sInventoryWeight.String(), rlA5, a2);
             }
             break;
         }
@@ -3295,19 +3303,19 @@ void Wheel755d::CompanionWheelMenu_SetButtonContextText(int aiID)
 }
 
 extern "C" BSAudio* __cdecl BSAudio_QInstance();
-extern MessageSetting DAT_011d33fc;
-extern MessageSetting DAT_011d4288;
-extern MessageSetting DAT_011d2d90;
-extern MessageSetting DAT_011d4540;
-extern MessageSetting DAT_011d288c;
-extern MessageSetting DAT_011d40cc;
-extern MessageSetting DAT_011d4fa8;
-extern MessageSetting DAT_011d2268;
-extern MessageSetting DAT_011d4660;
-extern MessageSetting DAT_011d2c88;
-extern MessageSetting DAT_011d34c8;
-extern MessageSetting DAT_011d3ba4;
-extern MessageSetting DAT_011d2598;
+extern MessageSetting sExit;
+extern MessageSetting sCWheelTalkTo;
+extern MessageSetting sCWheelWaitHere;
+extern MessageSetting sCWheelFollowMe;
+extern MessageSetting sCWheelBackUp;
+extern MessageSetting sCWheelBePassive;
+extern MessageSetting sCWheelBeAggressive;
+extern MessageSetting sCWheelUseStimpak;
+extern MessageSetting sCWheelUseMelee;
+extern MessageSetting sCWheelUseRanged;
+extern MessageSetting sCWheelOpenInventory;
+extern MessageSetting sCWheelStayClose;
+extern MessageSetting sCWheelKeepDistance;
 struct WheelSelection
 {
     int unk00;
@@ -3369,49 +3377,49 @@ void WheelSelection::CompanionWheelMenu_SetButtonAsHighlighted(int aiID, bool bF
     switch (aiID)
     {
     case 11:
-        SetTileText(DAT_011d33fc.FUN_00403df0());
+        SetTileText(sExit.String_00403df0());
         break;
     case 3:
-        SetTileText(DAT_011d4288.FUN_00403df0());
+        SetTileText(sCWheelTalkTo.String_00403df0());
         break;
     case 2:
         if (flag6f)
-            SetTileText(DAT_011d2d90.FUN_00403df0());
+            SetTileText(sCWheelWaitHere.String_00403df0());
         else
-            SetTileText(DAT_011d4540.FUN_00403df0());
+            SetTileText(sCWheelFollowMe.String_00403df0());
         if (tiles[aiID])
             tiles[aiID]->Set(0x100f, flag6f);
         break;
     case 4:
-        SetTileText(DAT_011d288c.FUN_00403df0());
+        SetTileText(sCWheelBackUp.String_00403df0());
         break;
     case 0:
         if (flag6d)
-            SetTileText(DAT_011d40cc.FUN_00403df0());
+            SetTileText(sCWheelBePassive.String_00403df0());
         else
-            SetTileText(DAT_011d4fa8.FUN_00403df0());
+            SetTileText(sCWheelBeAggressive.String_00403df0());
         if (tiles[aiID])
             tiles[aiID]->Set(0x100f, !flag6d);
         break;
     case 1:
-        SetTileText(DAT_011d2268.FUN_00403df0());
+        SetTileText(sCWheelUseStimpak.String_00403df0());
         break;
     case 7:
         if (flag6e)
-            SetTileText(DAT_011d4660.FUN_00403df0());
+            SetTileText(sCWheelUseMelee.String_00403df0());
         else
-            SetTileText(DAT_011d2c88.FUN_00403df0());
+            SetTileText(sCWheelUseRanged.String_00403df0());
         if (tiles[aiID])
             tiles[aiID]->Set(0x100f, !flag6e);
         break;
     case 6:
-        SetTileText(DAT_011d34c8.FUN_00403df0());
+        SetTileText(sCWheelOpenInventory.String_00403df0());
         break;
     case 5:
         if (flag6c)
-            SetTileText(DAT_011d3ba4.FUN_00403df0());
+            SetTileText(sCWheelStayClose.String_00403df0());
         else
-            SetTileText(DAT_011d2598.FUN_00403df0());
+            SetTileText(sCWheelKeepDistance.String_00403df0());
         if (tiles[aiID])
             tiles[aiID]->Set(0x100f, !flag6c);
         break;

@@ -4,41 +4,41 @@
 
 #include "../../include/layout_support.h"
 
-struct FUN_008e95a0_Class
+struct GetByteAtBD_Class
 {
     char GetByteAtBD();
 };
 
 // @fnv 0x008e95a0
-char FUN_008e95a0_Class::GetByteAtBD()
+char GetByteAtBD_Class::GetByteAtBD()
 {
     return *(char*)((char*)this + 0xbd);
 }
 
-struct FUN_008e95e0_Class
+struct GetByteAtOffsetC0_Class
 {
     unsigned char __thiscall GetByteAtOffsetC0();
 };
 
 // @fnv 0x008e95e0
-unsigned char __thiscall FUN_008e95e0_Class::GetByteAtOffsetC0()
+unsigned char __thiscall GetByteAtOffsetC0_Class::GetByteAtOffsetC0()
 {
     return *(unsigned char*)((char*)this + 0xc0);
 }
 
-struct FUN_008e9600_Class
+struct SetByteAtOffsetC2_Class
 {
     void SetByteAtOffsetC2(char value);
 };
 
 // @fnv 0x008e9600
-void FUN_008e9600_Class::SetByteAtOffsetC2(char value)
+void SetByteAtOffsetC2_Class::SetByteAtOffsetC2(char value)
 {
     ((char*)this)[0xc2] = value;
 }
 
 class SlotHost;
-extern float DAT_01012054;
+extern float kFloat_m1_01012054;
 class SlotHost
 {
   public:
@@ -209,17 +209,17 @@ class SlotHost
     virtual void vf290();
     virtual void vf294(SlotHost* a);
 };
-class FUN_008f3550_cls : public SlotHost
+class HighProcess : public SlotHost
 {
   public:
     bool HighProcess_ProcessSleepOneHour(SlotHost* apActor, int afTimeDelta);
 };
 // @fnv 0x008f3550
-// src: COMMUNITY 0x008f3550
+// src: XBOX_RETAIL_PDB 0x008f3550
 // pdb: HighProcess::ProcessSleepOneHour | HighProcess.obj | retail, upstream name already matches, high
 // pdb params: apActor, afTimeDelta
 // pdb locals: pPack
-bool FUN_008f3550_cls::HighProcess_ProcessSleepOneHour(SlotHost* apActor, int afTimeDelta)
+bool HighProcess::HighProcess_ProcessSleepOneHour(SlotHost* apActor, int afTimeDelta)
 {
     SlotHost* p = this->vf27c();
     if (p == 0)
@@ -227,7 +227,7 @@ bool FUN_008f3550_cls::HighProcess_ProcessSleepOneHour(SlotHost* apActor, int af
         return false;
     }
     this->vf294(apActor);
-    if (p->vf13c(apActor, 0, DAT_01012054, 0) || apActor->vf214() == 9)
+    if (p->vf13c(apActor, 0, kFloat_m1_01012054, 0) || apActor->vf214() == 9)
     {
         this->vf118(1);
         return false;
@@ -523,7 +523,7 @@ bool C8F3600Actor::HighProcess_ProcessEatOneHour(C8F3600Actor* apActor, int afTi
     return true;
 }
 
-class FUN_008e26a0_C
+class CombatController_GetCombatPosition_Class
 {
   public:
     char unk00[0xe0];
@@ -535,7 +535,7 @@ class FUN_008e26a0_C
 // Returns m_fValue clamped to a minimum of 0.0f.
 // @fnv 0x008e26a0
 // src: XBOX_PDB 0x008e26a0
-float FUN_008e26a0_C::CombatController_GetCombatPosition()
+float CombatController_GetCombatPosition_Class::CombatController_GetCombatPosition()
 {
     return m_fValue < 0.0 ? 0.0f : m_fValue;
 }

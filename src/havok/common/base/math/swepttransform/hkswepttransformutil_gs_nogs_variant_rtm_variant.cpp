@@ -22,14 +22,14 @@ inline void hkVector4::sub4(const hkVector4& v)
 // byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/common/base/math/swepttransform/hkswepttransformutil.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
 // to their real unit once identified.
 void hkSweptTransformUtil_setTimeInformation(float a, float b, int* c);
-struct S_00cf10f0_BinaryStream;
-typedef unsigned int(__cdecl* S_00cf10f0_ReadFn)(S_00cf10f0_BinaryStream* pkThis, void* pvBuffer, unsigned int uiBytes,
+struct bhkStream_BinaryStream;
+typedef unsigned int(__cdecl* LoadBinary_ReadFn)(bhkStream_BinaryStream* pkThis, void* pvBuffer, unsigned int uiBytes,
                                                  unsigned int* puiComponentSizes, unsigned int uiNumComponents);
-struct S_00cf10f0_BinaryStream
+struct bhkStream_BinaryStream
 {
     void* vtbl;
     unsigned int m_uiStreamFlags;
-    S_00cf10f0_ReadFn m_pfnRead;
+    LoadBinary_ReadFn m_pfnRead;
 
     unsigned int BinaryRead(void* pvBuffer, unsigned int uiTotalBytes, unsigned int* puiComponentSizes,
                             unsigned int uiNumComponents)
@@ -40,12 +40,12 @@ struct S_00cf10f0_BinaryStream
     }
 };
 template <class T>
-inline void S_00cf10f0_BinaryStreamLoad(S_00cf10f0_BinaryStream& kStream, T* pValue, unsigned int uiNumEls)
+inline void LoadBinary_BinaryStreamLoad(bhkStream_BinaryStream& kStream, T* pValue, unsigned int uiNumEls)
 {
     unsigned int uiComponentSize = sizeof(T);
     kStream.BinaryRead(pValue, uiNumEls * sizeof(T), &uiComponentSize, 1);
 }
-struct S_00cf10f0_Stream
+struct bhkStream_Stream
 {
     int unk00;
     int unk04;
@@ -194,9 +194,9 @@ struct S_00cf10f0_Stream
     int unk240;
     int unk244;
     int unk248;
-    S_00cf10f0_BinaryStream* unk24c;
+    bhkStream_BinaryStream* unk24c;
 };
-struct S_00cf10f0_Tls
+struct bhkStream_Tls
 {
     int unk00;
     int unk04;
@@ -373,21 +373,21 @@ struct S_00cf10f0_Tls
     int unk2b0;
     int ctx;
 };
-extern __declspec(thread) S_00cf10f0_Tls DAT_tls;
-struct S_00cf10f0_Ctx
+extern __declspec(thread) bhkStream_Tls DAT_tls;
+struct bhkStream_Ctx
 {
     int saved;
-    __forceinline S_00cf10f0_Ctx(int c)
+    __forceinline bhkStream_Ctx(int c)
     {
         saved = DAT_tls.ctx;
         DAT_tls.ctx = c;
     }
-    __forceinline ~S_00cf10f0_Ctx()
+    __forceinline ~bhkStream_Ctx()
     {
         DAT_tls.ctx = saved;
     }
 };
-struct S_00cf10f0_Heap
+struct bhkStream_Heap
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -399,29 +399,29 @@ struct S_00cf10f0_Heap
         vfn_10(p, bytes);
     }
 };
-struct S_00cf10f0_Router
+struct bhkStream_Router
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S_00cf10f0_Heap* m10;
-    __forceinline S_00cf10f0_Heap& heap()
+    bhkStream_Heap* m10;
+    __forceinline bhkStream_Heap& heap()
     {
         return *m10;
     }
 };
-S_00cf10f0_Router* hkMemoryRouter_getInstance() throw();
-struct S_00cf10f0_Arr4;
-void __cdecl hkArrayUtil__reserve(S_00cf10f0_Heap* heap, S_00cf10f0_Arr4* arr, int n, int elemSize);
-struct S_00cf10f0_Arr4
+bhkStream_Router* hkMemoryRouter_getInstance() throw();
+struct bhkStream_Arr4;
+void __cdecl hkArrayUtil__reserve(bhkStream_Heap* heap, bhkStream_Arr4* arr, int n, int elemSize);
+struct bhkStream_Arr4
 {
     int* m_data;
     int m_iElementCount;
     int m_cap;
     __forceinline void reserve(int n) throw()
     {
-        S_00cf10f0_Heap& h = hkMemoryRouter_getInstance()->heap();
+        bhkStream_Heap& h = hkMemoryRouter_getInstance()->heap();
         int cap = m_cap & 0x3fffffff;
         if (cap < n)
             hkArrayUtil__reserve(&h, this, (n < cap * 2) ? cap * 2 : n, 4);
@@ -431,7 +431,7 @@ struct S_00cf10f0_Arr4
         reserve(n);
         m_iElementCount = n;
     }
-    __forceinline void _clearAndDeallocate(S_00cf10f0_Heap& h) throw()
+    __forceinline void _clearAndDeallocate(bhkStream_Heap& h) throw()
     {
         int cap = m_cap;
         m_iElementCount = 0;
@@ -441,7 +441,7 @@ struct S_00cf10f0_Arr4
         m_cap = 0x80000000;
     }
 };
-int __cdecl LoadIntArray(S_00cf10f0_Stream* arStream, S_00cf10f0_Arr4* arArray);
+int __cdecl LoadIntArray(bhkStream_Stream* arStream, bhkStream_Arr4* arArray);
 int __cdecl hkSweptTransformUtil_warpTo(int, int, int);
 int __cdecl hkSweptTransformUtil_warpToRotation(unsigned int arg0, unsigned int arg1);
 #include <xmmintrin.h>
@@ -471,14 +471,14 @@ struct Calc
 };
 extern const __m128 g_mask;
 void ApplyDelta(__m128* a, Obj* b);
-extern double DAT_010924a8;
-extern double DAT_0101de30;
-extern double DAT_01011588;
-extern double DAT_01016ff0;
-extern float DAT_01016248;
-extern float DAT_01011d78;
-extern float DAT_01017718;
-extern __declspec(align(16)) float DAT_010ec7f0[4];
+extern double kDouble_0p125;
+extern double kDouble_0p75;
+extern double kDouble_0p5_01011588;
+extern double kDouble_1p5_01016ff0;
+extern float kFloat_0p5_01016248;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_3_01017718;
+extern __declspec(align(16)) float ones_010ec7f0[4];
 __forceinline void normalize4(__m128& q)
 {
     __m128 x2 = _mm_mul_ps(q, q);
@@ -494,7 +494,7 @@ __forceinline void normalize4(__m128& q)
     nr = _mm_andnot_ps(eq, nr);
     q = _mm_mul_ps(q, _mm_shuffle_ps(nr, nr, 0));
 }
-struct FUN_008cd6a0_Class
+struct set_Class
 {
     V4 col0;
     V4 col1;
@@ -511,10 +511,10 @@ __forceinline void interpolate(__m128& dst, __m128 a, __m128 b, float w)
 {
     __m128 wb = _mm_load_ss(&w);
     wb = _mm_shuffle_ps(wb, wb, 0);
-    __m128 other = _mm_sub_ps(_mm_load_ps(DAT_010ec7f0), wb);
+    __m128 other = _mm_sub_ps(_mm_load_ps(ones_010ec7f0), wb);
     dst = _mm_add_ps(_mm_mul_ps(other, a), _mm_mul_ps(wb, b));
 }
-void __cdecl hkSweptTransformUtil_freezeMotionState(float time, FUN_008cd6a0_Class* motionState);
+void __cdecl hkSweptTransformUtil_freezeMotionState(float time, set_Class* motionState);
 void hkSweptTransformUtil_setTimeInformation(float a, float b, int* c);
 struct __declspec(align(16)) MotionMat4
 {
@@ -588,7 +588,7 @@ struct Obj_t
 };
 void __cdecl hkSweptTransformUtil_warpTo(const __m128& first, const __m128& second, Obj_t* obj);
 
-extern double DAT_01012070;
+extern double g_maxLen_01012070;
 
 struct __declspec(align(16)) hkQuaternionL
 {
@@ -623,15 +623,15 @@ static inline __m128 SumSquares(__m128 v)
 static inline __m128 InvNorm(__m128 s)
 {
     __m128 rs = _mm_rsqrt_ss(s);
-    __m128 mask = _mm_cmpeq_ss(s, _mm_set_ss(DAT_01011d78));
+    __m128 mask = _mm_cmpeq_ss(s, _mm_set_ss(g_fZeroE36120_01011d78));
     __m128 prod = _mm_mul_ss(_mm_mul_ss(s, rs), rs);
-    __m128 three = _mm_set_ss(DAT_01017718);
-    __m128 half = _mm_set_ss(DAT_01016248);
+    __m128 three = _mm_set_ss(kFloat_3_01017718);
+    __m128 half = _mm_set_ss(kFloat_0p5_01016248);
     return _mm_andnot_ps(mask, _mm_mul_ss(_mm_mul_ss(half, rs), _mm_sub_ss(three, prod)));
 }
 
 // @fnv 0x00cf1510
-// src: XBOX_PDB 0x00cf1510
+// src: XBOX_RETAIL_PDB 0x00cf1510
 // pdb: hkSweptTransformUtil::lerp2 | hkSweptTransformUtil.obj | retail, upstream name already matches, high
 // pdb params: sweptTrans, t, transformOut
 void __cdecl hkSweptTransformUtil_lerp2(const hkSweptTransform& sweptTrans, float t, hkTransformL& transformOut)
@@ -644,15 +644,15 @@ void __cdecl hkSweptTransformUtil_lerp2(const hkSweptTransform& sweptTrans, floa
     _mm_store_ss(&len2, SumSquares(sum));
     hkQuaternionL quat;
     quat.Set(sum);
-    float invLen = (float)(DAT_0101de30 - DAT_010924a8 * len2);
-    invLen = (float)(invLen * (DAT_01016ff0 - DAT_01011588 * len2 * invLen * invLen));
+    float invLen = (float)(kDouble_0p75 - kDouble_0p125 * len2);
+    invLen = (float)(invLen * (kDouble_1p5_01016ff0 - kDouble_0p5_01011588 * len2 * invLen * invLen));
     __m128 q = _mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(&invLen), _mm_load_ss(&invLen), 0), quat.Get());
     if (r < 0.5f)
     {
         const float u = r * 2.0f;
         __m128 u4 = _mm_load_ss(&u);
         u4 = _mm_shuffle_ps(u4, u4, 0);
-        __m128 part = _mm_mul_ps(_mm_sub_ps(_mm_load_ps(DAT_010ec7f0), u4), r0);
+        __m128 part = _mm_mul_ps(_mm_sub_ps(_mm_load_ps(ones_010ec7f0), u4), r0);
         q = _mm_add_ps(part, _mm_mul_ps(u4, q));
     }
     else
@@ -660,7 +660,7 @@ void __cdecl hkSweptTransformUtil_lerp2(const hkSweptTransform& sweptTrans, floa
         const float u = (float)(r * 2.0f - 1.0);
         __m128 u4 = _mm_load_ss(&u);
         u4 = _mm_shuffle_ps(u4, u4, 0);
-        __m128 part = _mm_mul_ps(_mm_sub_ps(_mm_load_ps(DAT_010ec7f0), u4), q);
+        __m128 part = _mm_mul_ps(_mm_sub_ps(_mm_load_ps(ones_010ec7f0), u4), q);
         q = _mm_add_ps(part, _mm_mul_ps(u4, r1));
     }
     __m128 norm = InvNorm(SumSquares(q));
@@ -671,7 +671,7 @@ void __cdecl hkSweptTransformUtil_lerp2(const hkSweptTransform& sweptTrans, floa
     __m128 a = _mm_load_ps(&sweptTrans.m_centerOfMass0.x);
     __m128 b = _mm_load_ps(&sweptTrans.m_vCenterOfMass1.x);
     transformOut.m_vTranslation.set(
-        _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps(DAT_010ec7f0), u4), a), _mm_mul_ps(b, u4)));
+        _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps(ones_010ec7f0), u4), a), _mm_mul_ps(b, u4)));
     __m128 local = _mm_load_ps(&sweptTrans.m_centerOfMassLocal.x);
     __m128 shift = _mm_mul_ps(_mm_shuffle_ps(local, local, 0x55), _mm_load_ps(&transformOut.m_rotation.m_kColumn1.x));
     shift =
@@ -686,16 +686,16 @@ void __cdecl hkSweptTransformUtil_lerp2(const hkSweptTransform& sweptTrans, floa
 
 
 #include <xmmintrin.h>
-namespace fnv_00cf1710 {
+namespace fnv_lerp2Ha {
 extern "C" void _ReadWriteBarrier();
-extern double DAT_010924a8;  // 0.125
-extern double DAT_0101de30;  // 0.75
-extern double DAT_01011588;  // 0.5
-extern double DAT_01016ff0;  // 1.5
-extern double DAT_01012070;  // 1.0
-extern float DAT_01016248;   // 0.5f
-extern float DAT_01011d78;   // 0.0f
-extern float DAT_01017718;   // 3.0f
+extern double kDouble_0p125;  // 0.125
+extern double kDouble_0p75;  // 0.75
+extern double kDouble_0p5_01011588;  // 0.5
+extern double kDouble_1p5_01016ff0;  // 1.5
+extern double g_maxLen_01012070;  // 1.0
+extern float kFloat_0p5_01016248;   // 0.5f
+extern float g_fZeroE36120_01011d78;   // 0.0f
+extern float kFloat_3_01017718;   // 3.0f
 
 
 static inline __m128 LengthSquared4(__m128 v)
@@ -708,15 +708,15 @@ static inline __m128 Interpolate4(__m128 a, __m128 b, float t)
 {
     __m128 tt = _mm_load_ss(&t);
     tt = _mm_shuffle_ps(tt, tt, 0);
-    return _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps(DAT_010ec7f0), tt), a), _mm_mul_ps(tt, b));
+    return _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps(ones_010ec7f0), tt), a), _mm_mul_ps(tt, b));
 }
 static inline __m128 SqrtInverse(__m128 r)
 {
     const __m128 e = _mm_rsqrt_ss(r);
-    const __m128 mask = _mm_cmpeq_ss(r, _mm_set_ss(DAT_01011d78));
+    const __m128 mask = _mm_cmpeq_ss(r, _mm_set_ss(g_fZeroE36120_01011d78));
     const __m128 q = _mm_mul_ss(_mm_mul_ss(r, e), e);
-    const __m128 three = _mm_set_ss(DAT_01017718);
-    const __m128 half = _mm_set_ss(DAT_01016248);
+    const __m128 three = _mm_set_ss(kFloat_3_01017718);
+    const __m128 half = _mm_set_ss(kFloat_0p5_01016248);
     return _mm_andnot_ps(mask, _mm_mul_ss(_mm_mul_ss(half, e), _mm_sub_ss(three, q)));
 }
 
@@ -759,15 +759,15 @@ void __cdecl hkSweptTransformUtil_lerp2Ha(const hkSweptTransform& sweptTrans, fl
 
     hkQuaternionL quat;
     quat.Set(sum);
-    float invLen = (float)(DAT_0101de30 - DAT_010924a8 * len2);
-    invLen = (float)(invLen * (DAT_01016ff0 - DAT_01011588 * len2 * invLen * invLen));
+    float invLen = (float)(kDouble_0p75 - kDouble_0p125 * len2);
+    invLen = (float)(invLen * (kDouble_1p5_01016ff0 - kDouble_0p5_01011588 * len2 * invLen * invLen));
     __m128 qv = _mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(&invLen), _mm_load_ss(&invLen), 0), quat.Get());
     if (r < 0.5f)
     {
         const float t2 = r * 2.0f;
         __m128 tt = _mm_load_ss(&t2);
         tt = _mm_shuffle_ps(tt, tt, 0);
-        __m128 p1 = _mm_sub_ps(_mm_load_ps(DAT_010ec7f0), tt);
+        __m128 p1 = _mm_sub_ps(_mm_load_ps(ones_010ec7f0), tt);
         p1 = _mm_mul_ps(p1, r0);
         tt = _mm_mul_ps(tt, qv);
         qv = _mm_add_ps(p1, tt);
@@ -777,7 +777,7 @@ void __cdecl hkSweptTransformUtil_lerp2Ha(const hkSweptTransform& sweptTrans, fl
         const float t2 = (float)(r * 2.0f - 1.0);
         __m128 tt = _mm_load_ss(&t2);
         tt = _mm_shuffle_ps(tt, tt, 0);
-        __m128 p1 = _mm_sub_ps(_mm_load_ps(DAT_010ec7f0), tt);
+        __m128 p1 = _mm_sub_ps(_mm_load_ps(ones_010ec7f0), tt);
         p1 = _mm_mul_ps(p1, qv);
         tt = _mm_mul_ps(tt, r1);
         qv = _mm_add_ps(p1, tt);
@@ -800,7 +800,7 @@ void __cdecl hkSweptTransformUtil_lerp2Ha(const hkSweptTransform& sweptTrans, fl
                        _mm_mul_ps(_mm_shuffle_ps(local, local, 0xaa), _mm_load_ps(&transformOut.m_rotation.m_kColumn2.x)));
     transformOut.m_vTranslation.sub4(*reinterpret_cast<const hkVector4*>(&shift));
 }
-}  // namespace fnv_00cf1710
+}  // namespace fnv_lerp2Ha
 
 
 inline void hkVector4::operator=(const hkVector4& v)
@@ -851,7 +851,7 @@ struct MotionState
     hkVector4 m_kDeltaAngle;
     void SetRotation(const hkQuaternion* p)
     {
-        reinterpret_cast<FUN_008cd6a0_Class*>(this)->hkRotation_set((void*)p);
+        reinterpret_cast<set_Class*>(this)->hkRotation_set((void*)p);
     }
 };
 
@@ -865,14 +865,14 @@ struct __declspec(align(16)) Quat
     float x, y, z, w;
     void setMulInverse(const hkQuaternion* q0, const hkQuaternion* q1);
     float hkQuaternion_getAngle();
-    Bool8* ProcessAndReturnValue_00ce1500(Bool8* o);
+    Bool8* IsLengthAboveEpsilon(Bool8* o);
     void hkQuaternion_getAxis(hkVector4* axisOut);
 };
 
 
 // @fnv 0x00cf2180
-// src: GUESS 0x00cf2180 (confidence: low)
-void __cdecl hkVector4_UpdateFields_00cf2180(const TimeInterval& info, const hkVector4& pos1, const hkQuaternion& rot1, MotionState& ms)
+// src: GUESS 0x00cf2180 (confidence: high)
+void __cdecl AdvanceSweptMotionState(const TimeInterval& info, const hkVector4& pos1, const hkQuaternion& rot1, MotionState& ms)
 {
     hkSweptTransform& st = ms.m_kSweptTransform;
     st.m_centerOfMass0 = st.m_vCenterOfMass1;
@@ -885,7 +885,7 @@ void __cdecl hkVector4_UpdateFields_00cf2180(const TimeInterval& info, const hkV
     float angle = diff.hkQuaternion_getAngle();
     hkVector4 axis;
     Bool8 ok;
-    if (diff.ProcessAndReturnValue_00ce1500(&ok)->b != 0)
+    if (diff.IsLengthAboveEpsilon(&ok)->b != 0)
     {
         hkVector4 t;
         diff.hkQuaternion_getAxis(&t);

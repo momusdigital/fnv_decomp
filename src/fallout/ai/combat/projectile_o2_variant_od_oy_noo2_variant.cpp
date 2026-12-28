@@ -358,7 +358,7 @@ extern RefPB* g_pkPlayerTeammatePB;
 CollisionPB* __cdecl bhkNiCollisionObject_GetbhkNiCollisionObject(NodePB* pkNode);
 BodyPB* __cdecl bhkEntity_Getbhk(void* apEnt);
 void __cdecl RecursiveSetPropertyFadeAlpha(NodePB* apNode, float afAlpha);
-float __cdecl FUN_00408840(float fValue);
+float __cdecl FloatAbs_00408840(float fValue);
 SpherePB* __cdecl CreateOctahedron(float fRadius, const NiColorAPB& kColor, int iFlags);
 
 class ProjPB : public RefPB
@@ -379,7 +379,7 @@ class ProjPB : public RefPB
 };
 
 // @fnv 0x009becc0
-// src: XBOX_PDB 0x009becc0
+// src: XBOX_RETAIL_PDB 0x009becc0
 // pdb: Projectile::Update | Projectile.obj | retail, upstream name already matches, high
 // pdb params: afDelta
 // pdb locals: fdelta, ffadeRate, pactor, pcol, pRigid, p3d, hkRigid, pw, extraGravitas, pshooter, Dist, pdebug, color
@@ -439,7 +439,7 @@ void ProjPB::Projectile_Update(float afDelta)
     if (!m_bNearPlayer && !HasFlag(1) && Get3D() && g_pkPlayerPB)
     {
         NiPoint3PB kDiff = g_pkPlayerPB->Get3D()->GetWorldTranslate() - Get3D()->GetWorldTranslate();
-        if (FUN_00408840(kDiff.Length()) <= m_fNearDistance)
+        if (FloatAbs_00408840(kDiff.Length()) <= m_fNearDistance)
         {
             m_kTimer.Start(1);
             m_bNearPlayer = true;
@@ -455,13 +455,13 @@ void ProjPB::Projectile_Update(float afDelta)
     }
 }
 
-namespace fnv_009c0090 {
+namespace fnv_TestProjectileInTriggerZone {
 struct S9c_Pt : NiPoint3
 {
 };
 struct S9c_Room
 {
-    int FUN_0048cee0();
+    int GetModelLength();
 };
 struct S9c_Base
 {
@@ -471,11 +471,11 @@ struct S9c_Base
 struct S9c_Geom;
 struct S9c_Obj
 {
-    S9c_Geom* FUN_006286d0();
+    S9c_Geom* GetThreshold();
 };
 struct S9c_Target
 {
-    S9c_Obj* FUN_00541c80();
+    S9c_Obj* GetLocalData();
 };
 struct S9c_Ref
 {
@@ -484,7 +484,7 @@ struct S9c_Ref
 struct S9c_Pos
 {
     NiPoint3 SubtractIntoVector(const NiPoint3& rhs) const;
-    NiPoint3 FUN_00439e90(const NiPoint3& rhs) const;
+    NiPoint3 ProjectileLaunched_00439e90(const NiPoint3& rhs) const;
 };
 struct S9c_Vec
 {
@@ -766,8 +766,8 @@ struct __declspec(align(16)) S9c_Hits
     int unk40c;
     S9c_Hits(bool b);
     ~S9c_Hits();
-    int FUN_00726070();
-    S9c_Rec* ComputeValue_00626660(int);
+    int BSstrcat_00726070();
+    S9c_Rec* GetElementAtStride8(int);
 };
 struct S9c_Geom
 {
@@ -808,9 +808,9 @@ S9c_Form* __cdecl TESObjectREFR_FindReferenceFor3D(void*);
 void* __cdecl hkpGetPhantom(void*);
 S9c_World* __cdecl bhkEntity_Getbhk(void*);
 void __cdecl Script_SetActionFlag(void*, void*, unsigned int);
-extern NiPoint3 DAT_011a9490;
-extern void* DAT_011ca288;
-S9c_Pt __cdecl FUN_004a3760(float, const NiPoint3*);
+extern NiPoint3 g_fBlurDefaultX;
+extern void* g_pGasTrapDummyWeapon;
+S9c_Pt __cdecl ComputePositionAtTime_004a3760(float, const NiPoint3*);
 void __cdecl NI2HK(S9c_Vec*, const NiPoint3*);
 
 struct S9c_Actor
@@ -941,34 +941,34 @@ struct S9c_Actor
     virtual void v123();
     virtual void v124();
     virtual S9c_Pos* GetVirtualPosition();
-    S9c_Base* FUN_004181e0();
-    S9c_Ref* FUN_008d6f30();
+    S9c_Base* Actor_GetActorBase();
+    S9c_Ref* GetParentCell_008d6f30_2();
     bool Projectile_TestProjectileInTriggerZone();
 };
 // @fnv 0x009c0090
-// src: XBOX_PDB 0x009c0090
+// src: XBOX_RETAIL_PDB 0x009c0090
 // pdb: Projectile::TestProjectileInTriggerZone | Projectile.obj | retail, upstream name already matches, high
 // pdb locals: btriggerFound, max, phkworld, aabb, pworld, min, pbroadphase, hits, i, tp, collB, pphantom, pav, ppair, pref, pbp
 bool S9c_Actor::Projectile_TestProjectileInTriggerZone()
 {
     bool found = false;
-    if (FUN_004181e0()->BGSProjectile_GetHasMuzzleFlash() && FUN_004181e0()->TESCombatStyle_GetAdvancedData()->FUN_0048cee0())
+    if (Actor_GetActorBase()->BGSProjectile_GetHasMuzzleFlash() && Actor_GetActorBase()->TESCombatStyle_GetAdvancedData()->GetModelLength())
     {
-        S9c_Target* target = FUN_008d6f30() ? FUN_008d6f30()->TESObjectCELL_GetbhkWorld() : 0;
+        S9c_Target* target = GetParentCell_008d6f30_2() ? GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld() : 0;
         if (!target)
             return found;
-        S9c_Obj* obj = target->FUN_00541c80();
-        S9c_Geom* geom = obj ? obj->FUN_006286d0() : 0;
-        NiPoint3 from = GetVirtualPosition()->SubtractIntoVector(FUN_004a3760(1.0f, &DAT_011a9490));
-        NiPoint3 to = GetVirtualPosition()->FUN_00439e90(FUN_004a3760(1.0f, &DAT_011a9490));
+        S9c_Obj* obj = target->GetLocalData();
+        S9c_Geom* geom = obj ? obj->GetThreshold() : 0;
+        NiPoint3 from = GetVirtualPosition()->SubtractIntoVector(ComputePositionAtTime_004a3760(1.0f, &g_fBlurDefaultX));
+        NiPoint3 to = GetVirtualPosition()->ProjectileLaunched_00439e90(ComputePositionAtTime_004a3760(1.0f, &g_fBlurDefaultX));
         S9c_Ray ray;
         NI2HK(&ray.from, &from);
         NI2HK(&ray.to, &to);
         S9c_Hits hits(false);
         geom->Query(&ray, &hits);
-        for (int i = 0; !found && i < hits.FUN_00726070(); i++)
+        for (int i = 0; !found && i < hits.BSstrcat_00726070(); i++)
         {
-            S9c_Rec* rec = hits.ComputeValue_00626660(i);
+            S9c_Rec* rec = hits.GetElementAtStride8(i);
             S9c_Coll* coll = rec->obj;
             void* item = coll->hkpTypedBroadPhaseHandle_getOwner();
             void* a = GetAVObjectForCollidable(item);
@@ -981,14 +981,14 @@ bool S9c_Actor::Projectile_TestProjectileInTriggerZone()
                 {
                     found = true;
                     Script_SetActionFlag(this, form->BSFile_GetDevice(), 0x80);
-                    Script_SetActionFlag(DAT_011ca288, form->BSFile_GetDevice(), 0x100);
+                    Script_SetActionFlag(g_pGasTrapDummyWeapon, form->BSFile_GetDevice(), 0x100);
                 }
             }
         }
     }
     return found;
 }
-}  // namespace fnv_009c0090
+}  // namespace fnv_TestProjectileInTriggerZone
 
 class NiPoint3P9
 {
@@ -1330,11 +1330,11 @@ class DebugP9
 };
 extern DebugP9* g_pkDebugP9;
 
-void __cdecl FUN_00458620(NiPoint3P9& kOut, const __m128& kIn);
-float __cdecl FUN_00408840(float fValue);
-float __cdecl BSMAX_00404010(float fA, float fB);
+void __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3P9& kOut, const __m128& kIn);
+float __cdecl FloatAbs_00408840(float fValue);
+float __cdecl PrjMax_00404010(float fA, float fB);
 void __cdecl Warning_005b5e40(const char* pcFormat, ...);
-bool __cdecl FUN_00888960();
+bool __cdecl QPickCountOverride();
 void __cdecl bhkWorld_SetPickCountOverride(bool bValue);
 void* __cdecl bhkCollisionFilter_GetNewSystemGroup();
 void* __cdecl MakeLine(const NiPoint3P9& aStart, const NiColorAP9& aStartColor, const NiPoint3P9& aEnd,
@@ -1542,7 +1542,7 @@ class RefP9
 int __cdecl Projectile_ProcessTargetPick(PickQueryP9& apPickData, RefP9* apProjectile, BaseFormP9* apProjectileBase, int apHitFraction, int bUseCharacterController, float afWaterHitRatio);
 
 // @fnv 0x009c03f0
-// src: XBOX_PDB 0x009c03f0
+// src: XBOX_RETAIL_PDB 0x009c03f0
 // pdb: Projectile::RunTargetPick | Projectile.obj | retail, upstream name already matches, high
 // pdb locals: collector, pw, bprevPickOverride, bhit, origin, rot2, klength, rot, fwaterHitRatio, direction, filter, pd, kbroadphaseUpperExtent, kbroadphaseDiagonal, foriginRatio, koriginFromBroadphaseCenter, paw, kbroadphaseCenter, kbroadphaseLowerExtent, ktoFromBroadphaseCenter, kto, fhighestRatio, pdebug, color
 bool RefP9::Projectile_RunTargetPick()
@@ -1581,14 +1581,14 @@ bool RefP9::Projectile_RunTargetPick()
     pkWorld->GetNavMeshData(kTargetCenter);
     BroadphaseP9* pkBroadphase = pkWorld->bhkWorld_GetahkpWorld();
     NiPoint3P9 kMaxPoint;
-    FUN_00458620(kMaxPoint, pkBroadphase->m_kMax);
+    SetNiPoint3FromHkVector4_00458620(kMaxPoint, pkBroadphase->m_kMax);
     NiPoint3P9 kMinBoundsCur;
-    FUN_00458620(kMinBoundsCur, pkBroadphase->m_kMin);
+    SetNiPoint3FromHkVector4_00458620(kMinBoundsCur, pkBroadphase->m_kMin);
     NiPoint3P9 kExtent = kMaxPoint - kMinBoundsCur;
     kExtent /= 2.0f;
     NiPoint3P9 kRel = kPos - kTargetCenter;
-    float fRatio = BSMAX_00404010(FUN_00408840(kRel.x / kExtent.x),
-                                BSMAX_00404010(FUN_00408840(kRel.y / kExtent.y), FUN_00408840(kRel.z / kExtent.z)));
+    float fRatio = PrjMax_00404010(FloatAbs_00408840(kRel.x / kExtent.x),
+                                PrjMax_00404010(FloatAbs_00408840(kRel.y / kExtent.y), FloatAbs_00408840(kRel.z / kExtent.z)));
     if (fRatio > 1.0)
     {
         Warning_005b5e40("COMBAT: Projectile %s is spawning outside of the broadphase.",
@@ -1599,8 +1599,8 @@ bool RefP9::Projectile_RunTargetPick()
         NiPoint3P9 kEnd = kPos + kRay;
         NiPoint3P9 kEndRel = kEnd - kTargetCenter;
         float fEndRatio =
-            BSMAX_00404010(FUN_00408840(kEndRel.x / kExtent.x),
-                         BSMAX_00404010(FUN_00408840(kEndRel.y / kExtent.y), FUN_00408840(kEndRel.z / kExtent.z)));
+            PrjMax_00404010(FloatAbs_00408840(kEndRel.x / kExtent.x),
+                         PrjMax_00404010(FloatAbs_00408840(kEndRel.y / kExtent.y), FloatAbs_00408840(kEndRel.z / kExtent.z)));
         if (fEndRatio > 1.0)
         {
             if (kPos.x + kRay.x > kMaxPoint.x)
@@ -1622,7 +1622,7 @@ bool RefP9::Projectile_RunTargetPick()
     kQuery.SetDirection(kRay);
     HitResultsP9 kResults;
     kQuery.SetResults(&kResults);
-    bool bOld = FUN_00888960();
+    bool bOld = QPickCountOverride();
     bhkWorld_SetPickCountOverride(true);
     bool bHitDetected = g_pkPlayerP9->GetParentCell()->GetWorld()->Pick(kQuery);
     bhkWorld_SetPickCountOverride(bOld);
@@ -1641,10 +1641,10 @@ bool RefP9::Projectile_RunTargetPick()
     return bHitDetected;
 }
 
-class FUN_005dbf20
+class ConstructSimdReal_Class
 {
   public:
-    FUN_005dbf20(float fValue);
+    ConstructSimdReal_Class(float fValue);
     __m128 m_vValue;
 };
 
@@ -1659,7 +1659,7 @@ class ImpulseBody
 class ImpulseLock
 {
   public:
-    void FUN_00483710();
+    void DoIdle_Class();
 };
 
 class ImpulseRigidBody
@@ -1723,12 +1723,12 @@ float TESHavokUtilities_ScaleGameplayImpulseForce(float afBaseForce, ImpulseRigi
 class ImpulseSource
 {
   public:
-    ImpulseActorBase* FUN_004181e0();
+    ImpulseActorBase* Actor_GetActorBase();
     void Projectile_ApplyImpactForce(NiPoint3 aContactPoint, NiPoint3 aDirection, void* apTargetCollidable);
 };
 
 // @fnv 0x009c2e80
-// src: XBOX_PDB 0x009c2e80
+// src: XBOX_RETAIL_PDB 0x009c2e80
 // pdb: Projectile::ApplyImpactForce | Projectile.obj | retail, upstream name already matches, high
 // pdb params: aContactPoint, aDirection, apTargetCollidable
 // pdb locals: pw, prb, fforce, impulse, location
@@ -1742,7 +1742,7 @@ void ImpulseSource::Projectile_ApplyImpactForce(NiPoint3 aContactPoint, NiPoint3
     {
         if (pkBody->bhkRigidBody_GetMotionType() < 4)
         {
-            float fForce = FUN_004181e0()->Explosion_GetRadius();
+            float fForce = Actor_GetActorBase()->Explosion_GetRadius();
             fForce = TESHavokUtilities_ScaleGameplayImpulseForce(fForce, pkBody, 1);
             if (fForce != 0.0)
             {
@@ -1750,13 +1750,13 @@ void ImpulseSource::Projectile_ApplyImpactForce(NiPoint3 aContactPoint, NiPoint3
                 NI2HK(kImpulse, aDirection);
                 hkVector4 kPosition;
                 NI2HK(kPosition, aContactPoint);
-                if (kImpulse.FUN_00630b40().EvaluateValue_004586d0() > 0.0)
-                    kImpulse.normalize3_0062aea0();
-                FUN_005dbf20 kScale(fForce);
+                if (kImpulse.hkVector4_length3().getReal_004586d0() > 0.0)
+                    kImpulse.hkVector4_normalize3();
+                ConstructSimdReal_Class kScale(fForce);
                 kImpulse.hkVector4_mul4((const hkSimdReal&)kScale);
-                pkLock->FUN_00483710();
+                pkLock->DoIdle_Class();
                 pkBody->Bipedanim_GetReferenceFlagsOrZero()->ApplyVirtualCall(kImpulse, kPosition);
-                pkLock->FUN_00483710();
+                pkLock->DoIdle_Class();
             }
         }
     }
@@ -1950,12 +1950,12 @@ class NiNode9C
     NiAVObject9C* GetAt(unsigned int i);
 };
 
-CollisionObject9C* __cdecl FUN_0043b610(NiAVObject9C* pkObject);
+CollisionObject9C* __cdecl GetbhkCollisionObject(NiAVObject9C* pkObject);
 bool __cdecl NiObject_IsKindOf(NiRTTI9C* pkRTTI, void* pvObject);
-void __cdecl FUN_0056df80(hkTransform9C& kOut, const void* pvTransform);
+void __cdecl FromHK(hkTransform9C& kOut, const void* pvTransform);
 
 // @fnv 0x009c5ba0
-// src: COMMUNITY 0x009c5ba0
+// src: XBOX_RETAIL_PDB 0x009c5ba0
 // pdb: Projectile::PickSceneGraph | Projectile.obj | retail, upstream name already matches, high
 // pdb params: apPickData, apObject, abIgnoreHead, abSort
 // pdb locals: bhit, pcol, pnode, prb, pshape, rci, rco, hkt, pblend, hkpWorld, hklocal, prbt, i, pchild
@@ -1964,7 +1964,7 @@ bool __cdecl Projectile_PickSceneGraph(World9C* apPickData, NiAVObject9C* apObje
     bool bStateChanged = false;
     if (apObject)
     {
-        CollisionObject9C* pkCollision = FUN_0043b610(apObject);
+        CollisionObject9C* pkCollision = GetbhkCollisionObject(apObject);
         if (pkCollision)
         {
             WorldObject9C* pkWorldObject = pkCollision->GetWorldObject();
@@ -1978,7 +1978,7 @@ bool __cdecl Projectile_PickSceneGraph(World9C* apPickData, NiAVObject9C* apObje
                     BlendCollisionObject9C* pkBlend = (BlendCollisionObject9C*)pkCollision;
                     if (!pkWorldObject->IsFixed() || pkBlend->GetBlend() == 1.0)
                     {
-                        FUN_0056df80(kXform, apObject->GetWorldTransform());
+                        FromHK(kXform, apObject->GetWorldTransform());
                         if (NiObject_IsKindOf(&g_kPhantomRTTI9C, pkWorldObject))
                         {
                             Phantom9C* pkPhantom = (Phantom9C*)pkWorldObject;

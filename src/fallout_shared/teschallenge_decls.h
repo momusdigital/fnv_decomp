@@ -40,7 +40,7 @@ class ChallengeManager
                                         unsigned short specialThree);
 };
 class INISettingCollection;
-extern SettingT<INISettingCollection> DAT_011cb4d4;
+extern SettingT<INISettingCollection> bShowChallengeUpdates;
 class PlayerCharacter;
 extern PlayerCharacter* g_thePlayer;
 
@@ -50,7 +50,7 @@ class TopicMenuController
     static void IncrementMiscStat(int);
 };
 extern "C" int sprintf_s(char*, size_t, const char*, ...);
-extern const float DAT_010162c0;
+extern const float kFloat_2_010162c0;
 
 extern "C" void* _alloca(size_t);
 #pragma intrinsic(_alloca)

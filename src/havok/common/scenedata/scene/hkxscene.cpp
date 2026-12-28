@@ -18,13 +18,13 @@ struct Alloc
     virtual void slotC();
     virtual void freeBlock(void*, int);
 };
-struct FUN_00cb0c00_class
+struct release_Class
 {
     char* value;
-    void Object_UpdateFields_00cb0c00();
+    void release_00cb0c00();
 };
-typedef FUN_00cb0c00_class String;
-extern int DAT_010e99d8, DAT_0102e388;
+typedef release_Class String;
+extern int hkxScene_vtable, hkBaseObject_vtable;
 struct Root
 {
     Ref* ptr;
@@ -48,7 +48,7 @@ struct Scene
 // @fnv 0x00e4a750
 void Scene::ClearScene()
 {
-    unk00 = &DAT_010e99d8;
+    unk00 = &hkxScene_vtable;
     {
         Alloc* allocator = reinterpret_cast<Alloc*>(hkMemoryRouter::getInstance().m_heap);
         Ref** p = unk6c.m_data;
@@ -178,9 +178,9 @@ void Scene::ClearScene()
         unk18.m_iCapacityState = 0x80000000;
     }
     unk14.~Root();
-    unk0c.Object_UpdateFields_00cb0c00();
-    unk08.Object_UpdateFields_00cb0c00();
-    unk00 = &DAT_0102e388;
+    unk0c.release_00cb0c00();
+    unk08.release_00cb0c00();
+    unk00 = &hkBaseObject_vtable;
 }
 
 
@@ -194,21 +194,21 @@ __forceinline void hkMatrix3::operator=(const hkMatrix3& matrix)
     m_kColumn2 = matrix.m_kColumn2;
 }
 
-struct FUN_00cb0a60
+struct Init_Class_00cb0a60
 {
-    FUN_00cb0a60();
+    Init_Class_00cb0a60();
 
     const char* m_pcText;
 };
 
-class FUN_00e4a6a0 : public hkReferencedObject
+class hkxScene : public hkReferencedObject
 {
   public:
-    FUN_00e4a6a0() throw();
-    virtual ~FUN_00e4a6a0() throw();
+    hkxScene() throw();
+    virtual ~hkxScene() throw();
 
-    FUN_00cb0a60 m_kSceneName;
-    FUN_00cb0a60 m_kSceneFileName;
+    Init_Class_00cb0a60 m_kSceneName;
+    Init_Class_00cb0a60 m_kSceneFileName;
     float m_fNumFrames;
     void* m_pAabbRootNode;
     hkArray<void*> m_kSelectionSets;
@@ -225,13 +225,14 @@ class FUN_00e4a6a0 : public hkReferencedObject
 
 // Initializes m_fNumFrames and m_pAabbRootNode, then copies the identity matrix returned by hkMatrix3::GetIdentityTransform into m_kAppliedTransform.
 // @fnv 0x00e4a6a0
-FUN_00e4a6a0::FUN_00e4a6a0() throw() : m_fNumFrames(0.0f), m_pAabbRootNode(0)
+// src: GUESS 0x00e4a6a0 (confidence: high)
+hkxScene::hkxScene() throw() : m_fNumFrames(0.0f), m_pAabbRootNode(0)
 {
     m_kAppliedTransform = hkMatrix3::GetIdentityTransform();
 }
 
-extern int DAT_010e929c;
-extern int DAT_0102e388;
+extern int hkMemoryMeshShape_vtable;
+extern int hkBaseObject_vtable;
 
 
 
@@ -262,7 +263,7 @@ struct Entry_e4a4
 struct Name_e4a4
 {
     int unk00;
-    void Object_UpdateFields_00cb0c00() throw();
+    void release_00cb0c00() throw();
 };
 
 struct Mesh_e4a4
@@ -276,19 +277,19 @@ struct Mesh_e4a4
     void ReleaseEntriesAndIndexArrays();
 };
 
-// Calls each entry destructor, invokes FUN_00cb0c00 on m_name, releases the slot ID, index, and entry arrays, then updates m_vtbl.
+// Calls each entry destructor, invokes release on m_name, releases the slot ID, index, and entry arrays, then updates m_vtbl.
 // @fnv 0x00e4a460
 // src: GUESS 0x00e4a460 (confidence: medium)
 // pdb: hkMemoryMeshShape::~hkMemoryMeshShape | hkMemoryMeshShape.obj | retail, object-file run extension, low
 void Mesh_e4a4::ReleaseEntriesAndIndexArrays()
 {
-    m_vtbl = &DAT_010e929c;
+    m_vtbl = &hkMemoryMeshShape_vtable;
     int n = m_entries.GetLogicalSize();
     for (int i = 0; i < n; i++)
         m_entries[i].~Entry_e4a4();
-    m_name.Object_UpdateFields_00cb0c00();
+    m_name.release_00cb0c00();
     ClearAndRelease(m_iSlotIds);
     ClearAndRelease(m_ppIndices);
     ClearAndRelease(m_entries);
-    m_vtbl = &DAT_0102e388;
+    m_vtbl = &hkBaseObject_vtable;
 }

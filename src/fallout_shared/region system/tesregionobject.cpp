@@ -8,23 +8,23 @@ struct DoorH
 {
     void* GetParentWorldSpace();
 };
-float DAT_01015f5c;
-double _DAT_010231b0;
+float g_fMaxFallDistance80F_01015f5c;
+double kDouble_3p40282e38;
 
-struct FUN_005471e0_shell
+struct GetWaterHeight_Class
 {
     float TESObjectCELL_GetWaterHeight();
 };
 
 // @fnv 0x005471e0
-// src: XBOX_PDB 0x005471e0
+// src: XBOX_RETAIL_PDB 0x005471e0
 // pdb: TESObjectCELL::GetWaterHeight | TESObjectCELL.obj | retail, upstream name already matches, high
 // pdb locals: pworld
-float FUN_005471e0_shell::TESObjectCELL_GetWaterHeight()
+float GetWaterHeight_Class::TESObjectCELL_GetWaterHeight()
 {
     if (!((TESObjectCELL*)this)->HasWater() || ((TESObjectCELL*)this)->IsInterior())
     {
-        return DAT_01015f5c;
+        return g_fMaxFallDistance80F_01015f5c;
     }
     if (*(float*)((char*)this + 0x50) != 3.4028234663852886e+38f)
     {

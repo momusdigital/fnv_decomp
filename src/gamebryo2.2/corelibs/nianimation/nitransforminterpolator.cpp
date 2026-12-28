@@ -23,9 +23,9 @@ inline void NiRefObject::DecRefCount()
         DeleteThis();
 }
 
-extern NiPoint3 DAT_011a8400;
-extern NiQuaternion DAT_011f3704;
-extern float DAT_01096b8c;
+extern NiPoint3 g_kDefaultTranslate;
+extern NiQuaternion g_kDefaultRotate;
+extern float kInvalidTransformValue_01096b8c;
 struct TransformWords
 {
     unsigned int words[8];
@@ -39,9 +39,9 @@ static inline void CopyTransformRotation(NiQuaternion& destination, const NiQuat
 }
 inline NiQuatTransform::NiQuatTransform()
 {
-    *(NiPoint3*)&m_kTranslate = DAT_011a8400;
-    CopyTransformRotation(*(NiQuaternion*)&m_kRotate, DAT_011f3704);
-    m_fScale = DAT_01096b8c;
+    *(NiPoint3*)&m_kTranslate = g_kDefaultTranslate;
+    CopyTransformRotation(*(NiQuaternion*)&m_kRotate, g_kDefaultRotate);
+    m_fScale = kInvalidTransformValue_01096b8c;
 }
 inline NiQuatTransform& NiQuatTransform::operator=(const NiQuatTransform& rhs)
 {
@@ -94,12 +94,13 @@ template <> inline NiPointer<NiTransformData>& NiPointer<NiTransformData>::opera
 // Key-array convenience methods are absent from the shared interpolator header.
 struct TransformInterpolatorKeys : NiTransformInterpolator
 {
-    PositionKeyInterpolator* FUN_00a3f990(unsigned int&, NiAnimationKey::KeyType&, unsigned char&);
+    PositionKeyInterpolator* GetPositionKeys_00a3f990(unsigned int&, NiAnimationKey::KeyType&, unsigned char&);
     TimedRotationKey* NiTransformInterpolator_GetRotData(unsigned int&, NiAnimationKey::KeyType&, unsigned char&);
     TimedAnimationKey* NiTransformInterpolator_GetScaleData(unsigned int&, NiAnimationKey::KeyType&, unsigned char&);
 };
 
 // @fnv 0x00a3fae0
+// src: XBOX_RETAIL_PDB 0x00a3fae0
 // pdb: NiTransformInterpolator::NiTransformInterpolator | NiTransformInterpolator.obj | retail, call graph, medium
 // pdb params: pkData
 NiTransformInterpolator::NiTransformInterpolator(NiQuatTransform kTransform) throw()
@@ -123,6 +124,7 @@ static inline void SetTransformPosition(NiQuatTransform& transform, const NiPoin
     *(unsigned int*)&transform.z = *(const unsigned int*)&position.z;
 }
 // @fnv 0x00a3fdb0
+// src: XBOX_RETAIL_PDB 0x00a3fdb0
 // pdb: NiTransformInterpolator::Update | NiTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkInterpTarget, kValue
 // pdb locals: uiNumKeys, pkTransKeys, eScaleType, uiTempLast, eRotType, ucSize, pkRotKeys, pkScaleKeys, eTransType
@@ -145,7 +147,7 @@ bool NiTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, N
     NiAnimationKey::KeyType eKeyType;
     unsigned char size;
     unsigned int last;
-    PositionKeyInterpolator* pTranslateKeys = ((TransformInterpolatorKeys*)this)->FUN_00a3f990(count, eKeyType, size);
+    PositionKeyInterpolator* pTranslateKeys = ((TransformInterpolatorKeys*)this)->GetPositionKeys_00a3f990(count, eKeyType, size);
     if (count > 0)
     {
         last = m_usLastTransIdx;
@@ -176,19 +178,20 @@ bool NiTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, N
     return true;
 }
 
-void __fastcall UpdateState_00a3ca30(void* pThis);
-void __cdecl FUN_00aa1460(void* p, unsigned int s);
+void __fastcall BaseCleanup_00a3ca30(void* pThis);
+void __cdecl _delete_00aa1460(void* p, unsigned int s);
 
 // @fnv 0x00a40410
+// src: EXE 0x00a40410
 // pdb: NiTransformInterpolator::`scalar deleting destructor' | NiTransformInterpolator.obj | retail, object-file gap fill, high
-void* __fastcall FUN_00a40410(NiTransformInterpolator* pThis, int, unsigned int flags)
+void* __fastcall ScalarDeletingDestructor(NiTransformInterpolator* pThis, int, unsigned int flags)
 {
     NiRefObject* pkData = *(NiRefObject**)((char*)pThis + 0x2c);
     if (pkData)
         pkData->DecRefCount();
-    UpdateState_00a3ca30(pThis);
+    BaseCleanup_00a3ca30(pThis);
     if (flags & 1)
-        FUN_00aa1460(pThis, 0x48);
+        _delete_00aa1460(pThis, 0x48);
     return pThis;
 }
 
@@ -205,7 +208,7 @@ enum KeyContent
 
 // Maps a channel index to a KeyContent: 0 quaternion, 1 position, 2 none, otherwise tangent.
 // @fnv 0x00a3f570
-// src: XBOX_PDB 0x00a3f570
+// src: XBOX_DEBUG_PDB 0x00a3f570
 // pdb: NiTransformInterpolator::GetKeyContent | NiTransformInterpolator.obj | debug, upstream name already matches, high
 // pdb params: usChannel
 KeyContent __stdcall NiTransformInterpolator_GetKeyContent(unsigned short usChannel)
@@ -300,12 +303,12 @@ int PositionChannelAccess::GetPositionKeys(unsigned int* puiValue, int* piValue,
     return 0;
 }
 
-extern "C" const char* g_011f3ee0_arg1;
+extern "C" const char* g_kBSRotAccumTransfInterpolatorRTTI_arg1;
 
 // @fnv 0x00a3fad0
 const NiRTTI* NiTransformInterpolator::GetRTTI() const
 {
-    return (const NiRTTI*)&g_011f3ee0_arg1;
+    return (const NiRTTI*)&g_kBSRotAccumTransfInterpolatorRTTI_arg1;
 }
 
 // Time-range operations not yet declared by the shared header.
@@ -405,7 +408,7 @@ void NiTransformInterpolator::SetActiveTimeRange(float afArg1, float afArg2)
 
 // Returns the scale key array from the interpolator's transform data, filling in key count, interpolation type and key size, or zeroes if no data exists.
 // @fnv 0x00a3f9e0
-// src: COMMUNITY 0x00a3f9e0
+// src: XBOX_DEBUG_PDB 0x00a3f9e0
 // pdb: NiTransformInterpolator::GetScaleData | NiTransformInterpolator.obj | debug, upstream name already matches, high
 // pdb params: uiNumKeys, eType, ucSize
 TimedAnimationKey* TransformInterpolatorKeys::NiTransformInterpolator_GetScaleData(unsigned int& uiNumKeys,
@@ -445,8 +448,9 @@ inline void* operator new(unsigned int, void* pkMem)
 {
     return pkMem;
 }
-// Allocates a new NiTransformInterpolator and copies this interpolator's data into it via FUN_00a40360, returning it as a NiObject.
+// Allocates a new NiTransformInterpolator and copies this interpolator's data into it via CopyMembers, returning it as a NiObject.
 // @fnv 0x00a40460
+// src: XBOX_RETAIL_PDB 0x00a40460
 // pdb: NiTransformInterpolator::CreateClone | NiTransformInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -493,7 +497,7 @@ NiTransformInterpolator::NiTransformInterpolator(NiTransformData* pkData) : m_sp
     bPose = false;
 }
 
-namespace fnv_00a3fb20 {
+namespace fnv_GetInterpolatorTimeRange {
 struct TransformAnimationData : public TimedRotationKey
 {
     static int RegisterObjectLoader();
@@ -533,8 +537,8 @@ struct TransformAnimationData : public TimedRotationKey
     char m_uiLastKeyIndex[12];
 };
 typedef char _sizecheck_NiEulerRotKey[sizeof(TransformAnimationData) == 72 ? 1 : -1];
-extern float DAT_01097308;
-extern float _DAT_01015f5c;
+extern float kFloat_3p40282e38;
+extern float g_fMaxFallDistance80F;
 struct EulerK
 {
     char pad[0x14];
@@ -597,17 +601,17 @@ static inline float TI_Time(char* keys, unsigned int i, unsigned char s)
     return *(float*)(keys + i * s);
 }
 
-}  // namespace fnv_00a3fb20
+}  // namespace fnv_GetInterpolatorTimeRange
 
 // Computes the first and last key times across the position, rotation and scale key arrays, defaulting both to 0 when no keys exist.
 // @fnv 0x00a3fb20
 void NiTransformInterpolator::GetInterpolatorTimeRange(float& begin, float& end) const
 {
-    using namespace fnv_00a3fb20;
+    using namespace fnv_GetInterpolatorTimeRange;
     float* fBeginKeyTime = &begin;
     float* fEndKeyTime = &end;
-    *fBeginKeyTime = DAT_01097308;
-    *fEndKeyTime = _DAT_01015f5c;
+    *fBeginKeyTime = kFloat_3p40282e38;
+    *fEndKeyTime = g_fMaxFallDistance80F;
     bool bHasKeys = false;
 
     unsigned int uiNumKeys;
@@ -681,7 +685,7 @@ void NiTransformInterpolator::GetInterpolatorTimeRange(float& begin, float& end)
     }
 }
 
-namespace fnv_00a404b0 {
+namespace fnv_GetViewerStrings {
 // Viewer helpers at 0x00a3cbf0 and 0x00a38cb0 are absent from the shared class declarations.
 struct InterpolatorViewerBase : NiKeyBasedInterpolator
 {
@@ -691,18 +695,19 @@ struct TransformViewerFields : NiQuatTransform
 {
     void GetTransformViewerStrings(StrArr*);
 };
-extern char* _FUN_00a7d330(char*);
-extern char* g_011f3ee0_arg1;
-}  // namespace fnv_00a404b0
+extern char* NiGetViewerString_00a7d330(char*);
+extern char* g_kBSRotAccumTransfInterpolatorRTTI_arg1;
+}  // namespace fnv_GetViewerStrings
 
 // @fnv 0x00a404b0
+// src: XBOX_RETAIL_PDB 0x00a404b0
 // pdb: NiTransformInterpolator::GetViewerStrings | NiTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void NiTransformInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
-    using namespace fnv_00a404b0;
+    using namespace fnv_GetViewerStrings;
     ((InterpolatorViewerBase*)this)->GetBaseViewerStrings((StrArr*)pkStrings);
-    char* pString = _FUN_00a7d330(fnv_00a404b0::g_011f3ee0_arg1);
+    char* pString = NiGetViewerString_00a7d330(fnv_GetViewerStrings::g_kBSRotAccumTransfInterpolatorRTTI_arg1);
     unsigned int count = ((StrArr*)pkStrings)->m_usSize;
     unsigned int size = ((StrArr*)pkStrings)->m_usMaxSize;
     if (count >= size)
@@ -715,7 +720,7 @@ void NiTransformInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
 }
 
 
-extern double DAT_010241b0;
+extern double kDouble_m3p40282e38_010241b0;
 
 // The shared header lacks the channel pose query; reuse its layout and virtual key-count method.
 struct TransformChannelPoseQuery : NiTransformInterpolator
@@ -723,7 +728,7 @@ struct TransformChannelPoseQuery : NiTransformInterpolator
     bool IsChannelPosed(unsigned short mode);
 };
 
-// For modes 0-2, rejects when m_2c is set and v56(mode) > 0, otherwise compares the mode's float field against DAT_010241b0.
+// For modes 0-2, rejects when m_2c is set and v56(mode) > 0, otherwise compares the mode's float field against kDouble_m3p40282e38_010241b0.
 // @fnv 0x00a3f720
 // pdb: NiTransformInterpolator::GetChannelPosed | NiTransformInterpolator.obj | retail, object-file run extension, low
 // pdb params: usChannel
@@ -756,7 +761,7 @@ bool TransformChannelPoseQuery::IsChannelPosed(unsigned short mode)
     default:
         return false;
     }
-    return DAT_010241b0 != value;
+    return kDouble_m3p40282e38_010241b0 != value;
 }
 
 
@@ -766,8 +771,9 @@ struct InterpolatorRegistrationBase : NiKeyBasedInterpolator
     bool RegisterBase(NiStream& stream);
 };
 
-// Calls FUN_00aa0ad0(arg); if it succeeds, invokes v21(arg) on unk2c when non-null and returns true, otherwise returns false.
+// Calls RegisterStreamables(arg); if it succeeds, invokes v21(arg) on unk2c when non-null and returns true, otherwise returns false.
 // @fnv 0x00a3f870
+// src: XBOX_RETAIL_PDB 0x00a3f870
 // pdb: NiTransformInterpolator::RegisterStreamables | NiTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool NiTransformInterpolator::RegisterStreamables(NiStream& kStream)
@@ -803,6 +809,7 @@ struct InterpolatorComparisonBase : NiKeyBasedInterpolator
 };
 
 // @fnv 0x00a3f8d0
+// src: XBOX_RETAIL_PDB 0x00a3f8d0
 // pdb: NiTransformInterpolator::IsEqual | NiTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -827,6 +834,7 @@ struct TransformBinaryWriter : NiQuatTransform
 };
 
 // @fnv 0x00a3f8a0
+// src: XBOX_RETAIL_PDB 0x00a3f8a0
 // pdb: NiTransformInterpolator::SaveBinary | NiTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiTransformInterpolator::SaveBinary(NiStream& kStream)
@@ -853,7 +861,7 @@ template <> inline NiPointer<NiTransformData>& NiPointer<NiTransformData>::opera
     return *this;
 }
 
-// Calls FUN_00aa0ab0, then copies 32 bytes at offset 0x0c plus fields 0x38-0x40, the ref-counted pointer at 0x2c and the shorts at 0x30-0x34 into pkDest.
+// Calls CopyMembers, then copies 32 bytes at offset 0x0c plus fields 0x38-0x40, the ref-counted pointer at 0x2c and the shorts at 0x30-0x34 into pkDest.
 // @fnv 0x00a40360
 // src: XBOX_RETAIL_PDB 0x00a40360
 // pdb: NiTransformInterpolator::CopyMembers | NiTransformInterpolator.obj | retail, object-file gap fill, high
@@ -873,14 +881,14 @@ void NiTransformInterpolator::CopyMembers(NiTransformInterpolator* pkDest, Cloni
     pkDest->m_usLastScaleIdx = m_usLastScaleIdx;
 }
 
-namespace fnv_00a403f0 {
+namespace fnv_CreateObject {
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 inline void* __cdecl operator new(unsigned int, void* address)
 {
     return address;
 }
 // @fnv 0x00a403f0
-// src: EXE 0x00a403f0
+// src: XBOX_RETAIL_PDB 0x00a403f0
 // pdb: NiTransformInterpolator::CreateObject | NiTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiTransformInterpolator* __cdecl NiTransformInterpolator_CreateObject()
@@ -890,7 +898,7 @@ NiTransformInterpolator* __cdecl NiTransformInterpolator_CreateObject()
         return ::new (storage) NiTransformInterpolator(static_cast<NiTransformData*>(0));
     return 0;
 }
-}  // namespace fnv_00a403f0
+}  // namespace fnv_CreateObject
 
 inline bool NiQuatTransform::IsTranslateValid()
 {
@@ -911,6 +919,7 @@ inline bool NiQuatTransform::IsMarkedInvalid()
 
 // Deserializes the default transform, data object, and pose flag after loading the base class.
 // @fnv 0x00a3f7b0
+// src: XBOX_RETAIL_PDB 0x00a3f7b0
 // pdb: NiTransformInterpolator::LoadBinary | NiTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiTransformInterpolator::LoadBinary(NiStream& kStream)
@@ -927,58 +936,59 @@ __declspec(noinline) bool NiPoint3::operator!=(const NiPoint3& p)
     return !(x == p.x && y == p.y && z == p.z);
 }
 
-struct S00a3ffd0_PosKey : NiAnimationKey
+struct NiTransformInterpolator_PosKey : NiAnimationKey
 {
     NiPoint3 m_kPositionValue;
-    S00a3ffd0_PosKey* GetKeyPointerByIndex(unsigned int ui, unsigned char ucSize)
+    NiTransformInterpolator_PosKey* GetKeyPointerByIndex(unsigned int ui, unsigned char ucSize)
     {
-        return (S00a3ffd0_PosKey*)((char*)this + ui * ucSize);
+        return (NiTransformInterpolator_PosKey*)((char*)this + ui * ucSize);
     }
 };
-struct S00a3ffd0_RotKey : NiAnimationKey
+struct NiTransformInterpolator_RotKey : NiAnimationKey
 {
     NiQuaternion m_kRotationValue;
-    S00a3ffd0_RotKey* GetKeyPointerByIndex(unsigned int ui, unsigned char ucSize)
+    NiTransformInterpolator_RotKey* GetKeyPointerByIndex(unsigned int ui, unsigned char ucSize)
     {
-        return (S00a3ffd0_RotKey*)((char*)this + ui * ucSize);
+        return (NiTransformInterpolator_RotKey*)((char*)this + ui * ucSize);
     }
 };
-struct S00a3ffd0_FloatKey : NiAnimationKey
+struct NiTransformInterpolator_FloatKey : NiAnimationKey
 {
     float m_fValue;
-    S00a3ffd0_FloatKey* GetKeyPointerByIndex(unsigned int ui, unsigned char ucSize)
+    NiTransformInterpolator_FloatKey* GetKeyPointerByIndex(unsigned int ui, unsigned char ucSize)
     {
-        return (S00a3ffd0_FloatKey*)((char*)this + ui * ucSize);
+        return (NiTransformInterpolator_FloatKey*)((char*)this + ui * ucSize);
     }
 };
-inline bool S00a3ffd0_QEq(const NiQuaternion& a, const NiQuaternion& q)
+inline bool Collapse_QEq(const NiQuaternion& a, const NiQuaternion& q)
 {
     return a.m_fW == q.m_fW && a.m_fX == q.m_fX && a.m_fY == q.m_fY &&
            a.m_fZ == q.m_fZ;
 }
-static inline S00a3ffd0_PosKey* GetTransformPositionKeys(const NiTransformData* data, unsigned int& n, int& t, unsigned char& s)
+static inline NiTransformInterpolator_PosKey* GetTransformPositionKeys(const NiTransformData* data, unsigned int& n, int& t, unsigned char& s)
 {
     n = data->m_usNumPosKeys;
     t = data->m_ePosType;
     s = data->m_ucPosSize;
-    return (S00a3ffd0_PosKey*)data->m_pkPositionKeys;
+    return (NiTransformInterpolator_PosKey*)data->m_pkPositionKeys;
 }
-static inline S00a3ffd0_RotKey* GetTransformRotationKeys(const NiTransformData* data, unsigned int& n, int& t, unsigned char& s)
+static inline NiTransformInterpolator_RotKey* GetTransformRotationKeys(const NiTransformData* data, unsigned int& n, int& t, unsigned char& s)
 {
     n = data->m_usNumRotKeys;
     t = data->m_eRotationKeyType;
     s = data->m_ucRotSize;
-    return (S00a3ffd0_RotKey*)data->m_pkRotationKeys;
+    return (NiTransformInterpolator_RotKey*)data->m_pkRotationKeys;
 }
-static inline S00a3ffd0_FloatKey* GetTransformScaleKeys(const NiTransformData* data, unsigned int& n, int& t, unsigned char& s)
+static inline NiTransformInterpolator_FloatKey* GetTransformScaleKeys(const NiTransformData* data, unsigned int& n, int& t, unsigned char& s)
 {
     n = data->m_usNumScaleKeys;
     t = data->m_eScaleType;
     s = data->m_ucScaleSize;
-    return (S00a3ffd0_FloatKey*)data->m_pkScaleKeyArray;
+    return (NiTransformInterpolator_FloatKey*)data->m_pkScaleKeyArray;
 }
 // Evaluates position, rotation, and scale keys to determine if they are constant, updating m_kDefaultTransform and clearing m_spTransformData if all are absent.
 // @fnv 0x00a3ffd0
+// src: XBOX_RETAIL_PDB 0x00a3ffd0
 // pdb: NiTransformInterpolator::Collapse | NiTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: uiNumKeys, pkPosKeys, kCollapsedTransform, ucSize, pkRotKeys, pkScaleKeys, eType, kValue, bCollapse, ui, fValue
 void NiTransformInterpolator::Collapse()
@@ -989,7 +999,7 @@ void NiTransformInterpolator::Collapse()
     unsigned int uiNumKeys;
     int eType;
     unsigned char ucSize;
-    S00a3ffd0_PosKey* pkPosKeys = GetTransformPositionKeys(m_spData.m_pObject, uiNumKeys, eType, ucSize);
+    NiTransformInterpolator_PosKey* pkPosKeys = GetTransformPositionKeys(m_spData.m_pObject, uiNumKeys, eType, ucSize);
     if (uiNumKeys == 0)
     {
         m_spData.m_pObject->ReplacePosAnim(0, 0, NiAnimationKey::NOINTERP);
@@ -1021,7 +1031,7 @@ void NiTransformInterpolator::Collapse()
         else if (m_kTransformValue.m_kTranslate != -3.4028234663852886e38)
             (*(NiPoint3*)&kTransform.m_kTranslate) = (*(NiPoint3*)&m_kTransformValue.m_kTranslate);
     }
-    S00a3ffd0_RotKey* pkRotKeys = GetTransformRotationKeys(m_spData.m_pObject, uiNumKeys, eType, ucSize);
+    NiTransformInterpolator_RotKey* pkRotKeys = GetTransformRotationKeys(m_spData.m_pObject, uiNumKeys, eType, ucSize);
     if (uiNumKeys == 0)
     {
         m_spData.m_pObject->ReplaceRotAnim((TimedRotationKey*)uiNumKeys, uiNumKeys, (NiAnimationKey::KeyType)uiNumKeys);
@@ -1046,7 +1056,7 @@ void NiTransformInterpolator::Collapse()
         rotationConstant = true;
         for (unsigned int ui = 1; rotationConstant && ui < uiNumKeys; ui++)
         {
-            if (!S00a3ffd0_QEq(pkRotKeys->GetKeyPointerByIndex(ui, ucSize)->m_kRotationValue, kValue))
+            if (!Collapse_QEq(pkRotKeys->GetKeyPointerByIndex(ui, ucSize)->m_kRotationValue, kValue))
                 rotationConstant = false;
         }
     done52:;
@@ -1063,7 +1073,7 @@ void NiTransformInterpolator::Collapse()
                 CopyTransformRotation(*(NiQuaternion*)&kTransform.m_kRotate, *(NiQuaternion*)&m_kTransformValue.m_kRotate);
         }
     }
-    S00a3ffd0_FloatKey* pkScaleKeys = GetTransformScaleKeys(m_spData.m_pObject, uiNumKeys, eType, ucSize);
+    NiTransformInterpolator_FloatKey* pkScaleKeys = GetTransformScaleKeys(m_spData.m_pObject, uiNumKeys, eType, ucSize);
     if (uiNumKeys == 0)
     {
         m_spData.m_pObject->ReplaceScaleAnim(0, 0, NiAnimationKey::NOINTERP);

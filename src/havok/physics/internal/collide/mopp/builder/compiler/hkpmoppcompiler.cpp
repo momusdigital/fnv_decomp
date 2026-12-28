@@ -31,7 +31,7 @@ struct SubSecond
     void hkpMoppCostFunction_hkpMoppSplitCostParams_hkpMoppSplitCostParams(InitArg* apArg);
 };
 
-struct FUN_00dd4bf0
+struct ConstructMoppCompilerInput_Class
 {
     int m_i00;
     int m_i04;
@@ -45,12 +45,13 @@ struct FUN_00dd4bf0
     int m_iMode;
     char m_bFlag;
 
-    FUN_00dd4bf0(InitArg* apArg);
+    ConstructMoppCompilerInput_Class(InitArg* apArg);
 };
 
 // Constructs the object by initializing m_kFirst and m_kSecond, setting m_fCoefficientA, m_fB, m_fC, m_iMode, m_kVector, m_bFlag, and m_i04.
 // @fnv 0x00dd4bf0
-FUN_00dd4bf0::FUN_00dd4bf0(InitArg* apArg)
+// src: GUESS 0x00dd4bf0 (confidence: medium)
+ConstructMoppCompilerInput_Class::ConstructMoppCompilerInput_Class(InitArg* apArg)
 {
     m_kFirst.hkpMoppSplitter_hkpMoppSplitParams_hkpMoppSplitParams(apArg);
     m_kSecond.hkpMoppCostFunction_hkpMoppSplitCostParams_hkpMoppSplitCostParams(apArg);

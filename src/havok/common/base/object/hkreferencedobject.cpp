@@ -27,21 +27,21 @@ __declspec(noinline) void __fastcall AddUnserializedReference(hkReferencedObject
         object->m_referenceCount++;
 }
 
-extern int DAT_012681d4;
+extern int g_pReferencedObjectLockState;
 // @fnv 0x00c90410
 // src: HAVOK_LIB 0x00c90410
 void __cdecl hkReferencedObject_setLockMode(int v)
 {
-    *(int*)(*(int**)(void*)&DAT_012681d4 + 2) = v;
+    *(int*)(*(int**)(void*)&g_pReferencedObjectLockState + 2) = v;
 }
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 
 // @fnv 0x00c903d0
-// src: GUESS 0x00c903d0 (confidence: low)
-int* __cdecl hkReferencedObject_GetDAT0102e388Address()
+// src: GUESS 0x00c903d0 (confidence: high)
+int* __cdecl hkReferencedObject_GethkBaseObject_vtableAddress()
 {
-    return &DAT_0102e388;
+    return &hkBaseObject_vtable;
 }
 
 struct DDCC60World
@@ -52,15 +52,15 @@ struct RefObj
 {
     void RetainReference();
 };
-struct FUN_00cd29c0_class
+struct hkpWorldObject
 {
     void hkpWorldObject_setAiObjectData(RefObj*);
 };
 // @fnv 0x00cd29c0
-// src: HAVOK_LIB 0x00cd29c0
+// src: XBOX_RETAIL_PDB 0x00cd29c0
 // pdb: hkpWorldObject::setAiObjectData | hkpWorldObject.obj | retail, upstream name already matches, high
 // pdb params: data
-void FUN_00cd29c0_class::hkpWorldObject_setAiObjectData(RefObj* data)
+void hkpWorldObject::hkpWorldObject_setAiObjectData(RefObj* data)
 {
     data->RetainReference();
     DDCC60World* pOldWorld = *reinterpret_cast<DDCC60World**>(reinterpret_cast<unsigned char*>(this) + 0x84);
@@ -69,7 +69,7 @@ void FUN_00cd29c0_class::hkpWorldObject_setAiObjectData(RefObj* data)
     *reinterpret_cast<RefObj**>(reinterpret_cast<unsigned char*>(this) + 0x84) = data;
 }
 
-struct FUN_00cdf6e0_class
+struct SetReferencedObject_Class
 {
     void** m_pVTable;
     short m_uiObjectFlags;
@@ -80,7 +80,7 @@ struct FUN_00cdf6e0_class
 };
 
 // @fnv 0x00cdf6e0
-void FUN_00cdf6e0_class::SetReferencedObject(hkReferencedObject* pObject)
+void SetReferencedObject_Class::SetReferencedObject(hkReferencedObject* pObject)
 {
     hkReferencedObject* pNewRef = pObject;
     if (pNewRef)
@@ -91,43 +91,43 @@ void FUN_00cdf6e0_class::SetReferencedObject(hkReferencedObject* pObject)
     m_pObject = pObject;
 }
 
-namespace fnv_00d47750 {
+namespace fnv_AssignObject {
 struct RefObj
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 
-struct FUN_00d47750_class
+struct AssignObject_Class
 {
     RefObj* m_pObject;
 
-    FUN_00d47750_class* AssignObject(RefObj** pObject);
+    AssignObject_Class* AssignObject(RefObj** pObject);
 };
 
 // @fnv 0x00d47750
 // pdb: hkRefVariant::hkRefVariant | hkRefVariant.obj | retail, call graph, low
 // pdb params: o
-FUN_00d47750_class* FUN_00d47750_class::AssignObject(RefObj** pObject)
+AssignObject_Class* AssignObject_Class::AssignObject(RefObj** pObject)
 {
     RefObj* object = *pObject;
     if (object)
-        object->FUN_00c90510();
+        object->hkReferencedObject_addReference();
 
     m_pObject = object;
     return this;
 }
-}  // namespace fnv_00d47750
+}  // namespace fnv_AssignObject
 
-namespace fnv_00dee6f0 {
+namespace fnv_setPath {
 struct RefObj
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 struct RefObj2
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
-struct FUN_00dee6f0_class
+struct hkpPointToPathConstraintData
 {
     void* m_pVTable;
     int m_kPointA;
@@ -139,66 +139,66 @@ struct FUN_00dee6f0_class
     void hkpPointToPathConstraintData_setPath(RefObj* path);
 };
 // @fnv 0x00dee6f0
-// src: COMMUNITY 0x00dee6f0
+// src: XBOX_RETAIL_PDB 0x00dee6f0
 // pdb: hkpPointToPathConstraintData::setPath | hkpPointToPathConstraintData.obj | retail, upstream name already matches, high
 // pdb params: path
-void FUN_00dee6f0_class::hkpPointToPathConstraintData_setPath(RefObj* path)
+void hkpPointToPathConstraintData::hkpPointToPathConstraintData_setPath(RefObj* path)
 {
     if (path)
-        path->FUN_00c90510();
+        path->hkReferencedObject_addReference();
     if (m_pObject)
-        ((RefObj2*)m_pObject)->FUN_00c905b0();
+        ((RefObj2*)m_pObject)->hkReferencedObject_removeReference();
     m_pObject = path;
 }
-}  // namespace fnv_00dee6f0
+}  // namespace fnv_setPath
 
-namespace fnv_00e3e840 {
-struct FUN_00d1df70
+namespace fnv_FindWorldByKey {
+struct hkReferencedObject_View
 {
     void RetainReference();
 };
 
-struct DDCC60World : public FUN_00d1df70
+struct DDCC60World : public hkReferencedObject_View
 {
     void removeReference();
 };
 
-struct FUN_00e3e840_data
+struct FindWorldByKey_data
 {
     DDCC60World* m_pWorld;
     int m_value0;
     int m_value1;
 };
 
-struct FUN_00e3e840_result
+struct FindWorldByKey_result
 {
     DDCC60World* m_pWorld;
 
     void AssignObject(int* value);
 };
 
-struct FUN_00e5c4d0_class
+struct FindOrCreateEntryReference_Class
 {
-    void FindOrCreateEntryReference(FUN_00e3e840_data* data, int key);
+    void FindOrCreateEntryReference(FindWorldByKey_data* data, int key);
 };
 
-struct FUN_00e3e840_class
+struct FindWorldByKey_Class
 {
     void* m_pUnknown0;
     void* m_pUnknown1;
     unsigned char* m_pItems;
     int m_uiItemCount;
 
-    FUN_00e3e840_result* FindWorldByKey(FUN_00e3e840_result* result, int key);
+    FindWorldByKey_result* FindWorldByKey(FindWorldByKey_result* result, int key);
 };
 
 // @fnv 0x00e3e840
 // pdb: hkxAttributeHolder::findAttributeVariantByName | hkxAttributeHolder.obj | retail, object-file run extension, low
 // pdb params: name
 // pdb locals: v, var
-FUN_00e3e840_result* FUN_00e3e840_class::FindWorldByKey(FUN_00e3e840_result* result, int key)
+FindWorldByKey_result* FindWorldByKey_Class::FindWorldByKey(FindWorldByKey_result* result, int key)
 {
-    FUN_00e3e840_data data;
+    FindWorldByKey_data data;
 
     if (key != 0)
     {
@@ -210,7 +210,7 @@ FUN_00e3e840_result* FUN_00e3e840_class::FindWorldByKey(FUN_00e3e840_result* res
 
             do
             {
-                reinterpret_cast<FUN_00e5c4d0_class*>(m_pItems + offset)->FindOrCreateEntryReference(&data, key);
+                reinterpret_cast<FindOrCreateEntryReference_Class*>(m_pItems + offset)->FindOrCreateEntryReference(&data, key);
 
                 if (data.m_pWorld)
                 {
@@ -233,15 +233,15 @@ FUN_00e3e840_result* FUN_00e3e840_class::FindWorldByKey(FUN_00e3e840_result* res
     result->AssignObject(&data.m_value0);
     return result;
 }
-}  // namespace fnv_00e3e840
+}  // namespace fnv_FindWorldByKey
 
-extern int DAT_012681d4;
+extern int g_pReferencedObjectLockState;
 
 // @fnv 0x00c90480
 // src: COMMUNITY 0x00c90480
 int __cdecl hkReferencedObject_getLockMode()
 {
-    return *(int*)(DAT_012681d4 + 8);
+    return *(int*)(g_pReferencedObjectLockState + 8);
 }
 
 struct ThreadMode_9bf0
@@ -424,14 +424,14 @@ struct ThreadMode_9bf0
 __declspec(thread) ThreadMode_9bf0 tls_9bf0;
 struct Object_9bf0
 {
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
 struct Owner_9bf0
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14;
     Object_9bf0* m_object;
-    void UpdateState_00c89bf0(Object_9bf0* next);
+    void SetReferencedObject(Object_9bf0* next);
 };
 struct RestoreMode_9bf0
 {
@@ -446,14 +446,14 @@ struct RestoreMode_9bf0
     }
 };
 // @fnv 0x00c89bf0
-// src: GUESS 0x00c89bf0 (confidence: low)
-void Owner_9bf0::UpdateState_00c89bf0(Object_9bf0* apObject)
+// src: GUESS 0x00c89bf0 (confidence: high)
+void Owner_9bf0::SetReferencedObject(Object_9bf0* apObject)
 {
     RestoreMode_9bf0 scoped;
     if (apObject)
-        apObject->FUN_00c90510();
+        apObject->hkReferencedObject_addReference();
     if (m_object)
-        m_object->FUN_00c905b0();
+        m_object->hkReferencedObject_removeReference();
     m_object = apObject;
 }
 
@@ -478,8 +478,8 @@ void CreateAndInitObj()
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
-extern int DAT_012681d4;
-extern int DAT_012681d8;
+extern int g_pReferencedObjectLockState;
+extern int g_uiLockHeldTlsIndex;
 
 // Increments the TLS-guarded counter if the TLS slot holds the sentinel, otherwise enters the critical section, resets the counter to 1 and sets the TLS slot.
 // @fnv 0x00c90490
@@ -487,23 +487,24 @@ extern int DAT_012681d8;
 // pdb: hkReferencedObject::lockAll | hkReferencedObject.obj | debug, call graph, high
 void __cdecl hkReferencedObject_lockAll()
 {
-    hkReferencedObjectLock* st = reinterpret_cast<hkReferencedObjectLock*>(DAT_012681d4);
-    if ((int)TlsGetValue(DAT_012681d8) == 0x23df4554)
+    hkReferencedObjectLock* st = reinterpret_cast<hkReferencedObjectLock*>(g_pReferencedObjectLockState);
+    if ((int)TlsGetValue(g_uiLockHeldTlsIndex) == 0x23df4554)
     {
         st->m_lLockCount++;
         return;
     }
     EnterCriticalSection(&st->m_kCriticalSection);
     st->m_lLockCount = 1;
-    TlsSetValue(DAT_012681d8, (void*)0x23df4554);
+    TlsSetValue(g_uiLockHeldTlsIndex, (void*)0x23df4554);
 }
 
-extern int DAT_012681d4;
+extern int g_pReferencedObjectLockState;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long dwTlsIndex, void* pvValue);
 
 // @fnv 0x00c905b0
+// src: XBOX_RETAIL_PDB 0x00c905b0
 // pdb: hkReferencedObject::removeReference | hkReferencedObject.obj | retail, upstream name already matches, high
 void hkReferencedObject::removeReference() const
 {
@@ -515,8 +516,8 @@ void hkReferencedObject::removeReference() const
             delete this;
             return;
         }
-        hkReferencedObjectLock* pkLock = reinterpret_cast<hkReferencedObjectLock*>(DAT_012681d4);
-        const unsigned long& kTls = reinterpret_cast<const unsigned long*>(&DAT_012681d4)[1];
+        hkReferencedObjectLock* pkLock = reinterpret_cast<hkReferencedObjectLock*>(g_pReferencedObjectLockState);
+        const unsigned long& kTls = reinterpret_cast<const unsigned long*>(&g_pReferencedObjectLockState)[1];
         if (pkLock->m_multiThreaded == 1 && TlsGetValue(kTls) != reinterpret_cast<void*>(0x23df4554))
         {
             if (TlsGetValue(kTls) == reinterpret_cast<void*>(0x23df4554))
@@ -545,8 +546,8 @@ void hkReferencedObject::removeReference() const
 
 struct ObjectRef
 {
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
 extern __declspec(thread) int g_threadFlag;
 struct ThreadFlagGuard
@@ -561,7 +562,7 @@ struct ThreadFlagGuard
         g_threadFlag = previousFlag;
     }
 };
-struct FUN_00ca9b40_class
+struct ahkpMalleableConstraintData
 {
     void** m_pVTable;
     short m_uiObjectFlags;
@@ -575,13 +576,13 @@ struct FUN_00ca9b40_class
 // pdb: ahkpMalleableConstraintData::SetChild | bhkMalleableConstraint.obj | retail, call graph, high
 // pdb params: apData
 // pdb locals: tempMemContext
-void FUN_00ca9b40_class::ahkpMalleableConstraintData_SetChild(ObjectRef* apData)
+void ahkpMalleableConstraintData::ahkpMalleableConstraintData_SetChild(ObjectRef* apData)
 {
     ThreadFlagGuard guard;
     if (apData)
-        apData->FUN_00c90510();
+        apData->hkReferencedObject_addReference();
     if (m_pObject)
-        m_pObject->FUN_00c905b0();
+        m_pObject->hkReferencedObject_removeReference();
     m_pObject = apData;
 }
 
@@ -598,7 +599,7 @@ struct DeviceCallback
 };
 struct Resource
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 struct DeviceOwner;
 struct DeviceSubobject
@@ -620,7 +621,7 @@ struct InputObject
     }
 };
 Resource* __cdecl bhkConstraintManager_LoadBinary(InputObject*);
-struct FUN_00ca9ce0_class
+struct hkMalleableConstraintCinfo
 {
     int unk00;
     DeviceOwner* m_pOwnerObject;
@@ -628,24 +629,25 @@ struct FUN_00ca9ce0_class
     void ProcessInput(InputObject*);
 };
 // @fnv 0x00ca9ce0
+// src: XBOX_RETAIL_PDB 0x00ca9ce0
 // pdb: hkMalleableConstraintCinfo::LoadBinary | bhkMalleableConstraint.obj | retail, object-file gap fill, high
 // pdb params: arStream
 // pdb locals: pd, pcd
-void FUN_00ca9ce0_class::ProcessInput(InputObject* arStream)
+void hkMalleableConstraintCinfo::ProcessInput(InputObject* arStream)
 {
     hkConstraintCinfo_LoadBinary(arStream);
     DeviceOwner* owner = m_pOwnerObject;
     Resource* resource = bhkConstraintManager_LoadBinary(arStream);
     owner->ahkpMalleableConstraintData_SetChild(resource);
     owner->m_subobject.hkpBridgeConstraintAtom_init(owner);
-    resource->FUN_00c905b0();
+    resource->hkReferencedObject_removeReference();
     DeviceCallback* callback = arStream->GetCallback();
     callback->Process(&owner->m_payload);
 }
 
-struct FUN_00d1df70
+struct hkReferencedObject_View
 {
-    void FUN_00c90510() throw();
+    void hkReferencedObject_addReference() throw();
     void removeReference() throw();
 };
 
@@ -656,7 +658,7 @@ template <class T> struct hkRefPtrE3EE
     hkRefPtrE3EE(const hkRefPtrE3EE& rp) throw()
     {
         if (rp.m_pRetainedObject)
-            rp.m_pRetainedObject->FUN_00c90510();
+            rp.m_pRetainedObject->hkReferencedObject_addReference();
         m_pRetainedObject = rp.m_pRetainedObject;
     }
     ~hkRefPtrE3EE() throw()
@@ -667,7 +669,7 @@ template <class T> struct hkRefPtrE3EE
     void operator=(T* e) throw()
     {
         if (e)
-            e->FUN_00c90510();
+            e->hkReferencedObject_addReference();
         if (m_pRetainedObject)
             m_pRetainedObject->removeReference();
         m_pRetainedObject = e;
@@ -681,7 +683,7 @@ template <class T> struct hkRefPtrE3EE
 
 struct HeapEntryE3EE
 {
-    hkRefPtrE3EE<FUN_00d1df70> m_object;
+    hkRefPtrE3EE<hkReferencedObject_View> m_object;
     int m_primary;
     int m_secondary;
 };
@@ -717,13 +719,13 @@ void __cdecl SiftDownHeap(HeapEntryE3EE* apEntries, int aiIndex, int aiCount, He
     apEntries[aiIndex - 1] = entryTemp;
 }
 
-struct Ref_00c89b60
+struct hkReferencedObject_Ref
 {
-    void __thiscall FUN_00c90510();
-    void __thiscall FUN_00c905b0();
+    void __thiscall hkReferencedObject_addReference();
+    void __thiscall hkReferencedObject_removeReference();
 };
 
-struct Tls_00c89b60
+struct SetRetainedReference_Tls
 {
     int unk000;
     int unk004;
@@ -901,65 +903,65 @@ struct Tls_00c89b60
     int unk2b4;
 };
 
-extern __declspec(thread) Tls_00c89b60 tls_00c89b60;
+extern __declspec(thread) SetRetainedReference_Tls SetRetainedReference_00c89b60;
 
-struct Scope_00c89b60
+struct SetRetainedReference_Scope
 {
     int saved;
-    Scope_00c89b60()
+    SetRetainedReference_Scope()
     {
-        saved = tls_00c89b60.unk2b4;
-        tls_00c89b60.unk2b4 = 0x10;
+        saved = SetRetainedReference_00c89b60.unk2b4;
+        SetRetainedReference_00c89b60.unk2b4 = 0x10;
     }
-    ~Scope_00c89b60()
+    ~SetRetainedReference_Scope()
     {
-        tls_00c89b60.unk2b4 = saved;
+        SetRetainedReference_00c89b60.unk2b4 = saved;
     }
 };
 
-struct Obj_00c89b60
+struct SetRetainedReference_Class
 {
     void* unk00;
     int unk04;
     int unk08;
     int unk0C;
     int unk10;
-    Ref_00c89b60* m_pReference;
-    void __thiscall SetRetainedReference(Ref_00c89b60* r);
+    hkReferencedObject_Ref* m_pReference;
+    void __thiscall SetRetainedReference(hkReferencedObject_Ref* r);
 };
 
-// Sets m_pReference to r, calling FUN_00c90510 on the new reference and FUN_00c905b0 on the old one if present.
+// Sets m_pReference to r, calling hkReferencedObject_addReference on the new reference and hkReferencedObject_removeReference on the old one if present.
 // @fnv 0x00c89b60
 // src: GUESS 0x00c89b60 (confidence: medium)
-void __thiscall Obj_00c89b60::SetRetainedReference(Ref_00c89b60* apReference)
+void __thiscall SetRetainedReference_Class::SetRetainedReference(hkReferencedObject_Ref* apReference)
 {
-    Scope_00c89b60 s;
+    SetRetainedReference_Scope s;
     if (apReference)
-        apReference->FUN_00c90510();
+        apReference->hkReferencedObject_addReference();
     if (m_pReference)
-        m_pReference->FUN_00c905b0();
+        m_pReference->hkReferencedObject_removeReference();
     m_pReference = apReference;
 }
 
 namespace hkSingletonC904 {
-extern hkReferencedObjectLock* DAT_012681d4;
+extern hkReferencedObjectLock* g_pReferencedObjectLockState;
 }
 
 static inline void replaceInstanceC904(hkReferencedObjectLock* p)
 {
-    if (hkSingletonC904::DAT_012681d4)
-        ReleaseUnserializedReference(hkSingletonC904::DAT_012681d4);
-    hkSingletonC904::DAT_012681d4 = p;
+    if (hkSingletonC904::g_pReferencedObjectLockState)
+        ReleaseUnserializedReference(hkSingletonC904::g_pReferencedObjectLockState);
+    hkSingletonC904::g_pReferencedObjectLockState = p;
 }
 
-// Sets the singleton lock mode, creating the lock first if DAT_012681d4 is null.
+// Sets the singleton lock mode, creating the lock first if g_pReferencedObjectLockState is null.
 // @fnv 0x00c90420
-// src: HAVOK_LIB 0x00c90420
+// src: XBOX_RETAIL_PDB 0x00c90420
 // pdb: hkReferencedObject::lockInit | hkReferencedObject.obj | retail, upstream name already matches, high
 // pdb params: lockMode
 void __cdecl hkReferencedObject_lockInit(int lockMode)
 {
-    if (!hkSingletonC904::DAT_012681d4)
+    if (!hkSingletonC904::g_pReferencedObjectLockState)
     {
         hkReferencedObjectLock* p = new hkReferencedObjectLock();
         p->m_multiThreaded = lockMode;
@@ -967,37 +969,38 @@ void __cdecl hkReferencedObject_lockInit(int lockMode)
     }
     else
     {
-        hkSingletonC904::DAT_012681d4->m_multiThreaded = lockMode;
+        hkSingletonC904::g_pReferencedObjectLockState->m_multiThreaded = lockMode;
     }
 }
 
-extern int DAT_012681d4;
-extern int DAT_012681d8;
-extern int(__stdcall* DAT_00fdf044)(int);
-extern int(__stdcall* DAT_00fdf04c)(int, int);
-extern void(__stdcall* DAT_00fdf05c)(void*);
-extern void(__stdcall* DAT_00fdf100)(void*);
+extern int g_pReferencedObjectLockState;
+extern int g_uiLockHeldTlsIndex;
+extern int(__stdcall* g_pfnTlsGetValue)(int);
+extern int(__stdcall* g_pfnTlsSetValue)(int, int);
+extern void(__stdcall* g_pEnterCriticalSection)(void*);
+extern void(__stdcall* __imp__LeaveCriticalSection_00fdf100)(void*);
 
 // @fnv 0x00c90510
+// src: XBOX_RETAIL_PDB 0x00c90510
 // pdb: hkReferencedObject::addReference | hkReferencedObject.obj | retail, upstream name already matches, high
 void hkReferencedObject::addReference() const
 {
     if (!m_memSizeAndFlags)
         return;
 
-    int* state = (int*)DAT_012681d4;
+    int* state = (int*)g_pReferencedObjectLockState;
     int one = 1;
 
     if (state[2] == one)
     {
-        int(__stdcall * getValue)(int) = DAT_00fdf044;
-        int value = getValue(DAT_012681d8);
+        int(__stdcall * getValue)(int) = g_pfnTlsGetValue;
+        int value = getValue(g_uiLockHeldTlsIndex);
 
         if (value != 0x23df4554)
         {
-            value = getValue(DAT_012681d8);
+            value = getValue(g_uiLockHeldTlsIndex);
 
-            int(__stdcall * setValue)(int, int) = DAT_00fdf04c;
+            int(__stdcall * setValue)(int, int) = g_pfnTlsSetValue;
 
             if (value == 0x23df4554)
             {
@@ -1005,9 +1008,9 @@ void hkReferencedObject::addReference() const
             }
             else
             {
-                DAT_00fdf05c(state + 6);
+                g_pEnterCriticalSection(state + 6);
                 state[3] = one;
-                setValue(DAT_012681d8, 0x23df4554);
+                setValue(g_uiLockHeldTlsIndex, 0x23df4554);
             }
 
             m_referenceCount += one;
@@ -1015,8 +1018,8 @@ void hkReferencedObject::addReference() const
 
             if (state[3] <= 0)
             {
-                setValue(DAT_012681d8, 0);
-                DAT_00fdf100(state + 6);
+                setValue(g_uiLockHeldTlsIndex, 0);
+                __imp__LeaveCriticalSection_00fdf100(state + 6);
             }
 
             return;
@@ -1026,7 +1029,7 @@ void hkReferencedObject::addReference() const
     m_referenceCount += one;
 }
 
-namespace fnv_00cc49b0 {
+namespace fnv_SetChild {
 extern __declspec(thread) int tlsMode;
 struct ShortPair
 {
@@ -1041,7 +1044,7 @@ struct ByteFlag
     ByteFlag(const ByteFlag& other) : value(other.value)
     {}
 };
-struct FUN_00c90510_class
+struct addReference_Class
 {
     virtual void vf00();
     virtual void vf04();
@@ -1053,23 +1056,23 @@ struct FUN_00c90510_class
     virtual void vf1c();
     virtual void vf20();
     virtual void vf24(ByteFlag flag, ShortPair* output);
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
-struct FUN_00cc49b0_class;
-struct FUN_00d21ce0_class
+struct ahkpBreakableConstraintData;
+struct hkpBridgeConstraintAtom_init_Class
 {
     int unk0c, unk10, unk14;
-    void hkpBridgeConstraintAtom_init(FUN_00cc49b0_class* parent);
+    void hkpBridgeConstraintAtom_init(ahkpBreakableConstraintData* parent);
 };
-struct FUN_00cc49b0_class
+struct ahkpBreakableConstraintData
 {
     int unk00, unk04, unk08;
-    FUN_00d21ce0_class subobject;
-    FUN_00c90510_class* owner;
+    hkpBridgeConstraintAtom_init_Class subobject;
+    addReference_Class* owner;
     unsigned short state;
     unsigned short substate;
-    void ahkpBreakableConstraintData_SetChild(FUN_00c90510_class* apData);
+    void ahkpBreakableConstraintData_SetChild(addReference_Class* apData);
 };
 struct ScopedThreadState
 {
@@ -1084,19 +1087,19 @@ struct ScopedThreadState
         tlsMode = previous;
     }
 };
-// Retains value if present, releases owner if present, assigns value, copies two values from vf24, and calls subobject.FUN_00d21ce0(this).
+// Retains value if present, releases owner if present, assigns value, copies two values from vf24, and calls subobject.hkpBridgeConstraintAtom_init(this).
 // @fnv 0x00cc49b0
-// src: XBOX_PDB 0x00cc49b0
+// src: XBOX_RETAIL_PDB 0x00cc49b0
 // pdb: ahkpBreakableConstraintData::SetChild | bhkBreakableConstraint.obj | retail, upstream name already matches, high
 // pdb params: apData
 // pdb locals: info, tempMemContext
-void FUN_00cc49b0_class::ahkpBreakableConstraintData_SetChild(FUN_00c90510_class* apData)
+void ahkpBreakableConstraintData::ahkpBreakableConstraintData_SetChild(addReference_Class* apData)
 {
     ScopedThreadState thread;
     if (apData)
-        apData->FUN_00c90510();
+        apData->hkReferencedObject_addReference();
     if (owner)
-        owner->FUN_00c905b0();
+        owner->hkReferencedObject_removeReference();
     owner = apData;
     ShortPair result;
     owner->vf24(ByteFlag(true), &result);
@@ -1104,7 +1107,7 @@ void FUN_00cc49b0_class::ahkpBreakableConstraintData_SetChild(FUN_00c90510_class
     substate = (unsigned short)result.second;
     subobject.hkpBridgeConstraintAtom_init(this);
 }
-}  // namespace fnv_00cc49b0
+}  // namespace fnv_SetChild
 
 // Inline stream operations used by this unit accompany the shared declarations.
 inline NiBinaryStream* NiStream::GetBinaryStream()
@@ -1130,17 +1133,17 @@ class WorldObjectStreamState
     void ahkpBreakableConstraintData_SetChild(hkReferencedObject* apData) throw();
 };
 
-class FUN_00d53200_class
+class LoadBinary_Class_00d53200
 {
   public:
-    virtual ~FUN_00d53200_class();
+    virtual ~LoadBinary_Class_00d53200();
     void hkConstraintCinfo_LoadBinary(NiStream& arStream);
 };
 
 hkReferencedObject* __cdecl bhkConstraintManager_LoadBinary(NiStream& arStream) throw();
 
 // This loader's state pointer is at +0x4; bhkWorldObject's inherited Havok pointer is at +0x8.
-class WorldObjectStreamLoader : public FUN_00d53200_class
+class WorldObjectStreamLoader : public LoadBinary_Class_00d53200
 {
   public:
     WorldObjectStreamState* m_pPointer;
@@ -1150,7 +1153,7 @@ class WorldObjectStreamLoader : public FUN_00d53200_class
 
 // Reads a shape, attaches it to the hkpWorldObject, and deserializes its layer and flags from the stream.
 // @fnv 0x00cc4e10
-// src: XBOX_PDB 0x00cc4e10
+// src: XBOX_RETAIL_PDB 0x00cc4e10
 // pdb: hkBreakableConstraintCinfo::LoadBinary | bhkBreakableConstraint.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: pd, pcd
@@ -1167,8 +1170,8 @@ void WorldObjectStreamLoader::hkBreakableConstraintCinfo_LoadBinary(NiStream& ar
 
 struct RcObject
 {
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
 struct SortEntry
 {
@@ -1179,6 +1182,7 @@ struct SortEntry
 void __cdecl SiftDownHeap(SortEntry* entries, int index, int count, int compare);
 // Sorts an array of SortEntry in place using a heap sort, sifting down to build the heap and then extracting elements.
 // @fnv 0x00e3eff0
+// src: XBOX_RETAIL_PDB 0x00e3eff0
 // pdb: D3DXShader::HeapSort | cprogram.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: pfnCompare, pVal, cVal, pContext
 void __cdecl HeapSort(SortEntry* entries, int count, int compare)
@@ -1196,15 +1200,15 @@ void __cdecl HeapSort(SortEntry* entries, int count, int compare)
         do
         {
             if (entries->object)
-                entries->object->FUN_00c90510();
+                entries->object->hkReferencedObject_addReference();
             SortEntry copyEntry = *entries;
             if (entries != last)
             {
                 RcObject* GetObject = last->object;
                 if (GetObject)
-                    GetObject->FUN_00c90510();
+                    GetObject->hkReferencedObject_addReference();
                 if (entries->object)
-                    entries->object->FUN_00c905b0();
+                    entries->object->hkReferencedObject_removeReference();
                 entries->object = GetObject;
             }
             entries->key = last->key;
@@ -1212,9 +1216,9 @@ void __cdecl HeapSort(SortEntry* entries, int count, int compare)
             if (last != &copyEntry)
             {
                 if (copyEntry.object)
-                    copyEntry.object->FUN_00c90510();
+                    copyEntry.object->hkReferencedObject_addReference();
                 if (last->object)
-                    last->object->FUN_00c905b0();
+                    last->object->hkReferencedObject_removeReference();
                 last->object = copyEntry.object;
             }
             last->key = copyEntry.key;
@@ -1223,15 +1227,15 @@ void __cdecl HeapSort(SortEntry* entries, int count, int compare)
             --last;
             SiftDownHeap(entries, 1, remaining, compare);
             if (copyEntry.object)
-                copyEntry.object->FUN_00c905b0();
+                copyEntry.object->hkReferencedObject_removeReference();
         } while (remaining >= 1);
     }
 }
 
 struct Resource_e3eb
 {
-    void FUN_00c90510() throw();
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_addReference() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 
 template <class T> struct hkRefPtr_e3eb
@@ -1242,19 +1246,19 @@ template <class T> struct hkRefPtr_e3eb
     hkRefPtr_e3eb(T* const& e) throw()
     {
         if (e)
-            e->FUN_00c90510();
+            e->hkReferencedObject_addReference();
         m_pRetainedObject = e;
     }
     hkRefPtr_e3eb(const hkRefPtr_e3eb& rp) throw()
     {
         if (rp.m_pRetainedObject)
-            rp.m_pRetainedObject->FUN_00c90510();
+            rp.m_pRetainedObject->hkReferencedObject_addReference();
         m_pRetainedObject = rp.m_pRetainedObject;
     }
     ~hkRefPtr_e3eb() throw()
     {
         if (m_pRetainedObject)
-            m_pRetainedObject->FUN_00c905b0();
+            m_pRetainedObject->hkReferencedObject_removeReference();
         m_pRetainedObject = 0;
     }
 };
@@ -1287,8 +1291,8 @@ hkRefPtr_e3eb<Resource_e3eb> Container_e3eb::FindResourceRecursively(Resource_e3
 
 struct E5C4Obj
 {
-    void FUN_00c90510();
-    void FUN_00c905b0();
+    void hkReferencedObject_addReference();
+    void hkReferencedObject_removeReference();
 };
 
 struct E5C4Ref
@@ -1298,7 +1302,7 @@ struct E5C4Ref
     {
         if (o.p != 0)
         {
-            o.p->FUN_00c90510();
+            o.p->hkReferencedObject_addReference();
         }
         p = o.p;
     }
@@ -1351,22 +1355,22 @@ E5C4Ref E5C4Foo::FindOrCreateEntryReference(E5C4Key akKey)
     E5C4Ref r(*slot);
     if ((bCreated & 1) != 0 && akKey.p != 0)
     {
-        akKey.p->FUN_00c905b0();
+        akKey.p->hkReferencedObject_removeReference();
     }
     return r;
 }
 
 extern "C" void _ReadWriteBarrier(void);
-volatile int S00e3eba0_sink;
-__declspec(noinline) void __fastcall FUN_00c90510(void* self)
+volatile int ReplaceObject_sink;
+__declspec(noinline) void __fastcall hkReferencedObject_addReference(void* self)
 {
-    S00e3eba0_sink = (int)self;
+    ReplaceObject_sink = (int)self;
 }
-__declspec(noinline) void __fastcall FUN_00c905b0(void* self)
+__declspec(noinline) void __fastcall hkReferencedObject_removeReference(void* self)
 {
-    S00e3eba0_sink = (int)self + 1;
+    ReplaceObject_sink = (int)self + 1;
 }
-struct S00e3eba0_class
+struct TESContainer
 {
     void** m_pVTable;
     int unk04;
@@ -1378,16 +1382,17 @@ struct S00e3eba0_class
     int unk1C;
     int unk20;
     int unk24;
-    S00e3eba0_class** m_items;
+    TESContainer** m_items;
     int m_uiItemCount;
     void ReplaceObject(hkReferencedObject* oldObject, hkReferencedObject* GetObject);
 };
 // If m_pShape equals oldObject, replaces it with GetObject; then recursively applies the operation to every item in m_items.
 // @fnv 0x00e3eba0
+// src: XBOX_DEBUG_PDB 0x00e3eba0
 // pdb: TESContainer::ReplaceObject | TESContainer.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays; only the method name matches, on a class other than the PDB class, so its parameter names are not applied
 // pdb params (unverified): apObject, apReplace
 // pdb locals (unverified): pkList, pobj
-void S00e3eba0_class::ReplaceObject(hkReferencedObject* oldObject, hkReferencedObject* apNewObject)
+void TESContainer::ReplaceObject(hkReferencedObject* oldObject, hkReferencedObject* apNewObject)
 {
     if (m_pShape == (void*)oldObject)
     {
@@ -1395,9 +1400,9 @@ void S00e3eba0_class::ReplaceObject(hkReferencedObject* oldObject, hkReferencedO
         if (m_pShape != (void*)apNewObject)
         {
             if (apNewObject)
-                FUN_00c90510(apNewObject);
+                hkReferencedObject_addReference(apNewObject);
             if (m_pShape)
-                FUN_00c905b0(m_pShape);
+                hkReferencedObject_removeReference(m_pShape);
             m_pShape = apNewObject;
         }
     }
@@ -1405,23 +1410,23 @@ void S00e3eba0_class::ReplaceObject(hkReferencedObject* oldObject, hkReferencedO
         m_items[i]->ReplaceObject(oldObject, apNewObject);
 }
 
-// Calls FUN_00c903b0 for each strided item, acquiring the critical section when multi-threaded mode is enabled and TLS lacks the marker.
+// Calls ReleaseReference for each strided item, acquiring the critical section when multi-threaded mode is enabled and TLS lacks the marker.
 // @fnv 0x00c90740
-// src: HAVOK_LIB 0x00c90740
+// src: XBOX_RETAIL_PDB 0x00c90740
 // pdb: hkReferencedObject::removeReferences | hkReferencedObject.obj | retail, upstream name already matches, high
 // pdb params: objects, numObjects, pointerStriding
 void __cdecl hkReferencedObject_removeReferences(void* objects, int numObjects, int pointerStriding)
 {
-    hkReferencedObjectLock* guard = (hkReferencedObjectLock*)DAT_012681d4;
-    if (guard->m_multiThreaded != 0 && TlsGetValue(DAT_012681d8) != (void*)0x23df4554)
+    hkReferencedObjectLock* guard = (hkReferencedObjectLock*)g_pReferencedObjectLockState;
+    if (guard->m_multiThreaded != 0 && TlsGetValue(g_uiLockHeldTlsIndex) != (void*)0x23df4554)
     {
-        if (TlsGetValue(DAT_012681d8) == (void*)0x23df4554)
+        if (TlsGetValue(g_uiLockHeldTlsIndex) == (void*)0x23df4554)
             ++guard->m_lLockCount;
         else
         {
             EnterCriticalSection(&guard->m_kCriticalSection);
             guard->m_lLockCount = 1;
-            TlsSetValue(DAT_012681d8, (void*)0x23df4554);
+            TlsSetValue(g_uiLockHeldTlsIndex, (void*)0x23df4554);
         }
         if (numObjects > 0)
         {
@@ -1434,7 +1439,7 @@ void __cdecl hkReferencedObject_removeReferences(void* objects, int numObjects, 
         }
         if (--guard->m_lLockCount <= 0)
         {
-            TlsSetValue(DAT_012681d8, 0);
+            TlsSetValue(g_uiLockHeldTlsIndex, 0);
             LeaveCriticalSection(&guard->m_kCriticalSection);
         }
     }
@@ -1454,17 +1459,17 @@ void __cdecl hkReferencedObject_removeReferences(void* objects, int numObjects, 
     }
 }
 
-// Calls FUN_00c903a0 on each object, acquiring the critical section when multi-threaded mode is enabled and TLS lacks the marker.
+// Calls AddUnserializedReference on each object, acquiring the critical section when multi-threaded mode is enabled and TLS lacks the marker.
 // @fnv 0x00c90670
-// src: HAVOK_LIB 0x00c90670
+// src: XBOX_RETAIL_PDB 0x00c90670
 // pdb: hkReferencedObject::addReferences | hkReferencedObject.obj | retail, upstream name already matches, high
 // pdb params: objects, numObjects, pointerStriding
 void __cdecl hkReferencedObject_addReferences(const void* objects, int numObjects, int pointerStriding)
 {
-    hkReferencedObjectLock* lock = (hkReferencedObjectLock*)DAT_012681d4;
-    if (lock->m_multiThreaded && (unsigned int)TlsGetValue(DAT_012681d8) != 0x23df4554)
+    hkReferencedObjectLock* lock = (hkReferencedObjectLock*)g_pReferencedObjectLockState;
+    if (lock->m_multiThreaded && (unsigned int)TlsGetValue(g_uiLockHeldTlsIndex) != 0x23df4554)
     {
-        if ((unsigned int)TlsGetValue(DAT_012681d8) == 0x23df4554)
+        if ((unsigned int)TlsGetValue(g_uiLockHeldTlsIndex) == 0x23df4554)
         {
             lock->m_lLockCount++;
         }
@@ -1472,7 +1477,7 @@ void __cdecl hkReferencedObject_addReferences(const void* objects, int numObject
         {
             EnterCriticalSection(&lock->m_kCriticalSection);
             lock->m_lLockCount = 1;
-            TlsSetValue(DAT_012681d8, (void*)0x23df4554);
+            TlsSetValue(g_uiLockHeldTlsIndex, (void*)0x23df4554);
         }
         for (int i = 0; i < numObjects; ++i)
         {
@@ -1482,7 +1487,7 @@ void __cdecl hkReferencedObject_addReferences(const void* objects, int numObject
         --lock->m_lLockCount;
         if (lock->m_lLockCount <= 0)
         {
-            TlsSetValue(DAT_012681d8, 0);
+            TlsSetValue(g_uiLockHeldTlsIndex, 0);
             LeaveCriticalSection(&lock->m_kCriticalSection);
         }
     }
@@ -1498,15 +1503,15 @@ void __cdecl hkReferencedObject_addReferences(const void* objects, int numObject
 
 // Decrements the lock count and, when it is nonpositive, clears the TLS slot and leaves the critical section.
 // @fnv 0x00c904e0
-// src: HAVOK_LIB 0x00c904e0
+// src: XBOX_DEBUG_PDB 0x00c904e0
 // pdb: hkReferencedObject::unlockAll | hkReferencedObject.obj | debug, upstream name already matches, high
 void __cdecl hkReferencedObject_unlockAll()
 {
-    hkReferencedObjectLock* lock = reinterpret_cast<hkReferencedObjectLock*>(DAT_012681d4);
+    hkReferencedObjectLock* lock = reinterpret_cast<hkReferencedObjectLock*>(g_pReferencedObjectLockState);
     lock->m_lLockCount = lock->m_lLockCount - 1;
     if (lock->m_lLockCount <= 0)
     {
-        TlsSetValue(DAT_012681d8, 0);
+        TlsSetValue(g_uiLockHeldTlsIndex, 0);
         LeaveCriticalSection(&lock->m_kCriticalSection);
     }
 }

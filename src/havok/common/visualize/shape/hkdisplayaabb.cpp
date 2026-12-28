@@ -49,6 +49,7 @@ struct BoundsWriter
 };
 // Expands output capacity to at least 24, then writes 24 SIMD vertex values from the bounds min/max into output->values.
 // @fnv 0x00de1260
+// src: XBOX_RETAIL_PDB 0x00de1260
 // pdb: hkDisplayAABB::getWireframeGeometry | hkDisplayAABB.obj | retail, vtable slot, high
 // pdb params: lines, a
 void BoundsWriter::WriteBoundsVertices(VertexBuffer* lines, unsigned int allocator)
@@ -88,13 +89,13 @@ void BoundsWriter::WriteBoundsVertices(VertexBuffer* lines, unsigned int allocat
     lines->values[23] = _mm_setr_ps(this->maxX, this->minY, this->minZ, 0.0f);
 }
 
-namespace fnv_00de15c0 {
+namespace fnv_buildGeometry {
 // InitBoxMesh worker9 v1: __thiscall, no stack args, no frame in ORIG.
 // Allocates a 24B DisplayGeometry { VertArr verts; FaceArr faces; } via the singleton
 // allocator vtable slot +4, stores it at this->m_08, then pushes the 8 box
 // corners (this->m_60 / this->m_70) into verts and 12 index triples into faces.
 
-extern "C" const float DAT_01011d78;  // 0.0f (w component source)
+extern "C" const float g_fZeroE36120_01011d78;  // 0.0f (w component source)
 
 struct __declspec(align(16)) Vec4f
 {
@@ -188,6 +189,7 @@ struct ThisCls
 
 // Allocates a DisplayGeometry at m_08, appends the eight corners of the m_60 bounds as vertices, then appends 12 faces of three indices plus -1.
 // @fnv 0x00de15c0
+// src: XBOX_RETAIL_PDB 0x00de15c0
 // pdb: hkDisplayAABB::buildGeometry | hkDisplayAABB.obj | retail, vtable slot, high
 void ThisCls::InitBoxMesh()
 {
@@ -228,7 +230,7 @@ void ThisCls::InitBoxMesh()
             hkArrayUtil__reserve(ctx, a, newSize, 16);
         }
         a->size += 1;
-        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMinimumCorner.x, m_60.m_kMinimumCorner.y, m_60.m_kMinimumCorner.z, DAT_01011d78));
+        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMinimumCorner.x, m_60.m_kMinimumCorner.y, m_60.m_kMinimumCorner.z, g_fZeroE36120_01011d78));
     }
     {
         VertArr* a = &m_08->verts;
@@ -244,7 +246,7 @@ void ThisCls::InitBoxMesh()
             hkArrayUtil__reserve(ctx, a, newSize, 16);
         }
         a->size += 1;
-        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMinimumCorner.x, m_60.m_kMinimumCorner.y, m_60.m_kMaximumCorner.z, DAT_01011d78));
+        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMinimumCorner.x, m_60.m_kMinimumCorner.y, m_60.m_kMaximumCorner.z, g_fZeroE36120_01011d78));
     }
     {
         VertArr* a = &m_08->verts;
@@ -260,7 +262,7 @@ void ThisCls::InitBoxMesh()
             hkArrayUtil__reserve(ctx, a, newSize, 16);
         }
         a->size += 1;
-        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMaximumCorner.x, m_60.m_kMinimumCorner.y, m_60.m_kMaximumCorner.z, DAT_01011d78));
+        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMaximumCorner.x, m_60.m_kMinimumCorner.y, m_60.m_kMaximumCorner.z, g_fZeroE36120_01011d78));
     }
     {
         VertArr* a = &m_08->verts;
@@ -276,7 +278,7 @@ void ThisCls::InitBoxMesh()
             hkArrayUtil__reserve(ctx, a, newSize, 16);
         }
         a->size += 1;
-        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMaximumCorner.x, m_60.m_kMinimumCorner.y, m_60.m_kMinimumCorner.z, DAT_01011d78));
+        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMaximumCorner.x, m_60.m_kMinimumCorner.y, m_60.m_kMinimumCorner.z, g_fZeroE36120_01011d78));
     }
     {
         VertArr* a = &m_08->verts;
@@ -292,7 +294,7 @@ void ThisCls::InitBoxMesh()
             hkArrayUtil__reserve(ctx, a, newSize, 16);
         }
         a->size += 1;
-        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMinimumCorner.x, m_60.m_kMaximumCorner.y, m_60.m_kMinimumCorner.z, DAT_01011d78));
+        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMinimumCorner.x, m_60.m_kMaximumCorner.y, m_60.m_kMinimumCorner.z, g_fZeroE36120_01011d78));
     }
     {
         VertArr* a = &m_08->verts;
@@ -308,7 +310,7 @@ void ThisCls::InitBoxMesh()
             hkArrayUtil__reserve(ctx, a, newSize, 16);
         }
         a->size += 1;
-        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMinimumCorner.x, m_60.m_kMaximumCorner.y, m_60.m_kMaximumCorner.z, DAT_01011d78));
+        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMinimumCorner.x, m_60.m_kMaximumCorner.y, m_60.m_kMaximumCorner.z, g_fZeroE36120_01011d78));
     }
     {
         VertArr* a = &m_08->verts;
@@ -324,7 +326,7 @@ void ThisCls::InitBoxMesh()
             hkArrayUtil__reserve(ctx, a, newSize, 16);
         }
         a->size += 1;
-        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMaximumCorner.x, m_60.m_kMaximumCorner.y, m_60.m_kMaximumCorner.z, DAT_01011d78));
+        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMaximumCorner.x, m_60.m_kMaximumCorner.y, m_60.m_kMaximumCorner.z, g_fZeroE36120_01011d78));
     }
     {
         VertArr* a = &m_08->verts;
@@ -340,7 +342,7 @@ void ThisCls::InitBoxMesh()
             hkArrayUtil__reserve(ctx, a, newSize, 16);
         }
         a->size += 1;
-        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMaximumCorner.x, m_60.m_kMaximumCorner.y, m_60.m_kMinimumCorner.z, DAT_01011d78));
+        StorePs(&a->data[sz], _mm_setr_ps(m_60.m_kMaximumCorner.x, m_60.m_kMaximumCorner.y, m_60.m_kMinimumCorner.z, g_fZeroE36120_01011d78));
     }
 
     // 12 index triples into faces
@@ -585,4 +587,4 @@ void ThisCls::InitBoxMesh()
         fp->i3 = -1;
     }
 }
-}  // namespace fnv_00de15c0
+}  // namespace fnv_buildGeometry

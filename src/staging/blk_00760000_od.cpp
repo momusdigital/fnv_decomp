@@ -13,6 +13,7 @@ template <>
 void BSSimpleArray<NiFixedString, 1024>::Clear(bool freeStorage);
 
 // @fnv 0x007614a0
+// src: XBOX_DEBUG_PDB 0x007614a0
 // pdb: BSSimpleArray<NiFixedString,1024>::~BSSimpleArray<NiFixedString,1024> | CreditsMenu.obj | debug, call graph, high
 template <>
 BSSimpleArray<NiFixedString, 1024>::~BSSimpleArray()
@@ -20,19 +21,19 @@ BSSimpleArray<NiFixedString, 1024>::~BSSimpleArray()
     Clear(true);
 }
 
-extern bool* DAT_011d9510;
+extern bool* g_pDialogMenu;
 
 // @fnv 0x007624d0
-// src: XBOX_PDB 0x007624d0
+// src: XBOX_DEBUG_PDB 0x007624d0
 // pdb: DialogMenu::GetDialogSpeaker | DialogMenu.obj | debug, upstream name already matches, high
 TESSound* DialogMenu_GetDialogSpeaker()
 {
-    if (DAT_011d9510)
-        return reinterpret_cast<EffectSetting*>(DAT_011d9510)->GetCastSound();
+    if (g_pDialogMenu)
+        return reinterpret_cast<EffectSetting*>(g_pDialogMenu)->GetCastSound();
     return 0;
 }
 
-struct FUN_0076b610_Class
+struct NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty_Class
 {
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
 };
@@ -40,7 +41,7 @@ struct FUN_0076b610_Class
 // @fnv 0x0076b610
 // src: XBOX_PDB 0x0076b610
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,Tile *>::~NiTPointerListBase<NiTPointerAllocator<unsigned int>,Tile *> | HackingMenu.obj | debug, object-file run extension, low
-bool FUN_0076b610_Class::NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty()
+bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty_Class::NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty()
 {
     return *(int*)((char*)this + 8) == 0;
 }
@@ -53,40 +54,40 @@ bool BSSoundHandle::operator==(unsigned int value) const
 
 unsigned int __cdecl gm_GetTickCount();
 
-struct FUN_0076bda0_class
+struct BSTimer_View
 {
-    FUN_0076bda0_class* __thiscall BSTimer_ctor();
+    BSTimer_View* __thiscall BSTimer_ctor();
     void __thiscall BSTimer_Init(unsigned int);
 };
 
 // @fnv 0x0076bda0
 // src: XBOX_DEBUG_PDB 0x0076bda0
 // pdb: BSTimer::BSTimer | HUDMainMenu.obj | debug, call graph (shared callers), high
-FUN_0076bda0_class* __thiscall FUN_0076bda0_class::BSTimer_ctor()
+BSTimer_View* __thiscall BSTimer_View::BSTimer_ctor()
 {
     BSTimer_Init(gm_GetTickCount());
     return this;
 }
 
-struct FUN_00778950_Class
+struct GetField188_Class
 {
     unsigned int GetField188();
 };
 
 // @fnv 0x00778950
-unsigned int FUN_00778950_Class::GetField188()
+unsigned int GetField188_Class::GetField188()
 {
     return *(unsigned int*)((char*)this + 0x188);
 }
 
-struct FUN_0077a450_class
+struct SetFloats_Class
 {
     void SetFloats(float a, float b);
 };
 
 // Stores the two float arguments at offsets 0x7c and 0x80 of this object.
 // @fnv 0x0077a450
-void FUN_0077a450_class::SetFloats(float afValue1, float afValue2)
+void SetFloats_Class::SetFloats(float afValue1, float afValue2)
 {
     *(float*)((char*)this + 0x7c) = afValue1;
     *(float*)((char*)this + 0x80) = afValue2;
@@ -141,84 +142,88 @@ void BSSimpleArray<NiFixedString, 1024>::ReleaseElements(NiFixedString* data, un
         (data + i)->NiFixedString_ScalarDtor(0);
 }
 
-struct GlobalObject_0076b930
+struct BSSimpleList_BSSoundHandle_GlobalObject
 {
-    void __thiscall FUN_0076b930();
-    GlobalObject_0076b930* __thiscall FUN_0076b870(unsigned int flags);
+    void __thiscall ConstructZeroedListHead_Class();
+    BSSimpleList_BSSoundHandle_GlobalObject* __thiscall DeleteShuffleEntry(unsigned int flags);
 };
-// Calls FUN_0076b930 on this, frees this when flags has bit 0 set, and returns this.
+// Calls ConstructZeroedListHead_Class on this, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x0076b870
+// src: GUESS 0x0076b870 (confidence: low)
 // pdb: HackingMenu::WordList::ShuffleFn | HackingMenu.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSSoundHandle::operator==
 // pdb params: apString1, apString2
-GlobalObject_0076b930* __thiscall GlobalObject_0076b930::FUN_0076b870(unsigned int flags)
+BSSimpleList_BSSoundHandle_GlobalObject* __thiscall BSSimpleList_BSSoundHandle_GlobalObject::DeleteShuffleEntry(unsigned int flags)
 {
-    this->FUN_0076b930();
+    this->ConstructZeroedListHead_Class();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_0076b8a0_class
+struct BSSimpleList_BSSoundHandle
 {
     BSSimpleList<BSSoundHandle> m_kNode;
-    ~FUN_0076b8a0_class();
+    ~BSSimpleList_BSSoundHandle();
 };
 // Destructor that removes all elements from the contained BSSimpleList.
 // @fnv 0x0076b8a0
+// src: XBOX_RETAIL_PDB 0x0076b8a0
 // pdb: BSSimpleList<BSSoundHandle>::RemoveAll | HackingMenu.obj | retail, call graph, high
 // pdb locals: pkSave
-FUN_0076b8a0_class::~FUN_0076b8a0_class()
+BSSimpleList_BSSoundHandle::~BSSimpleList_BSSoundHandle()
 {
     m_kNode.RemoveAll();
 }
 
-namespace fnv_0076b900 {
-struct FUN_0076b900 : BSSoundHandle
+namespace fnv_ConstructSoundHandleCopy {
+struct ConstructSoundHandleCopy_Class : BSSoundHandle
 {
     int fldC;
-    FUN_0076b900(FUN_0076b900 const&);
+    ConstructSoundHandleCopy_Class(ConstructSoundHandleCopy_Class const&);
 };
 // @fnv 0x0076b900
+// src: GUESS 0x0076b900 (confidence: medium)
 // pdb: BSSimpleList<BSSoundHandle>::`scalar deleting destructor' | HackingMenu.obj | debug, object-file run extension, low
-FUN_0076b900::FUN_0076b900(FUN_0076b900 const& o) : BSSoundHandle(o)
+ConstructSoundHandleCopy_Class::ConstructSoundHandleCopy_Class(ConstructSoundHandleCopy_Class const& o) : BSSoundHandle(o)
 {
     fldC = 0;
 }
-}  // namespace fnv_0076b900
+}  // namespace fnv_ConstructSoundHandleCopy
 
-namespace fnv_0076b930 {
-struct FUN_0076b930
+namespace fnv_ConstructZeroedListHead {
+struct ConstructZeroedListHead_Class
 {
     BSSoundHandle _00;
     int _0C;
-    FUN_0076b930();
+    ConstructZeroedListHead_Class();
 };
 // Initializes the object: constructs the first member with sound ID zero and sets the field at offset 0x0C to 0.
 // @fnv 0x0076b930
+// src: GUESS 0x0076b930 (confidence: low)
 // pdb: BSSimpleList<BSSoundHandle>::~BSSimpleList<BSSoundHandle> | HackingMenu.obj | debug, object-file run extension, low
-FUN_0076b930::FUN_0076b930() : _00(0u)
+ConstructZeroedListHead_Class::ConstructZeroedListHead_Class() : _00(0u)
 {
     _0C = 0;
 }
-}  // namespace fnv_0076b930
+}  // namespace fnv_ConstructZeroedListHead
 
 struct WeatherEntry;
 struct G2
 {
     void __thiscall AddHead(WeatherEntry*&);
 };
-extern int g_011d970c;
+extern int g_QuestUpdateNameList;
 int __cdecl QuestUpdateManager_SortQuestNamesByPriorityFunction(WeatherEntry*, WeatherEntry*);
-// Adds a WeatherEntry to the list at g_011d970c and sorts it using FUN_0076bb00 as the comparison.
+// Adds a WeatherEntry to the list at g_QuestUpdateNameList and sorts it using QuestUpdateManager_SortQuestNamesByPriorityFunction as the comparison.
 // @fnv 0x0076baa0
-// src: COMMUNITY 0x0076baa0
+// src: XBOX_DEBUG_PDB 0x0076baa0
 // pdb: QuestUpdateManager::AddQuestNamesHead | HUDMainMenu.obj | debug, upstream name already matches, high
 // pdb params: pQuestUpdate
 void __cdecl QuestUpdateManager_AddQuestNamesHead(WeatherEntry* pQuestUpdate)
 {
-    ((G2*)&g_011d970c)->AddHead(pQuestUpdate);
-    ((BSSimpleList<WeatherEntry*>*)&g_011d970c)->Sort(&QuestUpdateManager_SortQuestNamesByPriorityFunction);
+    ((G2*)&g_QuestUpdateNameList)->AddHead(pQuestUpdate);
+    ((BSSimpleList<WeatherEntry*>*)&g_QuestUpdateNameList)->Sort(&QuestUpdateManager_SortQuestNamesByPriorityFunction);
 }
 
 // Compares the int at offset 0x214 of two objects, returning 1 if the first is greater, -1 if less, else 0.
@@ -313,6 +318,7 @@ struct TESFaction_RankDataView
     bool HasFlag40();
 };
 // @fnv 0x0077a590
+// src: XBOX_DEBUG_PDB 0x0077a590
 // pdb: TESQuest::GetFailed | HUDMainMenu.obj | debug, object-file gap fill, medium
 bool TESFaction_RankDataView::HasFlag40()
 {
@@ -320,6 +326,7 @@ bool TESFaction_RankDataView::HasFlag40()
 }
 
 // @fnv 0x0077f9a0
+// src: XBOX_DEBUG_PDB 0x0077f9a0
 // pdb: BSSimpleArray<HUDMainMenu::SubtitleData *,1024>::~BSSimpleArray<HUDMainMenu::SubtitleData *,1024> | HUDMainMenu.obj | debug, call graph (shared callers), high
 template <>
 BSSimpleArray<HUDMainMenu__SubtitleData*, 1024>::~BSSimpleArray()
@@ -483,34 +490,35 @@ class B76B560Base
     ~B76B560Base();
 };
 
-class FUN_0076b560 : public B76B560Base
+class DestroyTerminalIO_Class : public B76B560Base
 {
   public:
     B76B560Object* m_pkFirst;
     B76B560Object* m_pkSecond;
 
-    ~FUN_0076b560();
+    ~DestroyTerminalIO_Class();
 };
 
 // Destructor that deletes m_pkFirst and m_pkSecond.
 // @fnv 0x0076b560
+// src: GUESS 0x0076b560 (confidence: medium)
 // pdb: HackingMenu::TerminalIO::~TerminalIO | HackingMenu.obj | debug, object-file run extension, low
-FUN_0076b560::~FUN_0076b560()
+DestroyTerminalIO_Class::~DestroyTerminalIO_Class()
 {
     delete m_pkFirst;
     delete m_pkSecond;
 }
 
-struct FUN_0076b900
+struct ConstructSoundHandleCopy_Class
 {
     BSSoundHandle sound;
-    FUN_0076b900* next;
-    FUN_0076b900(const BSSoundHandle& owner);
+    ConstructSoundHandleCopy_Class* next;
+    ConstructSoundHandleCopy_Class(const BSSoundHandle& owner);
 };
 
 struct Owner : BSSoundHandle
 {
-    FUN_0076b900* first;
+    ConstructSoundHandleCopy_Class* first;
 
     void BSSimpleList_BSSoundHandle_AddHead(const BSSoundHandle* value);
 };
@@ -527,7 +535,7 @@ void Owner::BSSimpleList_BSSoundHandle_AddHead(const BSSoundHandle* value)
     {
         if (BSSoundHandle::operator!=(0))
         {
-            FUN_0076b900* entry = new FUN_0076b900(*this);
+            ConstructSoundHandleCopy_Class* entry = new ConstructSoundHandleCopy_Class(*this);
             entry->next = first;
             first = entry;
             BSSoundHandle::operator=(*value);
@@ -546,7 +554,7 @@ struct ListStub
     ListStub();
     ~ListStub();
 };
-struct B6815c0
+struct GetItem_Class
 {
     int c0;
     int c4;
@@ -561,10 +569,10 @@ struct B6815c0
     int e8;
     int ec;
     int f0;
-    B6815c0();
-    ~B6815c0();
+    GetItem_Class();
+    ~GetItem_Class();
 };
-struct C76bda0
+struct BSTimer
 {
     int e0;
     int e4;
@@ -574,21 +582,21 @@ struct C76bda0
     int f4;
     int f8;
     int fc;
-    C76bda0();
+    BSTimer();
 };
 struct TimeGlobalStub
 {
     int GetTime();
 };
-struct GO709f00Stub
+struct INIPrefSetting_GOStub
 {
     bool Check();
 };
 extern TimeGlobalStub g_timeGlobal;
-extern GO709f00Stub g_011d8a38;
-extern int DAT_011d96ac;
+extern INIPrefSetting_GOStub bCrossHair;
+extern int g_uiQuestObjectiveShownTime;
 
-struct FUN_0076bb40 : Menu
+struct HUDMainMenu : Menu
 {
     int unk28;
     int unk2c;
@@ -688,7 +696,7 @@ struct FUN_0076bb40 : Menu
     int unk1bc;
     unsigned int flags1c0;
     int unk1c4;
-    B6815c0 b1c8;
+    GetItem_Class b1c8;
     bool unk1fc;
     int unk200;
     bool unk204;
@@ -700,7 +708,7 @@ struct FUN_0076bb40 : Menu
     int unk218;
     int unk21c;
     int unk220;
-    C76bda0 c224;
+    BSTimer c224;
     int unk244;
     int unk248;
     int unk24c;
@@ -712,15 +720,16 @@ struct FUN_0076bb40 : Menu
     ListStub list264;
     ListStub list26c;
     float unk274;
-    FUN_0076bb40();
-    virtual ~FUN_0076bb40();
+    HUDMainMenu();
+    virtual ~HUDMainMenu();
 };
 
 void* __cdecl memset(void*, int, unsigned int);
 
 // @fnv 0x0076bb40
+// src: XBOX_DEBUG_PDB 0x0076bb40
 // pdb: HUDMainMenu::HUDMainMenu | HUDMainMenu.obj | debug, call graph, high
-FUN_0076bb40::FUN_0076bb40()
+HUDMainMenu::HUDMainMenu()
 {
     memset(&unk28, 0, 0x158);
     unk184 = 0;
@@ -731,11 +740,11 @@ FUN_0076bb40::FUN_0076bb40()
     unk248 = g_timeGlobal.GetTime();
     unk24c = -1;
     unk250 = -1;
-    flags1c0 = (g_011d8a38.Check() ? 0x40 : 0) | 0x3f | 0x80 | 0x100 | 0x200 | 0x400 | 0x800 | 0x1000 | 0x2000 |
+    flags1c0 = (bCrossHair.Check() ? 0x40 : 0) | 0x3f | 0x80 | 0x100 | 0x200 | 0x400 | 0x800 | 0x1000 | 0x2000 |
                0x4000 | 0x8000 | 0x10000;
     unk1c4 = 4;
     unk254 = false;
-    DAT_011d96ac = g_timeGlobal.GetTime();
+    g_uiQuestObjectiveShownTime = g_timeGlobal.GetTime();
     unk1fc = false;
     unk200 = 0;
     unk274 = 0.0f;
@@ -748,8 +757,8 @@ FUN_0076bb40::FUN_0076bb40()
     unk20c = 0;
 }
 
-namespace fnv_007617a0 {
-struct FUN_007642f0
+namespace fnv_DialogMenu {
+struct ListBox_int
 {
     int unk00;
     int unk04;
@@ -763,19 +772,19 @@ struct FUN_007642f0
     int unk24;
     int unk28;
     int unk2c;
-    FUN_007642f0();
-    ~FUN_007642f0();
+    ListBox_int();
+    ~ListBox_int();
 };
-struct B006815c0
+struct NiMatrix3_View
 {
     int unk00;
     int unk04;
-    B006815c0();
+    NiMatrix3_View();
 };
-extern bool DAT_011d9514;
-extern float DAT_011a008c;
+extern bool g_bDialogActive;
+extern float g_fDialogCameraTransitionPercent;
 void* __cdecl GetInstance();
-struct FUN_007617a0 : Menu
+struct DialogMenu : Menu
 {
     int unk28;
     int unk2c;
@@ -783,7 +792,7 @@ struct FUN_007617a0 : Menu
     int unk34;
     int unk38;
     int unk3c;
-    FUN_007642f0 member40;
+    ListBox_int member40;
     void* unk70;
     BSSoundHandle member74;
     int unk80;
@@ -826,9 +835,9 @@ struct FUN_007617a0 : Menu
     short unk106;
     float unk108;
     int unk10c;
-    B006815c0 member110;
-    B006815c0 member118;
-    B006815c0 member120;
+    NiMatrix3_View member110;
+    NiMatrix3_View member118;
+    NiMatrix3_View member120;
     int unk128;
     int unk12c;
     bool unk130;
@@ -838,15 +847,16 @@ struct FUN_007617a0 : Menu
     bool unk138;
     bool unk139;
     bool unk13a;
-    FUN_007617a0();
-    virtual ~FUN_007617a0();
+    DialogMenu();
+    virtual ~DialogMenu();
 };
 // @fnv 0x007617a0
+// src: XBOX_DEBUG_PDB 0x007617a0
 // pdb: DialogMenu::DialogMenu | DialogMenu.obj | debug, call graph, medium
-FUN_007617a0::FUN_007617a0()
+DialogMenu::DialogMenu()
 {
     unk80 = 0;
-    DAT_011d9514 = true;
+    g_bDialogActive = true;
     unk130 = false;
     unk131 = false;
     unk138 = false;
@@ -857,12 +867,12 @@ FUN_007617a0::FUN_007617a0()
     unk84 = false;
     unk104 = false;
     unk12c = 0;
-    DAT_011a008c = 100.0f;
+    g_fDialogCameraTransitionPercent = 100.0f;
     unk139 = false;
     unk13a = false;
     unk10c = 0;
 }
-}  // namespace fnv_007617a0
+}  // namespace fnv_DialogMenu
 
 // pdb: structure WeatherEntry, size 0xc (here 0x324), 3 members
 struct WeatherEntry
@@ -883,7 +893,7 @@ void __cdecl Warning_005b5e40(int, const char*, ...);
 void __cdecl QuestUpdateManager_AddQuestNamesTail(char*);
 // Allocates a WeatherEntry, copies the title, subtitle and icon strings, validates the fonts, and queues the entry by priority.
 // @fnv 0x0076b960
-// src: EXE 0x0076b960
+// src: XBOX_DEBUG_PDB 0x0076b960
 // pdb: QuestUpdateManager::SetCustomQuestText | HUDMainMenu.obj | debug, upstream name already matches, high
 // pdb params: apCustomTextTitle, apCustomTextSubtitle, aiCustomQueuePriority, aiCustomTextJustification, aiCustomTextTitleFont, aiCustomTextSubtitleFont, apCustomSoundHandleName
 // pdb locals: pCustomQuestUpdate
@@ -932,7 +942,7 @@ void __cdecl QuestUpdateManager_SetCustomQuestText(const char* apCustomTextTitle
     }
 }
 
-struct Arr77a400
+struct PlayerCharacter_Arr
 {
     int m_unk00;
     void* m_pData;
@@ -941,7 +951,7 @@ struct Arr77a400
     int* GetAt(int index);
 };
 
-struct C77a400
+struct PlayerCharacter
 {
     int unk000;
     int unk004;
@@ -1393,7 +1403,7 @@ struct C77a400
     int m_unk6fc;
     int m_unk700;
     int m_unk704;
-    Arr77a400 m_Arr708;
+    PlayerCharacter_Arr m_Arr708;
 
     unsigned int PlayerCharacter_QPlayerMarkerTrackingRef();
 };
@@ -1402,7 +1412,7 @@ struct C77a400
 // @fnv 0x0077a400
 // src: XBOX_DEBUG_PDB 0x0077a400
 // pdb: PlayerCharacter::QPlayerMarkerTrackingRef | HUDMainMenu.obj | debug, call graph, high
-unsigned int C77a400::PlayerCharacter_QPlayerMarkerTrackingRef()
+unsigned int PlayerCharacter::PlayerCharacter_QPlayerMarkerTrackingRef()
 {
     return this->m_Arr708.GetSize() > 0 ? (unsigned int)*this->m_Arr708.GetAt(0) : (unsigned int)this->m_unk6f4;
 }
@@ -1411,9 +1421,9 @@ class HKTile
 {
   public:
     const char* Tile_GetString(int aiTrait);
-    float FUN_00a011b0(int m_iValueId);
-    void Tile_Set_00a01350(int m_iValueId, const char* apString, int iFlag);
-    void FUN_00700320(int m_iValueId, int iValue);
+    float GetFloat_00a011b0(int m_iValueId);
+    void Set_00a01350(int m_iValueId, const char* apString, int iFlag);
+    void Set_00700320(int m_iValueId, int iValue);
     void Tile_Set(int m_iValueId, float fValue, int iFlag);
 };
 
@@ -1422,48 +1432,48 @@ struct HKScreen
     int unk00[51];
     HKTile* m_pkTextTile;  // +0xcc
 };
-extern HKScreen* DAT_011d95bc;
+extern HKScreen* g_pGame_011d95bc;
 
 struct HKWordNode
 {
-    char** FUN_006815c0();
-    HKWordNode* FUN_00726070();
+    char** GetItem_Class_006815c0();
+    HKWordNode* BSstrcat_00726070();
 };
 
 struct HKWordSet
 {
-    bool ForwardCall_0076a3d0(const char* pcWord);
+    bool ForwardWordCheck(const char* pcWord);
     void AssignString(const char* pcWord);
     unsigned int TESMain_GetThread(int iFlag);
 };
 
 struct HKOffsetMap
 {
-    int FUN_0049c680(unsigned int* puiOffset, int iFlag);
+    int FindPos(unsigned int* puiOffset, int iFlag);
 };
 
 struct HKSoundNode
 {
-    BSSoundHandle* FUN_006815c0();
-    HKSoundNode* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    BSSoundHandle* GetItem_Class_006815c0();
+    HKSoundNode* GetFormID_0084e3a0_2();
 };
 struct HKSoundList : HKSoundNode
 {
     void ClearQueue();
     void BSSimpleList_BSSoundHandle_AddHead(const BSSoundHandle& kSound);
 };
-extern HKSoundList DAT_011d9604;
+extern HKSoundList g_kHackingHighlightSounds;
 
 class HKAudio
 {
   public:
-    static HKAudio* BSAudioManager_QInstance_00ad9060();
+    static HKAudio* QInstance();
     BSSoundHandle ResolveAudioHandle(const char* pcName, int iFlags);
 };
 
-int FUN_00ec86e1(int iChar);
+int ClassifyCharacter(int iChar);
 void* ourMemset(void* pvDst, int iValue, unsigned int uiSize);
-void* FUN_00401460(void* pvDst, const void* pvSrc, unsigned int uiSize);
+void* __memcpy_00401460(void* pvDst, const void* pvSrc, unsigned int uiSize);
 unsigned int BSstrlen(const char* pcString);
 
 class HKMenu
@@ -1497,15 +1507,16 @@ class HKMenu
 
 // Recomputes the cursor position and the word at it from the text tile, updates the guessed-word state and sounds, and sets m_pkHighlight's text and coordinates.
 // @fnv 0x00769b50
+// src: XBOX_DEBUG_PDB 0x00769b50
 // pdb: HackingMenu::DoInGame | HackingMenu.obj | debug, object-file gap fill, medium
 // pdb locals: ioffset, bbreakfound, ibufferpos, pnode, floatingText, i, handle, poverstring, ibreakpos, iy1, iy2, ix1, ix2, pnext, pprev, csave
 void HKMenu::UpdateHighlight()
 {
     int iPos = GetCharHit() - 7;
-    if ((iPos == m_iLastPos && DAT_011d95bc->m_pkTextTile == m_pkLastTile) || (iPos < 0 && m_iLastPos < 0))
+    if ((iPos == m_iLastPos && g_pGame_011d95bc->m_pkTextTile == m_pkLastTile) || (iPos < 0 && m_iLastPos < 0))
         return;
     m_iLastPos = iPos;
-    m_pkLastTile = DAT_011d95bc->m_pkTextTile;
+    m_pkLastTile = g_pGame_011d95bc->m_pkTextTile;
     if (iPos < 0)
     {
         ClearEntry();
@@ -1515,15 +1526,15 @@ void HKMenu::UpdateHighlight()
     if (m_bShowing)
     {
         ClearEntry();
-        if (!FUN_00ec86e1(DAT_011d95bc->m_pkTextTile->Tile_GetString(0xfc4)[iPos + 7]))
+        if (!ClassifyCharacter(g_pGame_011d95bc->m_pkTextTile->Tile_GetString(0xfc4)[iPos + 7]))
         {
             m_bShowing = false;
             m_pkLastTile = 0;
         }
         return;
     }
-    unsigned int uiElapsedMilliseconds = (unsigned int)((DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0x1004) * 17.0 +
-                                                         DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0xfac)) *
+    unsigned int uiElapsedMilliseconds = (unsigned int)((g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0x1004) * 17.0 +
+                                                         g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0xfac)) *
                                                             12.0 +
                                                         iPos);
     HKWordNode* pkNodeTmp = &m_kWords;
@@ -1533,28 +1544,28 @@ void HKMenu::UpdateHighlight()
             uiElapsedMilliseconds < m_puiWordOffsets[j] + m_uiWordLength)
             break;
         else
-            pkNodeTmp = pkNodeTmp->FUN_00726070();
+            pkNodeTmp = pkNodeTmp->BSstrcat_00726070();
     }
     char acWordNext[32];
     ourMemset(acWordNext, 0, 0x20);
     if (pkNodeTmp)
-        FUN_00401460(acWordNext, *pkNodeTmp->FUN_006815c0(), m_uiWordLength);
-    else if (!m_kSymbols.FUN_0049c680(&uiElapsedMilliseconds, 0))
-        GetGarbageString(acWordNext, DAT_011d95bc->m_pkTextTile->Tile_GetString(0xfc4) + GetCharHit());
+        __memcpy_00401460(acWordNext, *pkNodeTmp->GetItem_Class_006815c0(), m_uiWordLength);
+    else if (!m_kSymbols.FindPos(&uiElapsedMilliseconds, 0))
+        GetGarbageString(acWordNext, g_pGame_011d95bc->m_pkTextTile->Tile_GetString(0xfc4) + GetCharHit());
     else
-        acWordNext[0] = DAT_011d95bc->m_pkTextTile->Tile_GetString(0xfc4)[GetCharHit()];
-    if (m_kGuessed.ForwardCall_0076a3d0(acWordNext))
+        acWordNext[0] = g_pGame_011d95bc->m_pkTextTile->Tile_GetString(0xfc4)[GetCharHit()];
+    if (m_kGuessed.ForwardWordCheck(acWordNext))
     {
         m_kGuessed.AssignString(acWordNext);
-        for (HKSoundNode* pkSound = &DAT_011d9604; pkSound && pkSound->FUN_006815c0()->operator!=(-1);
-             pkSound = pkSound->GetHavokWorldObjectCountInSceneGraph_0084e3a0())
-            pkSound->FUN_006815c0()->Release();
-        DAT_011d9604.ClearQueue();
+        for (HKSoundNode* pkSound = &g_kHackingHighlightSounds; pkSound && pkSound->GetItem_Class_006815c0()->operator!=(-1);
+             pkSound = pkSound->GetFormID_0084e3a0_2())
+            pkSound->GetItem_Class_006815c0()->Release();
+        g_kHackingHighlightSounds.ClearQueue();
         unsigned int ItemUpdateArray = BSstrlen(acWordNext);
         while (ItemUpdateArray--)
         {
-            BSSoundHandle kSound = HKAudio::BSAudioManager_QInstance_00ad9060()->ResolveAudioHandle("UIHackingCharSingle", 0x121);
-            DAT_011d9604.BSSimpleList_BSSoundHandle_AddHead(kSound);
+            BSSoundHandle kSound = HKAudio::QInstance()->ResolveAudioHandle("UIHackingCharSingle", 0x121);
+            g_kHackingHighlightSounds.BSSimpleList_BSSoundHandle_AddHead(kSound);
             if (ItemUpdateArray)
                 // This original call to 0x00ad8870 passes only the delay; preserve its one-argument ABI.
                 (kSound.*reinterpret_cast<void (BSSoundHandle::*)(int)>(&BSSoundHandle::PlayAfter))(
@@ -1567,65 +1578,65 @@ void HKMenu::UpdateHighlight()
     iPos = GetCharHit();
     if (pkNodeTmp)
     {
-        const char* pcText = DAT_011d95bc->m_pkTextTile->Tile_GetString(0xfc4);
-        while (FUN_00ec86e1(pcText[iPos - 1]))
+        const char* pcText = g_pGame_011d95bc->m_pkTextTile->Tile_GetString(0xfc4);
+        while (ClassifyCharacter(pcText[iPos - 1]))
             iPos--;
         for (unsigned int k = 1; !bFound && k < m_uiWordLength; k++)
         {
-            int iXNew = (int)DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0xfa1);
-            int iY = (int)DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0xfa2);
+            int iXNew = (int)g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0xfa1);
+            int iY = (int)g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0xfa2);
             int iX2Cur = iXNew + 0x77;
             int iY2 = iY;
             if (!pcText[iPos + k])
             {
                 bFound = true;
                 iXNew += iPos * 0x11;
-                if (DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0xfac) + 1.0 < 17.0)
-                    iY2 += (int)DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0xfb0);
+                if (g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0xfac) + 1.0 < 17.0)
+                    iY2 += (int)g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0xfb0);
                 else
                 {
                     HKTile* pkLine =
-                        FindTile(0, (unsigned int)DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0x1004) + 1);
-                    iX2Cur = (int)(pkLine->FUN_00a011b0(0xfa1) + 119.0);
-                    iY2 = (int)pkLine->FUN_00a011b0(0xfa2);
+                        FindTile(0, (unsigned int)g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0x1004) + 1);
+                    iX2Cur = (int)(pkLine->GetFloat_00a011b0(0xfa1) + 119.0);
+                    iY2 = (int)pkLine->GetFloat_00a011b0(0xfa2);
                 }
             }
-            else if (!FUN_00ec86e1(pcText[iPos + k]))
+            else if (!ClassifyCharacter(pcText[iPos + k]))
             {
                 bFound = true;
                 k = m_uiWordLength - k;
-                if (DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0xfac) != 0.0)
+                if (g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0xfac) != 0.0)
                 {
                     iXNew += (0x13 - k) * 0x11;
-                    iY -= (int)DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0xfb0);
+                    iY -= (int)g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0xfb0);
                 }
                 else
                 {
                     HKTile* pkPrevLine =
-                        FindTile(0x10, (unsigned int)DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0x1004) - 1);
-                    iXNew = (int)(pkPrevLine->FUN_00a011b0(0xfa1) + (0x13 - k) * 0x11);
-                    iY = (int)pkPrevLine->FUN_00a011b0(0xfa2);
+                        FindTile(0x10, (unsigned int)g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0x1004) - 1);
+                    iXNew = (int)(pkPrevLine->GetFloat_00a011b0(0xfa1) + (0x13 - k) * 0x11);
+                    iY = (int)pkPrevLine->GetFloat_00a011b0(0xfa2);
                 }
             }
             if (bFound)
             {
                 char cSaved = acWordNext[k];
                 acWordNext[k] = 0;
-                m_pkHighlight->Tile_Set_00a01350(0x1004, acWordNext, 1);
-                m_pkHighlight->FUN_00700320(0x1005, iXNew);
-                m_pkHighlight->FUN_00700320(0x1006, iY);
+                m_pkHighlight->Set_00a01350(0x1004, acWordNext, 1);
+                m_pkHighlight->Set_00700320(0x1005, iXNew);
+                m_pkHighlight->Set_00700320(0x1006, iY);
                 acWordNext[k] = cSaved;
-                m_pkHighlight->Tile_Set_00a01350(0x1007, &acWordNext[k], 1);
-                m_pkHighlight->FUN_00700320(0x1008, iX2Cur);
-                m_pkHighlight->FUN_00700320(0x1009, iY2);
+                m_pkHighlight->Set_00a01350(0x1007, &acWordNext[k], 1);
+                m_pkHighlight->Set_00700320(0x1008, iX2Cur);
+                m_pkHighlight->Set_00700320(0x1009, iY2);
             }
         }
     }
     if (!bFound)
     {
-        m_pkHighlight->Tile_Set_00a01350(0x1004, acWordNext, 1);
-        m_pkHighlight->Tile_Set(0x1005, DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0xfa1) + iPos * 0x11, 1);
-        m_pkHighlight->Tile_Set(0x1006, DAT_011d95bc->m_pkTextTile->FUN_00a011b0(0xfa2), 1);
-        m_pkHighlight->FUN_00700320(0x1008, -1);
+        m_pkHighlight->Set_00a01350(0x1004, acWordNext, 1);
+        m_pkHighlight->Tile_Set(0x1005, g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0xfa1) + iPos * 0x11, 1);
+        m_pkHighlight->Tile_Set(0x1006, g_pGame_011d95bc->m_pkTextTile->GetFloat_00a011b0(0xfa2), 1);
+        m_pkHighlight->Set_00700320(0x1008, -1);
     }
 }

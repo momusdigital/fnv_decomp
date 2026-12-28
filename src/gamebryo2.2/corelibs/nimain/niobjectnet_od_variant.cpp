@@ -10,7 +10,7 @@
 #pragma optimize("", off)
 #pragma optimize("", on)
 
-struct FUN_007408d0_Class
+struct NiControllerSequence_SetCycleType_Class
 {
     char m_auiShapeKeys[0x24];
     int m_val;
@@ -18,7 +18,7 @@ struct FUN_007408d0_Class
 };
 // @fnv 0x007408d0
 // src: XBOX_PDB 0x007408d0
-bool FUN_007408d0_Class::NiControllerSequence_SetCycleType(int a)
+bool NiControllerSequence_SetCycleType_Class::NiControllerSequence_SetCycleType(int a)
 {
     if (a == 2 || a == 0)
     {

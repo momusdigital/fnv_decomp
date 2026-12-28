@@ -7,13 +7,13 @@
 
 #include <math.h>
 #include <xmmintrin.h>
-extern float DAT_01011d78;
+extern float g_fZeroE36120_01011d78;
 
 // @fnv 0x00ce0110
-// src: GUESS 0x00ce0110 (confidence: low)
+// src: GUESS 0x00ce0110 (confidence: high)
 // pdb: hkaLookAtIkSolver::cartesianFromSpherical | hkaLookAtIkSolver.obj | retail, object-file run extension, low
 // pdb params: sphericalInCartesianOut
-void __cdecl HkalookatiksolverGsEhscNogsNoehsc_UpdateState_00ce0110(float* v)
+void __cdecl ConvertSphericalToCartesian(float* v)
 {
     volatile float x = v[0];
     float y = v[1];

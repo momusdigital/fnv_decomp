@@ -6,9 +6,9 @@
 // src/fallout/ai/combat/grenadeprojectile_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout/ai/combat/grenadeprojectile.cpp functions whose prologue its flags cannot
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 #include "../../../../include/Creature.h"
-struct S_004f15a0
+struct SetFormType_Class
 {
-    void FUN_004f15a0(int);
+    void SetFormType_004f15a0(int);
 };
 struct GP_Base0
 {
@@ -19,18 +19,18 @@ struct GP_Base1
 {
     virtual void f();
 };
-struct FUN_009bbc70 : public GP_Base0, public GP_Base1
+struct Projectile_Class : public GP_Base0, public GP_Base1
 {
-    FUN_009bbc70(bool);
-    virtual ~FUN_009bbc70();
+    Projectile_Class(bool);
+    virtual ~Projectile_Class();
     char pad1c[0x150 - 0x1c];
 };
-class FUN_009b3fa0 : public FUN_009bbc70
+class GrenadeProjectile_View : public Projectile_Class
 {
   public:
     bool bFlag150;
-    FUN_009b3fa0(bool abFlag);
-    virtual ~FUN_009b3fa0();
+    GrenadeProjectile_View(bool abFlag);
+    virtual ~GrenadeProjectile_View();
 };
 struct S4700
 {
@@ -54,32 +54,32 @@ struct S4700
     virtual void At30C();
 };
 extern double _gModifierZero;
-struct C009c58e0
+struct Projectile_View
 {
-    void __thiscall RevertBGS_009c58e0(BGSLoadFormBuffer*);
+    void __thiscall Projectile_Revert(BGSLoadFormBuffer*);
 };
-struct S009b4d10 : public FUN_009b3fa0
+struct GrenadeProjectile : public GrenadeProjectile_View
 {
-    void __thiscall RevertBGS_009b4d10(BGSLoadFormBuffer* apLoadGameBuffer);
+    void __thiscall GrenadeProjectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 #include <xmmintrin.h>
-struct S_00561240
+struct hkSimdReal_broadcast_Class
 {
     __m128* __thiscall hkSimdReal_broadcast(__m128* out);
 };
 
-struct S_00627920
+struct hkVector4
 {
     __m128 unk00;
-    void __thiscall hkVector4_mul4(S_00561240* s);
+    void __thiscall hkVector4_mul4(hkSimdReal_broadcast_Class* s);
 };
 
 // @fnv 0x00627920
-// src: XBOX_PDB 0x00627920
+// src: XBOX_DEBUG_PDB 0x00627920
 // pdb: hkVector4::mul4 | LoadedAreaBound.obj | debug, upstream name already matches, high
 // pdb params: s
-void __thiscall S_00627920::hkVector4_mul4(S_00561240* s)
+void __thiscall hkVector4::hkVector4_mul4(hkSimdReal_broadcast_Class* s)
 {
     __m128 tmp;
     unk00 = _mm_mul_ps(*s->hkSimdReal_broadcast(&tmp), unk00);

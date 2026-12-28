@@ -11,7 +11,7 @@
 #include "../../../../../include/hkClassMember.h"
 
 extern "C" void __cdecl VisitObjectList(int, int);
-struct FUN_00db7a80_Class
+struct EnsureInitialized_Class
 {
     int __pad0;
     int __pad1;
@@ -23,43 +23,43 @@ struct FUN_00db7a80_Class
 };
 struct Object
 {
-    void SetVirtualTable_00e03160();
+    void ConstructHavokBaseObject();
 };
-struct FUN_00e049d0_Class : Object
+struct hkBaseObject : Object
 {
     unsigned int m_auiShapeKeys;
     unsigned short m_type;
 
-    FUN_00e049d0_Class* FUN_00e049d0(int flags);
+    hkBaseObject* hkBaseObject_ScalarDeletingDestructor(int flags);
 };
-extern "C" char str_010cf830[];
+extern "C" char str_Havok710R1[];
 void* __cdecl hkVersionUtil_getCurrentVersion();
-struct FUN_00d86980_Class
+struct hkClassMember_View
 {
-    int FUN_00d86980();
+    int getSizeInBytes();
 };
-struct FUN_00d871a0
+struct hkClassMemberAccessor_View
 {
     int m_00;
     int m_04;
 
-    FUN_00d871a0(void*, int);
-    bool& ComputeValue_00d871e0(bool&);
+    hkClassMemberAccessor_View(void*, int);
+    bool& GetIsPointerSet(bool&);
     void* GetValue();
-    FUN_00d86980_Class* hkClassMemberAccessor_getClassMember();
+    hkClassMember_View* hkClassMemberAccessor_getClassMember();
 };
 extern "C" void* __cdecl hkString_memCpy(void*, const void*, unsigned int);
 void __cdecl hkVersionUtil_renameMember(void* oldObj, int oldName, void* newObj, int newName);
-struct FUN_00d46d40_s
+struct hkClass_View
 {
-    const char* FUN_00d46d40() const throw();
+    const char* getName_00d46d40() const throw();
 };
-class GlobalObjectO2_00d472a0 : public FUN_00d46d40_s
+class hkClass_GlobalObjectO2 : public hkClass_View
 {
   public:
     int m_00;
 };
-extern GlobalObjectO2_00d472a0 g_01268748;
+extern hkClass_GlobalObjectO2 g_kDefaultStatisticsObject;
 int __cdecl hkString_strCmp(const char* pcA, const char* pcB) throw();
 class hkVersionCheckDC11
 {
@@ -114,10 +114,10 @@ extern "C" void __cdecl VisitObjectList(int iList, int iFlags)
         kVisitor.hkStructureLayout_computeMemberOffsetsInplace(ppvList[i], kDone, 1);
     kDone.ProcessArgument(*reinterpret_cast<hkMemoryAllocatorDC12*>((&hkMemoryRouter::getInstance())->m_heap));
 }
-class FUN_00d27520
+class hkBufferedStreamWriter_View
 {
   public:
-    void FUN_00d27520_dtor() throw();
+    void hkBufferedStreamWriter_Destruct_dtor() throw();
     int unk00;
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
@@ -127,10 +127,10 @@ class FUN_00d27520
     int m_iCapacity;
     char m_overflowed;
 };
-class FUN_00d274c0 : public FUN_00d27520
+class hkBufferedStreamWriter : public hkBufferedStreamWriter_View
 {
   public:
-    FUN_00d274c0(void* pvMem, int m_uiSizeAndFlags, hkBool bMemoryIsString) throw();
+    hkBufferedStreamWriter(void* pvMem, int m_uiSizeAndFlags, hkBool bMemoryIsString) throw();
     int hkBufferedStreamWriter_seek(int relOffset, int whence) throw();
 };
 struct EntryDC10
@@ -150,13 +150,13 @@ class SetDC10
 class SectionsDC10
 {
   public:
-    int FUN_00d470d0() throw();
-    int FUN_00d46f00() throw();
+    int GetObjectSize() throw();
+    int GetNumMembers() throw();
     EntryDC10* getMember(int i) throw();
-    void InvokeTarget(int i, FUN_00d27520* pkWriter) throw();
+    void InvokeTarget(int i, hkBufferedStreamWriter_View* pkWriter) throw();
 };
 void __cdecl hkVersionUtil_copyDefaults(void* obj, SetDC10* oldClass, SectionsDC10* newClass);
-struct S00dc15a0_Buffer
+struct Object_BuildIndexArrayAndDispatch_Buffer
 {
     virtual void vf00();
     virtual void vf04();
@@ -164,25 +164,25 @@ struct S00dc15a0_Buffer
     virtual void vf0C();
     virtual void vf10(int* indices, unsigned int size);
 };
-struct S00dc15a0_Params
+struct Object_BuildIndexArrayAndDispatch_Params
 {
     void* unk00;
     int unk04;
 };
-struct S00dc15a0_Array
+struct Object_BuildIndexArrayAndDispatch_Array
 {
     int* m_data;
     int m_iElementCount;
     int m_capFlags;
 };
-extern "C" void __cdecl hkArrayUtil__reserve(S00dc15a0_Buffer* mem, int** array, int numElem, int sizeElem);
+extern "C" void __cdecl hkArrayUtil__reserve(Object_BuildIndexArrayAndDispatch_Buffer* mem, int** array, int numElem, int sizeElem);
 // src: GUESS 0x00dc12c0 (confidence: low)
-static __declspec(noinline) int Object_ComputeValue_00dc12c0(S00dc15a0_Params* params, int value, int flags, S00dc15a0_Array* arr)
+static __declspec(noinline) int CopySelectedObjects(Object_BuildIndexArrayAndDispatch_Params* params, int value, int flags, Object_BuildIndexArrayAndDispatch_Array* arr)
 {
     arr->m_iElementCount = (int)&params + (int)&value + (int)&flags;
     return arr->m_capFlags;
 }
-int __cdecl Object_BuildIndexArrayAndDispatch(S00dc15a0_Params* params, int value, int flags);
+int __cdecl Object_BuildIndexArrayAndDispatch(Object_BuildIndexArrayAndDispatch_Params* params, int value, int flags);
 
 extern "C" void _ReadWriteBarrier();
 struct ByteBuffer
@@ -254,19 +254,19 @@ struct ByteBufferWriter
     unsigned short flags;
     unsigned short references;
     void* writer;
-    void FUN_00cc0630(ByteBuffer*);
-    void FUN_00cc00e0();
+    void hkOstream_Class(ByteBuffer*);
+    void hkOstream_View();
     ~ByteBufferWriter()
     {
-        FUN_00cc00e0();
+        hkOstream_View();
     }
 };
 struct CopyOption
 {
     int value;
-    void FUN_00dc1680(const int*);
+    void ConstructStructureLayout_Class(const int*);
 };
-extern int DAT_011b7b88;
+extern int g_kHostLayoutRules;
 struct Relocation
 {
     int offset;
@@ -294,10 +294,10 @@ struct Relocations
     int globalCount;
     int globalCapacity;
     void* extra;
-    void FUN_00e028e0();
+    void hkRelocationInfo();
     ~Relocations()
     {
-        FUN_00e028e0();
+        hkRelocationInfo();
     }
 };
 struct CopyWriter : Object
@@ -308,11 +308,11 @@ struct CopyWriter : Object
     int field0c;
     int position;
     int options;
-    void FUN_00dc1040(CopyOption*, CopyOption*);
+    void ConstructPackfileObjectCopier_Class(CopyOption*, CopyOption*);
     int hkObjectCopier_copyObject(void*, int, int, int, Relocations*);
     ~CopyWriter()
     {
-        SetVirtualTable_00e03160();
+        ConstructHavokBaseObject();
     }
 };
 struct CopyListener
@@ -344,11 +344,11 @@ struct ListenerInput
     {}
 };
 // @fnv 0x00dc12c0
-// src: GUESS 0x00dc12c0 (confidence: low)
+// src: GUESS 0x00dc12c0 (confidence: medium)
 // pdb: `anonymous namespace'::copySomeObjects | hkVersionUtil.obj | retail, object-file run extension, low
 // pdb params: objectsIn, objectsOut, objectIndices, tracker
 // pdb locals: buffer, out, relocations, overrides, copier
-static __declspec(noinline) char* Object_ComputeValue_00dc12c0(IndexArray* indices, ObjectInput objectInput, OffsetInput offsetInput,
+static __declspec(noinline) char* CopySelectedObjects(IndexArray* indices, ObjectInput objectInput, OffsetInput offsetInput,
                                                CopyListener* listener)
 {
     ByteBuffer buffer;
@@ -356,7 +356,7 @@ static __declspec(noinline) char* Object_ComputeValue_00dc12c0(IndexArray* indic
     buffer.size = 0;
     buffer.capacity = (int)0x80000000u;
     ByteBufferWriter stream;
-    stream.FUN_00cc0630(&buffer);
+    stream.hkOstream_Class(&buffer);
     Relocations fixups;
     fixups.local = 0;
     fixups.localCount = 0;
@@ -384,11 +384,11 @@ static __declspec(noinline) char* Object_ComputeValue_00dc12c0(IndexArray* indic
         int index = indices->data[i];
         ObjectEntry* object = &objectInput.p->data[index];
         CopyOption first;
-        first.FUN_00dc1680(&DAT_011b7b88);
+        first.ConstructStructureLayout_Class(&g_kHostLayoutRules);
         CopyOption second;
-        second.FUN_00dc1680(&DAT_011b7b88);
+        second.ConstructStructureLayout_Class(&g_kHostLayoutRules);
         CopyWriter writer;
-        writer.FUN_00dc1040(&second, &first);
+        writer.ConstructPackfileObjectCopier_Class(&second, &first);
         int type = offsetInput.p->data[index].type;
         offsetInput.p->data[index].offset = buffer.size;
         int entryOffset = buffer.size;
@@ -427,7 +427,7 @@ static __declspec(noinline) char* Object_ComputeValue_00dc12c0(IndexArray* indic
 extern "C" IndexArray* get_indices();
 char* invoke_copy(ObjectInput a, OffsetInput b, ListenerInput c)
 {
-    return Object_ComputeValue_00dc12c0(get_indices(), a, b, c.p);
+    return CopySelectedObjects(get_indices(), a, b, c.p);
 }
 
 inline ByteBuffer::~ByteBuffer()

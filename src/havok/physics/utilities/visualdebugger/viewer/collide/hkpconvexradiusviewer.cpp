@@ -22,11 +22,11 @@ inline void* hkThreadMemory::allocateChunk(int size) throw()
 }
 
 void* __cdecl hkpConvexRadiusViewer_create();
-struct FUN_00dd9380_class
+struct hkProcessFactory
 {
     void* __thiscall hkProcessFactory_registerProcess(const char* viewerName, void* creationFunction);
 };
-void* DAT_01269cd0;
+void* hkProcessFactory_registerProcess_01269cd0;
 void* hkpConvexRadiusViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01269010 (old: DAT_01269010)
 
 // @fnv 0x00d68e40
@@ -34,11 +34,11 @@ void* hkpConvexRadiusViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01269010 (old: DAT_
 // pdb: hkpConvexRadiusViewer::registerViewer | hkpConvexRadiusViewer.obj | retail, string-set bridge, high
 void* __cdecl hkpConvexRadiusViewer_registerViewer()
 {
-    hkpConvexRadiusViewer_m_tag = ((FUN_00dd9380_class*)DAT_01269cd0)->hkProcessFactory_registerProcess("Convex Radius", hkpConvexRadiusViewer_create);
+    hkpConvexRadiusViewer_m_tag = ((hkProcessFactory*)hkProcessFactory_registerProcess_01269cd0)->hkProcessFactory_registerProcess("Convex Radius", hkpConvexRadiusViewer_create);
     return hkpConvexRadiusViewer_m_tag;
 }
 
-struct FUN_00d68a70_class
+struct FindKeyIndex_Class
 {
     int unk00;
     int unk04;
@@ -58,7 +58,7 @@ struct FUN_00d68a70_class
 };
 // Scans the entries array for the first entry whose first int equals key and returns its index, or -1 if none match.
 // @fnv 0x00d68a70
-int FUN_00d68a70_class::FindKeyIndex(int key)
+int FindKeyIndex_Class::FindKeyIndex(int key)
 {
     int limit = count;
     int index = 0;
@@ -118,7 +118,7 @@ struct D68FC0Primary
 
 struct D68FC0Listener
 {
-    virtual void ProcessEntries_00d68fc0();
+    virtual void hkpConvexRadiusViewer_init();
 
     int unk04;
     int unk08;
@@ -133,13 +133,13 @@ struct D68FC0Object : D68FC0Primary, D68FC0Listener
 {
     void RegisterEntity(void* world);
 
-    virtual void ProcessEntries_00d68fc0();
+    virtual void hkpConvexRadiusViewer_init();
 };
 
 // @fnv 0x00d68fc0
-// src: GUESS 0x00d68fc0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d68fc0
 // pdb: hkpConvexRadiusViewer::init | hkpConvexRadiusViewer.obj | retail, vtable slot, high
-void D68FC0Object::ProcessEntries_00d68fc0()
+void D68FC0Object::hkpConvexRadiusViewer_init()
 {
     if (m_pOwningWorld)
     {
@@ -170,14 +170,14 @@ struct Base
 };
 struct Sub
 {
-    void UpdateFields_00d69160(int);
+    void worldRemovedCallback(int);
 };
-// Calls FindKeyIndex on the Base at this-0x20 with value, and if the result is non-negative passes it to FUN_00d69010.
+// Calls FindKeyIndex on the Base at this-0x20 with value, and if the result is non-negative passes it to removeWorld.
 // @fnv 0x00d69160
-// src: GUESS 0x00d69160 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00d69160
 // pdb: hkpConvexRadiusViewer::worldRemovedCallback | hkpConvexRadiusViewer.obj | debug, vtable slot, medium
 // pdb params: world
-void Sub::UpdateFields_00d69160(int value)
+void Sub::worldRemovedCallback(int value)
 {
     Base* base = reinterpret_cast<Base*>(reinterpret_cast<char*>(this) - 0x20);
     int result = base->FindKeyIndex(value);
@@ -187,7 +187,7 @@ void Sub::UpdateFields_00d69160(int value)
 
 // @fnv 0x00d69180
 // src: GUESS 0x00d69180 (confidence: low)
-void* __cdecl Object_GetDAT_01269010_00d69180()
+void* __cdecl Object_GethkpConvexRadiusViewer_m_tag_00d69180()
 {
     return hkpConvexRadiusViewer_m_tag;
 }
@@ -201,9 +201,9 @@ struct Heap
 
 struct Destructor
 {
-    void FUN_00d690d0();
+    void hkpConvexRadiusViewer_View();
 };
-struct FUN_00d691d0_Class
+struct Destroy_Class
 {
     int unk00;
     unsigned short allocationSize;
@@ -214,15 +214,15 @@ struct FUN_00d691d0_Class
     int unk14;
     int unk18;
     int unk1C;
-    FUN_00d691d0_Class* Destroy(unsigned int flags);
+    Destroy_Class* Destroy(unsigned int flags);
 };
 extern hkThreadMemory* hkMemoryRouter_getInstance();
 // Runs the destructor, and if flags has bit 0 set, frees this object through the holder's allocator using allocationSize.
 // @fnv 0x00d691d0
 // pdb: hkpConvexRadiusViewer::`scalar deleting destructor' | hkpConvexRadiusViewer.obj | retail, vtable slot, high
-FUN_00d691d0_Class* FUN_00d691d0_Class::Destroy(unsigned int flags)
+Destroy_Class* Destroy_Class::Destroy(unsigned int flags)
 {
-    ((Destructor*)this)->FUN_00d690d0();
+    ((Destructor*)this)->hkpConvexRadiusViewer_View();
     if (flags & 1)
     {
         hkThreadMemory* holder = hkMemoryRouter_getInstance();
@@ -233,7 +233,7 @@ FUN_00d691d0_Class* FUN_00d691d0_Class::Destroy(unsigned int flags)
 
 extern void* hkpConvexRadiusViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01269010 (old: DAT_01269010)
 
-struct FUN_00d68940_target
+struct DispatchToTarget_target
 {
     virtual void vSlot0();
     virtual void vSlot1();
@@ -242,20 +242,20 @@ struct FUN_00d68940_target
     virtual void vSlot4(void* a, void* b, void* c);
 };
 
-struct FUN_00d68940_cls
+struct DispatchToTarget_Class
 {
     void DispatchToTarget(char* a1);
 };
 
-// Calls vSlot4 on the target object stored 0x14 bytes before this, passing a1+0xf0, a1+0x13 and DAT_01269010.
+// Calls vSlot4 on the target object stored 0x14 bytes before this, passing a1+0xf0, a1+0x13 and hkpConvexRadiusViewer_m_tag.
 // @fnv 0x00d68940
-void FUN_00d68940_cls::DispatchToTarget(char* pData)
+void DispatchToTarget_Class::DispatchToTarget(char* pData)
 {
-    FUN_00d68940_target* target = *(FUN_00d68940_target**)((char*)this - 0x14);
+    DispatchToTarget_target* target = *(DispatchToTarget_target**)((char*)this - 0x14);
     target->vSlot4(pData + 0xf0, pData + 0x13, hkpConvexRadiusViewer_m_tag);
 }
 
-struct FUN_00d68aa0_req
+struct hkpConvexRadiusViewer_req
 {
     int unk00;
     int unk04;
@@ -264,14 +264,14 @@ struct FUN_00d68aa0_req
     void* m_10;
 };
 
-struct FUN_00d68aa0_item_list
+struct hkpConvexRadiusViewer_item_list
 {
     void* unk00;
     void** m_04;
     int m_08;
 };
 
-struct FUN_00d68aa0_mgr
+struct hkpConvexRadiusViewer_mgr
 {
     virtual void v00();
     virtual void v01();
@@ -281,39 +281,40 @@ struct FUN_00d68aa0_mgr
     virtual void v05(void* a, void* b, int c);
 };
 
-struct FUN_00d68aa0_owner
+struct hkpConvexRadiusViewer_owner
 {
     int FindKeyIndex(void* key);
 };
 
 extern void* hkpConvexRadiusViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01269010 (old: DAT_01269010)
 
-struct FUN_00d68aa0_cls
+struct entityRemovedCallback_Class
 {
     void* unk00;
     void* unk04;
-    FUN_00d68aa0_item_list** m_08;
+    hkpConvexRadiusViewer_item_list** m_08;
 
-    void RemoveItem(FUN_00d68aa0_req* entity);
+    void RemoveItem(hkpConvexRadiusViewer_req* entity);
 };
 
 // @fnv 0x00d68aa0
+// src: XBOX_RETAIL_PDB 0x00d68aa0
 // pdb: hkpConvexRadiusViewer::entityRemovedCallback | hkpConvexRadiusViewer.obj | retail, vtable slot, high
 // pdb params: entity
-void FUN_00d68aa0_cls::RemoveItem(FUN_00d68aa0_req* entity)
+void entityRemovedCallback_Class::RemoveItem(hkpConvexRadiusViewer_req* entity)
 {
     if (entity->m_10 == 0)
     {
         return;
     }
-    int idx = ((FUN_00d68aa0_owner*)((char*)this - 0x28))->FindKeyIndex(entity->m_08);
+    int idx = ((hkpConvexRadiusViewer_owner*)((char*)this - 0x28))->FindKeyIndex(entity->m_08);
     if (idx < 0)
     {
         return;
     }
-    FUN_00d68aa0_item_list* list = m_08[idx];
-    FUN_00d68aa0_mgr* mgr = *(FUN_00d68aa0_mgr**)((char*)this - 0x10);
-    entity = (FUN_00d68aa0_req*)((char*)entity + 0x13);
+    hkpConvexRadiusViewer_item_list* list = m_08[idx];
+    hkpConvexRadiusViewer_mgr* mgr = *(hkpConvexRadiusViewer_mgr**)((char*)this - 0x10);
+    entity = (hkpConvexRadiusViewer_req*)((char*)entity + 0x13);
     mgr->v05(entity, hkpConvexRadiusViewer_m_tag, 0);
 
     int i = 0;
@@ -368,10 +369,10 @@ struct S_B20
 {
     virtual void b20v0();
 };
-struct FUN_00ddcc60 : S_B0, S_B8, S_B20
+struct hkpWorldViewerBase_View : S_B0, S_B8, S_B20
 {
     int m24;
-    virtual ~FUN_00ddcc60() throw();
+    virtual ~hkpWorldViewerBase_View() throw();
 };
 struct S_D28
 {
@@ -399,15 +400,16 @@ struct S_Arr
         m_cap = 0x80000000;
     }
 };
-struct FUN_00d690d0 : FUN_00ddcc60, S_D28, S_D2c
+struct hkpConvexRadiusViewer_View : hkpWorldViewerBase_View, S_D28, S_D2c
 {
     S_Arr m30;
-    virtual ~FUN_00d690d0() throw();
+    virtual ~hkpConvexRadiusViewer_View() throw();
 };
-// Destroys the object: calls FUN_00d69010 for each element of m30 in reverse order, then clears and deallocates m30 using the heap from FUN_00c85750.
+// Destroys the object: calls removeWorld for each element of m30 in reverse order, then clears and deallocates m30 using the heap from hkMemoryRouter_getInstance.
 // @fnv 0x00d690d0
+// src: XBOX_RETAIL_PDB 0x00d690d0
 // pdb: hkpConvexRadiusViewer::~hkpConvexRadiusViewer | hkpConvexRadiusViewer.obj | retail, object-file run extension, high
-FUN_00d690d0::~FUN_00d690d0() throw()
+hkpConvexRadiusViewer_View::~hkpConvexRadiusViewer_View() throw()
 {
     for (int i = m30.m_iElementCount - 1; i >= 0; i--)
         hkpConvexRadiusViewer_removeWorld(i);
@@ -487,7 +489,7 @@ struct Owner
     int m_38;
 };
 
-struct FUN_00d68e60_cls
+struct addWorld_Class
 {
     int unk00;
     int unk04;
@@ -507,11 +509,11 @@ struct FUN_00d68e60_cls
 };
 
 // @fnv 0x00d68e60
-// src: XBOX_PDB 0x00d68e60
+// src: XBOX_RETAIL_PDB 0x00d68e60
 // pdb: hkpConvexRadiusViewer::addWorld | hkpConvexRadiusViewer.obj | retail, upstream name already matches, high
 // pdb params: world
 // pdb locals: wed
-void FUN_00d68e60_cls::hkpConvexRadiusViewer_addWorld(Owner* world)
+void addWorld_Class::hkpConvexRadiusViewer_addWorld(Owner* world)
 {
     world->hkpWorld_addEntityListener(this != 0 ? &m_28 : 0);
     world->hkpWorld_addWorldPostSimulationListener(this != 0 ? &m_2C : 0);
@@ -569,8 +571,8 @@ void FUN_00d68e60_cls::hkpConvexRadiusViewer_addWorld(Owner* world)
     }
 }
 
-static void* DAT_01269018;
-static void* DAT_01269014;
+static void* g_iConvexRadiusViewerGeometryTag;
+static void* g_iConvexRadiusViewerTag;
 
 struct T68B0
 {
@@ -619,12 +621,12 @@ struct T68Arr
     {}
 };
 
-struct FUN_00d68b90 : T68Base, T68D28, T68D2c
+struct hkpConvexRadiusViewer : T68Base, T68D28, T68D2c
 {
     T68Arr m30;
     void* m3c;
     void* m40;
-    FUN_00d68b90(int contexts);
+    hkpConvexRadiusViewer(int contexts);
     virtual void b0v0();
     virtual void b8v0();
     virtual void b20v0();
@@ -633,9 +635,10 @@ struct FUN_00d68b90 : T68Base, T68D28, T68D2c
 };
 
 // @fnv 0x00d68b90
+// src: XBOX_RETAIL_PDB 0x00d68b90
 // pdb: hkpConvexRadiusViewer::hkpConvexRadiusViewer | hkpConvexRadiusViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
-FUN_00d68b90::FUN_00d68b90(int contexts) : T68Base(contexts), m3c(DAT_01269018), m40(DAT_01269014)
+hkpConvexRadiusViewer::hkpConvexRadiusViewer(int contexts) : T68Base(contexts), m3c(g_iConvexRadiusViewerGeometryTag), m40(g_iConvexRadiusViewerTag)
 {}
 
 
@@ -718,9 +721,9 @@ struct Phantom_d65f : Base_d65f, Listener_d65f, Watch2_d65f
     void hkpConvexRadiusViewer_removeWorld(int i);
 };
 
-// Calls FUN_00c917a0 and ClearValue on the node's collision agent, calls FUN_00d68b20, then deletes the node at index and removes it from m_kNodeCollection.
+// Calls removeEntityListener and ClearValue on the node's collision agent, calls removeAllGeometries, then deletes the node at index and removes it from m_kNodeCollection.
 // @fnv 0x00d69010
-// src: XBOX_PDB 0x00d69010
+// src: XBOX_RETAIL_PDB 0x00d69010
 // pdb: hkpConvexRadiusViewer::removeWorld | hkpConvexRadiusViewer.obj | retail, upstream name already matches, high
 // pdb params: i
 void Phantom_d65f::hkpConvexRadiusViewer_removeWorld(int i)
@@ -735,10 +738,10 @@ void Phantom_d65f::hkpConvexRadiusViewer_removeWorld(int i)
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 #include <windows.h>
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 extern void* hkpConvexRadiusViewer_m_tag; // src: XBOX_RETAIL_PDB 0x01269010 (old: DAT_01269010)
-extern char DAT_010d2080[];
-extern char DAT_010c41f8[];
+extern char str_TthkpConvexRadiusViewer[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 
 struct D68970_ProfileRecord
 {
@@ -899,7 +902,7 @@ struct D68970_Viewer : D68970_Primary, D68970_Listener
 
 // Sweeps each body's transform and pushes the result to the display, bracketing the work with two profile records.
 // @fnv 0x00d68970
-// src: HAVOK_LIB 0x00d68970
+// src: XBOX_RETAIL_PDB 0x00d68970
 // pdb: hkpConvexRadiusViewer::postSimulationCallback | hkpConvexRadiusViewer.obj | retail, string-set bridge, high
 // pdb params: world
 // pdb locals: transform
@@ -907,12 +910,12 @@ void D68970_Listener::hkpConvexRadiusViewer_postSimulationCallback(D68970_Owner*
 {
     __assume(this != 0);
     volatile DWORD tick;
-    D68970_ProfileBuffer* profile = static_cast<D68970_ProfileBuffer*>(TlsGetValue(DAT_0126835c));
+    D68970_ProfileBuffer* profile = static_cast<D68970_ProfileBuffer*>(TlsGetValue(g_pMonitorStream_0126835c));
 
     D68970_ProfileRecord* record = profile->current;
     if (record < profile->end)
     {
-        record->name = DAT_010d2080;
+        record->name = str_TthkpConvexRadiusViewer;
         _ReadWriteBarrier();
         tick = __rdtsc();
         record->tick = tick;
@@ -937,11 +940,11 @@ void D68970_Listener::hkpConvexRadiusViewer_postSimulationCallback(D68970_Owner*
         }
     }
 
-    profile = static_cast<D68970_ProfileBuffer*>(TlsGetValue(DAT_0126835c));
+    profile = static_cast<D68970_ProfileBuffer*>(TlsGetValue(g_pMonitorStream_0126835c));
     record = profile->current;
     if (record < profile->end)
     {
-        record->name = DAT_010c41f8;
+        record->name = g_CFFCF0TimerEnd_010c41f8;
         _ReadWriteBarrier();
         tick = __rdtsc();
         record->tick = tick;
@@ -952,7 +955,7 @@ void D68970_Listener::hkpConvexRadiusViewer_postSimulationCallback(D68970_Owner*
 struct D69190Primary
 {
     virtual void vfunc00();
-    virtual void FUN_00d69190();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
     int unk08;
@@ -965,7 +968,7 @@ struct D69190Primary
 
 struct D69190Secondary
 {
-    virtual void FUN_00d69190();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct D69190Object : D69190Primary, D69190Secondary
@@ -973,13 +976,14 @@ struct D69190Object : D69190Primary, D69190Secondary
     D69190Object();
 
 // @fnv 0x00d69190
-    virtual void FUN_00d69190();
+// src: EXE 0x00d69190
+    virtual void ScalarDeletingDestructor();
 };
 
 D69190Object::D69190Object()
 {}
 
-// FUN_00d691a0 : MSVC this-adjusting thunk.
+// ScalarDeletingDestructor : MSVC this-adjusting thunk.
 //
 // The original is 8 bytes:  sub ecx, 0x08 ; jmp 0x00d691d0
 // That is the adjustor thunk MSVC emits for a virtual function that a
@@ -992,12 +996,12 @@ D69190Object::D69190Object()
 // function for both of them -> one adjustor per secondary base.  The first
 // base is padded to 8 bytes so the second base lands at +0x08.
 // The override is DECLARED ONLY, so the thunk is the single defined
-// function symbol carrying the name FUN_00d691a0, and a defined key function in the
+// function symbol carrying the name ScalarDeletingDestructor, and a defined key function in the
 // derived class makes the vftable that references the thunk be emitted here.
 struct AdjBase1
 {
     AdjBase1();
-    virtual void AdjustThisAndForward_00d691a0();
+    virtual void hkProcess_ScalarDeletingDestructor();
     char pad[0x04];
 };
 
@@ -1005,15 +1009,15 @@ struct AdjBase2
 {
     AdjBase2();
 // @fnv 0x00d691a0
-// src: GUESS 0x00d691a0 (confidence: low)
-    virtual void AdjustThisAndForward_00d691a0();
+// src: EXE 0x00d691a0
+    virtual void hkProcess_ScalarDeletingDestructor();
 };
 
 struct AdjOwner : AdjBase1, AdjBase2
 {
     AdjOwner();
     virtual void key_fn();  // key function - defined, so the vftable is emitted
-    void AdjustThisAndForward_00d691a0();    // the shared override - declared only
+    void hkProcess_ScalarDeletingDestructor();    // the shared override - declared only
 };
 
 AdjOwner::AdjOwner()
@@ -1031,7 +1035,7 @@ AdjOwner* make_adj_owner()
 // so the second base sits at +0x28 and the thunk subtracts 0x28 from this.
 struct PrimaryBase
 {
-    virtual void FUN_00d691b0();
+    virtual void hkpEntityListener_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
@@ -1045,14 +1049,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00d691b0();
+    virtual void hkpEntityListener_ScalarDeletingDestructor();
 };
 
 struct SpawnedObject : PrimaryBase, SecondaryBase
 {
     SpawnedObject();
 // @fnv 0x00d691b0
-    virtual void FUN_00d691b0();
+// src: EXE 0x00d691b0
+    virtual void hkpEntityListener_ScalarDeletingDestructor();
 };
 
 SpawnedObject::SpawnedObject()
@@ -1061,7 +1066,7 @@ SpawnedObject::SpawnedObject()
 struct D691C0Primary
 {
     virtual void vfunc00();
-    virtual void AdjustThisAndForward_00d691c0();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
     int unk08;
@@ -1077,7 +1082,7 @@ struct D691C0Primary
 
 struct D691C0Secondary
 {
-    virtual void AdjustThisAndForward_00d691c0();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct D691C0Object : D691C0Primary, D691C0Secondary
@@ -1085,15 +1090,15 @@ struct D691C0Object : D691C0Primary, D691C0Secondary
     D691C0Object();
 
 // @fnv 0x00d691c0
-// src: GUESS 0x00d691c0 (confidence: low)
-    virtual void AdjustThisAndForward_00d691c0();
+// src: EXE 0x00d691c0
+    virtual void ScalarDeletingDestructor();
 };
 
 D691C0Object::D691C0Object()
 {}
 
-namespace fnv_00d68c00 {
-struct S_00d68c00_Arg
+namespace fnv_entityAddedCallback {
+struct hkpConvexRadiusViewer_Arg
 {
     int unk00;
     int unk04;
@@ -1161,7 +1166,7 @@ struct S_00d68c00_Arg
     int unkf0;
 };
 
-struct S_00d68c00_Elem
+struct hkpConvexRadiusViewer_Elem
 {
     virtual void* v0(unsigned int flags) throw();
     int unk04;
@@ -1186,24 +1191,24 @@ struct S_00d68c00_Elem
     int unk50;
 };
 
-struct S_00d68c00_Arr
+struct hkpConvexRadiusViewer_Arr
 {
-    S_00d68c00_Elem** data;
+    hkpConvexRadiusViewer_Elem** data;
     int size;
     int cap;
 };
 
-struct S_00d68c00_List
+struct hkpConvexRadiusViewer_List
 {
     char** data;
     int size;
     int cap;
 };
 
-struct S_00d68c00_Item
+struct hkpConvexRadiusViewer_Item
 {
     int unk00;
-    S_00d68c00_List list;
+    hkpConvexRadiusViewer_List list;
 };
 
 
@@ -1213,50 +1218,50 @@ struct S_00d68c00_Item
 hkThreadMemory* __cdecl hkMemoryRouter_getInstance() throw();
 void __cdecl ResizeAudioStream(hkMemoryAllocator* mem, void* array, int sizeElem) throw();
 
-struct S_00d68c00_Obj
+struct entityAddedCallback_Class
 {
     virtual void v0() throw();
-    virtual void v1(S_00d68c00_Arr* arr, void* p, char* name, void* dat, int zero) throw();
+    virtual void v1(hkpConvexRadiusViewer_Arr* arr, void* p, char* name, void* dat, int zero) throw();
     virtual void v2() throw();
     virtual void v3(int a, char* name, void* dat) throw();
 };
 
-struct S_00d68c00_Log
+struct hkpConvexRadiusViewer_Log
 {
     virtual void v0() throw();
     virtual void v1() throw();
     virtual void v2() throw();
     virtual void v3(int a, int b, char* msg, const char* file, int line) throw();
 };
-extern S_00d68c00_Log* DAT_01268360;
+extern hkpConvexRadiusViewer_Log* s_instance_01268360;
 
-struct S_00d68c00_Real
+struct hkpConvexRadiusViewer_Real
 {
     float v;
-    void FUN_00de3050() throw();
+    void ConstructWithDefaultFloatSetting_Class() throw();
 };
 
-struct S_00d68c00_Query
+struct hkpConvexRadiusViewer_Query
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_00de3060(S_00d68c00_Real* r) throw();
-    void UpdateFields_00de4420(int a, S_00d68c00_Arr* arr) throw();
+    void ConstructConvexRadiusBuilder_Class(hkpConvexRadiusViewer_Real* r) throw();
+    void BuildDisplayGeometries(int a, hkpConvexRadiusViewer_Arr* arr) throw();
 };
 
-struct S_00d68c00_Str
+struct hkErrStream_Str
 {
     int unk00;
     int unk04;
     int unk08;
-    void FUN_00cb1600(char* buf, int bufSize) throw();
-    void ProcessAndReturnValue_00cc01c0(const char* s) throw();
-    void FUN_00cc00e0() throw();
+    void hkErrStream_View(char* buf, int bufSize) throw();
+    void Append(const char* s) throw();
+    void hkOstream_View() throw();
 };
 
-struct S_00d68c00_Main
+struct hkpConvexRadiusViewer_Main
 {
     virtual void m0() throw();
     int unk04;
@@ -1264,63 +1269,63 @@ struct S_00d68c00_Main
     int unk0c;
     int unk10;
     int unk14;
-    S_00d68c00_Obj* unk18;
+    entityAddedCallback_Class* unk18;
     int unk1c;
     int unk20;
     int unk24;
     int FindKeyIndex(int key) throw();
 };
 
-struct S_00d68c00_Listener
+struct hkpConvexRadiusViewer_Listener
 {
-    virtual void hkpConvexRadiusViewer_entityAddedCallback(S_00d68c00_Arg* a2) throw();
+    virtual void hkpConvexRadiusViewer_entityAddedCallback(hkpConvexRadiusViewer_Arg* a2) throw();
     int unk04;
-    S_00d68c00_Item** unk08;
+    hkpConvexRadiusViewer_Item** unk08;
     int unk0c;
     int unk10;
     void* unk14;
     void* unk18;
 };
 
-struct S_00d68c00_Sub : S_00d68c00_Main, S_00d68c00_Listener
+struct hkpConvexRadiusViewer_Sub : hkpConvexRadiusViewer_Main, hkpConvexRadiusViewer_Listener
 {
-    virtual void hkpConvexRadiusViewer_entityAddedCallback(S_00d68c00_Arg* entity) throw();
+    virtual void hkpConvexRadiusViewer_entityAddedCallback(hkpConvexRadiusViewer_Arg* entity) throw();
 };
 
-// Collects elements via FUN_00de4420, logs and drops those with unk50 == 6 and unk08 == 0, hands the rest to unk18's v1 and v3, then calls v0(1) on each.
+// Collects elements via BuildDisplayGeometries, logs and drops those with unk50 == 6 and unk08 == 0, hands the rest to unk18's v1 and v3, then calls v0(1) on each.
 // @fnv 0x00d68c00
-// src: HAVOK_LIB 0x00d68c00
+// src: XBOX_RETAIL_PDB 0x00d68c00
 // pdb: hkpConvexRadiusViewer::entityAddedCallback | hkpConvexRadiusViewer.obj | retail, string-set bridge, high
 // pdb params: entity
 // pdb locals: displayGeometries, shapeBuilder, env, reportBuf, ostr, displayId
-void S_00d68c00_Sub::hkpConvexRadiusViewer_entityAddedCallback(S_00d68c00_Arg* entity) throw()
+void hkpConvexRadiusViewer_Sub::hkpConvexRadiusViewer_entityAddedCallback(hkpConvexRadiusViewer_Arg* entity) throw()
 {
     if (entity->unk10 == 0)
         return;
     int idx = FindKeyIndex(entity->unk08);
     if (idx < 0)
         return;
-    S_00d68c00_Item* item = S_00d68c00_Listener::unk08[idx];
-    S_00d68c00_Arr arr;
+    hkpConvexRadiusViewer_Item* item = hkpConvexRadiusViewer_Listener::unk08[idx];
+    hkpConvexRadiusViewer_Arr arr;
     arr.data = 0;
     arr.size = 0;
     arr.cap = 0x80000000;
-    S_00d68c00_Real radius;
-    radius.FUN_00de3050();
-    S_00d68c00_Query query;
-    query.FUN_00de3060(&radius);
-    query.UpdateFields_00de4420(entity->unk10, &arr);
+    hkpConvexRadiusViewer_Real radius;
+    radius.ConstructWithDefaultFloatSetting_Class();
+    hkpConvexRadiusViewer_Query query;
+    query.ConstructConvexRadiusBuilder_Class(&radius);
+    query.BuildDisplayGeometries(entity->unk10, &arr);
     for (int i = arr.size - 1; i >= 0; i--)
     {
-        S_00d68c00_Elem* e = arr.data[i];
+        hkpConvexRadiusViewer_Elem* e = arr.data[i];
         if (e->unk50 == 6 && e->unk08 == 0)
         {
             unsigned int buf[128];
-            S_00d68c00_Str msg;
-            msg.FUN_00cb1600((char*)buf, 0x200);
-            msg.ProcessAndReturnValue_00cc01c0("Unable to build display geometry from hkpShape geometry data");
-            DAT_01268360->v3(0, -1, (char*)buf, ".\\VisualDebugger\\Viewer\\Collide\\hkpConvexRadiusViewer.cpp", 0xa7);
-            msg.FUN_00cc00e0();
+            hkErrStream_Str msg;
+            msg.hkErrStream_View((char*)buf, 0x200);
+            msg.Append("Unable to build display geometry from hkpShape geometry data");
+            s_instance_01268360->v3(0, -1, (char*)buf, ".\\VisualDebugger\\Viewer\\Collide\\hkpConvexRadiusViewer.cpp", 0xa7);
+            msg.hkOstream_View();
             arr.size--;
             if (arr.size != i)
                 arr.data[i] = arr.data[arr.size];
@@ -1329,7 +1334,7 @@ void S_00d68c00_Sub::hkpConvexRadiusViewer_entityAddedCallback(S_00d68c00_Arg* e
     if (arr.size > 0)
     {
         char* name = (char*)entity + 0x13;
-        S_00d68c00_List* list = &item->list;
+        hkpConvexRadiusViewer_List* list = &item->list;
         hkThreadMemory* r = hkMemoryRouter_getInstance();
         if (list->size == (list->cap & 0x3fffffff))
             ResizeAudioStream(&r->heap(), list, 4);
@@ -1337,15 +1342,15 @@ void S_00d68c00_Sub::hkpConvexRadiusViewer_entityAddedCallback(S_00d68c00_Arg* e
         for (int k = 0; k < 1; k++)
             p[k] = name;
         list->size++;
-        S_00d68c00_Main::unk18->v1(&arr, &entity->unkf0, name, hkpConvexRadiusViewer_m_tag, 0);
+        hkpConvexRadiusViewer_Main::unk18->v1(&arr, &entity->unkf0, name, hkpConvexRadiusViewer_m_tag, 0);
         if (entity->unke8 == 5)
-            S_00d68c00_Main::unk18->v3((int)S_00d68c00_Listener::unk14, name, hkpConvexRadiusViewer_m_tag);
+            hkpConvexRadiusViewer_Main::unk18->v3((int)hkpConvexRadiusViewer_Listener::unk14, name, hkpConvexRadiusViewer_m_tag);
         else
-            S_00d68c00_Main::unk18->v3((int)S_00d68c00_Listener::unk18, name, hkpConvexRadiusViewer_m_tag);
+            hkpConvexRadiusViewer_Main::unk18->v3((int)hkpConvexRadiusViewer_Listener::unk18, name, hkpConvexRadiusViewer_m_tag);
     }
     for (int j = 0; j < arr.size; j++)
     {
-        S_00d68c00_Elem* e = arr.data[j];
+        hkpConvexRadiusViewer_Elem* e = arr.data[j];
         if (e)
             e->v0(1);
     }
@@ -1354,31 +1359,31 @@ void S_00d68c00_Sub::hkpConvexRadiusViewer_entityAddedCallback(S_00d68c00_Arg* e
     if ((arr.cap & 0x80000000) == 0)
         heap.bufFree(arr.data, (arr.cap & 0x3fffffff) * 4);
 }
-}  // namespace fnv_00d68c00
+}  // namespace fnv_entityAddedCallback
 
-namespace fnv_00d68e00 {
+namespace fnv_create {
 extern "C" hkThreadMemory* __cdecl hkMemoryRouter_getInstance();
 
 struct TargetAgent
 {
     char pad[4];
     short m_usMemSizeAndFlags;
-    TargetAgent* FUN_00d68b90(void* contexts);
+    TargetAgent* hkpConvexRadiusViewer(void* contexts);
 };
 
-// Allocates a 0x44-byte TargetAgent chunk, sets its size field, calls FUN_00d68b90, and returns the result offset by 8 bytes or null.
+// Allocates a 0x44-byte TargetAgent chunk, sets its size field, calls hkpConvexRadiusViewer, and returns the result offset by 8 bytes or null.
 // @fnv 0x00d68e00
-// src: XBOX_PDB 0x00d68e00
+// src: XBOX_RETAIL_PDB 0x00d68e00
 // pdb: hkpConvexRadiusViewer::create | hkpConvexRadiusViewer.obj | retail, upstream name already matches, high
 // pdb params: contexts
 void* __cdecl hkpConvexRadiusViewer_create(void* contexts)
 {
     TargetAgent* agent = (TargetAgent*)hkMemoryRouter_getInstance()->allocateChunk(0x44);
     agent->m_usMemSizeAndFlags = 0x44;
-    TargetAgent* res = agent->FUN_00d68b90(contexts);
+    TargetAgent* res = agent->hkpConvexRadiusViewer(contexts);
     return res ? (char*)res + 8 : 0;
 }
-}  // namespace fnv_00d68e00
+}  // namespace fnv_create
 
 struct VObj
 {
@@ -1407,7 +1412,7 @@ struct SpawnItem
 
 void __cdecl hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem);
 
-struct FUN_00d68b20_cls
+struct removeAllGeometries_Class
 {
     int unk00;
     int unk04;
@@ -1426,12 +1431,12 @@ struct FUN_00d68b20_cls
     void hkpConvexRadiusViewer_removeAllGeometries(int worldIndex);
 };
 
-// Calls v05 on each element of the item at idx, then conditionally calls FUN_00c908c0 on its array and sets the array size to 0.
+// Calls v05 on each element of the item at idx, then conditionally calls reserve on its array and sets the array size to 0.
 // @fnv 0x00d68b20
 // src: XBOX_RETAIL_PDB 0x00d68b20
 // pdb: hkpConvexRadiusViewer::removeAllGeometries | hkpConvexRadiusViewer.obj | retail, object-file gap fill, high
 // pdb params: worldIndex
-void FUN_00d68b20_cls::hkpConvexRadiusViewer_removeAllGeometries(int worldIndex)
+void removeAllGeometries_Class::hkpConvexRadiusViewer_removeAllGeometries(int worldIndex)
 {
     SpawnItem* item = m_30[worldIndex];
     for (int i = 0; i < item->arr.size; ++i)

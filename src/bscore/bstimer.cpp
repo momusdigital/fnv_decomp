@@ -10,6 +10,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
 // Decrements the reference count and, when it reaches zero, records elapsed tick counts for two timestamps.
 // @fnv 0x00aa5040
+// src: XBOX_RETAIL_PDB 0x00aa5040
 // pdb: BSTimer::Enable | BSTimer.obj | retail, object-file run extension, high
 // pdb locals: itickCount
 void GameTimerRecord::Enable()
@@ -26,16 +27,18 @@ void GameTimerRecord::Enable()
 }
 
 // @fnv 0x00771520
+// src: XBOX_DEBUG_PDB 0x00771520
 // pdb: BSTimer::Update | HUDMainMenu.obj | debug, call graph (shared callers), high
 void GameTimerRecord::Update()
 {
     Update(gm_GetTickCount());
 }
 
-extern float DAT_011ac3a0;
-extern float DAT_011ac3a4;
+extern float g_fGlobalTimeMultiplier;
+extern float g_fTargetTimeMultiplier;
 
 // @fnv 0x00aa4db0
+// src: XBOX_DEBUG_PDB 0x00aa4db0
 // pdb: BSTimer::SetGlobalTimeMultiplier | BSTimer.obj | debug, call graph, high
 // pdb params: afMult, abNow
 void GameTimerRecord::SetGlobalTimeMultiplier(float afMult, bool abNow)
@@ -43,48 +46,49 @@ void GameTimerRecord::SetGlobalTimeMultiplier(float afMult, bool abNow)
     bool bUseGlobal = bUseGlobalTimeMultiplierTarget;
     if (bUseGlobal)
     {
-        DAT_011ac3a4 = afMult;
+        g_fTargetTimeMultiplier = afMult;
         if (abNow)
         {
-            DAT_011ac3a0 = DAT_011ac3a4;
+            g_fGlobalTimeMultiplier = g_fTargetTimeMultiplier;
         }
     }
     else
     {
-        DAT_011ac3a4 = afMult;
-        if (afMult == DAT_011ac3a0)
+        g_fTargetTimeMultiplier = afMult;
+        if (afMult == g_fGlobalTimeMultiplier)
         {
             return;
         }
-        fDelta /= DAT_011ac3a0;
-        DAT_011ac3a0 = afMult;
-        fDelta *= DAT_011ac3a0;
+        fDelta /= g_fGlobalTimeMultiplier;
+        g_fGlobalTimeMultiplier = afMult;
+        fDelta *= g_fGlobalTimeMultiplier;
     }
 }
 
-extern float DAT_011ac3a0;
-extern float DAT_011ac3a4;
-extern float DAT_011ac3ac;
+extern float g_fGlobalTimeMultiplier;
+extern float g_fTargetTimeMultiplier;
+extern float g_fTimeMultiplierRampRate;
 
-// Moves DAT_011ac3a0 toward DAT_011ac3a4 by a fraction of DAT_011ac3ac, clamping so it does not overshoot the target.
+// Moves g_fGlobalTimeMultiplier toward g_fTargetTimeMultiplier by a fraction of g_fTimeMultiplierRampRate, clamping so it does not overshoot the target.
 // @fnv 0x00aa4e40
+// src: XBOX_DEBUG_PDB 0x00aa4e40
 // pdb: BSTimer::UpdateGlobalTimeMultiplier | BSTimer.obj | debug, object-file gap fill, medium
 void GameTimerRecord::UpdateGlobalTimeMultiplier()
 {
-    if (DAT_011ac3a0 < DAT_011ac3a4)
+    if (g_fGlobalTimeMultiplier < g_fTargetTimeMultiplier)
     {
-        DAT_011ac3a0 = (1.0f + DAT_011ac3ac) * DAT_011ac3a0;
-        if (DAT_011ac3a0 > DAT_011ac3a4)
+        g_fGlobalTimeMultiplier = (1.0f + g_fTimeMultiplierRampRate) * g_fGlobalTimeMultiplier;
+        if (g_fGlobalTimeMultiplier > g_fTargetTimeMultiplier)
         {
-            DAT_011ac3a0 = DAT_011ac3a4;
+            g_fGlobalTimeMultiplier = g_fTargetTimeMultiplier;
         }
     }
-    else if (DAT_011ac3a0 > DAT_011ac3a4)
+    else if (g_fGlobalTimeMultiplier > g_fTargetTimeMultiplier)
     {
-        DAT_011ac3a0 = (1.0f - DAT_011ac3ac) * DAT_011ac3a0;
-        if (DAT_011ac3a0 < DAT_011ac3a4)
+        g_fGlobalTimeMultiplier = (1.0f - g_fTimeMultiplierRampRate) * g_fGlobalTimeMultiplier;
+        if (g_fGlobalTimeMultiplier < g_fTargetTimeMultiplier)
         {
-            DAT_011ac3a0 = DAT_011ac3a4;
+            g_fGlobalTimeMultiplier = g_fTargetTimeMultiplier;
         }
     }
 }

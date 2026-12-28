@@ -6,7 +6,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 // Use compiler intrinsic declarations without the SDK inline wrappers.
 #define _INCLUDED_MM2
-// Exe 0x00d3c5b0 FUN_00d3c5b0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d3c5b0 processCollision: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; unsigned __int64 m128_u64[2]; } __m128, LocalM128;
 
@@ -54,23 +54,23 @@ struct Registry { void AppendRecordAndRegisterAgents(Conversion*, int, int); };
 void hkpSphereBoxAgent_createBoxSphereAgent();
 void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetPenetrations();
 void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetClosestPoints();
-void Object_UpdateFields_00d3ac80();
+void CapsuleTriangleLinearCast();
 void CreateD3C380Obj();
 void hkpSphereBoxAgent_staticGetPenetrations();
 void hkpSphereBoxAgent_staticGetClosestPoints();
-void Object_ProcessEntries_00daf8e0();
+void D41FD0StaticLinearCast_00daf8e0();
 void __cdecl hkpSphereBoxAgent_registerAgent(Registry* dispatcher);
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 extern void __cdecl hkpSphereBoxAgent_staticGetClosestPoints(void*, void*, int, void*);
 void __cdecl hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetClosestPoints(void* bodyA, void* bodyB, int input, int collector);
-struct S_00d3c3c0_Holder {
+struct hkpSphereBoxAgent_Holder {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
     virtual void v14(unsigned int idx, int arg);
 };
-struct S_00d3c3c0_Obj {
+struct hkpSphereBoxAgent_View {
     virtual void v00(int flag);
     int unk04;
-    S_00d3c3c0_Holder* unk08;
+    hkpSphereBoxAgent_Holder* unk08;
     unsigned short unk0c;
     void hkpSphereBoxAgent_cleanup(int constraintOwner);
 };
@@ -86,7 +86,7 @@ struct SmallRecord {
     int m_i08;
     unsigned short m_w0C;
 };
-extern char DAT_010cf018[];
+extern char hkpSymmetricAgentLinearCast_VhkpSphereBoxAgent_vtable[];
 hkMemoryRouter* hkMemoryRouter_getInstance();
 void __cdecl hkpSphereBoxAgent_createBoxSphereAgent(int bodyA, int bodyB, int input, int mgr);
 class D3CF80CollectorBase {
@@ -109,7 +109,7 @@ public:
     void CollectFilteredEvents(void* bodyA, void* bodyB, void* input, int collector);
 };
 extern void __cdecl hkpSphereBoxAgent_staticGetPenetrations(int a, int b, int input, int d);
-extern char DAT_010ce81c[];
+extern char hkpSymmetricAgentFlipBodyCollector_vtable[];
 struct FlipCollectorLocal {
     void* unk00;
     unsigned char unk04;
@@ -117,8 +117,8 @@ struct FlipCollectorLocal {
 };
 void __cdecl hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_staticGetPenetrations(int bodyA, int bodyB, int input, int collector);
 struct CpuCallData { void* descriptor; float bound; unsigned int value; };
-extern float DAT_0104da48;
-extern unsigned char DAT_010ce7fc;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern unsigned char hkpSymmetricAgentFlipCollector_vtable;
 struct CpuObject {
     void hkpSphereBoxAgent_getClosestPoints(void*, void*, unsigned int, CpuCallData*);
     void hkpSymmetricAgentLinearCast_hkpSphereBoxAgent_getClosestPoints(void*, void*, unsigned int, unsigned int);
@@ -129,7 +129,7 @@ LocalM128 _mm_mul_ps(LocalM128, LocalM128);
 LocalM128 _mm_add_ps(LocalM128, LocalM128);
 LocalM128 _mm_xor_ps(LocalM128, LocalM128);
 }
-extern LocalM128 DAT_010c4c00;
+extern LocalM128 negateMask_010c4c00;
 struct SimplexVertex
 {
     LocalM128 m_kPointA;
@@ -195,9 +195,9 @@ int _mm_movemask_ps(LocalM128);
 LocalM128 _mm_unpackhi_ps(LocalM128, LocalM128);
 }
 
-extern DWORD DAT_0126835c;
-extern const char str_010cf050[];
-extern const char str_010c41f8[];
+extern DWORD g_pMonitorStream_0126835c;
+extern const char str_TtSphereBox[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
 typedef float hkReal;
@@ -284,7 +284,7 @@ private:
 hkQuadReal m_uiMask;
 friend class hkVector4;};
 __forceinline hkVector4::hkVector4(const hkVector4& vector) : m_vComponents(vector.m_vComponents) {}
-__forceinline void hkVector4::negateSelf() { extern const unsigned int DAT_010c44d0[4]; m_vComponents = _mm_xor_ps(m_vComponents, *(const LocalM128*)DAT_010c44d0); }
+__forceinline void hkVector4::negateSelf() { extern const unsigned int negateMask_010c44d0[4]; m_vComponents = _mm_xor_ps(m_vComponents, *(const LocalM128*)negateMask_010c44d0); }
 
 __forceinline hkQuadReal&hkVector4::getQuad()
 {
@@ -646,7 +646,7 @@ __forceinline void S3c5_SphereBoxAgent::processContact(const hkpCdBody& bodyA, c
 {
     union Saved { S3c5_SphereBoxAgent* self; unsigned int ticks; } saved;
     saved.self = this;
-    S3c5_timer(str_010cf050);
+    S3c5_timer(str_TtSphereBox);
 
     S3c5_ProcessCdPoint* point = result.reserveContactPoints(1);
 
@@ -679,11 +679,11 @@ __forceinline void S3c5_SphereBoxAgent::processContact(const hkpCdBody& bodyA, c
         }
     }
 
-    S3c5_endTimer(str_010c41f8, saved.ticks);
+    S3c5_endTimer(g_CFFCF0TimerEnd_010c41f8_2, saved.ticks);
 }
 
 // @fnv 0x00d3c5b0
-// src: HAVOK_SRC 0x00d3c5b0
+// src: XBOX_RETAIL_PDB 0x00d3c5b0
 // pdb: hkpSphereBoxAgent::processCollision | hkpSphereBoxAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: assertBuf, ostr
@@ -714,11 +714,11 @@ void _ReadWriteBarrier(void);
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 }
 
-extern unsigned long DAT_0126835c;
-extern const char str_010cf050[];
-extern const char str_010c41f8[];
-extern const unsigned int DAT_01017d10[4];
-extern const unsigned int DAT_010c44d0[4];
+extern unsigned long g_pMonitorStream_0126835c;
+extern const char str_TtSphereBox[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
+extern const unsigned int absMask_01017d10[4];
+extern const unsigned int negateMask_010c44d0[4];
 
 static __forceinline void ReadTimerTicks(hkMonitorStream::TimerCommand& command)
 {
@@ -730,7 +730,7 @@ static __forceinline void ReadTimerTicks(hkMonitorStream::TimerCommand& command)
     command.m_time0 = ticks;
 }
 
-static __forceinline void S00d3c910_timerBegin(const char* name)
+static __forceinline void getClosestPoints_timerBegin(const char* name)
 {
     hkMonitorStream& mStream = hkMonitorStream::getInstance();
     if (mStream.memoryAvailable())
@@ -742,21 +742,21 @@ static __forceinline void S00d3c910_timerBegin(const char* name)
     }
 }
 
-namespace S00d3c910_Util
+namespace hkpSphereBoxAgent_Util
 {
-    extern const unsigned int DAT_010c44d0[4];
+    extern const unsigned int negateMask_010c44d0[4];
 
     __forceinline void mulSigns4(hkVector4& inout, const hkVector4& signs)
     {
         inout.getQuad() = _mm_xor_ps(inout.getQuad(),
-            _mm_and_ps(signs.getQuad(), *(const LocalM128*)&DAT_010c44d0));
+            _mm_and_ps(signs.getQuad(), *(const LocalM128*)&negateMask_010c44d0));
     }
 }
 
 #include "../../../../../../../include/hkpCdBody.h"
 
 
-struct S00d3c910_CollisionInput
+struct hkpSphereBoxAgent_CollisionInput
 {
     void* m_pCollisionDispatcher;
     int m_collisionQuality;
@@ -764,30 +764,30 @@ struct S00d3c910_CollisionInput
     float getTolerance() const { return m_fScalar; }
 };
 
-struct S00d3c910_CdPoint
+struct hkpSphereBoxAgent_CdPoint
 {
     hkContactPoint m_kPoint;
     const hkpCdBody& m_pBodyA;
     const hkpCdBody& m_pBodyB;
-    S00d3c910_CdPoint(const hkpCdBody& a, const hkpCdBody& b) : m_pBodyA(a), m_pBodyB(b) {}
+    hkpSphereBoxAgent_CdPoint(const hkpCdBody& a, const hkpCdBody& b) : m_pBodyA(a), m_pBodyB(b) {}
 };
 
-struct S00d3c910_CdPointCollector
+struct hkpSphereBoxAgent_CdPointCollector
 {
-    virtual ~S00d3c910_CdPointCollector();
-    virtual void AddCdPoint(const S00d3c910_CdPoint& event);
+    virtual ~hkpSphereBoxAgent_CdPointCollector();
+    virtual void AddCdPoint(const hkpSphereBoxAgent_CdPoint& event);
 };
 
-struct S00d3c910_SphereBoxAgent
+struct hkpSphereBoxAgent_SphereBoxAgent
 {
     static bool ComputeClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
-        const S00d3c910_CollisionInput& input, hkContactPoint& contact);
+        const hkpSphereBoxAgent_CollisionInput& input, hkContactPoint& contact);
     void hkpSphereBoxAgent_getClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
-        const S00d3c910_CollisionInput& input, S00d3c910_CdPointCollector& collector);
+        const hkpSphereBoxAgent_CollisionInput& input, hkpSphereBoxAgent_CdPointCollector& collector);
 };
 
-__forceinline bool S00d3c910_SphereBoxAgent::ComputeClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
-    const S00d3c910_CollisionInput& input, hkContactPoint& contact)
+__forceinline bool hkpSphereBoxAgent_SphereBoxAgent::ComputeClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+    const hkpSphereBoxAgent_CollisionInput& input, hkContactPoint& contact)
 {
     const hkVector4& posA = bodyA.getTransform().getTranslation();
     hkVector4 posLocal;
@@ -809,7 +809,7 @@ __forceinline bool S00d3c910_SphereBoxAgent::ComputeClosestPoints(const hkpCdBod
         {
             return false;
         }
-        S00d3c910_Util::mulSigns4(delta, posLocal);
+        hkpSphereBoxAgent_Util::mulSigns4(delta, posLocal);
         delta.setNeg4(delta);
         contact.getSeparatingNormal()._setRotatedDir(bodyB.getTransform().getRotation(), delta);
     }
@@ -862,22 +862,22 @@ __forceinline bool S00d3c910_SphereBoxAgent::ComputeClosestPoints(const hkpCdBod
 }
 
 // @fnv 0x00d3c910
-// src: HAVOK_SRC 0x00d3c910
+// src: XBOX_RETAIL_PDB 0x00d3c910
 // pdb: hkpSphereBoxAgent::getClosestPoints | hkpSphereBoxAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: event
-void S00d3c910_SphereBoxAgent::hkpSphereBoxAgent_getClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
-    const S00d3c910_CollisionInput& input, S00d3c910_CdPointCollector& collector)
+void hkpSphereBoxAgent_SphereBoxAgent::hkpSphereBoxAgent_getClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+    const hkpSphereBoxAgent_CollisionInput& input, hkpSphereBoxAgent_CdPointCollector& collector)
 {
-    S00d3c910_timerBegin(str_010cf050);
+    getClosestPoints_timerBegin(str_TtSphereBox);
 
-    S00d3c910_CdPoint event(bodyA, bodyB);
+    hkpSphereBoxAgent_CdPoint event(bodyA, bodyB);
     if (ComputeClosestPoints(bodyA, bodyB, input, event.m_kPoint))
     {
         collector.AddCdPoint(event);
     }
 
-    S00d3c910_timerBegin(str_010c41f8);
+    getClosestPoints_timerBegin(g_CFFCF0TimerEnd_010c41f8_2);
 }
 
 __forceinline hkBool hkpSphereBoxAgent::ComputeClosestPoints(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const CollisionAgentContext&input,hkContactPoint&contactOut,hkReal& scalarScratch)
@@ -949,7 +949,7 @@ contactOut.setDistance(distance);
 contactOut.getPosition()(3)=1.0f;
 return true;}
 // @fnv 0x00d3cc00
-// src: XBOX_PDB 0x00d3cc00
+// src: XBOX_RETAIL_PDB 0x00d3cc00
 // pdb: hkpSphereBoxAgent::staticGetClosestPoints | hkpSphereBoxAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: event

@@ -5,6 +5,7 @@
 #include "../../include/QueuedChildren.h"
 
 // @fnv 0x0043bde0
+// src: XBOX_DEBUG_PDB 0x0043bde0
 // pdb: QueuedFile::NotifyChildFinished | ModelLoader.obj | debug, vtable slot, medium
 // pdb params: apChild
 void QueuedFile::HandleChildCompletion(QueuedFile* apChild)
@@ -15,6 +16,7 @@ void QueuedFile::HandleChildCompletion(QueuedFile* apChild)
 
 // Stores apParent as this object's parent and, if non-null, registers this object as a child of that parent.
 // @fnv 0x00443aa0
+// src: XBOX_DEBUG_PDB 0x00443aa0
 // pdb: QueuedFile::SetParent | ModelLoader.obj | debug, upstream name already matches, high
 // pdb params: apParent
 void QueuedFile::SetParent(QueuedFile* apParent)
@@ -29,11 +31,11 @@ unsigned int __cdecl _strlen(const char*);
 int __cdecl _strcpy_s(char*, unsigned int, const char*);
 // Copies apName into a newly allocated buffer stored in pFileName, using strlen(apName)+1 bytes.
 // @fnv 0x00c3cee0
-// src: XBOX_PDB 0x00c3cee0
+// src: XBOX_RETAIL_PDB 0x00c3cee0
 // pdb: QueuedFileEntry::SetFileName | QueuedFiles.obj | retail, call graph, high
 // pdb params: apFileName
 // pdb locals: iFilenameLen
-void QueuedFileEntry::SetFileName_00c3cee0(const char* apFileName)
+void QueuedFileEntry::QueuedFileEntry_SetFileName(const char* apFileName)
 {
     unsigned int uiLen;
     if (apFileName)
@@ -48,7 +50,7 @@ void QueuedFileEntry::SetFileName_00c3cee0(const char* apFileName)
     }
 }
 
-namespace fnv_00c3cf60 {
+namespace fnv_LookupFileEntry {
 struct FileNameHash
 {
     void GetAll(unsigned char*, unsigned char*, unsigned char*, unsigned char*, unsigned int*);
@@ -77,16 +79,17 @@ struct ArchiveManager
 {
     static BSFileEntry* __cdecl FindFileEntry(int, FileNameHash&, FileNameHash&, const char*);
 };
-}  // namespace fnv_00c3cf60
+}  // namespace fnv_LookupFileEntry
 
 // Builds the lookup file name for aeArchive, hashes it into directory and file hashes, queries ArchiveManager and stores the resulting BSFileEntry.
 // @fnv 0x00c3cf60
+// src: XBOX_RETAIL_PDB 0x00c3cf60
 // pdb: QueuedFileEntry::LookupFileEntry | QueuedFiles.obj | retail, call graph, high
 // pdb params: aeArchiveTypeIndex
 // pdb locals: plookupFileName, directoryHash, pfileEntry, fileHash
 void QueuedFileEntry::LookupFileEntryByArchive(int aeArchiveTypeIndex)
 {
-    using namespace fnv_00c3cf60;
+    using namespace fnv_LookupFileEntry;
     if (pFileName)
     {
         char acName[0x104];
@@ -108,20 +111,21 @@ QueuedFileEntry::QueuedFileEntry(int aePriority) : QueuedFile(aePriority)
     pFileEntry = 0;
 }
 
-struct FUN_00905ba0 : QueuedFileEntry
+struct LipTask_View : QueuedFileEntry
 {
     int f30;
     int f34;
     int f38;
-    FUN_00905ba0(int a, int b, const char* name);
+    LipTask_View(int a, int b, const char* name);
 };
 // @fnv 0x00905ba0
-FUN_00905ba0::FUN_00905ba0(int a, int b, const char* name) : QueuedFileEntry(0)
+// src: GUESS 0x00905ba0 (confidence: high)
+LipTask_View::LipTask_View(int a, int b, const char* name) : QueuedFileEntry(0)
 {
     f30 = b;
     f34 = 0;
     f38 = a;
-    SetFileName_00c3cee0(name);
+    QueuedFileEntry_SetFileName(name);
     LookupFileEntryByArchive(4);
 }
 
@@ -132,6 +136,7 @@ static __forceinline void DeallocateFileName(void* pointer) throw()
 
 // Frees the file name buffer through the memory manager.
 // @fnv 0x00c3cea0
+// src: XBOX_RETAIL_PDB 0x00c3cea0
 // pdb: QueuedFileEntry::~QueuedFileEntry | QueuedFiles.obj | retail, upstream name already matches, high
 QueuedFileEntry::~QueuedFileEntry()
 {
@@ -143,7 +148,7 @@ struct PoolHolder
 {
     void* Allocate(unsigned int sz);
 };
-extern PoolHolder DAT_011f6238;
+extern PoolHolder g_memoryManager_011f6238_2;
 
 struct RefRelease
 {
@@ -234,7 +239,7 @@ struct ChildrenOps
     }
 };
 
-struct FUN_00c3c4e0
+struct QueuedChildren_View
 {
     void* m_ppVirtualMethodTable;
     unsigned int unk04;
@@ -242,27 +247,27 @@ struct FUN_00c3c4e0
     unsigned int unk0C;
     unsigned int unk10;
 
-    FUN_00c3c4e0();
+    QueuedChildren_View();
     static void* operator new(unsigned int size)
     {
-        return DAT_011f6238.Allocate(size);
+        return g_memoryManager_011f6238_2.Allocate(size);
     }
 };
 
-struct FUN_00c3c700_cls : public QueuedFile
+struct QueuedFile_View : public QueuedFile
 {
     void QueuedFile_AddChild(QueuedFile* apChild);
 };
 
 // @fnv 0x00c3c700
-// src: COMMUNITY 0x00c3c700
+// src: XBOX_RETAIL_PDB 0x00c3c700
 // pdb: QueuedFile::AddChild | QueuedFiles.obj | retail, upstream name already matches, high
 // pdb params: apChild
-void FUN_00c3c700_cls::QueuedFile_AddChild(QueuedFile* apChild)
+void QueuedFile_View::QueuedFile_AddChild(QueuedFile* apChild)
 {
     if (pChildren == 0)
     {
-        pChildren = reinterpret_cast<QueuedChildren*>(new FUN_00c3c4e0);
+        pChildren = reinterpret_cast<QueuedChildren*>(new QueuedChildren_View);
     }
     reinterpret_cast<ChildrenOps*>(pChildren)->QueuedChildren_Append(apChild);
 }
@@ -392,8 +397,9 @@ inline PointerC3& PointerC3::operator=(ObjectC3* rhs)
     }
     return *this;
 }
-// When a parent pointer exists and this object and its children are finished, notifies the parent pointers, deletes the parents array, then calls FUN_0044dd60().
+// When a parent pointer exists and this object and its children are finished, notifies the parent pointers, deletes the parents array, then calls BSTask_int64_DecRefCount().
 // @fnv 0x00c3c930
+// src: XBOX_RETAIL_PDB 0x00c3c930
 // pdb: QueuedFile::CheckFinished | QueuedFiles.obj | retail, vtable slot, high
 // pdb locals: i, padditionalParent
 void ObjectC3::NotifyParents()
@@ -422,9 +428,9 @@ void ObjectC3::NotifyParents()
     }
 }
 
-extern long DAT_01202d9c;
+extern long g_iQueuedFileSerial;
 
-struct FUN_00c3d440_src
+struct QueuedFileEntry_src
 {
     int unk00;
     int unk04;
@@ -439,7 +445,7 @@ struct IdParts
     unsigned short word;
 };
 
-struct FUN_00c3d440_cls
+struct IOTask_View
 {
     virtual void v00();
     virtual void v04();
@@ -461,21 +467,21 @@ struct FUN_00c3d440_cls
     int unk20;
     int unk24;
     int unk28;
-    FUN_00c3d440_src* m_pSrc;
+    QueuedFileEntry_src* m_pSrc;
 
-    void FUN_0043db70();
+    void GenerateKey();
     void QueuedFileEntry_GenerateKey();
 };
 
 // @fnv 0x00c3d440
-// src: XBOX_PDB 0x00c3d440
+// src: XBOX_RETAIL_PDB 0x00c3d440
 // pdb: QueuedFileEntry::GenerateKey | QueuedFiles.obj | retail, upstream name already matches, high
-void FUN_00c3d440_cls::QueuedFileEntry_GenerateKey()
+void IOTask_View::QueuedFileEntry_GenerateKey()
 {
     if (m_pSrc != 0)
     {
         IdParts id;
-        id.word = (unsigned short)InterlockedIncrement(&DAT_01202d9c);
+        id.word = (unsigned short)InterlockedIncrement(&g_iQueuedFileSerial);
         id.b = (unsigned char)(m_uiFilterValue >> 0x10);
         unsigned int flags = m_pSrc->m_flags0c & 0x7fffffffu;
         signed char sb = (signed char)GetFlagByte();
@@ -485,6 +491,6 @@ void FUN_00c3d440_cls::QueuedFileEntry_GenerateKey()
     }
     else
     {
-        FUN_0043db70();
+        GenerateKey();
     }
 }

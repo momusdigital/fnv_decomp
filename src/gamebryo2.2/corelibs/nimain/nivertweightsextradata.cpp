@@ -7,32 +7,33 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 
-extern "C" char __stdcall FUN_00a7b3d0(NiObject*);
+extern "C" char __stdcall NiExtraData_IsEqual(NiObject*);
 
 // @fnv 0x00a89b00
-// src: XBOX_PDB 0x00a89b00
+// src: XBOX_RETAIL_PDB 0x00a89b00
 // pdb: NiVertWeightsExtraData::IsEqual | NiVertWeightsExtraData.obj | retail, upstream name already matches, high
 // pdb params: pObject
 char __stdcall NiVertWeightsExtraData_IsEqual(NiObject* pObject)
 {
-    char b = FUN_00a7b3d0(pObject);
+    char b = NiExtraData_IsEqual(pObject);
     return b != 0;
 }
 
-extern "C" void* g_011f5b78;
+extern "C" void* g_ExtraTypeA5;
 
 // @fnv 0x00a89b20
 // src: COMMUNITY 0x00a89b20
 void* __cdecl NiVertWeightsExtraData_GetRTTI()
 {
-    return &g_011f5b78;
+    return &g_ExtraTypeA5;
 }
 
 
 
-extern void* DAT_0109ee9c;
+extern void* NiVertWeightsExtraData_vtable;
 
 // @fnv 0x00a89b80
+// src: XBOX_RETAIL_PDB 0x00a89b80
 // pdb: NiVertWeightsExtraData::CreateObject | NiVertWeightsExtraData.obj | retail, object-file gap fill, high
 // pdb locals: pkObject
 void* __cdecl CreateNiExtraData()
@@ -40,8 +41,8 @@ void* __cdecl CreateNiExtraData()
     NiExtraData* p = (NiExtraData*)BSFadeNode::operator new(0xc);
     if (p)
     {
-        p->FUN_00a7b2e0();
-        *reinterpret_cast<void**>(p) = &DAT_0109ee9c;
+        p->NiExtraData_Class();
+        *reinterpret_cast<void**>(p) = &NiVertWeightsExtraData_vtable;
     }
     else
     {
@@ -53,19 +54,20 @@ void* __cdecl CreateNiExtraData()
 // pdb: class NiVertWeightsExtraData, size 0xc, bases: NiExtraData, 0 members
 struct NiVertWeightsExtraData : NiExtraData
 {
-    void* FUN_00a89bb0(unsigned int);
+    void* ScalarDeletingDestructor(unsigned int);
 };
-struct FUN_00a7b300_shell
+struct NiExtraData_Class_00a7b300_2
 {
-    void DestroyFields_00a7b300();
+    void NiExtraData_Destruct_00a7b300();
 };
 void __cdecl _delete(void*, unsigned int);
 // @fnv 0x00a89bb0
+// src: EXE 0x00a89bb0
 // pdb: NiVertWeightsExtraData::`scalar deleting destructor' | NiVertWeightsExtraData.obj | retail, object-file gap fill, high
-void* NiVertWeightsExtraData::FUN_00a89bb0(unsigned int flags)
+void* NiVertWeightsExtraData::ScalarDeletingDestructor(unsigned int flags)
 {
-    *(void**)this = (void*)&DAT_0109ee9c;
-    ((FUN_00a7b300_shell*)this)->DestroyFields_00a7b300();
+    *(void**)this = (void*)&NiVertWeightsExtraData_vtable;
+    ((NiExtraData_Class_00a7b300_2*)this)->NiExtraData_Destruct_00a7b300();
     if (flags & 1)
         _delete(this, 12);
     return this;
@@ -111,7 +113,7 @@ struct A89C70Object : A89C70Base
 
 // Calls the base GetViewerStrings, then adds the RTTI name string to the string array.
 // @fnv 0x00a89c70
-// src: XBOX_PDB 0x00a89c70
+// src: XBOX_RETAIL_PDB 0x00a89c70
 // pdb: NiVertWeightsExtraData::GetViewerStrings | NiVertWeightsExtraData.obj | retail, upstream name already matches, high
 // pdb params: pStrings
 void A89C70Object::NiVertWeightsExtraData_GetViewerStrings(A89C70StringArray* pStrings)
@@ -123,7 +125,7 @@ void A89C70Object::NiVertWeightsExtraData_GetViewerStrings(A89C70StringArray* pS
 
 extern "C" void* __cdecl Object_DispatchCommandFour(unsigned int);
 
-struct FUN_00a89b30_cls
+struct NiVertWeightsExtraData_View
 {
     void* m_vtbl;
     unsigned int unk04;
@@ -133,17 +135,17 @@ struct FUN_00a89b30_cls
 };
 
 // @fnv 0x00a89b30
-// src: XBOX_PDB 0x00a89b30
+// src: XBOX_RETAIL_PDB 0x00a89b30
 // pdb: NiVertWeightsExtraData::CreateClone | NiVertWeightsExtraData.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
-void* FUN_00a89b30_cls::NiVertWeightsExtraData_CreateClone(unsigned int kCloning)
+void* NiVertWeightsExtraData_View::NiVertWeightsExtraData_CreateClone(unsigned int kCloning)
 {
-    FUN_00a89b30_cls* p = (FUN_00a89b30_cls*)Object_DispatchCommandFour(0xc);
+    NiVertWeightsExtraData_View* p = (NiVertWeightsExtraData_View*)Object_DispatchCommandFour(0xc);
     if (p != 0)
     {
-        ((NiExtraData*)p)->FUN_00a7b2e0();
-        p->m_vtbl = (void*)&DAT_0109ee9c;
+        ((NiExtraData*)p)->NiExtraData_Class();
+        p->m_vtbl = (void*)&NiVertWeightsExtraData_vtable;
     }
     else
     {
@@ -153,47 +155,47 @@ void* FUN_00a89b30_cls::NiVertWeightsExtraData_CreateClone(unsigned int kCloning
     return p;
 }
 
-struct S_00a89be0_Bin
+struct NiVertWeightsExtraData_Bin
 {
     int unk0;
     unsigned int m_uiPos;
-    unsigned int(__cdecl* m_pfnRead)(S_00a89be0_Bin*, void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* m_pfnRead)(NiVertWeightsExtraData_Bin*, void*, unsigned int, unsigned int*, unsigned int);
     unsigned int Read(void* v, unsigned int bytes, unsigned int* sizes, unsigned int n)
     {
         return m_pfnRead(this, v, bytes, sizes, n);
     }
 };
 
-struct S_00a89be0_Stream
+struct NiVertWeightsExtraData_Stream
 {
     char unk[0xd8];
     unsigned int m_uiFormatVersion;
     char unk2[0x24c - 0xdc];
-    S_00a89be0_Bin* m_pBin;
+    NiVertWeightsExtraData_Bin* m_pBin;
 };
 
-void __stdcall FUN_00a7b4a0(S_00a89be0_Stream*);
+void __stdcall NiExtraData_LoadBinary(NiVertWeightsExtraData_Stream*);
 
-static __forceinline void BinRead(S_00a89be0_Bin* b, void* v, unsigned int bytes, unsigned int n)
+static __forceinline void BinRead(NiVertWeightsExtraData_Bin* b, void* v, unsigned int bytes, unsigned int n)
 {
     unsigned int sz = 4;
     b->m_uiPos += b->Read(v, bytes, &sz, n);
 }
-static __forceinline void LoadU32(S_00a89be0_Stream* s, unsigned int* v, unsigned int n)
+static __forceinline void LoadU32(NiVertWeightsExtraData_Stream* s, unsigned int* v, unsigned int n)
 {
     BinRead(s->m_pBin, v, 4, n);
 }
 
 // @fnv 0x00a89be0
-// src: XBOX_PDB 0x00a89be0
+// src: XBOX_RETAIL_PDB 0x00a89be0
 // pdb: NiVertWeightsExtraData::LoadBinary | NiVertWeightsExtraData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiTmpWeightCount, i, fTmpWeight
-void __stdcall NiVertWeightsExtraData_LoadBinary(S_00a89be0_Stream* kStream)
+void __stdcall NiVertWeightsExtraData_LoadBinary(NiVertWeightsExtraData_Stream* kStream)
 {
     if (kStream->m_uiFormatVersion < 0x5000010)
     {
-        FUN_00a7b4a0(kStream);
+        NiExtraData_LoadBinary(kStream);
         unsigned int count;
         LoadU32(kStream, &count, 1);
         for (unsigned int i = 0; i < count; i++)

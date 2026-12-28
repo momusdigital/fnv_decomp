@@ -22,7 +22,7 @@ extern int g_D67960Value;
 
 // @fnv 0x00d67960
 // src: GUESS 0x00d67960 (confidence: low)
-int __cdecl Object_GetG_D67960Value_00d67960()
+int __cdecl GetToiCountViewerTag()
 {
     return g_D67960Value;
 }
@@ -30,7 +30,7 @@ int __cdecl Object_GetG_D67960Value_00d67960()
 struct Item;
 struct Sink
 {
-    void removeEntityListener_00c9c670(Item*);
+    void hkpEntity_removeEntityListener(Item*);
 };
 struct Link
 {
@@ -40,7 +40,7 @@ struct Item
 {
     int value;
     Link link;
-    void ProcessState_00d67bc0(Sink*);
+    void entityDeletedCallback(Sink*);
 };
 struct Prefix
 {
@@ -52,12 +52,12 @@ struct Derived : Prefix, Item
 {
 };
 // @fnv 0x00d67bc0
-// src: GUESS 0x00d67bc0 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d67bc0
 // pdb: hkpToiCountViewer::entityDeletedCallback | hkpToiCountViewer.obj | retail, vtable slot, high
 // pdb params: entity
-void Item::ProcessState_00d67bc0(Sink* entity)
+void Item::entityDeletedCallback(Sink* entity)
 {
-    entity->removeEntityListener_00c9c670(static_cast<Item*>(reinterpret_cast<Derived*>(reinterpret_cast<char*>(this) - sizeof(Prefix))));
+    entity->hkpEntity_removeEntityListener(static_cast<Item*>(reinterpret_cast<Derived*>(reinterpret_cast<char*>(this) - sizeof(Prefix))));
     link.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(entity);
 }
 
@@ -87,10 +87,10 @@ class WorldListener
     virtual void world2();
     int unk04;
 };
-class FUN_00ddccb0 : public PrimaryBase, public ProcessBase, public WorldListener
+class hkpWorldViewerBase_Class : public PrimaryBase, public ProcessBase, public WorldListener
 {
   public:
-    FUN_00ddccb0(int);
+    hkpWorldViewerBase_Class(int);
 };
 struct CountArray
 {
@@ -102,7 +102,7 @@ struct CountArray
     __declspec(nothrow) void EnsureCapacity(void*, int);
 };
 __declspec(nothrow) hkMemoryRouter* hkMemoryRouter_getInstance();
-class FUN_00d67ce0 : public FUN_00ddccb0,
+class hkpToiCountViewer_View : public hkpWorldViewerBase_Class,
                      public hkpContactListener,
                      public hkpWorldPostSimulationListener,
                      public hkpEntityListener
@@ -124,7 +124,7 @@ class FUN_00d67ce0 : public FUN_00ddccb0,
     virtual void contact0();
     virtual void contact1();
     virtual void contact2();
-    virtual ~FUN_00d67ce0() throw();
+    virtual ~hkpToiCountViewer_View() throw();
     virtual void postSimulationCallback(hkpWorld*);
     virtual void EntityRemovalCallback(hkpEntity*);
     virtual void EntityAddedCallback(hkpEntity*);
@@ -133,27 +133,28 @@ class FUN_00d67ce0 : public FUN_00ddccb0,
     virtual void entitySetMotionTypeCallback(hkpEntity*);
     virtual void EntityDeletionCallback(hkpEntity*);
     CountArray counts;
-    FUN_00d67ce0(int contexts);
+    hkpToiCountViewer_View(int contexts);
 };
 
-// Constructs the object via FUN_00ddccb0 and initializes counts from the allocator returned by FUN_00c85750.
+// Constructs the object via hkpWorldViewerBase_Class and initializes counts from the allocator returned by hkMemoryRouter_getInstance.
 // @fnv 0x00d67ce0
+// src: XBOX_RETAIL_PDB 0x00d67ce0
 // pdb: hkpToiCountViewer::hkpToiCountViewer | hkpToiCountViewer.obj | retail, object-file gap fill, high
 // pdb params: contexts
-FUN_00d67ce0::FUN_00d67ce0(int contexts) : FUN_00ddccb0(contexts)
+hkpToiCountViewer_View::hkpToiCountViewer_View(int contexts) : hkpWorldViewerBase_Class(contexts)
 {
     hkMemoryRouter* audio = hkMemoryRouter_getInstance();
     counts.EnsureCapacity(audio->m_heap, 0);
 }
 
-namespace fnv_00d67d60 {
+namespace fnv_create {
 extern void* hkMemoryRouter_getInstance();
 struct hkpToiCountViewer
 {
     void* vtable;
     unsigned short size;
     unsigned short unk06;
-    hkpToiCountViewer* __thiscall FUN_00d67ce0(unsigned int);
+    hkpToiCountViewer* __thiscall hkpToiCountViewer_View(unsigned int);
 };
 // Allocates a 0x40-byte hkpToiCountViewer from the global heap, initializes it with arg, and returns a pointer 8 bytes into it or null.
 // @fnv 0x00d67d60
@@ -165,29 +166,29 @@ void* __cdecl hkpToiCountViewer_create(unsigned int contexts)
     hkMemoryRouter* global = (hkMemoryRouter*)hkMemoryRouter_getInstance();
     hkpToiCountViewer* pViewer = (hkpToiCountViewer*)reinterpret_cast<hkMemoryAllocator*>(global->m_heap)->blockAlloc(0x40);
     pViewer->size = 0x40;
-    pViewer = pViewer->FUN_00d67ce0(contexts);
+    pViewer = pViewer->hkpToiCountViewer_View(contexts);
     if (pViewer)
         return (char*)pViewer + 8;
     return 0;
 }
-}  // namespace fnv_00d67d60
+}  // namespace fnv_create
 
 void* hkpToiCountViewer_create();
 
-struct S_00d67e10_Registry
+struct hkProcessFactory_Registry
 {
     int Register(const char* viewerName, void* (*creationFunction)());
 };
 
-extern S_00d67e10_Registry* g_00d67e10_registry;
-extern int g_00d67e10_toiCounterId;
+extern hkProcessFactory_Registry* registerViewer_registry;
+extern int registerViewer_toiCounterId;
 
 // @fnv 0x00d67e10
 // src: XBOX_RETAIL_PDB 0x00d67e10
 // pdb: hkpToiCountViewer::registerViewer | hkpToiCountViewer.obj | retail, string-set bridge, high
 void hkpToiCountViewer_registerViewer()
 {
-    g_00d67e10_toiCounterId = g_00d67e10_registry->Register("TOI counter", hkpToiCountViewer_create);
+    registerViewer_toiCounterId = registerViewer_registry->Register("TOI counter", hkpToiCountViewer_create);
 }
 
 __declspec(nothrow) hkMemoryRouter* hkMemoryRouter_getInstance();
@@ -255,17 +256,18 @@ struct Member : MemberBase
     }
 };
 
-struct FUN_00d67fa0 : Base0, Iface1, Iface2, Iface3
+struct hkpToiCountViewer_Class : Base0, Iface1, Iface2, Iface3
 {
     Member member;
-    ~FUN_00d67fa0();
+    ~hkpToiCountViewer_Class();
     virtual void p0();
 };
 
 // Destructor that removes every item in the list from the owning container before base destruction.
 // @fnv 0x00d67fa0
+// src: XBOX_RETAIL_PDB 0x00d67fa0
 // pdb: hkpToiCountViewer::~hkpToiCountViewer | hkpToiCountViewer.obj | retail, object-file gap fill, high
-FUN_00d67fa0::~FUN_00d67fa0()
+hkpToiCountViewer_Class::~hkpToiCountViewer_Class()
 {
     for (int i = 0; list && i < list->count; ++i)
         Remove(list->items[i]);
@@ -320,8 +322,9 @@ struct Context
 {
     void ProcessQuery(Query* world);
 };
-// Computes a mode from the query direction, then dispatches each group entry and each direct entry to FUN_00d68030 with that mode.
+// Computes a mode from the query direction, then dispatches each group entry and each direct entry to displayCountForBody with that mode.
 // @fnv 0x00d68130
+// src: XBOX_RETAIL_PDB 0x00d68130
 // pdb: hkpToiCountViewer::postSimulationCallback | hkpToiCountViewer.obj | retail, vtable slot, high
 // pdb params: world
 void Context::ProcessQuery(Query* world)
@@ -338,28 +341,28 @@ void Context::ProcessQuery(Query* world)
         ((BaseHelper*)((char*)this - 0x2c))->hkpToiCountViewer_displayCountForBody(list->entries[entryIndex], mode);
 }
 
-struct FUN_00d67970_helper
+struct hkpWorld_helper
 {
     void __thiscall c93920(void* worldListener);
     void __thiscall c93a20(void* collisionListener);
 };
 
-struct FUN_00d67970_class
+struct worldAddedCallback_Class
 {
     void* unk00;
     void* unk04;
     void* unk08;
     void* unk0c;
 
-    void __thiscall hkpToiCountViewer_worldAddedCallback(FUN_00d67970_helper* w);
+    void __thiscall hkpToiCountViewer_worldAddedCallback(hkpWorld_helper* w);
 };
 
 // Passes pointers to this object's unk0c and unk08 fields to the helper's c93920 and c93a20 methods, or null if the base pointer is null.
 // @fnv 0x00d67970
-// src: HAVOK_LIB 0x00d67970
+// src: XBOX_RETAIL_PDB 0x00d67970
 // pdb: hkpToiCountViewer::worldAddedCallback | hkpToiCountViewer.obj | retail, upstream name already matches, high
 // pdb params: w
-void __thiscall FUN_00d67970_class::hkpToiCountViewer_worldAddedCallback(FUN_00d67970_helper* w)
+void __thiscall worldAddedCallback_Class::hkpToiCountViewer_worldAddedCallback(hkpWorld_helper* w)
 {
     void* base = reinterpret_cast<char*>(this) - 0x20;
     void* value;
@@ -390,7 +393,7 @@ struct SubLink
     void Attach(int* p);
 };
 
-struct FUN_00d67b90_cls
+struct entityRemovedCallback_Class
 {
     int unk00;
     SubLink m_sub;
@@ -409,11 +412,12 @@ struct FUN_00d67b90_cls
 };
 
 // @fnv 0x00d67b90
+// src: XBOX_RETAIL_PDB 0x00d67b90
 // pdb: hkpToiCountViewer::entityRemovedCallback | hkpToiCountViewer.obj | retail, vtable slot, high
 // pdb params: entity
-void FUN_00d67b90_cls::BindAndAttach(int* entity)
+void entityRemovedCallback_Class::BindAndAttach(int* entity)
 {
-    FUN_00d67b90_cls* owner = ((char*)this - 0x30) != 0 ? this : 0;
+    entityRemovedCallback_Class* owner = ((char*)this - 0x30) != 0 ? this : 0;
     ((OwnerBinding*)entity)->Bind(owner);
     m_sub.Attach(entity);
 }
@@ -434,7 +438,7 @@ struct ItemNode
     int m_uiItemCount;   // +0x70
 };
 
-struct FUN_00d67bf0_cls
+struct init_Class
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14;
     ItemVisitor m_visitor;        // +0x18
@@ -445,8 +449,9 @@ struct FUN_00d67bf0_cls
 
 // Iterates the node's items up to its count, passing each to m_visitor.v1, stopping early if the node becomes null.
 // @fnv 0x00d67bf0
+// src: XBOX_RETAIL_PDB 0x00d67bf0
 // pdb: hkpToiCountViewer::init | hkpToiCountViewer.obj | retail, vtable slot, high
-void FUN_00d67bf0_cls::VisitItems()
+void init_Class::VisitItems()
 {
     int i = 0;
     ItemNode* node = m_pReferencedNode;
@@ -477,7 +482,7 @@ struct SpawnedObject
     unsigned int unk00;
     unsigned int unk04;
     SpawnedObject* m_08;
-    void removeEntityListener_00c9c670(void* listener) throw();
+    void hkpEntity_removeEntityListener(void* listener) throw();
     void hkpWorld_removeContactListener(void* collisionListener) throw();
     void ClearValue(void* listener) throw();
 };
@@ -543,7 +548,7 @@ struct Array
     }
 };
 
-class FUN_00d67e30_cls
+class worldRemovedCallback_Class
 {
   public:
     unsigned int unk00;
@@ -557,10 +562,11 @@ class FUN_00d67e30_cls
 };
 
 // @fnv 0x00d67e30
+// src: XBOX_RETAIL_PDB 0x00d67e30
 // pdb: hkpToiCountViewer::worldRemovedCallback | hkpToiCountViewer.obj | retail, vtable slot, high
 // pdb params: w
 // pdb locals: bodiesToRemove, body
-void FUN_00d67e30_cls::RemoveEntriesForObject(SpawnedObject* w)
+void worldRemovedCallback_Class::RemoveEntriesForObject(SpawnedObject* w)
 {
     Array out;
     out.m_data = 0;
@@ -586,7 +592,7 @@ void FUN_00d67e30_cls::RemoveEntriesForObject(SpawnedObject* w)
     for (int iMatch = 0; iMatch < size; iMatch++)
     {
         SpawnedObject** it = &out.m_data[iMatch];
-        (*it)->removeEntityListener_00c9c670((char*)this - 0x20 != 0 ? (void*)((char*)this + 0x10) : 0);
+        (*it)->hkpEntity_removeEntityListener((char*)this - 0x20 != 0 ? (void*)((char*)this + 0x10) : 0);
         m_14.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(*it);
     }
 
@@ -597,7 +603,7 @@ void FUN_00d67e30_cls::RemoveEntriesForObject(SpawnedObject* w)
 }
 
 #include <xmmintrin.h>
-extern const __m128 DAT_01017d10;
+extern const __m128 absMask_01017d10;
 
 __declspec(align(16)) struct SquaredLanes
 {
@@ -612,7 +618,7 @@ __declspec(align(16)) struct SquaredLanes
 // src: GUESS 0x00d679c0 (confidence: medium)
 int __cdecl Object_GetSignedLargestComponentIndex(const __m128* apVector)
 {
-    __m128 vSquared = _mm_and_ps(_mm_mul_ps(*apVector, *apVector), DAT_01017d10);
+    __m128 vSquared = _mm_and_ps(_mm_mul_ps(*apVector, *apVector), absMask_01017d10);
     SquaredLanes lanes;
     _mm_store_ps((float*)&lanes, vSquared);
 
@@ -632,7 +638,7 @@ int __cdecl Object_GetSignedLargestComponentIndex(const __m128* apVector)
 
 struct PtrMapEntryObj
 {
-    void removeEntityListener_00c9c670(void* arg);
+    void hkpEntity_removeEntityListener(void* arg);
 };
 
 struct PtrMapEntry
@@ -650,7 +656,7 @@ struct PtrMapStorage
     void clear();
 };
 
-struct FUN_00d67da0_cls
+struct reset_Class
 {
     int unk00;
     int unk04;
@@ -670,11 +676,11 @@ struct FUN_00d67da0_cls
     void hkpToiCountViewer_reset();
 };
 
-// Walks m_kStorage entries with a key other than -1, calls FUN_00c9c670 on each key with the address of m_i30, then calls m_kStorage.clear().
+// Walks m_kStorage entries with a key other than -1, calls removeEntityListener on each key with the address of m_i30, then calls m_kStorage.clear().
 // @fnv 0x00d67da0
-// src: HAVOK_LIB 0x00d67da0
+// src: XBOX_RETAIL_PDB 0x00d67da0
 // pdb: hkpToiCountViewer::reset | hkpToiCountViewer.obj | retail, upstream name already matches, high
-void FUN_00d67da0_cls::hkpToiCountViewer_reset()
+void reset_Class::hkpToiCountViewer_reset()
 {
     PtrMapStorage* st = &m_kStorage;
     int i = 0;
@@ -696,7 +702,7 @@ void FUN_00d67da0_cls::hkpToiCountViewer_reset()
     {
         do
         {
-            st->m_pEntries[i].m_pKey->removeEntityListener_00c9c670(&m_i30);
+            st->m_pEntries[i].m_pKey->hkpEntity_removeEntityListener(&m_i30);
             int j = i + 1;
             int n = st->m_iArrayLength;
             if (j <= n)
@@ -799,7 +805,7 @@ extern void __cdecl hkpToiCountViewer_displayTextAtBody(int handler, int tag, vo
                                  float extraDistance, BSAudioValue drawLine);
 
 // @fnv 0x00d68030
-// src: HAVOK_LIB 0x00d68030
+// src: XBOX_RETAIL_PDB 0x00d68030
 // pdb: hkpToiCountViewer::displayCountForBody | hkpToiCountViewer.obj | retail, string-set bridge, high
 // pdb params: body, displayPosition
 // pdb locals: s
@@ -823,7 +829,7 @@ void ContactViewer::hkpToiCountViewer_displayCountForBody(void* body, int displa
 struct D681E0Primary
 {
     virtual void vfunc00();
-    virtual void AdjustThisAndForward_00d681e0();
+    virtual void DeleteToiViewerViaListenerBase();
 
     int unk04;
     int unk08;
@@ -836,7 +842,7 @@ struct D681E0Primary
 
 struct D681E0Secondary
 {
-    virtual void AdjustThisAndForward_00d681e0();
+    virtual void DeleteToiViewerViaListenerBase();
 };
 
 struct D681E0Object : D681E0Primary, D681E0Secondary
@@ -845,18 +851,18 @@ struct D681E0Object : D681E0Primary, D681E0Secondary
 
 // @fnv 0x00d681e0
 // src: GUESS 0x00d681e0 (confidence: low)
-    virtual void AdjustThisAndForward_00d681e0();
+    virtual void DeleteToiViewerViaListenerBase();
 };
 
 D681E0Object::D681E0Object()
 {}
 
-// FUN_00d68200: thiscall adjustor thunk (sub ecx,0x28; jmp FUN_00d68230).
+// ScalarDeletingDestructor: thiscall adjustor thunk (sub ecx,0x28; jmp hkBaseObject).
 // Written as multiple inheritance: the primary base is 0x28 bytes (vptr + 9 ints),
 // so the secondary base sits at +0x28 and MSVC emits the this-adjusting thunk.
 struct AdjPrimaryBase
 {
-    virtual void AdjustThisAndForward_00d68200();
+    virtual void hkpContactListener_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
@@ -870,35 +876,35 @@ struct AdjPrimaryBase
 
 struct AdjSecondaryBase
 {
-    virtual void AdjustThisAndForward_00d68200();
+    virtual void hkpContactListener_ScalarDeletingDestructor();
 };
 
 struct AdjDerived : AdjPrimaryBase, AdjSecondaryBase
 {
     AdjDerived();
 // @fnv 0x00d68200
-// src: GUESS 0x00d68200 (confidence: low)
-    virtual void AdjustThisAndForward_00d68200();
+// src: EXE 0x00d68200
+    virtual void hkpContactListener_ScalarDeletingDestructor();
 };
 
 AdjDerived::AdjDerived()
 {}
 
-namespace fnv_00d68230 {
+namespace fnv_ScalarDeletingDestructor {
 
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00d68230
+struct hkBaseObject
 {
     unsigned short m_u04;
     unsigned short m_u06;
-    FUN_00d68230();
-    virtual ~FUN_00d68230();
+    hkBaseObject();
+    virtual ~hkBaseObject();
     static void operator delete(void* apMemory)
     {
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
-        unsigned int uiSize = ((FUN_00d68230*)apMemory)->m_u04;
+        unsigned int uiSize = ((hkBaseObject*)apMemory)->m_u04;
         hkMemoryAllocator* pAllocator = (hkMemoryAllocator*)pHolder->m_heap;
         pAllocator->blockFree(apMemory, uiSize);
     }
@@ -906,18 +912,17 @@ struct FUN_00d68230
 
 // Constructs the object, zeroing m_u04 and m_u06.
 // @fnv 0x00d68230
+// src: EXE 0x00d68230
 // pdb: hkpToiCountViewer::`scalar deleting destructor' | hkpToiCountViewer.obj | retail, vtable slot, high
-FUN_00d68230::FUN_00d68230()
+hkBaseObject::hkBaseObject()
 {
     m_u04 = 0;
     m_u06 = 0;
 }
-}  // namespace fnv_00d68230
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00d67c30 {
+namespace fnv_contactPointCallback {
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
-extern "C" char DAT_01000001;
-extern "C" char DAT_00ffffff;
 
 struct Entry
 {
@@ -948,7 +953,7 @@ struct ArgBlock
 };
 
 
-struct FUN_00d67c30_cls
+struct contactPointCallback_Class
 {
     int unk00;
     int unk04;
@@ -961,10 +966,10 @@ struct FUN_00d67c30_cls
 
 // For each of two items in a1->m_items, increments the high/low counters in the table entry or attaches a new entry and applies the item.
 // @fnv 0x00d67c30
-// src: HAVOK_LIB 0x00d67c30
+// src: XBOX_RETAIL_PDB 0x00d67c30
 // pdb: hkpToiCountViewer::contactPointCallback | hkpToiCountViewer.obj | retail, upstream name already matches, high
 // pdb params: event
-void FUN_00d67c30_cls::hkpToiCountViewer_contactPointCallback(ArgBlock* event)
+void contactPointCallback_Class::hkpToiCountViewer_contactPointCallback(ArgBlock* event)
 {
     if (event->unk10 > 0)
     {
@@ -986,40 +991,41 @@ void FUN_00d67c30_cls::hkpToiCountViewer_contactPointCallback(ArgBlock* event)
             {
                 uiHigh = 0xff;
             }
-            unsigned int uiLow = (uiFlags & (unsigned int)&DAT_00ffffff) + 1;
-            if (uiLow >= (unsigned int)&DAT_00ffffff)
+            unsigned int uiLow = (uiFlags & 0xffffffu) + 1;
+            if (uiLow >= 0xffffffu)
             {
-                uiLow = (unsigned int)&DAT_00ffffff;
+                uiLow = 0xffffffu;
             }
             *pFlags = (uiHigh << 0x18) | uiLow;
         }
         else
         {
             hkMemoryRouter* h = hkMemoryRouter_getInstance();
-            t->Attach((int)h->m_heap, (int)item, (int)&DAT_01000001);
+            t->Attach((int)h->m_heap, (int)item, 0x1000001);
             char* owner = ((char*)this - 0x28) != 0 ? (char*)this + 8 : 0;
             item->Apply((int)owner);
         }
         p++;
     } while (--n != 0);
 }
-}  // namespace fnv_00d67c30
+}  // namespace fnv_contactPointCallback
 
 struct ToiCountPrimaryInterface : PrimaryBase
 {
-    virtual void FUN_00d681f0();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct ToiCountProcessInterface
 {
-    virtual void FUN_00d681f0();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct ToiCountProcessAdjustor : ToiCountPrimaryInterface, ToiCountProcessInterface
 {
     ToiCountProcessAdjustor();
 // @fnv 0x00d681f0
-    virtual void FUN_00d681f0();
+// src: EXE 0x00d681f0
+    virtual void ScalarDeletingDestructor();
 };
 
 ToiCountProcessAdjustor::ToiCountProcessAdjustor()
@@ -1029,7 +1035,7 @@ ToiCountProcessAdjustor::ToiCountProcessAdjustor()
 // the derived class defines only its constructor, so the compiler emits the this-adjusting thunk.
 struct ToiCountThunkPrimary
 {
-    virtual void FUN_00d68210();
+    virtual void ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
@@ -1044,14 +1050,15 @@ struct ToiCountThunkPrimary
 
 struct ToiCountThunkSecondary
 {
-    virtual void FUN_00d68210();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct ToiCountThunkObject : ToiCountThunkPrimary, ToiCountThunkSecondary
 {
     ToiCountThunkObject();
 // @fnv 0x00d68210
-    virtual void FUN_00d68210();
+// src: EXE 0x00d68210
+    virtual void ScalarDeletingDestructor();
 };
 
 ToiCountThunkObject::ToiCountThunkObject()

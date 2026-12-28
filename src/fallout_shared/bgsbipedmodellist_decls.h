@@ -12,6 +12,6 @@
 #include "../../include/ENUM_FORM_ID.h"
 class BGSPerkEntry;
 int Warning(const char*, ...);
-extern char DAT_0101a5f0[], DAT_0101a5a0[], DAT_0101a558[], DAT_0101a4d8[];
+extern char str_MASTERFILEUnableToFindBipedModelList_0101a5f0[], str_MASTERFILEUnableToFindBipedModelList_0101a5a0[], str_MASTERFILEUnableToFindBipedModelList[], str_MASTERFILEFormInFormListIsNotABiped[];
 
 #endif

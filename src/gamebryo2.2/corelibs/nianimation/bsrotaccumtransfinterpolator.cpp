@@ -15,19 +15,19 @@
 #include <string.h>
 #include <windows.h>
 
-extern NiRTTI g_011f3ee0;
+extern NiRTTI g_kBSRotAccumTransfInterpolatorRTTI;
 
 // @fnv 0x00a43ab0
 // src: COMMUNITY 0x00a43ab0
 NiRTTI* __cdecl BSRotAccumTransfInterpolator_GetRTTI()
 {
-    return &g_011f3ee0;
+    return &g_kBSRotAccumTransfInterpolatorRTTI;
 }
 
-extern int DAT_01097af4;
-extern int DAT_011a9ea8;
-extern int DAT_011a9eac;
-extern int DAT_011a9eb0;
+extern int BSRotAccumTransfInterpolator_vtable;
+extern int g_fDefaultPrevKeyRotX;
+extern int g_fDefaultPrevKeyRotY;
+extern int g_fDefaultPrevKeyRotZ;
 
 // Allocates a 0x58-byte BSRotAccumTransfInterpolator, initializes its vtable and quaternion fields from NiQuaternion::IDENTITY and globals, and returns it.
 // @fnv 0x00a43e40
@@ -37,17 +37,17 @@ BSRotAccumTransfInterpolator* CreateRotAccumTransfInterpolator()
     if (pInterpolator)
     {
         pInterpolator->NiTransformInterpolator::CopyMemberData(0);
-        *(void**)pInterpolator = (void*)&DAT_01097af4;
+        *(void**)pInterpolator = (void*)&BSRotAccumTransfInterpolator_vtable;
         *(int*)&pInterpolator->PrevKeyRot.m_fW = *(int*)&NiQuaternion::IDENTITY;
-        *(int*)&pInterpolator->PrevKeyRot.m_fX = DAT_011a9ea8;
-        *(int*)&pInterpolator->PrevKeyRot.m_fY = DAT_011a9eac;
-        *(int*)&pInterpolator->PrevKeyRot.m_fZ = DAT_011a9eb0;
+        *(int*)&pInterpolator->PrevKeyRot.m_fX = g_fDefaultPrevKeyRotX;
+        *(int*)&pInterpolator->PrevKeyRot.m_fY = g_fDefaultPrevKeyRotY;
+        *(int*)&pInterpolator->PrevKeyRot.m_fZ = g_fDefaultPrevKeyRotZ;
         return pInterpolator;
     }
     return 0;
 }
 
-extern int DAT_011a9ea4;
+extern int IDENTITY_011a9ea4;
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
@@ -58,11 +58,11 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::CreateInterpolator(i
     if (obj != 0)
     {
         obj->NiTransformInterpolator::CopyMemberData(0);
-        *(void**)obj = (void*)&DAT_01097af4;
-        *(int*)&obj->PrevKeyRot.m_fW = DAT_011a9ea4;
-        *(int*)&obj->PrevKeyRot.m_fX = DAT_011a9ea8;
-        *(int*)&obj->PrevKeyRot.m_fY = DAT_011a9eac;
-        *(int*)&obj->PrevKeyRot.m_fZ = DAT_011a9eb0;
+        *(void**)obj = (void*)&BSRotAccumTransfInterpolator_vtable;
+        *(int*)&obj->PrevKeyRot.m_fW = IDENTITY_011a9ea4;
+        *(int*)&obj->PrevKeyRot.m_fX = g_fDefaultPrevKeyRotX;
+        *(int*)&obj->PrevKeyRot.m_fY = g_fDefaultPrevKeyRotY;
+        *(int*)&obj->PrevKeyRot.m_fZ = g_fDefaultPrevKeyRotZ;
     }
     else
     {
@@ -95,7 +95,7 @@ inline TimedRotationKey* BSRotAccumTransfInterpolator::GetRotData(unsigned int& 
     return 0;
 }
 
-// Calls FUN_00a43330, then copies the first rotation key's quaternion into the accumulated rotation when rotation keys exist.
+// Calls LinkObject, then copies the first rotation key's quaternion into the accumulated rotation when rotation keys exist.
 // @fnv 0x00a43ac0
 void BSRotAccumTransfInterpolator::UpdateRotValue(int a)
 {
@@ -110,48 +110,48 @@ void BSRotAccumTransfInterpolator::UpdateRotValue(int a)
     }
 }
 
-void __cdecl FUN_00a3f7b0();
+void __cdecl NiTransformInterpolator_LoadBinary();
 // @fnv 0x00a43a70
-// src: XBOX_PDB 0x00a43a70
+// src: XBOX_DEBUG_PDB 0x00a43a70
 // pdb: BSRotAccumTransfInterpolator::LoadBinary | BSRotAccumTransfInterpolator.obj | debug, upstream name already matches, high
 // pdb params: arStream
 void __cdecl BSRotAccumTransfInterpolator_LoadBinary()
 {
-    FUN_00a3f7b0();
+    NiTransformInterpolator_LoadBinary();
 }
 
-extern void __cdecl FUN_00a3f870();
+extern void __cdecl NiTransformInterpolator_RegisterStreamables();
 
 // @fnv 0x00a43a80
-// src: XBOX_PDB 0x00a43a80
+// src: XBOX_DEBUG_PDB 0x00a43a80
 // pdb: BSRotAccumTransfInterpolator::RegisterStreamables | BSRotAccumTransfInterpolator.obj | debug, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: bret
 void __cdecl BSRotAccumTransfInterpolator_RegisterStreamables()
 {
-    FUN_00a3f870();
+    NiTransformInterpolator_RegisterStreamables();
 }
 
-void __cdecl FUN_00a3f8a0();
+void __cdecl NiTransformInterpolator_SaveBinary();
 // @fnv 0x00a43a90
-// src: XBOX_PDB 0x00a43a90
+// src: XBOX_DEBUG_PDB 0x00a43a90
 // pdb: BSRotAccumTransfInterpolator::SaveBinary | BSRotAccumTransfInterpolator.obj | debug, upstream name already matches, high
 // pdb params: arStream
 void __cdecl BSRotAccumTransfInterpolator_SaveBinary()
 {
-    FUN_00a3f8a0();
+    NiTransformInterpolator_SaveBinary();
 }
 
-extern void FUN_00a3f8d0();
+extern void NiTransformInterpolator_IsEqual();
 
 // @fnv 0x00a43aa0
-// src: XBOX_PDB 0x00a43aa0
+// src: XBOX_DEBUG_PDB 0x00a43aa0
 // pdb: BSRotAccumTransfInterpolator::IsEqual | BSRotAccumTransfInterpolator.obj | debug, upstream name already matches, high
 // pdb params: apObject
 // pdb locals: bret
 void BSRotAccumTransfInterpolator_IsEqual()
 {
-    FUN_00a3f8d0();
+    NiTransformInterpolator_IsEqual();
 }
 
 inline NiPoint3& AssignPosition(NiPoint3& target, const NiPoint3& source)
@@ -175,8 +175,8 @@ struct QuaternionValue
         r.z = w * q.z + z * q.w + x * q.y - y * q.x;
         return r;
     }
-    void FUN_00a38560();
-    void FUN_00a6df40(const void*);
+    void MakeUnitLength_00a38560();
+    void FromRotation(const void*);
 };
 struct QQuatOps : QuaternionValue
 {
@@ -208,11 +208,11 @@ __forceinline bool HasValidTransform(const NiQuatTransform& value)
         return false;
     return true;
 }
-ConjugateValue __cdecl FUN_00a6dc00(const QuaternionValue&);
-NiPoint3 __cdecl FUN_00a27490(float, void*, int, unsigned int, unsigned int&, unsigned char);
-QuaternionValue __cdecl FUN_00a28740(float, void*, int, unsigned int, unsigned int&, unsigned char);
+ConjugateValue __cdecl NiQuaternionConjugate(const QuaternionValue&);
+NiPoint3 __cdecl GenInterp(float, void*, int, unsigned int, unsigned int&, unsigned char);
+QuaternionValue __cdecl NiRotKey_GenInterp(float, void*, int, unsigned int, unsigned int&, unsigned char);
 float __cdecl InterpolateKey(float, void*, int, unsigned int, unsigned int&, unsigned char);
-void* FUN_00a3f990(unsigned int*, int*, unsigned char*);
+void* GetPositionKeys_00a3f990(unsigned int*, int*, unsigned char*);
 void* NiTransformInterpolator_GetRotData(unsigned int*, int*, unsigned char*);
 void* NiTransformInterpolator_GetScaleData(unsigned int*, int*, unsigned char*);
 typedef void* (__thiscall *GetTransformKeys)(NiTransformInterpolator*, unsigned int*, int*, unsigned char*);
@@ -237,25 +237,25 @@ bool BSRotAccumTransfInterpolator::UpdateTransform(float time, NiObjectNET* targ
     int type;
     unsigned char stride;
     unsigned int index;
-    void* keys = ((GetTransformKeys)FUN_00a3f990)(this, &count, &type, &stride);
+    void* keys = ((GetTransformKeys)GetPositionKeys_00a3f990)(this, &count, &type, &stride);
     if (count > 0)
     {
         index = m_usLastTransIdx;
-        AssignPosition(*(NiPoint3*)&m_kTransformValue.m_kTranslate, FUN_00a27490(time, keys, type, count, index, stride));
+        AssignPosition(*(NiPoint3*)&m_kTransformValue.m_kTranslate, GenInterp(time, keys, type, count, index, stride));
         m_usLastTransIdx = (unsigned short)index;
     }
     keys = ((GetTransformKeys)NiTransformInterpolator_GetRotData)(this, &count, &type, &stride);
     if (count > 0)
     {
         index = m_usLastRotIdx;
-        QuaternionValue rotation = FUN_00a28740(time, keys, type, count, index, stride);
+        QuaternionValue rotation = NiRotKey_GenInterp(time, keys, type, count, index, stride);
         if (object)
         {
-            QQuatOps delta = rotation.MultiplyQuaternion(FUN_00a6dc00((QuaternionValue&)PrevKeyRot));
+            QQuatOps delta = rotation.MultiplyQuaternion(NiQuaternionConjugate((QuaternionValue&)PrevKeyRot));
             QQuatOps objectRotation;
-            objectRotation.FUN_00a6df40(&object->m_kLocal.m_Rotate);
+            objectRotation.FromRotation(&object->m_kLocal.m_Rotate);
             (QuaternionValue&)objectRotation = objectRotation.MultiplyQuaternion(delta);
-            objectRotation.FUN_00a38560();
+            objectRotation.MakeUnitLength_00a38560();
             *(QuaternionValue*)&m_kTransformValue.m_kRotate = objectRotation;
         }
         else
@@ -283,13 +283,14 @@ bool BSRotAccumTransfInterpolator::UpdateTransform(float time, NiObjectNET* targ
 }
 
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl _delete_00aa1460(void* apMemory, unsigned int auiSize);
 
-// Decrements the referenced object's count and calls DeleteThis at zero, then calls BaseCleanup and FUN_00aa1460 when bit 0 is set.
+// Decrements the referenced object's count and calls DeleteThis at zero, then calls BaseCleanup and _delete_00aa1460 when bit 0 is set.
 // @fnv 0x00a43df0
-BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::FUN_00a43df0(unsigned char acFlags)
+// src: EXE 0x00a43df0
+BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::NiRefObject_ScalarDeletingDestructor(unsigned char acFlags)
 {
-    *(volatile int*)this = (int)&DAT_01097af4;
+    *(volatile int*)this = (int)&BSRotAccumTransfInterpolator_vtable;
     NiRefObject* pCounted = *(NiRefObject* volatile*)&m_spData.m_pObject;
     if (pCounted != 0)
     {
@@ -301,7 +302,7 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::FUN_00a43df0(unsigne
     BaseCleanup();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x58);
+        _delete_00aa1460(this, 0x58);
     }
     return this;
 }

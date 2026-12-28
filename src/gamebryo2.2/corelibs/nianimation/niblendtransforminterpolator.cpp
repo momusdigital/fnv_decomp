@@ -7,6 +7,7 @@
 class NiRTTI;
 
 // @fnv 0x00a41110
+// src: XBOX_RETAIL_PDB 0x00a41110
 // pdb: NiBlendTransformInterpolator::Update | NiBlendTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkInterpTarget, kValue
 // pdb locals: bReturnValue
@@ -24,60 +25,61 @@ bool NiBlendTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarg
     return bSuccess;
 }
 
-struct FUN_00a40a40_shell : public NiBlendTransformInterpolator
+struct NiBlendTransformInterpolator_GetRTTI_Class : public NiBlendTransformInterpolator
 {
     void* NiBlendTransformInterpolator_GetRTTI();
 };
 
-extern "C" const NiRTTI* g_011f3e64;
+extern "C" const NiRTTI* g_kBlendTransformInterpolatorRTTI;
 
 // @fnv 0x00a40a40
 // src: COMMUNITY 0x00a40a40
-void* FUN_00a40a40_shell::NiBlendTransformInterpolator_GetRTTI()
+void* NiBlendTransformInterpolator_GetRTTI_Class::NiBlendTransformInterpolator_GetRTTI()
 {
-    return &g_011f3e64;
+    return &g_kBlendTransformInterpolatorRTTI;
 }
 
-struct FUN_00a40a20_shell : public NiBlendTransformInterpolator
+struct IsEqual_Class : public NiBlendTransformInterpolator
 {
     bool NiBlendTransformInterpolator_IsEqual(NiObject*);
 };
 
-struct FUN_00a36fd0_tgt
+struct NiBlendInterpolator_tgt
 {
     char NiBlendInterpolator_IsEqual(NiObject*);
 };
 
 // @fnv 0x00a40a20
-// src: XBOX_PDB 0x00a40a20
+// src: XBOX_RETAIL_PDB 0x00a40a20
 // pdb: NiBlendTransformInterpolator::IsEqual | NiBlendTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
-bool FUN_00a40a20_shell::NiBlendTransformInterpolator_IsEqual(NiObject* pkObject)
+bool IsEqual_Class::NiBlendTransformInterpolator_IsEqual(NiObject* pkObject)
 {
-    return ((FUN_00a36fd0_tgt*)this)->NiBlendInterpolator_IsEqual(pkObject);
+    return ((NiBlendInterpolator_tgt*)this)->NiBlendInterpolator_IsEqual(pkObject);
 }
 
-class FUN_00a40980_base
+class NiBlendTransformInterpolator_base
 {
   public:
-    virtual ~FUN_00a40980_base();
-    FUN_00a40980_base(int a, float b, int c);
+    virtual ~NiBlendTransformInterpolator_base();
+    NiBlendTransformInterpolator_base(int a, float b, int c);
     int m_i04;
 };
 
-class FUN_00a40980 : public FUN_00a40980_base
+class NiBlendTransformInterpolator_View : public NiBlendTransformInterpolator_base
 {
   public:
-    FUN_00a40980(int a, float b, int c);
-    virtual ~FUN_00a40980();
+    NiBlendTransformInterpolator_View(int a, float b, int c);
+    virtual ~NiBlendTransformInterpolator_View();
 };
 
 // Forwards the three constructor arguments to the base class constructor.
 // @fnv 0x00a40980
+// src: XBOX_RETAIL_PDB 0x00a40980
 // pdb: NiBlendTransformInterpolator::NiBlendTransformInterpolator | NiBlendTransformInterpolator.obj | retail, call graph, medium
 // pdb note: debug build links it to NiBlendFloatInterpolator::`scalar deleting destructor'
 // pdb params: bManagerControlled, fWeightThreshold, ucArraySize
-FUN_00a40980::FUN_00a40980(int a, float b, int c) : FUN_00a40980_base(a, b, c)
+NiBlendTransformInterpolator_View::NiBlendTransformInterpolator_View(int a, float b, int c) : NiBlendTransformInterpolator_base(a, b, c)
 {}
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
@@ -103,7 +105,7 @@ struct NiUpdateOwner_b9169
     void NiBlendInterpolator_CopyMembers(NiBlendObject_b9169* pkDest, int kCloning);
 };
 
-struct FUN_00a40a50_cls : NiUpdateOwner_b9169
+struct CreateBlendObject_Class : NiUpdateOwner_b9169
 {
     NiBlendObject_b9169* CreateBlendObject(int a1);
 };
@@ -112,25 +114,25 @@ struct FUN_00a40a50_cls : NiUpdateOwner_b9169
 // pdb: NiBlendTransformInterpolator::CreateClone | NiBlendTransformInterpolator.obj | debug, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-NiBlendObject_b9169* FUN_00a40a50_cls::CreateBlendObject(int aiValue)
+NiBlendObject_b9169* CreateBlendObject_Class::CreateBlendObject(int aiValue)
 {
     NiBlendObject_b9169* p = new NiBlendObjectDerived_b9169();
     NiBlendInterpolator_CopyMembers(p, aiValue);
     return p;
 }
 
-extern unsigned int DAT_011a8400;
-extern unsigned int DAT_011a8404;
-extern unsigned int DAT_011a8408;
-extern unsigned int DAT_011f3704;
-extern unsigned int DAT_011f3708;
-extern unsigned int DAT_011f370c;
-extern unsigned int DAT_011f3710;
-extern float DAT_01096b8c;
+extern unsigned int g_kDefaultTranslate;
+extern unsigned int g_fInvalidTranslateY;
+extern unsigned int g_fInvalidTranslateZ;
+extern unsigned int g_kDefaultRotate;
+extern unsigned int g_fInvalidRotateX;
+extern unsigned int g_fInvalidRotateY;
+extern unsigned int g_fInvalidRotateZ;
+extern float kInvalidTransformValue_01096b8c;
 
 void __stdcall NiBlendInterpolator_LoadBinary(void* kStream);
 
-class FUN_00a40ab0_obj
+class LoadBinary_Class
 {
   public:
     unsigned int unk00;
@@ -201,28 +203,28 @@ class QuatBlockArg
     unsigned int m_14;
     unsigned int m_18;
     unsigned int m_1C;
-    void Apply(FUN_00a40ab0_obj* kStream);
+    void Apply(LoadBinary_Class* kStream);
 };
 
 // @fnv 0x00a40ab0
-// src: XBOX_PDB 0x00a40ab0
+// src: XBOX_RETAIL_PDB 0x00a40ab0
 // pdb: NiBlendTransformInterpolator::LoadBinary | NiBlendTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: kValue
-void __stdcall NiBlendTransformInterpolator_LoadBinary(FUN_00a40ab0_obj* kStream)
+void __stdcall NiBlendTransformInterpolator_LoadBinary(LoadBinary_Class* kStream)
 {
     NiBlendInterpolator_LoadBinary(kStream);
     if (kStream->m_uiD8 < 0xa01006e)
     {
         QuatBlockArg b;
-        *(volatile float*)&b.m_1C = DAT_01096b8c;
-        b.m_00 = DAT_011a8400;
-        b.m_04 = DAT_011a8404;
-        b.m_08 = DAT_011a8408;
-        b.m_0C = DAT_011f3704;
-        b.m_10 = DAT_011f3708;
-        b.m_14 = DAT_011f370c;
-        b.m_18 = DAT_011f3710;
+        *(volatile float*)&b.m_1C = kInvalidTransformValue_01096b8c;
+        b.m_00 = g_kDefaultTranslate;
+        b.m_04 = g_fInvalidTranslateY;
+        b.m_08 = g_fInvalidTranslateZ;
+        b.m_0C = g_kDefaultRotate;
+        b.m_10 = g_fInvalidRotateX;
+        b.m_14 = g_fInvalidRotateY;
+        b.m_18 = g_fInvalidRotateZ;
         b.Apply(kStream);
     }
 }
@@ -239,24 +241,24 @@ template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::Add(co
         return SetAtGrow(m_usSize, element);
     }
 typedef NiTArray<const char*, NiTMallocInterface<const char*> > AGViewerStrings;
-extern "C" const char* DAT_011f3e64;
+extern "C" const char* g_kBlendTransformInterpolatorRTTI_011f3e64;
 void __stdcall NiBlendInterpolator_GetViewerStrings(AGViewerStrings* pkStrings);
 const char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcText);
 
 // @fnv 0x00a41170
-// src: XBOX_PDB 0x00a41170
+// src: XBOX_RETAIL_PDB 0x00a41170
 // pdb: NiBlendTransformInterpolator::GetViewerStrings | NiBlendTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiBlendTransformInterpolator_GetViewerStrings(AGViewerStrings* pkStrings)
 {
     NiBlendInterpolator_GetViewerStrings(pkStrings);
-    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(DAT_011f3e64));
+    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_kBlendTransformInterpolatorRTTI_011f3e64));
 }
 
 void __cdecl NiBlendInterpolator_CopyMembers();
 
 // @fnv 0x00a40aa0
-// src: XBOX_PDB 0x00a40aa0
+// src: XBOX_DEBUG_PDB 0x00a40aa0
 // pdb: NiBlendTransformInterpolator::CreateCloneInPlace | NiBlendTransformInterpolator.obj | debug, upstream name already matches, high
 // pdb params: pkClone, kCloning
 void __cdecl NiBlendTransformInterpolator_CreateCloneInPlace()
@@ -342,11 +344,11 @@ struct BlendQuaternion
                m_fScalarPart * p.m_fScalarPart;
     }
 };
-extern BlendPoint DAT_011f426c;
-extern BlendQuaternion DAT_011f49ec;
-extern float DAT_01096b8c;
-extern float DAT_0109696c;
-extern const float DAT_01015f5c;
+extern BlendPoint ZERO_011f426c;
+extern BlendQuaternion g_kDefaultBlendRotation;
+extern float kInvalidTransformValue_01096b8c;
+extern float INVALID_TIME_0109696c;
+extern const float g_fMaxFallDistance80F_01015f5c;
 struct NiBlendInterpolator__InterpArrayItem
 {
     NiInterpolator* interpolator;
@@ -363,9 +365,9 @@ struct BlendTransform
     float m_fScale;
     BlendTransform()
     {
-        m_kTranslate = *(BlendPoint*)&DAT_011a8400;
-        m_kRotate = *(BlendQuaternion*)&DAT_011f3704;
-        m_fScale = DAT_01096b8c;
+        m_kTranslate = *(BlendPoint*)&g_kDefaultTranslate;
+        m_kRotate = *(BlendQuaternion*)&g_kDefaultRotate;
+        m_fScale = kInvalidTransformValue_01096b8c;
     }
 };
 struct BlendTransformInterpolator : NiBlendTransformInterpolator
@@ -376,13 +378,13 @@ struct BlendTransformInterpolator : NiBlendTransformInterpolator
             return false;
         if (m_uFlags & 1)
             time = item.updateTime;
-        return time != DAT_0109696c;
+        return time != INVALID_TIME_0109696c;
     }
     bool NiBlendTransformInterpolator_BlendValues(float fTime, NiObjectNET* pkInterpTarget, BlendTransform& kValue);
 };
 // Blends available interpolator components into output, normalizing translation and scale by their weights and rotation by its length.
 // @fnv 0x00a40c10
-// src: XBOX_PDB 0x00a40c10
+// src: XBOX_RETAIL_PDB 0x00a40c10
 // pdb: NiBlendTransformInterpolator::BlendValues | NiBlendTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkInterpTarget, kValue
 // pdb locals: kFinalTranslate, bTransChanged, kFinalRotate, fFinalScale, fTotalScaleWeight, bRotChanged, bFirstRotation, bScaleChanged, fTotalTransWeight, uc, kItem, fUpdateTime, kTransform, bSuccess, kRotValue, fCos
@@ -390,8 +392,8 @@ bool BlendTransformInterpolator::NiBlendTransformInterpolator_BlendValues(float 
 {
     float translationWeight = 1.0f;
     float scaleWeight = 1.0f;
-    BlendPoint translation = DAT_011f426c;
-    BlendQuaternion rotation = DAT_011f49ec;
+    BlendPoint translation = ZERO_011f426c;
+    BlendQuaternion rotation = g_kDefaultBlendRotation;
     float scale = 0.0f;
     bool hasTranslation = false;
     bool hasRotation = false;
@@ -461,9 +463,9 @@ bool BlendTransformInterpolator::NiBlendTransformInterpolator_BlendValues(float 
         }
     }
     BlendTransform* __restrict result = &kValue;
-    result->m_kTranslate.x = DAT_01015f5c;
-    result->m_kRotate.m_fVectorY = DAT_01015f5c;
-    result->m_fScale = DAT_01015f5c;
+    result->m_kTranslate.x = g_fMaxFallDistance80F_01015f5c;
+    result->m_kRotate.m_fVectorY = g_fMaxFallDistance80F_01015f5c;
+    result->m_fScale = g_fMaxFallDistance80F_01015f5c;
     if (hasTranslation || hasRotation || hasScale)
     {
         if (translationWeight == 0.0f)

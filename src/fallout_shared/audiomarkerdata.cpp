@@ -16,7 +16,7 @@ struct MediaLocation
     virtual bool v4(MediaLocation* apCompare);
 };
 // @fnv 0x005897c0
-// src: XBOX_PDB 0x005897c0
+// src: XBOX_RETAIL_PDB 0x005897c0
 // pdb: AudioMarkerData::Compare | AudioMarkerData.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 bool MediaLocation::AudioMarkerData_Compare(MediaLocation* apCompare)

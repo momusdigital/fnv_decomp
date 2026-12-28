@@ -26,10 +26,10 @@ public:
     void UpdateFaceGenModels();
     bool FormatQueuedHelmetDescription(char* apDescription, unsigned int aiBufferSize);
     void ApplyQueuedModels();
-    void FUN_0043f080();
-    void* FUN_0043f030(unsigned int flags);
+    void DestroyLoaderManager();
+    void* ScalarDeletingDestructor_0043f030(unsigned int flags);
     void PostProcess();
-    void Finish_0043f2b0();
+    void QueuedHelmet_Finish();
 
     BipedAnim* pBipedAnim; // src: XBOX_RETAIL_PDB +0x28 (old: pExistingBipedAnim)
     unsigned char spQueuedHelmetModel[0x50]; // src: XBOX_RETAIL_PDB +0x2c (old: unused2)

@@ -10,7 +10,7 @@
 // src/havok/common/base/types/geometry/aabb/hkaabbutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/types/geometry/aabb/hkaabbutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00cbec90 FUN_00cbec90: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cbec90 hkMotionStateq_SampleSweptMotionTransforms: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -48,18 +48,18 @@ extern "C"
 #include "../../../../../../../include/hkTransform.h"
 
 
-extern const LocalM128 DAT_01017d10;
-extern const LocalM128 DAT_010c44d0;
+extern const LocalM128 absMask_01017d10;
+extern const LocalM128 negateMask_010c44d0;
 
 
 __forceinline void setAbs4(hkVector4q& result, const hkVector4q& v)
 {
-    result.m_vComponents = _mm_and_ps(v.m_vComponents, DAT_01017d10);
+    result.m_vComponents = _mm_and_ps(v.m_vComponents, absMask_01017d10);
 }
 
 __forceinline void hkVector4q::setNeg4(const hkVector4q& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0);
 }
 
 __forceinline void hkVector4q::add4(const hkVector4q& v)
@@ -83,7 +83,7 @@ __forceinline void setTransformedPos(hkVector4q& result, const hkTransform& t, c
 // Transforms a local-space AABB (center, halfExtents, extraRadius) into world space via localToWorld and writes the result to aabbOut.
 // @fnv 0x00d26230
 // src: XBOX_PDB 0x00d26230
-void __cdecl hkAabbUtil_calcAabb_00d26230(const hkTransform& localToWorld, const hkVector4q& halfExtents,
+void __cdecl hkAabbUtil_calcAabb(const hkTransform& localToWorld, const hkVector4q& halfExtents,
                           const hkVector4q& center, float extraRadius, hkAabb& aabbOut)
 {
     hkVector4q vHeX;

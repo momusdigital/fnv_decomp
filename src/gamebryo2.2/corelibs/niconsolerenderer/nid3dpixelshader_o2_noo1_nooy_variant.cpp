@@ -1238,7 +1238,7 @@ bool FakeShaderConstants::NiDX9RenderState_SetPixelShaderConstantI(unsigned int 
     return m_pD3DDevice->SetPixelShaderConstantI(uiStartRegister, piConstantData, uiVector4iCount) >= 0;
 }
 
-class S00e898e0_Device
+class NiDX9RenderState_SetPixelShaderConstantB_Device
 {
   public:
     virtual void vf000();
@@ -1357,7 +1357,7 @@ class S00e898e0_Device
     virtual long __stdcall vf1C4(int a1, int a2, int a3);
 };
 
-class S00e898e0_Renderer
+class NiDX9RenderState_SetPixelShaderConstantB_Renderer
 {
   public:
     bool NiDX9RenderState_SetPixelShaderConstantB(int a1, int a2, int a3, int iUnused);
@@ -2447,17 +2447,17 @@ class S00e898e0_Renderer
     unsigned int unk10EC;
     unsigned int unk10F0;
     unsigned int unk10F4;
-    S00e898e0_Device* m_pkDevice;
+    NiDX9RenderState_SetPixelShaderConstantB_Device* m_pkDevice;
 };
 
 // @fnv 0x00e898e0
 // src: COMMUNITY 0x00e898e0
-bool S00e898e0_Renderer::NiDX9RenderState_SetPixelShaderConstantB(int a1, int a2, int a3, int iUnused)
+bool NiDX9RenderState_SetPixelShaderConstantB_Renderer::NiDX9RenderState_SetPixelShaderConstantB(int a1, int a2, int a3, int iUnused)
 {
     return m_pkDevice->vf1C4(a1, a2, a3) >= 0;
 }
 
-class S00e89910_Device
+class NiDX9RenderState_SetPixelShaderConstantF_Device
 {
   public:
     virtual void vf000();
@@ -2572,7 +2572,7 @@ class S00e89910_Device
     virtual long __stdcall vf1B4(int a1, int a2, int a3);
 };
 
-class S00e89910_Renderer
+class NiDX9RenderState_SetPixelShaderConstantF_Renderer
 {
   public:
     bool NiDX9RenderState_SetPixelShaderConstantF(int a1, int a2, int a3, int iUnused);
@@ -3662,12 +3662,12 @@ class S00e89910_Renderer
     unsigned int unk10EC;
     unsigned int unk10F0;
     unsigned int unk10F4;
-    S00e89910_Device* m_pkDevice;
+    NiDX9RenderState_SetPixelShaderConstantF_Device* m_pkDevice;
 };
 
 // @fnv 0x00e89910
 // src: COMMUNITY 0x00e89910
-bool S00e89910_Renderer::NiDX9RenderState_SetPixelShaderConstantF(int a1, int a2, int a3, int iUnused)
+bool NiDX9RenderState_SetPixelShaderConstantF_Renderer::NiDX9RenderState_SetPixelShaderConstantF(int a1, int a2, int a3, int iUnused)
 {
     return m_pkDevice->vf1B4(a1, a2, a3) >= 0;
 }
@@ -3675,6 +3675,7 @@ bool S00e89910_Renderer::NiDX9RenderState_SetPixelShaderConstantF(int a1, int a2
 void __cdecl NiD3DShaderProgramFactory_ReleasePixelShader(NiD3DPixelShader*) throw();
 
 // @fnv 0x00e89970
+// src: XBOX_RETAIL_PDB 0x00e89970
 // pdb: NiD3DPixelShader::~NiD3DPixelShader | NiD3DPixelShader.obj | retail, upstream name already matches, high
 NiD3DPixelShader::~NiD3DPixelShader()
 {

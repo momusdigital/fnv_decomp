@@ -4,12 +4,12 @@
 
 #include "../../include/layout_support.h"
 
-// 'sub ecx,0x410; jmp FUN_008d1130' == MSVC adjustor thunk (11 bytes, thiscall).
+// 'sub ecx,0x410; jmp ScalarDeletingDestructor' == MSVC adjustor thunk (11 bytes, thiscall).
 // Derived overrides a virtual that both of its bases declare, so the second base's
 // vtable gets a thunk that moves `this` back by the first base's size (0x410).
 struct PrimaryBase
 {
-    virtual void FUN_008d1550();
+    virtual void DeleteListenerViaProxyBase();
     int unk04;
     int unk08;
     int unk0C;
@@ -273,14 +273,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_008d1550();
+    virtual void DeleteListenerViaProxyBase();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x008d1550
-    virtual void FUN_008d1550();
+// src: GUESS 0x008d1550 (confidence: low)
+    virtual void DeleteListenerViaProxyBase();
 };
 
 Derived::Derived()

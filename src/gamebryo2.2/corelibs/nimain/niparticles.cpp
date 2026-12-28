@@ -7,16 +7,17 @@
 #include "../../../../include/NiRenderer.h"
 #include "../../../../include/StrArr.h"
 
-extern char const* const g_011f5f14_arg1;
+extern char const* const NiParticleMeshes_ms_RTTI_arg1;
 
 // @fnv 0x00a9b1b0
 // src: COMMUNITY 0x00a9b1b0
 char const* const* __cdecl NiParticles_GetRTTI()
 {
-    return &g_011f5f14_arg1;
+    return &NiParticleMeshes_ms_RTTI_arg1;
 }
 
 // @fnv 0x00a9b230
+// src: XBOX_DEBUG_PDB 0x00a9b230
 // pdb: NiParticles::CalculateConsistency | NiParticles.obj | debug, upstream name already matches, high
 // pdb params: bTool
 void NiParticles::CalculateConsistency(bool bTool)
@@ -28,7 +29,7 @@ void NiParticles::CalculateConsistency(bool bTool)
 // The shared NiGeometry declaration has no out-of-line destructor declaration.
 void __fastcall DestroyGeometry(NiGeometry*);
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00a80580 on this, frees this with _delete when bit 0 of f is set, and returns this.
+// Calls DestroyGeometry on this, frees this with _delete when bit 0 of f is set, and returns this.
 // @fnv 0x00a9b1c0
 // pdb: NiParticles::NiParticles | NiParticles.obj | debug, object-file run extension, low
 void* __fastcall DeleteParticles(NiParticles* self, void*, unsigned int auiFlags)
@@ -53,17 +54,17 @@ void __fastcall SetupRenderer(NiParticles* self, void*, NiRenderer* apkRenderer)
     }
 }
 
-void __stdcall FUN_00a80e70(StrArr*);
-char* _FUN_00a7d330(const char*);
-// Grows the StrArr if it is full, then appends the string returned by _FUN_00a7d330(g_011f5f14_arg1) at the current size.
+void __stdcall NiGeometry_GetViewerStrings(StrArr*);
+char* NiGetViewerString_00a7d330(const char*);
+// Grows the StrArr if it is full, then appends the string returned by NiGetViewerString_00a7d330(NiParticleMeshes_ms_RTTI_arg1) at the current size.
 // @fnv 0x00a9b2e0
-// src: XBOX_PDB 0x00a9b2e0
+// src: XBOX_RETAIL_PDB 0x00a9b2e0
 // pdb: NiParticles::GetViewerStrings | NiParticles.obj | retail, upstream name already matches, high
 // pdb params: pStrings
 void __stdcall NiParticles_GetViewerStrings(StrArr* pStrings)
 {
-    FUN_00a80e70(pStrings);
-    char* psz = _FUN_00a7d330(g_011f5f14_arg1);
+    NiGeometry_GetViewerStrings(pStrings);
+    char* psz = NiGetViewerString_00a7d330(NiParticleMeshes_ms_RTTI_arg1);
     unsigned int uiSize = pStrings->m_usSize;
     unsigned int uiMax = pStrings->m_usMaxSize;
     if (uiSize >= uiMax)
@@ -72,7 +73,7 @@ void __stdcall NiParticles_GetViewerStrings(StrArr* pStrings)
 }
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-extern int DAT_010a11d4;
+extern int vftable;
 
 inline void* operator new(unsigned int, void* memory) { return memory; }
 
@@ -83,7 +84,7 @@ NiParticles* __fastcall CreateAndInitObject(NiParticles* self, void*, unsigned i
     if (p != 0)
     {
         ::new (p) NiGeometry;
-        *(void**)p = (void*)&DAT_010a11d4;
+        *(void**)p = (void*)&vftable;
     }
     else
     {
@@ -121,7 +122,7 @@ struct ArgRec
     unsigned int m_0C;
 };
 
-// If m_9C is set and its flag bits are set, forwards pArg->m_0C to m_B8, then calls FUN_00a7fd90(pArg).
+// If m_9C is set and its flag bits are set, forwards pArg->m_0C to m_B8, then calls OnVisible(pArg).
 // @fnv 0x00a9b2a0
 // pdb: NiParticles::CreateClone | NiParticles.obj | retail, object-file run extension, low
 // pdb params: kCloning

@@ -2,7 +2,7 @@
 // src/havok/physics/dynamics/world/util/hkpworldmemoryutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldmemoryutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00d01bc0_Node
+struct hkpWorldMemoryUtil_Node
 {
     int unk00;
     int unk04;
@@ -18,14 +18,14 @@ struct S_00d01bc0_Node
     bool hkpSimulationIsland_isFullyConnected();
 };
 
-struct S_00d01bc0_Iter
+struct hkpWorldMemoryUtil_Iter
 {
     int m_key;
     int unk04;
-    S_00d01bc0_Node* m_node;
+    hkpWorldMemoryUtil_Node* m_node;
 };
 
-struct S_00d01bc0_Sink
+struct hkpWorldMemoryUtil_Sink
 {
     virtual void v0();
     virtual void v1();
@@ -38,7 +38,7 @@ struct S_00d01bc0_Sink
     virtual bool v8(int key);
 };
 
-struct S_00d01bc0_Global
+struct hkpWorldMemoryUtil_Global
 {
     int unk00;
     int unk04;
@@ -46,24 +46,24 @@ struct S_00d01bc0_Global
     int unk0c;
     int unk10;
     int unk14;
-    S_00d01bc0_Sink* m_sink;
-    S_00d01bc0_Sink* sink()
+    hkpWorldMemoryUtil_Sink* m_sink;
+    hkpWorldMemoryUtil_Sink* sink()
     {
         return m_sink;
     }
 };
 
-struct S_00d01bc0_Handler
+struct hkpWorldMemoryUtil_Handler
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual void v5(S_00d01bc0_Node* node, int arg);
+    virtual void v5(hkpWorldMemoryUtil_Node* node, int arg);
 };
 
-struct S_00d01bc0_Owner
+struct hkpWorldMemoryUtil_Owner
 {
     int unk00;
     int unk04;
@@ -113,23 +113,23 @@ struct S_00d01bc0_Owner
     unsigned int m_uiItemCount;
     void IncrementCounter();
     void hkpWorld_unlock();
-    void ComputeMemoryUsage(S_00d01bc0_Iter* out);
-    S_00d01bc0_Handler* hkpWorld_getMemoryWatchDog();
+    void ComputeMemoryUsage(hkpWorldMemoryUtil_Iter* out);
+    hkpWorldMemoryUtil_Handler* hkpWorld_getMemoryWatchDog();
 };
 
-S_00d01bc0_Global* __cdecl hkMemoryRouter_getInstance();
-void __cdecl PropagateStateToChildren(S_00d01bc0_Owner* owner, S_00d01bc0_Node* currentIsland);
+hkpWorldMemoryUtil_Global* __cdecl hkMemoryRouter_getInstance();
+void __cdecl PropagateStateToChildren(hkpWorldMemoryUtil_Owner* owner, hkpWorldMemoryUtil_Node* currentIsland);
 
 // @fnv 0x00d01bc0
-// src: HAVOK_LIB 0x00d01bc0
+// src: XBOX_RETAIL_PDB 0x00d01bc0
 // pdb: hkpWorldMemoryUtil::checkMemoryForIntegration | hkpWorldMemoryUtil.obj | retail, upstream name already matches, high
 // pdb params: world
 // pdb locals: memInfo, assertBuf, ostr
-void __cdecl hkpWorldMemoryUtil_checkMemoryForIntegration(S_00d01bc0_Owner* world)
+void __cdecl hkpWorldMemoryUtil_checkMemoryForIntegration(hkpWorldMemoryUtil_Owner* world)
 {
     world->IncrementCounter();
     unsigned int saved = world->m_uiItemCount;
-    S_00d01bc0_Iter iter;
+    hkpWorldMemoryUtil_Iter iter;
     world->ComputeMemoryUsage(&iter);
     if (!hkMemoryRouter_getInstance()->sink()->v8(iter.m_key))
     {
@@ -139,7 +139,7 @@ void __cdecl hkpWorldMemoryUtil_checkMemoryForIntegration(S_00d01bc0_Owner* worl
             while (s != 0)
             {
                 int key = iter.m_key;
-                S_00d01bc0_Node* node = iter.m_node;
+                hkpWorldMemoryUtil_Node* node = iter.m_node;
                 if (s != 0)
                 {
                     do
@@ -155,7 +155,7 @@ void __cdecl hkpWorldMemoryUtil_checkMemoryForIntegration(S_00d01bc0_Owner* worl
             }
             if (!hkMemoryRouter_getInstance()->sink()->v8(iter.m_key))
             {
-                S_00d01bc0_Node* node = iter.m_node;
+                hkpWorldMemoryUtil_Node* node = iter.m_node;
                 if (!node->hkpSimulationIsland_isFullyConnected())
                 {
                     node->m_flags = (node->m_flags & 0xf7) | 4;
@@ -252,8 +252,9 @@ struct ParamObj
 void __cdecl hkSetOutOfMemoryState(int value);
 void __cdecl hkpWorldMemoryUtil_repeatCollideAndToiHandling(ParamObj* world);
 
-// Returns early if the inner object is null; otherwise loops up to 10 times while the child's m_28 is nonzero, calling v10, FUN_00d88040 and ApplyActionPhases.
+// Returns early if the inner object is null; otherwise loops up to 10 times while the child's m_28 is nonzero, calling v10, hkSetOutOfMemoryState and ApplyActionPhases.
 // @fnv 0x00d01df0
+// src: XBOX_RETAIL_PDB 0x00d01df0
 // pdb: hkpWorldMemoryUtil::tryToRecoverFromMemoryErrors | hkpWorldMemoryUtil.obj | retail, call graph (shared callers), medium
 // pdb params: world
 // pdb locals: assertBuf, ostr
@@ -285,9 +286,9 @@ void __cdecl ProcessChildLoop(ParamObj* param)
 
 extern "C" void _ReadWriteBarrier(void);
 
-extern DWORD DAT_0126835c;
-extern DWORD DAT_01269200;
-extern DWORD DAT_00fdf044;
+extern DWORD g_pMonitorStream_0126835c;
+extern DWORD g_eOutOfMemoryState_01269200;
+extern DWORD g_pfnTlsGetValue;
 
 typedef LPVOID(WINAPI* PFN_TlsGetValue)(DWORD dwTlsIndex);
 
@@ -326,9 +327,9 @@ struct D01D20Holder
     TaskObj* m_pTask;
 };
 
-// If GetA is non-null and vtbl24 returns false, records profiler ticks around a vtbl10 call, then calls FUN_00d88040(0) if DAT_01269200 is set.
+// If GetA is non-null and vtbl24 returns false, records profiler ticks around a vtbl10 call, then calls hkSetOutOfMemoryState(0) if g_eOutOfMemoryState_01269200 is set.
 // @fnv 0x00d01d20
-// src: HAVOK_LIB 0x00d01d20
+// src: XBOX_RETAIL_PDB 0x00d01d20
 // pdb: hkpWorldMemoryUtil::watchHeapMemory | hkpWorldMemoryUtil.obj | retail, string-set bridge, high
 // pdb params: world
 void __cdecl hkpWorldMemoryUtil_watchHeapMemory(Src* pSrc)
@@ -344,8 +345,8 @@ void __cdecl hkpWorldMemoryUtil_watchHeapMemory(Src* pSrc)
     D01D20Holder* h = (D01D20Holder*)hkMemoryRouter_getInstance();
     if (!h->m_pTask->vtbl24(r))
     {
-        pfnTls = (PFN_TlsGetValue)DAT_00fdf044;
-        hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(DAT_0126835c);
+        pfnTls = (PFN_TlsGetValue)g_pfnTlsGetValue;
+        hkMonitorStream* pBuf = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
         if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
         {
             hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
@@ -357,7 +358,7 @@ void __cdecl hkpWorldMemoryUtil_watchHeapMemory(Src* pSrc)
         }
         TaskObj* pTask2 = pSrc->GetB();
         pTask2->vtbl10((DWORD)pSrc);
-        hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTls(DAT_0126835c);
+        hkMonitorStream* pBuf2 = (hkMonitorStream*)pfnTls(g_pMonitorStream_0126835c);
         if (pBuf2->m_end.m_storage < pBuf2->m_capacityMinus16.m_storage)
         {
             hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf2->m_end.m_storage);
@@ -368,7 +369,7 @@ void __cdecl hkpWorldMemoryUtil_watchHeapMemory(Src* pSrc)
             pBuf2->m_end.m_storage = reinterpret_cast<char*>(pRec + 1);
         }
     }
-    if (DAT_01269200 != 0)
+    if (g_eOutOfMemoryState_01269200 != 0)
     {
         hkSetOutOfMemoryState(0);
     }

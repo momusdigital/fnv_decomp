@@ -14,42 +14,42 @@ inline Pair::Pair() throw()
 
 // src/havok/common/internal/collide/tree/aabbtree/queryutils/hkaabbtreequeryutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/collide/tree/aabbtree/queryutils/hkaabbtreequeryutils.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00d1bb40_Class
+struct GetElementAddress_Class
 {
-    int* GetElementAddress_00d1bb40(unsigned short index);
+    int* GetElementAddress(unsigned short index);
 };
 inline void* __cdecl operator new(unsigned int, void* where) throw()
 {
     return where;
 }
-struct S_00d1bcb0_Allocator
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator
 {
     int unk00;
 };
-struct S_00d1bcb0_Router
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d1bcb0_Allocator* m_pStreamAllocator;
-    S_00d1bcb0_Allocator& heap()
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator* m_pStreamAllocator;
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
-S_00d1bcb0_Router* hkMemoryRouter_getInstance();
-void ResizeAudioStream(S_00d1bcb0_Allocator& mem, void* array, int sizeElem);
-struct S_00d1bcb0_Entry
+hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Router* hkMemoryRouter_getInstance();
+void ResizeAudioStream(hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator& mem, void* array, int sizeElem);
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Entry
 {
     int m_kPointA;
     int m_kPointB;
 };
-typedef hkArray<S_00d1bcb0_Entry> S_00d1bcb0_Array;
-struct S_00d1bcb0
+typedef hkArray<hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Entry> hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Array;
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector
 {
     int unk00;
-    S_00d1bcb0_Array* m_ppData;
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Array* m_ppData;
     bool AppendPointPairAndReturnFalse(int leafA, int leafB);
 };
 extern int __cdecl Object_CollectAABBTreeHits(void*, int, int, int, int, int);
@@ -57,7 +57,7 @@ int __cdecl CallWithDefaults(void* arg0, int arg1, int arg2);
 int __cdecl Object_CollectAABBTreeHits(void* a, void* b, int c, int d, void* e, void* f);
 int __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_queryAabb(void* a, void* b, void* e, void* f);
 extern int __cdecl Object_CollectAABBTreeHits(void*, int, int, int, int, int);
-int __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_queryAabb_00d1d500(void* arg0, int arg1, int arg2);
+int __cdecl GetAabbHits_00d1d500(void* arg0, int arg1, int arg2);
 extern "C" void* __cdecl hkAabb_QueryAllIfTreePresent(void* p, int a, int b, int c, int d, int e);
 // @fnv 0x00d1d540
 // src: XBOX_PDB 0x00d1d540
@@ -71,23 +71,23 @@ extern "C" void* __cdecl hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsi
 extern "C" void* __cdecl Object_CollectOverlappingTreeLeaves(void* p, int a, int b, int c, int d, int e);
 // @fnv 0x00d1d570
 // src: GUESS 0x00d1d570 (confidence: low)
-extern "C" void* __cdecl AabbTree_ProcessIfPresent_00d1d570(void* p, int a, int b)
+extern "C" void* __cdecl QueryAabbE15_00d1d570(void* p, int a, int b)
 {
     if (!p)
         return p;
     return Object_CollectOverlappingTreeLeaves(p, a, b, 0, 0, 0);
 }
 
-extern "C" void __cdecl Object_ProcessEntries_00d1ca00();
+extern "C" void __cdecl CastRayBundle();
 // @fnv 0x00d1d530
 // src: GUESS 0x00d1d530 (confidence: low)
-extern "C" void __cdecl AabbTree_ForwardCall_00d1d530()
+extern "C" void __cdecl ForwardAabbTreeCastQuery()
 {
-    Object_ProcessEntries_00d1ca00();
+    CastRayBundle();
 }
 
 extern int __cdecl Object_CollectRayTreeHits();
-int __cdecl hkAabbTreeQueryUtils_ForwardCall_00d1d490();
+int __cdecl ForwardCollectRayTreeHits();
 
 inline hkAabb::hkAabb()
 {
@@ -137,7 +137,7 @@ struct hkArrayIntD1CLocalForm
     }
     void pushBack(int e)
     {
-        S_00d1bcb0_Allocator& alloc = hkMemoryRouter_getInstance()->heap();
+        hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator& alloc = hkMemoryRouter_getInstance()->heap();
         if (m_iElementCount == getCapacity())
             ResizeAudioStream(alloc, this, sizeof(int));
         construct(m_data + m_iElementCount, 1, e);
@@ -154,7 +154,7 @@ struct TreeD1C
     TreeNodeD1C* m_pTreeNode;
     int unk14;
     int unk18;
-    FUN_00d1bb40_Class m_kNodeCollection;
+    GetElementAddress_Class m_kNodeCollection;
 
     __forceinline int queryAll(const hkAabb& kAabb, CollectorD1C* pkCollector, hkArrayIntD1CLocalForm* pkHits, int** ppiOut,
                                int iMaxOut);
@@ -172,12 +172,12 @@ __forceinline int TreeD1C::queryAll(const hkAabb& kAabb, CollectorD1C* pkCollect
             hkAabb kNodeAabb;
             kNodeAabb = pkNode->m_kBounds;
             TreeNodeD1C* pkNext =
-                (pkNode->m_next != 0x7fff) ? (TreeNodeD1C*)m_kNodeCollection.GetElementAddress_00d1bb40(pkNode->m_next) : 0;
+                (pkNode->m_next != 0x7fff) ? (TreeNodeD1C*)m_kNodeCollection.GetElementAddress(pkNode->m_next) : 0;
             if (overlaps(kAabb, kNodeAabb))
             {
                 if (!(pkNode->m_flags & 0x8000))
                 {
-                    pkNode = (TreeNodeD1C*)m_kNodeCollection.GetElementAddress_00d1bb40(pkNode->m_pChildAtom);
+                    pkNode = (TreeNodeD1C*)m_kNodeCollection.GetElementAddress(pkNode->m_pChildAtom);
                     continue;
                 }
                 if (pkCollector->GetHitDistance(pkNode) == 0.0f)
@@ -198,12 +198,12 @@ __forceinline int TreeD1C::queryAll(const hkAabb& kAabb, CollectorD1C* pkCollect
             hkAabb kNodeAabb;
             kNodeAabb = pkNode->m_kBounds;
             TreeNodeD1C* pkNext =
-                (pkNode->m_next != 0x7fff) ? (TreeNodeD1C*)m_kNodeCollection.GetElementAddress_00d1bb40(pkNode->m_next) : 0;
+                (pkNode->m_next != 0x7fff) ? (TreeNodeD1C*)m_kNodeCollection.GetElementAddress(pkNode->m_next) : 0;
             if (overlaps(kAabb, kNodeAabb))
             {
                 if (!(pkNode->m_flags & 0x8000))
                 {
-                    pkNode = (TreeNodeD1C*)m_kNodeCollection.GetElementAddress_00d1bb40(pkNode->m_pChildAtom);
+                    pkNode = (TreeNodeD1C*)m_kNodeCollection.GetElementAddress(pkNode->m_pChildAtom);
                     continue;
                 }
                 *(*ppiOut)++ = pkNode->m_data;
@@ -225,12 +225,12 @@ __forceinline int TreeD1C::queryAll(const hkAabb& kAabb, CollectorD1C* pkCollect
             hkAabb kNodeAabb;
             kNodeAabb = pkNode->m_kBounds;
             TreeNodeD1C* pkNext =
-                (pkNode->m_next != 0x7fff) ? (TreeNodeD1C*)m_kNodeCollection.GetElementAddress_00d1bb40(pkNode->m_next) : 0;
+                (pkNode->m_next != 0x7fff) ? (TreeNodeD1C*)m_kNodeCollection.GetElementAddress(pkNode->m_next) : 0;
             if (overlaps(kAabb, kNodeAabb))
             {
                 if (!(pkNode->m_flags & 0x8000))
                 {
-                    pkNode = (TreeNodeD1C*)m_kNodeCollection.GetElementAddress_00d1bb40(pkNode->m_pChildAtom);
+                    pkNode = (TreeNodeD1C*)m_kNodeCollection.GetElementAddress(pkNode->m_pChildAtom);
                     continue;
                 }
                 pkHits->pushBack(pkNode->m_data);
@@ -270,7 +270,7 @@ struct Node
 struct NodeArr
 {
     Node* m_data;
-    Node* ComputeValue_00d9a4c0(unsigned int index);
+    Node* GetElementWithStride48(unsigned int index);
 };
 
 struct Tree
@@ -300,13 +300,13 @@ struct HkAllocator
     virtual void ReturnMemory(void* p, int n);
 };
 
-void hkArrayUtil__reserve(S_00d1bcb0_Allocator* mem, void* array, int numElem, int sizeElem);
+void hkArrayUtil__reserve(hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator* mem, void* array, int numElem, int sizeElem);
 
 // src: XBOX_PDB (hkInplaceArray<...::NodePair,64,hkContainerHeapAllocator> family).
 // Exe 0x00d1d890: 64 inline node pairs, grown and released with the heap allocator.
 template <> __forceinline void hkArray<Pair,hkContainerHeapAllocator>::setSize(int n) {
-        S_00d1bcb0_Router* router = hkMemoryRouter_getInstance();
-        S_00d1bcb0_Allocator* alloc = router->m_pStreamAllocator;
+        hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Router* router = hkMemoryRouter_getInstance();
+        hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Allocator* alloc = router->m_pStreamAllocator;
         int cap = m_iCapacityState & 0x3fffffff;
         if (cap < n)
         {
@@ -318,7 +318,7 @@ template <> __forceinline void hkArray<Pair,hkContainerHeapAllocator>::setSize(i
         m_iElementCount = n;
     }
 template <> __forceinline hkArray<Pair,hkContainerHeapAllocator>::~hkArray() {
-        S_00d1bcb0_Router* router = hkMemoryRouter_getInstance();
+        hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int__TreeTreeNodePairCollector_Router* router = hkMemoryRouter_getInstance();
         HkAllocator* alloc = (HkAllocator*)router->m_pStreamAllocator;
         int flags = m_iCapacityState;
         m_iElementCount = 0;
@@ -373,9 +373,9 @@ int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_queryTreeCol
                 if (aLeaf)
                     continue;
 
-                Node* c0 = treeA->m_kNodeCollection.ComputeValue_00d9a4c0(nodeA->m_child0);
+                Node* c0 = treeA->m_kNodeCollection.GetElementWithStride48(nodeA->m_child0);
                 _mm_prefetch((const char*)c0, _MM_HINT_NTA);
-                Node* c1 = treeA->m_kNodeCollection.ComputeValue_00d9a4c0(nodeA->m_child1);
+                Node* c1 = treeA->m_kNodeCollection.GetElementWithStride48(nodeA->m_child1);
                 _mm_prefetch((const char*)c1, _MM_HINT_NTA);
                 stack.m_data[index].a = (int)c0;
                 stack.m_data[index].b = (int)c0;
@@ -403,8 +403,8 @@ int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_queryTreeCol
                     }
                     else
                     {
-                        Node* c0 = treeB->m_kNodeCollection.ComputeValue_00d9a4c0(nodeB->m_child0);
-                        Node* c1 = treeB->m_kNodeCollection.ComputeValue_00d9a4c0(nodeB->m_child1);
+                        Node* c0 = treeB->m_kNodeCollection.GetElementWithStride48(nodeB->m_child0);
+                        Node* c1 = treeB->m_kNodeCollection.GetElementWithStride48(nodeB->m_child1);
                         stack.m_data[index].a = (int)nodeA;
                         stack.m_data[index].b = (int)c0;
                         _mm_prefetch((const char*)c0, _MM_HINT_NTA);
@@ -417,8 +417,8 @@ int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_queryTreeCol
                 }
                 else if (bLeaf)
                 {
-                    Node* c0 = treeA->m_kNodeCollection.ComputeValue_00d9a4c0(nodeA->m_child0);
-                    Node* c1 = treeA->m_kNodeCollection.ComputeValue_00d9a4c0(nodeA->m_child1);
+                    Node* c0 = treeA->m_kNodeCollection.GetElementWithStride48(nodeA->m_child0);
+                    Node* c1 = treeA->m_kNodeCollection.GetElementWithStride48(nodeA->m_child1);
                     stack.m_data[index].a = (int)c0;
                     stack.m_data[index].b = (int)nodeB;
                     _mm_prefetch((const char*)c0, _MM_HINT_NTA);
@@ -430,13 +430,13 @@ int hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_queryTreeCol
                 }
                 else
                 {
-                    Node* a0 = treeA->m_kNodeCollection.ComputeValue_00d9a4c0(nodeA->m_child0);
+                    Node* a0 = treeA->m_kNodeCollection.GetElementWithStride48(nodeA->m_child0);
                     _mm_prefetch((const char*)a0, _MM_HINT_NTA);
-                    Node* a1 = treeA->m_kNodeCollection.ComputeValue_00d9a4c0(nodeA->m_child1);
+                    Node* a1 = treeA->m_kNodeCollection.GetElementWithStride48(nodeA->m_child1);
                     _mm_prefetch((const char*)a1, _MM_HINT_NTA);
-                    Node* b0 = treeB->m_kNodeCollection.ComputeValue_00d9a4c0(nodeB->m_child0);
+                    Node* b0 = treeB->m_kNodeCollection.GetElementWithStride48(nodeB->m_child0);
                     _mm_prefetch((const char*)b0, _MM_HINT_NTA);
-                    Node* b1 = treeB->m_kNodeCollection.ComputeValue_00d9a4c0(nodeB->m_child1);
+                    Node* b1 = treeB->m_kNodeCollection.GetElementWithStride48(nodeB->m_child1);
                     _mm_prefetch((const char*)b1, _MM_HINT_NTA);
                     stack.m_data[index].a = (int)a0;
                     stack.m_data[index].b = (int)b0;

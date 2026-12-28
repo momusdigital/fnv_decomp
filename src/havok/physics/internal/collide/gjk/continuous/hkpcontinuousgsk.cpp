@@ -4,13 +4,13 @@
 #include <xmmintrin.h>
 #include "../../../../../../../include/Vec4.h"
 #include "../../../../../../../include/Transform.h"
-struct S_00db4b50_B
+struct InterpolateTransformsForContinuousGsk_B
 {
     float unk00;
     int unk04;
     float unk08;
 };
-struct S_00db4b50_A
+struct InterpolateTransformsForContinuousGsk_A
 {
     char* unk00;
     char* unk04;
@@ -28,7 +28,7 @@ struct S_00db4b50_A
     int unk34;
     int unk38;
     int unk3c;
-    S_00db4b50_B* unk40;
+    InterpolateTransformsForContinuousGsk_B* unk40;
     int unk44;
     int unk48;
     int unk4c;
@@ -49,7 +49,7 @@ struct S_00db4b50_A
     int unk88;
     int unk8c;
 };
-struct S_00db4b50_Out
+struct InterpolateTransformsForContinuousGsk_Out
 {
     int unk00;
     int unk04;
@@ -148,28 +148,28 @@ __forceinline void S_rotInv(const __m128* r, const __m128* in, int n, __m128* ou
     }
 }
 
-// Calls FUN_00cf1710 twice using a's two pointers and b's values, fills out via sub-object calls and S_rotInv, and sets out->unkcc to -a->unk14.
+// Calls lerp2Ha twice using a's two pointers and b's values, fills out via sub-object calls and S_rotInv, and sets out->unkcc to -a->unk14.
 // @fnv 0x00db4b50
-// src: GUESS 0x00db4b50 (confidence: low)
-void hkTransform_setMulInverseMul_UpdateState_00db4b50(S_00db4b50_A* a, float f, S_00db4b50_Out* out)
+// src: GUESS 0x00db4b50 (confidence: medium)
+void InterpolateTransformsForContinuousGsk(InterpolateTransformsForContinuousGsk_A* a, float f, InterpolateTransformsForContinuousGsk_Out* out)
 {
-    S_00db4b50_B* b = a->unk40;
+    InterpolateTransformsForContinuousGsk_B* b = a->unk40;
     float t = b->unk08 * f;
     hkSweptTransformUtil_lerp2Ha(a->unk00 + 0x40, b->unk00, t, out);
     hkSweptTransformUtil_lerp2Ha(a->unk04 + 0x40, b->unk00, t, &out->unk40);
     void* m = &out->unk80;
     ((Transform*)m)->hkTransform_setMulInverseMul(out, &out->unk40);
     ((Vec4*)&out->unkc0)->hkVector4_setRotatedDir(m, *(const Vec4*)&a->unk20);
-    ((Vec4*)&out->unkd0)->setTransformedPos_00c7f640((const Buf40*)m, &a->unk30);
+    ((Vec4*)&out->unkd0)->SetTransformedPoint_00c7f640((const Buf40*)m, &a->unk30);
     out->unkcc = -a->unk14;
     *(__m128*)&out->unk110 = *(__m128*)(a->unk00 + 0x80);
     S_rotInv((const __m128*)&out->unk00, (const __m128*)&a->unk60, 2, (__m128*)&out->unkf0);
-    ((Vec4*)&out->unk120)->setTransformedPos_00c7f640((const Buf40*)m, a->unk04 + 0x80);
+    ((Vec4*)&out->unk120)->SetTransformedPoint_00c7f640((const Buf40*)m, a->unk04 + 0x80);
     ((Vec4*)&out->unke0)->hkVector4_setRotatedInverseDir(*(const Rot*)out, *(const Vec4*)&a->unk50);
 }
 
-namespace fnv_00db52c0 {
-// Exe 0x00db52c0 FUN_00db52c0: retain this LocalM128 view; the CRT type does not preserve this unit.
+namespace fnv_CalculateGskSeparatingNormal {
+// Exe 0x00db52c0 CalculateGskSeparatingNormal: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -314,11 +314,11 @@ static __forceinline void calculate(Vec4& output, const Transform& frame, LocalM
     reinterpret_cast<LocalM128&>(output) = x2;
 }
 // @fnv 0x00db52c0
-// src: GUESS 0x00db52c0 (confidence: low)
+// src: GUESS 0x00db52c0 (confidence: medium)
 // pdb: hk4dGskCalcSeparatingNormal | hkpContinuousGsk.obj | retail, object-file run extension, low
 // pdb params: tA, tB, shapeA, shapeB, gsk, separatingNormalOut, pointOnBInB
 // pdb locals: separatingNormalA, aTb
-static __declspec(noinline) void Object_UpdateFields_00db52c0(Shape* obj, const Transform* mat, const Transform* other, GskConvexShape* apPairA,
+static __declspec(noinline) void CalculateGskSeparatingNormal(Shape* obj, const Transform* mat, const Transform* other, GskConvexShape* apPairA,
                                               GskConvexShape* apPairB, OutArg a3, Vec4* apResult)
 {
     Vec4* out = a3.p;
@@ -367,11 +367,11 @@ void emit_function()
 {
     PairArg p1 = {inputPair1}, p2 = {inputPair2};
     OutArg o1 = {inputOut1}, o2 = {inputOut2};
-    Object_UpdateFields_00db52c0(inputObj, inputMat, inputOther, p1.p, p2.p, o1, o2.p);
+    CalculateGskSeparatingNormal(inputObj, inputMat, inputOther, p1.p, p2.p, o1, o2.p);
 }
-}  // namespace fnv_00db52c0
+}  // namespace fnv_CalculateGskSeparatingNormal
 
-extern const double DAT_010c9300;
+extern const double g_dD6C180Offset_010c9300;
 void* __cdecl hkMemoryRouter_getInstance();
 struct Table
 {
@@ -553,12 +553,12 @@ struct Out
     unsigned int unk78;
     float f7c;
 };
-// Fills out from in: stores both p8 pointers and the f10 sum, reserves v*16 bytes (rounded to 128) from FUN_00c85750's cursor, and computes f18 and f1c.
+// Fills out from in: stores both p8 pointers and the f10 sum, reserves v*16 bytes (rounded to 128) from hkMemoryRouter_getInstance's cursor, and computes f18 and f1c.
 // @fnv 0x00db53f0
-// src: GUESS 0x00db53f0 (confidence: low)
+// src: GUESS 0x00db53f0 (confidence: medium)
 // pdb: hk4dGskCollPInputInitialize | hkpContinuousGsk.obj | retail, object-file run extension, low
 // pdb params: in3, collPInput
-static __declspec(noinline) void hkMemoryRouter_getInstance_UpdateState_00db53f0(In* in, Out* out)
+static __declspec(noinline) void InitContinuousGskInput(In* in, Out* out)
 {
     ObjA* a = in->a;
     ObjB* b = in->b;
@@ -586,12 +586,12 @@ static __declspec(noinline) void hkMemoryRouter_getInstance_UpdateState_00db53f0
     float t2 = pStatA->fa0 * out->f6c * out->f6c;
     float t = t1 + t2;
     out->f18 = t;
-    out->f1c = (float)(1.0 / ((double)t + DAT_010c9300));
+    out->f1c = (float)(1.0 / ((double)t + g_dD6C180Offset_010c9300));
 }
 
 extern In* volatile inputIn;
 extern Out* volatile inputOut;
 void emit_function()
 {
-    hkMemoryRouter_getInstance_UpdateState_00db53f0(inputIn, inputOut);
+    InitContinuousGskInput(inputIn, inputOut);
 }

@@ -9,9 +9,9 @@
 // (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
 #include "../../include/layout_support.h"
 #include "../../include/hkQuaternion.h"
-namespace sd6ae50 {
+namespace getVtablehkpConstraintInstance_Class {
 
-extern "C" const char DAT_010cc040[];
+extern "C" const char hkpConstraintInstance_vtable[];
 
 struct FinishLoadedObjectFlag
 {
@@ -46,12 +46,12 @@ struct __declspec(align(16)) LoadedObject
     LoadedMember m_kMember;
 
     LoadedObject(FinishLoadedObjectFlag kFlag)
-        : m_pVtbl(DAT_010cc040), m_uiLogicalSize(0), m_usCapacity(0), m_usFlags(0x8000), m_kMember(kFlag)
+        : m_pVtbl(hkpConstraintInstance_vtable), m_uiLogicalSize(0), m_usCapacity(0), m_usFlags(0x8000), m_kMember(kFlag)
     {}
 };
 
 // @fnv 0x00d6ae50
-// src: HAVOK_LIB 0x00d6ae50
+// src: HAVOK_SRC 0x00d6ae50
 const char* getVtablehkpConstraintInstance()
 {
     FinishLoadedObjectFlag kFlag;
@@ -61,14 +61,14 @@ const char* getVtablehkpConstraintInstance()
 }
 
 }
-struct FUN_00d6aec0_seed
+struct getVtablehkpWorldCinfo_seed
 {
     int v;
 };
-__declspec(align(16)) class FUN_00d6aec0_obj
+__declspec(align(16)) class getVtablehkpWorldCinfo_Class
 {
   public:
-    FUN_00d6aec0_obj(FUN_00d6aec0_seed s) throw();
+    getVtablehkpWorldCinfo_Class(getVtablehkpWorldCinfo_seed s) throw();
     int unk00;
     int unk04;
     int unk08;
@@ -130,12 +130,12 @@ __declspec(align(16)) class FUN_00d6aec0_obj
     int unkE8;
     int unkEC;
 };
-int Object_ProcessAndReturnValue_00d6aec0() throw();
+int getVtablehkpWorldCinfo() throw();
 #include <xmmintrin.h>
 #include <math.h>
 #include "../../include/Vec4.h"
-extern float DAT_0104da4c;
-extern const float DAT_01011d78;
+extern float LC_EPS;
+extern const float g_fZeroE36120_01011d78;
 union Basis
 {
     struct
@@ -145,14 +145,14 @@ union Basis
         __m128 z;
     };
 };
-struct FUN_004b4ab0_Class
+struct hkVector4_View
 {
     union
     {
         __m128 value;
     };
     void hkVector4_setRotatedInverseDir(int basis, int vector);
-    void hkVector4_setRotatedDir(const Basis* basis, const FUN_004b4ab0_Class* vector);
+    void hkVector4_setRotatedDir(const Basis* basis, const hkVector4_View* vector);
 };
 struct MotionInput
 {
@@ -189,7 +189,7 @@ static __forceinline __m128 normalized3(__m128 a)
     __m128 correction =
         _mm_sub_ss(_mm_set_ss(3.0f), _mm_mul_ss(_mm_mul_ss(lengthSquared, inverseLength), inverseLength));
     __m128 refined = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(0.5f), inverseLength), correction);
-    refined = _mm_andnot_ps(_mm_cmpeq_ss(lengthSquared, _mm_set_ss(DAT_01011d78)), refined);
+    refined = _mm_andnot_ps(_mm_cmpeq_ss(lengthSquared, _mm_set_ss(g_fZeroE36120_01011d78)), refined);
     return _mm_mul_ps(_mm_shuffle_ps(refined, refined, 0), a);
 }
 static __forceinline void buildBasis(const MotionInput* input, __m128 normal, Basis& basis)
@@ -263,18 +263,18 @@ struct D6Idx
 };
 extern "C" void __cdecl hk1dLinearBilateralConstraintBuildJacobian(D6Vec3* info, void* d, void* e);
 extern "C" V16* __cdecl D6GetArray(void);
-void Runtime_UpdateState_00d6c030(D6Owner* a, V16* b, D6Idx* c, void* d, void* e);
+void BuildLinearBilateralRow(D6Owner* a, V16* b, D6Idx* c, void* d, void* e);
 extern volatile D6Owner* g_d6Owner;
 extern volatile D6Idx* g_d6Idx;
 extern volatile void* g_d6D;
 extern volatile void* g_d6E;
 extern "C" __declspec(noinline) void d6c030_dummy_caller(void)
 {
-    Runtime_UpdateState_00d6c030((D6Owner*)g_d6Owner, D6GetArray(), (D6Idx*)g_d6Idx, (void*)g_d6D, (void*)g_d6E);
+    BuildLinearBilateralRow((D6Owner*)g_d6Owner, D6GetArray(), (D6Idx*)g_d6Idx, (void*)g_d6D, (void*)g_d6E);
 }
 
 namespace SimdC {
-// Exe 0x00d6b510 FUN_00d6b510: retain this LocalM128 view; the CRT type changes the matched code.
+// Exe 0x00d6b510 calcComPoseUsingHierarchy: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -320,9 +320,9 @@ extern "C"
 
 }
 extern "C" void _ReadWriteBarrier();
-extern SimdC::LocalM128 DAT_010c71e0;
-extern SimdC::LocalM128 DAT_010ec7f0;
-extern float DAT_01267e30;
+extern SimdC::LocalM128 g_rotationOffset_010c71e0;
+extern SimdC::LocalM128 ones_010ec7f0;
+extern float g_vZero_01267e30;
 
 // hkVector4 of the hkQsTransform/pose records (translation, scale) with the unit's own inline forms over SimdC::__m128.
 struct PoseVector4
@@ -405,7 +405,7 @@ __forceinline SimdC::LocalM128 rotate(SimdC::LocalM128 q, SimdC::LocalM128 v)
                           SimdC::_mm_mul_ps(SimdC::_mm_shuffle_ps(v, v, 0xc9), SimdC::_mm_shuffle_ps(q, q, 0xd2)));
     SimdC::LocalM128 r = SimdC::_mm_add_ps(
         SimdC::_mm_mul_ps(cross, w),
-        SimdC::_mm_add_ps(SimdC::_mm_mul_ps(SimdC::_mm_add_ps(SimdC::_mm_mul_ps(w, w), DAT_010c71e0), v),
+        SimdC::_mm_add_ps(SimdC::_mm_mul_ps(SimdC::_mm_add_ps(SimdC::_mm_mul_ps(w, w), g_rotationOffset_010c71e0), v),
                           SimdC::_mm_mul_ps(SimdC::_mm_shuffle_ps(d, d, 0), q)));
     return SimdC::_mm_add_ps(r, r);
 }
@@ -422,7 +422,7 @@ __forceinline void PoseVector4::SetRotatedDirection(const hkQuaternion& quat, co
                           SimdC::_mm_shuffle_ps(direction.m_vComponents, direction.m_vComponents, 0xc9)));
     SimdC::LocalM128 r = SimdC::_mm_add_ps(
         SimdC::_mm_mul_ps(cross, qreal),
-        SimdC::_mm_add_ps(SimdC::_mm_mul_ps(SimdC::_mm_add_ps(SimdC::_mm_mul_ps(qreal, qreal), DAT_010c71e0),
+        SimdC::_mm_add_ps(SimdC::_mm_mul_ps(SimdC::_mm_add_ps(SimdC::_mm_mul_ps(qreal, qreal), g_rotationOffset_010c71e0),
                                             direction.m_vComponents),
                           SimdC::_mm_mul_ps(SimdC::_mm_shuffle_ps(d, d, 0), reinterpret_cast<const PoseVector4&>(quat).m_vComponents)));
     m_vComponents = SimdC::_mm_add_ps(r, r);
@@ -440,7 +440,7 @@ __forceinline void PoseVector4::setRotatedTranslation(const hkQuaternion& quat, 
                           SimdC::_mm_shuffle_ps(direction.m_vComponents, direction.m_vComponents, 0xc9)));
     SimdC::LocalM128 r = SimdC::_mm_add_ps(
         SimdC::_mm_mul_ps(cross, qreal),
-        SimdC::_mm_add_ps(SimdC::_mm_mul_ps(SimdC::_mm_add_ps(SimdC::_mm_mul_ps(qreal, qreal), DAT_010c71e0),
+        SimdC::_mm_add_ps(SimdC::_mm_mul_ps(SimdC::_mm_add_ps(SimdC::_mm_mul_ps(qreal, qreal), g_rotationOffset_010c71e0),
                                             direction.m_vComponents),
                           SimdC::_mm_mul_ps(SimdC::_mm_shuffle_ps(d, d, 0), reinterpret_cast<const PoseVector4&>(quat).m_vComponents)));
     m_vComponents = SimdC::_mm_add_ps(r, r);
@@ -457,7 +457,7 @@ __forceinline SimdC::LocalM128 blendPosition(const PoseVector4& position, const 
 {
     SimdC::LocalM128 scalar = SimdC::_mm_load_ss(&weight);
     SimdC::LocalM128 t = SimdC::_mm_shuffle_ps(scalar, scalar, 0);
-    return SimdC::_mm_add_ps(SimdC::_mm_mul_ps(SimdC::_mm_sub_ps(DAT_010ec7f0, t), position.quad()),
+    return SimdC::_mm_add_ps(SimdC::_mm_mul_ps(SimdC::_mm_sub_ps(ones_010ec7f0, t), position.quad()),
                              SimdC::_mm_mul_ps(t, target.quad()));
 }
 
@@ -525,11 +525,11 @@ static __declspec(noinline) void calcComPoseUsingHierarchy(Binding* desiredPoseL
         offset.SetRotatedDirection(local.rotation, *reinterpret_cast<const PoseVector4*>(&desiredPoseLocalSpace->nodes[i]->m_170));
         outWorld.position.setAdd4(offset, local.position);
         reinterpret_cast<PoseVector4&>(outWorld.rotation).m_vComponents = reinterpret_cast<const PoseVector4&>(local.rotation).m_vComponents;
-        outWorld.scale.quad() = SimdC::_mm_load_ps(&DAT_01267e30);
+        outWorld.scale.quad() = SimdC::_mm_load_ps(&g_vZero_01267e30);
     }
 }
 
-void RunCompose_d6b510(Binding* binding, Weight* weights, const PoseQsTransform* root, PoseQsTransform* output,
+void calcComPoseUsingHierarchy_00d6b510(Binding* binding, Weight* weights, const PoseQsTransform* root, PoseQsTransform* output,
                        const PoseQsTransform* __restrict transforms)
 {
     calcComPoseUsingHierarchy(binding, weights, root, output, transforms);

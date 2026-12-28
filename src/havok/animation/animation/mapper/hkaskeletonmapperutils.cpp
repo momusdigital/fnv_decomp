@@ -2,7 +2,7 @@
 // Keep the original SIMD lane layout: VC9's CRT adds byte arrays that
 // change /GS parameter handling for functions with vector locals.
 #define _INCLUDED_MM2
-// Exe 0x00ce55d0 FUN_00ce55d0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00ce55d0 hkQsTransform_ComputePoseScaleFactors: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -54,8 +54,8 @@ void __cdecl hkaSkeletonMapperUtils_computeMappingTransform_00ce5f90(hkQsTransfo
 }
 
 #include <xmmintrin.h>
-extern const float DAT_0104da48;
-extern const float DAT_0104e148;
+extern const float g_D2E9B0MaxDistance_0104da48;
+extern const float emptyMaximum_0104e148;
 
 struct __declspec(align(16)) VertexRecord
 {
@@ -75,8 +75,8 @@ struct __declspec(align(16)) VertexRecord
 // src: GUESS 0x00ce5560 (confidence: medium)
 void __cdecl Object_GetPathOffsetBounds(const VertexRecord* apVertices, int aiCount, LocalM128* apMin, LocalM128* apMax)
 {
-    *apMin = _mm_set_ps1(DAT_0104da48);
-    *apMax = _mm_set_ps1(DAT_0104e148);
+    *apMin = _mm_set_ps1(g_D2E9B0MaxDistance_0104da48);
+    *apMax = _mm_set_ps1(emptyMaximum_0104e148);
 
     for (int i = 0; i < aiCount; i++)
     {
@@ -137,15 +137,15 @@ __forceinline void hkVector4::normalize3()
     m_vComponents = _mm_mul_ps(_mm_shuffle_ps(r, r, 0), m_vComponents);
 }
 
-namespace fnv_00ce55d0 {
+namespace fnv_hkQsTransform_ComputePoseScaleFactors {
 typedef float hkReal;
 
-extern LocalM128 DAT_010c71b0;
+extern LocalM128 g_hkQuadZero_010c71b0;
 
 static __forceinline void setIdentity(hkQsTransform& t)
 {
     t.m_vTranslation.setZero4();
-    *reinterpret_cast<LocalM128*>(&t.m_rotation) = DAT_010c71b0;
+    *reinterpret_cast<LocalM128*>(&t.m_rotation) = g_hkQuadZero_010c71b0;
     t.m_vScale.SetAllComponents(1.0f);
 }
 
@@ -202,7 +202,7 @@ void __cdecl hkQsTransform_ComputePoseScaleFactors(const ScaleParams* params, in
         outB->m_vScale.SetAllComponents(params->m_scaleA / params->m_scaleB);
     }
 }
-}  // namespace fnv_00ce55d0
+}  // namespace fnv_hkQsTransform_ComputePoseScaleFactors
 
 #include <math.h>
 struct ThresholdState
@@ -238,7 +238,7 @@ typedef float(__thiscall* ReadValue)(void*);
 
 // Returns 1 if state->mode is not 1, otherwise returns whether the larger absolute angle of first or second is at most state->threshold.
 // @fnv 0x00ce57c0
-// src: HAVOK_LIB 0x00ce57c0
+// src: XBOX_RETAIL_PDB 0x00ce57c0
 // pdb: hkaSkeletonMapperUtils::checkRotation | hkaSkeletonMapperUtils.obj | retail, upstream name already matches, high
 // pdb params: params, boneA, boneB, aToBTransform, bToATransform
 // pdb locals: assertBuf, ostr
@@ -254,7 +254,7 @@ unsigned char __cdecl hkaSkeletonMapperUtils_checkRotation(ThresholdState* param
     return static_cast<unsigned char>(fMaxAngle <= params->threshold);
 }
 
-namespace fnv_00ce5e60 {
+namespace fnv_Object_AccumulateBoneChainLength {
 typedef float hkReal;
 typedef short hkInt16;
 
@@ -266,7 +266,7 @@ struct hkaSkeletonq
     hkInt16* m_kParentIndices;
 };
 
-extern hkVector4 DAT_010c71e0;
+extern hkVector4 g_rotationOffset_010c71e0;
 
 static __forceinline LocalM128 hkDot3v(LocalM128 a, LocalM128 b)
 {
@@ -287,7 +287,7 @@ static __forceinline void hkSetRotatedDir(hkVector4& out, const hkVector4& quat,
     LocalM128 q = quat.m_vComponents;
     LocalM128 d = dir.m_vComponents;
     LocalM128 qreal = _mm_shuffle_ps(q, q, 0xff);
-    LocalM128 q2minus1 = _mm_add_ps(_mm_mul_ps(qreal, qreal), DAT_010c71e0.m_vComponents);
+    LocalM128 q2minus1 = _mm_add_ps(_mm_mul_ps(qreal, qreal), g_rotationOffset_010c71e0.m_vComponents);
     LocalM128 ret = _mm_mul_ps(d, q2minus1);
     LocalM128 imagDotDir = hkDot3v(quat.m_vComponents, dir.m_vComponents);
     ret = _mm_add_ps(ret, _mm_mul_ps(_mm_shuffle_ps(imagDotDir, imagDotDir, 0), q));
@@ -329,10 +329,10 @@ void Object_AccumulateBoneChainLength(const hkaSkeletonq* apSkeleton, const hkQs
         *pfLengthOut += hkLength3(t.m_vTranslation);
     }
 }
-}  // namespace fnv_00ce5e60
+}  // namespace fnv_Object_AccumulateBoneChainLength
 
 class hkaSkeleton;
-namespace fnv_00ce5fe0 {
+namespace fnv_Object_BuildBonePairMapping {
 typedef float hkReal;
 typedef short hkInt16;
 
@@ -385,13 +385,13 @@ void Object_BuildBonePairMapping(const void* data, const hkaSkeleton* skelA, con
     dirB.normalize3();
 
     __declspec(align(16)) hkQuaternion rot;
-    rot.ComputeValues_00cd9d10(dirB, dirA);
+    rot.SetRotationBetweenVectors_00cd9d10(dirB, dirA);
     *reinterpret_cast<LocalM128*>(&out->m_rotation) = *reinterpret_cast<const LocalM128*>(&rot);
     lenA = 1.0f / lenA;
     out->m_vScale.m_vComponents = _mm_set_ps1(lenA);
     out->m_relRotation.hkQuaternion_setInverseMul(poseA[boneA1].m_rotation, poseB[boneB1].m_rotation);
 }
-}  // namespace fnv_00ce5fe0
+}  // namespace fnv_Object_BuildBonePairMapping
 
 typedef unsigned int size_t;
 
@@ -468,7 +468,7 @@ template <typename T> struct HkArrayLocalForm
     }
 };
 
-struct FUN_00ce9580
+struct CopyConstructMapperParams_Class
 {
     int unk00;
     int unk04;
@@ -490,13 +490,14 @@ struct FUN_00ce9580
         int unk50;
     } tail;
 
-    FUN_00ce9580(const FUN_00ce9580& other);
+    CopyConstructMapperParams_Class(const CopyConstructMapperParams_Class& other);
 };
 
 // Copies scalar fields and tail from other, then deep-copies the three HkArrayLocalForm<HkElem8> members via their operator=.
 // @fnv 0x00ce9580
+// src: GUESS 0x00ce9580 (confidence: medium)
 // pdb: hkaSkeletonMapperUtils::Params::Params | hkaSkeletonMapperUtils.obj | retail, object-file run extension, low
-FUN_00ce9580::FUN_00ce9580(const FUN_00ce9580& other)
+CopyConstructMapperParams_Class::CopyConstructMapperParams_Class(const CopyConstructMapperParams_Class& other)
     : unk00(other.unk00), unk04(other.unk04), unk08(other.unk08), unk0C(other.unk0C), unk10(other.unk10), arr14(),
       arr20(), arr2C(), unk38(other.unk38), unk39(other.unk39), tail(other.tail)
 {

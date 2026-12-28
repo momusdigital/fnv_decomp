@@ -8,11 +8,11 @@
 struct V3
 {
     float x, y, z;
-    void FUN_006815c0();
+    void GetItem_Class_006815c0();
     V3* SubtractIntoVector(V3* ret, const V3* other);
-    float FUN_004a7290();
+    float BSMultiBound_QShape();
 };
-struct S006c4ad0_Obs
+struct NavMeshObstacleManager_Obs
 {
     int unk00;
     int unk04;
@@ -20,46 +20,46 @@ struct S006c4ad0_Obs
     int unk0C;
     V3 pos;
 };
-struct S006c4ad0_Ptr
+struct ImageSpaceManager_Ptr
 {
-    S006c4ad0_Obs* p;
-    S006c4ad0_Ptr(S006c4ad0_Obs* q);
-    void FUN_0045cec0();
-    S006c4ad0_Obs* Modelloader_GetReferencedThis();
-    ~S006c4ad0_Ptr();
+    NavMeshObstacleManager_Obs* p;
+    ImageSpaceManager_Ptr(NavMeshObstacleManager_Obs* q);
+    void ImageSpaceManager_View();
+    NavMeshObstacleManager_Obs* Modelloader_GetReferencedThis();
+    ~ImageSpaceManager_Ptr();
 };
-struct S006c4ad0_Body;
-struct S006c4ad0_Ref2
+struct bhkWorldObject_Body;
+struct hkpRigidBody_Ref2
 {
     void* hkpRigidBody_getPosition();
 };
-struct S006c4ad0_Queue
+struct LockFreeQueue_bhkRigidBody_Queue
 {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     virtual void f3();
     virtual unsigned int Count();
-    void LockFreeQueue_bhkRigidBody_Pop(S006c4ad0_Body** arData);
+    void LockFreeQueue_bhkRigidBody_Pop(bhkWorldObject_Body** arData);
 };
-struct S006c4ad0_Body
+struct bhkWorldObject_Body
 {
-    S006c4ad0_Ref2* GetReferenceFlags();
+    hkpRigidBody_Ref2* GetReferenceFlags();
 };
-struct S006c4ad0_Map
+struct NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_Map
 {
-    bool NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_GetAt(S006c4ad0_Body* k, S006c4ad0_Ptr* out);
+    bool NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_GetAt(bhkWorldObject_Body* k, ImageSpaceManager_Ptr* out);
 };
-struct S006c4ad0_List
+struct NavMeshObstacleManager_List
 {
-    void BSSimpleList_NiPointer_bhkAction_Remove(const S006c4ad0_Ptr* p);
+    void BSSimpleList_NiPointer_bhkAction_Remove(const ImageSpaceManager_Ptr* p);
 };
-__declspec(align(16)) struct S006c4ad0_Holder3
+__declspec(align(16)) struct NavMeshObstacleManager_Holder3
 {
     __m128 q;
-    void FUN_004a3c90(void* n);
+    void assignQuad_Class(void* n);
 };
-extern "C" void __cdecl FUN_00458620(V3* out, S006c4ad0_Holder3* in);
+extern "C" void __cdecl SetNiPoint3FromHkVector4_00458620(V3* out, NavMeshObstacleManager_Holder3* in);
 extern const float kObsDist;
 struct ObsMgr
 {
@@ -78,7 +78,7 @@ struct ObsMgr
     int unk30;
     int unk34;
     int unk38;
-    S006c4ad0_List list3C;
+    NavMeshObstacleManager_List list3C;
     int unk40;
     int unk44;
     int unk48;
@@ -103,7 +103,7 @@ struct ObsMgr
     int unk94;
     int unk98;
     int unk9C;
-    S006c4ad0_Queue queueA0;
+    LockFreeQueue_bhkRigidBody_Queue queueA0;
     int unkA4;
     int unkA8;
     int unkAC;
@@ -119,13 +119,13 @@ struct ObsMgr
     int unkD4;
     int unkD8;
     int unkDC;
-    S006c4ad0_Map mapE0;
-    void NavMeshObstacleManager_UpdateObstacle(S006c4ad0_Ptr* spObstacle);
+    NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_Map mapE0;
+    void NavMeshObstacleManager_UpdateObstacle(ImageSpaceManager_Ptr* spObstacle);
     void NavMeshObstacleManager_ProcessDeactivatedObstacles();
 };
 
 // @fnv 0x006c4ad0
-// src: COMMUNITY 0x006c4ad0
+// src: XBOX_RETAIL_PDB 0x006c4ad0
 // pdb: NavMeshObstacleManager::ProcessDeactivatedObstacles | NavMeshObstacleManager.obj | retail, upstream name already matches, high
 // pdb locals: iobstacleToRemoveCount, i, prb, spObstacle, pos, hkPos
 void ObsMgr::NavMeshObstacleManager_ProcessDeactivatedObstacles()
@@ -133,18 +133,18 @@ void ObsMgr::NavMeshObstacleManager_ProcessDeactivatedObstacles()
     unsigned int count = queueA0.Count();
     for (unsigned int i = 0; i < count; i++)
     {
-        S006c4ad0_Body* body;
+        bhkWorldObject_Body* body;
         queueA0.LockFreeQueue_bhkRigidBody_Pop(&body);
-        S006c4ad0_Ptr sp(0);
+        ImageSpaceManager_Ptr sp(0);
         if (mapE0.NiTMapBase_DFALL_NiTMapItem_bhkRigidBody_NiPointer_ObstacleData_bhkRigidBody_NiPointer_ObstacleData_GetAt(body, &sp))
         {
-            S006c4ad0_Holder3 h;
-            h.FUN_004a3c90(body->GetReferenceFlags()->hkpRigidBody_getPosition());
+            NavMeshObstacleManager_Holder3 h;
+            h.assignQuad_Class(body->GetReferenceFlags()->hkpRigidBody_getPosition());
             V3 v;
-            v.FUN_006815c0();
-            FUN_00458620(&v, &h);
+            v.GetItem_Class_006815c0();
+            SetNiPoint3FromHkVector4_00458620(&v, &h);
             V3 tmp;
-            if (v.SubtractIntoVector(&tmp, &sp.Modelloader_GetReferencedThis()->pos)->FUN_004a7290() > kObsDist)
+            if (v.SubtractIntoVector(&tmp, &sp.Modelloader_GetReferencedThis()->pos)->BSMultiBound_QShape() > kObsDist)
                 NavMeshObstacleManager_UpdateObstacle(&sp);
             list3C.BSSimpleList_NiPointer_bhkAction_Remove(&sp);
         }

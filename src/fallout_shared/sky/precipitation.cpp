@@ -7,6 +7,7 @@
 #include "precipitation_decls.h"
 int BSstricmp(const char*, const char*);
 // @fnv 0x00636c40
+// src: XBOX_RETAIL_PDB 0x00636c40
 // pdb: Precipitation::Load | Precipitation.obj | retail, string-set bridge, high
 // pdb params: apPrecipNIF
 void Precipitation::Load(const char* apFilename)
@@ -23,16 +24,16 @@ void Precipitation::Load(const char* apFilename)
         NiNode* model = g_modelLoader->LoadFile(apFilename, ENUM_LOD_MULT_LOD_MULT_NONE, true, false, false, false);
         if (model)
         {
-            bool bIsSnow = BSstricmp(apFilename, DAT_0104ed9c) == 0;
+            bool bIsSnow = BSstricmp(apFilename, str_SkySnowNIF) == 0;
             NiUpdateData kUpdateData(0.0f, false, false);
             model->UpdateDownwardPass(kUpdateData, 0);
             spCurrentPrecipRoot = new NiSortAdjustNode(0);
             fBirthRate = 0.0f;
             for (unsigned int index = 0; index < model->NiNode_GetChildCount(); ++index)
             {
-                NiAVObject* m_pShaderGeometry = model->FUN_0043b4a0(index)->IsSceneNode();
+                NiAVObject* m_pShaderGeometry = model->NiNode_GetAt(index)->IsSceneNode();
                 SkyShaderProperty* pShaderProperty =
-                    m_pShaderGeometry ? NiObject_DynamicCast(&DAT_012024e0, m_pShaderGeometry->NiNode_GetAtChecked(false)) : 0;
+                    m_pShaderGeometry ? NiObject_DynamicCast(&g_SceneNodeTypeRTTI, m_pShaderGeometry->NiNode_GetAtChecked(false)) : 0;
                 if (!pShaderProperty)
                     continue;
                 NiAVObject* precipParticle = CreateShaderGeometry(pShaderProperty, pParent->NiAVObject_GetWorldRotate(bIsSnow));
@@ -54,6 +55,7 @@ void Precipitation::InitParent()
 }
 
 // @fnv 0x00637800
+// src: XBOX_RETAIL_PDB 0x00637800
 // pdb: Precipitation::FlushAll | Precipitation.obj | retail, upstream name already matches, high
 void Precipitation::FlushAll()
 {
@@ -90,15 +92,15 @@ struct PrecipQueuedObject
     virtual void vfn_0010();
     virtual void* vfn_0014(int a0, int a1, int a2, int a3, int a4, int a5);
 
-    int FUN_0048cee0();
+    int GetModelLength();
 };
 
 struct PrecipManager
 {
-    void ModelLoader_QueueModel_00444040(void* apModelFileName);
+    void QueueModel(void* apModelFileName);
 };
 
-extern PrecipManager* DAT_011c3b3c;
+extern PrecipManager* g_modelLoader_011c3b3c;
 
 // @fnv 0x00636bd0
 // pdb: Precipitation::Load | Precipitation.obj | debug, object-file run extension, low
@@ -108,9 +110,9 @@ void Precipitation::QueuePrecipitationObject(PrecipQueuedObject* object)
     if (spLastPrecipRoot.operator NiNode*())
         return;
 
-    if (object != 0 && object->FUN_0048cee0() != 0)
+    if (object != 0 && object->GetModelLength() != 0)
     {
-        DAT_011c3b3c->ModelLoader_QueueModel_00444040(object->vfn_0014(0, 0, 0, 0, 0, 0));
+        g_modelLoader_011c3b3c->QueueModel(object->vfn_0014(0, 0, 0, 0, 0, 0));
         pQueuedModel = object;
     }
     else
@@ -119,6 +121,7 @@ void Precipitation::QueuePrecipitationObject(PrecipQueuedObject* object)
 
 // Release both handles and clear the cached object before destroying the members.
 // @fnv 0x00636b20
+// src: XBOX_RETAIL_PDB 0x00636b20
 // pdb: Precipitation::~Precipitation | Precipitation.obj | retail, upstream name already matches, high
 Precipitation::~Precipitation()
 {

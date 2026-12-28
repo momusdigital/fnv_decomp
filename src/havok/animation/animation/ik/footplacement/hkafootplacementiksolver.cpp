@@ -16,26 +16,27 @@ struct GlobalMgr
     void Release(void* apMem);
 };
 
-extern "C" GlobalMgr DAT_011f6238;
-extern "C" int DAT_010c4b60;
+extern "C" GlobalMgr g_memoryManager_011f6238_2;
+extern "C" int hkaRaycastInterface_vtable;
 
-struct FUN_00c74e70_cls
+struct hkaRaycastInterface_View
 {
     int m_vptr;
 
-    FUN_00c74e70_cls* FUN_00c74e70(unsigned char acFlags);
+    hkaRaycastInterface_View* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
-// Sets the object's vtable pointer to DAT_010c4b60 and, when bit 0 of acFlags is set, releases the object through DAT_011f6238, returning this.
+// Sets the object's vtable pointer to hkaRaycastInterface_vtable and, when bit 0 of acFlags is set, releases the object through g_memoryManager_011f6238_2, returning this.
 // @fnv 0x00c74e70
+// src: EXE 0x00c74e70
 // pdb: hkQsTransform::setScale | bhkRagdollController.obj | debug, object-file run extension, low
 // pdb params: s
-FUN_00c74e70_cls* FUN_00c74e70_cls::FUN_00c74e70(unsigned char acFlags)
+hkaRaycastInterface_View* hkaRaycastInterface_View::ScalarDeletingDestructor(unsigned char acFlags)
 {
-    m_vptr = (int)&DAT_010c4b60;
+    m_vptr = (int)&hkaRaycastInterface_vtable;
     if (acFlags & 1)
     {
-        DAT_011f6238.Release(this);
+        g_memoryManager_011f6238_2.Release(this);
     }
     return this;
 }
@@ -49,7 +50,7 @@ hkBool hkaRaycastInterface::castRay(const hkVector4& fromWS, const hkVector4& to
 }
 
 #include <xmmintrin.h>
-extern __m128 DAT_010c44d0;
+extern __m128 negateMask_010c44d0;
 
 class NormVec_cls
 {
@@ -60,7 +61,7 @@ class NormVec_cls
 
 // Computes the normalized version of m_v using an approximate reciprocal square root and one Newton-Raphson refinement, storing the result in out.
 // @fnv 0x00c74c90
-// src: COMMUNITY 0x00c74c90
+// src: XBOX_DEBUG_PDB 0x00c74c90
 // pdb: hkQuaternion::getAxis | bhkRagdollController.obj | debug, upstream name already matches, high
 // pdb params: axisOut
 // pdb locals: axisTmp, zero, assertBuf, ostr
@@ -78,7 +79,7 @@ __m128* NormVec_cls::hkQuaternion_getAxis(__m128* axisOut)
     __m128 vResult = _mm_mul_ps(s, vVec);
     if ((_mm_movemask_ps(_mm_cmplt_ps(vVec, _mm_setzero_ps())) & 8) != 0)
     {
-        vResult = _mm_xor_ps(DAT_010c44d0, vResult);
+        vResult = _mm_xor_ps(negateMask_010c44d0, vResult);
     }
     *axisOut = vResult;
     return axisOut;

@@ -1,6 +1,6 @@
 // Retain the unit's original intrinsic type; VC9 treats the SDK's byte-array
 // aliases in __m128 as stack buffers and otherwise adds a security cookie.
-// Exe 0x00daf540 FUN_00daf540: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00daf540 linearCast: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -66,13 +66,13 @@ struct __declspec(align(16)) ContactPointPair
     const hkpCdBody* m_pRootCollidableB;
 };
 
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 // Preserve this unit's inlined collector construction.
 __declspec(nothrow) __forceinline hkpCdPointCollector::hkpCdPointCollector()
-    : m_earlyOutDistance(DAT_0104da48) {}
+    : m_earlyOutDistance(g_D2E9B0MaxDistance_0104da48) {}
 __declspec(nothrow) __forceinline hkpSimpleClosestContactCollector::hkpSimpleClosestContactCollector()
 {
-    m_earlyOutDistance = reinterpret_cast<hkContactPoint&>(m_hitPoint).m_separatingNormal.w = DAT_0104da48;
+    m_earlyOutDistance = reinterpret_cast<hkContactPoint&>(m_hitPoint).m_separatingNormal.w = g_D2E9B0MaxDistance_0104da48;
     m_hasHit = false;
 }
 
@@ -136,11 +136,11 @@ __declspec(nothrow) __forceinline void copyMotionState(void* storage, const void
 }
 
 // @fnv 0x00daf540
-// src: GUESS 0x00daf540 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00daf540
 // pdb: hkpIterativeLinearCastAgent::linearCast | hkpIterativeLinearCastAgent.obj | retail, vtable slot, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
 // pdb locals: in2, startPointCollector, event, assertBuf, ostr, checkPointCollector, ms, bodyACopy
-void hkpIterativeLinearCastAgent::ProcessEntries_00daf540(const hkpCdBody* bodyA, const hkpCdBody* bodyB,
+void hkpIterativeLinearCastAgent::hkpIterativeLinearCastAgent_linearCast(const hkpCdBody* bodyA, const hkpCdBody* bodyB,
                                                const ShapeSweepParameters* input, hkpCdPointCollector* collector,
                                                hkpCdPointCollector* startCollector)
 {
@@ -204,8 +204,8 @@ void hkpIterativeLinearCastAgent::ProcessEntries_00daf540(const hkpCdBody* bodyA
     int iterations = path->m_numIterations;
     while (--iterations >= 0)
     {
-        reinterpret_cast<hkContactPoint&>(projectedDistance.m_hitPoint).m_separatingNormal.w = DAT_0104da48;
-        projectedDistance.m_earlyOutDistance = DAT_0104da48;
+        reinterpret_cast<hkContactPoint&>(projectedDistance.m_hitPoint).m_separatingNormal.w = g_D2E9B0MaxDistance_0104da48;
+        projectedDistance.m_earlyOutDistance = g_D2E9B0MaxDistance_0104da48;
         projectedDistance.m_hasHit = false;
         hkVector4 delta;
         float broadcast = hitPoint.m_kPoint.getDistance();

@@ -4,15 +4,16 @@
 
 struct Helper
 {
-    void FUN_007308e0();
-    void* FUN_00731580(unsigned int flags);
+    void ListBox_ItemChange();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl _Deallocate(void*);
 // @fnv 0x00731580
+// src: EXE 0x00731580
 // pdb: ListBox<ItemChange *>::`scalar deleting destructor' | BarterMenu.obj | retail, vtable slot, high
-void* Helper::FUN_00731580(unsigned int flags)
+void* Helper::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_007308e0();
+    ListBox_ItemChange();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -28,7 +29,7 @@ struct ShellTmp
     void SortEntriesAndAssignTileIndices(CmpFunc apCompareFn);
 };
 // @fnv 0x007a2e00
-// src: GUESS 0x007a2e00 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x007a2e00
 // pdb: ListBox<BGSNote *>::Sort | MapMenu.obj | retail, vtable slot, high
 // pdb params: apCompareFn
 void ShellTmp::SortEntriesAndAssignTileIndices(CmpFunc apCompareFn)
@@ -38,11 +39,11 @@ void ShellTmp::SortEntriesAndAssignTileIndices(CmpFunc apCompareFn)
 }
 
 struct WeatherEntry;
-struct Unk007a78e0
+struct ListBox_BGSQuestObjective_Unk
 {
     void ListBox_BGSQuestObjective_Synchronize();
 };
-struct Holder007a49b0
+struct ListBox_BGSQuestObjective_Holder
 {
     int _pad;
     BSSimpleList<WeatherEntry*> _list;
@@ -50,43 +51,46 @@ struct Holder007a49b0
 };
 // Sorts the weather entry list using the given comparison function, then calls ProcessEntries on this object.
 // @fnv 0x007a49b0
+// src: XBOX_RETAIL_PDB 0x007a49b0
 // pdb: ListBox<BGSQuestObjective *>::Sort | MapMenu.obj | retail, vtable slot, high
 // pdb params: apCompareFn
-void Holder007a49b0::SortWeatherList(int (*apCompareFn)(WeatherEntry*, WeatherEntry*))
+void ListBox_BGSQuestObjective_Holder::SortWeatherList(int (*apCompareFn)(WeatherEntry*, WeatherEntry*))
 {
     _list.Sort(apCompareFn);
-    ((Unk007a78e0*)this)->ListBox_BGSQuestObjective_Synchronize();
+    ((ListBox_BGSQuestObjective_Unk*)this)->ListBox_BGSQuestObjective_Synchronize();
 }
 
 struct DummyClass
 {
-    void FUN_007a28c0();
-    void* FUN_007a6160(unsigned int);
+    void ListBox_BGSNote();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void _Deallocate(void*);
-// Calls FUN_007a28c0, then deallocates this when flags has bit 1 set, and returns this.
+// Calls ListBox_BGSNote, then deallocates this when flags has bit 1 set, and returns this.
 // @fnv 0x007a6160
+// src: EXE 0x007a6160
 // pdb: ListBox<BGSNote *>::`scalar deleting destructor' | MapMenu.obj | retail, vtable slot, high
-void* DummyClass::FUN_007a6160(unsigned int flags)
+void* DummyClass::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_007a28c0();
+    ListBox_BGSNote();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct S_007a61c0
+struct ListBox_BGSQuestObjective
 {
-    void FUN_007a4470();
-    void* FUN_007a61c0(unsigned int);
+    void ListBox_BGSQuestObjective_Destruct();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 void _Deallocate(void*);
-// Calls FUN_007a4470, deallocates this when flags has bit 0 set, and returns this.
+// Calls ListBox_BGSQuestObjective_Destruct, deallocates this when flags has bit 0 set, and returns this.
 // @fnv 0x007a61c0
+// src: EXE 0x007a61c0
 // pdb: ListBox<BGSQuestObjective *>::`scalar deleting destructor' | MapMenu.obj | retail, vtable slot, high
-void* S_007a61c0::FUN_007a61c0(unsigned int flags)
+void* ListBox_BGSQuestObjective::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_007a4470();
+    ListBox_BGSQuestObjective_Destruct();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -105,11 +109,11 @@ template <class T> class ListBoxItem
 };
 struct ListNodeCalls
 {
-    void FUN_006ecd40(int value);
+    void Initialize_006ecd40(int value);
 };
 int __cdecl Tile_TextToTrait(const char* name);
 extern "C" bool s_bAllowDetach;
-class FUN_007308e0 : public ListBox<ListItemData*>
+class ListBox_ItemChange : public ListBox<ListItemData*>
 {
   public:
     bool ListBox_unsigned_int_GetFlag(unsigned int flag);
@@ -118,10 +122,10 @@ class FUN_007308e0 : public ListBox<ListItemData*>
     void ListBox_ItemChange_RemoveAll();
 };
 // @fnv 0x00730950
-// src: XBOX_PDB 0x00730950
+// src: XBOX_RETAIL_PDB 0x00730950
 // pdb: ListBox<ItemChange *>::RemoveAll | BarterMenu.obj | retail, vtable slot, high
 // pdb locals: pkSave
-void FUN_007308e0::ListBox_ItemChange_RemoveAll()
+void ListBox_ItemChange::ListBox_ItemChange_RemoveAll()
 {
     while (this->m_pkNext && this->m_pkNext->GetItem())
     {
@@ -131,7 +135,7 @@ void FUN_007308e0::ListBox_ItemChange_RemoveAll()
         if (ListBox_unsigned_int_GetFlag(1))
             delete this->m_pkNext->GetItem()->data;
         delete this->m_pkNext->GetItem();
-        ((ListNodeCalls*)this->m_pkNext)->FUN_006ecd40(0);
+        ((ListNodeCalls*)this->m_pkNext)->Initialize_006ecd40(0);
         delete this->m_pkNext;
         this->m_pkNext = next;
     }
@@ -160,10 +164,10 @@ template <> class ListBoxItem<unsigned int>
     unsigned int data;
     bool bFiltered; // src: XBOX_RETAIL_PDB +0x8 (old: m_bFiltered)
 };
-float FUN_004bd510(float value, float step);
+float RoundToNearestStep_004bd510(float value, float step);
 int Tile_TextToTrait(const char* name);
 
-struct LB_00730f40 : BSSimpleList<ListBoxItem<unsigned int>*>
+struct ListBox_ItemChange_LB : BSSimpleList<ListBoxItem<unsigned int>*>
 {
     virtual void v00();
     virtual void v04();
@@ -182,11 +186,11 @@ struct LB_00730f40 : BSSimpleList<ListBoxItem<unsigned int>*>
 
 // Computes a candidate tile from the event and returns it when it differs from the selected tile.
 // @fnv 0x00730f40
-// src: XBOX_PDB 0x00730f40
+// src: XBOX_RETAIL_PDB 0x00730f40
 // pdb: ListBox<ItemChange *>::GetHighlightTarget | BarterMenu.obj | retail, vtable slot, high
 // pdb params: aeButton
 // pdb locals: ptarget, idelta, imaxIndex, inewIndex, ioldIndex, pnode
-Tile* LB_00730f40::ListBox_ItemChange_GetHighlightTarget(int aeButton)
+Tile* ListBox_ItemChange_LB::ListBox_ItemChange_GetHighlightTarget(int aeButton)
 {
     Tile* selected = 0;
     int delta = 0;
@@ -200,13 +204,13 @@ Tile* LB_00730f40::ListBox_ItemChange_GetHighlightTarget(int aeButton)
         break;
     case 15:
         delta = m_pListTile
-                    ? (int)FUN_004bd510(
+                    ? (int)RoundToNearestStep_004bd510(
                           -m_pListTile->GetFloat(0xfb0) / m_pListTile->GetFloat(Tile_TextToTrait("_scroll_delta")), 1.0f)
                     : 0;
         break;
     case 16:
         delta = m_pListTile
-                    ? (int)FUN_004bd510(
+                    ? (int)RoundToNearestStep_004bd510(
                           m_pListTile->GetFloat(0xfb0) / m_pListTile->GetFloat(Tile_TextToTrait("_scroll_delta")), 1.0f)
                     : 0;
         break;
@@ -278,14 +282,14 @@ struct xEntryItem
     InventoryStackRecord* m_pChange;
 };
 
-class List_009e03e0
+class DetailedActorPathHandler_List
 {
   public:
     xEntryItem* m_pInventoryEntryData;
-    List_009e03e0* m_pNext;
-    ~List_009e03e0();
+    DetailedActorPathHandler_List* m_pNext;
+    ~DetailedActorPathHandler_List();
     xEntryItem** Head();
-    List_009e03e0* GetNext();
+    DetailedActorPathHandler_List* GetNext();
     void Initialize(unsigned int ui);
 };
 
@@ -297,7 +301,7 @@ class xEntryMenu
   public:
     int m_i0;
     xEntryItem* m_pSelected;
-    List_009e03e0* m_pEntries;
+    DetailedActorPathHandler_List* m_pEntries;
     Tile* m_pTile;
     int m_i10;
     int m_aiPad[2];
@@ -311,13 +315,14 @@ class xEntryMenu
 
 // Frees all xEntryItem entries and the selected item, resets m_us1c, m_f20, m_i10, and refreshes the menu.
 // @fnv 0x007a2bd0
+// src: XBOX_RETAIL_PDB 0x007a2bd0
 // pdb: ListBox<BGSNote *>::RemoveAll | MapMenu.obj | retail, vtable slot, high
 // pdb locals: pkSave
 void xEntryMenu::ClearEntries()
 {
     while (m_pEntries && *m_pEntries->Head())
     {
-        List_009e03e0* pNext = m_pEntries->GetNext();
+        DetailedActorPathHandler_List* pNext = m_pEntries->GetNext();
         if (!s_bAllowDetachX)
             delete (*m_pEntries->Head())->m_pEntryObject;
         if (CanDelete(1))
@@ -358,16 +363,16 @@ struct ClearNode
 {
     ClearTilePayloadPair* unk00;
     ClearNode* unk04;
-    ClearTilePayloadPair*& FUN_006815c0();
-    ClearNode* FUN_00726070();
-    void FUN_006ecd40(ClearTilePayloadPair*);
+    ClearTilePayloadPair*& GetItem_Class_006815c0();
+    ClearNode* BSstrcat_00726070();
+    void Initialize_006ecd40(ClearTilePayloadPair*);
     ~ClearNode();
 };
-extern unsigned char DAT_011d8909;
-extern const char str_0106f8d0[];
+extern unsigned char _s_bAllowDetach_011d8909;
+extern const char str_NumFiltered[];
 int __cdecl Tile_TextToTrait(const char*);
-void __cdecl FormHeapFreeAndLog_00401030(void*);
-struct Target007a4780
+void __cdecl TESFile_FreeDecompressedBuffer(void*);
+struct ListBox_BGSQuestObjective_Target
 {
     void* unk00;
     ClearTilePayloadPair* unk04;
@@ -381,30 +386,30 @@ struct Target007a4780
     bool ListBox_unsigned_int_GetFlag(unsigned int);
     void ListBox_BGSQuestObjective_SetTotalListHeight();
     void UpdateSelectionState();
-    void ProcessEntries_007a4780();
+    void RemoveAll();
 };
-// Clears the entries, resets fields, and calls FUN_00a012d0 on unk0c with a value from FUN_00a01860.
+// Clears the entries, resets fields, and calls Tile_Set on unk0c with a value from TextToTrait.
 // @fnv 0x007a4780
-// src: GUESS 0x007a4780 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x007a4780
 // pdb: ListBox<BGSQuestObjective *>::RemoveAll | MapMenu.obj | retail, vtable slot, high
 // pdb locals: pkSave
-void Target007a4780::ProcessEntries_007a4780()
+void ListBox_BGSQuestObjective_Target::RemoveAll()
 {
-    while (unk08 && unk08->FUN_006815c0())
+    while (unk08 && unk08->GetItem_Class_006815c0())
     {
-        ClearNode* next = unk08->FUN_00726070();
-        if (!DAT_011d8909)
-            delete unk08->FUN_006815c0()->unk00;
+        ClearNode* next = unk08->BSstrcat_00726070();
+        if (!_s_bAllowDetach_011d8909)
+            delete unk08->GetItem_Class_006815c0()->unk00;
         if (ListBox_unsigned_int_GetFlag(1))
-            delete unk08->FUN_006815c0()->unk04;
-        delete unk08->FUN_006815c0();
-        unk08->FUN_006ecd40(0);
+            delete unk08->GetItem_Class_006815c0()->unk04;
+        delete unk08->GetItem_Class_006815c0();
+        unk08->Initialize_006ecd40(0);
         delete unk08;
         unk08 = next;
     }
     if (unk04)
     {
-        if (!DAT_011d8909)
+        if (!_s_bAllowDetach_011d8909)
             delete unk04->unk00;
         if (ListBox_unsigned_int_GetFlag(1))
             delete unk04->unk04;
@@ -414,13 +419,13 @@ void Target007a4780::ProcessEntries_007a4780()
     unk1c = 0;
     unk20 = 0.0f;
     if (unk0c)
-        unk0c->Tile_Set(Tile_TextToTrait(str_0106f8d0), 0.0f, true);
+        unk0c->Tile_Set(Tile_TextToTrait(str_NumFiltered), 0.0f, true);
     ListBox_BGSQuestObjective_SetTotalListHeight();
     unk10 = 0;
     UpdateSelectionState();
 }
 
-struct LB_007a4d50 : BSSimpleList<ListBoxItem<unsigned int>*>
+struct ListBox_BGSQuestObjective_LB : BSSimpleList<ListBoxItem<unsigned int>*>
 {
     virtual void v00();
     virtual void v04();
@@ -439,11 +444,11 @@ struct LB_007a4d50 : BSSimpleList<ListBoxItem<unsigned int>*>
 
 // Finds a candidate tile using the event-derived delta, skips disabled tiles, and returns it if it differs from m_pSelectedTile.
 // @fnv 0x007a4d50
-// src: GUESS 0x007a4d50 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x007a4d50
 // pdb: ListBox<BGSQuestObjective *>::GetHighlightTarget | MapMenu.obj | retail, vtable slot, high
 // pdb params: aeButton
 // pdb locals: ptarget, idelta, imaxIndex, inewIndex, ioldIndex, pnode
-Tile* LB_007a4d50::FindNextEnabledTileForEvent(int aeButton)
+Tile* ListBox_BGSQuestObjective_LB::FindNextEnabledTileForEvent(int aeButton)
 {
     Tile* pNewTile = 0;
     int iDelta = 0;
@@ -457,13 +462,13 @@ Tile* LB_007a4d50::FindNextEnabledTileForEvent(int aeButton)
         break;
     case 15:
         iDelta = m_pListTile
-                     ? (int)FUN_004bd510(
+                     ? (int)RoundToNearestStep_004bd510(
                            -m_pListTile->GetFloat(0xfb0) / m_pListTile->GetFloat(Tile_TextToTrait("_scroll_delta")), 1.0f)
                      : 0;
         break;
     case 16:
         iDelta = m_pListTile
-                     ? (int)FUN_004bd510(
+                     ? (int)RoundToNearestStep_004bd510(
                            m_pListTile->GetFloat(0xfb0) / m_pListTile->GetFloat(Tile_TextToTrait("_scroll_delta")), 1.0f)
                      : 0;
         break;
@@ -555,7 +560,7 @@ class SomeClass : public ListBox<BGSNote*>
 
 // Finds an enabled tile at the event-derived target index and returns it when it differs from the current selection.
 // @fnv 0x007a31e0
-// src: GUESS 0x007a31e0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x007a31e0
 // pdb: ListBox<BGSNote *>::GetHighlightTarget | MapMenu.obj | retail, vtable slot, high
 // pdb params: aeButton
 // pdb locals: ptarget, idelta, imaxIndex, inewIndex, ioldIndex, pnode
@@ -574,14 +579,14 @@ Tile* SomeClass::FindEnabledTileForEvent(int aeButton)
         break;
     case 15:
         delta = m_pListTile
-                    ? (int)FUN_004bd510(-((TileListBoxCalls_listbox*)m_pListTile)->GetFloat(4016) /
+                    ? (int)RoundToNearestStep_004bd510(-((TileListBoxCalls_listbox*)m_pListTile)->GetFloat(4016) /
                                             ((TileListBoxCalls_listbox*)m_pListTile)->GetFloat(Tile_TextToTrait("_scroll_delta")),
                                         1.0f)
                     : 0;
         break;
     case 16:
         delta = m_pListTile
-                    ? (int)FUN_004bd510(((TileListBoxCalls_listbox*)m_pListTile)->GetFloat(4016) /
+                    ? (int)RoundToNearestStep_004bd510(((TileListBoxCalls_listbox*)m_pListTile)->GetFloat(4016) /
                                             ((TileListBoxCalls_listbox*)m_pListTile)->GetFloat(Tile_TextToTrait("_scroll_delta")),
                                         1.0f)
                     : 0;

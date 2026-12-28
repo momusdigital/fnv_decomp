@@ -16,7 +16,7 @@ public:
 
     void* TESObjectREFR_GetSpace();
     CombatWorld* TESObjectREFR_GetWorldLocation(CombatWorld*);
-    unsigned char FUN_004997b0();
+    unsigned char Actor_IsSneaking();
     bool Actor_IsAttacking();
     bool HasTarget(CombatActor*);
     bool HasPackage();
@@ -27,12 +27,12 @@ public:
     ExtraView* Extra();
     ActorBaseView* Base();
     unsigned Gather(FactionView**, unsigned, void*, void*);
-    unsigned char FUN_00566950();
+    unsigned char IsPlayerTeammate();
     unsigned char IsHostileTo(void* apActor, int bAttacked, int* aeReaction, unsigned char abIgnoreCombat);
     unsigned char Actor_IsAngryWithPlayer();
-    CombatActor* FUN_0044ddc0();
-    void* FUN_009344a0();
-    int FUN_008f25e0(int);
+    CombatActor* GetFlags_0044ddc0_2();
+    void* MobileObject_GetCurrentPackage();
+    int Crime_View(int);
     void CopyScaleAndResetItems(CombatActor*);
     void Actor_EvaluatePackage(int, int);
     CombatStyleHandler* GetCurrentHandler();

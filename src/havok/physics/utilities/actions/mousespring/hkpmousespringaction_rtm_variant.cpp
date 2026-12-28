@@ -15,30 +15,30 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 #include "../../../../../../include/hkpCdBody.h"
 #include "../../../../../../include/hkpBroadPhaseHandle.h"
 #include "../../../../../../include/hkpTypedBroadPhaseHandle.h"
-struct FUN_00d2b1f0
+struct EntityRemovedCallback_Class
 {
     void __thiscall EntityRemovedCallback(int);
 };
-struct FUN_00cbb1c0 : FUN_00d2b1f0
+struct hkpMouseSpringAction_View : EntityRemovedCallback_Class
 {
     void __thiscall Method(int);
 };
-struct FUN_00cbb1b0_Class
+struct hkpMouseSpringAction_setMaxRelativeForce_Class
 {
     char pad0[0x48];
     hkReal m_fMaxRelativeForce;
     void __thiscall hkpMouseSpringAction_setMaxRelativeForce(hkReal a);
 };
-extern "C" int DAT_01268a14;
+extern "C" int hkpUnaryActionClass;
 int __cdecl hkpUnaryAction_getClassType();
-// Exe 0x00cbb1e0 FUN_00cbb1e0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cbb1e0 applyAction: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 
-extern int DAT_010c8e94;
-extern int DAT_010c476c;
-extern float DAT_0101b2d0;
-extern float DAT_0104da48;
-extern const char str_011b1f3c[];
+extern int hkpMouseSpringAction_vtable;
+extern int hkpClosestCdPointCollector_vtable;
+extern float kFloat_250_0101b2d0;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern const char kAssignedNameString[];
 struct Ms_Heap
 {
     virtual void v0();
@@ -84,7 +84,7 @@ struct Ms_Sphere
     int u5;
     int u6;
     int u7;
-    void __thiscall FUN_00cd8160(float r);
+    void __thiscall ConstructSphereShape_Class(float r);
 };
 struct Ms_Xf
 {
@@ -115,9 +115,9 @@ struct Ms_Body
     int u17;
     int u18;
     int u19;
-    void __thiscall FUN_00cd2d80(Ms_Sphere* s, Ms_Xf* x, int parent);
+    void __thiscall ConstructCollidable_Class(Ms_Sphere* s, Ms_Xf* x, int parent);
 };
-Ms_Xf* __cdecl FUN_00cd4b50();
+Ms_Xf* __cdecl GetIdentityTransform_00cd4b50();
 struct Ms_Input
 {
     int i0;
@@ -225,11 +225,11 @@ struct Ms_Ent
 typedef void(__cdecl* Ms_Fn)(Ms_Body*, void*, Ms_Input*, Ms_Coll*);
 struct Ms_B
 {
-    void __thiscall FUN_00d2b260(void* e, int z);
+    void __thiscall hkpUnaryAction_View(void* e, int z);
 };
 struct Ms_N
 {
-    void __thiscall UpdateState_00cb0c10(const char* s);
+    void __thiscall Assign(const char* s);
 };
 extern "C"
 {
@@ -263,23 +263,23 @@ struct Ms_cls
     Ms_ArrInit cb;
     Ms_cls* hkpMouseSpringAction_hkpMouseSpringAction(LocalM128* a0, LocalM128* a1, float a2, float a3, float a4, Ms_Ent* a5, Ms_Arr* a6);
 };
-class FUN_00d01a60
+class ConstructBoundingVolumeData_Class
 {
   public:
-    FUN_00d01a60();
+    ConstructBoundingVolumeData_Class();
     int unk00[11];
 };
-extern const float DAT_01012054;
-class FUN_00cd2d80 : public hkpCdBody
+extern const float kFloat_m1_01012054;
+class ConstructCollidable_Class : public hkpCdBody
 {
   public:
-    FUN_00cd2d80(const void* shape, const void* motionState, int type);
+    ConstructCollidable_Class(const void* shape, const void* motionState, int type);
 
     signed char m_iOwnerOffset;
     signed char m_uiForceCollideOntoPpu;
     unsigned short m_uiShapeSizeOnSpu;
     hkpTypedBroadPhaseHandle m_kBroadPhaseHandle;
-    FUN_00d01a60 m_kBoundingVolumeData;
+    ConstructBoundingVolumeData_Class m_kBoundingVolumeData;
     float m_fAllowedPenetrationDepth;
 };
 struct Ms_Tls;
@@ -300,7 +300,7 @@ struct Cls
     int m_54;
     int m_58;
     int m_5c;
-    Cls* FUN_00cbb8b0(int flags);
+    Cls* ScalarDeletingDestructor(int flags);
     void hkpUnaryAction_dtor();
 };
 extern "C"
@@ -314,8 +314,8 @@ extern "C"
 extern "C"
 {
 }
-extern const LocalM128 DAT_01017d10;
-extern const float DAT_01017d00;
+extern const LocalM128 absMask_01017d10;
+extern const float kFloat_0p001_01017d00;
 struct __declspec(align(16)) hkVector4CBB1
 {
     LocalM128 m_vComponents;
@@ -331,7 +331,7 @@ class UnkCall
     int unk04;
     int m_pOwningWorld;
 
-    void activate_00c9c1d0();
+    void Update_00c9c1d0();
 };
 class hkpPositionTrackerCBB1
 {
@@ -353,7 +353,7 @@ class hkpPositionTrackerCBB1
     void hkpMouseSpringAction_setMousePosition(const hkVector4CBB1& kPosition);
 };
 extern "C" LocalM128 _mm_setzero_ps(void);
-struct FUN_00cbb4e0
+struct hkpMouseSpringAction_Class
 {
     void* unk00;
     unsigned short unk04;
@@ -372,9 +372,9 @@ struct FUN_00cbb4e0
     hkReal m_fTau;
     unsigned int m_uiCollisionShapeKey;
     hkArray<char> m_kAppliedCallbacks;
-    FUN_00cbb4e0(int rb);
+    hkpMouseSpringAction_Class(int rb);
 };
-extern float DAT_01016248, DAT_01017870, DAT_0101ffc0;
+extern float kFloat_0p5_01016248, kFloat_0p3_01017870, kFloat_0p95_0101ffc0;
 
 extern "C"
 {
@@ -391,32 +391,32 @@ extern "C"
     LocalM128 _mm_xor_ps(LocalM128, LocalM128);
 }
 
-extern "C" float DAT_0106c288;
-extern "C" hkVector4 DAT_010c44d0;
+extern "C" float kFloat_1em07;
+extern "C" hkVector4 negateMask_010c44d0;
 
-struct FUN_00ca86c0_class
+struct hkpRigidBody_getStoredDynamicMotion_Class
 {
     unsigned int __thiscall hkpRigidBody_getStoredDynamicMotion_00ca86c0();
 };
 
 __forceinline hkMatrix3::hkMatrix3() {}
 
-struct FUN_00cdf250_class
+struct hkMatrix3_View
 {
     void __thiscall hkMatrix3_setMul(int*, int);
 };
 
 struct Vector4Ext : hkVector4
 {
-    void __thiscall setTransformedPos_00c7f640(const hkTransform* t, const hkVector4* v);
+    void __thiscall SetTransformedPoint_00c7f640(const hkTransform* t, const hkVector4* v);
     void __thiscall hkVector4_setMul3(const hkMatrix3* m, const hkVector4* v);
 };
 
-struct Matrix3Ext : FUN_00cdf250_class, hkMatrix3
+struct Matrix3Ext : hkMatrix3_View, hkMatrix3
 {
-    void __thiscall FUN_00cd4cc0(const hkVector4* v);
+    void __thiscall SetDiagonalElements_00cd4cc0(const hkVector4* v);
     void __thiscall Subtract(const hkMatrix3* a);
-    int __thiscall invert_00cd4f10(float eps);
+    int __thiscall InvertMatrix(float eps);
 };
 
 struct MotionExt
@@ -481,10 +481,10 @@ struct MotionExt
     __declspec(property(get=Get_m_kAngularVelocity)) hkVector4 m_kAngularVelocity;
     __forceinline hkVector4& Get_m_kAngularVelocity() { return *reinterpret_cast<hkVector4*>(m_kAngularVelocityStorage); }
 
-    float __thiscall FUN_00c86430();
+    float __thiscall GetMassValue_00c86430();
 };
 
-struct RigidBodyExt : FUN_00ca86c0_class
+struct RigidBodyExt : hkpRigidBody_getStoredDynamicMotion_Class
 {
     int unk00;
     int unk04;
@@ -534,7 +534,7 @@ struct RigidBodyExt : FUN_00ca86c0_class
     void __thiscall OnTrigger(const hkVector4* linVel);
     void __thiscall hkpRigidBody_setAngularVelocity(const hkVector4* newVel);
     void __thiscall hkpRigidBody_getPointVelocity(const hkVector4* p, hkVector4* vecOut);
-    void __thiscall activate_00c9c1d0();
+    void __thiscall Update_00c9c1d0();
 };
 
 extern "C" double __cdecl sqrt(double);
@@ -547,7 +547,7 @@ struct MouseSpringActionExt : hkpMouseSpringAction
 };
 
 // @fnv 0x00cbb1e0
-// src: HAVOK_SRC 0x00cbb1e0
+// src: XBOX_RETAIL_PDB 0x00cbb1e0
 // pdb: hkpMouseSpringAction::applyAction | hkpMouseSpringAction.obj | retail, upstream name already matches, high
 // pdb params: stepInfo
 // pdb locals: angularVelocity, pRb, jacobian, delta, impulse, linearVelocity, r, inertialInvWorld, temp2, rhat, temp, relVel, factor
@@ -576,7 +576,7 @@ void __thiscall MouseSpringActionExt::hkpMouseSpringAction_applyAction(const hkS
 
     RigidBodyExt* rb = (RigidBodyExt*)m_entity;
 
-    worldPos.setTransformedPos_00c7f640(&rb->m_pMotionState.m_kMotionTransform, &m_positionInRbLocal);
+    worldPos.SetTransformedPoint_00c7f640(&rb->m_pMotionState.m_kMotionTransform, &m_positionInRbLocal);
 
     *(LocalM128*)&deltaPos = _mm_sub_ps(*(LocalM128*)&worldPos, *(LocalM128*)&m_mousePositionInWorld);
 
@@ -588,7 +588,7 @@ void __thiscall MouseSpringActionExt::hkpMouseSpringAction_applyAction(const hkS
 
     *(LocalM128*)&r = _mm_sub_ps(*(LocalM128*)&worldPos, *(LocalM128*)&rb->m_pMotionState.m_centerOfMassInWorld);
 
-    crossR.FUN_00cd4cc0(&r);
+    crossR.SetDiagonalElements_00cd4cc0(&r);
 
     motion->GetLocalInverseInertia(&matrices.inertiaInvWorld);
 
@@ -604,7 +604,7 @@ void __thiscall MouseSpringActionExt::hkpMouseSpringAction_applyAction(const hkS
 
     work.K.Subtract(&matrices.tempMat2);
 
-    if (work.K.invert_00cd4f10(DAT_0106c288) == 0)
+    if (work.K.InvertMatrix(kFloat_1em07) == 0)
     {
         *(LocalM128*)&work.lin = *(LocalM128*)&rb->m_pMotionState.m_kTranslationalVelocity;
         LocalM128 dampLoad1 = _mm_load_ss(&m_objectDamping);
@@ -631,7 +631,7 @@ void __thiscall MouseSpringActionExt::hkpMouseSpringAction_applyAction(const hkS
 
         impulse.hkVector4_setMul3(&work.K, &angVel);
 
-        *(LocalM128*)&impulse = _mm_xor_ps(*(LocalM128*)&impulse, *(LocalM128*)&DAT_010c44d0);
+        *(LocalM128*)&impulse = _mm_xor_ps(*(LocalM128*)&impulse, *(LocalM128*)&negateMask_010c44d0);
 
         LocalM128 sq = _mm_mul_ps(*(LocalM128*)&impulse, *(LocalM128*)&impulse);
         LocalM128 y = _mm_shuffle_ps(sq, sq, 0x55);
@@ -640,7 +640,7 @@ void __thiscall MouseSpringActionExt::hkpMouseSpringAction_applyAction(const hkS
         LocalM128 xyz = _mm_add_ss(z, xy);
         _mm_store_ss(&lenSq, xyz);
 
-        maxImpulse = motion->FUN_00c86430();
+        maxImpulse = motion->GetMassValue_00c86430();
         maxImpulse = stepInfo.m_deltaTime * maxImpulse * m_maxRelativeForce;
 
         if (lenSq > maxImpulse * maxImpulse)
@@ -652,7 +652,7 @@ void __thiscall MouseSpringActionExt::hkpMouseSpringAction_applyAction(const hkS
                 _mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(&scale), _mm_load_ss(&scale), 0), *(LocalM128*)&impulse);
         }
 
-        rb->activate_00c9c1d0();
+        rb->Update_00c9c1d0();
         rb->m_pMotionState.ApplyImpulseAtPoint(&impulse, &worldPos);
 
         for (int i = 0; i < m_applyCallbacks.m_iElementCount; ++i)

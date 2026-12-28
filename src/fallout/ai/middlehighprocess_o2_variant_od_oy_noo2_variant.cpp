@@ -31,7 +31,7 @@ struct RigidBodyOwnerL
 };
 
 // @fnv 0x00926980
-// src: COMMUNITY 0x00926980
+// src: XBOX_DEBUG_PDB 0x00926980
 // pdb: bhkCharacterProxy::SetLinearVelocity | MiddleHighProcess.obj | debug, object-file gap fill, medium
 // pdb params: arVel
 // pdb locals: hkv, pp

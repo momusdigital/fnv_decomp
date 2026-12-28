@@ -17,7 +17,7 @@ extern "C" void* memset(void* dst, int val, unsigned int size);
 class PrimaryBase
 {
   public:
-    virtual void AdjustThisAndForward_0059bf40();
+    virtual void ForwardCaravanMoneyModelSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -37,7 +37,7 @@ class PrimaryBase
 class SecondaryBase
 {
   public:
-    virtual void AdjustThisAndForward_0059bf40();
+    virtual void ForwardCaravanMoneyModelSlot4();
 };
 
 class Derived : public PrimaryBase, public SecondaryBase
@@ -45,15 +45,15 @@ class Derived : public PrimaryBase, public SecondaryBase
   public:
 // @fnv 0x0059bf40
 // src: GUESS 0x0059bf40 (confidence: low)
-    virtual void AdjustThisAndForward_0059bf40();
+    virtual void ForwardCaravanMoneyModelSlot4();
     Derived();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_0059bf70 {
-// Adjustor (this-adjusting) thunk for FUN_0059bf70: "sub ecx, 0x3c; jmp Release".
+namespace fnv_ForwardCaravanCardModelSlot4 {
+// Adjustor (this-adjusting) thunk for ForwardCaravanCardModelSlot4: "sub ecx, 0x3c; jmp Release".
 //
 // The thunk is emitted for a virtual function inherited from a secondary base: it moves the
 // secondary-base sub-object pointer back to the derived object pointer (sub ecx, 0x3c) and
@@ -63,7 +63,7 @@ namespace fnv_0059bf70 {
 // only its constructor, which is what makes the compiler emit the vtables and the thunk.
 struct PrimaryBase
 {
-    virtual void FUN_0059bf70();
+    virtual void ForwardCaravanCardModelSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -82,16 +82,17 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_0059bf70();
+    virtual void ForwardCaravanCardModelSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x0059bf70
-    virtual void FUN_0059bf70();
+// src: GUESS 0x0059bf70 (confidence: low)
+    virtual void ForwardCaravanCardModelSlot4();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_0059bf70
+}  // namespace fnv_ForwardCaravanCardModelSlot4

@@ -5,6 +5,7 @@
 extern "C" int __cdecl NiStricmp(char const*, char const*);
 
 // @fnv 0x00a8ad80
+// src: XBOX_RETAIL_PDB 0x00a8ad80
 // pdb: NiNIFImageReader::CanReadFile | NiNIFImageReader.obj | retail, string-set bridge, high
 // pdb params: pcFileExtension
 char __stdcall IsNifExtension(const char* pcFileExtension)
@@ -98,28 +99,29 @@ class A8AE50ImageReader
     }
 };
 
-class FUN_00a8ae50 : public A8AE50ImageReader
+class NiNIFImageReader : public A8AE50ImageReader
 {
   public:
     A8AE50Stream m_kVertexStream;
 
-    FUN_00a8ae50();
+    NiNIFImageReader();
     virtual void vfunc00();
 };
 
 // Constructs the object, initializing its critical section via the base A8AE50ImageReader constructor.
 // @fnv 0x00a8ae50
+// src: XBOX_RETAIL_PDB 0x00a8ae50
 // pdb: NiNIFImageReader::NiNIFImageReader | NiNIFImageReader.obj | retail, object-file gap fill, high
-FUN_00a8ae50::FUN_00a8ae50()
+NiNIFImageReader::NiNIFImageReader()
 {}
 
 #include <windows.h>
-extern int DAT_0109f3e4[];
-extern int DAT_0109f3d0[];
+extern int NiNIFImageReader_vtable[];
+extern int NiImageReader_vtable[];
 
 struct A8NiStream
 {
-    void __thiscall Object_ReleaseStorage_00a65300();
+    void __thiscall NiStream_Destruct();
 };
 
 struct A8Class
@@ -188,19 +190,19 @@ struct A8Class
     void __thiscall NiNIFImageReader_dtor();
 };
 
-// Sets unk00 to DAT_0109f3e4, calls unk100.FUN_00a65300, sets unk00 to DAT_0109f3d0, and deletes the critical section at unk80.
+// Sets unk00 to NiNIFImageReader_vtable, calls unk100.NiStream::~NiStream, sets unk00 to NiImageReader_vtable, and deletes the critical section at unk80.
 // @fnv 0x00a8ada0
 // src: XBOX_RETAIL_PDB 0x00a8ada0
 // pdb: NiNIFImageReader::~NiNIFImageReader | NiNIFImageReader.obj | retail, object-file gap fill, high
 void __thiscall A8Class::NiNIFImageReader_dtor()
 {
-    unk00 = DAT_0109f3e4;
-    unk100.Object_ReleaseStorage_00a65300();
-    unk00 = DAT_0109f3d0;
+    unk00 = NiNIFImageReader_vtable;
+    unk100.NiStream_Destruct();
+    unk00 = NiImageReader_vtable;
     DeleteCriticalSection(&unk80);
 }
 
-struct FUN_00a8add0_blob
+struct NiNIFImageReader_blob
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -221,18 +223,18 @@ struct FUN_00a8add0_blob
     unsigned int unk40;
 };
 
-class FUN_00a8add0_cls
+class NiNIFImageReader_View
 {
   public:
     virtual void v0();
     virtual void v1();
-    virtual FUN_00a8add0_cls* v2(const char* pcFileExtension, int iFlag);
+    virtual NiNIFImageReader_View* v2(const char* pcFileExtension, int iFlag);
 
-    bool NiNIFImageReader_ReadHeader(const char* kIst, unsigned int* uiWidth, unsigned int* uiHeight, FUN_00a8add0_blob* kFormat,
+    bool NiNIFImageReader_ReadHeader(const char* kIst, unsigned int* uiWidth, unsigned int* uiHeight, NiNIFImageReader_blob* kFormat,
                       bool* bMipmap, unsigned int* uiFaces);
 
     long m_04;
-    FUN_00a8add0_blob m_08;
+    NiNIFImageReader_blob m_08;
     unsigned int unk4C;
     unsigned int unk50;
     unsigned int* m_54;
@@ -246,14 +248,14 @@ class FUN_00a8add0_cls
 
 // Calls v2 with pcFileExtension, then copies fields from the returned object to the output parameters.
 // @fnv 0x00a8add0
-// src: GAMEBRYO_LIB 0x00a8add0
+// src: XBOX_RETAIL_PDB 0x00a8add0
 // pdb: NiNIFImageReader::ReadHeader | NiNIFImageReader.obj | retail, upstream name already matches, high
 // pdb params: kIst, uiWidth, uiHeight, kFormat, bMipmap, uiFaces
 // pdb locals: spData
-bool FUN_00a8add0_cls::NiNIFImageReader_ReadHeader(const char* kIst, unsigned int* uiWidth, unsigned int* uiHeight,
-                                    FUN_00a8add0_blob* kFormat, bool* bMipmap, unsigned int* uiFaces)
+bool NiNIFImageReader_View::NiNIFImageReader_ReadHeader(const char* kIst, unsigned int* uiWidth, unsigned int* uiHeight,
+                                    NiNIFImageReader_blob* kFormat, bool* bMipmap, unsigned int* uiFaces)
 {
-    FUN_00a8add0_cls* obj = this->v2(kIst, 0);
+    NiNIFImageReader_View* obj = this->v2(kIst, 0);
     if (obj != 0)
     {
         InterlockedIncrement(&obj->m_04);
@@ -271,23 +273,23 @@ bool FUN_00a8add0_cls::NiNIFImageReader_ReadHeader(const char* kIst, unsigned in
     return false;
 }
 
-namespace fnv_00a8ae80 {
-extern int DAT_0109f3e4;
-extern int DAT_0109f3d0;
+namespace fnv_ScalarDeletingDestructor {
+extern int NiNIFImageReader_vtable;
+extern int NiImageReader_vtable;
 
-struct FUN_00a8ae80_member
+struct NiStream_member
 {
     int unk00;
     void Cleanup();
 };
 
-struct FUN_00a8ae80_pool
+struct MemoryManager_pool
 {
     void Free(void* apMem);
 };
-extern FUN_00a8ae80_pool DAT_011f6238;
+extern MemoryManager_pool g_memoryManager_011f6238_2;
 
-struct FUN_00a8ae80_cls
+struct NiImageReader
 {
     int m_vptr;
     int unk04;
@@ -348,28 +350,29 @@ struct FUN_00a8ae80_cls
     int unkF4;
     int unkF8;
     int unkFC;
-    FUN_00a8ae80_member m_100;
+    NiStream_member m_100;
 
-    FUN_00a8ae80_cls* FUN_00a8ae80(unsigned char acFlags);
+    NiImageReader* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
-// Calls Cleanup, updates m_vptr twice, deletes m_cs, and passes this to DAT_011f6238.Free when acFlags bit 0 is set.
+// Calls Cleanup, updates m_vptr twice, deletes m_cs, and passes this to g_memoryManager_011f6238_2.Free when acFlags bit 0 is set.
 // @fnv 0x00a8ae80
+// src: EXE 0x00a8ae80
 // pdb: NiNIFImageReader::`scalar deleting destructor' | NiNIFImageReader.obj | retail, object-file gap fill, high
-FUN_00a8ae80_cls* FUN_00a8ae80_cls::FUN_00a8ae80(unsigned char acFlags)
+NiImageReader* NiImageReader::ScalarDeletingDestructor(unsigned char acFlags)
 {
-    FUN_00a8ae80_member* pMember = &m_100;
-    m_vptr = (int)&DAT_0109f3e4;
+    NiStream_member* pMember = &m_100;
+    m_vptr = (int)&NiNIFImageReader_vtable;
     pMember->Cleanup();
-    m_vptr = (int)&DAT_0109f3d0;
+    m_vptr = (int)&NiImageReader_vtable;
     DeleteCriticalSection(&m_cs);
     if (acFlags & 1)
     {
-        DAT_011f6238.Free(this);
+        g_memoryManager_011f6238_2.Free(this);
     }
     return this;
 }
-}  // namespace fnv_00a8ae80
+}  // namespace fnv_ScalarDeletingDestructor
 
 extern int NiPixelData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4a90 (old: DAT_011f4a90/g_011f4a90)
 
@@ -398,9 +401,9 @@ struct FnvMgr
     Obj* NiNIFImageReader_ReadFile(const char* kIst, int pkOptDest);
 };
 
-// Calls sub->v04 with name, then returns the object if its node list contains DAT_011f4a90.
+// Calls sub->v04 with name, then returns the object if its node list contains NiPixelData_ms_RTTI.
 // @fnv 0x00a8aec0
-// src: GAMEBRYO_SRC 0x00a8aec0
+// src: XBOX_RETAIL_PDB 0x00a8aec0
 // pdb: NiNIFImageReader::ReadFile | NiNIFImageReader.obj | retail, upstream name already matches, high
 // pdb params: kIst, pkOptDest
 // pdb locals: pkPixelData

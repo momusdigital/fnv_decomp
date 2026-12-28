@@ -64,14 +64,14 @@ class B81390ContainerObject
 };
 
 // @fnv 0x00481390
-// src: XBOX_PDB 0x00481390
+// src: XBOX_RETAIL_PDB 0x00481390
 // pdb: ContainerObject::InitItem | TESContainer.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: tempint
 void B81390ContainerObject::ContainerObject_InitItem(TESForm* apOwner)
 {
     unsigned int auiFormId = (unsigned int)m_pPointer;
-    ResolveFormID(&auiFormId, apOwner->FUN_00484e60(-1));
+    ResolveFormID(&auiFormId, apOwner->TESForm_GetFile(-1));
     m_pPointer = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(auiFormId));
     if (!m_pPointer)
     {
@@ -82,7 +82,7 @@ void B81390ContainerObject::ContainerObject_InitItem(TESForm* apOwner)
                              apOwner->GetName());
             else
                 Warning_005b5e40("MASTERFILE: Unable to find container object (%08X) on owner object (%08X).", auiFormId,
-                             apOwner->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                             apOwner->GetFormID_0084e3a0_2());
         }
         else
         {

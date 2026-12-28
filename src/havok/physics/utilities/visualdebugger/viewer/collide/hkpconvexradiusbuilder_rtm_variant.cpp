@@ -21,7 +21,7 @@ extern "C++" __m128 _mm_setr_ps(float, float, float, float);
 #else
 extern "C" __m128 _mm_setr_ps(float, float, float, float);
 #endif
-extern const Transform DAT_01268370;
+extern const Transform g_kIdentityTransformC8C;
 struct Shape
 {
     virtual void slot00();
@@ -47,7 +47,7 @@ struct PlaneArray
     int size, capacity;
 };
 // @fnv 0x00de3200
-// src: XBOX_PDB 0x00de3200
+// src: XBOX_RETAIL_PDB 0x00de3200
 // pdb: _addBoundingPlanes | hkpConvexRadiusBuilder.obj | retail, object-file gap fill, high
 // pdb params: s, extraRadius, planes
 // pdb locals: aabb
@@ -56,7 +56,7 @@ static __declspec(noinline) void _addBoundingPlanes(Shape* s, PlaneArray* planes
     // getBounds fills uninitialized output storage; do not invoke hkAabb::hkAabb().
     __m128 boundsStorage[sizeof(hkAabb) / sizeof(__m128)];
     hkAabb& bounds = *reinterpret_cast<hkAabb*>(boundsStorage);
-    s->getBounds(&DAT_01268370, radius, &bounds);
+    s->getBounds(&g_kIdentityTransformC8C, radius, &bounds);
     Holder* holder = hkMemoryRouter_getInstance();
     Allocator* allocationHeap = holder->allocator;
     int wanted = planes->size + 6;

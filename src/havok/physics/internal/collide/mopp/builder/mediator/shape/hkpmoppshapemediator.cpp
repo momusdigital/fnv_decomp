@@ -12,7 +12,7 @@ int __stdcall ReadIntField(const void* a, int* piValue)
     return 1;
 }
 
-struct FUN_00dd5260_T
+struct hkpMoppShapeMediator_splitPrimitive_Class
 {
     int a;
     int b;
@@ -24,12 +24,12 @@ struct FUN_00dd5260_T
 // Copies the five-int struct pointed to by pSrc into the struct pointed to by pDst.
 // @fnv 0x00dd5260
 // src: XBOX_PDB 0x00dd5260
-void __stdcall hkpMoppShapeMediator_splitPrimitive(FUN_00dd5260_T* pSrc, int a1, int a2, int a3, FUN_00dd5260_T* pDst)
+void __stdcall hkpMoppShapeMediator_splitPrimitive(hkpMoppShapeMediator_splitPrimitive_Class* pSrc, int a1, int a2, int a3, hkpMoppShapeMediator_splitPrimitive_Class* pDst)
 {
     *pDst = *pSrc;
 }
 
-struct FUN_00dd5210_Record
+struct hkpMoppShapeMediator_Record
 {
     int value;
     int reserved;
@@ -38,20 +38,21 @@ struct FUN_00dd5210_Record
     int unk10;
 };
 
-struct FUN_00dd5210_Object
+struct hkpMoppShapeMediator_View
 {
     int unk00;
     int unk04;
     hkpShapeContainer* unk08;
     int unk0c;
-    void FillRecords(FUN_00dd5210_Record* primitives);
+    void FillRecords(hkpMoppShapeMediator_Record* primitives);
 };
 
 // Fills count records with successive shape keys from unk08.
 // @fnv 0x00dd5210
+// src: XBOX_RETAIL_PDB 0x00dd5210
 // pdb: hkpMoppShapeMediator::getPrimitives | hkpMoppShapeMediator.obj | retail, vtable slot, high
 // pdb params: primitives
-void FUN_00dd5210_Object::FillRecords(FUN_00dd5210_Record* primitives)
+void hkpMoppShapeMediator_View::FillRecords(hkpMoppShapeMediator_Record* primitives)
 {
     int count = unk0c;
     hkpShapeKey value = unk08->GetFirstKey();
@@ -74,7 +75,7 @@ struct SpawnedBase
     {}
 };
 
-class FUN_00dd52a0_cls : public SpawnedBase
+class hkpMoppShapeMediator : public SpawnedBase
 {
   public:
     short unk04;
@@ -82,7 +83,7 @@ class FUN_00dd52a0_cls : public SpawnedBase
     hkpShapeContainer* m_src08;
     int m_result0c;
 
-    FUN_00dd52a0_cls* hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray);
+    hkpMoppShapeMediator* hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray);
 };
 
 // Sets m_flag06 to 1, destroys the base, stores src and its child shape count, and returns this.
@@ -90,7 +91,7 @@ class FUN_00dd52a0_cls : public SpawnedBase
 // src: XBOX_RETAIL_PDB 0x00dd52a0
 // pdb: hkpMoppShapeMediator::hkpMoppShapeMediator | hkpMoppShapeMediator.obj | retail, call graph, high
 // pdb params: shapeArray
-FUN_00dd52a0_cls* FUN_00dd52a0_cls::hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray)
+hkpMoppShapeMediator* hkpMoppShapeMediator::hkpMoppShapeMediator_ctor(hkpShapeContainer* shapeArray)
 {
     m_flag06 = 1;
     this->SpawnedBase::~SpawnedBase();
@@ -118,14 +119,15 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void InitializeFields_00dd51d0();
-    CpuObject* FUN_00dd55a0(unsigned int flags);
+    void ResetToBaseObject();
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dd55a0
+// src: EXE 0x00dd55a0
 // pdb: hkpMoppShapeMediator::`scalar deleting destructor' | hkpMoppShapeMediator.obj | debug, vtable slot, medium
-CpuObject* CpuObject::FUN_00dd55a0(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    InitializeFields_00dd51d0();
+    ResetToBaseObject();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
@@ -139,7 +141,7 @@ CpuObject* CpuObject::FUN_00dd55a0(unsigned int flags)
 void __stdcall nullsub_83(int, int)
 {}
 
-struct FnvCpu_FUN_00dd5290_CpuObject
+struct GetValue_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -149,7 +151,7 @@ struct FnvCpu_FUN_00dd5290_CpuObject
 };
 // @fnv 0x00dd5290
 // src: GUESS 0x00dd5290 (confidence: low)
-int FnvCpu_FUN_00dd5290_CpuObject::GetValue()
+int GetValue_FnvCpu_FUN_CpuObject::GetValue()
 {
     return value;
 }
@@ -164,10 +166,10 @@ extern "C"
     __m128 _mm_xor_ps(__m128, __m128);
 }
 
-extern __m128 DAT_010c44d0;
+extern __m128 negateMask_010c44d0;
 
 #include "../../../../../../../../../include/hkVector4.h"
-__forceinline void hkVector4::setNeg4(const hkVector4& v) { m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0); }
+__forceinline void hkVector4::setNeg4(const hkVector4& v) { m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0); }
 
 
 struct __declspec(align(16)) hkpShapeBuffer
@@ -195,6 +197,7 @@ struct ProjectionShape
 };
 
 // @fnv 0x00dd52d0
+// src: XBOX_RETAIL_PDB 0x00dd52d0
 // pdb: hkpMoppShapeMediator::projectPrimitives | hkpMoppShapeMediator.obj | retail, vtable slot, high
 // pdb params: direction, directionIndex, primitives, numPrimitives, absMinOut, absMaxOut
 void ProjectionShape::ComputeProjectionRange(const hkVector4& direction, int directionIndex, ProjectionSample* primitives,

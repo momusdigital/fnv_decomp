@@ -4,9 +4,9 @@
 
 #include "fovatseffectmanager_shader.h"
 
-extern NiPoint2 DAT_011f4980;
-class GlobalObject_0044f440;
-extern GlobalObject_0044f440 g_011db200;
-extern GlobalObject_0044f440 g_011db238;
-extern GlobalObject_0044f440 g_011db25c;
+extern NiPoint2 g_kZeroPoint2;
+class ConstructRegisteredFloatSetting_GlobalObject;
+extern ConstructRegisteredFloatSetting_GlobalObject fBlurRadiusHUD;
+extern ConstructRegisteredFloatSetting_GlobalObject fBlurIntensityHUD;
+extern ConstructRegisteredFloatSetting_GlobalObject fScanlineFrequencyHUD;
 #endif

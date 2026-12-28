@@ -109,10 +109,10 @@ struct Ragdoll
     void* vtable;
     unsigned short allocationSize;
     unsigned short references;
-    Ragdoll* __thiscall FUN_00ce2510(hkArray<RigidBody*>*, hkArray<Constraint*>*, Skeleton*, hkArray<int>*) throw();
+    Ragdoll* __thiscall hkaRagdollInstance_View(hkArray<RigidBody*>*, hkArray<Constraint*>*, Skeleton*, hkArray<int>*) throw();
 };
 // @fnv 0x00cea810
-// src: HAVOK_LIB 0x00cea810
+// src: XBOX_RETAIL_PDB 0x00cea810
 // pdb: hkaRagdollUtils::createRagdollInstanceFromSkeleton | hkaRagdollUtils.obj | retail, string-set bridge, high
 // pdb params: skeleton, candidateRBs, candidateConstraints
 // pdb locals: numBones, theRigidBodies, boneToRigidBodyMap, theConstraints, bi, theRigidBody, assertBuf, ostr, theConstraint
@@ -146,7 +146,7 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
                 else
                 {
                     hkOstream message(static_cast<void*>(buffer), 512);
-                    message.ProcessAndReturnValue_00cc01c0("Some RBS have duplicated names : ").ProcessAndReturnValue_00cc01c0((const char*)name);
+                    message.Append("Some RBS have duplicated names : ").Append((const char*)name);
                     hkError::s_instance->message(1, 0xabba98aa, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x26b);
                 }
             }
@@ -174,10 +174,10 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
                 else
                 {
                     hkOstream message(static_cast<void*>(buffer), 512);
-                    message.ProcessAndReturnValue_00cc01c0("Found more than one constraint between rigid bodies ")
-                        .ProcessAndReturnValue_00cc01c0((const char*)(a->name.text()))
-                        .ProcessAndReturnValue_00cc01c0(" and ")
-                        .ProcessAndReturnValue_00cc01c0((const char*)(b->name.text()));
+                    message.Append("Found more than one constraint between rigid bodies ")
+                        .Append((const char*)(a->name.text()))
+                        .Append(" and ")
+                        .Append((const char*)(b->name.text()));
                     hkError::s_instance->message(1, 0xabba82ff, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x291);
                 }
             }
@@ -185,7 +185,7 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
         if (!constraint)
         {
             hkOstream message(static_cast<void*>(buffer), 512);
-            message.ProcessAndReturnValue_00cc01c0("Couldn't find constraint for bone : ").WriteName(*reinterpret_cast<const hkStringPtr*>(&bone));
+            message.Append("Couldn't find constraint for bone : ").WriteName(*reinterpret_cast<const hkStringPtr*>(&bone));
             hkError::s_instance->message(1, 0xabba9f9f, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x298);
             return 0;
         }
@@ -195,7 +195,7 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
     {
         {
             hkOstream message(static_cast<void*>(buffer), 512);
-            message.ProcessAndReturnValue_00cc01c0("Some bones have no name - can't create rag doll");
+            message.Append("Some bones have no name - can't create rag doll");
             hkError::s_instance->message(1, 0xabbae6a2, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x2a3);
         }
         return 0;
@@ -203,14 +203,14 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
     if (!matchedBodies.m_iElementCount)
     {
         hkOstream message(static_cast<void*>(buffer), 512);
-        message.ProcessAndReturnValue_00cc01c0("Skeleton has no associated rigid bodies - can't create rag doll");
+        message.Append("Skeleton has no associated rigid bodies - can't create rag doll");
         hkError::s_instance->message(1, 0xabbae6e4, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x2aa);
         return 0;
     }
     {
         Ragdoll* result = (Ragdoll*)reinterpret_cast<hkMemoryAllocator*>(::router()->m_heap)->blockAlloc(0x30);
         result->allocationSize = 0x30;
-        result = result->FUN_00ce2510(&matchedBodies, &matchedConstraints, skeleton, &boneToBody);
+        result = result->hkaRagdollInstance_View(&matchedBodies, &matchedConstraints, skeleton, &boneToBody);
         return result;
     }
 

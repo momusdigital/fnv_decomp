@@ -18,19 +18,19 @@ class H_A100
     void* GetSizeMasked();
 };
 
-class FUN_0043c3b0_This
+class Offset_Class
 {
   public:
-    int FUN_0043c3b0();
+    int Offset();
 };
 
-class FUN_0043e480_shell
+class SetAlreadyInKFMap_Class
 {
   public:
     void QueuedKF_SetAlreadyInKFMap(bool);
 };
 
-class FUN_0043c3d0_shell
+class GetLoadDegraded_Class
 {
   public:
     bool QueuedTexture_GetLoadDegraded();
@@ -90,7 +90,7 @@ class MyFileEntry
     virtual const char* vfn_18();
 };
 
-extern int DAT_011a9598;
+extern int g_kTexturePrefs;
 void GetNodePointer(NiNode*, NiPointer<NiNode>&);
 bool fnv_NiStreamGetTexture(const char*, NiPointer<NiNode>&);
 int NiTexture_GetLoadMethod();
@@ -120,13 +120,13 @@ class CQueuedTexture
 
     void* GetArchiveFileEntry();
     const char* GetFilePath();
-    MyFileEntry* FUN_00c3cff0(int, int);
+    MyFileEntry* QueuedFileEntry_GetFile(int, int);
 
     void QueuedTexture_Run();
 };
 
 // @fnv 0x0043c150
-// src: XBOX_PDB 0x0043c150
+// src: XBOX_RETAIL_PDB 0x0043c150
 // pdb: QueuedTexture::Run | ModelLoader.obj | retail, upstream name already matches, high
 // pdb locals: pfile, tempMemContext, pfileName, iloadMethod, ilength
 void CQueuedTexture::QueuedTexture_Run()
@@ -145,39 +145,39 @@ void CQueuedTexture::QueuedTexture_Run()
 
     if (this->unk30)
     {
-        ((FUN_0043e480_shell*)(void*)this)->QueuedKF_SetAlreadyInKFMap(true);
+        ((SetAlreadyInKFMap_Class*)(void*)this)->QueuedKF_SetAlreadyInKFMap(true);
         if (((TextureNode*)(void*)(NiNode*)this->unk30)->NiTexture_GetTextureQualityLevel() == 3 &&
-            !((FUN_0043c3d0_shell*)(void*)this)->QueuedTexture_GetLoadDegraded())
+            !((GetLoadDegraded_Class*)(void*)this)->QueuedTexture_GetLoadDegraded())
         {
             ((TextureNode*)(void*)(NiNode*)this->unk30)->vfn_8c();
         }
         return;
     }
 
-    MyFileEntry* fileEntry = this->FUN_00c3cff0(1, 2);
+    MyFileEntry* fileEntry = this->QueuedFileEntry_GetFile(1, 2);
     if (fileEntry)
     {
         int tlsVal;
         const char* path = fileEntry->vfn_18();
         tlsVal = NiTexture_GetLoadMethod();
-        if (((FUN_0043c3d0_shell*)(void*)this)->QueuedTexture_GetLoadDegraded())
+        if (((GetLoadDegraded_Class*)(void*)this)->QueuedTexture_GetLoadDegraded())
         {
             NiTexture_SetLoadMethod(1);
         }
         if (strstr(path, "_e.dd"))
         {
-            this->unk30 = NiSourceCubeMap_Create(NiFixedString(path), fileEntry, NiXenonRenderer_GetRenderer(), &DAT_011a9598);
+            this->unk30 = NiSourceCubeMap_Create(NiFixedString(path), fileEntry, NiXenonRenderer_GetRenderer(), &g_kTexturePrefs);
         }
         else
         {
-            this->unk30 = NiSourceTexture_CreateTexture(fileEntry, path, &DAT_011a9598, 1);
+            this->unk30 = NiSourceTexture_CreateTexture(fileEntry, path, &g_kTexturePrefs, 1);
         }
         NiTexture_SetLoadMethod(tlsVal);
     }
     else if (this->GetArchiveFileEntry())
     {
         FNV_Warning("MODELS: Could not get file for texture with file entry offset %i and size %i.",
-                    ((FUN_0043c3b0_This*)(void*)this->GetArchiveFileEntry())->FUN_0043c3b0(),
+                    ((Offset_Class*)(void*)this->GetArchiveFileEntry())->Offset(),
                     ((H_A100*)(void*)this->GetArchiveFileEntry())->GetSizeMasked());
     }
     else if (this->GetFilePath())

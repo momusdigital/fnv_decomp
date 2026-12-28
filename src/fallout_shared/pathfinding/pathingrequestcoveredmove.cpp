@@ -4,76 +4,78 @@
 // src/fallout_shared/pathfinding/pathingrequestcoveredmove.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/pathingrequestcoveredmove.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_006e4f90_shell
+struct PathingRequestCoveredMove_GetUnreachableCoverLocations_Class
 {
     void* PathingRequestCoveredMove_GetUnreachableCoverLocations();
 };
 
 // @fnv 0x006e4f90
 // src: XBOX_PDB 0x006e4f90
-void* FUN_006e4f90_shell::PathingRequestCoveredMove_GetUnreachableCoverLocations()
+void* PathingRequestCoveredMove_GetUnreachableCoverLocations_Class::PathingRequestCoveredMove_GetUnreachableCoverLocations()
 {
     return reinterpret_cast<char*>(this) + 0xE4;
 }
 
-struct FUN_006e4fb0_shell
+struct GetOffsetF4_Class
 {
     void* GetOffsetF4();
 };
 
 // @fnv 0x006e4fb0
-void* FUN_006e4fb0_shell::GetOffsetF4()
+void* GetOffsetF4_Class::GetOffsetF4()
 {
     return reinterpret_cast<char*>(this) + 0xF4;
 }
 
-struct FUN_006e4d00_shell
+struct CombatCoverSearchInfo
 {
     void CallMemberFunction();
 };
 
-struct FUN_006dae90_shell
+struct BSSimpleArray_PathingCoverLocation_1024_Class
 {
-    void* UpdateState_006dae90();
+    void* BSSimpleArray_PathingCoverLocation_1024_Destruct();
 };
 
 // @fnv 0x006e4d00
+// src: XBOX_DEBUG_PDB 0x006e4d00
 // pdb: CombatCoverSearchInfo::~CombatCoverSearchInfo | PathingRequestCoveredMove.obj | debug, object-file gap fill, medium
-void FUN_006e4d00_shell::CallMemberFunction()
+void CombatCoverSearchInfo::CallMemberFunction()
 {
-    ((FUN_006dae90_shell*)((char*)this + 0x20))->UpdateState_006dae90();
+    ((BSSimpleArray_PathingCoverLocation_1024_Class*)((char*)this + 0x20))->BSSimpleArray_PathingCoverLocation_1024_Destruct();
 }
 
-struct FUN_006e4ef0_shell
+struct PathingRequestCoveredMove_SetAttackerHeight_Class
 {
     void PathingRequestCoveredMove_SetAttackerHeight(float value);
 };
 
 // @fnv 0x006e4ef0
 // src: XBOX_PDB 0x006e4ef0
-void FUN_006e4ef0_shell::PathingRequestCoveredMove_SetAttackerHeight(float value)
+void PathingRequestCoveredMove_SetAttackerHeight_Class::PathingRequestCoveredMove_SetAttackerHeight(float value)
 {
     *(float*)((char*)this + 0xb8) = value;
 }
 
-struct FUN_006e4bf0_shell
+struct PathingRequestCoveredMove_Class_006e4bf0
 {
-    void FUN_006e4bf0();
+    void PathingRequestCoveredMove_Class();
 };
 
 void __cdecl _delete(void* p, unsigned int size);
 
-struct FUN_006e4bb0_shell
+struct NiRefObject
 {
-    void* FUN_006e4bb0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_006e4bf0 on this, frees this with size 0x10c when flags has bit 0 set, and returns this.
+// Calls PathingRequestCoveredMove_Class on this, frees this with size 0x10c when flags has bit 0 set, and returns this.
 // @fnv 0x006e4bb0
+// src: EXE 0x006e4bb0
 // pdb: PathingRequestCoveredMove::`scalar deleting destructor' | PathingRequestCoveredMove.obj | retail, vtable slot, high
-void* FUN_006e4bb0_shell::FUN_006e4bb0(unsigned int flags)
+void* NiRefObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    reinterpret_cast<FUN_006e4bf0_shell*>(this)->FUN_006e4bf0();
+    reinterpret_cast<PathingRequestCoveredMove_Class_006e4bf0*>(this)->PathingRequestCoveredMove_Class();
     if (flags & 1)
         _delete(this, 0x10c);
     return this;
@@ -84,30 +86,31 @@ void __cdecl Deallocate(void* p)
     operator delete(p);
 }
 
-struct FUN_006e4cd0_shell
+struct DeleteCombatCoverSearchInfo_Class
 {
-    void* FUN_006e4cd0(unsigned int flags);
+    void* DeleteCombatCoverSearchInfo(unsigned int flags);
 };
 
 // Calls CallMemberFunction on this, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x006e4cd0
+// src: GUESS 0x006e4cd0 (confidence: medium)
 // pdb: CombatCoverSearchInfo::`scalar deleting destructor' | PathingRequestCoveredMove.obj | debug, call graph, medium
-void* FUN_006e4cd0_shell::FUN_006e4cd0(unsigned int flags)
+void* DeleteCombatCoverSearchInfo_Class::DeleteCombatCoverSearchInfo(unsigned int flags)
 {
-    ((FUN_006e4d00_shell*)this)->CallMemberFunction();
+    ((CombatCoverSearchInfo*)this)->CallMemberFunction();
     if (flags & 1)
         Deallocate(this);
     return this;
 }
 
-struct FUN_006e4f50_shell
+struct ClearVectorD4AndFlagE0_Class
 {
     void ClearVectorD4AndFlagE0();
 };
 // Sets the NiPoint3 at offset 0xd4 to NiPoint3::ZERO and clears the byte at offset 0xe0.
 // @fnv 0x006e4f50
 // src: GUESS 0x006e4f50 (confidence: medium)
-void FUN_006e4f50_shell::ClearVectorD4AndFlagE0()
+void ClearVectorD4AndFlagE0_Class::ClearVectorD4AndFlagE0()
 {
     *(NiPoint3*)((char*)this + 0xd4) = NiPoint3::ZERO;
     *(char*)((char*)this + 0xe0) = 0;
@@ -208,31 +211,32 @@ struct MemberD
     ~MemberD();
 };
 
-struct BaseObject_d006e2620 : BaseObject
+struct PathingRequest_BaseObject_d : BaseObject
 {
-    BaseObject_d006e2620(Owner* aRequest) : BaseObject(aRequest)
+    PathingRequest_BaseObject_d(Owner* aRequest) : BaseObject(aRequest)
     {}
-    ~BaseObject_d006e2620();
+    ~PathingRequest_BaseObject_d();
 };
-struct FUN_006e4d20 : BaseObject_d006e2620
+struct PathingRequestCoveredMove : PathingRequest_BaseObject_d
 {
     MemberA m_kA;
     MemberB m_kB;
     MemberC m_kC;
     MemberD m_kCubicCoefficient;
-    FUN_006e4d20(Owner* aRequest);
+    PathingRequestCoveredMove(Owner* aRequest);
 };
 
 struct Owner
 {
-    void CopyTo(FUN_006e4d20* apDest);
+    void CopyTo(PathingRequestCoveredMove* apDest);
 };
 
 // Constructs the object with its owner and registers it by calling the owner's CopyTo.
-// Constructs a cubic coefficient object by delegating to BaseObject_d006e2620 and then copying data from apOwner via CopyTo.
+// Constructs a cubic coefficient object by delegating to PathingRequest_BaseObject_d and then copying data from apOwner via CopyTo.
 // @fnv 0x006e4d20
+// src: XBOX_RETAIL_PDB 0x006e4d20
 // pdb: PathingRequestCoveredMove::PathingRequestCoveredMove | PathingRequestCoveredMove.obj | retail, call graph (shared callers), high
-FUN_006e4d20::FUN_006e4d20(Owner* aRequest) : BaseObject_d006e2620(aRequest)
+PathingRequestCoveredMove::PathingRequestCoveredMove(Owner* aRequest) : PathingRequest_BaseObject_d(aRequest)
 {
     aRequest->CopyTo(this);
 }
@@ -334,10 +338,10 @@ class E4BF0Base
     int unkE0;
 };
 
-class FUN_006e4bf0 : public E4BF0Base
+class PathingRequestCoveredMove_Class : public E4BF0Base
 {
   public:
-    virtual ~FUN_006e4bf0();
+    virtual ~PathingRequestCoveredMove_Class();
 
     E4BF0MemberA m_kMemberA;
     E4BF0MemberB m_kMemberB;
@@ -347,14 +351,15 @@ class FUN_006e4bf0 : public E4BF0Base
 
 // Destructor that deletes the two owned objects m_pkOwnedA and m_pkOwnedB.
 // @fnv 0x006e4bf0
+// src: XBOX_RETAIL_PDB 0x006e4bf0
 // pdb: PathingRequestCoveredMove::~PathingRequestCoveredMove | PathingRequestCoveredMove.obj | retail, call graph (shared callers), high
-FUN_006e4bf0::~FUN_006e4bf0()
+PathingRequestCoveredMove_Class::~PathingRequestCoveredMove_Class()
 {
     delete m_pkOwnedA;
     delete m_pkOwnedB;
 }
 
-struct FUN_006e4dd0_cls
+struct PathingRequestCoveredMove_View
 {
     int unk00;
     int unk04;
@@ -425,84 +430,85 @@ struct FUN_006e4dd0_cls
     void CopyTo(void* apDest);
 };
 
-struct FUN_006e2750_cls
+struct PathingRequest
 {
-    void FUN_006e2750(void* apDest);
+    void CopyTo(void* apDest);
 };
-struct FUN_00507610_cls
+struct PathingRequestClosePoint_SetMinDistance_Class
 {
     void PathingRequestClosePoint_SetMinDistance(float v);
 };
-struct FUN_006e5ee0_cls
+struct SetFadeAmount_Class
 {
-    void SetMaxDistance_006e5ee0(float v);
+    void SetFadeAmount(float v);
 };
-struct FUN_006e4320_cls
+struct PathingRequestCoveredMove_SetAttackerSneakHeight_Class
 {
     void PathingRequestCoveredMove_SetAttackerSneakHeight(float v);
 };
-struct FUN_005076c0_cls
+struct PathingRequestCoveredMove_SetAttackerHealth_Class
 {
     void PathingRequestCoveredMove_SetAttackerHealth(float v);
 };
-struct FUN_00705b10_cls
+struct SetGamepadState_Class
 {
-    void FUN_00705b10(int v);
+    void SetGamepadState(int v);
 };
-struct FUN_006d30b0_cls
+struct PathingRequestCoveredMove_SetCoverLocation_Class
 {
     void PathingRequestCoveredMove_SetCoverLocation(void* p);
 };
-struct FUN_006e4f10_cls
+struct PathingRequestCoveredMove_SetTargetLocation_Class
 {
     void PathingRequestCoveredMove_SetTargetLocation(void* p);
 };
-struct FUN_00613fb0_cls
+struct SetIsPlayerCharacter_Class
 {
-    void FUN_00613fb0(unsigned int v);
+    void SetIsPlayerCharacter(unsigned int v);
 };
-struct FUN_006e5330_cls
+struct CopyUnreachableCoverLocations_Class
 {
-    void FUN_006e5330(void* p);
+    void CopyUnreachableCoverLocations(void* p);
 };
-struct FUN_0069cfe0_cls
+struct BSSimpleArray_NiPoint3_1024
 {
     void CopyElementsTo(void* aDestArray);
 };
 
 // Copies this object's float, int and byte members and the unkC8/unkD4/unkE4/unkF4 sub-objects into pTarget via its setter methods.
 // @fnv 0x006e4dd0
+// src: XBOX_RETAIL_PDB 0x006e4dd0
 // pdb: PathingRequestCoveredMove::CopyTo | PathingRequestCoveredMove.obj | retail, vtable slot, high
 // pdb params: apDest
 // pdb locals: pdest
-void FUN_006e4dd0_cls::CopyTo(void* apDest)
+void PathingRequestCoveredMove_View::CopyTo(void* apDest)
 {
     void* pTarget = apDest;
-    ((FUN_006e2750_cls*)this)->FUN_006e2750(pTarget);
+    ((PathingRequest*)this)->CopyTo(pTarget);
 
-    ((FUN_00507610_cls*)pTarget)->PathingRequestClosePoint_SetMinDistance(m_b0);
-    ((FUN_006e5ee0_cls*)pTarget)->SetMaxDistance_006e5ee0(m_b4);
-    ((FUN_006e4ef0_shell*)pTarget)->PathingRequestCoveredMove_SetAttackerHeight(m_b8);
-    ((FUN_006e4320_cls*)pTarget)->PathingRequestCoveredMove_SetAttackerSneakHeight(m_bc);
-    ((FUN_005076c0_cls*)pTarget)->PathingRequestCoveredMove_SetAttackerHealth(m_c0);
-    ((FUN_00705b10_cls*)pTarget)->FUN_00705b10(m_c4);
-    ((FUN_006d30b0_cls*)pTarget)->PathingRequestCoveredMove_SetCoverLocation(&unkC8);
+    ((PathingRequestClosePoint_SetMinDistance_Class*)pTarget)->PathingRequestClosePoint_SetMinDistance(m_b0);
+    ((SetFadeAmount_Class*)pTarget)->SetFadeAmount(m_b4);
+    ((PathingRequestCoveredMove_SetAttackerHeight_Class*)pTarget)->PathingRequestCoveredMove_SetAttackerHeight(m_b8);
+    ((PathingRequestCoveredMove_SetAttackerSneakHeight_Class*)pTarget)->PathingRequestCoveredMove_SetAttackerSneakHeight(m_bc);
+    ((PathingRequestCoveredMove_SetAttackerHealth_Class*)pTarget)->PathingRequestCoveredMove_SetAttackerHealth(m_c0);
+    ((SetGamepadState_Class*)pTarget)->SetGamepadState(m_c4);
+    ((PathingRequestCoveredMove_SetCoverLocation_Class*)pTarget)->PathingRequestCoveredMove_SetCoverLocation(&unkC8);
 
     if (m_e0)
     {
-        ((FUN_006e4f10_cls*)pTarget)->PathingRequestCoveredMove_SetTargetLocation(&unkD4);
+        ((PathingRequestCoveredMove_SetTargetLocation_Class*)pTarget)->PathingRequestCoveredMove_SetTargetLocation(&unkD4);
     }
     else
     {
-        ((FUN_006e4f50_shell*)pTarget)->ClearVectorD4AndFlagE0();
+        ((ClearVectorD4AndFlagE0_Class*)pTarget)->ClearVectorD4AndFlagE0();
     }
 
-    ((FUN_00613fb0_cls*)pTarget)->FUN_00613fb0(m_e1);
-    ((FUN_006e5330_cls*)&unkE4)->FUN_006e5330(((FUN_006e4f90_shell*)pTarget)->PathingRequestCoveredMove_GetUnreachableCoverLocations());
-    ((FUN_0069cfe0_cls*)&unkF4)->CopyElementsTo(((FUN_006e4fb0_shell*)pTarget)->GetOffsetF4());
+    ((SetIsPlayerCharacter_Class*)pTarget)->SetIsPlayerCharacter(m_e1);
+    ((CopyUnreachableCoverLocations_Class*)&unkE4)->CopyUnreachableCoverLocations(((PathingRequestCoveredMove_GetUnreachableCoverLocations_Class*)pTarget)->PathingRequestCoveredMove_GetUnreachableCoverLocations());
+    ((BSSimpleArray_NiPoint3_1024*)&unkF4)->CopyElementsTo(((GetOffsetF4_Class*)pTarget)->GetOffsetF4());
 }
 
-struct FUN_006e4f10_class
+struct PathingRequestCoveredMove_SetTargetLocation_Class_006e4f10
 {
     char pad[0xd4];
     NiPoint3 m_afExtents;
@@ -514,7 +520,7 @@ struct FUN_006e4f10_class
 // Stores pt into the NiPoint3 member and sets m_flag to true.
 // @fnv 0x006e4f10
 // src: XBOX_PDB 0x006e4f10
-void __thiscall FUN_006e4f10_class::PathingRequestCoveredMove_SetTargetLocation(const NiPoint3& aPoint)
+void __thiscall PathingRequestCoveredMove_SetTargetLocation_Class_006e4f10::PathingRequestCoveredMove_SetTargetLocation(const NiPoint3& aPoint)
 {
     m_afExtents = aPoint;
     m_flag = true;
@@ -523,30 +529,31 @@ void __thiscall FUN_006e4f10_class::PathingRequestCoveredMove_SetTargetLocation(
 struct FNVInputStream
 {
     void LoadData(void* destination, unsigned int bytes);
-    unsigned int FUN_00864a60();
+    unsigned int LoadVariableSizedValue();
 };
 struct FNVElements4
 {
-    void FUN_006f2290(unsigned int count, unsigned int flag);
+    void SetSize(unsigned int count, unsigned int flag);
     void* BSSimpleArray_NiAVObject_1024_GetAt(unsigned int index);
 };
 struct FNVElements12
 {
-    void FUN_0069cea0(unsigned int count, unsigned int flag);
+    void SetSize(unsigned int count, unsigned int flag);
     void* BSSimpleArray_NiPoint3_1024_GetAt(unsigned int index);
 };
-struct FUN_006e51a0_shell
+struct LoadGame_Class
 {
-    void FUN_006e34f0(FNVInputStream* apLoadGameBuffer);
+    void LoadGame(FNVInputStream* apLoadGameBuffer);
     void LoadFromStream(FNVInputStream* apLoadGameBuffer);
 };
 // @fnv 0x006e51a0
+// src: XBOX_RETAIL_PDB 0x006e51a0
 // pdb: PathingRequestCoveredMove::LoadGame | PathingRequestCoveredMove.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 // pdb locals: isaveGameCount, i, icoverKey, targetLoc
-void FUN_006e51a0_shell::LoadFromStream(FNVInputStream* apLoadGameBuffer)
+void LoadGame_Class::LoadFromStream(FNVInputStream* apLoadGameBuffer)
 {
-    FUN_006e34f0(apLoadGameBuffer);
+    LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadData(reinterpret_cast<char*>(this) + 0xb0, 4);
     apLoadGameBuffer->LoadData(reinterpret_cast<char*>(this) + 0xb4, 4);
     apLoadGameBuffer->LoadData(reinterpret_cast<char*>(this) + 0xb8, 4);
@@ -557,16 +564,16 @@ void FUN_006e51a0_shell::LoadFromStream(FNVInputStream* apLoadGameBuffer)
     apLoadGameBuffer->LoadData(reinterpret_cast<char*>(this) + 0xd4, 12);
     apLoadGameBuffer->LoadData(reinterpret_cast<char*>(this) + 0xe0, 1);
 
-    unsigned int count4 = apLoadGameBuffer->FUN_00864a60();
-    reinterpret_cast<FNVElements4*>(reinterpret_cast<char*>(this) + 0xe4)->FUN_006f2290(count4, 1);
+    unsigned int count4 = apLoadGameBuffer->LoadVariableSizedValue();
+    reinterpret_cast<FNVElements4*>(reinterpret_cast<char*>(this) + 0xe4)->SetSize(count4, 1);
     for (unsigned int i = 0; i < count4; ++i)
     {
         void* item = reinterpret_cast<FNVElements4*>(reinterpret_cast<char*>(this) + 0xe4)->BSSimpleArray_NiAVObject_1024_GetAt(i);
         apLoadGameBuffer->LoadData(item, 4);
     }
     {
-        unsigned int count12 = apLoadGameBuffer->FUN_00864a60();
-        reinterpret_cast<FNVElements12*>(reinterpret_cast<char*>(this) + 0xf4)->FUN_0069cea0(count12, 1);
+        unsigned int count12 = apLoadGameBuffer->LoadVariableSizedValue();
+        reinterpret_cast<FNVElements12*>(reinterpret_cast<char*>(this) + 0xf4)->SetSize(count12, 1);
         for (unsigned int uiIndex12 = 0; uiIndex12 < count12; ++uiIndex12)
         {
             void* item =
@@ -576,8 +583,8 @@ void FUN_006e51a0_shell::LoadFromStream(FNVInputStream* apLoadGameBuffer)
     }
 }
 
-extern char DAT_0106d32c;
-extern float DAT_0101e704;
+extern char PathingRequestHide_vtable;
+extern float kFloat_128_0101e704;
 
 struct BaseEmpty
 {
@@ -638,7 +645,7 @@ struct SubB0
     int unk24;
 };
 
-struct FUN_006e5510_cls : public BaseEmpty
+struct PathingRequestHide : public BaseEmpty
 {
     int unk04;
     int unk08;
@@ -655,39 +662,40 @@ struct FUN_006e5510_cls : public BaseEmpty
     SubA34 m_a34;
     SubB0 m_b0;
     float m_fd8;
-    FUN_006e5510_cls();
+    PathingRequestHide();
 };
 
-// Sets m_fd8 to DAT_0101e704 and calls m_a34.Init().
+// Sets m_fd8 to kFloat_128_0101e704 and calls m_a34.Init().
 // @fnv 0x006e5510
+// src: XBOX_DEBUG_PDB 0x006e5510
 // pdb: PathingRequestHide::PathingRequestHide | PathingRequestHide.obj | debug, call graph, medium
-FUN_006e5510_cls::FUN_006e5510_cls()
+PathingRequestHide::PathingRequestHide()
 {
-    m_fd8 = DAT_0101e704;
+    m_fd8 = kFloat_128_0101e704;
     m_a34.Init();
 }
 
 struct SaveBuffer6e4
 {
-    void FUN_00865e50(void* pvData, unsigned int uiSize, int iFlags);
+    void SaveData_00865e50(void* pvData, unsigned int uiSize, int iFlags);
     void SaveVariableSizedValue(unsigned int ItemUpdateArray);
 };
 struct Elements4Ex : FNVElements4
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     int m_kNextStreamField[4];
 };
 struct Elements12Ex : FNVElements12
 {
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     int m_kNextStreamField[4];
 };
-struct Base6e3230
+struct PathingRequest_Base
 {
     void PathingRequest_SaveGame(void* apSaveGameBuffer);
 };
 
-struct Saver6e4 : Base6e3230
+struct Saver6e4 : PathingRequest_Base
 {
     char m_acPad[0xb0];
     int m_iB0;
@@ -707,37 +715,38 @@ struct Saver6e4 : Base6e3230
 
 // Serializes the base object, six ints, two NiPoint3s, a bool, and two element lists (counts plus 4- and 12-byte items) into pkBuffer.
 // @fnv 0x006e4fd0
+// src: XBOX_RETAIL_PDB 0x006e4fd0
 // pdb: PathingRequestCoveredMove::SaveGame | PathingRequestCoveredMove.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
 // pdb locals: isaveGameCount, i, icoverKey, targetLoc
 void Saver6e4::SaveToBuffer(SaveBuffer6e4* apSaveGameBuffer)
 {
     PathingRequest_SaveGame(apSaveGameBuffer);
-    apSaveGameBuffer->FUN_00865e50(&m_iB0, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&m_iB4, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&m_iB8, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&m_iBC, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&m_iC0, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&m_iC4, 4, 0);
-    apSaveGameBuffer->FUN_00865e50(&m_kC8, 0xc, 0);
-    apSaveGameBuffer->FUN_00865e50(&m_kD4, 0xc, 0);
-    apSaveGameBuffer->FUN_00865e50(&m_bE0, 1, 0);
+    apSaveGameBuffer->SaveData_00865e50(&m_iB0, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&m_iB4, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&m_iB8, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&m_iBC, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&m_iC0, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&m_iC4, 4, 0);
+    apSaveGameBuffer->SaveData_00865e50(&m_kC8, 0xc, 0);
+    apSaveGameBuffer->SaveData_00865e50(&m_kD4, 0xc, 0);
+    apSaveGameBuffer->SaveData_00865e50(&m_bE0, 1, 0);
     {
-        unsigned int ItemUpdateArray = &m_kList4 ? m_kList4.FUN_0044ddc0() : 0;
+        unsigned int ItemUpdateArray = &m_kList4 ? m_kList4.GetFlags_0044ddc0_2() : 0;
         apSaveGameBuffer->SaveVariableSizedValue(ItemUpdateArray);
         for (unsigned int i = 0; i < ItemUpdateArray; i++)
         {
             void* pItem = m_kList4.BSSimpleArray_NiAVObject_1024_GetAt(i);
-            apSaveGameBuffer->FUN_00865e50(pItem, 4, 0);
+            apSaveGameBuffer->SaveData_00865e50(pItem, 4, 0);
         }
     }
     {
-        unsigned int ItemUpdateArray = &m_kList12 ? m_kList12.FUN_0044ddc0() : 0;
+        unsigned int ItemUpdateArray = &m_kList12 ? m_kList12.GetFlags_0044ddc0_2() : 0;
         apSaveGameBuffer->SaveVariableSizedValue(ItemUpdateArray);
         for (unsigned int i = 0; i < ItemUpdateArray; i++)
         {
             void* pItem = m_kList12.BSSimpleArray_NiPoint3_1024_GetAt(i);
-            apSaveGameBuffer->FUN_00865e50(pItem, 0xc, 0);
+            apSaveGameBuffer->SaveData_00865e50(pItem, 0xc, 0);
         }
     }
 }

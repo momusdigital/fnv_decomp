@@ -73,6 +73,7 @@ struct hkpConstraintCollisionFilter : hkpPairCollisionFilter, Secondary
 };
 // Constructs the constraint filter from p and sets the filter type.
 // @fnv 0x00d87c50
+// src: XBOX_RETAIL_PDB 0x00d87c50
 // pdb: hkpConstraintCollisionFilter::hkpConstraintCollisionFilter | hkpConstraintCollisionFilter.obj | retail, upstream name already matches, high
 // pdb params: childFilter
 hkpConstraintCollisionFilter::hkpConstraintCollisionFilter(void* childFilter) : hkpPairCollisionFilter(childFilter)
@@ -91,13 +92,13 @@ __forceinline void hkpWorld::unlockAndAttemptToExecutePendingOperations()
     if (m_criticalOperationsLockCount == 0 && !m_blockExecutingPendingOperations.m_cBooleanValue)
     {
         if (m_pendingOperationsCount)
-            FUN_00c91120();
+            ExecutePendingOperations_Class();
         if (m_pendingOperationQueueCount == 1 && m_pendingBodyOperationsCount)
-            UpdateFields_00c91140();
+            ExecutePendingOperationQueues_00c91140();
     }
 }
 
-struct S_00d87e30_Typed
+struct hkpConstraintCollisionFilter_Typed
 {
     virtual void v00();
     virtual void v04();
@@ -109,12 +110,12 @@ struct S_00d87e30_Typed
     virtual void v1C();
     virtual int getType();
 };
-struct S_00d87e30_Event
+struct constraintRemovedCallback_Event
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00d87e30_Typed* m_typed;
+    hkpConstraintCollisionFilter_Typed* m_typed;
     int unk10;
     hkpEntity* m_pEntityA;
     hkpEntity* m_pEntityB;
@@ -125,7 +126,7 @@ struct CollidableFilterView : hkpCollisionFilter
     using hkpCollidableCollidableFilter::IsCollisionEnabled;
 };
 
-struct S_00d87e30_Base
+struct hkpConstraintCollisionFilter_Base
 {
     virtual void v00();
     int unk04;
@@ -144,20 +145,21 @@ struct S_00d87e30_Base
     int unk38;
     hkpCollisionFilter* m_pCollisionFilter;
 };
-struct S_00d87e30_Listener
+struct hkpConstraintCollisionFilter_Listener
 {
-    virtual void ProcessCollisionEvent(S_00d87e30_Event* pEvent);
+    virtual void ProcessCollisionEvent(constraintRemovedCallback_Event* pEvent);
 };
-struct S_00d87e30 : S_00d87e30_Base, S_00d87e30_Listener
+struct hkpConstraintCollisionFilter_View : hkpConstraintCollisionFilter_Base, hkpConstraintCollisionFilter_Listener
 {
     int hkpPairCollisionFilter_enableCollisionsBetween(hkpEntity* entityA, hkpEntity* entityB);
-    virtual void ProcessCollisionEvent(S_00d87e30_Event* constraint);
+    virtual void ProcessCollisionEvent(constraintRemovedCallback_Event* constraint);
 };
 // Validates the event's two entities and collision filter, then locks the world, dispatches the collision pair, and unlocks it.
 // @fnv 0x00d87e30
+// src: XBOX_RETAIL_PDB 0x00d87e30
 // pdb: hkpConstraintCollisionFilter::constraintRemovedCallback | hkpConstraintCollisionFilter.obj | retail, vtable slot, high
 // pdb params: constraint
-void S_00d87e30::ProcessCollisionEvent(S_00d87e30_Event* constraint)
+void hkpConstraintCollisionFilter_View::ProcessCollisionEvent(constraintRemovedCallback_Event* constraint)
 {
     if (!constraint || constraint->m_typed->getType() == 11)
         return;
@@ -178,7 +180,7 @@ void S_00d87e30::ProcessCollisionEvent(S_00d87e30_Event* constraint)
     world->unlockAndAttemptToExecutePendingOperations();
 }
 
-// FUN_00d87d70 candidate
+// constraintAddedCallback candidate
 struct Provider
 {
     virtual void unk00();
@@ -213,7 +215,7 @@ class Cls40
 int __cdecl CallA(void* a, void* b);
 void __cdecl CallB(void* agent);
 
-class FUN_00d87d70_cls
+class constraintAddedCallback_Class
 {
   public:
     void hkpConstraintCollisionFilter_constraintAddedCallback(A* constraint);
@@ -221,10 +223,10 @@ class FUN_00d87d70_cls
 
 // Validates the two entities, calls CallA on their collidables, then runs CallB and processes pending world operations when the lock count drops to zero.
 // @fnv 0x00d87d70
-// src: HAVOK_LIB 0x00d87d70
+// src: XBOX_RETAIL_PDB 0x00d87d70
 // pdb: hkpConstraintCollisionFilter::constraintAddedCallback | hkpConstraintCollisionFilter.obj | retail, upstream name already matches, high
 // pdb params: constraint
-void FUN_00d87d70_cls::hkpConstraintCollisionFilter_constraintAddedCallback(A* constraint)
+void constraintAddedCallback_Class::hkpConstraintCollisionFilter_constraintAddedCallback(A* constraint)
 {
     if (constraint == 0)
     {
@@ -272,7 +274,7 @@ void FUN_00d87d70_cls::hkpConstraintCollisionFilter_constraintAddedCallback(A* c
     }
     if (d->m_pendingOperationsCount != 0)
     {
-        d->FUN_00c91120();
+        d->ExecutePendingOperations_Class();
     }
     if (d->m_pendingOperationQueueCount != 1)
     {
@@ -282,58 +284,58 @@ void FUN_00d87d70_cls::hkpConstraintCollisionFilter_constraintAddedCallback(A* c
     {
         return;
     }
-    d->UpdateFields_00c91140();
+    d->ExecutePendingOperationQueues_00c91140();
 }
 
-struct S_00d87f60_Arg
+struct hkpConstraintCollisionFilter_Arg
 {
     hkpWorld* unk00;
     int unk04;
 };
-struct S_00d87f60_Flag
+struct constraintRepairedCallback_Flag
 {
     char unk00;
-    S_00d87f60_Flag(char c)
+    constraintRepairedCallback_Flag(char c)
     {
         unk00 = c;
     }
-    S_00d87f60_Flag(const S_00d87f60_Flag& o)
+    constraintRepairedCallback_Flag(const constraintRepairedCallback_Flag& o)
     {
         unk00 = o.unk00;
     }
 };
-struct S_00d87f60_Data
+struct hkpConstraintCollisionFilter_Data
 {
     char unk00;
     void* unk04;
     int unk08;
     char unk0c;
 };
-struct S_00d87f60_Base
+struct constraintRepairedCallback_Base
 {
-    void hkpConstraintCollisionFilter__constraintBreakingCallbackImmediate(int, S_00d87f60_Flag);
+    void hkpConstraintCollisionFilter__constraintBreakingCallbackImmediate(int, constraintRepairedCallback_Flag);
 };
 // hkpWorld's pending-operation entry point is not declared in the shared header yet.
 struct PendingWorldOperationReceiver
 {
     void hkpWorld_queueOperation(void* operation);
 };
-struct S_00d87f60
+struct constraintRepairedCallback_Class
 {
     int unk00;
-    void hkpConstraintCollisionFilter_constraintRepairedCallback(S_00d87f60_Arg*);
+    void hkpConstraintCollisionFilter_constraintRepairedCallback(hkpConstraintCollisionFilter_Arg*);
 };
 // @fnv 0x00d87f60
-// src: HAVOK_LIB 0x00d87f60
+// src: XBOX_RETAIL_PDB 0x00d87f60
 // pdb: hkpConstraintCollisionFilter::constraintRepairedCallback | hkpConstraintCollisionFilter.obj | retail, upstream name already matches, high
 // pdb params: event
 // pdb locals: op
-void S_00d87f60::hkpConstraintCollisionFilter_constraintRepairedCallback(S_00d87f60_Arg* event)
+void constraintRepairedCallback_Class::hkpConstraintCollisionFilter_constraintRepairedCallback(hkpConstraintCollisionFilter_Arg* event)
 {
     hkpWorld* obj = event->unk00;
     if (obj->m_criticalOperationsLockCount != 0)
     {
-        S_00d87f60_Data d;
+        hkpConstraintCollisionFilter_Data d;
         d.unk00 = 0x23;
         d.unk04 = (char*)this - 0x40;
         d.unk08 = event->unk04;
@@ -342,7 +344,7 @@ void S_00d87f60::hkpConstraintCollisionFilter_constraintRepairedCallback(S_00d87
     }
     else
     {
-        ((S_00d87f60_Base*)((char*)this - 0x40))->hkpConstraintCollisionFilter__constraintBreakingCallbackImmediate(event->unk04, S_00d87f60_Flag(0));
+        ((constraintRepairedCallback_Base*)((char*)this - 0x40))->hkpConstraintCollisionFilter__constraintBreakingCallbackImmediate(event->unk04, constraintRepairedCallback_Flag(0));
     }
 }
 
@@ -436,7 +438,7 @@ struct WorldOpTask
 
 // Initializes m_30, then iterates both lists in a1 and calls m_40.v1 on every item of each Sub_b1297 found in each Elem_b1297.
 // @fnv 0x00d87ca0
-// src: HAVOK_LIB 0x00d87ca0
+// src: XBOX_RETAIL_PDB 0x00d87ca0
 // pdb: hkpConstraintCollisionFilter::updateFromWorld | hkpConstraintCollisionFilter.obj | retail, upstream name already matches, high
 // pdb params: world
 void WorldOpTask::hkpConstraintCollisionFilter_updateFromWorld(Arg_b1297* world)
@@ -464,7 +466,7 @@ void WorldOpTask::hkpConstraintCollisionFilter_updateFromWorld(Arg_b1297* world)
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x14).
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00d87fc0();
+    virtual void ScalarDeletingDestructor_00d87fc0();
     int unk04;
     int unk08;
     int unk0C;
@@ -473,15 +475,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00d87fc0();
+    virtual void ScalarDeletingDestructor_00d87fc0();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d87fc0
-// src: GUESS 0x00d87fc0 (confidence: low)
-    virtual void AdjustThisAndForward_00d87fc0();
+// src: EXE 0x00d87fc0
+    virtual void ScalarDeletingDestructor_00d87fc0();
 };
 
 Derived::Derived()
@@ -490,14 +492,14 @@ Derived::Derived()
 struct D87FD0Primary
 {
     virtual void vfunc00();
-    virtual void FUN_00d87fd0();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
 };
 
 struct D87FD0Secondary
 {
-    virtual void FUN_00d87fd0();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct D87FD0Object : D87FD0Primary, D87FD0Secondary
@@ -505,7 +507,8 @@ struct D87FD0Object : D87FD0Primary, D87FD0Secondary
     D87FD0Object();
 
 // @fnv 0x00d87fd0
-    virtual void FUN_00d87fd0();
+// src: EXE 0x00d87fd0
+    virtual void ScalarDeletingDestructor();
 };
 
 D87FD0Object::D87FD0Object()
@@ -514,7 +517,7 @@ D87FD0Object::D87FD0Object()
 struct D87FE0Primary
 {
     virtual void vfunc00();
-    virtual void AdjustThisAndForward_00d87fe0();
+    virtual void ScalarDeletingDestructor();
 
     int unk04;
     int unk08;
@@ -522,7 +525,7 @@ struct D87FE0Primary
 
 struct D87FE0Secondary
 {
-    virtual void AdjustThisAndForward_00d87fe0();
+    virtual void ScalarDeletingDestructor();
 };
 
 struct D87FE0Object : D87FE0Primary, D87FE0Secondary
@@ -530,18 +533,18 @@ struct D87FE0Object : D87FE0Primary, D87FE0Secondary
     D87FE0Object();
 
 // @fnv 0x00d87fe0
-// src: GUESS 0x00d87fe0 (confidence: low)
-    virtual void AdjustThisAndForward_00d87fe0();
+// src: EXE 0x00d87fe0
+    virtual void ScalarDeletingDestructor();
 };
 
 D87FE0Object::D87FE0Object()
 {}
 
-namespace fnv_00d87ff0 {
+namespace fnv_ScalarDeletingDestructor {
 // sub ecx,0x10; jmp target  ==  MSVC adjustor thunk for the second base of a multiple-inheritance class.
 struct PrimaryBase
 {
-    virtual void FUN_00d87ff0();
+    virtual void hkpRayShapeCollectionFilter_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
@@ -549,24 +552,25 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00d87ff0();
+    virtual void hkpRayShapeCollectionFilter_ScalarDeletingDestructor();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d87ff0
-    virtual void FUN_00d87ff0();
+// src: EXE 0x00d87ff0
+    virtual void hkpRayShapeCollectionFilter_ScalarDeletingDestructor();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_00d87ff0
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00d88030 {
+namespace fnv_DeleteConstraintFilterViaListenerBase {
 struct Base1
 {
-    virtual void FUN_00d88030();
+    virtual void DeleteConstraintFilterViaListenerBase();
     int unk04;
     int unk08;
     int unk0C;
@@ -585,19 +589,20 @@ struct Base1
 };
 struct Base2
 {
-    virtual void FUN_00d88030();
+    virtual void DeleteConstraintFilterViaListenerBase();
 };
 struct Derived : Base1, Base2
 {
     Derived();
 // @fnv 0x00d88030
-    virtual void FUN_00d88030();
+// src: GUESS 0x00d88030 (confidence: low)
+    virtual void DeleteConstraintFilterViaListenerBase();
 };
 Derived::Derived()
 {}
-}  // namespace fnv_00d88030
+}  // namespace fnv_DeleteConstraintFilterViaListenerBase
 
-struct Owner_d87f00;
+struct hkpConstraintCollisionFilter_Owner;
 
 // 0x00d87f00 reads an hkpWorld* and callback value; shared Pair instead has integer fields and reflection/serialization methods.
 struct ConstraintFilterWorldCallbackContext
@@ -606,7 +611,7 @@ struct ConstraintFilterWorldCallbackContext
     unsigned int m_iSecondInteger;
 };
 
-struct Event_d87f00
+struct hkpConstraintCollisionFilter_Event
 {
     unsigned char m_kind;
     unsigned char unk01;
@@ -619,11 +624,11 @@ struct Event_d87f00
     unsigned char unk0F;
 };
 
-struct Flag_d87f00
+struct hkpConstraintCollisionFilter_Flag
 {
-    Flag_d87f00(unsigned char v) : m_on(v)
+    hkpConstraintCollisionFilter_Flag(unsigned char v) : m_on(v)
     {}
-    Flag_d87f00(const Flag_d87f00& o) : m_on(o.m_on)
+    hkpConstraintCollisionFilter_Flag(const hkpConstraintCollisionFilter_Flag& o) : m_on(o.m_on)
     {}
     unsigned char m_on;
     unsigned char unk01;
@@ -631,12 +636,12 @@ struct Flag_d87f00
     unsigned char unk03;
 };
 
-struct Owner_d87f00
+struct hkpConstraintCollisionFilter_Owner
 {
-    void hkpConstraintCollisionFilter__constraintBreakingCallbackImmediate(unsigned int aValue, Flag_d87f00 aFlag);
+    void hkpConstraintCollisionFilter__constraintBreakingCallbackImmediate(unsigned int aValue, hkpConstraintCollisionFilter_Flag aFlag);
 };
 
-struct S_00d87f00
+struct constraintBreakingCallback_Class
 {
     int unk00;
     void hkpConstraintCollisionFilter_constraintBreakingCallback(ConstraintFilterWorldCallbackContext* event);
@@ -644,16 +649,16 @@ struct S_00d87f00
 
 // Dispatches a pair event to the head node when m_94 is set, otherwise forwards the second integer and a flag to the owner.
 // @fnv 0x00d87f00
-// src: HAVOK_LIB 0x00d87f00
+// src: XBOX_RETAIL_PDB 0x00d87f00
 // pdb: hkpConstraintCollisionFilter::constraintBreakingCallback | hkpConstraintCollisionFilter.obj | retail, upstream name already matches, high
 // pdb params: event
 // pdb locals: op
-void S_00d87f00::hkpConstraintCollisionFilter_constraintBreakingCallback(ConstraintFilterWorldCallbackContext* event)
+void constraintBreakingCallback_Class::hkpConstraintCollisionFilter_constraintBreakingCallback(ConstraintFilterWorldCallbackContext* event)
 {
     hkpWorld* obj = event->m_pHeadNode;
     if (obj->m_criticalOperationsLockCount != 0)
     {
-        Event_d87f00 ev;
+        hkpConstraintCollisionFilter_Event ev;
         ev.m_ptr = (char*)this - 0x40;
         ev.m_kind = 0x23;
         ev.m_val = event->m_iSecondInteger;
@@ -662,8 +667,8 @@ void S_00d87f00::hkpConstraintCollisionFilter_constraintBreakingCallback(Constra
     }
     else
     {
-        Flag_d87f00 f(1);
-        reinterpret_cast<Owner_d87f00*>((char*)this - 0x40)->hkpConstraintCollisionFilter__constraintBreakingCallbackImmediate(event->m_iSecondInteger, f);
+        hkpConstraintCollisionFilter_Flag f(1);
+        reinterpret_cast<hkpConstraintCollisionFilter_Owner*>((char*)this - 0x40)->hkpConstraintCollisionFilter__constraintBreakingCallbackImmediate(event->m_iSecondInteger, f);
     }
 }
 
@@ -672,15 +677,16 @@ struct ConstraintFilterDeleteReceiver
 {
     unsigned int unk00;
     unsigned short size4, unk06;
-    void FUN_00d87bf0();
-    ConstraintFilterDeleteReceiver* FUN_00d88000(unsigned int flags);
+    void DestroyCollisionFilterListener_Class();
+    ConstraintFilterDeleteReceiver* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00d87bf0, then if flags has bit 0 set, releases this object via the BSAudio allocator using size4 bytes, and returns this.
+// Calls DestroyCollisionFilterListener_Class, then if flags has bit 0 set, releases this object via the BSAudio allocator using size4 bytes, and returns this.
 // @fnv 0x00d88000
+// src: EXE 0x00d88000
 // pdb: hkpConstraintCollisionFilter::`scalar deleting destructor' | hkpConstraintCollisionFilter.obj | retail, vtable slot, high
-ConstraintFilterDeleteReceiver* ConstraintFilterDeleteReceiver::FUN_00d88000(unsigned int flags)
+ConstraintFilterDeleteReceiver* ConstraintFilterDeleteReceiver::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00d87bf0();
+    DestroyCollisionFilterListener_Class();
     if (flags & 1u)
     {
         BSAudio* audio = hkMemoryRouter_getInstance();

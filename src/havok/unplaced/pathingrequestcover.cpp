@@ -11,81 +11,81 @@
 // src/havok/unplaced/pathingrequestcover.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/pathingrequestcover.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_006e4320_Class
+struct PathingRequestCoveredMove_SetAttackerSneakHeight_Class
 {
     void PathingRequestCoveredMove_SetAttackerSneakHeight(float value);
 };
 
 // @fnv 0x006e4320
 // src: XBOX_PDB 0x006e4320
-void FUN_006e4320_Class::PathingRequestCoveredMove_SetAttackerSneakHeight(float value)
+void PathingRequestCoveredMove_SetAttackerSneakHeight_Class::PathingRequestCoveredMove_SetAttackerSneakHeight(float value)
 {
     *(float*)((char*)this + 0xbc) = value;
 }
 
-struct FUN_006e4340_Class
+struct PathingRequestLOS_SetIgnoreLocationRadius_Class
 {
     void PathingRequestLOS_SetIgnoreLocationRadius(float value);
 };
 
 // @fnv 0x006e4340
 // src: XBOX_PDB 0x006e4340
-void FUN_006e4340_Class::PathingRequestLOS_SetIgnoreLocationRadius(float value)
+void PathingRequestLOS_SetIgnoreLocationRadius_Class::PathingRequestLOS_SetIgnoreLocationRadius(float value)
 {
     *(float*)((char*)this + 0xc4) = value;
 }
 
-struct FUN_006e4360_class
+struct SetByteAtOffsetCD_Class
 {
     void SetByteAtOffsetCD(char v);
 };
 // @fnv 0x006e4360
-void FUN_006e4360_class::SetByteAtOffsetCD(char acValue)
+void SetByteAtOffsetCD_Class::SetByteAtOffsetCD(char acValue)
 {
     ((char*)this)[0xcd] = acValue;
 }
 
-struct FUN_006e4380_Class
+struct SetFlagCE_Class
 {
     void __thiscall SetFlagCE(bool value);
 };
 
 // @fnv 0x006e4380
-void __thiscall FUN_006e4380_Class::SetFlagCE(bool value)
+void __thiscall SetFlagCE_Class::SetFlagCE(bool value)
 {
     *(char*)((char*)this + 0xce) = (char)value;
 }
 
-struct FUN_006e43a0_class
+struct SetFlagB_Class
 {
     void _SetByteCF(int b);
 };
 
 // @fnv 0x006e43a0
 // src: COMMUNITY 0x006e43a0
-void FUN_006e43a0_class::_SetByteCF(int b)
+void SetFlagB_Class::_SetByteCF(int b)
 {
     *(char*)((char*)this + 0xcf) = (char)b;
 }
 
-struct FUN_006e43c0_class
+struct SetByteAtOffsetD0_Class
 {
     void __thiscall SetByteAtOffsetD0(char param);
 };
 
 // @fnv 0x006e43c0
-void __thiscall FUN_006e43c0_class::SetByteAtOffsetD0(char acValue)
+void __thiscall SetByteAtOffsetD0_Class::SetByteAtOffsetD0(char acValue)
 {
     *(char*)((char*)this + 0xd0) = acValue;
 }
 
-struct FUN_006e43e0_class
+struct SetFlag_Class
 {
     void SetFlag(bool value);
 };
 
 // @fnv 0x006e43e0
-void FUN_006e43e0_class::SetFlag(bool value)
+void SetFlag_Class::SetFlag(bool value)
 {
     ((char*)this)[0xd1] = value;
 }
@@ -115,7 +115,7 @@ unsigned char* PathingCoverLocation_ComputeKey(int aiBase, unsigned short ausInd
 
 // @fnv 0x006e4820
 // src: XBOX_PDB 0x006e4820
-bool PathingCoverLocation::IsLedgeCover_006e4820()
+bool PathingCoverLocation::IsOther()
 {
     return cCoverHeight == 2;
 }
@@ -136,6 +136,7 @@ void PathingCoverLocation::SetCoverData(unsigned short ausValue, unsigned short 
 
 // Copies the base PathingLocation, three NiPoint3 values and seven bytes from src into this object and returns *this.
 // @fnv 0x006e4430
+// src: GUESS 0x006e4430 (confidence: high)
 // pdb: PathingCoverLocation::operator= | PathingRequestCover.obj | retail, call graph (shared callers), medium
 // pdb params: aLoc
 PathingCoverLocation& PathingCoverLocation::operator=(const PathingCoverLocation& src)
@@ -154,17 +155,18 @@ PathingCoverLocation& PathingCoverLocation::operator=(const PathingCoverLocation
     return *this;
 }
 
-struct FUN_006def40_Class
+struct SaveGame_Class
 {
-    void FUN_006def40(BGSSaveFormBuffer* apSaveGameBuffer);
+    void PathingLocation_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 // Calls the base save routine, then writes three 12-byte blocks and seven single bytes from offsets 0x28 through 0x52 into the buffer.
 // @fnv 0x006e48a0
+// src: XBOX_RETAIL_PDB 0x006e48a0
 // pdb: PathingCoverLocation::SaveGame | PathingRequestCover.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
 void PathingCoverLocation::SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    ((FUN_006def40_Class*)this)->FUN_006def40(apSaveGameBuffer);
+    ((SaveGame_Class*)this)->PathingLocation_SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData(&LeftVertex, 12, 0);
     apSaveGameBuffer->SaveData(&RightVertex, 12, 0);
     apSaveGameBuffer->SaveData(&EdgeDirection, 12, 0);
@@ -178,6 +180,7 @@ void PathingCoverLocation::SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 
 // @fnv 0x006e4980
+// src: XBOX_RETAIL_PDB 0x006e4980
 // pdb: PathingCoverLocation::LoadGame | PathingRequestCover.obj | retail, vtable slot, high
 // pdb params: apLoadGameBuffer
 void PathingCoverLocation::Load(BGSLoadGameBuffer* apLoadGameBuffer)
@@ -286,6 +289,7 @@ struct CoverPathingRequestCover : CoverPathingRequest
 
 // Copies the base request into apRequest and then sets its cover point, unkBC/C0/C4/C8/CD/CE/CF/D0/D1 values and threat point from this object.
 // @fnv 0x006e4220
+// src: XBOX_RETAIL_PDB 0x006e4220
 // pdb: PathingRequestCover::CopyTo | PathingRequestCover.obj | retail, vtable slot, high
 // pdb params: apDest
 // pdb locals: pdest
@@ -309,22 +313,22 @@ void CoverPathingRequestCover::CopyToCover(CoverPathingRequest* apDest)
 
 
 
-struct FUN_006e4650_class
+struct CheckDynamicCoverValid_Class
 {
-    bool FUN_006dd610(NavMeshPtr& aRetNavMesh);
+    bool GetNavMesh(NavMeshPtr& aRetNavMesh);
     unsigned short GetShortValueAtOffset24(NiPointer<PathingSolution>& sol);
     bool PathingCoverLocation_CheckDynamicCoverValid(int aiLastMovedTime);
 };
 
 // @fnv 0x006e4650
-// src: XBOX_PDB 0x006e4650
+// src: XBOX_RETAIL_PDB 0x006e4650
 // pdb: PathingCoverLocation::CheckDynamicCoverValid | PathingRequestCover.obj | retail, upstream name already matches, high
 // pdb params: aiLastMovedTime
 // pdb locals: spnavMesh, spObstacle
-bool FUN_006e4650_class::PathingCoverLocation_CheckDynamicCoverValid(int aiLastMovedTime)
+bool CheckDynamicCoverValid_Class::PathingCoverLocation_CheckDynamicCoverValid(int aiLastMovedTime)
 {
     NavMeshPtr nm;
-    if (FUN_006dd610(nm))
+    if (GetNavMesh(nm))
     {
         NiPointer<PathingSolution> sol(0);
         if (nm->GetObstacleForTriangle(GetShortValueAtOffset24(sol)) && *(int*)((char*)sol.operator->() + 0x70) == aiLastMovedTime)
@@ -333,41 +337,41 @@ bool FUN_006e4650_class::PathingCoverLocation_CheckDynamicCoverValid(int aiLastM
     return false;
 }
 
-struct S_006e4570_NavMesh : NavMesh
+struct PathingCoverLocation_NavMesh : NavMesh
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
 };
 
-// Looks up a navmesh triangle via FUN_006dd640 and returns FUN_006e4630's result for that triangle and unk51, or null if lookup fails.
+// Looks up a navmesh triangle via GetNavMeshAndTriangle and returns PathingCoverLocation_ComputeKey's result for that triangle and unk51, or null if lookup fails.
 // @fnv 0x006e4570
-// src: XBOX_PDB 0x006e4570
+// src: XBOX_DEBUG_PDB 0x006e4570
 // pdb: PathingCoverLocation::GetKey | PathingRequestCover.obj | debug, call graph, medium
 // pdb locals: spnavMesh, striangle
-unsigned char* PathingCoverLocation::GetKey_006e4570()
+unsigned char* PathingCoverLocation::GetKey()
 {
     NavMeshPtr navMesh;
     unsigned short triangleIndexA = 0;
-    if (FUN_006dd640(&navMesh, &triangleIndexA))
+    if (GetNavMeshAndTriangle(&navMesh, &triangleIndexA))
     {
-        return PathingCoverLocation_ComputeKey(((S_006e4570_NavMesh*)navMesh.operator->())->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), triangleIndexA, cEdge);
+        return PathingCoverLocation_ComputeKey(((PathingCoverLocation_NavMesh*)navMesh.operator->())->GetFormID_0084e3a0_2(), triangleIndexA, cEdge);
     }
     return 0;
 }
 
-struct S_006e4740
+struct PathingLocation_View
 {
-    bool FUN_006dd610(NavMeshPtr& aRetNavMesh);
+    bool GetNavMesh(NavMeshPtr& aRetNavMesh);
     unsigned short GetShortValueAtOffset24(NiPointer<PathingSolution>& sol);
     int PathingCoverLocation_GetDynamicCoverObstacleTimeStamp();
 };
 // @fnv 0x006e4740
-// src: XBOX_PDB 0x006e4740
+// src: XBOX_RETAIL_PDB 0x006e4740
 // pdb: PathingCoverLocation::GetDynamicCoverObstacleTimeStamp | PathingRequestCover.obj | retail, upstream name already matches, high
 // pdb locals: spnavMesh, spObstacle
-int S_006e4740::PathingCoverLocation_GetDynamicCoverObstacleTimeStamp()
+int PathingLocation_View::PathingCoverLocation_GetDynamicCoverObstacleTimeStamp()
 {
     NavMeshPtr nm;
-    if (FUN_006dd610(nm))
+    if (GetNavMesh(nm))
     {
         NiPointer<PathingSolution> sol(0);
         if (nm->GetObstacleForTriangle(GetShortValueAtOffset24(sol)))
@@ -381,10 +385,10 @@ int S_006e4740::PathingCoverLocation_GetDynamicCoverObstacleTimeStamp()
 struct PointCalc : NiPoint3
 {
     PointCalc SubtractIntoVector(const NiPoint3& other) const;
-    double FUN_004a7290() const;
+    double BSMultiBound_QShape() const;
 };
 // @fnv 0x006e4840
-// src: XBOX_PDB 0x006e4840
+// src: XBOX_DEBUG_PDB 0x006e4840
 // pdb: PathingCoverLocation::IsLeftSideClosest | PathingRequestCover.obj | debug, upstream name already matches, high
 // pdb params: arPoint
 // pdb locals: leftEdgeVector, rightEdgeVector
@@ -392,14 +396,14 @@ bool PathingCoverLocation::IsLeftSideClosest(const NiPoint3& arPoint)
 {
     PointCalc vecA = ((const PointCalc&)LeftVertex).SubtractIntoVector(arPoint);
     PointCalc vecB = ((const PointCalc&)RightVertex).SubtractIntoVector(arPoint);
-    if (vecA.FUN_004a7290() < vecB.FUN_004a7290())
+    if (vecA.BSMultiBound_QShape() < vecB.BSMultiBound_QShape())
         return true;
     return false;
 }
 
 typedef unsigned int E41E0size_t;
 
-struct FUN_006e41e0
+struct NiRefObject_View
 {
     int unk04;
     int unk08;
@@ -460,13 +464,14 @@ struct FUN_006e41e0
     int unkE4;
     int unkE8;
 
-    FUN_006e41e0();
-    virtual ~FUN_006e41e0();
+    NiRefObject_View();
+    virtual ~NiRefObject_View();
 
     static void operator delete(void* pvMem, E41E0size_t uiSize);
 };
 
 // @fnv 0x006e41e0
+// src: EXE 0x006e41e0
 // pdb: PathingRequestCover::`scalar deleting destructor' | PathingRequestCover.obj | retail, vtable slot, high
-FUN_006e41e0::FUN_006e41e0()
+NiRefObject_View::NiRefObject_View()
 {}

@@ -13,6 +13,7 @@ unsigned char BGSLoadFormBuffer::GetVersion()
 
 // Initializes the load form buffer by zeroing iFormID, iSize, pForm and iFlags.
 // @fnv 0x008643b0
+// src: XBOX_RETAIL_PDB 0x008643b0
 // pdb: BGSLoadFormBuffer::BGSLoadFormBuffer | BGSLoadFormBuffer.obj | retail, upstream name already matches, high
 BGSLoadFormBuffer::BGSLoadFormBuffer()
 {
@@ -25,6 +26,7 @@ BGSLoadFormBuffer::BGSLoadFormBuffer()
 }
 
 // @fnv 0x00864610
+// src: XBOX_RETAIL_PDB 0x00864610
 // pdb: BGSLoadFormBuffer::GetReference | BGSLoadFormBuffer.obj | retail, upstream name already matches, high
 // pdb locals: pform
 TESObjectREFR* BGSLoadFormBuffer::GetReference()
@@ -36,6 +38,7 @@ TESObjectREFR* BGSLoadFormBuffer::GetReference()
 }
 
 // @fnv 0x00864660
+// src: XBOX_RETAIL_PDB 0x00864660
 // pdb: BGSLoadFormBuffer::GetActor | BGSLoadFormBuffer.obj | retail, upstream name already matches, high
 // pdb locals: pref
 Actor* BGSLoadFormBuffer::GetActor()
@@ -47,6 +50,7 @@ Actor* BGSLoadFormBuffer::GetActor()
 }
 
 // @fnv 0x008645b0
+// src: XBOX_RETAIL_PDB 0x008645b0
 // pdb: BGSLoadFormBuffer::GetForm | BGSLoadFormBuffer.obj | retail, upstream name already matches, high
 TESForm* BGSLoadFormBuffer::GetForm()
 {
@@ -66,24 +70,24 @@ void BGSLoadFormBuffer::SkipData(SaveLoadFile* file, unsigned int size)
         file->BGSSaveLoadFile_SeekCurrent(iSize - size);
 }
 
-struct Dummy84eaf0
+struct BGSNumericIDIndex_Dummy
 {
     void ClearNumericIDIndex();
 };
 
-struct Dummy864490
+struct MOVABLE_STATIC_DATA_MOVABLE_STATIC_DATA_Dummy
 {
     void MOVABLE_STATIC_DATA_MOVABLE_STATIC_DATA();
 };
 
 // @fnv 0x00864450
-// src: COMMUNITY 0x00864450
+// src: XBOX_DEBUG_PDB 0x00864450
 // pdb: BGSSaveLoadFormHeader::BGSSaveLoadFormHeader | BGSLoadFormBuffer.obj | debug, upstream name already matches, high
 FormLoadContext* __fastcall BGSSaveLoadFormHeader_BGSSaveLoadFormHeader(FormLoadContext* apObject)
 {
-    reinterpret_cast<Dummy84eaf0*>(apObject)->ClearNumericIDIndex();
+    reinterpret_cast<BGSNumericIDIndex_Dummy*>(apObject)->ClearNumericIDIndex();
     reinterpret_cast<FormChangeMask*>(reinterpret_cast<char*>(apObject) + 3)->FormChangeMask::FormChangeMask();
-    reinterpret_cast<Dummy864490*>(reinterpret_cast<char*>(apObject) + 7)->MOVABLE_STATIC_DATA_MOVABLE_STATIC_DATA();
+    reinterpret_cast<MOVABLE_STATIC_DATA_MOVABLE_STATIC_DATA_Dummy*>(reinterpret_cast<char*>(apObject) + 7)->MOVABLE_STATIC_DATA_MOVABLE_STATIC_DATA();
     *(reinterpret_cast<unsigned char*>(apObject) + 8) = 0;
     return apObject;
 }
@@ -107,6 +111,7 @@ struct BGSSaveLoadFile_Read_shell : public SaveLoadFile
 };
 
 // @fnv 0x008644b0
+// src: XBOX_RETAIL_PDB 0x008644b0
 // pdb: BGSLoadFormBuffer::LoadHeader | BGSLoadFormBuffer.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: esizeType
@@ -124,20 +129,21 @@ int BGSLoadFormBuffer::LoadHeader(SaveLoadFile* apFile)
     return iLoadedSize;
 }
 
-struct FUN_00864520_shell : public BGSSaveLoadFormInfo
+struct BGSSaveLoadFormHeader : public BGSSaveLoadFormInfo
 {
     int BGSSaveLoadFormInfo_GetSizeType();
 };
 
 // @fnv 0x00864520
-// src: XBOX_PDB 0x00864520
+// src: XBOX_DEBUG_PDB 0x00864520
 // pdb: BGSSaveLoadFormHeader::Endian | BGSLoadFormBuffer.obj | debug, call graph, medium
-int FUN_00864520_shell::BGSSaveLoadFormInfo_GetSizeType()
+int BGSSaveLoadFormHeader::BGSSaveLoadFormInfo_GetSizeType()
 {
     return *(unsigned char*)this >> 6;
 }
 
 // @fnv 0x00864540
+// src: XBOX_DEBUG_PDB 0x00864540
 // pdb: BGSLoadFormBuffer::LoadDataFromFile | BGSLoadFormBuffer.obj | debug, object-file gap fill, medium
 // pdb params: apFile
 int BGSLoadFormBuffer::ReadFormData(SaveLoadFile* file)

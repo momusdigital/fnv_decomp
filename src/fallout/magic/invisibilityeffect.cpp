@@ -12,25 +12,27 @@ class __declspec(novtable) InvisibilityEffect;
 #include "../../../include/TESForm.h"
 #include "../../../include/ValueModifierEffect.h"
 
-extern int DAT_0107a21c;
+extern int InvisibilityEffect_vtable;
 void* __cdecl FormHeap_Allocate(unsigned int uiSize);
 inline void* InvisibilityEffect::operator new(unsigned int uiSize)
 {
     return FormHeap_Allocate(uiSize);
 }
-// Constructs the object by calling the ValueModifierEffect base constructor and installing the DAT_0107a21c vtable pointer.
+// Constructs the object by calling the ValueModifierEffect base constructor and installing the InvisibilityEffect_vtable vtable pointer.
 // @fnv 0x0080e030
+// src: XBOX_DEBUG_PDB 0x0080e030
 // pdb: InvisibilityEffect::InvisibilityEffect | InvisibilityEffect.obj | debug, upstream name already matches, high
 // pdb params: apCaster, apSpell, apEffect
 InvisibilityEffect::InvisibilityEffect(void* apCaster, void* apSpell, void* apEffect) : ValueModifierEffect(apCaster, apSpell, apEffect)
 {
-    *(int*)this = (int)&DAT_0107a21c;
+    *(int*)this = (int)&InvisibilityEffect_vtable;
 }
 
-extern float DAT_0107a214;
+extern float kFloat_0p05;
 extern Actor* g_thePlayer;
 bool __cdecl BSShaderManager_IsRefractionEnabled(void);
 // @fnv 0x0080e540
+// src: XBOX_RETAIL_PDB 0x0080e540
 // pdb: InvisibilityEffect::FinishInitLoadGame | InvisibilityEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 void __thiscall InvisibilityEffect::ApplyInvisibility(Actor* apActor)
@@ -39,7 +41,7 @@ void __thiscall InvisibilityEffect::ApplyInvisibility(Actor* apActor)
     if (BSShaderManager_IsRefractionEnabled() && apActor == g_thePlayer)
     {
         apActor->SetAlpha(1.0f);
-        apActor->Unk_E1(1, DAT_0107a214);
+        apActor->Unk_E1(1, kFloat_0p05);
     }
     else
     {
@@ -48,6 +50,7 @@ void __thiscall InvisibilityEffect::ApplyInvisibility(Actor* apActor)
 }
 
 // @fnv 0x0080e5b0
+// src: XBOX_RETAIL_PDB 0x0080e5b0
 // pdb: InvisibilityEffect::Revert | InvisibilityEffect.obj | retail, vtable slot, high
 // pdb params: apActor
 void InvisibilityEffect::RevertInvisibility(Actor* apActor)
@@ -63,6 +66,7 @@ void InvisibilityEffect::RevertInvisibility(Actor* apActor)
 void* __cdecl FormHeap_Allocate(unsigned int uiSize);
 
 // @fnv 0x0080e060
+// src: XBOX_RETAIL_PDB 0x0080e060
 // pdb: InvisibilityEffect::Copy | InvisibilityEffect.obj | retail, vtable slot, high
 // pdb locals: presult
 InvisibilityEffect* InvisibilityEffect::CreateEffect()
@@ -74,7 +78,7 @@ InvisibilityEffect* InvisibilityEffect::CreateEffect()
 
 struct Target
 {
-    Actor* FUN_00822b40();
+    Actor* GetOwnerActor_00822b40();
 };
 struct Effect
 {
@@ -97,24 +101,24 @@ struct Effect
     int unk40;
     int unk44;
     int unk48;
-    Target* FUN_0059bb30();
+    Target* GetThreadID_0059bb30();
     void ValueModifierEffect_Start();
     void InvisibilityEffect_Start();
 };
 // @fnv 0x0080e110
-// src: XBOX_PDB 0x0080e110
+// src: XBOX_RETAIL_PDB 0x0080e110
 // pdb: InvisibilityEffect::Start | InvisibilityEffect.obj | retail, upstream name already matches, high
 // pdb locals: ptargetActor, pprocess
 void Effect::InvisibilityEffect_Start()
 {
-    Actor* actor = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
+    Actor* actor = GetThreadID_0059bb30() ? GetThreadID_0059bb30()->GetOwnerActor_00822b40() : 0;
     ValueModifierEffect_Start();
     if (actor && actor->GetActorValue(static_cast<ActorValue::Index>(unk48)) > 0.0)
     {
         if (BSShaderManager_IsRefractionEnabled() && actor == g_thePlayer)
         {
             actor->SetAlpha(1.0f);
-            actor->Unk_E1(1, DAT_0107a214);
+            actor->Unk_E1(1, kFloat_0p05);
         }
         else
         {
@@ -171,6 +175,7 @@ struct MVEffectSetting
 
 struct MVActiveEffect
 {
+    static void operator delete(void* memory, unsigned int size);
     virtual ~MVActiveEffect();
     virtual void v004();
     virtual void v008();
@@ -282,7 +287,7 @@ struct MVEffect
 };
 
 // @fnv 0x0080e230
-// src: XBOX_PDB 0x0080e230
+// src: XBOX_RETAIL_PDB 0x0080e230
 // pdb: InvisibilityEffect::Finish | InvisibilityEffect.obj | retail, upstream name already matches, high
 // pdb locals: ptargetActor, fChameleon, peffect, pprocess, fRefractionPower
 void MVEffect::InvisibilityEffect_Finish()
@@ -312,10 +317,10 @@ void MVEffect::InvisibilityEffect_Finish()
                 pTarget->Unk_E1(1, fValue);
             }
             else
-                pTarget->FUN_008c4640();
+                pTarget->UpdateActorPresentation_008c4640();
         }
         else
-            pTarget->FUN_008c4640();
+            pTarget->UpdateActorPresentation_008c4640();
 
         MVActiveEffect* pEffect5 = 0;
         if (GetEffectSetting()->kFullName.GetLength() > 0)

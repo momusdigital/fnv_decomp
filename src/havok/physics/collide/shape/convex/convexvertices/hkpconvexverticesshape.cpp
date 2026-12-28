@@ -40,7 +40,7 @@ class NiPoint3;
 
 #pragma pack(push, 4)
 
-class PacketCallLocal_00d59cc0
+class Transform_PacketCallLocal
 {
 public:
 #if defined(FNV_FOURFLOATVECTOR_NO_SSE)
@@ -80,18 +80,18 @@ public:
         float m_fComponents[4];
     };
 
-    PacketCallLocal_00d59cc0();
-    PacketCallLocal_00d59cc0(float x, float y, float z, float w);
-    PacketCallLocal_00d59cc0(const __m128& vector);
+    Transform_PacketCallLocal();
+    Transform_PacketCallLocal(float x, float y, float z, float w);
+    Transform_PacketCallLocal(const __m128& vector);
 
-    PacketCallLocal_00d59cc0* hkVector4_hkVector4(float x, float y, float z, float w);
-    void SetValue(PacketCallLocal_00d59cc0* vector);
-    void __thiscall SetQuaternionComponentsFromVector(const PacketCallLocal_00d59cc0* vector);
-    PacketCallLocal_00d59cc0& ComputeValue_00e531a0(int parameter);
-    PacketCallLocal_00d59cc0 ProcessAndReturnValue_00e53260(int parameter);
-    void normalize_005611c0();
+    Transform_PacketCallLocal* hkVector4_hkVector4(float x, float y, float z, float w);
+    void SetValue(Transform_PacketCallLocal* vector);
+    void __thiscall SetQuaternionComponentsFromVector(const Transform_PacketCallLocal* vector);
+    Transform_PacketCallLocal& AddVector4_00e531a0(int parameter);
+    Transform_PacketCallLocal ComputeVectorSum_00e53260(int parameter);
+    void hkQuaternion_normalize();
 
-    void operator=(const PacketCallLocal_00d59cc0& vector);
+    void operator=(const Transform_PacketCallLocal& vector);
     float& operator()(int index);
     const float& operator()(int index) const;
     float& component(int index);
@@ -100,29 +100,29 @@ public:
 
     __m128 length3() const;
     float getW() const;
-    ScalarValue Dot(const PacketCallLocal_00d59cc0& vector) const;
+    ScalarValue Dot(const Transform_PacketCallLocal& vector) const;
     ScalarValue LengthSq() const;
     ScalarValue Length() const;
     ScalarValue InverseLength() const;
     void Normalize();
     bool NormalizeNonzero();
     void Mul(const ScalarValue& scalar);
-    void Add(const PacketCallLocal_00d59cc0& vector);
-    void Sub(const PacketCallLocal_00d59cc0& vector);
-    void Cross(const PacketCallLocal_00d59cc0& a, const PacketCallLocal_00d59cc0& b);
+    void Add(const Transform_PacketCallLocal& vector);
+    void Sub(const Transform_PacketCallLocal& vector);
+    void Cross(const Transform_PacketCallLocal& a, const Transform_PacketCallLocal& b);
 
-    void setAbs4(const PacketCallLocal_00d59cc0& vector);
-    void setMul4(const SimdReal& scalar, const PacketCallLocal_00d59cc0& vector);
-    void addMul4(const SimdReal& scalar, const PacketCallLocal_00d59cc0& vector);
-    void setAddMul4(const PacketCallLocal_00d59cc0& a, const PacketCallLocal_00d59cc0& b, const SimdReal& scalar);
+    void setAbs4(const Transform_PacketCallLocal& vector);
+    void setMul4(const SimdReal& scalar, const Transform_PacketCallLocal& vector);
+    void addMul4(const SimdReal& scalar, const Transform_PacketCallLocal& vector);
+    void setAddMul4(const Transform_PacketCallLocal& a, const Transform_PacketCallLocal& b, const SimdReal& scalar);
     SimdReal getSimdAt3() const;
     SimdReal lengthSquared3() const;
     void setXYZ_W(__m128 xyz, __m128 w);
-    void setSqrtInverse4(const PacketCallLocal_00d59cc0& vector);
-    void setAddMul(const PacketCallLocal_00d59cc0& a, const PacketCallLocal_00d59cc0& b, const SimdScalar& scalar);
-    void addMul(const float& scalar, const PacketCallLocal_00d59cc0& vector);
-    void transformed(const Transform& transform, const PacketCallLocal_00d59cc0& vector);
-    void addScaled(const PacketCallLocal_00d59cc0& base, const PacketCallLocal_00d59cc0& direction, float amount);
+    void setSqrtInverse4(const Transform_PacketCallLocal& vector);
+    void setAddMul(const Transform_PacketCallLocal& a, const Transform_PacketCallLocal& b, const SimdScalar& scalar);
+    void addMul(const float& scalar, const Transform_PacketCallLocal& vector);
+    void transformed(const Transform& transform, const Transform_PacketCallLocal& vector);
+    void addScaled(const Transform_PacketCallLocal& base, const Transform_PacketCallLocal& direction, float amount);
     void* AddVector(void*, NiPoint3*, void*, float);
     void* AddVector(void*, void*);
     void* ScaleSwizzled();
@@ -146,9 +146,10 @@ public:
 #include "../../../../../../../include/hkSphere.h"
 
 // 0x00c85750 supplies the same heap-at-0x10 router used by the other shared-array helpers.
-hkMemoryRouter* GetMemoryRouter_c85750();
+hkMemoryRouter* hkMemoryRouter_getInstance_00c85750();
 
 // @fnv 0x00d58d60
+// src: XBOX_DEBUG_PDB 0x00d58d60
 // pdb: hkpConvexVerticesShape::getFirstVertex | hkpConvexVerticesShape.obj | debug, vtable slot, medium
 // pdb params: v
 void hkpConvexVerticesShape::GetFirstVertex(hkVector4& vertex) const
@@ -161,14 +162,15 @@ void hkpConvexVerticesShape::GetFirstVertex(hkVector4& vertex) const
     out[3] = 0.0f;
 }
 
-void __cdecl hkAabbUtil_calcAabb_00d26230(void*, void*, void*, float, int);
+void __cdecl hkAabbUtil_calcAabb(void*, void*, void*, float, int);
 
-// Calls FUN_00d26230 with this+0x20, this+0x30, the float at this+0x10 plus b, and c.
+// Calls hkAabbUtil_calcAabb with this+0x20, this+0x30, the float at this+0x10 plus b, and c.
 // @fnv 0x00d591d0
+// src: XBOX_RETAIL_PDB 0x00d591d0
 // pdb: bhkConvexVerticesShape::`scalar deleting destructor' | bhkConvexVerticesShape.obj | debug, object-file run extension, low
 void hkpConvexVerticesShape::CalculateAabb(const hkTransform& a, float afDelta, hkAabb& c) const
 {
-    hkAabbUtil_calcAabb_00d26230(
+    hkAabbUtil_calcAabb(
         const_cast<hkTransform*>(&a),
         reinterpret_cast<void*>(reinterpret_cast<char*>(const_cast<hkpConvexVerticesShape*>(this)) + 0x20),
         reinterpret_cast<void*>(reinterpret_cast<char*>(const_cast<hkpConvexVerticesShape*>(this)) + 0x30),
@@ -179,42 +181,43 @@ void hkpConvexVerticesShape::CalculateAabb(const hkTransform& a, float afDelta, 
 
 struct RefObj { void RetainReference(); void removeReference(); };
 struct DDCC60World { void removeReference(); };
-// Local fallback: shared hkpConvexVerticesShape lacks AssignReference and FUN_00d59f40.
-struct FUN_00d5a320 {
-    void ProcessEntries_00d59f40();
+// Local fallback: shared hkpConvexVerticesShape lacks AssignReference and SortPlanesByConnectivity.
+struct AssignReference_Class {
+    void SortPlanesByConnectivity();
     void AssignReference(RefObj* p, bool b);
 };
-// Releases the current reference at this+0x60, stores p there, and if b and p are set calls FUN_00d59f40.
+// Releases the current reference at this+0x60, stores p there, and if b and p are set calls SortPlanesByConnectivity.
 // @fnv 0x00d5a320
 // pdb: hkpConvexVerticesShape::setConnectivity | hkpConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb params: connect, sort
-void FUN_00d5a320::AssignReference(RefObj* apRef, bool b)
+void AssignReference_Class::AssignReference(RefObj* apRef, bool b)
 {
     if (apRef) apRef->RetainReference();
     if (*(DDCC60World**)((char*)this + 0x60)) (*(DDCC60World**)((char*)this + 0x60))->removeReference();
     *(RefObj**)((char*)this + 0x60) = apRef;
-    if (b && apRef) ProcessEntries_00d59f40();
+    if (b && apRef) SortPlanesByConnectivity();
 }
 
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
 
 // Local fallback: shared shape has no explicit deleting-destructor wrapper.
-struct FUN_00d5a4e0_Base {
-    void FUN_00d59870();
+struct hkpConvexVerticesShape_Base {
+    void hkpConvexVerticesShape_Destruct();
 };
 
-struct FUN_00d5a4e0_StandIn : public FUN_00d5a4e0_Base {
+struct hkBaseObject_View : public hkpConvexVerticesShape_Base {
     unsigned char m_auiShapeKeys[4];
     unsigned short m_iElementCount;
 
-    FUN_00d5a4e0_StandIn* FUN_00d5a4e0(unsigned char deleting);
+    hkBaseObject_View* ScalarDeletingDestructor(unsigned char deleting);
 };
 
 // @fnv 0x00d5a4e0
+// src: EXE 0x00d5a4e0
 // pdb: hkCharControllerShape::`scalar deleting destructor' | bhkCharControllerShape.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00d5a4e0_StandIn* FUN_00d5a4e0_StandIn::FUN_00d5a4e0(unsigned char deleting) {
-    this->FUN_00d59870();
+hkBaseObject_View* hkBaseObject_View::ScalarDeletingDestructor(unsigned char deleting) {
+    this->hkpConvexVerticesShape_Destruct();
 
     if (deleting & 1) {
         hkMemoryRouter* router = _D1A0E0GetMemoryRouter();
@@ -233,7 +236,7 @@ static Vec4* __cdecl ConvexVerticesShape_FetchVectorFromPpuArray(Vec4* base, int
     return base + index;
 }
 
-Vec4* caller_d58d40(Vec4* base, int index)
+Vec4* ConvexVerticesShape_FetchVectorFromPpuArray_00d58d40(Vec4* base, int index)
 {
     return ConvexVerticesShape_FetchVectorFromPpuArray(base, index);
 }
@@ -250,15 +253,15 @@ const hkArray<hkVector4>& hkpConvexVerticesShape::GetPlaneEquations() const
     return m_kVertexPositions;
 }
 
-struct CallTarget_00d5a410 { int hkArrayBase_hkVector4_spliceInto(int, int, int, int, int); };
+struct hkArrayBase_hkVector4_spliceInto_CallTarget { int hkArrayBase_hkVector4_spliceInto(int, int, int, int, int); };
 struct SearchObject {
-    int ProcessAndReturnValue_00d5a4c0(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+    int InsertVectorsIntoArray(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 // @fnv 0x00d5a4c0
-// src: GUESS 0x00d5a4c0 (confidence: low)
-int SearchObject::ProcessAndReturnValue_00d5a4c0(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
+// src: GUESS 0x00d5a4c0 (confidence: medium)
+int SearchObject::InsertVectorsIntoArray(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
 {
-    unsigned int uiCallResult = (unsigned int)((CallTarget_00d5a410*)this)->hkArrayBase_hkVector4_spliceInto((int)arg0, (int)arg1, (int)0u, (int)arg2, (int)arg3);
+    unsigned int uiCallResult = (unsigned int)((hkArrayBase_hkVector4_spliceInto_CallTarget*)this)->hkArrayBase_hkVector4_spliceInto((int)arg0, (int)arg1, (int)0u, (int)arg2, (int)arg3);
     return (int)uiCallResult;
 }
 
@@ -274,6 +277,7 @@ struct FourVectorsQ { hkVector4q m_uiX; hkVector4q m_uiY; hkVector4q m_uiZ; };
 
 // Writes m_kRotatedVertices positions and m_fSphereRadius into sphereBuffer as hkSphere entries, returning sphereBuffer.
 // @fnv 0x00d58d80
+// src: XBOX_RETAIL_PDB 0x00d58d80
 // pdb: hkpConvexVerticesShape::getCollisionSpheresImpl | hkpConvexVerticesShape.obj | retail, vtable slot, high
 // pdb params: sphereBuffer
 const hkSphere* hkpConvexVerticesShape::GetCollisionSpheres(hkSphere* sphereBuffer) const
@@ -478,7 +482,7 @@ static __forceinline void hkTransformPlaneEquations(const hkTransformq& t, const
     while (--i >= 0);
 }
 
-// Local fallback: shared shape lacks Transform, FUN_00d59200 and FUN_00d59900.
+// Local fallback: shared shape lacks Transform, GetOriginalVertices_00d59200 and copyVertexData.
 class hkpConvexVerticesShapeq : public hkpConvexShape
 {
 public:
@@ -498,12 +502,12 @@ public:
     int m_iPlaneCount;
     int m_planeCapacity;
 
-    void FUN_00d59200(hkArray<hkVector4q, hkArrayqPolicy>& vertices) const throw();
+    void GetOriginalVertices_00d59200(hkArray<hkVector4q, hkArrayqPolicy>& vertices) const throw();
     void hkpConvexVerticesShape_copyVertexData(const float* vertices, int striding, int numVertices) throw();
     void Transform(const hkTransform& t);
 };
 
-// Gets the vertices, transforms them by t, calls FUN_00d59900 with them, then transforms the m_planeData plane equations in place by t.
+// Gets the vertices, transforms them by t, calls copyVertexData with them, then transforms the m_planeData plane equations in place by t.
 // @fnv 0x00d59cc0
 // pdb: hkpConvexVerticesShape::transformVerticesAndPlaneEquations | hkpConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb params: t
@@ -511,7 +515,7 @@ public:
 void hkpConvexVerticesShapeq::Transform(const hkTransform& t)
 {
     hkLocalArrayq<hkVector4q> vertices(GetNumCollisionSpheres());
-    FUN_00d59200(vertices);
+    GetOriginalVertices_00d59200(vertices);
     hkTransformPoints(t, vertices.begin(), vertices.GetLogicalSize(), vertices.begin());
     hkpConvexVerticesShape_copyVertexData((const float*)vertices.begin(), sizeof(hkVector4q), vertices.GetLogicalSize());
     hkTransformPlaneEquations((const hkTransformq&)t, m_planeData, m_iPlaneCount, m_planeData);
@@ -535,7 +539,7 @@ static __forceinline hkArrayBase<T>& ArrayD5A360_assign(hkArrayBase<T>& self, co
 template <class T>
 static __forceinline hkArrayBase<T>& ArrayD5A360_assign(hkArrayBase<T>& self, const hkArrayBase<T>& a)
 {
-        hkMemoryAllocator& kAlloc = *GetMemoryRouter_c85750()->m_heap;
+        hkMemoryAllocator& kAlloc = *hkMemoryRouter_getInstance_00c85750()->m_heap;
         if (self.getCapacity() < a.m_iElementCount)
         {
             if ((self.m_iCapacityState & 0x80000000) == 0)
@@ -556,7 +560,7 @@ struct ArrayD5A360Policy
     template <class T>
     static __forceinline void assign(hkArrayBase<T>& self, const hkArrayBase<T>& other) { ArrayD5A360_assign(self, other); }
 };
-// Local fallback: shared shape lacks SetVertices and FUN_00d59f40.
+// Local fallback: shared shape lacks SetVertices and SortPlanesByConnectivity.
 struct ConvexD5A360 {
     int unk00;
     int unk04;
@@ -581,11 +585,11 @@ struct ConvexD5A360 {
     int unk50;
     hkArray<Vector4D5A360, ArrayD5A360Policy> m_kVertices;
     int m_iConnectivity;
-    void ProcessEntries_00d59f40();
+    void SortPlanesByConnectivity();
     void SetVertices(const hkArray<Vector4D5A360, ArrayD5A360Policy>& kVertices);
 };
 
-// Copies kVertices into m_kVertices and calls FUN_00d59f40 if m_iConnectivity is nonzero.
+// Copies kVertices into m_kVertices and calls SortPlanesByConnectivity if m_iConnectivity is nonzero.
 // @fnv 0x00d5a360
 // pdb: hkpConvexVerticesShape::setPlaneEquations | hkpConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb params: planes
@@ -593,7 +597,7 @@ void ConvexD5A360::SetVertices(const hkArray<Vector4D5A360, ArrayD5A360Policy>& 
 {
     m_kVertices = kVertices;
     if (m_iConnectivity)
-        ProcessEntries_00d59f40();
+        SortPlanesByConnectivity();
 }
 
 // @fnv 0x00d58d20
@@ -625,6 +629,7 @@ typedef hkUint16 hkpVertexId;
 
 // Copies numIds rotated vertex positions from m_kRotatedVertices into verticesOut, packing each vertexId into the w field.
 // @fnv 0x00d59060
+// src: XBOX_RETAIL_PDB 0x00d59060
 // pdb: hkpConvexVerticesShape::convertVertexIdsToVerticesImpl | hkpConvexVerticesShape.obj | retail, vtable slot, high
 // pdb params: ids, numIds, verticesOut
 void hkpConvexVerticesShape::GetVerticesFromIds(const hkpVertexId* ids, int numIds, Vector4WithInt24W* verticesOut) const
@@ -656,7 +661,7 @@ struct VectorSpliceArray {
     int capacityAndFlags;
     void hkArrayBase_hkVector4_spliceInto(SpliceAllocator& allocator,int first,int removeCount,const AlignedSpliceVector* source,int insertCount);
 };
-// Removes removeCount elements at first, inserts insertCount elements from source, and grows the buffer via FUN_00c908c0 if capacity is insufficient.
+// Removes removeCount elements at first, inserts insertCount elements from source, and grows the buffer via reserve if capacity is insufficient.
 // @fnv 0x00d5a410
 // src: XBOX_PDB 0x00d5a410
 // pdb: hkArrayBase<hkVector4>::_spliceInto | hkpConvexVerticesShape.obj | retail, object-file run extension, low
@@ -704,6 +709,7 @@ template <typename T, typename A> __forceinline hkArray<T, A>::~hkArray()
 
 
 // @fnv 0x00d59870
+// src: XBOX_RETAIL_PDB 0x00d59870
 // pdb: hkpConvexVerticesShape::~hkpConvexVerticesShape | hkpConvexVerticesShape.obj | retail, upstream name already matches, high
 hkpConvexVerticesShape::~hkpConvexVerticesShape() throw()
 {
@@ -747,8 +753,8 @@ struct MatchVector
 void setInt24W(int value) { ((int*)&m_vComponents)[3] = value | 0x3f000000; }
 };
 
-extern const MatchVector DAT_010d9fe0;
-extern const MatchVector DAT_010d0fa0;
+extern const MatchVector kSupportVertexIndexStart;
+extern const MatchVector kSupportVertexIndexStep;
 
 struct hkFourTransposedPointsQ
 {
@@ -773,7 +779,7 @@ struct MatchShape : public hkpShape
 
 // Finds the vertex with the maximum dot product against direction and writes its position and index to supportingVertexOut.
 // @fnv 0x00d58ee0
-// src: HAVOK_SRC 0x00d58ee0
+// src: XBOX_DEBUG_PDB 0x00d58ee0
 // pdb: hkpConvexVerticesShape::getSupportingVertexImpl | hkpConvexVerticesShape.obj | debug, upstream name already matches, high
 // pdb params: direction, supportingVertexOut
 // pdb locals: vertexId, bestIndices, bestDotIn
@@ -785,7 +791,7 @@ void MatchShape::hkpConvexVerticesShape_getSupportingVertexImpl(const MatchVecto
     MatchVector bestDot = minusMax;
     MatchVector bestIndices;
     bestIndices.m_vComponents = _mm_setzero_ps();
-    MatchVector curIndices = DAT_010d9fe0;
+    MatchVector curIndices = kSupportVertexIndexStart;
 
     MatchVector dirX;
     dirX.m_vComponents = _mm_shuffle_ps(direction.m_vComponents, direction.m_vComponents, 0x00);
@@ -802,7 +808,7 @@ void MatchShape::hkpConvexVerticesShape_getSupportingVertexImpl(const MatchVecto
         SelectBits mask = bestDot.compare(dot);
         bestDot.setSelect4(mask, dot, bestDot);
         bestIndices.selectIndex(mask,curIndices,bestIndices);
-        curIndices.m_vComponents = _mm_add_ps(DAT_010d0fa0.m_vComponents,curIndices.m_vComponents);
+        curIndices.m_vComponents = _mm_add_ps(kSupportVertexIndexStep.m_vComponents,curIndices.m_vComponents);
         p++;
     }
 
@@ -819,7 +825,7 @@ void MatchShape::hkpConvexVerticesShape_getSupportingVertexImpl(const MatchVecto
     supportingVertexOut.setInt24W(vertexId);
 }
 
-extern void* DAT_010d0fc4;
+extern void* hkpConvexVerticesShape_vtable;
 extern "C" void _ReadWriteBarrier();
 
 struct InputValues {
@@ -884,7 +890,7 @@ struct RefPart {
 struct ShapePart : RefPart {
     int userData;
     int type;
-    __forceinline ShapePart(int shapeType) { userData = 0; type = shapeType; m_ppVirtualMethodTable = &DAT_010d0fc4; }
+    __forceinline ShapePart(int shapeType) { userData = 0; type = shapeType; m_ppVirtualMethodTable = &hkpConvexVerticesShape_vtable; }
 };
 struct SpherePart : ShapePart {
     __forceinline SpherePart(int shapeType) : ShapePart(shapeType) {}
@@ -893,7 +899,7 @@ struct ConvexPart : SpherePart {
     float radius;
     __forceinline ConvexPart(int shapeType, float r) : SpherePart(shapeType) { radius = r; }
 };
-struct FUN_00d59bd0 : ConvexPart {
+struct Initialize_Class : ConvexPart {
     int unk14;
     int unk18;
     int unk1C;
@@ -905,17 +911,17 @@ struct FUN_00d59bd0 : ConvexPart {
     ConstructedArray<Vector4D5A360> planes;
     int connectivity;
 
-    FUN_00d59bd0(
+    Initialize_Class(
         InputValues* input,
         const hkArray<Vector4D5A360, ArrayD5A360Policy>& source,
         float r);
 };
 
-// Constructs the base with type 6 and radius r, copies source into planes, then calls FUN_00d59900 with input->x, input->z and input->y.
+// Constructs the base with type 6 and radius r, copies source into planes, then calls copyVertexData with input->x, input->z and input->y.
 // @fnv 0x00d59bd0
 // pdb: hkpConvexVerticesShape::hkpConvexVerticesShape | hkpConvexVerticesShape.obj | retail, object-file run extension, low
 // pdb params: radius
-FUN_00d59bd0::FUN_00d59bd0(InputValues* input, const hkArray<Vector4D5A360, ArrayD5A360Policy>& source, float r)
+Initialize_Class::Initialize_Class(InputValues* input, const hkArray<Vector4D5A360, ArrayD5A360Policy>& source, float r)
     : ConvexPart(6, r), convexPiece(0), connectivity(0)
 {
     ResizePlanes(planes, source);
@@ -945,12 +951,12 @@ extern "C" void _WriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-extern "C" unsigned long DAT_0126835c;
-extern float DAT_01011d78;
-extern float DAT_01017718;
-extern float DAT_01016248;
-extern LocalM128 DAT_010c7160;
-extern float DAT_01012054;
+extern "C" unsigned long g_pMonitorStream_0126835c;
+extern float g_fZeroE36120_01011d78;
+extern float kFloat_3_01017718;
+extern float kFloat_0p5_01016248;
+extern LocalM128 kFloat_0;
+extern float kFloat_m1_01012054;
 
 struct ConvexPiece;
 
@@ -959,7 +965,7 @@ struct TimerStream { int unk00; TimerRec* m_cur; int unk08; TimerRec* m_kRayEnd;
 
 __forceinline void TimerMark(const char* name, int kind)
 {
-    TimerStream* s = (TimerStream*)TlsGetValue(DAT_0126835c);
+    TimerStream* s = (TimerStream*)TlsGetValue(g_pMonitorStream_0126835c);
     TimerRec* r = s->m_cur;
     if (r < s->m_kRayEnd) {
         r->m_name = name;
@@ -975,7 +981,7 @@ __forceinline void TimerMark(const char* name, int kind)
 
 __forceinline void TimerMarkOut(const char* name, int kind)
 {
-    TimerStream* s = (TimerStream*)TlsGetValue(DAT_0126835c);
+    TimerStream* s = (TimerStream*)TlsGetValue(g_pMonitorStream_0126835c);
     TimerRec* r = s->m_cur;
     if (r < s->m_kRayEnd) {
         r->m_name = name;
@@ -1053,7 +1059,7 @@ struct ConvexVertsShape {
 };
 
 // @fnv 0x00d592a0
-// src: HAVOK_SRC 0x00d592a0
+// src: XBOX_RETAIL_PDB 0x00d592a0
 // pdb: hkpConvexVerticesShape::castRayImpl | hkpConvexVerticesShape.obj | retail, upstream name already matches, high
 // pdb params: input, results
 // pdb locals: assertBuf, ostr, v0, v2, v1
@@ -1068,9 +1074,9 @@ hkBoolRet ConvexVertsShape::hkpConvexVerticesShape_castRayImpl(const RayInput& i
             if (n > 0) {
                 struct FaceScratch { V4 p1, p0, p2, plane; LocalM128 zero, three, half; };
                 FaceScratch scratch;
-                scratch.zero = _mm_set_ss(DAT_01011d78);
-                scratch.three = _mm_set_ss(DAT_01017718);
-                scratch.half = _mm_set_ss(DAT_01016248);
+                scratch.zero = _mm_set_ss(g_fZeroE36120_01011d78);
+                scratch.three = _mm_set_ss(kFloat_3_01017718);
+                scratch.half = _mm_set_ss(kFloat_0p5_01016248);
                 hkArrayBase<V4>* arr = &m_kPlaneArray;
                 int count = n;
                 do {
@@ -1095,7 +1101,7 @@ hkBoolRet ConvexVertsShape::hkpConvexVerticesShape_castRayImpl(const RayInput& i
                     LocalM128 pd = _mm_mul_ps(*(LocalM128*)&scratch.plane, a);
                     LocalM128 dot = _mm_add_ss(_mm_shuffle_ps(pd, pd, 0x55), pd);
                     dot = _mm_add_ss(_mm_shuffle_ps(pd, pd, 0xaa), dot);
-                    scratch.plane.w = LowFloat(_mm_sub_ss(DAT_010c7160, dot));
+                    scratch.plane.w = LowFloat(_mm_sub_ss(kFloat_0, dot));
                     hkMemoryRouter& router = hkMemoryRouter_getInstance();
                     if (arr->m_iElementCount == (arr->m_iCapacityState & 0x3fffffff)) {
                         ResizeAudioStream(router.m_heap, arr, 0x10);
@@ -1196,18 +1202,18 @@ void hkpConvexVerticesShape::GetOriginalVertices(hkArray<hkVector4>& output) con
     }
 }
 
-extern LocalM128 DAT_010c71d0;
+extern LocalM128 kVectorHalf;
 
 
-void __cdecl ArrayUtilReserve_c908c0(hkMemoryAllocator& mem, void* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil_reserve(hkMemoryAllocator& mem, void* array, int numElem, int sizeElem);
 
-__forceinline float& PacketCallLocal_00d59cc0::operator()(int i) { return m_vComponents.m128_f32[i]; }
+__forceinline float& Transform_PacketCallLocal::operator()(int i) { return m_vComponents.m128_f32[i]; }
 
 struct FourVectors
 {
-    PacketCallLocal_00d59cc0 m_uiX;
-    PacketCallLocal_00d59cc0 m_uiY;
-    PacketCallLocal_00d59cc0 m_uiZ;
+    Transform_PacketCallLocal m_uiX;
+    Transform_PacketCallLocal m_uiY;
+    Transform_PacketCallLocal m_uiZ;
 };
 
 template <class T>
@@ -1227,7 +1233,7 @@ static __forceinline void Array_GrowArrayCapacity(hkArrayBase<T>& self, hkMemory
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            ArrayUtilReserve_c908c0(alloc, (&self), newSize, sizeof(T));
+            hkArrayUtil_reserve(alloc, (&self), newSize, sizeof(T));
         }
     }
 
@@ -1240,26 +1246,26 @@ static __forceinline void Array__setSize(hkArrayBase<T>& self, hkMemoryAllocator
 
 template <class T>
 static __forceinline void Array_SetSizeAndGrow(hkArrayBase<T>& self, int n)
-{ Array__setSize(self, GetMemoryRouter_c85750()->heap(), n); }
+{ Array__setSize(self, hkMemoryRouter_getInstance_00c85750()->heap(), n); }
 
 struct Aabb
 {
     LocalM128 m_kMinimumCorner;
     LocalM128 m_kMaximumCorner;
 
-    __forceinline void getCenter(PacketCallLocal_00d59cc0& center) const
+    __forceinline void getCenter(Transform_PacketCallLocal& center) const
     {
-        center.m_vComponents = _mm_mul_ps(_mm_add_ps(m_kMinimumCorner, m_kMaximumCorner), DAT_010c71d0);
+        center.m_vComponents = _mm_mul_ps(_mm_add_ps(m_kMinimumCorner, m_kMaximumCorner), kVectorHalf);
     }
-    __forceinline void getHalfExtents(PacketCallLocal_00d59cc0& halfExtents) const
+    __forceinline void getHalfExtents(Transform_PacketCallLocal& halfExtents) const
     {
-        halfExtents.m_vComponents = _mm_mul_ps(_mm_sub_ps(m_kMaximumCorner, m_kMinimumCorner), DAT_010c71d0);
+        halfExtents.m_vComponents = _mm_mul_ps(_mm_sub_ps(m_kMaximumCorner, m_kMinimumCorner), kVectorHalf);
     }
 };
 
 void __cdecl CalcAabb_cbeaf0(const float* vertexArray, int numVertices, int striding, Aabb& aabbOut);
 
-// Local fallback: shared shape lacks FUN_00d59900 and named AABB members.
+// Local fallback: shared shape lacks copyVertexData and named AABB members.
 struct ConvexVerticesShape
 {
     void* vtable;
@@ -1271,8 +1277,8 @@ struct ConvexVerticesShape
     float unk14;
     float unk18;
     float unk1C;
-    PacketCallLocal_00d59cc0 m_kAabbHalfExtents;
-    PacketCallLocal_00d59cc0 m_kAabbCenter;
+    Transform_PacketCallLocal m_kAabbHalfExtents;
+    Transform_PacketCallLocal m_kAabbCenter;
     hkArrayBase<FourVectors> m_kRotatedVertices;
     int m_iStridedVertexCount;
 
@@ -1281,7 +1287,7 @@ struct ConvexVerticesShape
 
 // Stores numVertices, copies vertexIn into m_kRotatedVertices padded to a multiple of four, and computes the AABB center and half-extents.
 // @fnv 0x00d59900
-// src: XBOX_PDB 0x00d59900
+// src: XBOX_RETAIL_PDB 0x00d59900
 // pdb: hkpConvexVerticesShape::copyVertexData | hkpConvexVerticesShape.obj | retail, upstream name already matches, high
 // pdb params: vertexIn, byteStriding, numVertices
 // pdb locals: aabb, assertBuf, ostr

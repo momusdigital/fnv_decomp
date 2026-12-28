@@ -1,6 +1,6 @@
 
 #include "../../../../include/NiColorA.h"
-extern NiColorA DAT_011a9be0;
+extern NiColorA g_defaultImageSpaceParam;
 class NiPSysPositionModifier
 {
   public:

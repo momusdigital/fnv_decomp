@@ -33,7 +33,7 @@ public:
         float m_color[4]; // src: XBOX_RETAIL_PDB +0x34 (old: m_kDiffuseColor)
 
         NiAVObject* AnimatingText_GetFullText();
-        const NiPoint2* FUN_00891170();
+        const NiPoint2* GetFilename();
     };
 
     class Results
@@ -98,24 +98,24 @@ public:
     {
         return static_cast<NiAVObject*>(m_spRoot);
     }
-    void SetTarget_00705fc0(NiAVObject*);
-    void SetTarget_00705fc0(void*);
-    void SetTarget_00705fc0(PickNode*);
+    void NiPick_SetTarget(NiAVObject*);
+    void NiPick_SetTarget(void*);
+    void NiPick_SetTarget(PickNode*);
     void SetByteAtOffset17(bool);
     void SetByteAtOffset17(int);
-    bool FUN_00e98e20(const NiPoint3&, const NiPoint3&, bool);
-    bool FUN_00e98e20(const NiPoint3&, const NiPoint3&, int);
-    bool FUN_00e98e20(NiPoint3*, NiPoint3*, int);
-    bool FUN_00e98e20(NiPoint3&, NiPoint3&, bool);
-    Results* FUN_00500940();
-    PickRecord* FUN_00500940(unsigned int);
-    void FUN_006ecd40(int);
-    void FUN_006ecd40(unsigned int);
+    bool PerformPick_00e98e20(const NiPoint3&, const NiPoint3&, bool);
+    bool PerformPick_00e98e20(const NiPoint3&, const NiPoint3&, int);
+    bool PerformPick_00e98e20(NiPoint3*, NiPoint3*, int);
+    bool PerformPick_00e98e20(NiPoint3&, NiPoint3&, bool);
+    Results* GetHeader_00500940();
+    PickRecord* GetHeader_00500940(unsigned int);
+    void Initialize_006ecd40(int);
+    void Initialize_006ecd40(unsigned int);
     void SetByteAtOffset30(bool);
     void SetByteAtOffset30(int);
     bool PerformPick(const NiPoint3&, const NiPoint3&, bool);
     NiAVObject* AnimatingText_GetFullText();
-    const NiPoint2* FUN_00891170();
+    const NiPoint2* GetFilename();
     Record* ProcessArray_GetItem(unsigned int);
     NiPickResults* GetResults();
     void RadioEntry_Data_SetLastSignalStrength(bool bValue);

@@ -18,41 +18,43 @@ public:
     ~CombatThreatRecord_nitmapbase();
     bool IsXLessThan(float);
     void LoadGame(BGSLoadGameBuffer*);
-    void __thiscall SetVtableAndProcessState_009a5e50();
+    void __thiscall NiTMapBase_DFALL_NiTMapItem_unsigned_int_CombatThreat_unsigned_int_CombatThreat_Destruct();
 };
 
-extern int DAT_01189c40;
+extern int g_uiSettingMapBucketCount;
 
-struct FUN_00404b10_class
+struct SettingCollectionMap_Setting_View
 {
     void* m_p;
-    void __thiscall FUN_00404b90(int);
+    void __thiscall SettingCollectionMap_Setting(int);
     void* __thiscall Initialize();
 };
 
-// Calls FUN_00404b90 with DAT_01189c40, sets m_p to "@K@", and returns this.
+// Calls SettingCollectionMap_Setting with g_uiSettingMapBucketCount, sets m_p to "@K@", and returns this.
 // @fnv 0x00404b10
+// src: XBOX_DEBUG_PDB 0x00404b10
 // pdb: GameSettingCollection::GameSettingCollection | EffectItem.obj | debug, object-file gap fill, medium
-void* __thiscall FUN_00404b10_class::Initialize()
+void* __thiscall SettingCollectionMap_Setting_View::Initialize()
 {
-    FUN_00404b90(DAT_01189c40);
+    SettingCollectionMap_Setting(g_uiSettingMapBucketCount);
     m_p = "@K@";
     return this;
 }
 
-extern int DAT_01012188;
-struct FUN_00404d00_class
+extern int SettingCollection_VSetting_vtable;
+struct ConstructSettingCollection_Class
 {
     void* m_vtbl;
     unsigned char m_kPointB;
     int m_auiShapeKeys[0x41];
     int m_i;
-    FUN_00404d00_class();
+    ConstructSettingCollection_Class();
 };
 // @fnv 0x00404d00
-FUN_00404d00_class::FUN_00404d00_class()
+// src: GUESS 0x00404d00 (confidence: high)
+ConstructSettingCollection_Class::ConstructSettingCollection_Class()
 {
-    m_vtbl = &DAT_01012188;
+    m_vtbl = &SettingCollection_VSetting_vtable;
     m_auiShapeKeys[0x40] = 0;
     m_kPointB = 0;
 }
@@ -61,6 +63,7 @@ struct AnimSequenceBase;
 
 // Hashes the key, walks the bucket chain matching keys, and returns the stored value via the out parameter on a hit.
 // @fnv 0x0049c390
+// src: XBOX_DEBUG_PDB 0x0049c390
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned short,AnimSequenceBase *>::GetAt | Animation.obj | debug, call graph, medium
 // pdb params: key, val
 // pdb locals: pkItem, uiIndex
@@ -120,25 +123,25 @@ void __fastcall CombatThreatMap_RemoveAllThreats(NiTMapBase<DFALL<NiTMapItem<uns
 }
 
 void* __cdecl FormHeap_Allocate(unsigned int size);
-extern void* DAT_011c8048;
+extern void* g_pGameSettingCollection;
 
-struct SpawnedObj404a80
+struct EnsureGameSettingCollection_SpawnedObj
 {
     char m00[0x120];
-    SpawnedObj404a80();
+    EnsureGameSettingCollection_SpawnedObj();
     static void* operator new(unsigned int size)
     {
         return FormHeap_Allocate(size);
     }
 };
 
-// Allocates a SpawnedObj404a80 and stores it in DAT_011c8048 if that global is currently null.
+// Allocates a EnsureGameSettingCollection_SpawnedObj and stores it in g_pGameSettingCollection if that global is currently null.
 // @fnv 0x00404a80
 void __cdecl EnsureSpawnedObj()
 {
-    if (DAT_011c8048 == 0)
+    if (g_pGameSettingCollection == 0)
     {
-        DAT_011c8048 = new SpawnedObj404a80();
+        g_pGameSettingCollection = new EnsureGameSettingCollection_SpawnedObj();
     }
 }
 
@@ -223,20 +226,21 @@ struct B90Buffer
     int unk00;
 };
 
-class FUN_00404b90 : public B90Base
+class SettingCollectionMap_Setting : public B90Base
 {
   public:
-    FUN_00404b90(int iSize);
-    virtual ~FUN_00404b90();
+    SettingCollectionMap_Setting(int iSize);
+    virtual ~SettingCollectionMap_Setting();
 
     B90Buffer m_kBuffer;
 };
 
 // Constructs the object, initializing m_kBuffer with the given size and a zero fill.
 // @fnv 0x00404b90
+// src: XBOX_DEBUG_PDB 0x00404b90
 // pdb: SettingCollectionMap<Setting>::SettingCollectionMap<Setting> | EffectItem.obj | debug, object-file gap fill, medium
 // pdb params: aiMapSize
-FUN_00404b90::FUN_00404b90(int iSize) : m_kBuffer(iSize, 0)
+SettingCollectionMap_Setting::SettingCollectionMap_Setting(int iSize) : m_kBuffer(iSize, 0)
 {}
 
 // Removes every map item and resets the entry count.
@@ -304,6 +308,7 @@ bool NiTMapBase<DFALL<NiTMapItem<unsigned short, AnimSequenceBase*> >, unsigned 
 
 // Reads the key and value of the node at position, then advances position to the next node or the next non-empty bucket, or null.
 // @fnv 0x006b7f20
+// src: XBOX_DEBUG_PDB 0x006b7f20
 // pdb: ImpactSwap::AddSwappedImpactData | BGSImpactDataSet.obj | debug, call graph, medium
 // pdb params: aeType, apOrigImpactData, apNewImpactData
 template <>
@@ -338,6 +343,7 @@ void NiTMapBase<DFALL<NiTMapItem<unsigned int, CombatThreatRecord_nitmapbase*> >
 
 // Inserts or updates the unsigned integer value for a key.
 // @fnv 0x00844700
+// src: XBOX_RETAIL_PDB 0x00844700
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,CombatThreat *> >,unsigned int,CombatThreat *>::SetAt | CombatThreatMap.obj | retail, call graph, medium
 // pdb params: key, val
 // pdb locals: pkItem, uiIndex, uiDepth
@@ -370,6 +376,7 @@ void NiTMapBase<DFALL<NiTMapItem<unsigned int, unsigned int> >, unsigned int, un
 
 // Looks up the bucket for key, updates the matching node's value, or allocates a new node, links it into the bucket and increments the count.
 // @fnv 0x00a0c6c0
+// src: XBOX_DEBUG_PDB 0x00a0c6c0
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,int,int>::SetAt | Tile.obj | debug, call graph, medium
 // pdb params: key, val
 // pdb locals: pkItem, uiIndex, uiDepth
@@ -428,6 +435,7 @@ void NiTMapBase<DFALL<NiTMapItem<unsigned int, NiPointer<NiAVObject> > >, unsign
 
 // Looks up the hash bucket for key, unlinks the matching item, clears and deletes it, decrements the count, and returns whether it was found.
 // @fnv 0x00a1e240
+// src: XBOX_DEBUG_PDB 0x00a1e240
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,int,NiPointer<NiAVObject> >::RemoveAt | BSAudioManager.obj | debug, call graph, medium
 // pdb params: key
 // pdb locals: pkItem, uiIndex, pkPrev, pkCurr
@@ -490,6 +498,7 @@ bool NiTMapBase<DFALL<NiTMapItem<unsigned int, NiPointer<NiAVObject> > >, unsign
 
 // Copies the key and value of the item at pos out, then advances pos to the next item in its chain or the next occupied bucket, or to null at the end.
 // @fnv 0x00ae7ee0
+// src: XBOX_RETAIL_PDB 0x00ae7ee0
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,NiPointer<ReferenceObstacleArray> > >,unsigned int,NiPointer<ReferenceObstacleArray> >::GetNext | NavMeshObstacleManager.obj | retail, call graph, medium
 // pdb params: pos, key, val
 // pdb locals: bfound, ihashIndex, pkItem, pcompItem, i

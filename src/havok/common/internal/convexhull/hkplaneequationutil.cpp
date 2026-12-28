@@ -26,10 +26,10 @@ struct A
     int f3;
     int f4;
 
-    void FUN_00d76ca0();
-    int ProcessEntries_00d774a0(void*, int, void*);
-    void ProcessState_00d76120(int, int);
-    void ReleaseStorage_00d76940();
+    void hkgpConvexHull_View();
+    int BuildFromPlanes(void*, int, void*);
+    void S_ArrLocalForm(int, int);
+    void FinishA();
 };
 
 // @fnv 0x00dd6270
@@ -43,21 +43,21 @@ int __cdecl ProcessArg(Arg* a, int second)
     B objB;
     A objA;
 
-    objA.FUN_00d76ca0();
+    objA.hkgpConvexHull_View();
 
     int count = a->count;
     void* data = a->data;
 
     void* q = objB.hkgpConvexHull_BuildConfig_BuildConfig();
-    int iResult = objA.ProcessEntries_00d774a0(data, count, q);
+    int iResult = objA.BuildFromPlanes(data, count, q);
 
     if (iResult != -1)
     {
-        objA.ProcessState_00d76120(1, second);
-        objA.ReleaseStorage_00d76940();
+        objA.S_ArrLocalForm(1, second);
+        objA.FinishA();
         return 0;
     }
 
-    objA.ReleaseStorage_00d76940();
+    objA.FinishA();
     return 1;
 }

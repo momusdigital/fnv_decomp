@@ -18,7 +18,7 @@ class Renderer
 
 NiDX9Renderer* Renderer_GetNIRenderer();
 bool Cmd_Default_Execute();
-extern NiColor DAT_011c74b8;
-extern bool DAT_011c70e9;
+extern NiColor g_kBackgroundColor;
+extern bool g_bRenderCheckRequired;
 
 #endif

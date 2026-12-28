@@ -23,10 +23,10 @@ public:
     virtual ~FORenderedMenu();
     virtual void vf1();
     virtual void* v2();
-    virtual void Render_007fba00(void*, void*, Target82*);
+    virtual void FORenderedMenu_Draw(void*, void*, Target82*);
     virtual void vf4();
     virtual bool UpdateScreenEffect();
-    virtual bool Pick_007fb790(bool abDown, int a2, int a3);
+    virtual bool HandleClickBase_007fb790(bool abDown, int a2, int a3);
     virtual void vf7();
     virtual void vf8();
     virtual void OnMenuOpen();
@@ -53,9 +53,9 @@ public:
     void FORenderedMenuRaceSex_LightButton(int);
     bool IsUnk28Set();
     void SetScreenTexture(int);
-    void OnMenuOpen_007fb040();
+    void FORenderedMenu_OnMenuOpen();
     void ResetMenuState();
-    bool Pick_007fb790(void* pkUnused, float* pfX, float* pfY);
+    bool HandleClickBase_007fb790(void* pkUnused, float* pfX, float* pfY);
 
     NiPointer<NiGeometry> spScreenTriShape; // src: XBOX_RETAIL_PDB +0x4 (old: m_pMenuBackgroundScreenGeometry)
     NiPointer<NiAVObject> spScreenParent; // src: XBOX_RETAIL_PDB +0x8 (old: m_pMenuRoot)

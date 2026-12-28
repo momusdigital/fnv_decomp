@@ -5,19 +5,19 @@
 #include "../../../../include/BSFadeNode.h"
 struct FakeBase
 {
-    void FUN_00a734c0();
+    void NiAdditionalGeometryData();
 };
-extern int DAT_0102e1dc;
+extern int BSPackedAdditionalGeometryData_vtable;
 // @fnv 0x00a7f740
-// src: EXE 0x00a7f740
+// src: XBOX_RETAIL_PDB 0x00a7f740
 // pdb: BSPackedAdditionalGeometryData::CreateObject | BSPackedAdditionalGeometryData.obj | retail, upstream name already matches, high
 void* BSPackedAdditionalGeometryData_CreateObject()
 {
     void* p = BSFadeNode::operator new(52);
     if (p)
     {
-        ((FakeBase*)p)->FUN_00a734c0();
-        *(void**)p = (void*)&DAT_0102e1dc;
+        ((FakeBase*)p)->NiAdditionalGeometryData();
+        *(void**)p = (void*)&BSPackedAdditionalGeometryData_vtable;
         ((int*)p)[11] = 0;
         ((int*)p)[12] = 0;
         return p;
@@ -33,8 +33,8 @@ struct StringList
     unsigned short count;
     unsigned short unk0C;
     unsigned short growth;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, void*);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int);
+    void SetAt_0096ae90(unsigned int, void*);
 };
 struct Owner
 {
@@ -54,11 +54,12 @@ struct Owner
     void AppendNameStrings(StringList*);
 };
 extern "C" const char* BSPackedAdditionalGeometryData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4aac (old: DAT_011f4aac/g_011f4aac)
-extern const char str_0109deec[];
+extern const char str_MUiShaderDeclarationIndex[];
 extern char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char*);
 extern char* __cdecl NiGetViewerString_00a7d510(const char*, const char*);
-// Calls FUN_00a73e40 on list, then appends the strings from FUN_00a7d330(g_011f4aac) and FUN_00a7d510(str_0109deec, name), growing the list as needed.
+// Calls GetViewerStrings on list, then appends the strings from NiGetViewerString(g_011f4aac) and NiGetViewerString(str_MUiShaderDeclarationIndex, name), growing the list as needed.
 // @fnv 0x00a7f780
+// src: XBOX_RETAIL_PDB 0x00a7f780
 // pdb: BSPackedAdditionalGeometryData::GetViewerStrings | BSPackedAdditionalGeometryData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void Owner::AppendNameStrings(StringList* pkStrings)
@@ -69,34 +70,34 @@ void Owner::AppendNameStrings(StringList* pkStrings)
     text = NiViewerStrings_NiGetViewerString_Title(BSPackedAdditionalGeometryData_ms_RTTI);
     index = pkStrings->count;
     if (index >= pkStrings->capacity)
-        pkStrings->FUN_0096ad30(pkStrings->growth + index);
-    pkStrings->FUN_0096ae90(index, &text);
-    text = NiGetViewerString_00a7d510(str_0109deec, name);
+        pkStrings->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(pkStrings->growth + index);
+    pkStrings->SetAt_0096ae90(index, &text);
+    text = NiGetViewerString_00a7d510(str_MUiShaderDeclarationIndex, name);
     index = pkStrings->count;
     if (index >= pkStrings->capacity)
-        pkStrings->FUN_0096ad30(pkStrings->growth + index);
-    pkStrings->FUN_0096ae90(index, &text);
+        pkStrings->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(pkStrings->growth + index);
+    pkStrings->SetAt_0096ae90(index, &text);
 }
 
-struct S_00a7f680_Base
+struct NiAdditionalGeometryData_Base
 {
     void NiAdditionalGeometryData_SaveBinary(void* kStream);
 };
-struct S_00a7f680_Out
+struct BSPackedAdditionalGeometryData_Out
 {
     int unk00;
     int unk04;
     int unk08;
-    int(__cdecl* unk0C)(S_00a7f680_Out*, void*, unsigned, unsigned*, int);
+    int(__cdecl* unk0C)(BSPackedAdditionalGeometryData_Out*, void*, unsigned, unsigned*, int);
 };
 
-static __forceinline void S_00a7f680_Save(S_00a7f680_Out* o, void* v)
+static __forceinline void SaveBinary_Save(BSPackedAdditionalGeometryData_Out* o, void* v)
 {
     unsigned sz = 4;
     o->unk04 += o->unk0C(o, v, 4, &sz, 1);
 }
 
-struct FUN_00a7f680_cls : S_00a7f680_Base
+struct BSPackedAdditionalGeometryData : NiAdditionalGeometryData_Base
 {
     int unk00;
     int unk04;
@@ -115,13 +116,14 @@ struct FUN_00a7f680_cls : S_00a7f680_Base
 };
 
 // @fnv 0x00a7f680
+// src: XBOX_RETAIL_PDB 0x00a7f680
 // pdb: BSPackedAdditionalGeometryData::SaveBinary | BSPackedAdditionalGeometryData.obj | retail, vtable slot, high
 // pdb params: kStream
-void FUN_00a7f680_cls::SaveFields(void* kStream)
+void BSPackedAdditionalGeometryData::SaveFields(void* kStream)
 {
     NiAdditionalGeometryData_SaveBinary(kStream);
-    S_00a7f680_Save(*(S_00a7f680_Out**)((char*)kStream + 0x250), &unk2c);
-    S_00a7f680_Save(*(S_00a7f680_Out**)((char*)kStream + 0x250), &unk30);
+    SaveBinary_Save(*(BSPackedAdditionalGeometryData_Out**)((char*)kStream + 0x250), &unk2c);
+    SaveBinary_Save(*(BSPackedAdditionalGeometryData_Out**)((char*)kStream + 0x250), &unk30);
 }
 
 class A7F6E0BinaryStream
@@ -327,6 +329,7 @@ class A7F6E0Object
 
 // Loads the base object data from kStream, then reads m_fValue0 and m_fValue1 as binary values.
 // @fnv 0x00a7f6e0
+// src: XBOX_RETAIL_PDB 0x00a7f6e0
 // pdb: BSPackedAdditionalGeometryData::LoadBinary | BSPackedAdditionalGeometryData.obj | retail, vtable slot, high
 // pdb params: kStream
 void A7F6E0Object::LoadBinary(A7F6E0Stream& kStream)

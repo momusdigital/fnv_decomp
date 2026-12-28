@@ -22,11 +22,12 @@ struct Object
     void* vtable;
     unsigned short allocationSize;
     void ReleaseBothArrays();
-    Object* FUN_00e00070(unsigned int flags);
+    Object* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00e00070
+// src: EXE 0x00e00070
 // pdb: hkpLinearParametricCurve::`scalar deleting destructor' | hkpLinearParametricCurveClass.obj | retail, vtable slot, high
-Object* Object::FUN_00e00070(unsigned int flags)
+Object* Object::ScalarDeletingDestructor(unsigned int flags)
 {
     ReleaseBothArrays();
     if (flags & 1)

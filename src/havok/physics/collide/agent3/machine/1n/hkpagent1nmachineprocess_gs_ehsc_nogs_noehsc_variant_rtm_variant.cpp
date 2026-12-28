@@ -62,7 +62,7 @@ struct Updater
     virtual int update(int x, int y);
 };
 static void extractChildShapes_00da4a50(Updater* shapeKeyPair, int extractedShapeKeys, Pair* shapeContainerA, Pair* shapeContainerB, Updater* shapeBufferA, int shapeBufferB, Out* modifiedBodyA, Out* modifiedBodyB);
-void S00da4a50_Wrap(Updater* self, int flag, Pair* dest, Pair* src, Updater* other, int y, Out* out2, Out* out1);
+void extractChildShapes_Wrap(Updater* self, int flag, Pair* dest, Pair* src, Updater* other, int y, Out* out2, Out* out1);
 
 
 extern unsigned long g_pMonitorStream;
@@ -113,11 +113,11 @@ __forceinline __m128 hkSimdReal::broadcast() const
 __forceinline QuantizedFloat8::QuantizedFloat8() {}
 __forceinline hkTransform::hkTransform() {}
 __forceinline hkQuaternion::hkQuaternion() {}
-struct S00da4920_Sub
+struct hkTransform_Sub
 {
     void hkTransform_setInverse(void* t);
 };
-struct S00da4920_Blob
+struct hkAgent1nMachine_flipInput_Blob
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -149,9 +149,9 @@ struct S00da4920_Blob
     unsigned int unk6C;
     __m128 m_v70;
 };
-extern char DAT_010c4c00;
-static void hkAgent1nMachine_flipInput(S00da4920_Blob* src, S00da4920_Blob* dst);
-void S00da4920_entry(S00da4920_Blob* src, S00da4920_Blob* dst);
+extern char negateMask_010c4c00;
+static void hkAgent1nMachine_flipInput(hkAgent1nMachine_flipInput_Blob* src, hkAgent1nMachine_flipInput_Blob* dst);
+void hkAgent1nMachine_flipInput_entry(hkAgent1nMachine_flipInput_Blob* src, hkAgent1nMachine_flipInput_Blob* dst);
 
 // Keep the unit's scalar conversion path distinct from the shared monitor wrapper.
 template <typename TYPE> class AgentValue
@@ -1094,7 +1094,7 @@ static __forceinline void extractChildShapes(const WrappedShapeKeys& shapeKeyPai
 // pdb: hkAgentNmMachine_Process | hkpAgent1nMachineProcess.obj | retail, object-file run extension, low
 // pdb params: agentTrack, inputIn, shapeContainerA, shapeContainerB, newKeys, output
 // pdb locals: prevInputInitialized, extensionBuffer, prevInput, currentSectorIndex, extractedShapeKeys, transformForTransformedShapeB, cdBodyForTransformedShapeA, childBodyA, dispatcher, currentDataEnd, prevFlippedInputInitialized, readEnd, prevFlippedInput, currentData, prevTemp, input, shapeBufferA, transformForTransformedShapeA, currentSector, readData, inExtensionBuffer, nextReadSectorIndex, readSector, prevFlippedTemp ...
-void __cdecl ProcessAgentSectorsAndChildren_00da5b80(AgentSectorPointerArray& agentTrack, const AgentSubtypeMarker& inputIn,
+void __cdecl ProcessAgentSectorsAndChildren(AgentSectorPointerArray& agentTrack, const AgentSubtypeMarker& inputIn,
                           const hkpShapeContainer* shapeContainerA, const hkpShapeContainer* shapeContainerB,
                           const ShapeKeyCombination* newKeys, WorldOperationEntry& output)
 {
@@ -1592,7 +1592,7 @@ void __cdecl ProcessAgentSectorsAndChildren_00da5b80(AgentSectorPointerArray& ag
 }
 
 class hkClass;
-namespace fnv_00da4aa0 {
+namespace fnv_hkAgent1nMachine_Process {
 typedef float hkReal;
 typedef unsigned char Q42;
 typedef unsigned char Q150;
@@ -2676,7 +2676,7 @@ static __forceinline void fixupPotentialContactPointers(const Q150* bufferIn, vo
     }
 }
 // @fnv 0x00da4aa0
-// src: XBOX_PDB 0x00da4aa0
+// src: XBOX_RETAIL_PDB 0x00da4aa0
 // pdb: hkAgent1nMachine_Process | hkpAgent1nMachineProcess.obj | retail, upstream name already matches, high
 // pdb params: agentTrack, inputIn, shapeContainerB, newKeys, output
 // pdb locals: prevInputInitialized, extensionBuffer, oldPotentialInfo, prevInput, currentSectorIndex, transformForTransformedShapeB, dispatcher, currentDataEnd, prevFlippedInputInitialized, readEnd, prevFlippedInput, prevTemp, input, currentSector, readData, potentialContacts, inExtensionBuffer, nextReadSectorIndex, readSector, prevFlippedTemp, bytesUsedInCurrentSector, shapeBufferB, cdBodyForTransformedShapeB, childBodyB ...
@@ -2758,7 +2758,7 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
                                       ? (void*)Q11(readHeader, sizeof(Q22))
                                       : (void*)Q11(readHeader, sizeof(Q2));
                 readData = Q11(readData, readHeader->m_iElementCount);
-                fnv_00da4aa0::GetAgent3DestroyFunc(dispatcher, readHeader->q38)(readHeader, agentData, input.q59, *output.q84.val(),
+                fnv_hkAgent1nMachine_Process::GetAgent3DestroyFunc(dispatcher, readHeader->q38)(readHeader, agentData, input.q59, *output.q84.val(),
                                                                   dispatcher);
                 goto checkReadSector;
             }
@@ -2789,20 +2789,20 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
                     Q14 flippedInput;
                     Q14* in = &input;
                     int isFlipped = 0;
-                    if (fnv_00da4aa0::GetAgent3Symmetric(dispatcher, h->q38) == Q7::IS_NOT_SYMMETRIC_AND_FLIPPED)
+                    if (fnv_hkAgent1nMachine_Process::GetAgent3Symmetric(dispatcher, h->q38) == Q7::IS_NOT_SYMMETRIC_AND_FLIPPED)
                     {
                         isFlipped = 1;
                         in = &flippedInput;
                         Q50(input, flippedInput);
                     }
-                    if (fnv_00da4aa0::GetAgent3SepNormalFunc(dispatcher, h->q38))
+                    if (fnv_hkAgent1nMachine_Process::GetAgent3SepNormalFunc(dispatcher, h->q38))
                     {
                         Q22* entry = reinterpret_cast<Q22*>(currentData);
                         entry->q74 = Q42(Q7::STREAM_CALL_WITH_TIM + isFlipped) | cdBodyHasTransformFlag;
                         entry->q17 = -1.0f;
                         entry->InvokeFifthVirtualFunction.setZero4();
                         void* agentData = entry + 1;
-                        void* agentEnd = fnv_00da4aa0::GetAgent3CreateFunc(dispatcher, entry->q38)(*in, entry, agentData);
+                        void* agentEnd = fnv_hkAgent1nMachine_Process::GetAgent3CreateFunc(dispatcher, entry->q38)(*in, entry, agentData);
                         Q165 size = Q19(entry, agentEnd);
                         entry->m_iElementCount = Q42(size);
                         ;
@@ -2812,7 +2812,7 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
                         Q2* entry = reinterpret_cast<Q2*>(currentData);
                         entry->q74 = Q42(Q7::STREAM_CALL + isFlipped) | cdBodyHasTransformFlag;
                         void* agentData = entry + 1;
-                        void* agentEnd = fnv_00da4aa0::GetAgent3CreateFunc(dispatcher, entry->q38)(*in, entry, agentData);
+                        void* agentEnd = fnv_hkAgent1nMachine_Process::GetAgent3CreateFunc(dispatcher, entry->q38)(*in, entry, agentData);
                         Q165 size = Q19(entry, agentEnd);
                         entry->m_iElementCount = Q42(size);
                         ;
@@ -2864,7 +2864,7 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
                 Q2* entry = reinterpret_cast<Q2*>(currentData);
                 extractChildShapes(shapeKeyPair.q23, shapeContainerB, shapeBufferB, childBodyB);
                 void* agentData = entry + 1;
-                currentData = fnv_00da4aa0::GetAgent3ProcessFunc(dispatcher, entry->q38)(input, entry, agentData, 0, output);
+                currentData = fnv_hkAgent1nMachine_Process::GetAgent3ProcessFunc(dispatcher, entry->q38)(input, entry, agentData, 0, output);
                 entry->m_iElementCount = Q42(Q19(entry, currentData));
                 break;
             }
@@ -2876,7 +2876,7 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
                 hkReal oldToi = output.m_fTimeOfImpact.m_uiCommandId;
                 void* agentData = entry + 1;
                 Q40* oldResultBegin = output.q47;
-                currentData = fnv_00da4aa0::GetAgent3ProcessFunc(dispatcher, entry->q38)(flippedInput, entry, agentData, 0, output);
+                currentData = fnv_hkAgent1nMachine_Process::GetAgent3ProcessFunc(dispatcher, entry->q38)(flippedInput, entry, agentData, 0, output);
                 entry->m_iElementCount = Q42(Q19(entry, currentData));
                 while (oldResultBegin < output.q47)
                 {
@@ -2915,7 +2915,7 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
                     extractChildShapes(shapeKeyPair.q23, shapeContainerB, shapeBufferB, childBodyB);
                     prevFlippedTemp.q72.SetCollisionShapeAndKey((*modifiedBodyBPtr)->m_shape, (*modifiedBodyBPtr)->m_shapeKey);
                     void* agentData = entry + 1;
-                    fnv_00da4aa0::GetAgent3SepNormalFunc(dispatcher, entry->q38)(prevFlippedInput, entry, agentData,
+                    fnv_hkAgent1nMachine_Process::GetAgent3SepNormalFunc(dispatcher, entry->q38)(prevFlippedInput, entry, agentData,
                                                                    entry->InvokeFifthVirtualFunction);
                 }
                 entry->q17 = GetStepTime(flippedInput.q34->q64.m_endTime);
@@ -2933,7 +2933,7 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
                     else
                     {
                         void* agentData = entry + 1;
-                        currentData = fnv_00da4aa0::GetAgent3CleanupFunc(dispatcher, entry->q38)(entry, agentData, flippedInput.q59,
+                        currentData = fnv_hkAgent1nMachine_Process::GetAgent3CleanupFunc(dispatcher, entry->q38)(entry, agentData, flippedInput.q59,
                                                                                    *output.q84.val());
                         entry->m_iElementCount = Q42(Q19(entry, currentData));
                     }
@@ -2946,7 +2946,7 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
                 Q40* oldResultBegin = output.q47;
                 hkReal oldToi = output.m_fTimeOfImpact.m_uiCommandId;
                 void* agentData = entry + 1;
-                currentData = fnv_00da4aa0::GetAgent3ProcessFunc(dispatcher, entry->q38)(flippedInput, entry, agentData,
+                currentData = fnv_hkAgent1nMachine_Process::GetAgent3ProcessFunc(dispatcher, entry->q38)(flippedInput, entry, agentData,
                                                                            &entry->InvokeFifthVirtualFunction, output);
                 entry->m_iElementCount = Q42(Q19(entry, currentData));
                 while (oldResultBegin < output.q47)
@@ -2993,7 +2993,7 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
                         extractChildShapes(shapeKeyPair.q23, shapeContainerB, shapeBufferB, childBodyB);
                         prevTemp.q65.SetCollisionShapeAndKey((*modifiedBodyBPtr)->m_shape, (*modifiedBodyBPtr)->m_shapeKey);
                         void* agentData = entry + 1;
-                        fnv_00da4aa0::GetAgent3SepNormalFunc(dispatcher, entry->q38)(prevInput, entry, agentData,
+                        fnv_hkAgent1nMachine_Process::GetAgent3SepNormalFunc(dispatcher, entry->q38)(prevInput, entry, agentData,
                                                                        entry->InvokeFifthVirtualFunction);
                     }
                 }
@@ -3012,7 +3012,7 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
                     else
                     {
                         void* agentData = entry + 1;
-                        currentData = fnv_00da4aa0::GetAgent3CleanupFunc(dispatcher, entry->q38)(entry, agentData, input.q59,
+                        currentData = fnv_hkAgent1nMachine_Process::GetAgent3CleanupFunc(dispatcher, entry->q38)(entry, agentData, input.q59,
                                                                                    *output.q84.val());
                         entry->m_iElementCount = Q42(Q19(entry, currentData));
                     }
@@ -3023,7 +3023,7 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
                 input.q162 = distAtT1;
                 extractChildShapes(shapeKeyPair.q23, shapeContainerB, shapeBufferB, childBodyB);
                 void* agentData = entry + 1;
-                currentData = fnv_00da4aa0::GetAgent3ProcessFunc(dispatcher, entry->q38)(input, entry, agentData,
+                currentData = fnv_hkAgent1nMachine_Process::GetAgent3ProcessFunc(dispatcher, entry->q38)(input, entry, agentData,
                                                                            &entry->InvokeFifthVirtualFunction, output);
                 entry->m_iElementCount = Q42(Q19(entry, currentData));
                 break;
@@ -3172,4 +3172,4 @@ void __cdecl hkAgent1nMachine_Process(AgentSectorPointerArray& agentTrack, const
     }
     output.q9 = oldPotentialInfo;
 }
-}  // namespace fnv_00da4aa0
+}  // namespace fnv_hkAgent1nMachine_Process

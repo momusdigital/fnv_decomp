@@ -23,12 +23,13 @@ struct P03MM
     void _DeallocateAlias(void*);
 };
 extern P03MM g_memoryManager;
-// Calls FUN_00aa4c80, then if bit 0 of flags is set deallocates this via g_memoryManager, and returns this.
+// Calls BSCoreMessage::~BSCoreMessage, then if bit 0 of flags is set deallocates this via g_memoryManager, and returns this.
 // @fnv 0x00aa4d00
+// src: EXE 0x00aa4d00
 // pdb: BSCoreMessage::`scalar deleting destructor' | BSCoreMessage.obj | debug, object-file run extension, low
-void* BSCoreMessage::FUN_00aa4d00(unsigned int flags)
+void* BSCoreMessage::ScalarDeletingDestructor(unsigned int flags)
 {
-    UpdateFields_00aa4c80();
+    BSCoreMessage_Destruct();
     if (flags & 1)
         g_memoryManager._DeallocateAlias(this);
     return this;

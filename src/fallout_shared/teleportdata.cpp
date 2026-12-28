@@ -17,6 +17,7 @@ ActorPackageContext* BaseProcess::GetCurrentProcessData(void) const
 }
 
 // @fnv 0x008b3bb0
+// src: XBOX_DEBUG_PDB 0x008b3bb0
 // pdb: Actor::IsPathingComplete | Actor.obj | debug, call graph, medium
 TESForm* TeleportableReference::GetTeleportDestinationForm(void)
 {
@@ -24,6 +25,7 @@ TESForm* TeleportableReference::GetTeleportDestinationForm(void)
 }
 
 // @fnv 0x0043a320
+// src: XBOX_RETAIL_PDB 0x0043a320
 // pdb: DoorTeleportData::GetTeleportWorldSpace | TeleportData.obj | retail, call graph (shared callers), high
 // pdb locals: pretworld, pcell
 TESWorldSpace* TeleportableReference::GetTeleportWorldspace(void)
@@ -84,7 +86,7 @@ void TeleportableReference::Load(TESFile* file)
 }
 
 // @fnv 0x0043a2b0
-// src: XBOX_PDB 0x0043a2b0
+// src: XBOX_DEBUG_PDB 0x0043a2b0
 // pdb: DoorTeleportData::GetTeleportCell | TeleportData.obj | debug, upstream name already matches, high
 DoorCell* TeleportableReference::DoorTeleportData_GetTeleportCell(void)
 {
@@ -99,14 +101,14 @@ template <int N> struct EndianSizeTag
 
 void BSEndian(int*, EndianSizeTag<4>);
 
-struct FUN_00414030_shell
+struct SwapEndian_Class
 {
     void SwapEndian();
 };
 
 // Swaps the byte order of seven consecutive 4-byte integers starting at this object's address using BSEndian.
 // @fnv 0x00414030
-void FUN_00414030_shell::SwapEndian()
+void SwapEndian_Class::SwapEndian()
 {
     BSEndian((int*)this, EndianSizeTag<4>());
     BSEndian((int*)this + 1, EndianSizeTag<4>());
@@ -128,7 +130,7 @@ struct ExtraListRemover
     void BaseExtraList_RemoveExtra(BSExtraData* extra, bool clear);
 };
 
-struct FUN_004197d0_shell : public BaseExtraList
+struct ExtraDataList_View : public BaseExtraList
 {
     void ExtraDataList_SetGlobal(int apGlobal);
 };
@@ -139,7 +141,7 @@ struct FUN_004197d0_shell : public BaseExtraList
 // pdb: ExtraDataList::SetGlobal | ExtraDataList.obj | retail, call graph, high
 // pdb params: apGlobal
 // pdb locals: pGlobal
-void FUN_004197d0_shell::ExtraDataList_SetGlobal(int apGlobal)
+void ExtraDataList_View::ExtraDataList_SetGlobal(int apGlobal)
 {
     BSExtraData* extra = GetExtraData(0x22);
     if (extra)
@@ -160,14 +162,14 @@ void FUN_004197d0_shell::ExtraDataList_SetGlobal(int apGlobal)
     }
 }
 
-extern float DAT_01016450;
-struct R6815c0
+extern float kFloat_3p40281e38;
+struct GetItem_R
 {
-    void _ref_006815c0();
+    void GetItem_ref_006815c0();
 };
 NiPoint3* __fastcall SetComponents(NiPoint3*, float, float, float);
 
-// Sets the first four bytes and the byte at offset 0x1c to zero, then assigns two NiPoint3 values built from DAT_01016450.
+// Sets the first four bytes and the byte at offset 0x1c to zero, then assigns two NiPoint3 values built from kFloat_3p40281e38.
 // @fnv 0x0043a160
 // src: XBOX_DEBUG_PDB 0x0043a160
 // pdb: DoorTeleportData::DoorTeleportData | TeleportData.obj | debug, call graph, high
@@ -175,16 +177,16 @@ TeleportableReference* __fastcall DoorTeleportData_ctor(TeleportableReference* s
 {
     PointStorage a;
     PointStorage b;
-    ((R6815c0*)((char*)self + 4))->_ref_006815c0();
-    ((R6815c0*)((char*)self + 0x10))->_ref_006815c0();
+    ((GetItem_R*)((char*)self + 4))->GetItem_ref_006815c0();
+    ((GetItem_R*)((char*)self + 0x10))->GetItem_ref_006815c0();
     *(int*)self = 0;
     ((char*)self)[0x1c] = 0;
-    *(NiPoint3*)((char*)self + 4) = *SetComponents(&reinterpret_cast<NiPoint3&>(a), DAT_01016450, DAT_01016450, DAT_01016450);
-    *(NiPoint3*)((char*)self + 0x10) = *SetComponents(&reinterpret_cast<NiPoint3&>(b), DAT_01016450, DAT_01016450, DAT_01016450);
+    *(NiPoint3*)((char*)self + 4) = *SetComponents(&reinterpret_cast<NiPoint3&>(a), kFloat_3p40281e38, kFloat_3p40281e38, kFloat_3p40281e38);
+    *(NiPoint3*)((char*)self + 0x10) = *SetComponents(&reinterpret_cast<NiPoint3&>(b), kFloat_3p40281e38, kFloat_3p40281e38, kFloat_3p40281e38);
     return self;
 }
 
-struct FUN_0043a280_shell
+struct SetVec_Class
 {
     char pad[0x10];
     NiPoint3 m_vec;
@@ -193,27 +195,28 @@ struct FUN_0043a280_shell
 
 // Assigns arVec to m_vec.
 // @fnv 0x0043a280
-void FUN_0043a280_shell::SetVec(const NiPoint3& arVec)
+void SetVec_Class::SetVec(const NiPoint3& arVec)
 {
     m_vec = arVec;
 }
 
 
 extern const char $SG4382[];
-struct FUN_00578870_host
+struct TESObjectREFR_View
 {
     void TESObjectREFR_GetMapNameForLocation(::BSStringT<char>*);
 };
-struct FUN_0043a2e0_host
+struct DoorTeleportData
 {
-    FUN_00578870_host* m;
+    TESObjectREFR_View* m;
     void SetString(::BSStringT<char>*);
 };
-// If m is non-null, calls m->FUN_00578870(a); otherwise calls a->Set($SG4382, 0).
+// If m is non-null, calls m->GetMapNameForLocation(a); otherwise calls a->Set($SG4382, 0).
 // @fnv 0x0043a2e0
+// src: XBOX_DEBUG_PDB 0x0043a2e0
 // pdb: DoorTeleportData::GetTeleportCellMapName | TeleportData.obj | debug, object-file gap fill, medium
 // pdb params: aOutMapName
-void FUN_0043a2e0_host::SetString(::BSStringT<char>* apStr)
+void DoorTeleportData::SetString(::BSStringT<char>* apStr)
 {
     if (m)
         m->TESObjectREFR_GetMapNameForLocation(apStr);
@@ -223,69 +226,70 @@ void FUN_0043a2e0_host::SetString(::BSStringT<char>* apStr)
 
 struct UnkArg
 {
-    void FUN_0043a3c0(ActorPackageContext*, int);
+    void ConstructPathingLocation_Class(ActorPackageContext*, int);
 };
 struct UnkThis : BaseProcess
 {
     int DoorTeleportData_GetTeleportSpace();
     UnkArg* DoorTeleportData_GetTeleportWorldLocation(UnkArg*);
 };
-// Calls a->FUN_0043a3c0 with BaseProcess::GetCurrentProcessData() and FUN_0043a3f0(), then returns a.
+// Calls a->ConstructPathingLocation_Class with BaseProcess::GetCurrentProcessData() and GetTeleportSpace(), then returns a.
 // @fnv 0x0043a390
-// src: COMMUNITY 0x0043a390
+// src: XBOX_RETAIL_PDB 0x0043a390
 // pdb: DoorTeleportData::GetTeleportWorldLocation | TeleportData.obj | retail, upstream name already matches, high
 UnkArg* UnkThis::DoorTeleportData_GetTeleportWorldLocation(UnkArg* apArg)
 {
-    apArg->FUN_0043a3c0(BaseProcess::GetCurrentProcessData(), DoorTeleportData_GetTeleportSpace());
+    apArg->ConstructPathingLocation_Class(BaseProcess::GetCurrentProcessData(), DoorTeleportData_GetTeleportSpace());
     return apArg;
 }
 
-struct FUN_0043a3c0
+struct ConstructPathingLocation_Class
 {
     PointStorage Point;  // the original constructor builds no point here
     TESForm* m_pPathingCell;
-    FUN_0043a3c0(const NiPoint3& aPoint, TESForm* aSpace);
+    ConstructPathingLocation_Class(const NiPoint3& aPoint, TESForm* aSpace);
 };
 
 // @fnv 0x0043a3c0
-FUN_0043a3c0::FUN_0043a3c0(const NiPoint3& aPoint, TESForm* aSpace)
+// src: GUESS 0x0043a3c0 (confidence: medium)
+ConstructPathingLocation_Class::ConstructPathingLocation_Class(const NiPoint3& aPoint, TESForm* aSpace)
 {
     reinterpret_cast<NiPoint3&>(Point) = aPoint;
     m_pPathingCell = aSpace;
 }
 
-struct Callee_575ca0
+struct TESObjectREFR_Callee
 {
     int TESObjectREFR_GetSpace();
 };
-struct Caller_43a3f0
+struct DoorTeleportData_Caller
 {
-    Callee_575ca0* p;
+    TESObjectREFR_Callee* p;
     int DoorTeleportData_GetTeleportSpace();
 };
-// Returns the result of calling FUN_00575ca0 on p when p is non-null, otherwise returns 0.
+// Returns the result of calling GetSpace on p when p is non-null, otherwise returns 0.
 // @fnv 0x0043a3f0
-// src: XBOX_PDB 0x0043a3f0
+// src: XBOX_DEBUG_PDB 0x0043a3f0
 // pdb: DoorTeleportData::GetTeleportSpace | TeleportData.obj | debug, upstream name already matches, high
-int Caller_43a3f0::DoorTeleportData_GetTeleportSpace()
+int DoorTeleportData_Caller::DoorTeleportData_GetTeleportSpace()
 {
     return p ? p->TESObjectREFR_GetSpace() : 0;
 }
 
 unsigned int __fastcall _FNV_GetFormID(TESObjectREFR* object);
-bool _FUN_00401500();
-void _FUN_00485990(unsigned int type, void* data, unsigned int size);
+bool TESForm_QEndianSwapOnSave_00401500();
+void AddChunkData(unsigned int type, void* data, unsigned int size);
 
-struct FUN_0043a420_shell : public DoorTeleportLoadData
+struct SaveDoorTeleportData_Class : public DoorTeleportLoadData
 {
     void SaveDoorTeleportData();
 };
 
-// Copies the door FormID, position, rotation, and flags into data, conditionally calls SwapEndian, and passes data to _FUN_00485990.
+// Copies the door FormID, position, rotation, and flags into data, conditionally calls SwapEndian, and passes data to AddChunkData.
 // @fnv 0x0043a420
 // src: GUESS 0x0043a420 (confidence: medium)
 // pdb: FILE_TELEPORT_DATA::Endian | TeleportData.obj | debug, object-file run extension, low
-void FUN_0043a420_shell::SaveDoorTeleportData()
+void SaveDoorTeleportData_Class::SaveDoorTeleportData()
 {
     if (!door)
         return;
@@ -298,12 +302,12 @@ void FUN_0043a420_shell::SaveDoorTeleportData()
     data.rotation = rotation;
     data.flags = flags;
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         data.SwapEndian();
 
-    _FUN_00485990(0x4c455458, &data, sizeof(data));
+    AddChunkData(0x4c455458, &data, sizeof(data));
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         data.SwapEndian();
 }
 
@@ -312,7 +316,7 @@ struct QuantityData
     char _pad[0x1C];
     unsigned char byte1C;
     void SetQuantity(unsigned int);
-    void FUN_006f4ed0(ActorPackageContext*);
+    void SetLocation(ActorPackageContext*);
     void SetVec(BSSimpleList<TESFile*>*);
     void CopyFrom(void*);
 };
@@ -323,17 +327,17 @@ struct QuantityData
 void QuantityData::CopyFrom(void* apOther)
 {
     SetQuantity(reinterpret_cast<GO*>(apOther)->operator unsigned int());
-    FUN_006f4ed0(((BaseProcess*)apOther)->BaseProcess::GetCurrentProcessData());
+    SetLocation(((BaseProcess*)apOther)->BaseProcess::GetCurrentProcessData());
     SetVec(((TESForm*)apOther)->GetSourceFiles());
     byte1C = ((QuantityData*)apOther)->byte1C;
 }
 
-struct Call_439090
+struct Equal_Call
 {
-    bool _Call_439090(void* pObject);
+    bool Equal(void* pObject);
 };
 
-struct FUN_0043a860_shell
+struct DoorTeleportData_Compare_Class
 {
     bool DoorTeleportData_Compare(TeleportableReference* apCompare);
 };
@@ -344,18 +348,18 @@ struct FUN_0043a860_shell
 // pdb: DoorTeleportData::LoadGame | TeleportData.obj | retail, object-file run extension, low
 // pdb note: debug build links it to DoorTeleportData::Compare
 // pdb locals: ilinkedDoorID
-bool FUN_0043a860_shell::DoorTeleportData_Compare(TeleportableReference* apCompare)
+bool DoorTeleportData_Compare_Class::DoorTeleportData_Compare(TeleportableReference* apCompare)
 {
     if (reinterpret_cast<const GO*>(this)->operator unsigned int() !=
         reinterpret_cast<const GO*>(apCompare)->operator unsigned int())
         return true;
 
-    if (reinterpret_cast<Call_439090*>(reinterpret_cast<BaseProcess*>(this)->BaseProcess::GetCurrentProcessData())
-            ->_Call_439090(reinterpret_cast<BaseProcess*>(apCompare)->BaseProcess::GetCurrentProcessData()))
+    if (reinterpret_cast<Equal_Call*>(reinterpret_cast<BaseProcess*>(this)->BaseProcess::GetCurrentProcessData())
+            ->Equal(reinterpret_cast<BaseProcess*>(apCompare)->BaseProcess::GetCurrentProcessData()))
         return true;
 
-    if (reinterpret_cast<Call_439090*>(reinterpret_cast<TESForm*>(this)->GetSourceFiles())
-            ->_Call_439090(reinterpret_cast<TESForm*>(apCompare)->GetSourceFiles()))
+    if (reinterpret_cast<Equal_Call*>(reinterpret_cast<TESForm*>(this)->GetSourceFiles())
+            ->Equal(reinterpret_cast<TESForm*>(apCompare)->GetSourceFiles()))
         return true;
 
     if (*(reinterpret_cast<unsigned char*>(this) + 0x1c) != *(reinterpret_cast<unsigned char*>(apCompare) + 0x1c))
@@ -364,7 +368,7 @@ bool FUN_0043a860_shell::DoorTeleportData_Compare(TeleportableReference* apCompa
     return false;
 }
 
-struct FUN_0043a8f0_shell
+struct ExtraTeleport_GetSaveSize_Class
 {
     unsigned short __thiscall ExtraTeleport_GetSaveSize();
 };
@@ -374,7 +378,7 @@ struct FUN_0043a8f0_shell
 // src: COMMUNITY 0x0043a8f0
 // pdb: DoorTeleportData::InitLoadGame | TeleportData.obj | retail, object-file run extension, low
 // pdb locals: ilinkedDoorID
-unsigned short __thiscall FUN_0043a8f0_shell::ExtraTeleport_GetSaveSize()
+unsigned short __thiscall ExtraTeleport_GetSaveSize_Class::ExtraTeleport_GetSaveSize()
 {
     unsigned short v = 0;
     v += 0xc;
@@ -386,11 +390,11 @@ unsigned short __thiscall FUN_0043a8f0_shell::ExtraTeleport_GetSaveSize()
 class Other
 {
   public:
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
 };
 
 #include "../../include/TESSaveLoadGame.h"
-extern TESSaveLoadGame* DAT_011de45c;
+extern TESSaveLoadGame* g_TESSaveLoadGame_011de45c_2;
 
 struct Thing
 {
@@ -406,17 +410,17 @@ struct Thing
 // pdb locals: ilinkedDoorID
 void Thing::Save()
 {
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(m_data04, 0xc);
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(m_data10, 0xc);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(m_data04, 0xc);
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(m_data10, 0xc);
     int formID = 0;
     if (m_object != 0)
-        formID = m_object->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    DAT_011de45c->TESSaveLoadGame_SaveNumericID(&formID, 4);
+        formID = m_object->GetFormID_0084e3a0_2();
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&formID, 4);
 }
 
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormId);
 
-namespace s835fe0 {
+namespace ResolveRef_Class {
 
 struct RefHandle
 {
@@ -425,7 +429,7 @@ struct RefHandle
     void ResolveRef(void* pvUnused);
 };
 
-// Replaces m_pkRef with the result of FUN_004839c0 cast to TESObjectREFR, or null if m_pkRef is null.
+// Replaces m_pkRef with the result of GetFormByNumericID cast to TESObjectREFR, or null if m_pkRef is null.
 // @fnv 0x00835fe0
 // pdb: DoorTeleportData::InitLoadGame | TeleportData.obj | retail, call graph, low
 // pdb note: debug build links it to FalloutRadio::FORadioReceiver::InitLoadGame
@@ -460,7 +464,7 @@ bool __thiscall TESObjectREFR_ext::GetReferencePersistence()
 
 // Returns true when either called predicate is true; otherwise returns false.
 // @fnv 0x009a96f0
-// src: XBOX_PDB 0x009a96f0
+// src: XBOX_RETAIL_PDB 0x009a96f0
 // pdb: CombatUtilities::CanActorExistInSpace | CombatUtilities.obj | retail, upstream name already matches, high
 // pdb params: apActor, arWorldLocation
 bool CombatUtilities_CanActorExistInSpace(TESObjectREFR* apActor, CoordinateTriple* arWorldLocation)
@@ -472,16 +476,16 @@ bool CombatUtilities_CanActorExistInSpace(TESObjectREFR* apActor, CoordinateTrip
     return false;
 }
 
-struct FUN_0043a590_shell : public TeleportableReference
+struct DoorTeleportData_View : public TeleportableReference
 {
     bool DoorTeleportData_InitItem(TESForm*);
 };
 
-void __cdecl FUN_00485d50(unsigned int* formID, TESFile* file);
+void __cdecl AddCompileIndex(unsigned int* formID, TESFile* file);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int formID);
 void __cdecl Warning_005b5e40(const char* fmt, ...);
-int __cdecl FUN_00ec7595(double x);
-int __cdecl FUN_00ec75b1(double x);
+int __cdecl _FNV_Finite(double x);
+int __cdecl _FNV_IsNaN(double x);
 
 struct TeleportFormTypeName
 {
@@ -490,18 +494,18 @@ struct TeleportFormTypeName
     int unk08;
 };
 
-extern TeleportFormTypeName DAT_01187004[];
+extern TeleportFormTypeName g_aFormTypeDescriptionTable[];
 
 // Resolves the linked door, checks its form type, and resets position or rotation to zero when their checks fail.
 // @fnv 0x0043a590
-// src: XBOX_PDB 0x0043a590
+// src: XBOX_RETAIL_PDB 0x0043a590
 // pdb: DoorTeleportData::InitItem | TeleportData.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: tempID
-bool FUN_0043a590_shell::DoorTeleportData_InitItem(TESForm* apOwner)
+bool DoorTeleportData_View::DoorTeleportData_InitItem(TESForm* apOwner)
 {
     unsigned int formID = (unsigned int)m_pLinkedDoorReference;
-    FUN_00485d50(&formID, apOwner->GetFile(-1));
+    AddCompileIndex(&formID, apOwner->GetFile(-1));
     m_pLinkedDoorReference = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID));
     if (!m_pLinkedDoorReference)
     {
@@ -511,20 +515,20 @@ bool FUN_0043a590_shell::DoorTeleportData_InitItem(TESForm* apOwner)
     if (((TESFormTypeView*)m_pLinkedDoorReference->GetObjectReference())->GetFormType() != 0x1C)
     {
         Warning_005b5e40(FNV_InvalidDoor, formID,
-                     DAT_01187004[((TESFormTypeView*)m_pLinkedDoorReference->GetObjectReference())->GetFormType()].name,
+                     g_aFormTypeDescriptionTable[((TESFormTypeView*)m_pLinkedDoorReference->GetObjectReference())->GetFormType()].name,
                      ((TESForm*)m_pLinkedDoorReference->GetObjectReference())->GetName(),
                      ((TESForm*)m_pLinkedDoorReference->GetObjectReference())->GetFormID());
         m_pLinkedDoorReference = 0;
         return false;
     }
-    if (!FUN_00ec7595(position.x) || !FUN_00ec7595(position.y) || !FUN_00ec7595(position.z) ||
-        FUN_00ec75b1(position.x) || FUN_00ec75b1(position.y) || FUN_00ec75b1(position.z))
+    if (!_FNV_Finite(position.x) || !_FNV_Finite(position.y) || !_FNV_Finite(position.z) ||
+        _FNV_IsNaN(position.x) || _FNV_IsNaN(position.y) || _FNV_IsNaN(position.z))
     {
         Warning_005b5e40(FNV_BadLocation);
         position = NiPoint3::ZERO;
     }
-    if (!FUN_00ec7595(rotation.x) || !FUN_00ec7595(rotation.y) || !FUN_00ec7595(rotation.z) ||
-        FUN_00ec75b1(rotation.x) || FUN_00ec75b1(rotation.y) || FUN_00ec75b1(rotation.z))
+    if (!_FNV_Finite(rotation.x) || !_FNV_Finite(rotation.y) || !_FNV_Finite(rotation.z) ||
+        _FNV_IsNaN(rotation.x) || _FNV_IsNaN(rotation.y) || _FNV_IsNaN(rotation.z))
     {
         Warning_005b5e40(FNV_BadAngle);
         rotation = NiPoint3::ZERO;

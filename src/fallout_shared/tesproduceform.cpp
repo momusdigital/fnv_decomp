@@ -11,6 +11,7 @@ void* __cdecl memset(void* p, int c, unsigned int n);
 
 // Sets the int at offset 4 to 0 and zeroes the 4 bytes at offset 8 of this object.
 // @fnv 0x0048b590
+// src: XBOX_DEBUG_PDB 0x0048b590
 // pdb: TESProduceForm::InitializeDataComponent | TESProduceForm.obj | debug, vtable slot, medium
 void TESProduceForm::Init()
 {
@@ -32,8 +33,9 @@ void TESProduceForm::SetAllProductionChances(void* apiChances)
 }
 
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
-void __cdecl _FUN_00485910(unsigned int, unsigned int);
+void __cdecl AddChunk(unsigned int, unsigned int);
 // @fnv 0x0048b5c0
+// src: XBOX_RETAIL_PDB 0x0048b5c0
 // pdb: TESProduceForm::Save | TESProduceForm.obj | retail, upstream name already matches, high
 // pdb locals: itempint
 void TESProduceForm::Save()
@@ -41,14 +43,15 @@ void TESProduceForm::Save()
     unsigned int tmp;
     if (pFormIngredient != 0)
     {
-        tmp = pFormIngredient->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-        _FUN_00485910(0x47494650, tmp);
+        tmp = pFormIngredient->GetFormID_0084e3a0_2();
+        AddChunk(0x47494650, tmp);
     }
     TESForm_AddChunkArray(0x43504650, iProduceChance, 4);
 }
 
 // Casts apCopyFC to TESProduceForm, initializes this from its ingredient value, then copies the data at offset 8.
 // @fnv 0x0048b610
+// src: XBOX_RETAIL_PDB 0x0048b610
 // pdb: TESProduceForm::CopyComponent | TESProduceForm.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pCopy
@@ -64,6 +67,7 @@ void TESProduceForm::CopyFromBase(BaseFormComponent* apCopyFC)
 extern "C" int __cdecl memcmp(const void* a, const void* b, size_t n);
 // Compares production chance bytes and the ingredient value against another component, returning true when they differ or the other is not a TESProduceForm.
 // @fnv 0x0048b6a0
+// src: XBOX_RETAIL_PDB 0x0048b6a0
 // pdb: TESProduceForm::CompareComponent | TESProduceForm.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcompare
@@ -83,9 +87,9 @@ void ResolveFormID(unsigned int* apFormID, TESFile* apFile);
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
 void FNV_Warning(const char* apMsg, ...);
 
-extern const char DAT_0101d2b4[];
-extern const char DAT_0101d2f8[];
-extern const char DAT_0101d340[];
+extern const char str_MASTERFILEUnableToFindIngredientOn[];
+extern const char str_MASTERFILEUnableToFindIngredientOn_0101d2f8[];
+extern const char str_MASTERFILEUnableToFindIngredientOn_0101d340[];
 
 // Resolves pIngredient's form ID through the file, re-looks it up as an IngredientItem, and warns if the lookup fails.
 // @fnv 0x0048b720
@@ -106,16 +110,16 @@ void TESProduceForm::InitItem(TESForm* apOwner)
             {
                 if (apOwner->GetFormEditorIDLength())
                 {
-                    FNV_Warning(DAT_0101d340, formID, apOwner->GetName());
+                    FNV_Warning(str_MASTERFILEUnableToFindIngredientOn_0101d340, formID, apOwner->GetName());
                 }
                 else
                 {
-                    FNV_Warning(DAT_0101d2f8, formID, apOwner->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                    FNV_Warning(str_MASTERFILEUnableToFindIngredientOn_0101d2f8, formID, apOwner->GetFormID_0084e3a0_2());
                 }
             }
             else
             {
-                FNV_Warning(DAT_0101d2b4, formID);
+                FNV_Warning(str_MASTERFILEUnableToFindIngredientOn, formID);
             }
         }
     }

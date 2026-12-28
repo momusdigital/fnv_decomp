@@ -42,8 +42,8 @@ public:
     void Delete();                                                 // 0x006b6390: `delete this` (the deleting destructor)
     void CopyTo(NavMeshInfo*);
     bool NavMeshInfo_GetDisabled() const;
-    void FUN_0069ad00(NiPointer<NavMesh>&);
-    float FUN_007df1f0() const;
+    void GetNavMesh(NiPointer<NavMesh>&);
+    float GetDuration_007df1f0() const;
     NavMeshBounds* GetBounds();
     TESObjectCELL* GetInteriorCell();
     unsigned int GetNavMeshID();

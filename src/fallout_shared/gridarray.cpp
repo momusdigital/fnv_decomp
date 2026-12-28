@@ -10,6 +10,7 @@ void GridArray::Init()
 }
 
 // @fnv 0x004b9eb0
+// src: XBOX_RETAIL_PDB 0x004b9eb0
 // pdb: GridArray::DetachAll | GridArray.obj | retail, vtable slot, high
 // pdb locals: x, y
 void GridArray::DetachAllCells()
@@ -29,6 +30,7 @@ GridArray::~GridArray()
 }
 
 // @fnv 0x004b9e90
+// src: XBOX_DEBUG_PDB 0x004b9e90
 // pdb: GridArray::KillAll | GridArray.obj | debug, vtable slot, medium
 void GridArray::AttachAllCells()
 {
@@ -37,6 +39,7 @@ void GridArray::AttachAllCells()
 
 // Computes the offset from the current cell to (aiX, aiY), shifts by it, and returns whether the offset was non-zero.
 // @fnv 0x004b9f10
+// src: XBOX_RETAIL_PDB 0x004b9f10
 // pdb: GridArray::SetCenter | GridArray.obj | retail, vtable slot, high
 // pdb params: aiX, aiY
 // pdb locals: ioffY, ioffX
@@ -51,8 +54,9 @@ bool GridArray::SetGridPosition(int aiX, int aiY)
         return false;
 }
 
-int FUN_00ec7d40(int);
+int ConvertFloatToInt(int);
 // @fnv 0x004b9f70
+// src: XBOX_RETAIL_PDB 0x004b9f70
 // pdb: GridArray::Shift | GridArray.obj | retail, upstream name already matches, high
 // pdb params: aiCols, aiRows
 // pdb locals: icol, irow
@@ -62,7 +66,7 @@ void GridArray::Shift(int aiCols, int aiRows)
     unsigned int i = 0;
     iHorizontalPixelCenterObj += aiCols;
     iCenterPixelY += aiRows;
-    if ((unsigned int)FUN_00ec7d40(aiCols) >= iDimension || (unsigned int)FUN_00ec7d40(aiRows) >= iDimension)
+    if ((unsigned int)ConvertFloatToInt(aiCols) >= iDimension || (unsigned int)ConvertFloatToInt(aiRows) >= iDimension)
     {
         DetachAllCells();
         return;

@@ -22,7 +22,7 @@ public:
     {
         void* head;
         void* next;
-        void FUN_005ae3d0(loader::PackageRef* const&);
+        void AddHead_005ae3d0(loader::PackageRef* const&);
     };
 
     ExtraPackage();

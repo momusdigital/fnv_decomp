@@ -73,6 +73,7 @@ class hkpFirstPersonGunListener
 
 // hkpBallGun.h lacks reset; ECX carries the gun, and unused EDX preserves the thiscall stack.
 // @fnv 0x00e46ea0
+// src: XBOX_RETAIL_PDB 0x00e46ea0
 // pdb: hkpBallGun::reset | hkpBallGun.obj | retail, vtable slot, high
 // pdb params: world
 // pdb locals: rb
@@ -90,9 +91,9 @@ void __fastcall resetBallGun(hkpBallGun* gun, void*, hkpWorld* pkWorld) throw()
     }
 }
 
-static const float DAT_0101df44 = 0.2f;
-static const float DAT_0104ef80 = 40.0f;
-static const float DAT_0101b268 = 50.0f;
+static const float kFloat_0p2_0101df44 = 0.2f;
+static const float kFloat_40_0104ef80 = 40.0f;
+static const float kFloat_50_0101b268 = 50.0f;
 
 // The shared class lacks its constructor/destructor declarations. These entry points
 // reproduce their thiscall ABI and explicitly install the original derived vtable.
@@ -108,10 +109,10 @@ hkpBallGun* __fastcall hkpBallGun_ctor(hkpBallGun* gun, void*, int iNumBullets) 
 {
     reinterpret_cast<BallGunBaseConstructor>(&constructFirstPersonGunBase)(gun);
     *reinterpret_cast<void***>(gun) = ballGunVtable;
-    gun->m_bulletRadius = DAT_0101df44;
-    gun->m_bulletVelocity = DAT_0104ef80;
+    gun->m_bulletRadius = kFloat_0p2_0101df44;
+    gun->m_bulletVelocity = kFloat_40_0104ef80;
     gun->m_maxBulletsInWorld = iNumBullets;
-    gun->m_damageMultiplier = gun->m_bulletMass = DAT_0101b268;
+    gun->m_damageMultiplier = gun->m_bulletMass = kFloat_50_0101b268;
     gun->m_bulletOffsetFromCenter.setZero4();
     gun->m_type = 1;
     gun->m_name = "BallGun";

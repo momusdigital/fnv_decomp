@@ -3,20 +3,20 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 
 
-extern int DAT_0109cb9c;
-void __fastcall ReleaseStorage_00a5a390(void* p);
+extern int g_NiCameraVftable_0109cb9c;
+void __fastcall BaseTeardown(void* p);
 
-struct FUN_00a6fae0_Class
+struct DestroyNiCamera_Class
 {
-    void __thiscall UpdateFields_00a6fae0();
+    void __thiscall DestroyNiCamera();
 };
 
 // @fnv 0x00a6fae0
-// src: GUESS 0x00a6fae0 (confidence: low)
-void __thiscall FUN_00a6fae0_Class::UpdateFields_00a6fae0()
+// src: GUESS 0x00a6fae0 (confidence: medium)
+void __thiscall DestroyNiCamera_Class::DestroyNiCamera()
 {
-    *(int*)this = (int)&DAT_0109cb9c;
-    ReleaseStorage_00a5a390(this);
+    *(int*)this = (int)&g_NiCameraVftable_0109cb9c;
+    BaseTeardown(this);
 }
 
 // Lazily create the shader property for this geometry, picking the shader type by whether the geometry is skinned.
@@ -208,7 +208,7 @@ class B9F30Owner
 };
 
 // @fnv 0x00b69f30
-// src: XBOX_PDB 0x00b69f30
+// src: XBOX_RETAIL_PDB 0x00b69f30
 // pdb: WaterShaderProperty::GetWaterPass | WaterShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: apGeometry
 // pdb locals: bvertexcolors, pniagd, pbsagd

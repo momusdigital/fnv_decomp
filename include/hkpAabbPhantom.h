@@ -23,7 +23,7 @@ public:
     void __thiscall castRay(void* input, void* output);
     void hkpAabbPhantom_setAabb(const hkAabbQ& newAabb);
     void __thiscall hkpAabbPhantom_setAabb(const hkAabb& newAabb);
-    hkpAabbPhantom* FUN_00cf2cb0(const hkAabb& aabb, unsigned int collisionFilterInfo);
+    hkpAabbPhantom* hkpAabbPhantom_View(const hkAabb& aabb, unsigned int collisionFilterInfo);
     void __thiscall hkpAabbPhantom_castRay_00cf26b0(void* input, void* output);
     void hkpAabbPhantom_castRay_00cf26b0(const WorldRayCastInput& input, WorldRayCastOutput& output) const;
     void hkpAabbPhantom_linearCast(const hkpCollidable* toBeCast, const LinCastInputS& input, void* castCollector, void* startCollector);

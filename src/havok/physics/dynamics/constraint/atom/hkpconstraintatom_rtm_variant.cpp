@@ -14,7 +14,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 // Preserve this unit's intrinsic storage and aliasing model.
 #define _INCLUDED_MM2
-// Exe 0x00d21d10 FUN_00d21d10: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d21d10 BlendVelocitiesTowardSaved: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -32,7 +32,7 @@ extern "C" void _mm_store_ss(float*, LocalM128);
 #include "../../../../../../include/hkVector4q.h"
 #include "../../../../../../include/hkSimdRealq.h"
 #include "../../../../../../include/hkpModifierConstraintAtom.h"
-struct FUN_00d21ce0_cls
+struct hkpBridgeConstraintAtom_init_Class
 {
     void* m_base;
     void* m_pBridge;
@@ -41,14 +41,14 @@ struct FUN_00d21ce0_cls
 };
 int __cdecl hkpModifierConstraintAtom_addAllModifierDataToConstraintInfo(void* modifier, void* cinfo, void* usedFlagsOut);
 void __stdcall nullsub_31(int, int, int, int, int, int);
-struct FUN_00d21de0_cls
+struct hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom_Class
 {
     int unk00;
     int unk04;
     unsigned char unk08;
     unsigned char unk09;
     unsigned char unk0A;
-    FUN_00d21de0_cls* __thiscall hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a);
+    hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom_Class* __thiscall hkpSimpleContactConstraintAtom_hkpSimpleContactConstraintAtom(int a);
 };
 #include "../../../../../../include/hkMatrix3.h"
 
@@ -133,14 +133,14 @@ struct ComChangerAtom
     Vec4 m_kDisplacementA;
     Vec4 m_kDisplacementB;
 
-    void UpdateFields_00d22160(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB, BodyVelocity& velB);
+    void ShiftCentersOfMassForResponse(const void* cp, InitInput& inA, BodyVelocity& velA, InitInput& inB, BodyVelocity& velB);
 };
-extern LocalM128 DAT_012689a0;
-extern LocalM128 DAT_012689b0;
-extern LocalM128 DAT_012689c0;
-extern LocalM128 DAT_012689d0;
+extern LocalM128 g_kSavedLinearVelocityA;
+extern LocalM128 g_kSavedAngularVelocityA;
+extern LocalM128 g_kSavedLinearVelocityB;
+extern LocalM128 g_kSavedAngularVelocityB;
 void __stdcall SetGlobalVectors(int, int, const LocalM128* source1, int, const LocalM128* source2);
-struct Cls_00d21fc0
+struct CopyData_Class
 {
     int unk00;
     int unk04;
@@ -154,16 +154,16 @@ struct Cls_00d21fc0
     void __thiscall CopyData_00d21fc0(LocalM128* a, int b, int c, int d, int e, int out);
 };
 
-extern LocalM128 DAT_010ec7f0;
-extern LocalM128 DAT_012689a0;
-extern LocalM128 DAT_012689b0;
-extern LocalM128 DAT_012689c0;
-extern LocalM128 DAT_012689d0;
-static inline LocalM128 Blend_d21d10(const LocalM128& v, const LocalM128& kRef, const float& t)
+extern LocalM128 ones_010ec7f0;
+extern LocalM128 g_kSavedLinearVelocityA;
+extern LocalM128 g_kSavedAngularVelocityA;
+extern LocalM128 g_kSavedLinearVelocityB;
+extern LocalM128 g_kSavedAngularVelocityB;
+static inline LocalM128 BlendVelocitiesTowardSaved(const LocalM128& v, const LocalM128& kRef, const float& t)
 {
     LocalM128 s = _mm_load_ss(&t);
     s = _mm_shuffle_ps(s, s, 0);
-    return _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, s), kRef), _mm_mul_ps(v, s));
+    return _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, s), kRef), _mm_mul_ps(v, s));
 }
 struct SoftContactVelocityBlend
 {
@@ -176,15 +176,15 @@ struct SoftContactVelocityBlend
     int unk18;
     int unk1C;
     float m_fWeight;
-    void UpdateState_00d21d10(int a1, int a2, int a3, LocalM128* pkA, int a5, LocalM128* pkB);
+    void BlendVelocitiesTowardSaved_00d21d10(int a1, int a2, int a3, LocalM128* pkA, int a5, LocalM128* pkB);
 };
 // @fnv 0x00d21d10
-// src: GUESS 0x00d21d10 (confidence: low)
-void SoftContactVelocityBlend::UpdateState_00d21d10(int a1, int a2, int a3, LocalM128* pkA, int a5, LocalM128* pkB)
+// src: GUESS 0x00d21d10 (confidence: medium)
+void SoftContactVelocityBlend::BlendVelocitiesTowardSaved_00d21d10(int a1, int a2, int a3, LocalM128* pkA, int a5, LocalM128* pkB)
 {
     float t = m_fWeight;
-    pkA[0] = Blend_d21d10(pkA[0], DAT_012689a0, t);
-    pkA[1] = Blend_d21d10(pkA[1], DAT_012689b0, t);
-    pkB[0] = Blend_d21d10(pkB[0], DAT_012689c0, t);
-    pkB[1] = Blend_d21d10(pkB[1], DAT_012689d0, t);
+    pkA[0] = BlendVelocitiesTowardSaved(pkA[0], g_kSavedLinearVelocityA, t);
+    pkA[1] = BlendVelocitiesTowardSaved(pkA[1], g_kSavedAngularVelocityA, t);
+    pkB[0] = BlendVelocitiesTowardSaved(pkB[0], g_kSavedLinearVelocityB, t);
+    pkB[1] = BlendVelocitiesTowardSaved(pkB[1], g_kSavedAngularVelocityB, t);
 }

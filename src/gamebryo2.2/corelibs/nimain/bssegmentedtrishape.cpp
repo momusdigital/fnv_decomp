@@ -14,26 +14,26 @@ void* __cdecl BSSegmentedTriShape_GetRTTI()
 }
 
 void __cdecl FinalizeEntries();
-void __cdecl FUN_00a745c0();
+void __cdecl NiTriShape_RenderImmediate();
 
 // @fnv 0x00a87120
-// src: XBOX_PDB 0x00a87120
+// src: XBOX_RETAIL_PDB 0x00a87120
 // pdb: BSSegmentedTriShape::RenderImmediate | BSSegmentedTriShape.obj | retail, upstream name already matches, high
 // pdb params: pkRenderer
 void __cdecl BSSegmentedTriShape_RenderImmediate()
 {
     FinalizeEntries();
-    FUN_00a745c0();
+    NiTriShape_RenderImmediate();
 }
 
-struct FUN_00a86ff0_shell
+struct SetEntryActive_Class
 {
     void SetEntryActive(unsigned int index);
 };
 
 // Sets the byte at offset 8 of the 20-byte entry at index to whether its dword at offset 4 is nonzero, then sets the flag at 0xcc.
 // @fnv 0x00a86ff0
-void __thiscall FUN_00a86ff0_shell::SetEntryActive(unsigned int index)
+void __thiscall SetEntryActive_Class::SetEntryActive(unsigned int index)
 {
     unsigned char* p = (unsigned char*)this;
     void* arr = *(void**)(p + 0xc4);
@@ -43,24 +43,25 @@ void __thiscall FUN_00a86ff0_shell::SetEntryActive(unsigned int index)
     *(p + 0xcc) = 1;
 }
 
-void __fastcall FUN_00a89760(void*);
+void __fastcall DestroyEmptyDerivedObject(void*);
 void __cdecl _delete(void*, unsigned int);
 extern "C" MemoryManager g_memoryManager;
-extern "C" void* DAT_0109e834;
+extern "C" void* BSSegmentedTriShape_vtable;
 
-struct FUN_00a87290_shell
+struct NiRefObject
 {
-    void* __thiscall FUN_00a87290(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Sets the vtable, deallocates the pointer at offset 0xc4, calls FUN_00a89760 on this, and frees the object with _delete when flags has bit 0 set.
+// Sets the vtable, deallocates the pointer at offset 0xc4, calls DestroyEmptyDerivedObject on this, and frees the object with _delete when flags has bit 0 set.
 // @fnv 0x00a87290
-void* __thiscall FUN_00a87290_shell::FUN_00a87290(unsigned int flags)
+// src: EXE 0x00a87290
+void* __thiscall NiRefObject::ScalarDeletingDestructor(unsigned int flags)
 {
     void* old = *(void**)((char*)this + 0xc4);
-    *(void**)this = &DAT_0109e834;
+    *(void**)this = &BSSegmentedTriShape_vtable;
     g_memoryManager.DeallocateAlias(old);
-    FUN_00a89760(this);
+    DestroyEmptyDerivedObject(this);
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
@@ -138,16 +139,16 @@ void Target::DisableEntry(unsigned int index)
 }
 
 void __cdecl FinalizeEntries();
-void __cdecl FUN_00a74600();
-// Calls FinalizeEntries then FUN_00a74600 in sequence.
+void __cdecl OnlyRenderImmediate();
+// Calls FinalizeEntries then OnlyRenderImmediate in sequence.
 // @fnv 0x00a87130
-// src: XBOX_PDB 0x00a87130
+// src: XBOX_RETAIL_PDB 0x00a87130
 // pdb: BSSegmentedTriShape::OnlyRenderImmediate | BSSegmentedTriShape.obj | retail, upstream name already matches, high
 // pdb params: pkRenderer
 void __cdecl BSSegmentedTriShape_OnlyRenderImmediate()
 {
     FinalizeEntries();
-    FUN_00a74600();
+    OnlyRenderImmediate();
 }
 
 struct InputState
@@ -180,7 +181,7 @@ struct Record
     bool selected;
 };
 
-struct FUN_00a872d0_shell
+struct ResetRecordSelection_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -241,7 +242,7 @@ struct FUN_00a872d0_shell
 // @fnv 0x00a872d0
 // pdb: NiXenonRenderTargetGroupData::~NiXenonRenderTargetGroupData | NiXenonRenderTargetGroupData.obj | retail, object-file run extension, low
 // pdb locals: ui
-void FUN_00a872d0_shell::ResetRecordSelection()
+void ResetRecordSelection_Class::ResetRecordSelection()
 {
     records[0].selected = true;
     records[0].count = input->count;
@@ -254,7 +255,7 @@ void FUN_00a872d0_shell::ResetRecordSelection()
     dirty = false;
 }
 
-extern "C" MemoryManager DAT_011f6238;
+extern "C" MemoryManager g_memoryManager_011f6238_2;
 
 struct EntryPod70
 {
@@ -266,27 +267,27 @@ struct EntryPod70
 
     static void* operator new[](unsigned int aSize)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(aSize);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(aSize);
     }
     static void operator delete[](void* apBlock)
     {
-        DAT_011f6238.Deallocate(apBlock);
+        g_memoryManager_011f6238_2.Deallocate(apBlock);
     }
 };
 
-struct FUN_00a871a0_cls : Target
+struct NiTriShape : Target
 {
     void NiTriShape_CopyMembers(Target* apDst, unsigned int aFlag);
     void CopyEntries(Target* apDst, unsigned int aFlag);
 };
-// Calls FUN_00a744c0, frees apDst->entries, then copies unkC8 and active and deep-copies the entries array into apDst, or clears it when entries is null.
+// Calls CopyMembers, frees apDst->entries, then copies unkC8 and active and deep-copies the entries array into apDst, or clears it when entries is null.
 // @fnv 0x00a871a0
-void FUN_00a871a0_cls::CopyEntries(Target* apDst, unsigned int aFlag)
+void NiTriShape::CopyEntries(Target* apDst, unsigned int aFlag)
 {
     NiTriShape_CopyMembers(apDst, aFlag);
     if (apDst->entries != 0)
     {
-        DAT_011f6238.Deallocate(apDst->entries);
+        g_memoryManager_011f6238_2.Deallocate(apDst->entries);
     }
     if (entries != 0)
     {
@@ -303,37 +304,38 @@ void FUN_00a871a0_cls::CopyEntries(Target* apDst, unsigned int aFlag)
     }
 }
 
-extern "C" void* DAT_0109e834;
+extern "C" void* BSSegmentedTriShape_vtable;
 
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 
-struct FUN_00a744a0_shell
+struct NiTriShape_Class
 {
-    void FUN_00a744a0();
+    void NiTriShape_View();
 };
 
-struct FUN_00a871a0_shell
+struct CopyEntries_Class
 {
     void CopyEntries(void* a, unsigned int b);
 };
 
-struct FUN_00a87340_cls
+struct NiXenonRenderTargetGroupData
 {
     Target* CreateTarget(unsigned int volatile flags);
 };
 
 // @fnv 0x00a87340
+// src: XBOX_RETAIL_PDB 0x00a87340
 // pdb: NiXenonRenderTargetGroupData::CreateTarget | NiXenonRenderTargetGroupData.obj | retail, upstream name already matches, high
 // pdb params: iWidth, iHeight, eFormat, eMultisampleType, kEDRAMSurfaceParams
 // pdb locals: pkD3DDevice9, pkRenderer, pkSurface, eD3DRet
-Target* FUN_00a87340_cls::CreateTarget(unsigned int volatile flags)
+Target* NiXenonRenderTargetGroupData::CreateTarget(unsigned int volatile flags)
 {
     Target* self = reinterpret_cast<Target*>(this);
     Target* obj = reinterpret_cast<Target*>(Object_DispatchCommandFour(0xd0));
     if (obj != 0)
     {
-        reinterpret_cast<FUN_00a744a0_shell*>(obj)->FUN_00a744a0();
-        obj->unk00 = (int)&DAT_0109e834;
+        reinterpret_cast<NiTriShape_Class*>(obj)->NiTriShape_View();
+        obj->unk00 = (int)&BSSegmentedTriShape_vtable;
         obj->entries = 0;
         obj->unkC8 = 0;
         obj->active = 0;
@@ -342,18 +344,18 @@ Target* FUN_00a87340_cls::CreateTarget(unsigned int volatile flags)
     {
         obj = 0;
     }
-    reinterpret_cast<FUN_00a871a0_shell*>(self)->CopyEntries(obj, flags);
+    reinterpret_cast<CopyEntries_Class*>(self)->CopyEntries(obj, flags);
     return obj;
 }
 
-namespace fnv_00a873b0 {
-struct S_a873b0_Bin
+namespace fnv_ReadFromStream {
+struct ReadFromStream_Bin
 {
     int unk00;
     unsigned int pos;
-    unsigned int(__cdecl* Read)(S_a873b0_Bin*, void*, unsigned int, unsigned int*, unsigned int);
+    unsigned int(__cdecl* Read)(ReadFromStream_Bin*, void*, unsigned int, unsigned int*, unsigned int);
 };
-struct S_a873b0_Stream
+struct ReadFromStream_Stream
 {
     int unk00;
     int unk04;
@@ -502,21 +504,21 @@ struct S_a873b0_Stream
     int unk240;
     int unk244;
     int unk248;
-    S_a873b0_Bin* istr;
+    ReadFromStream_Bin* istr;
 };
-struct S_a873b0_E : Entry
+struct ReadFromStream_E : Entry
 {
     static void* operator new[](unsigned int n)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(n);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(n);
     }
 };
-static __forceinline void S_a873b0_BinRead(S_a873b0_Bin* bin, void* v, unsigned int bytes)
+static __forceinline void ReadFromStream_BinRead(ReadFromStream_Bin* bin, void* v, unsigned int bytes)
 {
     unsigned int sz = bytes;
     bin->pos += bin->Read(bin, v, bytes, &sz, 1);
 }
-struct S_a873b0_Base
+struct NiParticleMeshes_Base
 {
     int unk00;
     int unk04;
@@ -567,14 +569,14 @@ struct S_a873b0_Base
     int unkb8;
     int unkbc;
     int unkc0;
-    void NiParticleMeshes_LoadBinary(S_a873b0_Stream* s);
+    void NiParticleMeshes_LoadBinary(ReadFromStream_Stream* s);
 };
-struct S_a873b0_T : S_a873b0_Base
+struct ReadFromStream_Class : NiParticleMeshes_Base
 {
     Entry* entries;
     unsigned int count;
     unsigned char active;
-    void ReadFromStream(S_a873b0_Stream* s);
+    void ReadFromStream(ReadFromStream_Stream* s);
 };
 
 // Reads the entry count and each entry's fields from the stream, allocates the entries array, and marks the object active.
@@ -582,19 +584,19 @@ struct S_a873b0_T : S_a873b0_Base
 // pdb: NiXenonRenderTargetGroupData::CreateDepthTarget | NiXenonRenderTargetGroupData.obj | debug, object-file run extension, low
 // pdb params: iWidth, iHeight, eFormat, eMultisampleType, kEDRAMSurfaceParams
 // pdb locals: pkD3DDevice9, uiAddress, pkRenderer, pkSurface, eD3DRet, uiTiles
-void S_a873b0_T::ReadFromStream(S_a873b0_Stream* pStream)
+void ReadFromStream_Class::ReadFromStream(ReadFromStream_Stream* pStream)
 {
     NiParticleMeshes_LoadBinary(pStream);
     if (entries)
-        DAT_011f6238.Deallocate(entries);
-    S_a873b0_BinRead(pStream->istr, &count, 4);
-    entries = new S_a873b0_E[count];
+        g_memoryManager_011f6238_2.Deallocate(entries);
+    ReadFromStream_BinRead(pStream->istr, &count, 4);
+    entries = new ReadFromStream_E[count];
     for (unsigned int i = 0; i < count; i++)
     {
         unsigned char b;
-        S_a873b0_BinRead(pStream->istr, &b, 1);
-        S_a873b0_BinRead(pStream->istr, &entries[i].unk00, 4);
-        S_a873b0_BinRead(pStream->istr, &entries[i].unk04, 4);
+        ReadFromStream_BinRead(pStream->istr, &b, 1);
+        ReadFromStream_BinRead(pStream->istr, &entries[i].unk00, 4);
+        ReadFromStream_BinRead(pStream->istr, &entries[i].unk04, 4);
         entries[i].enabled = 0;
         int v = entries[i].unk04;
         Entry* e = &entries[i];
@@ -610,7 +612,7 @@ void S_a873b0_T::ReadFromStream(S_a873b0_Stream* pStream)
     }
     active = 1;
 }
-}  // namespace fnv_00a873b0
+}  // namespace fnv_ReadFromStream
 
 typedef int(__cdecl* StreamIoFn)(void*, void*, unsigned int, unsigned int*, unsigned int);
 struct StreamFor87520
@@ -621,7 +623,7 @@ struct StreamFor87520
     StreamIoFn io;
 };
 void __stdcall NiParticleMeshes_SaveBinary(void* owner);
-struct FUN_00a87520_shell : Target
+struct ReadEntries_Class : Target
 {
     void ReadEntries(void* owner);
 };
@@ -630,7 +632,7 @@ struct FUN_00a87520_shell : Target
 // pdb: BSSegmentedTriShape::CopyMembers | BSSegmentedTriShape.obj | debug, object-file run extension, low
 // pdb params: pkDest, kCloning
 // pdb locals: i
-void FUN_00a87520_shell::ReadEntries(void* owner)
+void ReadEntries_Class::ReadEntries(void* owner)
 {
     NiParticleMeshes_SaveBinary(owner);
     StreamFor87520* stream = *(StreamFor87520**)((char*)owner + 0x250);
@@ -669,21 +671,21 @@ void FUN_00a87520_shell::ReadEntries(void* owner)
     } while (index < (unsigned int)unkC8);
 }
 
-struct S00a87040_Entry
+struct FinalizeEntries_Entry
 {
     int unk00;
     int unk04;
     unsigned char flagA;
     int unk0c;
     unsigned char flagB;
-    void Sum(const S00a87040_Entry& n)
+    void Sum(const FinalizeEntries_Entry& n)
     {
         int u4 = *(volatile int*)&unk04;
         unk0c = n.unk0c + u4;
     }
 };
 
-struct S00a87040_Obj
+struct FinalizeEntries_Class
 {
     int unk00;
     int unk04;
@@ -734,24 +736,24 @@ struct S00a87040_Obj
     int unkB8;
     int unkBC;
     int unkC0;
-    S00a87040_Entry* entries;
+    FinalizeEntries_Entry* entries;
     int count;
     unsigned char active;
-    S00a87040_Entry* at(int off)
+    FinalizeEntries_Entry* at(int off)
     {
-        return (S00a87040_Entry*)((char*)entries + off);
+        return (FinalizeEntries_Entry*)((char*)entries + off);
     }
     void FinalizeEntries();
 };
 
 // Propagates flags and sums values from the last entry down to the first, then clears the active flag.
 // @fnv 0x00a87040
-void S00a87040_Obj::FinalizeEntries()
+void FinalizeEntries_Class::FinalizeEntries()
 {
     if (active == 0)
         return;
 
-    S00a87040_Entry* last = &entries[count - 1];
+    FinalizeEntries_Entry* last = &entries[count - 1];
     if (last->unk04 == 0)
     {
         last->flagB = 0;
@@ -764,7 +766,7 @@ void S00a87040_Obj::FinalizeEntries()
 
     for (int i = count - 2; i >= 0; --i)
     {
-        S00a87040_Entry* e = &entries[i];
+        FinalizeEntries_Entry* e = &entries[i];
         unsigned char a = entries[i].flagA;
         if ((a != 0 && entries[i + 1].flagB != 0) || (e->unk04 == 0 && entries[i + 1].flagB != 0))
         {
@@ -795,16 +797,16 @@ struct ItemList
     unsigned short count;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int newCapacity);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int newCapacity);
 
-    void FUN_0096ae90(unsigned int index, void** item);
+    void SetAt_0096ae90(unsigned int index, void** item);
     inline unsigned int SetAtGrow(unsigned int index, void* item)
     {
         if (index >= this->capacity)
         {
-            this->FUN_0096ad30(index + this->growBy);
+            this->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + this->growBy);
         }
-        this->FUN_0096ae90(index, &item);
+        this->SetAt_0096ae90(index, &item);
         return index;
     }
     inline unsigned int Add(void* item)
@@ -813,15 +815,15 @@ struct ItemList
     }
 };
 
-extern "C" const char DAT_0109e928[];
-extern "C" const char DAT_0109e938[];
-extern "C" const char DAT_0109e94c[];
-extern "C" const char DAT_0109e95c[];
+extern "C" const char str_EmptySegments[];
+extern "C" const char str_DisabledSegment[];
+extern "C" const char str_EnabledSegment[];
+extern "C" const char str_NumSegments[];
 extern "C" void* BSSegmentedTriShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5b40 (old: g_011f5b40)
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* value);
 void* __cdecl NiGetViewerString_00a7d510(const char* fmt, unsigned int value);
 
-struct S00a87620_Obj
+struct BSSegmentedTriShape
 {
     int unk00;
     int unk04;
@@ -875,19 +877,20 @@ struct S00a87620_Obj
     Entry* entries;
     unsigned int count;
     unsigned char active;
-    void FUN_00a74690(ItemList* list);
+    void GetViewerStrings(ItemList* list);
     void AddToItemList(ItemList* pkStrings);
 };
 
 // @fnv 0x00a87620
+// src: XBOX_RETAIL_PDB 0x00a87620
 // pdb: BSSegmentedTriShape::GetViewerStrings | BSSegmentedTriShape.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: inumEmptySegments, i
-void S00a87620_Obj::AddToItemList(ItemList* pkStrings)
+void BSSegmentedTriShape::AddToItemList(ItemList* pkStrings)
 {
-    this->FUN_00a74690(pkStrings);
+    this->GetViewerStrings(pkStrings);
     pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(BSSegmentedTriShape_ms_RTTI));
-    pkStrings->Add(NiGetViewerString_00a7d510(DAT_0109e95c, this->count));
+    pkStrings->Add(NiGetViewerString_00a7d510(str_NumSegments, this->count));
 
     if (this->entries != 0)
     {
@@ -898,12 +901,12 @@ void S00a87620_Obj::AddToItemList(ItemList* pkStrings)
             {
                 if (this->entries[i].enabled)
                 {
-                    void* item = NiGetViewerString_00a7d510(DAT_0109e94c, i);
+                    void* item = NiGetViewerString_00a7d510(str_EnabledSegment, i);
                     pkStrings->Add(item);
                 }
                 else
                 {
-                    void* item = NiGetViewerString_00a7d510(DAT_0109e938, i);
+                    void* item = NiGetViewerString_00a7d510(str_DisabledSegment, i);
                     pkStrings->Add(item);
                 }
             }
@@ -912,6 +915,6 @@ void S00a87620_Obj::AddToItemList(ItemList* pkStrings)
                 nullCount++;
             }
         }
-        pkStrings->Add(NiGetViewerString_00a7d510(DAT_0109e928, nullCount));
+        pkStrings->Add(NiGetViewerString_00a7d510(str_EmptySegments, nullCount));
     }
 }

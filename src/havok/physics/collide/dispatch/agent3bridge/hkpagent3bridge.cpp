@@ -41,7 +41,7 @@ struct Context
 };
 // Fills a CallbackTable with the callback functions and flags, then passes it to AddEntry with -1, -1.
 // @fnv 0x00d923b0
-// src: HAVOK_LIB 0x00d923b0
+// src: XBOX_RETAIL_PDB 0x00d923b0
 // pdb: hkAgent3Bridge::registerAgent3 | hkpAgent3Bridge.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: f

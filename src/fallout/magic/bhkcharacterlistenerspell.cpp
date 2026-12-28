@@ -15,7 +15,7 @@ const NiRTTI* bhkCharacterProxy::GetRTTI() const
 }
 
 // @fnv 0x00806f10
-// src: COMMUNITY 0x00806f10
+// src: GUESS 0x00806f10 (confidence: medium)
 unsigned int __fastcall bhkCharacterController_GetCinfoSize(bhkCharacterProxy*)
 {
     return 0xc0;
@@ -27,16 +27,16 @@ struct ProxyHolder
 {
     const char* hkpCharacterProxy_getLinearVelocity();
 };
-struct Holder00807080
+struct bhkCharacterProxy_Holder
 {
     const char* bhkCharacterProxy_GethkLinearVelocity();
 };
-// Looks up a proxy holder via GetReferenceFlags; if found, returns its FUN_00cac950 result, otherwise returns FUN_00458b20's result.
+// Looks up a proxy holder via GetReferenceFlags; if found, returns its hkpCharacterProxy_getLinearVelocity result, otherwise returns hkVector4_getZero's result.
 // @fnv 0x00807080
-// src: XBOX_PDB 0x00807080
+// src: XBOX_RETAIL_PDB 0x00807080
 // pdb: bhkCharacterProxy::GethkLinearVelocity | bhkCharacterListenerSpell.obj | retail, upstream name already matches, high
 // pdb locals: vretVal, pp
-const char* Holder00807080::bhkCharacterProxy_GethkLinearVelocity()
+const char* bhkCharacterProxy_Holder::bhkCharacterProxy_GethkLinearVelocity()
 {
     ProxyHolder* pProxy = (ProxyHolder*)GetReferenceFlags(this);
     const char* pResult = hkVector4_getZero();
@@ -91,7 +91,7 @@ struct Node
 struct Str20
 {
     int unk00;
-    void __thiscall FUN_008c71b0(void* p);
+    void __thiscall ConstructChangeFlags_Class(void* p);
     int __thiscall CFilter_GetLayer();
 };
 
@@ -153,7 +153,7 @@ struct Arg2
 
 struct Owner1
 {
-    Node* __thiscall EvaluateValue_00807770(int i);
+    Node* __thiscall GetEntryAt(int i);
 };
 
 struct Global
@@ -171,9 +171,9 @@ struct ProxyUpdate
     void __thiscall bhkCharacterListenerSpell_processConstraintsCallback(Owner1* arManifold, Arg2* arInput);
 };
 
-// For each item, checks its node's m_48 and calls FUN_004a3f10 on the item when branch conditions are met.
+// For each item, checks its node's m_48 and calls SetValue on the item when branch conditions are met.
 // @fnv 0x00806f20
-// src: COMMUNITY 0x00806f20
+// src: XBOX_RETAIL_PDB 0x00806f20
 // pdb: bhkCharacterListenerSpell::processConstraintsCallback | bhkCharacterListenerSpell.obj | retail, upstream name already matches, high
 // pdb params: arManifold, arInput
 // pdb locals: iorigConstraints, i, elayer, pbody, ifilter, rsurface, rpnt, ptarget
@@ -183,10 +183,10 @@ void ProxyUpdate::bhkCharacterListenerSpell_processConstraintsCallback(Owner1* a
     for (int i = 0; i < count; i++)
     {
         Item* item = arInput->m_48 + i;
-        Node* pNode = arManifold->EvaluateValue_00807770(i);
+        Node* pNode = arManifold->GetEntryAt(i);
         int iResult1 = hkpGetRigidBody(pNode->m_48);
         Str20 s;
-        s.FUN_008c71b0(pNode->m_48->hkpCollidable_getCollisionFilterInfo());
+        s.ConstructChangeFlags_Class(pNode->m_48->hkpCollidable_getCollisionFilterInfo());
         int iResult3 = s.CFilter_GetLayer();
         if (iResult1 == 0)
         {

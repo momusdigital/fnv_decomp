@@ -16,6 +16,7 @@ PTYPE SandBoxActorPackageData::GetPackageType()
 }
 
 // @fnv 0x006827b0
+// src: XBOX_RETAIL_PDB 0x006827b0
 // pdb: BSTempEffect::BSTempEffect | BSTempEffect.obj | retail, upstream name already matches, high
 // pdb params: apCell, afLifetime
 BSTempEffect::BSTempEffect(TESObjectCELL* apCell, float afLifetime)
@@ -27,6 +28,7 @@ BSTempEffect::BSTempEffect(TESObjectCELL* apCell, float afLifetime)
 }
 
 // @fnv 0x00682860
+// src: XBOX_DEBUG_PDB 0x00682860
 // pdb: BSTempEffect::~BSTempEffect | BSTempEffect.obj | debug, upstream name already matches, high
 BSTempEffect::~BSTempEffect()
 {
@@ -37,17 +39,18 @@ BSTempEffect::~BSTempEffect()
 }
 
 // @fnv 0x009cbb10
+// src: EXE 0x009cbb10
 int BSTempEffect::GetType()
 {
     return 3;
 }
 
-extern const char* const g_011d6a90_arg1;
+extern const char* const BSTempEffectDebris_ms_RTTI_base;
 
 // @fnv 0x00682800
 const NiRTTI* BSTempEffect::GetRTTI() const
 {
-    return reinterpret_cast<const NiRTTI*>(&g_011d6a90_arg1);
+    return reinterpret_cast<const NiRTTI*>(&BSTempEffectDebris_ms_RTTI_base);
 }
 
 // @fnv 0x006828e0
@@ -71,6 +74,7 @@ void BSTempEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x00682810
+// src: EXE 0x00682810
 void BSTempEffect::Initialize()
 {
     bInitialized = true;
@@ -132,11 +136,11 @@ bool BSTempEffect::LoadGame()
 
     g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&m_fParticleParameter5, 4);
     g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&fAge, 4);
-    g_TESSaveLoadGame->FUN_00857aa0(&formID, 4);
+    g_TESSaveLoadGame->LoadNumericID_Class(&formID, 4);
 
     pCell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(formID));
 
-    if (!pCell || !pCell->Get3D_00545cb0())
+    if (!pCell || !pCell->TESObjectCELL_Get3D())
         result = false;
 
     return result;

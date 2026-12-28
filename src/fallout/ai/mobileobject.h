@@ -7,29 +7,29 @@
 // @fnv 0x008ae4c0
 NiPoint3* MobileObject::GetPos() const
 {
-    if (!IsSwimming_005a2030())
+    if (!IsMovingAtRunSpeed_005a2030())
         return reinterpret_cast<NiPoint3*>(
             reinterpret_cast<TESTopicInfo*>(const_cast<MobileObject*>(this))->GetAddTopicList());
-    if (GetRelevantWaterHeight() == DAT_010241b0)
+    if (GetRelevantWaterHeight() == kDouble_m3p40282e38_010241b0)
         return reinterpret_cast<NiPoint3*>(
             reinterpret_cast<TESTopicInfo*>(const_cast<MobileObject*>(this))->GetAddTopicList());
-    ++DAT_011df880;
-    if (DAT_011df880 >= 5)
-        DAT_011df880 = 0;
-    DAT_011df7a0[DAT_011df880] = *reinterpret_cast<NiPoint3*>(
+    ++g_iWaterHeightSampleIndex;
+    if (g_iWaterHeightSampleIndex >= 5)
+        g_iWaterHeightSampleIndex = 0;
+    g_akTempPositionBuffer[g_iWaterHeightSampleIndex] = *reinterpret_cast<NiPoint3*>(
         reinterpret_cast<TESTopicInfo*>(const_cast<MobileObject*>(this))->GetAddTopicList());
     TESObjectCELL* cell = const_cast<MobileObject*>(this)->GetParentCell();
-    if (cell && reinterpret_cast<MobileObjectCellAccess*>(cell)->FUN_004518e0())
+    if (cell && reinterpret_cast<MobileObjectCellAccess*>(cell)->HasWater_004518e0())
     {
         MobileObjectWaterPositionHeight heights;
-        heights.waterHeight = GetRelevantWaterHeight() - DAT_01020998;
-        heights.heightOffset = GetActorHeight() * DAT_0101de30;
-        if (heights.waterHeight > DAT_011df7a0[DAT_011df880].z + heights.heightOffset)
-            DAT_011df7a0[DAT_011df880].z += heights.heightOffset;
+        heights.waterHeight = GetRelevantWaterHeight() - kDouble_5;
+        heights.heightOffset = GetActorHeight() * kDouble_0p75;
+        if (heights.waterHeight > g_akTempPositionBuffer[g_iWaterHeightSampleIndex].z + heights.heightOffset)
+            g_akTempPositionBuffer[g_iWaterHeightSampleIndex].z += heights.heightOffset;
         else
-            DAT_011df7a0[DAT_011df880].z = heights.waterHeight;
+            g_akTempPositionBuffer[g_iWaterHeightSampleIndex].z = heights.waterHeight;
     }
-    return &DAT_011df7a0[DAT_011df880];
+    return &g_akTempPositionBuffer[g_iWaterHeightSampleIndex];
 }
 // The original linker folded the position-address accessor with this getter.
 // Use the decorated name already bound by canonical source.

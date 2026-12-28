@@ -72,17 +72,18 @@ void NiPSysModifier::SetTargetSystem(NiParticleSystem* pkTarget)
     m_pkTarget = pkTarget;
 }
 
-extern const char* const g_01202528_arg1;
+extern const char* const g_kRotationModifierRTTI_arg1;
 
 // @fnv 0x00c31710
 // src: COMMUNITY 0x00c31710
 const char* const* __cdecl NiPSysModifier_GetRTTI()
 {
-    return &g_01202528_arg1;
+    return &g_kRotationModifierRTTI_arg1;
 }
 
 bool __stdcall IsSameAs(NiObject* pObject);
 // @fnv 0x00c31830
+// src: XBOX_RETAIL_PDB 0x00c31830
 // pdb: NiPSysModifier::IsEqual | NiPSysModifier.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -96,6 +97,7 @@ bool NiPSysModifier::IsEqual(NiObject* pkObject) const
 }
 
 // @fnv 0x00c31670
+// src: XBOX_RETAIL_PDB 0x00c31670
 // pdb: NiPSysModifier::RegisterStreamables | NiPSysModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 bool NiPSysModifier::RegisterStreamables(NiStream& kStream)
@@ -124,6 +126,7 @@ __forceinline void BooleanWrite(NiBinaryStream* stream, bool value)
     WriteComponents(stream, &value, 1, &size, 1);
 }
 // @fnv 0x00c31950
+// src: XBOX_RETAIL_PDB 0x00c31950
 // pdb: NiPSysModifier::SaveBinary | NiPSysModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysModifier::SaveBinary(NiStream& kStream)
@@ -135,10 +138,10 @@ void NiPSysModifier::SaveBinary(NiStream& kStream)
     BooleanWrite(kStream.m_pkOstr, m_bModifierActive);
 }
 
-extern "C" char* DAT_0109b220;
-extern "C" int DAT_010c09cc;
-extern "C" void(__stdcall* DAT_00fdf1c0)(char*);
-extern "C" void(__stdcall* DAT_00fdf1c4)(char*);
+extern "C" char* ms_pcEmptyString_0109b220_2;
+extern "C" int g_modifierVtable;
+extern "C" void(__stdcall* g_pfnInterlockedIncrement)(char*);
+extern "C" void(__stdcall* LocalDecrement_00fdf1c4)(char*);
 // Keep constructor entry points here until their overloads are declared by the shared headers.
 void __fastcall ConstructNiObject(NiObject* object);
 // @fnv 0x00c316a0
@@ -148,18 +151,18 @@ NiPSysModifier* __fastcall ConstructNiPSysModifier(NiPSysModifier* modifier, voi
                                                 char* volatile* newName, unsigned int newOrder)
 {
     ConstructNiObject(modifier);
-    *reinterpret_cast<void**>(modifier) = &DAT_010c09cc;
-    modifier->m_kName.m_kHandle = DAT_0109b220;
+    *reinterpret_cast<void**>(modifier) = &g_modifierVtable;
+    modifier->m_kName.m_kHandle = ms_pcEmptyString_0109b220_2;
     modifier->m_uiUpdateOrder = newOrder;
     modifier->m_pkTarget = 0;
     modifier->m_bModifierActive = true;
     char* pNewName = *newName;
     if (modifier->m_kName.m_kHandle != pNewName)
     {
-        if (pNewName != DAT_0109b220)
-            DAT_00fdf1c0(pNewName - 8);
-        if (modifier->m_kName.m_kHandle != DAT_0109b220)
-            DAT_00fdf1c4(modifier->m_kName.m_kHandle - 8);
+        if (pNewName != ms_pcEmptyString_0109b220_2)
+            g_pfnInterlockedIncrement(pNewName - 8);
+        if (modifier->m_kName.m_kHandle != ms_pcEmptyString_0109b220_2)
+            LocalDecrement_00fdf1c4(modifier->m_kName.m_kHandle - 8);
         modifier->m_kName.m_kHandle = pNewName;
     }
     return modifier;
@@ -177,19 +180,20 @@ char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcText);
 char* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, const char* pcValue);
 char* __cdecl NiGetViewerString_00a7d510(const char* pcPrefix, unsigned int uiValue);
 char* __cdecl NiGetViewerString(const char* pcPrefix, bool bValue);
-extern const char g_011d4e34_arg1[];
+extern const char sName_default[];
 
 // Appends the modifier's name, order and active flag as formatted strings to the given string array.
 // The shared class inherits GetViewerStrings without declaring this override.
 // @fnv 0x00c319e0
+// src: XBOX_RETAIL_PDB 0x00c319e0
 // pdb: NiPSysModifier::GetViewerStrings | NiPSysModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall GetNiPSysModifierViewerStrings(NiPSysModifier* modifier, void*, StrArr* apViewerStrings)
 {
     AppendCameraPathEntries(apViewerStrings);
-    apViewerStrings->AppendInline(NiViewerStrings_NiGetViewerString_Title(g_01202528_arg1));
+    apViewerStrings->AppendInline(NiViewerStrings_NiGetViewerString_Title(g_kRotationModifierRTTI_arg1));
     const char* pcName = modifier->m_kName.m_kHandle;
-    apViewerStrings->AppendInline(NiGetViewerString_00a7d5e0(g_011d4e34_arg1, pcName));
+    apViewerStrings->AppendInline(NiGetViewerString_00a7d5e0(sName_default, pcName));
     apViewerStrings->AppendInline(NiGetViewerString_00a7d510("Order", modifier->m_uiUpdateOrder));
     apViewerStrings->AppendInline(NiGetViewerString("Active", modifier->m_bModifierActive));
 }
@@ -199,7 +203,7 @@ void __fastcall GetNiPSysModifierViewerStrings(NiPSysModifier* modifier, void*, 
 // pdb: NiPSysModifier::`scalar deleting destructor' | NiPSysModifier.obj | retail, object-file gap fill, high
 NiPSysModifier* __fastcall DestroyNiPSysModifier(NiPSysModifier* modifier, void*, unsigned int uiFlags)
 {
-    *reinterpret_cast<void**>(modifier) = &DAT_010c09cc;
+    *reinterpret_cast<void**>(modifier) = &g_modifierVtable;
     modifier->m_kName.~NiFixedString();
     modifier->NiRefObject::~NiRefObject();
     if (uiFlags & 1)

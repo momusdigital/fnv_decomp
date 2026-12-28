@@ -20,14 +20,15 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00e345a0();
-    CpuObject* FUN_00dfb8e0(unsigned int flags);
+    void DestroySplineCompressedAnimation();
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dfb8e0
+// src: EXE 0x00dfb8e0
 // pdb: hkaSplineCompressedAnimation::`scalar deleting destructor' | hkaSplineCompressedAnimationClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dfb8e0(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e345a0();
+    DestroySplineCompressedAnimation();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

@@ -146,6 +146,7 @@ struct NavMeshValidation
 
 // Validates each NavMeshInfo entry, warns and deletes entries with missing parent space or bad approx location, otherwise links parent and initializes it.
 // @fnv 0x006b63c0
+// src: XBOX_RETAIL_PDB 0x006b63c0
 // pdb: NavMeshInfoMap::InitItem | NavMeshInfoMap.obj | retail, string-set bridge, high
 // pdb locals: infosToRemove, it, navmeshID, pinfo, pparentSpace, bnavmeshBad, i
 void NavMeshInfoMap::InitItem()
@@ -243,6 +244,7 @@ void NavMeshInfoMap::AddInfoToCellKeyMap(NavMeshInfo* apNavMeshInfo)
 }
 
 // @fnv 0x006b46a0
+// src: XBOX_DEBUG_PDB 0x006b46a0
 // pdb: NavMeshInfo::NavMeshInfo | NavMeshInfo.obj | debug, upstream name already matches, high
 NavMeshInfo::NavMeshInfo()
 {
@@ -258,6 +260,7 @@ NavMeshInfo::NavMeshInfo()
 }
 
 // @fnv 0x006b5c30
+// src: XBOX_RETAIL_PDB 0x006b5c30
 // pdb: NavMeshInfoMap::NavMeshInfoMap | NavMeshInfoMap.obj | retail, upstream name already matches, high
 NavMeshInfoMap::NavMeshInfoMap()
     : bUpdateAll(false), InfoMap(10009), m_kNavMeshInfoArraysByWorldspace(103),
@@ -266,66 +269,66 @@ NavMeshInfoMap::NavMeshInfoMap()
     SetFormType(ENUM_FORM_ID_NAVI_ID);
 }
 
-extern int DAT_01031fac;
+extern int _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
 
-struct FUN_006b7d90_arg
+struct NiTPointerMap_unsigned_int_NavMeshInfo_NiTPointerMap_arg
 {
     unsigned int val;
 };
 
-void __fastcall FUN_005890c0(int* self, FUN_006b7d90_arg a);
+void __fastcall ConstructReferenceListMap_Class(int* self, NiTPointerMap_unsigned_int_NavMeshInfo_NiTPointerMap_arg a);
 
-// Calls FUN_005890c0 on self, then stores the address of DAT_01031fac into *self and returns self.
+// Calls ConstructReferenceListMap_Class on self, then stores the address of _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable into *self and returns self.
 // @fnv 0x006b7d90
 // src: EXE 0x006b7d90
-int* __fastcall NiTPointerMap_unsigned_int_NavMeshInfo_NiTPointerMap(int* self, FUN_006b7d90_arg aArg)
+int* __fastcall NiTPointerMap_unsigned_int_NavMeshInfo_NiTPointerMap(int* self, NiTPointerMap_unsigned_int_NavMeshInfo_NiTPointerMap_arg aArg)
 {
-    FUN_005890c0(self, aArg);
-    *self = (int)&DAT_01031fac;
+    ConstructReferenceListMap_Class(self, aArg);
+    *self = (int)&_NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
     return self;
 }
 
-namespace fnv_006b7dc0 {
-extern int DAT_01031fac;
+namespace fnv_NiTMap_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap {
+extern int _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
 
-struct FUN_006b7dc0_arg
+struct NiTMap_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap_arg
 {
     unsigned int val;
 };
 
-void __fastcall FUN_005890c0(int* self, FUN_006b7dc0_arg a);
+void __fastcall ConstructReferenceListMap_Class(int* self, NiTMap_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap_arg a);
 
-// Calls FUN_005890c0 on self, then stores the address of DAT_01031fac into *self and returns self.
+// Calls ConstructReferenceListMap_Class on self, then stores the address of _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable into *self and returns self.
 // @fnv 0x006b7dc0
 // src: EXE 0x006b7dc0
-int* __fastcall NiTMap_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap(int* self, FUN_006b7dc0_arg aArg)
+int* __fastcall NiTMap_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap(int* self, NiTMap_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap_arg aArg)
 {
-    FUN_005890c0(self, aArg);
-    *self = (int)&DAT_01031fac;
+    ConstructReferenceListMap_Class(self, aArg);
+    *self = (int)&_NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
     return self;
 }
-}  // namespace fnv_006b7dc0
+}  // namespace fnv_NiTMap_unsigned_int_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap
 
-namespace fnv_006b7df0 {
-extern int DAT_01031fac;
+namespace fnv_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap {
+extern int _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
 
-struct FUN_006b7df0_arg
+struct NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap_arg
 {
     unsigned int val;
 };
 
-void __fastcall FUN_005890c0(int* self, FUN_006b7df0_arg a);
+void __fastcall ConstructReferenceListMap_Class(int* self, NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap_arg a);
 
-// Calls FUN_005890c0 on self, then stores the address of DAT_01031fac into *self and returns self.
+// Calls ConstructReferenceListMap_Class on self, then stores the address of _NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable into *self and returns self.
 // @fnv 0x006b7df0
 // src: EXE 0x006b7df0
-int* __fastcall NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap(int* self, FUN_006b7df0_arg aArg)
+int* __fastcall NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap(int* self, NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap_arg aArg)
 {
-    FUN_005890c0(self, aArg);
-    *self = (int)&DAT_01031fac;
+    ConstructReferenceListMap_Class(self, aArg);
+    *self = (int)&_NiTPointerMap_IPAV_BSSimpleList_PAVTESObjectREFR_vtable;
     return self;
 }
-}  // namespace fnv_006b7df0
+}  // namespace fnv_NiTMap_unsigned_int_BSSimpleArray_NavMeshInfo_1024_NiTMap
 
 extern "C" void* __cdecl _alloca(size_t);
 // Exe 0x006b5d80: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
@@ -339,6 +342,7 @@ struct Arr
 };
 
 // @fnv 0x006b5d80
+// src: XBOX_RETAIL_PDB 0x006b5d80
 // pdb: NavMeshInfoMap::Load | NavMeshInfoMap.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: ifileVersionNumber, tempMemContext, ibuffersize, pchunkdata, thisID, formid, it, navmeshID, pinfo, i, pMessage, ichunksize, poldInfo, pnewInfo, sppreviousNavMesh, bhasNavMesh, oldconnectedDoors, oldadjacentNavMeshes, oldpreferredAdjacentNavMeshes, infoID, pchunkPointer
@@ -400,7 +404,7 @@ bool NavMeshInfoMap::LoadNavMeshInfoMap(TESFile* apFile)
             apFile->GetChunkData(pchunkdata, ichunksize);
             NavMeshInfo* pnewInfo = new NavMeshInfo;
             pnewInfo->LoadNavMeshInfo((char*)pchunkdata, apFile, ifileVersionNumber);
-            NavMeshInfo* poldInfo = FUN_00693d70(pnewInfo->GetNavMeshID());
+            NavMeshInfo* poldInfo = GetNavMeshInfo(pnewInfo->GetNavMeshID());
             if (poldInfo)
             {
                 NavMeshPtr sppreviousNavMesh;
@@ -454,6 +458,7 @@ bool NavMeshInfoMap::LoadNavMeshInfoMap(TESFile* apFile)
 }
 
 // @fnv 0x006b5cd0
+// src: EXE 0x006b5cd0
 // pdb: NavMeshInfoMap::`scalar deleting destructor' | NavMeshInfoMap.obj | retail, vtable slot, high
 void* __fastcall DeleteNavMeshInfoMap(NavMeshInfoMap* self, void*, unsigned int flags)
 {
@@ -470,6 +475,7 @@ struct TESFormCall
 };
 // Calls SetAltered with abVal; when abVal is false, iterates the map at offset 0x1c and reverts each NavMeshInfo.
 // @fnv 0x006b68b0
+// src: XBOX_RETAIL_PDB 0x006b68b0
 // pdb: NavMeshInfoMap::SetAltered | NavMeshInfoMap.obj | retail, vtable slot, high
 // pdb params: abVal
 // pdb locals: it, navmeshID, pinfo
@@ -491,30 +497,30 @@ void NavMeshInfoMap::SetAlteredAndRevertNavMeshes(bool abVal)
 }
 
 int __fastcall _FNV_GetFormType(TESForm* apForm);
-struct FUN_00484020_shell
+struct TESForm_View
 {
     bool IsLessThan(TESForm* apForm);
 };
 // Returns true if apForm's form type is 0x43, otherwise delegates to IsLessThan.
 // @fnv 0x006b6910
-// src: XBOX_PDB 0x006b6910
+// src: XBOX_RETAIL_PDB 0x006b6910
 // pdb: NavMeshInfoMap::SavesBefore | NavMeshInfoMap.obj | debug, object-file run extension, low
 // pdb params: apForm
-bool NavMeshInfoMap::SavesBefore_006b6910(TESForm* apForm)
+bool NavMeshInfoMap::SavesBefore(TESForm* apForm)
 {
     if (::_FNV_GetFormType(apForm) == 0x43)
         return true;
-    return ((FUN_00484020_shell*)this)->IsLessThan(apForm);
+    return ((TESForm_View*)this)->IsLessThan(apForm);
 }
 
-namespace fnv_006b7850 {
+namespace fnv_FindNavMeshInfoForCellKey {
 
 unsigned int PrepareScriptMessage(int);
-}  // namespace fnv_006b7850
+}  // namespace fnv_FindNavMeshInfoForCellKey
 
 // Looks up the worldspace's map by form ID, then the cell's entry by prepared key, returning the stored info pointer or null.
 // @fnv 0x006b7850
-// src: XBOX_PDB 0x006b7850
+// src: XBOX_RETAIL_PDB 0x006b7850
 // pdb: NavMeshInfoMap::FindNavMeshInfoForCellKey | NavMeshInfoMap.obj | retail, upstream name already matches, high
 // pdb params: apWorldSpace, aiCellKey
 // pdb locals: worldspaceMap, infoarray
@@ -526,12 +532,12 @@ void* NavMeshInfoMap::FindNavMeshInfoForCellKey(TESWorldSpace* apWorldSpace, int
              ->GetAt(reinterpret_cast<TESForm*>(apWorldSpace)->GetFormID(),
                      reinterpret_cast<unsigned int&>(worldspaceMap)))
         return 0;
-    if (!worldspaceMap->GetAt(fnv_006b7850::PrepareScriptMessage(aiCellKey), reinterpret_cast<unsigned int&>(infoarray)))
+    if (!worldspaceMap->GetAt(fnv_FindNavMeshInfoForCellKey::PrepareScriptMessage(aiCellKey), reinterpret_cast<unsigned int&>(infoarray)))
         return 0;
     return infoarray;
 }
 
-namespace fnv_006b7910 {
+namespace fnv_GetAllNavMeshInfo {
 struct _Mem_20a4
 {
     void SetSize(unsigned int, bool);
@@ -540,17 +546,17 @@ struct HArr
 {
     void GrowCapacity(unsigned int);
 };
-}  // namespace fnv_006b7910
+}  // namespace fnv_GetAllNavMeshInfo
 
 // @fnv 0x006b7910
-// src: COMMUNITY 0x006b7910
+// src: XBOX_RETAIL_PDB 0x006b7910
 // pdb: NavMeshInfoMap::GetAllNavMeshInfo | NavMeshInfoMap.obj | retail, upstream name already matches, high
 // pdb params: apReturnArray
 // pdb locals: it, navmeshID, pinfo
 void NavMeshInfoMap::GetAllNavMeshInfo(BSSimpleArray<void*, 1024>* apReturnArray)
 {
-    ((fnv_006b7910::_Mem_20a4*)apReturnArray)->SetSize(0, false);
-    ((fnv_006b7910::HArr*)apReturnArray)->GrowCapacity(0x800);
+    ((fnv_GetAllNavMeshInfo::_Mem_20a4*)apReturnArray)->SetSize(0, false);
+    ((fnv_GetAllNavMeshInfo::HArr*)apReturnArray)->GrowCapacity(0x800);
     void* it = InfoMap.GetFirstPos();
     while (it)
     {
@@ -561,12 +567,13 @@ void NavMeshInfoMap::GetAllNavMeshInfo(BSSimpleArray<void*, 1024>* apReturnArray
     }
 }
 
-namespace fnv_006b78b0 {
+namespace fnv_FindNavMeshInfoForInteriorCell {
 const char* __cdecl PrepareScriptMessage(const char*);
-}  // namespace fnv_006b78b0
+}  // namespace fnv_FindNavMeshInfoForInteriorCell
 
 // Looks up two map entries: one at key 0, then one keyed by PrepareScriptMessage(s), returning the second value or 0 if either lookup fails.
 // @fnv 0x006b78b0
+// src: XBOX_DEBUG_PDB 0x006b78b0
 // pdb: NavMeshInfoMap::FindNavMeshInfoForInteriorCell | NavMeshInfoMap.obj | debug, object-file gap fill, medium
 // pdb params: apCell
 // pdb locals: worldspaceMap, infoarray
@@ -577,7 +584,7 @@ unsigned int NavMeshInfoMap::LookupScriptMessageValue(const char* pcScriptMessag
         unsigned int uiMapPtr;
         if (!reinterpret_cast<const DummyPointerMap&>(m_kNavMeshInfoArraysByWorldspace).GetAt(0, uiMapPtr))
             return 0;
-        if (!((const DummyPointerMap*)uiMapPtr)->GetAt((unsigned int)fnv_006b78b0::PrepareScriptMessage(pcScriptMessage), uiValue))
+        if (!((const DummyPointerMap*)uiMapPtr)->GetAt((unsigned int)fnv_FindNavMeshInfoForInteriorCell::PrepareScriptMessage(pcScriptMessage), uiValue))
             return 0;
         return uiValue;
     }
@@ -585,13 +592,14 @@ unsigned int NavMeshInfoMap::LookupScriptMessageValue(const char* pcScriptMessag
 
 // Destructor that calls ClearNavMeshInfoMaps before the object is torn down.
 // @fnv 0x006b5d00
+// src: XBOX_RETAIL_PDB 0x006b5d00
 // pdb: NavMeshInfoMap::~NavMeshInfoMap | NavMeshInfoMap.obj | retail, upstream name already matches, high
 NavMeshInfoMap::~NavMeshInfoMap()
 {
     ClearNavMeshInfoMaps();
 }
 
-namespace fnv_006b77e0 {
+namespace fnv_FindNavMeshInfoForCell {
 struct CellH
 {
     int GetCellGridX();
@@ -602,10 +610,10 @@ struct DoorH
     void* GetParentWorldSpace();
 };
 int __cdecl BuildCellKey(short, short);
-}  // namespace fnv_006b77e0
+}  // namespace fnv_FindNavMeshInfoForCell
 
 // @fnv 0x006b77e0
-// src: XBOX_PDB 0x006b77e0
+// src: XBOX_RETAIL_PDB 0x006b77e0
 // pdb: NavMeshInfoMap::FindNavMeshInfoForCell | NavMeshInfoMap.obj | retail, upstream name already matches, high
 // pdb params: apCell
 int NavMeshInfoMap::FindNavMeshInfoForCell(TESObjectCELL* apCell)
@@ -615,12 +623,12 @@ int NavMeshInfoMap::FindNavMeshInfoForCell(TESObjectCELL* apCell)
     if (apCell->IsInterior())
         return LookupScriptMessageValue(apCell);
     else
-        return FindNavMeshInfoForCellKey(((fnv_006b77e0::DoorH*)apCell)->GetParentWorldSpace(),
-                            fnv_006b77e0::BuildCellKey((short)((fnv_006b77e0::CellH*)apCell)->GetCellGridX(), (short)((fnv_006b77e0::CellH*)apCell)->GetCellGridY()));
+        return FindNavMeshInfoForCellKey(((fnv_FindNavMeshInfoForCell::DoorH*)apCell)->GetParentWorldSpace(),
+                            fnv_FindNavMeshInfoForCell::BuildCellKey((short)((fnv_FindNavMeshInfoForCell::CellH*)apCell)->GetCellGridX(), (short)((fnv_FindNavMeshInfoForCell::CellH*)apCell)->GetCellGridY()));
 }
 
 // @fnv 0x006b7770
-// src: XBOX_PDB 0x006b7770
+// src: XBOX_RETAIL_PDB 0x006b7770
 // pdb: NavMeshInfo::GetCell | NavMeshInfoMap.obj | retail, upstream name already matches, high
 // pdb locals: pworldSpace
 TESObjectCELL* NavMeshInfo::GetCell()
@@ -639,38 +647,38 @@ TESObjectCELL* NavMeshInfo::GetCell()
 
 struct FormView
 {
-    unsigned int FUN_00401170();
+    unsigned int GetFormType_00401170();
 };
 struct FormArray
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    FormView** FUN_00877a30(unsigned int);
+    unsigned int GetFormID_0084e3a0_2();
+    FormView** NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int);
 };
-extern FormArray* DAT_011c54c4;
+extern FormArray* ms_pAllForms_011c54c4;
 struct InfoView
 {
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
 struct PtrView
 {
     NavMesh* Modelloader_GetReferencedThis();
 };
 // @fnv 0x006b6580
-// src: XBOX_PDB 0x006b6580
+// src: XBOX_RETAIL_PDB 0x006b6580
 // pdb: NavMeshInfoMap::ProcessBeforeSave | NavMeshInfoMap.obj | retail, upstream name already matches, high
 // pdb locals: inavmeshes, inumAltForms, pform, it, i, bhasAlteredInfo, navmeshID, pinfo, spnavmesh
 bool NavMeshInfoMap::ProcessBeforeSave()
 {
-    if (!FUN_00460340())
+    if (!GetDeleted_00460340())
         return true;
     FormView* formTmp;
     unsigned int i5;
-    unsigned int total4 = DAT_011c54c4->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int total4 = ms_pAllForms_011c54c4->GetFormID_0084e3a0_2();
     unsigned int count4 = 0;
     for (i5 = 0; i5 < total4; i5++)
     {
-        formTmp = *DAT_011c54c4->FUN_00877a30(i5);
-        if (formTmp->FUN_00401170() == 0x43)
+        formTmp = *ms_pAllForms_011c54c4->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i5);
+        if (formTmp->GetFormType_00401170() == 0x43)
             count4++;
     }
     if (count4 == 0)
@@ -682,7 +690,7 @@ bool NavMeshInfoMap::ProcessBeforeSave()
             unsigned int keyTmp;
             void* value5;
             InfoMap.GetNext(pos4, keyTmp, reinterpret_cast<NavMeshInfo*&>(value5));
-            if (((InfoView*)value5)->FUN_0047c850())
+            if (((InfoView*)value5)->GetCanBeAllRaces())
             {
                 found6 = true;
                 break;
@@ -701,8 +709,8 @@ bool NavMeshInfoMap::ProcessBeforeSave()
         void* valueVal;
         InfoMap.GetNext(position, key3, reinterpret_cast<NavMeshInfo*&>(valueVal));
         NavMeshPtr mesh8;
-        if (((NavMeshInfo*)valueVal)->AcquireNavMesh(mesh8) && mesh8.Modelloader_GetReferencedThis()->FUN_00460340() &&
-            !mesh8.Modelloader_GetReferencedThis()->FUN_00440d80())
+        if (((NavMeshInfo*)valueVal)->AcquireNavMesh(mesh8) && mesh8.Modelloader_GetReferencedThis()->GetDeleted_00460340() &&
+            !mesh8.Modelloader_GetReferencedThis()->IsDeleted_00440d80_2())
             mesh8.Modelloader_GetReferencedThis()->UpdateNavMeshInfo();
     }
     CheckMap();
@@ -712,36 +720,36 @@ bool NavMeshInfoMap::ProcessBeforeSave()
 struct NavigationRequest
 {
     int stored;
-    bool FUN_00690860(void* output);
-    int FUN_006b6390(bool enable);
+    bool AcquireNavMesh(void* output);
+    int DeleteSelf(bool enable);
 };
 struct BoundNavigationMap
 {
-    bool FUN_00853130(int entry, NavigationRequest** request);
+    bool GetAt_00853130(int entry, NavigationRequest** request);
     void RemoveKey(int entry);
 };
 struct ScopedNavPointer
 {
     void* current;
-    void FUN_0042fb00();
-    void Object_ForwardCall_0042fa40();
+    void NavMeshPtr_Class();
+    void NavMeshPtr_Destruct();
     void* Modelloader_GetReferencedThis(int index);
     ScopedNavPointer()
     {
-        FUN_0042fb00();
+        NavMeshPtr_Class();
     }
     ~ScopedNavPointer()
     {
-        Object_ForwardCall_0042fa40();
+        NavMeshPtr_Destruct();
     }
 };
 struct ActiveResolver
 {
-    void* FUN_00484e60();
+    void* TESForm_GetFile();
 };
 struct VerifiedPath
 {
-    bool FUN_00471c20();
+    bool IsMasterFile();
 };
 // @fnv 0x006b6a00
 // src: XBOX_RETAIL_PDB 0x006b6a00
@@ -751,22 +759,22 @@ struct VerifiedPath
 void NavMeshInfoMap::DeleteNavMeshInfo(int auiNavMeshID)
 {
     NavigationRequest* entry;
-    if (reinterpret_cast<BoundNavigationMap*>(&InfoMap)->FUN_00853130(auiNavMeshID, &entry))
+    if (reinterpret_cast<BoundNavigationMap*>(&InfoMap)->GetAt_00853130(auiNavMeshID, &entry))
     {
         RemoveInfoFromCellKeyMap(entry);
         bool isAccepted = false;
         ScopedNavPointer pointer;
-        if (entry->FUN_00690860(&pointer))
+        if (entry->AcquireNavMesh(&pointer))
         {
             VerifiedPath* active = reinterpret_cast<VerifiedPath*>(
-                reinterpret_cast<ActiveResolver*>(pointer.Modelloader_GetReferencedThis(0))->FUN_00484e60());
-            if (active && active->FUN_00471c20())
+                reinterpret_cast<ActiveResolver*>(pointer.Modelloader_GetReferencedThis(0))->TESForm_GetFile());
+            if (active && active->IsMasterFile())
                 isAccepted = true;
         }
         {
             NavigationRequest* selected = entry;
             NavigationRequest* target = selected;
-            target ? target->FUN_006b6390(true) : 0;
+            target ? target->DeleteSelf(true) : 0;
         }
         reinterpret_cast<BoundNavigationMap*>(&InfoMap)->RemoveKey(auiNavMeshID);
         if (isAccepted)
@@ -779,24 +787,24 @@ bool Actor_AreReferencedValuesEqual(NavMeshInfo*&, NavMeshInfo*&);
 struct InfoArray
 {
     virtual ~InfoArray();
-    unsigned int FUN_00719b20(NavMeshInfo* const&, unsigned int, bool (*)(NavMeshInfo*&, NavMeshInfo*&));
+    unsigned int Find_00719b20(NavMeshInfo* const&, unsigned int, bool (*)(NavMeshInfo*&, NavMeshInfo*&));
     void BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(unsigned int, bool);
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
 };
 struct InnerMap
 {
     virtual ~InnerMap();
-    bool FUN_00853130(unsigned int, InfoArray*&);
+    bool GetAt_00853130(unsigned int, InfoArray*&);
     bool RemoveKey(unsigned int);
     bool IsFieldCZero();
 };
 struct OuterMap
 {
-    bool FUN_00853130(unsigned int, InnerMap*&);
+    bool GetAt_00853130(unsigned int, InnerMap*&);
     bool RemoveKey(unsigned int);
 };
 // @fnv 0x006b7b70
-// src: COMMUNITY 0x006b7b70
+// src: XBOX_RETAIL_PDB 0x006b7b70
 // pdb: NavMeshInfoMap::RemoveInfoFromCellKeyMap | NavMeshInfoMap.obj | retail, upstream name already matches, high
 // pdb params: apNavMeshInfo
 // pdb locals: themap, worldspaceId, icellKey, index, thearray
@@ -809,12 +817,12 @@ void NavMeshInfoMap::RemoveInfoFromCellKeyMap(NavMeshInfo* apNavMeshInfo)
     else
         map = apNavMeshInfo->ParentSpaceID;
     InnerMap* array;
-    if (!reinterpret_cast<OuterMap&>(m_kNavMeshInfoArraysByWorldspace).FUN_00853130(map, array))
+    if (!reinterpret_cast<OuterMap&>(m_kNavMeshInfoArraysByWorldspace).GetAt_00853130(map, array))
         return;
     InfoArray* index;
-    if (!array->FUN_00853130(parent, index))
+    if (!array->GetAt_00853130(parent, index))
         return;
-    unsigned int key = index->FUN_00719b20(apNavMeshInfo, 0, Actor_AreReferencedValuesEqual);
+    unsigned int key = index->Find_00719b20(apNavMeshInfo, 0, Actor_AreReferencedValuesEqual);
     if (key == -1)
         return;
     index->BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(key, true);
@@ -836,6 +844,7 @@ bool IsSaveEndianSwapped();
 
 // Starts a save, writes the REVN version, then writes an IMVN info chunk and an ICVN index chunk for each navmesh entry, and ends the save.
 // @fnv 0x006b6740
+// src: XBOX_RETAIL_PDB 0x006b6740
 // pdb: NavMeshInfoMap::Save | NavMeshInfoMap.obj | retail, vtable slot, high
 // pdb locals: it, navmeshID, ichunksize, pinfo, pchunkdata, pchunkPointer, inavmeshId
 void NavMeshInfoMap::SaveNavMeshInfoMap()
@@ -903,54 +912,55 @@ void NavMeshInfoMap::RemoveNavMeshInfo(unsigned int auiNavMeshID)
     }
 }
 
-template <class V> struct FUN_006b6b20_Map
+template <class V> struct NavMeshInfoMap_Map
 {
-    virtual ~FUN_006b6b20_Map();
+    virtual ~NavMeshInfoMap_Map();
     unsigned int m_uiHashSize;
     void* m_ppkHashTable;
     unsigned int m_uiCount;
-    void* FUN_004b9ba0();
-    void FUN_006b7f20(void*& rpPos, unsigned int& ruiKey, V& rkValue);
-    void FUN_00438af0();
+    void* GetFirstPos_004b9ba0();
+    void AddSwappedImpactData(void*& rpPos, unsigned int& ruiKey, V& rkValue);
+    void RemoveAll_00438af0();
 };
 struct CellNavMeshInfoArray
 {
     virtual ~CellNavMeshInfoArray();
 };
-typedef FUN_006b6b20_Map<CellNavMeshInfoArray*> CellNavMeshInfoMap;
+typedef NavMeshInfoMap_Map<CellNavMeshInfoArray*> CellNavMeshInfoMap;
 // Deletes every NavMeshInfo in the first map and every CellNavMeshInfoMap with its arrays in the second, clears both maps, then calls Unk_32(true).
 // @fnv 0x006b6b20
+// src: XBOX_DEBUG_PDB 0x006b6b20
 // pdb: NavMeshInfoMap::Clear | NavMeshInfoMap.obj | debug, call graph, medium
 // pdb locals: it, navmeshID, pinfo, worldspaceId, it2, pmap, icellkey, parray
 void NavMeshInfoMap::ClearNavMeshInfoMaps()
 {
-    void* pPos = ((FUN_006b6b20_Map<NavMeshInfo*>*)&InfoMap)->FUN_004b9ba0();
+    void* pPos = ((NavMeshInfoMap_Map<NavMeshInfo*>*)&InfoMap)->GetFirstPos_004b9ba0();
     while (pPos)
     {
         unsigned int uiKey;
         NavMeshInfo* pInfo;
-        ((FUN_006b6b20_Map<NavMeshInfo*>*)&InfoMap)->FUN_006b7f20(pPos, uiKey, pInfo);
+        ((NavMeshInfoMap_Map<NavMeshInfo*>*)&InfoMap)->AddSwappedImpactData(pPos, uiKey, pInfo);
         delete pInfo;
     }
-    ((FUN_006b6b20_Map<NavMeshInfo*>*)&InfoMap)->FUN_00438af0();
-    pPos = ((FUN_006b6b20_Map<CellNavMeshInfoMap*>*)&m_kNavMeshInfoArraysByWorldspace)->FUN_004b9ba0();
+    ((NavMeshInfoMap_Map<NavMeshInfo*>*)&InfoMap)->RemoveAll_00438af0();
+    pPos = ((NavMeshInfoMap_Map<CellNavMeshInfoMap*>*)&m_kNavMeshInfoArraysByWorldspace)->GetFirstPos_004b9ba0();
     while (pPos)
     {
         unsigned int uiCellKey;
         CellNavMeshInfoMap* pCellNavMeshInfoMap;
-        ((FUN_006b6b20_Map<CellNavMeshInfoMap*>*)&m_kNavMeshInfoArraysByWorldspace)
-            ->FUN_006b7f20(pPos, uiCellKey, pCellNavMeshInfoMap);
-        void* pInnerPos = pCellNavMeshInfoMap->FUN_004b9ba0();
+        ((NavMeshInfoMap_Map<CellNavMeshInfoMap*>*)&m_kNavMeshInfoArraysByWorldspace)
+            ->AddSwappedImpactData(pPos, uiCellKey, pCellNavMeshInfoMap);
+        void* pInnerPos = pCellNavMeshInfoMap->GetFirstPos_004b9ba0();
         while (pInnerPos)
         {
             unsigned int uiInfoKey;
             CellNavMeshInfoArray* pArray;
-            pCellNavMeshInfoMap->FUN_006b7f20(pInnerPos, uiInfoKey, pArray);
+            pCellNavMeshInfoMap->AddSwappedImpactData(pInnerPos, uiInfoKey, pArray);
             delete pArray;
         }
         delete pCellNavMeshInfoMap;
     }
-    ((FUN_006b6b20_Map<CellNavMeshInfoMap*>*)&m_kNavMeshInfoArraysByWorldspace)->FUN_00438af0();
+    ((NavMeshInfoMap_Map<CellNavMeshInfoMap*>*)&m_kNavMeshInfoArraysByWorldspace)->RemoveAll_00438af0();
     SetAltered(true);
 }
 
@@ -1042,11 +1052,11 @@ struct MeshInfoArray
     NavMeshInfo** items;
     unsigned int count;
     unsigned int capacity;
-    unsigned int FUN_0044ddc0();
-    NavMeshInfo** FUN_00877a30(unsigned int);
+    unsigned int GetFlags_0044ddc0_2();
+    NavMeshInfo** NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int);
     NavMeshInfo** BSSimpleArray_NiAVObject_1024_GetAt(unsigned int);
     void BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(unsigned int, bool);
-    unsigned int FUN_00719b20(NavMeshInfo* const&, unsigned int, bool(__cdecl*)(NavMeshInfo*&, NavMeshInfo*&));
+    unsigned int Find_00719b20(NavMeshInfo* const&, unsigned int, bool(__cdecl*)(NavMeshInfo*&, NavMeshInfo*&));
 };
 TESForm* __fastcall NavMeshInfo_GetParentSpace(const NavMeshInfo*);
 
@@ -1071,7 +1081,7 @@ struct GridMap
     ~GridMap();
     NavMesh* Modelloader_GetReferencedThis();
     void* GetEdge(unsigned short);
-    void* FUN_0068f6b0(unsigned short);
+    void* GetEdge_0068f6b0(unsigned short);
     unsigned int GetArrFlags();
     unsigned int NavMesh_GetNumDoorPortals();
     void CollectTrianglesForDoor(NavMeshInfo*, void*);
@@ -1092,19 +1102,19 @@ struct NavMeshInfoMapData
     unsigned int hashSize;
     void* hashTable;
     unsigned int count;
-    void* FUN_004b9ba0();
-    void FUN_006b7f20(void**, unsigned int*, NavMeshInfo**);
+    void* GetFirstPos_004b9ba0();
+    void AddSwappedImpactData(void**, unsigned int*, NavMeshInfo**);
 };
 
-extern char DAT_01011584[];
-extern char DAT_0106c0d8[];
-extern char DAT_0106c078[];
-extern char DAT_0106c008[];
-extern char DAT_0106bfa8[];
-extern char DAT_0106bf18[];
-extern char DAT_0106be98[];
-extern char DAT_0106be20[];
-extern char DAT_0106bdb0[];
+extern char g_emptyTopicInfoPrompt_01011584[];
+extern char str_PATHFINDINGNavMeshInfoInCellHasNo_0106c0d8[];
+extern char str_PATHFINDINGNavMeshInfoInCellHasNo[];
+extern char str_PATHFINDINGNavMeshInfoInCellHasA_0106c008[];
+extern char str_PATHFINDINGNavMeshInfoInCellHasA[];
+extern char str_PATHFINDINGNavMeshInfoHasAPortalTo_0106bf18[];
+extern char str_PATHFINDINGNavMeshInfoDoesNotHaveA_0106be98[];
+extern char str_PATHFINDINGNavMeshInfoDoesNotHaveA[];
+extern char str_PATHFINDINGNavMeshInfoHasAPortalTo[];
 extern int __cdecl Warning(const char*, ...);
 extern bool __cdecl Actor_AreReferencedValuesEqual(NavMeshInfo*&, NavMeshInfo*&);
 extern void __cdecl RemoveNavMeshId(NavMeshInfo*);
@@ -1118,10 +1128,10 @@ struct LocalList
     unsigned int cap;
     LocalList();
     ~LocalList();
-    unsigned int FUN_0044ddc0();
-    NavMeshInfo** FUN_00877a30(unsigned int);
-    void FUN_007cb2e0(void*);
-    unsigned int FUN_00719b20(NavMeshInfo* const&, unsigned int, bool(__cdecl*)(NavMeshInfo*&, NavMeshInfo*&));
+    unsigned int GetFlags_0044ddc0_2();
+    NavMeshInfo** NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int);
+    void AddUninitialized(void*);
+    unsigned int Find_00719b20(NavMeshInfo* const&, unsigned int, bool(__cdecl*)(NavMeshInfo*&, NavMeshInfo*&));
 };
 struct InfoResolver
 {
@@ -1149,20 +1159,20 @@ void NavMeshInfoMap::CheckMap()
                     InfoMap.GetNext(iterator, identifier, reinterpret_cast<NavMeshInfo*&>(meshInfo));
                     if (!NavMeshInfo_GetParentSpace(meshInfo))
                     {
-                        Warning(DAT_0106c0d8, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
+                        Warning(str_PATHFINDINGNavMeshInfoInCellHasNo_0106c0d8, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
                                 (((NavMeshInfo*)meshInfo)->GetCell()
                                      ? ((CellView*)((NavMeshInfo*)meshInfo)->GetCell())->GetEditorID()
-                                     : DAT_01011584));
-                        invalidatedList.FUN_007cb2e0(&meshInfo);
+                                     : g_emptyTopicInfoPrompt_01011584));
+                        invalidatedList.AddUninitialized(&meshInfo);
                     }
                     else if (!meshInfo->HasNonZeroAtOffset54())
                     {
-                        Warning(DAT_0106c078, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
+                        Warning(str_PATHFINDINGNavMeshInfoInCellHasNo, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
                                 (((NavMeshInfo*)meshInfo)->GetCell()
                                      ? ((CellView*)((NavMeshInfo*)meshInfo)->GetCell())->GetEditorID()
-                                     : DAT_01011584));
+                                     : g_emptyTopicInfoPrompt_01011584));
                         RemoveNavMeshId(meshInfo);
-                        invalidatedList.FUN_007cb2e0(&meshInfo);
+                        invalidatedList.AddUninitialized(&meshInfo);
                     }
                     else
                     {
@@ -1171,22 +1181,22 @@ void NavMeshInfoMap::CheckMap()
                             if (!meshInfo->AcquireNavMesh(activeMesh))
                             {
                                 Warning(
-                                    DAT_0106c008, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
+                                    str_PATHFINDINGNavMeshInfoInCellHasA_0106c008, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
                                     (((NavMeshInfo*)meshInfo)->GetCell()
                                          ? ((CellView*)((NavMeshInfo*)meshInfo)->GetCell())->GetEditorID()
-                                         : DAT_01011584));
-                                invalidatedList.FUN_007cb2e0(&meshInfo);
+                                         : g_emptyTopicInfoPrompt_01011584));
+                                invalidatedList.AddUninitialized(&meshInfo);
                                 continue;
                             }
-                            if (activeMesh.GetPtr()->FUN_00440d80())
-                                invalidatedList.FUN_007cb2e0(&meshInfo);
+                            if (activeMesh.GetPtr()->IsDeleted_00440d80_2())
+                                invalidatedList.AddUninitialized(&meshInfo);
                             for (unsigned int k = 0; k < meshInfo->AdjacentNavMeshes.GetSize(); ++k)
                             {
                                 bool invalid = false;
-                                if (*((MeshInfoArray*)&meshInfo->AdjacentNavMeshes)->FUN_00877a30(k))
+                                if (*((MeshInfoArray*)&meshInfo->AdjacentNavMeshes)->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(k))
                                 {
-                                    if (!FUN_00693d70((unsigned int)((PtrView*)*((MeshInfoArray*)&meshInfo->AdjacentNavMeshes)
-                                                                         ->FUN_00877a30(k))
+                                    if (!GetNavMeshInfo((unsigned int)((PtrView*)*((MeshInfoArray*)&meshInfo->AdjacentNavMeshes)
+                                                                         ->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(k))
                                                           ->Modelloader_GetReferencedThis()))
                                         invalid = true;
                                 }
@@ -1194,11 +1204,11 @@ void NavMeshInfoMap::CheckMap()
                                     invalid = true;
                                 if (invalid)
                                 {
-                                    Warning(DAT_0106bfa8, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
+                                    Warning(str_PATHFINDINGNavMeshInfoInCellHasA, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
                                             (((NavMeshInfo*)meshInfo)->GetCell()
                                                  ? ((CellView*)((NavMeshInfo*)meshInfo)->GetCell())
                                                        ->GetEditorID()
-                                                 : DAT_01011584));
+                                                 : g_emptyTopicInfoPrompt_01011584));
                                     ((InfoArray*)&meshInfo->AdjacentNavMeshes)->BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(k, true);
                                     --k;
                                 }
@@ -1206,10 +1216,10 @@ void NavMeshInfoMap::CheckMap()
                             for (unsigned int k = 0; k < meshInfo->PreferredAdjacentNavMeshes.GetSize(); ++k)
                             {
                                 bool invalid = false;
-                                if (*((MeshInfoArray*)&meshInfo->PreferredAdjacentNavMeshes)->FUN_00877a30(k))
+                                if (*((MeshInfoArray*)&meshInfo->PreferredAdjacentNavMeshes)->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(k))
                                 {
-                                    if (!FUN_00693d70((unsigned int)((PtrView*)*((MeshInfoArray*)&meshInfo->PreferredAdjacentNavMeshes)
-                                                                         ->FUN_00877a30(k))
+                                    if (!GetNavMeshInfo((unsigned int)((PtrView*)*((MeshInfoArray*)&meshInfo->PreferredAdjacentNavMeshes)
+                                                                         ->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(k))
                                                           ->Modelloader_GetReferencedThis()))
                                         invalid = true;
                                 }
@@ -1217,11 +1227,11 @@ void NavMeshInfoMap::CheckMap()
                                     invalid = true;
                                 if (invalid)
                                 {
-                                    Warning(DAT_0106bfa8, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
+                                    Warning(str_PATHFINDINGNavMeshInfoInCellHasA, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
                                             (((NavMeshInfo*)meshInfo)->GetCell()
                                                  ? ((CellView*)((NavMeshInfo*)meshInfo)->GetCell())
                                                        ->GetEditorID()
-                                                 : DAT_01011584));
+                                                 : g_emptyTopicInfoPrompt_01011584));
                                     ((InfoArray*)&meshInfo->PreferredAdjacentNavMeshes)->BSSimpleArray_HUDMainMenu_SubtitleData_1024_Remove(k, true);
                                     --k;
                                 }
@@ -1242,8 +1252,8 @@ void NavMeshInfoMap::CheckMap()
                                                 ->FindNavMeshInfoForCellKey((NavMesh*)meshInfo->GetParentWorldSpace(),
                                                                PackShortPair((unsigned short)x, (unsigned short)y));
                                         if (pCellMeshes)
-                                            for (unsigned int i = 0; i < pCellMeshes->FUN_0044ddc0(); ++i)
-                                                neighborList.FUN_007cb2e0(pCellMeshes->BSSimpleArray_NiAVObject_1024_GetAt(i));
+                                            for (unsigned int i = 0; i < pCellMeshes->GetFlags_0044ddc0_2(); ++i)
+                                                neighborList.AddUninitialized(pCellMeshes->BSSimpleArray_NiAVObject_1024_GetAt(i));
                                     }
                                 }
                             }
@@ -1254,12 +1264,12 @@ void NavMeshInfoMap::CheckMap()
                                 {
                                     for (unsigned int k = 0; k < meshInfo->AdjacentNavMeshes.GetSize(); ++k)
                                     {
-                                        NavMeshInfo* record = *((MeshInfoArray*)&meshInfo->AdjacentNavMeshes)->FUN_00877a30(k);
+                                        NavMeshInfo* record = *((MeshInfoArray*)&meshInfo->AdjacentNavMeshes)->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(k);
                                         LinkChecker linkChecker;
                                         ((GridMap*)meshPtr.GetPtr())->CollectTrianglesForDoor(record, &linkChecker);
                                         if (linkChecker.NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
                                         {
-                                            Warning(DAT_0106bf18, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
+                                            Warning(str_PATHFINDINGNavMeshInfoHasAPortalTo_0106bf18, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
                                                     ((PtrView*)record)->Modelloader_GetReferencedThis());
                                             corrupt = true;
                                             break;
@@ -1267,12 +1277,12 @@ void NavMeshInfoMap::CheckMap()
                                     }
                                     for (unsigned int k = 0; k < meshInfo->PreferredAdjacentNavMeshes.GetSize(); ++k)
                                     {
-                                        NavMeshInfo* record = *((MeshInfoArray*)&meshInfo->PreferredAdjacentNavMeshes)->FUN_00877a30(k);
+                                        NavMeshInfo* record = *((MeshInfoArray*)&meshInfo->PreferredAdjacentNavMeshes)->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(k);
                                         LinkChecker linkChecker;
                                         ((GridMap*)meshPtr.GetPtr())->CollectTrianglesForDoor(record, &linkChecker);
                                         if (linkChecker.NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
                                         {
-                                            Warning(DAT_0106bf18, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
+                                            Warning(str_PATHFINDINGNavMeshInfoHasAPortalTo_0106bf18, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
                                                     ((PtrView*)record)->Modelloader_GetReferencedThis());
                                             corrupt = true;
                                             break;
@@ -1293,24 +1303,24 @@ void NavMeshInfoMap::CheckMap()
                                             bool missing = true;
                                             size = meshInfo->AdjacentNavMeshes.GetSize();
                                             for (unsigned int i = 0; i < size; ++i)
-                                                if (*((MeshInfoArray*)&meshInfo->AdjacentNavMeshes)->FUN_00877a30(i) == other)
+                                                if (*((MeshInfoArray*)&meshInfo->AdjacentNavMeshes)->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i) == other)
                                                 {
                                                     missing = false;
                                                     break;
                                                 }
                                             size = meshInfo->PreferredAdjacentNavMeshes.GetSize();
                                             for (unsigned int i = 0; i < size; ++i)
-                                                if (*((MeshInfoArray*)&meshInfo->PreferredAdjacentNavMeshes)->FUN_00877a30(i) == other)
+                                                if (*((MeshInfoArray*)&meshInfo->PreferredAdjacentNavMeshes)->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i) == other)
                                                 {
                                                     missing = false;
                                                     break;
                                                 }
                                             if (missing)
                                             {
-                                                if (neighborList.FUN_00719b20(other, 0, Actor_AreReferencedValuesEqual) !=
+                                                if (neighborList.Find_00719b20(other, 0, Actor_AreReferencedValuesEqual) !=
                                                     (unsigned int)-1)
                                                 {
-                                                    Warning(DAT_0106be98, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
+                                                    Warning(str_PATHFINDINGNavMeshInfoDoesNotHaveA_0106be98, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
                                                             ((PtrView*)other)->Modelloader_GetReferencedThis());
                                                     corrupt = true;
                                                     break;
@@ -1321,26 +1331,26 @@ void NavMeshInfoMap::CheckMap()
                                     for (unsigned int k = 0; k < ((GridMap*)meshPtr.GetPtr())->NavMesh_GetNumDoorPortals(); ++k)
                                     {
                                         NavMeshInfo** other = (NavMeshInfo**)((GridMap*)meshPtr.GetPtr())
-                                                                  ->FUN_0068f6b0((unsigned short)k);
-                                        if (((InfoArray*)&meshInfo->ConnectedDoors)->FUN_00719b20(*other, 0, Actor_AreReferencedValuesEqual) ==
+                                                                  ->GetEdge_0068f6b0((unsigned short)k);
+                                        if (((InfoArray*)&meshInfo->ConnectedDoors)->Find_00719b20(*other, 0, Actor_AreReferencedValuesEqual) ==
                                             (unsigned int)-1)
                                         {
-                                            Warning(DAT_0106be20, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
-                                                    ((TESObjectREFR*)*other)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                                            Warning(str_PATHFINDINGNavMeshInfoDoesNotHaveA, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
+                                                    ((TESObjectREFR*)*other)->GetFormID_0084e3a0_2());
                                             corrupt = true;
                                             break;
                                         }
                                     }
                                     for (unsigned int k = 0; k < meshInfo->ConnectedDoors.GetSize(); ++k)
                                     {
-                                        NavMeshInfo* other = *((MeshInfoArray*)&meshInfo->ConnectedDoors)->FUN_00877a30(k);
+                                        NavMeshInfo* other = *((MeshInfoArray*)&meshInfo->ConnectedDoors)->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(k);
                                         {
                                             bool linkChecker = false;
                                             for (unsigned int i = 0; i < ((GridMap*)meshPtr.GetPtr())->NavMesh_GetNumDoorPortals();
                                                  ++i)
                                             {
                                                 if (*(NavMeshInfo**)((GridMap*)meshPtr.GetPtr())
-                                                         ->FUN_0068f6b0((unsigned short)i) == other)
+                                                         ->GetEdge_0068f6b0((unsigned short)i) == other)
                                                 {
                                                     linkChecker = true;
                                                     break;
@@ -1348,8 +1358,8 @@ void NavMeshInfoMap::CheckMap()
                                             }
                                             if (!linkChecker)
                                             {
-                                                Warning(DAT_0106bdb0, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
-                                                        ((TESObjectREFR*)other)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                                                Warning(str_PATHFINDINGNavMeshInfoHasAPortalTo, ((PtrView*)meshInfo)->Modelloader_GetReferencedThis(),
+                                                        ((TESObjectREFR*)other)->GetFormID_0084e3a0_2());
                                                 corrupt = true;
                                                 break;
                                             }
@@ -1362,12 +1372,12 @@ void NavMeshInfoMap::CheckMap()
                         }
                     }
                 }
-                for (unsigned int i = 0; i < invalidatedList.FUN_0044ddc0(); ++i)
+                for (unsigned int i = 0; i < invalidatedList.GetFlags_0044ddc0_2(); ++i)
                 {
-                    RemoveNavMeshInfo(((PtrView*)*invalidatedList.FUN_00877a30(i))->Modelloader_GetReferencedThis());
-                    NavMeshInfo* info = *invalidatedList.FUN_00877a30(i);
+                    RemoveNavMeshInfo(((PtrView*)*invalidatedList.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i))->Modelloader_GetReferencedThis());
+                    NavMeshInfo* info = *invalidatedList.NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(i);
                     NavMeshInfo* current = info;
-                    current ? ((NavigationRequest*)current)->FUN_006b6390(true) : 0;
+                    current ? ((NavigationRequest*)current)->DeleteSelf(true) : 0;
                 }
             }
         }
@@ -1378,8 +1388,9 @@ using ::TESObjectCELL;
 
 ::TESForm* __fastcall NavMeshInfo_GetParentSpace(const ::NavMeshInfo*);
 
-// Casts the TESForm* returned by FUN_00690830(this) to TESObjectCELL*.
+// Casts the TESForm* returned by NavMeshInfo_GetParentSpace(this) to TESObjectCELL*.
 // @fnv 0x006b77b0
+// src: XBOX_RETAIL_PDB 0x006b77b0
 // pdb: NavMeshInfo::GetInteriorCell | NavMeshInfoMap.obj | retail, upstream name already matches, high
 TESObjectCELL* NavMeshInfo::GetInteriorCell()
 {

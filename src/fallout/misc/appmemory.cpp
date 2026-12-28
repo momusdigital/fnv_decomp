@@ -13,7 +13,7 @@ void BSSleep(unsigned long);
 extern OSGlobals* g_osGlobals;
 
 extern TES* g_TES;
-extern unsigned int DAT_011de70c;
+extern unsigned int g_uiMemoryProblemRetryCount;
 // pdb: class ScrapHeapManager, size 0x210 (here 0x1), 4 members
 struct ScrapHeapManager
 {
@@ -22,21 +22,21 @@ struct ScrapHeapManager
 };
 struct Worker
 {
-    bool FUN_00529ea0();
+    bool HasModels();
     void PurgeUnusedModels(int);
 };
-Worker* FUN_00652110();
+Worker* GetModelMap_00652110();
 bool BSFaceGenManager_TryLockFaceGenAccess();
 int BSFaceGenModelMap_GetFaceGenLockCount();
 void BSFaceGenManager_UnlockFaceGenAccess();
 void SetTlsFlag(int);
 void GarbageCollector_ClearAll(int);
 void NiObjectGarbage_ClearAll(int);
-void MemoryPool_FreeUnusedPagesForAllPools_00aa7030();
+void CleanUpHeaps();
 #include "../../../include/RecursiveSpinLock.h"
-extern RecursiveSpinLock DAT_011f11a0;
+extern RecursiveSpinLock resetLock_011f11a0;
 
-extern IOManager* DAT_01202d98;
+extern IOManager* reloadAudio_01202d98;
 struct StateMachine
 {
     int unknown000;
@@ -132,18 +132,18 @@ int StateMachine::MemoryManager_ProcessMemoryProblem(void* apHeap, unsigned int 
     switch (aiMemoryPass)
     {
     case 0:
-        DAT_011de70c = 0;
+        g_uiMemoryProblemRetryCount = 0;
         if (mainThread)
-            g_TES->FUN_00452490(0);
+            g_TES->CleanUpUnusedTextures(0);
         break;
     case 1:
         ScrapHeapManager::Instance().ScrapHeapManager_FreeAllBuffers();
         break;
     case 2:
-        if (FUN_00652110() && FUN_00652110()->FUN_00529ea0() && BSFaceGenManager_TryLockFaceGenAccess())
+        if (GetModelMap_00652110() && GetModelMap_00652110()->HasModels() && BSFaceGenManager_TryLockFaceGenAccess())
         {
             if (BSFaceGenModelMap_GetFaceGenLockCount() == 1)
-                FUN_00652110()->PurgeUnusedModels(0);
+                GetModelMap_00652110()->PurgeUnusedModels(0);
             BSFaceGenManager_UnlockFaceGenAccess();
         }
         break;
@@ -155,24 +155,24 @@ int StateMachine::MemoryManager_ProcessMemoryProblem(void* apHeap, unsigned int 
                 aiMemoryPass = aiMemoryPass - 1;
             else
                 g_TES->TES_ClearAllCells(1, 0);
-            g_TES->FUN_00452490(0);
+            g_TES->CleanUpUnusedTextures(0);
             SetTlsFlag(1);
             GarbageCollector_ClearAll(1);
         }
         else
             break;
     case 4:
-        if (DAT_011f11a0.BSSpinLock_TryLock())
+        if (resetLock_011f11a0.BSSpinLock_TryLock())
         {
             GarbageCollector_ClearAll(1);
-            DAT_011f11a0.BSSpinLock_Unlock();
+            resetLock_011f11a0.BSSpinLock_Unlock();
         }
     case 3:
         NiObjectGarbage_ClearAll(1);
         break;
     case 6:
         if (mainThread)
-            MemoryPool_FreeUnusedPagesForAllPools_00aa7030();
+            CleanUpHeaps();
         break;
     case 7:
         if (!*apbAllowSystemAllocs && mainThread)
@@ -184,20 +184,20 @@ int StateMachine::MemoryManager_ProcessMemoryProblem(void* apHeap, unsigned int 
         if (!mainThread)
         {
             state = 6;
-            if (DAT_011de70c < 15000)
+            if (g_uiMemoryProblemRetryCount < 15000)
             {
-                if (DAT_01202d98->CallSlotMethod(0) == gm_GetCurrentThreadId())
+                if (reloadAudio_01202d98->CallSlotMethod(0) == gm_GetCurrentThreadId())
                 {
-                    DAT_01202d98->IOManager_PauseThread(0);
-                    DAT_01202d98->CallElementAt(0);
+                    reloadAudio_01202d98->IOManager_PauseThread(0);
+                    reloadAudio_01202d98->CallElementAt(0);
                 }
-                if (DAT_01202d98->CallSlotMethod(1) == gm_GetCurrentThreadId())
+                if (reloadAudio_01202d98->CallSlotMethod(1) == gm_GetCurrentThreadId())
                 {
-                    DAT_01202d98->IOManager_PauseThread(1);
-                    DAT_01202d98->CallElementAt(1);
+                    reloadAudio_01202d98->IOManager_PauseThread(1);
+                    reloadAudio_01202d98->CallElementAt(1);
                 }
                 BSSleep(1);
-                DAT_011de70c = DAT_011de70c + 1;
+                g_uiMemoryProblemRetryCount = g_uiMemoryProblemRetryCount + 1;
                 aiMemoryPass = aiMemoryPass - 1;
                 break;
             }
@@ -213,7 +213,7 @@ int StateMachine::MemoryManager_ProcessMemoryProblem(void* apHeap, unsigned int 
 
 // Calls CreateMemoryPool repeatedly with fixed numeric values and matching "Pool N" names.
 // @fnv 0x00866770
-// src: COMMUNITY 0x00866770
+// src: XBOX_RETAIL_PDB 0x00866770
 // pdb: MemoryManager::SpecifyPools | AppMemory.obj | retail, upstream name already matches, high
 void MemoryManager::SpecifyPools()
 {

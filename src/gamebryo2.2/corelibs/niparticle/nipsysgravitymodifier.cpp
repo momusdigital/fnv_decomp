@@ -14,25 +14,25 @@
 #include "../../../../include/NiMemObject.h"
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 
-extern NiMemObject g_01202548;
+extern NiMemObject g_kNiPSysGravityModifierRTTI;
 
 // @fnv 0x00c22af0
 // src: COMMUNITY 0x00c22af0
 NiMemObject* __cdecl NiPSysGravityModifier_GetRTTI()
 {
-    return &g_01202548;
+    return &g_kNiPSysGravityModifierRTTI;
 }
 
-extern "C" void* g_01202790;
+extern "C" void* g_kNiPSysBombModifierRTTI;
 
 // @fnv 0x00c2e540
 // src: COMMUNITY 0x00c2e540
 void* __cdecl NiPSysBombModifier_GetRTTI()
 {
-    return &g_01202790;
+    return &g_kNiPSysBombModifierRTTI;
 }
 
-namespace fnv_00c22b00 {
+namespace fnv_CreateClone {
 using ::NiMemObject;
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 
@@ -48,16 +48,16 @@ struct NiPSysGravityModifier : NiPSysModifier
     bool m_bFieldFlag;
     void* operator new(unsigned int);
     NiPSysGravityModifier* InitDefaults();
-    NiPSysGravityModifier* CreateClone_00c22b00(CloningProcess&);
+    NiPSysGravityModifier* CreateClone(CloningProcess&);
 };
 // Allocates and constructs a copy of this gravity modifier, copies its fields, runs the base clone step with process, and returns the clone.
 // @fnv 0x00c22b00
-// src: XBOX_PDB 0x00c22b00
+// src: XBOX_RETAIL_PDB 0x00c22b00
 // pdb: NiPSysGravityModifier::CreateClone | NiPSysGravityModifier.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPSysGravityModifier::NiPSysGravityModifier
 // pdb params: kCloning
 // pdb locals: pkObject
-NiPSysGravityModifier* NiPSysGravityModifier::CreateClone_00c22b00(CloningProcess& process)
+NiPSysGravityModifier* NiPSysGravityModifier::CreateClone(CloningProcess& process)
 {
     NiPSysGravityModifier* clone = static_cast<NiPSysGravityModifier*>(operator new(0x40));
     if (clone)
@@ -74,9 +74,10 @@ NiPSysGravityModifier* NiPSysGravityModifier::CreateClone_00c22b00(CloningProces
     clone->m_bFieldFlag = m_bFieldFlag;
     return clone;
 }
-}  // namespace fnv_00c22b00
+}  // namespace fnv_CreateClone
 
 // @fnv 0x00c2e520
+// src: XBOX_RETAIL_PDB 0x00c2e520
 // pdb: NiPSysBombModifier::LinkObject | NiPSysBombModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysBombModifier::LinkObject(NiStream& kStream)
@@ -85,15 +86,15 @@ void NiPSysBombModifier::LinkObject(NiStream& kStream)
     m_pkBombObj = kStream.GetLoadedObject();
 }
 
-struct S_00c236b0_BinaryStream;
-typedef unsigned int(__cdecl* S_00c236b0_ReadFn)(S_00c236b0_BinaryStream* pkThis, void* pvBuffer, unsigned int uiBytes,
+struct NiPSysGravityModifier_BinaryStream;
+typedef unsigned int(__cdecl* LoadBinary_ReadFn)(NiPSysGravityModifier_BinaryStream* pkThis, void* pvBuffer, unsigned int uiBytes,
                                                  unsigned int* puiComponentSizes, unsigned int uiNumComponents);
 
-struct S_00c236b0_BinaryStream
+struct NiPSysGravityModifier_BinaryStream
 {
     void* vtbl;
     unsigned int m_uiStreamFlags;
-    S_00c236b0_ReadFn m_pfnRead;
+    LoadBinary_ReadFn m_pfnRead;
 
     unsigned int BinaryRead(void* pvBuffer, unsigned int uiTotalBytes, unsigned int* puiComponentSizes,
                             unsigned int uiNumComponents)
@@ -105,13 +106,13 @@ struct S_00c236b0_BinaryStream
 };
 
 template <class T>
-inline void S_00c236b0_BinaryStreamLoad(S_00c236b0_BinaryStream& kStream, T* pValue, unsigned int uiNumEls)
+inline void LoadBinary_BinaryStreamLoad(NiPSysGravityModifier_BinaryStream& kStream, T* pValue, unsigned int uiNumEls)
 {
     unsigned int uiComponentSize = sizeof(T);
     kStream.BinaryRead(pValue, uiNumEls * sizeof(T), &uiComponentSize, 1);
 }
 
-struct S_00c236b0_Stream
+struct NiStream_Stream
 {
     int unk0;
     unsigned int m_uiUserVersion;  // +04
@@ -260,17 +261,17 @@ struct S_00c236b0_Stream
     int unk240;
     int unk244;
     int unk248;
-    S_00c236b0_BinaryStream* m_pUnderlyingStream;  // +24C
+    NiPSysGravityModifier_BinaryStream* m_pUnderlyingStream;  // +24C
 
     void ReadLinkID();
 };
 
-template <class T> inline void S_00c236b0_StreamLoadBinary(S_00c236b0_Stream& kStream, T& value)
+template <class T> inline void LoadBinary_StreamLoadBinary(NiStream_Stream& kStream, T& value)
 {
-    S_00c236b0_BinaryStreamLoad(*kStream.m_pUnderlyingStream, &value, 1);
+    LoadBinary_BinaryStreamLoad(*kStream.m_pUnderlyingStream, &value, 1);
 }
 
-struct S_00c236b0_Obj : NiPSysModifier
+struct NiPSysGravityModifier_View : NiPSysModifier
 {
     NiObject* m_pkGravityObject;
     NiPoint3 m_1C;
@@ -281,31 +282,32 @@ struct S_00c236b0_Obj : NiPSysModifier
     int m_38;
     bool m_3C;
 
-    void LoadFromStream(S_00c236b0_Stream& kStream);
+    void LoadFromStream(NiStream_Stream& kStream);
 };
 
 // Loads the object's base data, member m_1C, m_28, m_2C, m_30, and conditionally m_34, m_38 and m_3C from kStream based on version checks.
 // @fnv 0x00c236b0
+// src: XBOX_RETAIL_PDB 0x00c236b0
 // pdb: NiPSysGravityModifier::LoadBinary | NiPSysGravityModifier.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void S_00c236b0_Obj::LoadFromStream(S_00c236b0_Stream& kStream)
+void NiPSysGravityModifier_View::LoadFromStream(NiStream_Stream& kStream)
 {
     NiPSysModifier::LoadBinary(reinterpret_cast<NiStream&>(kStream));
     kStream.ReadLinkID();
     m_1C.LoadBinary(reinterpret_cast<NiStream&>(kStream));
-    S_00c236b0_StreamLoadBinary(kStream, m_28);
-    S_00c236b0_StreamLoadBinary(kStream, m_2C);
+    LoadBinary_StreamLoadBinary(kStream, m_28);
+    LoadBinary_StreamLoadBinary(kStream, m_2C);
     int iValue;
-    S_00c236b0_StreamLoadBinary(kStream, iValue);
+    LoadBinary_StreamLoadBinary(kStream, iValue);
     m_30 = iValue;
     if (kStream.m_uiNifVersion >= 0x0a00010e)
     {
-        S_00c236b0_StreamLoadBinary(kStream, m_34);
-        S_00c236b0_StreamLoadBinary(kStream, m_38);
+        LoadBinary_StreamLoadBinary(kStream, m_34);
+        LoadBinary_StreamLoadBinary(kStream, m_38);
     }
     if (kStream.m_uiUserVersion > 20)
     {
-        S_00c236b0_StreamLoadBinary(kStream, m_3C);
+        LoadBinary_StreamLoadBinary(kStream, m_3C);
     }
 }
 
@@ -321,24 +323,25 @@ struct FNVStreamArchive
 };
 struct FNVSubproperty
 {
-    void FUN_00a69780(FNVStreamArchive*);
+    void SaveBinary(FNVStreamArchive*);
 };
 struct FNVSerializer
 {
-    void FUN_00c31950(FNVStreamArchive*);
+    void NiPSysModifier_SaveBinary(FNVStreamArchive*);
     void WriteToStream(FNVStreamArchive*);
 };
 // Writes a header, a subproperty, and five 4-byte values plus one 1-byte value from this object to the stream writer.
 // @fnv 0x00c237c0
+// src: XBOX_RETAIL_PDB 0x00c237c0
 // pdb: NiPSysGravityModifier::SaveBinary | NiPSysGravityModifier.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void FNVSerializer::WriteToStream(FNVStreamArchive* kStream)
 {
-    FUN_00c31950(kStream);
+    NiPSysModifier_SaveBinary(kStream);
     typedef void(__thiscall * HeaderWriter)(FNVStreamArchive*, unsigned int);
     HeaderWriter pHeaderWriter = reinterpret_cast<HeaderWriter>((*reinterpret_cast<void***>(kStream))[12]);
     pHeaderWriter(kStream, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x18));
-    reinterpret_cast<FNVSubproperty*>(reinterpret_cast<char*>(this) + 0x1c)->FUN_00a69780(kStream);
+    reinterpret_cast<FNVSubproperty*>(reinterpret_cast<char*>(this) + 0x1c)->SaveBinary(kStream);
     FNVStreamWriter* __restrict writer;
     unsigned int length;
     length = 4;
@@ -376,19 +379,19 @@ struct GravityViewerStringsArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void FUN_0096ad30(unsigned int uiMaxSize);
-    void FUN_0096ae90(unsigned int uiIndex, char* const& element);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int uiMaxSize);
+    void SetAt_0096ae90(unsigned int uiIndex, char* const& element);
     unsigned int Add(char* const& element)
     {
         unsigned int usIndex = m_usSize;
         if (usIndex >= m_usMaxSize)
-            FUN_0096ad30(usIndex + m_usGrowBy);
-        FUN_0096ae90(usIndex, element);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(usIndex + m_usGrowBy);
+        SetAt_0096ae90(usIndex, element);
         return usIndex;
     }
 };
 
-extern NiRTTI g_kGravityModifierRTTI_01202548;
+extern NiRTTI g_kNiPSysGravityModifierRTTI_01202548;
 
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcName);
 char* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, const char* pcValue);
@@ -407,26 +410,27 @@ struct NiPSysGravityModifierImpl
     float m_fTurbulenceScale;
     bool m_bFieldFlag;
 
-    void FUN_00c319e0(GravityViewerStringsArray* pkStrings);
+    void NiPSysModifier_GetViewerStrings(GravityViewerStringsArray* pkStrings);
     void AddViewerStrings(GravityViewerStringsArray* pkStrings);
 };
 
 // Appends the gravity modifier's RTTI name, gravity object, axis, decay, strength, turbulence, force type and world-aligned flag to the viewer strings array.
 // @fnv 0x00c238c0
+// src: XBOX_RETAIL_PDB 0x00c238c0
 // pdb: NiPSysGravityModifier::GetViewerStrings | NiPSysGravityModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: pcGravityObj, pcForceType
 void NiPSysGravityModifierImpl::AddViewerStrings(GravityViewerStringsArray* pkStrings)
 {
-    FUN_00c319e0(pkStrings);
-    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_kGravityModifierRTTI_01202548.m_pcName));
+    NiPSysModifier_GetViewerStrings(pkStrings);
+    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_kNiPSysGravityModifierRTTI_01202548.m_pcName));
     const char* pcGravityObjName;
     if (m_pkGravityObject)
         pcGravityObjName = m_pkGravityObject->m_kName.m_kHandle;
     else
         pcGravityObjName = "None";
     pkStrings->Add(NiGetViewerString_00a7d5e0("Gravity Object", pcGravityObjName));
-    pkStrings->Add(m_kGravityDirection.GetViewerString_00a59af0("Gravity Axis"));
+    pkStrings->Add(m_kGravityDirection.NiPoint3_GetViewerString("Gravity Axis"));
     pkStrings->Add(NiGetViewerString_00a7d550("Decay", m_fDistanceDecay));
     pkStrings->Add(NiGetViewerString_00a7d550("Strength", m_fValue));
     pkStrings->Add(NiGetViewerString_00a7d550("Turbulence", m_fTurbulenceAmount));
@@ -470,7 +474,7 @@ struct Node18
     virtual bool v5c(void* p);
 };
 
-struct FUN_00c235f0_cls
+struct IsEqual_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -487,18 +491,19 @@ struct FUN_00c235f0_cls
     float m_38;
     char m_3c;
 
-    bool FUN_00c31830(FUN_00c235f0_cls* o);
-    bool IsEqual(FUN_00c235f0_cls* pkObject);
+    bool NiPSysModifier_IsEqual(IsEqual_Class* o);
+    bool IsEqual(IsEqual_Class* pkObject);
 };
 
-// Compares two FUN_00c235f0_cls objects for equality, checking m_18, m_1c, and the float/int/char fields m_28 through m_3c.
+// Compares two IsEqual_Class objects for equality, checking m_18, m_1c, and the float/int/char fields m_28 through m_3c.
 // @fnv 0x00c235f0
+// src: XBOX_RETAIL_PDB 0x00c235f0
 // pdb: NiPSysGravityModifier::IsEqual | NiPSysGravityModifier.obj | retail, object-file gap fill, high
 // pdb params: pkObject
 // pdb locals: pkDest
-bool FUN_00c235f0_cls::IsEqual(FUN_00c235f0_cls* pkObject)
+bool IsEqual_Class::IsEqual(IsEqual_Class* pkObject)
 {
-    if (FUN_00c31830(pkObject))
+    if (NiPSysModifier_IsEqual(pkObject))
     {
         if ((m_18 && !pkObject->m_18) || (!m_18 && pkObject->m_18))
             return false;
@@ -525,7 +530,7 @@ bool FUN_00c235f0_cls::IsEqual(FUN_00c235f0_cls* pkObject)
 
 #include <string.h>
 #include <math.h>
-extern const double DAT_0106efa0 = 1.600000023841858;
+extern const double kDouble_1p6 = 1.600000023841858;
 inline float DecayExp(float value)
 {
     return (float)exp(value);
@@ -596,7 +601,7 @@ __declspec(noinline) void __fastcall NiPoint3_Unitize(NiPoint3* point)
     }
 }
 
-__declspec(noinline) float __fastcall FUN_00457910(NiPoint3* point)
+__declspec(noinline) float __fastcall NiPoint3_UnitizeGetLength(NiPoint3* point)
 {
     float length = static_cast<const NiPoint3*>(point)->Length();
     if (length > 9.999999974752427e-07)
@@ -678,7 +683,7 @@ struct EmitterC22
     }
 };
 
-extern float __cdecl NiSymmetricRandom_006397c0();
+extern float __cdecl NiExp();
 
 struct EffectC22
 {
@@ -736,7 +741,7 @@ struct EffectC22
 
 // Moves each active particle in the emitter by applying force, decay, and turbulence based on the effect's movement type and elapsed time.
 // @fnv 0x00c22b70
-// src: XBOX_PDB 0x00c22b70
+// src: XBOX_RETAIL_PDB 0x00c22b70
 // pdb: NiPSysGravityModifier::Update | NiPSysGravityModifier.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkData
 // pdb locals: fStrength, us, kDirection, kInvPSys, kPosition, kPSys, kGravityToPSys, usNumParticles, kGravity, pkCurrentParticle, kTurbulence, fTurbulenceScale, pkParticlePosition, fDecay, kDir, fDist
@@ -755,9 +760,9 @@ void EffectC22::NiPSysGravityModifier_Update(float fTime, EmitterC22* pkData)
 
     NiTransform ptr;
 
-    pForm.FUN_004b4880(&ptr);
+    pForm.Invert_004b4880(&ptr);
 
-    ptr.FUN_0062c250(&pForm, x);
+    ptr.Multiply_0062c250(&pForm, x);
 
     NiPoint3 vForceDirection;
     if (useSource)
@@ -775,7 +780,7 @@ void EffectC22::NiPSysGravityModifier_Update(float fTime, EmitterC22* pkData)
 
     float fSourceStrength;
 
-    fSourceStrength = (float)(GetAttributeStrength() * DAT_0106efa0);
+    fSourceStrength = (float)(GetAttributeStrength() * kDouble_1p6);
 
     switch (movementType)
     {
@@ -823,11 +828,11 @@ void EffectC22::NiPSysGravityModifier_Update(float fTime, EmitterC22* pkData)
 
                 NiPoint3 vOffset;
 
-                vOffset.x = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.x = NiExp() * randomScale;
 
-                vOffset.y = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.y = NiExp() * randomScale;
 
-                vOffset.z = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.z = NiExp() * randomScale;
 
                 AddGravityVector(pParticle->position, (kIter + vOffset) * (fTime - pParticle->activeTime));
             }
@@ -883,11 +888,11 @@ void EffectC22::NiPSysGravityModifier_Update(float fTime, EmitterC22* pkData)
 
                 NiPoint3 kIter = fSourceStrength * vForceDirection;
 
-                vOffset.x = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.x = NiExp() * randomScale;
 
-                vOffset.y = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.y = NiExp() * randomScale;
 
-                vOffset.z = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.z = NiExp() * randomScale;
 
                 NiPoint3 z = pForm.m_Translate - *y;
 
@@ -957,11 +962,11 @@ void EffectC22::NiPSysGravityModifier_Update(float fTime, EmitterC22* pkData)
 
                 NiPoint3 vOffset;
 
-                vOffset.x = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.x = NiExp() * randomScale;
 
-                vOffset.y = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.y = NiExp() * randomScale;
 
-                vOffset.z = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.z = NiExp() * randomScale;
 
                 AddGravityVector(pParticle->GetPosition(),
                     (fSourceStrength * vForceDirection + vOffset) * (fTime - pParticle->GetActiveTime()));
@@ -987,7 +992,7 @@ void EffectC22::NiPSysGravityModifier_Update(float fTime, EmitterC22* pkData)
 
                 GravityZ(vForceDirection) = GravityZ(pForm.m_Translate) - y->z;
 
-                float fDecay = DecayExp((float)(-GetDecay() * FUN_00457910(&vForceDirection)));
+                float fDecay = DecayExp((float)(-GetDecay() * NiPoint3_UnitizeGetLength(&vForceDirection)));
 
                 float s = fDecay * fSourceStrength * (fTime - pParticle->GetActiveTime());
                 AddGravityVector(pParticle->GetPosition(), vForceDirection * s);
@@ -1012,16 +1017,16 @@ void EffectC22::NiPSysGravityModifier_Update(float fTime, EmitterC22* pkData)
 
                 NiPoint3 kIter = vForceDirection * fSourceStrength;
 
-                vOffset.x = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.x = NiExp() * randomScale;
 
-                vOffset.y = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.y = NiExp() * randomScale;
 
-                vOffset.z = NiSymmetricRandom_006397c0() * randomScale;
+                vOffset.z = NiExp() * randomScale;
 
                 NiPoint3 z = pForm.m_Translate - *y;
 
                 float fDecay;
-                fDecay = DecayExp((float)(-GetDecay() * FUN_00457910(&z)));
+                fDecay = DecayExp((float)(-GetDecay() * NiPoint3_UnitizeGetLength(&z)));
 
                 pParticle->ApplyMotion(kIter * fDecay + vOffset, fTime);
             }

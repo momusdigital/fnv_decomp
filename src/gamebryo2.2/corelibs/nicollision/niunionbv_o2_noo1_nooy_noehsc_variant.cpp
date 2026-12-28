@@ -23,20 +23,20 @@
 #include "../../../../include/NiD3DShaderProgram.h"
 #include "../../../../include/MemoryManager.h"
 
-// FUN_00e9ecc0 - 6-byte leaf stub of the retail binary.
+// bhkCharacterStateFlying_Update - 6-byte leaf stub of the retail binary.
 //
 // The original code is "mov eax, 4 ; ret": the function simply hands the
 // constant 4 back to its caller.  A plain "return 4;" is folded by VC9 at the
 // pack's /O1 into the shorter "push 4 ; pop eax ; ret" sequence, so the value
 // is materialised from a relocated address expression instead.  That keeps
 // the original six-byte "mov eax, <imm32> ; ret" shape byte for byte.
-extern int g_fnv_00e9ecc0_value_anchor;
+extern int g_fnv_bhkCharacterStateFlying_Update_value_anchor;
 int bhkCharacterStateFlying_Update();
 
 void NiFree(void* pvMem);
 extern MemoryManager g_kE9EE20MemoryManager;
 
-// NiUnionBV remains local: its shared header has no buffer member or FUN_00e9e860.
+// NiUnionBV remains local: its shared header has no buffer member or RemoveAllBoundingVolumes.
 class E9EE20Base
 {
   public:
@@ -60,17 +60,18 @@ class E9EE20Buffer
     void* m_pResource;
 };
 
-class FUN_00e9ee20 : public E9EE20Base
+class NiUnionBV : public E9EE20Base
 {
   public:
-    virtual ~FUN_00e9ee20();
+    virtual ~NiUnionBV();
     void NiUnionBV_RemoveAllBoundingVolumes();
 
     E9EE20Buffer m_kBuffer;
 };
 
 // @fnv 0x00e9ee20
-FUN_00e9ee20::~FUN_00e9ee20()
+// src: EXE 0x00e9ee20
+NiUnionBV::~NiUnionBV()
 {
     NiUnionBV_RemoveAllBoundingVolumes();
 }

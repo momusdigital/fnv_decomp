@@ -16,7 +16,7 @@ public:
     virtual void* GetReferencedDataSafe();
 
     int Initialize();
-    bhkRefObject* InitializeFields_00ccd100();
+    bhkRefObject* bhkCylinderShape_Construct();
     void Destroy();
     void UpdateReference(bool);
 

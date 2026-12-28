@@ -40,20 +40,20 @@ bool __cdecl RandomBoolean(float afPercentTrue);
 
 class ShadowSceneLight;
 class NiLight;
-ShadowSceneNode* FUN_00450b80(unsigned int);
+ShadowSceneNode* GetShadowSceneNodeForIndex_00450b80(unsigned int);
 struct NiRTTI;
-extern NiRTTI DAT_011f4a98;
+extern NiRTTI g_kPointLightRTTI_011f4a98;
 NiAVObject* NiDynamicCast(const NiRTTI*, NiAVObject*);
 int Warning(const char*, ...);
 
 
 #include "../../../include/SETTING_VALUE.h"
 #include "../../../include/SettingT_GameSettingCollection_.h"
-extern SettingT_GameSettingCollection_ DAT_011db44c;
-extern SettingT_GameSettingCollection_ DAT_011db470;
-extern SettingT_GameSettingCollection_ DAT_011db3d8;
+extern SettingT_GameSettingCollection_ fDefaultBlurRadius;
+extern SettingT_GameSettingCollection_ fDefaultBlurIntensity;
+extern SettingT_GameSettingCollection_ sScanlineTexture;
 
 unsigned int NiShadeProperty_GetType();
 unsigned int NiMaterialProperty_GetType();
-extern NiColor DAT_011f4998;
+extern NiColor g_kColorZero;
 #endif

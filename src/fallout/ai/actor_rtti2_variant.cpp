@@ -102,8 +102,8 @@ struct PickupSoundVirtualView
 };
 struct PickupPutdownSoundView
 {
-    void* FUN_00726070();
-    void* FUN_0044ddc0();
+    void* BSstrcat_00726070();
+    void* GetFlags_0044ddc0_2();
 };
 struct PickupAlchemySoundView
 {
@@ -111,7 +111,7 @@ struct PickupAlchemySoundView
 };
 int __fastcall _FNV_GetFormType(void* pThis);
 // @fnv 0x008adcf0
-// src: XBOX_PDB 0x008adcf0
+// src: XBOX_RETAIL_PDB 0x008adcf0
 // pdb: Actor::GetPickUpSoundName | Actor.obj | retail, string-set bridge, high
 // pdb params: apobjREFR, abPickUp, abUse
 // pdb locals: eformType, ppickupPutdownSound, soundname, ping
@@ -129,15 +129,15 @@ char* __thiscall PickupSoundActorView::Actor_GetPickUpSoundName(::TESBoundObject
                 ppickupPutdownSound = dynamic_cast<BGSPickupPutdownSounds*>(apobjREFR);
                 soundname = 0;
                 if (!abUse && abPickUp && ppickupPutdownSound &&
-                    ((PickupPutdownSoundView*)ppickupPutdownSound)->FUN_00726070())
+                    ((PickupPutdownSoundView*)ppickupPutdownSound)->BSstrcat_00726070())
                 {
-                    return ((PickupSoundVirtualView*)((PickupPutdownSoundView*)ppickupPutdownSound)->FUN_00726070())
+                    return ((PickupSoundVirtualView*)((PickupPutdownSoundView*)ppickupPutdownSound)->BSstrcat_00726070())
                         ->s76();
                 }
                 else if (!abUse && !abPickUp && ppickupPutdownSound &&
-                         ((PickupPutdownSoundView*)ppickupPutdownSound)->FUN_0044ddc0())
+                         ((PickupPutdownSoundView*)ppickupPutdownSound)->GetFlags_0044ddc0_2())
                 {
-                    return ((PickupSoundVirtualView*)((PickupPutdownSoundView*)ppickupPutdownSound)->FUN_0044ddc0())
+                    return ((PickupSoundVirtualView*)((PickupPutdownSoundView*)ppickupPutdownSound)->GetFlags_0044ddc0_2())
                         ->s76();
                 }
                 eformType = apobjREFR ? ::_FNV_GetFormType(apobjREFR) : 0;

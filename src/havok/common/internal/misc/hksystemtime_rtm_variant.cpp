@@ -11,7 +11,7 @@ int Hksystemtime_Time64_Thunk(void);
 __if_not_exists(__m128)
 {
     
-// Exe 0x00e29cd0 _FUN_00e29cd0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e29cd0 autoBundleFromList: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
         float m128_f32[4];
@@ -395,7 +395,7 @@ struct S29cd0_hkpWorldRayCastBundleCommand
 };
 
 // src: GUESS 0x00e29a10 (confidence: low)
-__declspec(noinline) void Runtime_ProcessEntries_00e29a10(const S29cd0_hkLocalArray<S29cd0_int4>& clusters,
+__declspec(noinline) void BuildRaycastCommandClusters(const S29cd0_hkLocalArray<S29cd0_int4>& clusters,
                                        const S29cd0_hkVector4* rayFrom, const S29cd0_hkVector4* rayTo,
                                        S29cd0_hkpWorldRayCastOutput* resultBuffer,
                                        S29cd0_hkpWorldRayCastCommand* singleCommandsOut, int& numSingleCommandsOut,
@@ -449,7 +449,7 @@ __declspec(noinline) void Runtime_ProcessEntries_00e29a10(const S29cd0_hkLocalAr
 }
 
 // src: GUESS 0x00e29920 (confidence: low)
-__declspec(noinline) bool Object_ProcessAndReturnValue_00e29920(const S29cd0_hkVector4& points00, const S29cd0_hkVector4& points01,
+__declspec(noinline) bool IsTriangleWithinTolerance(const S29cd0_hkVector4& points00, const S29cd0_hkVector4& points01,
                                        const S29cd0_hkVector4& rayVector0, const S29cd0_hkVector4& points10,
                                        const S29cd0_hkVector4& points11, const S29cd0_hkVector4& rayVector1,
                                        S29cd0_hkReal angleAllowance, S29cd0_hkReal distanceAllowance)
@@ -473,7 +473,7 @@ __declspec(noinline) bool Object_ProcessAndReturnValue_00e29920(const S29cd0_hkV
 }
 
 // @fnv 0x00e29cd0
-// src: XBOX_PDB 0x00e29cd0
+// src: XBOX_RETAIL_PDB 0x00e29cd0
 // pdb: hkTreeBundleRayCastUtil::autoBundleFromList | hkTreeBundleRaycastUtil.obj | retail, upstream name already matches, high
 // pdb params: indices, numIndices, rayFrom, rayTo, numRays, angleVariance, distanceVariance2, resultBuffer, singleCommandsOut, numSingleCommandsOut, bundledCommandsOut, numBundledCommandsOut
 // pdb locals: clusters, lastCluster
@@ -509,7 +509,7 @@ extern "C" void __cdecl hkTreeBundleRayCastUtil_autoBundleFromList(int* indices,
                 S29cd0_hkVector4 dir1;
                 dir1.setSub4(to1, from1);
                 dir1.fastNormalize3();
-                if (Object_ProcessAndReturnValue_00e29920(from, to, dir, from1, to1, dir1, cosVariance,
+                if (IsTriangleWithinTolerance(from, to, dir, from1, to1, dir1, cosVariance,
                                  len2 * S29cd0_hkSimdReal(distanceVariance2)))
                 {
                     cluster.AddBack(rayIdx);
@@ -524,6 +524,6 @@ extern "C" void __cdecl hkTreeBundleRayCastUtil_autoBundleFromList(int* indices,
         }
     NEXT_RAY:;
     }
-    Runtime_ProcessEntries_00e29a10(clusters, rayFrom, rayTo, resultBuffer, singleCommandsOut, numSingleCommandsOut, bundledCommandsOut,
+    BuildRaycastCommandClusters(clusters, rayFrom, rayTo, resultBuffer, singleCommandsOut, numSingleCommandsOut, bundledCommandsOut,
                  numBundledCommandsOut);
 }

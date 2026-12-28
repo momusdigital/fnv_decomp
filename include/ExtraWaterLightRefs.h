@@ -13,7 +13,7 @@ public:
     virtual bool Compare(BSExtraData* apCompare);
 
     ExtraWaterLightRefs();
-    bool Compare_004349c0(BSExtraData* apCompare);
+    bool ExtraWaterLightRefs_Compare(BSExtraData* apCompare);
     void Copy(BSExtraDataEx* apSource);
 
     LitWaterRefList kRefs;

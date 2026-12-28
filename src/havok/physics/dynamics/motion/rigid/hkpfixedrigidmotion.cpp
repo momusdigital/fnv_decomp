@@ -4,24 +4,24 @@
 
 #include "havok/hkpFixedRigidMotion.h"
 
-extern int DAT_010c6cdc;
-struct FUN_00d1e160_t
+extern int getVtablehkpFixedRigidMotion;
+struct hkpFixedRigidMotion_Class
 {
     int* vtbl;
     unsigned char m_auiShapeKeys[7];
     unsigned char m_type;
-    void FUN_00d1dfa0(int position, int rotation);
+    void hkpKeyframedRigidMotion_Construct(int position, int rotation);
     void* hkpFixedRigidMotion_ctor(int position, int rotation);
 };
-// Calls FUN_00d1dfa0, sets vtbl to &DAT_010c6cdc, writes 5 to byte offset 8, and returns this.
+// Calls hkpKeyframedRigidMotion_Construct, sets vtbl to &getVtablehkpFixedRigidMotion, writes 5 to byte offset 8, and returns this.
 // @fnv 0x00d1e160
 // src: XBOX_RETAIL_PDB 0x00d1e160
 // pdb: hkpFixedRigidMotion::hkpFixedRigidMotion | hkpFixedRigidMotion.obj | retail, call graph (shared callers), high
 // pdb params: position, rotation
-void* FUN_00d1e160_t::hkpFixedRigidMotion_ctor(int position, int rotation)
+void* hkpFixedRigidMotion_Class::hkpFixedRigidMotion_ctor(int position, int rotation)
 {
-    FUN_00d1dfa0(position, rotation);
-    vtbl = &DAT_010c6cdc;
+    hkpKeyframedRigidMotion_Construct(position, rotation);
+    vtbl = &getVtablehkpFixedRigidMotion;
     ((unsigned char*)this)[8] = 5;
     return this;
 }
@@ -32,7 +32,7 @@ void __stdcall nullsub_51(int, int)
 {}
 
 // @fnv 0x00d1e140
-// src: COMMUNITY 0x00d1e140
+// src: XBOX_DEBUG_PDB 0x00d1e140
 // pdb: hkpFixedRigidMotion::setLinearVelocity | hkpFixedRigidMotion.obj | debug, vtable slot, medium
 // pdb params: newVel
 // pdb locals: assertBuf, ostr
@@ -40,39 +40,39 @@ void __stdcall nullsub_49(void* a)
 {}
 
 // 0x00d1e150  /MT /O2 /GS /EHsc /Gy   target: C2 04 00  (ret 4, empty thiscall with one stack arg)
-struct C00d1e150
+struct hkpFixedRigidMotion_View
 {
     int unk00;
     void nullsub_50(int arg);
 };
 
 // @fnv 0x00d1e150
-// src: COMMUNITY 0x00d1e150
+// src: XBOX_DEBUG_PDB 0x00d1e150
 // pdb: hkpFixedRigidMotion::setAngularVelocity | hkpFixedRigidMotion.obj | debug, vtable slot, medium
 // pdb params: newVel
 // pdb locals: assertBuf, ostr
-void C00d1e150::nullsub_50(int arg)
+void hkpFixedRigidMotion_View::nullsub_50(int arg)
 {}
 
 #include <xmmintrin.h>
-struct FUN_00c86660_Obj
+struct hkMotionState_Copy_Class
 {
     void hkMotionState_Copy(int* a);
 };
 
-struct FUN_00d1e190_Obj
+struct getPositionAndVelocities_Class
 {
     void hkpFixedRigidMotion_getPositionAndVelocities(int* motionOut);
 };
 
-// Calls FUN_00c86660 on motion's sub-object at offset 0x10 with this+0x10, then zeroes two 16-byte vectors at float offsets 0x34 and 0x38 of motion.
+// Calls hkMotionState_Copy on motion's sub-object at offset 0x10 with this+0x10, then zeroes two 16-byte vectors at float offsets 0x34 and 0x38 of motion.
 // @fnv 0x00d1e190
-// src: HAVOK_SRC 0x00d1e190
+// src: XBOX_RETAIL_PDB 0x00d1e190
 // pdb: hkpFixedRigidMotion::getPositionAndVelocities | hkpFixedRigidMotion.obj | retail, upstream name already matches, high
 // pdb params: motionOut
-void FUN_00d1e190_Obj::hkpFixedRigidMotion_getPositionAndVelocities(int* motionOut)
+void getPositionAndVelocities_Class::hkpFixedRigidMotion_getPositionAndVelocities(int* motionOut)
 {
-    reinterpret_cast<FUN_00c86660_Obj*>(reinterpret_cast<char*>(motionOut) + 0x10)
+    reinterpret_cast<hkMotionState_Copy_Class*>(reinterpret_cast<char*>(motionOut) + 0x10)
         ->hkMotionState_Copy(reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x10));
 
     __m128 zero = _mm_setzero_ps();

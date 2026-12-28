@@ -54,6 +54,7 @@ void NiPSysPlanarCollider::CopyMemberData(NiPSysPlanarCollider* dest, CloningPro
 
 // Loads the planar collider's stream fields: two floats, then two NiColor values, after the base collider's LoadBinary.
 // @fnv 0x00c29770
+// src: XBOX_RETAIL_PDB 0x00c29770
 // pdb: NiPSysPlanarCollider::LoadBinary | NiPSysPlanarCollider.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysPlanarCollider::LoadBinary(NiStream& kStream)
@@ -66,8 +67,8 @@ void NiPSysPlanarCollider::LoadBinary(NiStream& kStream)
     reinterpret_cast<NiColor*>(&m_kYAxis)->LoadBinary(kStream);
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiPSysPlanarCollider_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012026c8 (old: g_012026c8)
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiPSysPlanarCollider_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012026c8 (old: g_012026c8)
 
 // @fnv 0x00c299d0
 void* __fastcall GetPlanarColliderRTTI(NiPSysPlanarCollider*, void*)
@@ -89,7 +90,7 @@ void* __fastcall DestroyPlanarCollider(NiPSysPlanarCollider* self, void*, unsign
     return self;
 }
 
-extern float DAT_010beaf8;
+extern float kFloat_0p001;
 inline NiPoint3 NiPoint3::operator*(float s) const
 {
     NiPoint3 result;
@@ -146,14 +147,14 @@ struct BoundDataBlock
 extern "C" void ProcessColliderCollision();
 typedef void (__thiscall* ProcessColliderCollisionFunction)(NiPSysCollider*, float, BoundDataBlock*, unsigned short);
 
-// Projects the particle velocity onto the plane normal and reflects or removes the normal component, then calls FUN_00c32490.
+// Projects the particle velocity onto the plane normal and reflects or removes the normal component, then calls vf36.
 // @fnv 0x00c29320
 void __fastcall ApplyPlanarCollision(NiPSysPlanarCollider* self, void*, float time, BoundDataBlock* particles, unsigned short index)
 {
     NiPoint3& velocity = particles->velocities[index].velocity;
     float dot = reinterpret_cast<NiPoint3*>(&self->m_kPlane.m_kNormal)->Dot(velocity);
     NiPoint3 projection = *reinterpret_cast<NiPoint3*>(&self->m_kPlane.m_kNormal) * dot;
-    if (self->m_fCollisionTime == time && dot < DAT_010beaf8)
+    if (self->m_fCollisionTime == time && dot < kFloat_0p001)
     {
         velocity.x -= projection.x;
         velocity.y -= projection.y;
@@ -198,8 +199,8 @@ void __fastcall SavePlanarColliderBinary(NiPSysPlanarCollider* self, void*, NiSt
     self->m_kYAxis.SaveBinary(&stream);
 }
 
-extern float DAT_011a946c;
-extern float DAT_011a9478;
+extern float g_kOBUnitX_011a946c;
+extern float xg_11a9478_011a9478;
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 void* __fastcall InitializePlanarCollider(void*, int, float, int, int, void*, void*, float, float, NiPoint3, NiPoint3);
 typedef NiPSysPlanarCollider* (__thiscall* InitializePlanarColliderFunction)(void*, float, int, int, void*, void*, float, float, NiPoint3, NiPoint3);
@@ -215,8 +216,8 @@ NiPSysPlanarCollider* __fastcall CreatePlanarColliderClone(NiPSysPlanarCollider*
     if (mem != 0)
     {
         obj = reinterpret_cast<InitializePlanarColliderFunction>(&InitializePlanarCollider)(mem, 1.0f, 0, 0, 0, 0, 1.0f, 1.0f,
-                                                     *reinterpret_cast<NiPoint3*>(&DAT_011a946c),
-                                                     *reinterpret_cast<NiPoint3*>(&DAT_011a9478));
+                                                     *reinterpret_cast<NiPoint3*>(&g_kOBUnitX_011a946c),
+                                                     *reinterpret_cast<NiPoint3*>(&xg_11a9478_011a9478));
     }
     else
     {
@@ -239,24 +240,25 @@ int __cdecl CreatePlanarCollider()
     if (helper)
     {
         return reinterpret_cast<int>(reinterpret_cast<InitializePlanarColliderFunction>(&InitializePlanarCollider)(helper, 1.0f, 0, 0, 0, 0, 1.0f, 1.0f,
-                                                  *reinterpret_cast<NiPoint3*>(&DAT_011a946c),
-                                                  *reinterpret_cast<NiPoint3*>(&DAT_011a9478)));
+                                                  *reinterpret_cast<NiPoint3*>(&g_kOBUnitX_011a946c),
+                                                  *reinterpret_cast<NiPoint3*>(&xg_11a9478_011a9478)));
     }
     return 0;
 }
 
 // @fnv 0x00c27ac0
+// src: XBOX_RETAIL_PDB 0x00c27ac0
 void __fastcall LinkPlanarColliderObject(NiPSysPlanarCollider* self, void*, NiStream& stream)
 {
     self->NiPSysCollider::LinkObject(stream);
     self->m_pkColliderObj = (NiAVObject*)stream.GetLoadedObject();
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     const char* m_pcName;
 };
-extern GlobalObjectO2_00a7b610 NiPSysPlanarCollider_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012026c8 (old: g_012026c8)
+extern ConstructRtti_GlobalObjectO2 NiPSysPlanarCollider_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012026c8 (old: g_012026c8)
 
 char* NiViewerStrings_NiGetViewerString_Title(const char* pcText);
 char* NiGetViewerString_00a7d5e0(const char* pcPrefix, const char* pcValue);
@@ -290,6 +292,7 @@ struct PlanarColliderViewerStrings
 
 // Appends the base collider strings plus collider object name, width, height and X/Y axis strings to pkStrings.
 // @fnv 0x00c29b70
+// src: XBOX_RETAIL_PDB 0x00c29b70
 // pdb: NiPSysPlanarCollider::GetViewerStrings | NiPSysPlanarCollider.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: pcColliderObj
@@ -305,9 +308,9 @@ void __fastcall GetPlanarColliderViewerStrings(NiPSysPlanarCollider* self, void*
     pkStrings->Add(static_cast<const NiPoint3&>(self->m_kYAxis).FormatToBuffer("Y-Axis"));
 }
 
-struct Call_439090_tgt : NiPoint3
+struct Equal_Call_tgt : NiPoint3
 {
-    bool Call_439090(const NiPoint3& o);
+    bool Equal_Call(const NiPoint3& o);
 };
 // These base implementations are absent from the shared collider method declarations.
 extern "C" void AreCollidersEqual();
@@ -327,8 +330,8 @@ bool __fastcall ArePlanarCollidersEqual(NiPSysPlanarCollider* self, void*, NiPSy
          !self->m_pkColliderObj->IsEqual(other->m_pkColliderObj)))
         return false;
     if (self->m_fWidth != other->m_fWidth || self->m_fHeight != other->m_fHeight ||
-        static_cast<Call_439090_tgt&>(self->m_kXAxis).Call_439090(other->m_kXAxis) ||
-        static_cast<Call_439090_tgt&>(self->m_kYAxis).Call_439090(other->m_kYAxis))
+        static_cast<Equal_Call_tgt&>(self->m_kXAxis).Equal_Call(other->m_kXAxis) ||
+        static_cast<Equal_Call_tgt&>(self->m_kYAxis).Equal_Call(other->m_kYAxis))
         return false;
     return true;
 }
@@ -337,6 +340,7 @@ extern "C" void RegisterColliderStreamables();
 typedef bool (__thiscall* RegisterColliderStreamablesFunction)(NiPSysCollider*, NiStream&);
 
 // @fnv 0x00c28d00
+// src: XBOX_RETAIL_PDB 0x00c28d00
 bool __fastcall RegisterPlanarColliderStreamables(NiPSysPlanarCollider* self, void*, NiStream& stream)
 {
     return reinterpret_cast<RegisterColliderStreamablesFunction>(&RegisterColliderStreamables)(self, stream);
@@ -348,9 +352,9 @@ inline float absf(float x)
 {
     return (float)fabs(x);
 }
-extern "C" const double DAT_01012060;
-extern "C" unsigned int DAT_012026c4;
-extern "C" float DAT_012026c0;
+extern "C" const double _gModifierZero_01012060;
+extern "C" unsigned int g_uiPlanarColliderInitFlags;
+extern "C" float g_fPlanarColliderTolerance;
 struct PlaneVector : NiPoint3
 {
     PlaneVector()
@@ -438,7 +442,7 @@ inline float NiPlane::Distance(const NiPoint3& kPoint) const
 }
 struct RotationHelper
 {
-    void FUN_004b4500(PlaneVector* result, const NiPoint3* direction);
+    void Transform_004b4500(PlaneVector* result, const NiPoint3* direction);
 };
 extern "C" void ResolveColliderTail();
 typedef NiPSysCollider* (__thiscall* ResolveColliderTailFunction)(NiPSysCollider*, float, float*, BoundDataBlock*, unsigned short);
@@ -469,12 +473,12 @@ NiPSysCollider* PlanarColliderFunctions::TestCollision(float time, float* collis
         planeSum += nz[j + 1] * pz[j + 0];
     float distance = (float)planeSum;
     distance -= m_kPlane.m_fConstant;
-    if (DAT_010beaf8 > distance && DAT_010beaf8 > -distance)
+    if (kFloat_0p001 > distance && kFloat_0p001 > -distance)
     {
         PlaneVector relative = particle - reinterpret_cast<const PlaneVector&>(m_kPosition);
         PlaneVector xAxis, yAxis;
-        reinterpret_cast<RotationHelper*>(layoutPadding74)->FUN_004b4500(&xAxis, &m_kXAxis);
-        reinterpret_cast<RotationHelper*>(layoutPadding74)->FUN_004b4500(&yAxis, &m_kYAxis);
+        reinterpret_cast<RotationHelper*>(layoutPadding74)->Transform_004b4500(&xAxis, &m_kXAxis);
+        reinterpret_cast<RotationHelper*>(layoutPadding74)->Transform_004b4500(&yAxis, &m_kYAxis);
         NiPoint3 kAlongX = (NiPoint3)xAxis * (float)(double)(relative * xAxis);
         NiPoint3 kAlongY = (NiPoint3)yAxis * (float)(double)(yAxis * relative);
         if (kAlongX.Dot(kAlongX) < m_fHalfSqScaledWidth && kAlongY.Dot(kAlongY) < m_fHalfSqScaledHeight)
@@ -504,9 +508,9 @@ NiPSysCollider* PlanarColliderFunctions::TestCollision(float time, float* collis
             projectedSum += nn2[l2 - (2)] * dd2[l2 - (2)];
         float projected = (float)projectedSum;
         float terminalDistance = projected + distance;
-        if (absf(terminalDistance) < DAT_010beaf8)
+        if (absf(terminalDistance) < kFloat_0p001)
             terminalDistance = 0.0f;
-        if (terminalDistance * distance < DAT_01012060)
+        if (terminalDistance * distance < _gModifierZero_01012060)
         {
             float fraction = (-distance * duration) / projected;
             PlaneVector hitDelta;
@@ -517,15 +521,15 @@ NiPSysCollider* PlanarColliderFunctions::TestCollision(float time, float* collis
             hit.x = particle.x + hitDelta.x;
             hit.y = particle.y + hitDelta.y;
             hit.z = particle.z + hitDelta.z;
-            if (!(DAT_012026c4 & 1u))
+            if (!(g_uiPlanarColliderInitFlags & 1u))
             {
-                DAT_012026c4 |= 1u;
+                g_uiPlanarColliderInitFlags |= 1u;
                 double fTolInit = (float)pow(2.0, -21.0);
-                DAT_012026c0 = fTolInit;
+                g_fPlanarColliderTolerance = fTolInit;
             }
             float adjustedDistance;
             adjustedDistance = m_kPlane.Distance(hit);
-            if (adjustedDistance * distance < DAT_01012060)
+            if (adjustedDistance * distance < _gModifierZero_01012060)
             {
                 double absX = absf(hit.x);
                 float maxCoord = absX;
@@ -537,17 +541,17 @@ NiPSysCollider* PlanarColliderFunctions::TestCollision(float time, float* collis
                 maxCoord = (fAbsZ > maxCoord) ? fAbsZ : maxCoord;
                 if (distance < 0.0f)
                 {
-                    hit -= ScaleVectorD(normal, maxCoord * DAT_012026c0);
+                    hit -= ScaleVectorD(normal, maxCoord * g_fPlanarColliderTolerance);
                 }
                 else
                 {
-                    hit += (maxCoord * DAT_012026c0) * normal;
+                    hit += (maxCoord * g_fPlanarColliderTolerance) * normal;
                 }
             }
             PlaneVector relative = hit - reinterpret_cast<const PlaneVector&>(m_kPosition);
             PlaneVector xAxis, yAxis;
-            reinterpret_cast<RotationHelper*>(layoutPadding74)->FUN_004b4500(&xAxis, &m_kXAxis);
-            reinterpret_cast<RotationHelper*>(layoutPadding74)->FUN_004b4500(&yAxis, &m_kYAxis);
+            reinterpret_cast<RotationHelper*>(layoutPadding74)->Transform_004b4500(&xAxis, &m_kXAxis);
+            reinterpret_cast<RotationHelper*>(layoutPadding74)->Transform_004b4500(&yAxis, &m_kYAxis);
             PlaneVector kAlongX = xAxis * (relative * xAxis);
             PlaneVector kAlongY = yAxis * (yAxis * relative);
             if (SpecialLength(kAlongX) < m_fHalfSqScaledWidth && SpecialLength(kAlongY) < m_fHalfSqScaledHeight)
@@ -569,9 +573,9 @@ struct Mat36
     int d[9];
 };
 
-extern int DAT_010beb0c;
+extern int NiPSysPlanarCollider_vtable;
 extern NiPoint3 _NiPoint3_ZERO;
-extern Mat36 DAT_011a9448;
+extern Mat36 IDENTITY_011a9448_2;
 
 extern "C" void InitializeCollider();
 typedef void (__thiscall* InitializeColliderFunction)(NiPSysCollider*, float, int, int, void*);
@@ -585,7 +589,7 @@ void* __fastcall InitializePlanarCollider(void* this_ptr, int, float fBounce, in
                               NiPoint3 kYAxis)
 {
     reinterpret_cast<InitializeColliderFunction>(&InitializeCollider)(static_cast<NiPSysCollider*>(this_ptr), fBounce, bSpawnOnCollide, bDieOnCollide, pkSpawnModifier);
-    *(int**)this_ptr = &DAT_010beb0c;
+    *(int**)this_ptr = &NiPSysPlanarCollider_vtable;
     *(void**)((char*)this_ptr + 0x2c) = pkColliderObj;
     *(float*)((char*)this_ptr + 0x30) = m_fGlyphWidthInPixels;
     *(float*)((char*)this_ptr + 0x34) = m_fGlyphExtent;
@@ -595,7 +599,7 @@ void* __fastcall InitializePlanarCollider(void* this_ptr, int, float fBounce, in
     *(float*)((char*)this_ptr + 0x54) = 0.5f;
     ((NiPlane*)((char*)this_ptr + 0x58))->NiPlane::NiPlane(_NiPoint3_ZERO, 0.0f);
     *(NiPoint3*)((char*)this_ptr + 0x68) = _NiPoint3_ZERO;
-    *(Mat36*)((char*)this_ptr + 0x74) = DAT_011a9448;
+    *(Mat36*)((char*)this_ptr + 0x74) = IDENTITY_011a9448_2;
     ((NiTransform*)((char*)this_ptr + 0x98))->ResetToIdentity();
     ((NiTransform*)((char*)this_ptr + 0xcc))->ResetToIdentity();
     return this_ptr;

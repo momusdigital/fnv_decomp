@@ -11,60 +11,60 @@
 #include "../../include/FutBinaryFileC.h"
 #include "../../include/BSAudioManager.h"
 #include "../../include/NiRefObject.h"
-struct FUN_00ac5340_class
+struct write_Class
 {
     void FutBinaryFileC_writeHeader(int a, int b, int num);
     void FutBinaryFileC_write(int data, int size, int num);
 };
 void __cdecl _fclose(void*);
-struct FUN_00ac5ed0_This
+struct CloseFile_Class
 {
     void* m_pFile;
     void CloseFile();
 };
-extern int DAT_011f6c88;
-bool Runtime_TestDAT011f6c88();
-extern int DAT_011f6c88;
-extern char DAT_011f6c8c;
+extern int g_iLastErrorCode;
+bool g_iLastErrorCode_011f6c88();
+extern int g_iLastErrorCode;
+extern char g_acLastErrorMessage;
 void SetGlobalIfUnset(int param_1);
-extern char DAT_011f6c8c;
-extern int DAT_011f6c88;
-void __cdecl Runtime_ClearFields_00ac6830();
-extern "C" void __cdecl UpdateState_00ac6850();
-extern "C" void __stdcall FUN_00eccec5(int);
-extern int DAT_011f6c88;
-void __cdecl Object_ProcessState_00ac68e0();
-struct FUN_00acb7d0_class
+extern char g_acLastErrorMessage;
+extern int g_iLastErrorCode;
+void __cdecl ClearGlobalPointerPair();
+extern "C" void __cdecl futPrintLastError();
+extern "C" void __stdcall CallWithStatusCode(int);
+extern int g_iLastErrorCode;
+void __cdecl AbortOnLastError();
+struct ReturnMinusOne_Class
 {
     int __thiscall ReturnMinusOne(int);
 };
-struct FUN_00acbb60_Class
+struct GetSelf_Class
 {
     void* __thiscall GetSelf(void*, void*);
 };
-extern int DAT_010a2f9c;
-extern int DAT_010a2fa4;
+extern int ios_base_std_vtable;
+extern int _basic_ios_DU_char_traits_D_std_vtable;
 void __cdecl Deallocate(void*);
-void __cdecl FUN_00ec3205(void*);
-struct FUN_00acdfa0_class
+void __cdecl DestroyIosBase(void*);
+struct DeleteBasicIos_Class
 {
-    void* __thiscall FUN_00acdfa0(int a);
+    void* __thiscall DeleteBasicIos(int a);
 };
-struct FUN_00ad4000_Class
+struct Identity_Class
 {
     char __thiscall Identity(char a);
 };
-struct FUN_00ad4080_Class
+struct GetParam_Class
 {
     unsigned char __thiscall GetParam(unsigned char param, int extra);
 };
-extern int DAT_010a31f4;
-extern int DAT_010a31fc;
-struct FUN_00ad41a0_cls
+extern int ctype_base_std_vtable;
+extern int facet_locale_std_vtable;
+struct DestroyCtypeBase_Class
 {
-    void UpdateFields_00ad41a0();
+    void DestroyCtypeBase();
 };
-struct FUN_00ac10c0_Class
+struct BGSOffsetDataArray
 {
     float f0;
     float f4;
@@ -73,28 +73,28 @@ struct FUN_00ac10c0_Class
 };
 int __cdecl GetHighestSetBitIndex(int);
 int __cdecl Runtime_GetCeilingLog2(int param_1);
-extern double DAT_01094ba8;
-extern double DAT_010a2f90;
-int __cdecl Runtime_UpdateState_00ac7990(int a, int b);
+extern double kDouble_m2p14748e09;
+extern double kDouble_2p14748e09;
+int __cdecl AddSaturatedInt32(int a, int b);
 void __cdecl Deallocate(void*);
-void __cdecl FUN_00ec3205(void*);
-extern int DAT_010a2f9c;
-struct FUN_00ac9c30_class
+void __cdecl DestroyIosBase(void*);
+extern int ios_base_std_vtable;
+struct DeleteIosBase_Class
 {
     void* m_p;
-    void* __thiscall FUN_00ac9c30(int flags);
+    void* __thiscall DeleteIosBase(int flags);
 };
-struct FUN_00acad30_class
+struct GetElementAt_Class
 {
     void* __thiscall GetElementAt(int a);
 };
-unsigned int __cdecl FUN_00ec7c56();
-struct FUN_00ace030_class
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
+struct DeleteStreamBuffer_Class
 {
-    void* __thiscall UpdateState_00acb6b0();
-    void* __thiscall FUN_00ace030(unsigned int flags);
+    void* __thiscall DestroyStreamBuffer();
+    void* __thiscall DeleteStreamBuffer(unsigned int flags);
 };
-struct FUN_00ace9c0_Class
+struct AdvanceCounter_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -111,121 +111,121 @@ struct FUN_00ace9c0_Class
     int* m_30;
     int AdvanceCounter();
 };
-unsigned int __cdecl FUN_00ec7c56(void);
-struct FUN_00ad1a50_class
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
+struct ConstructCheckedIterator_Class_00ad1a50
 {
-    FUN_00ad1a50_class* __thiscall UpdateState_00ad1a50(int a, int b);
+    ConstructCheckedIterator_Class_00ad1a50* __thiscall ConstructCheckedIterator(int a, int b);
 };
 void __cdecl Deallocate(void*);
-struct FUN_00ad3eb0_Class
+struct DeleteLocaleFacet_Class
 {
     int* m_p;
-    FUN_00ad3eb0_Class* __thiscall FUN_00ad3eb0(unsigned int flags);
+    DeleteLocaleFacet_Class* __thiscall DeleteLocaleFacet(unsigned int flags);
 };
-extern "C" char __cdecl FUN_00ec379c(char, char*);
-struct FUN_00ad3f50_class
+extern "C" char __cdecl ConvertCharCasePrimary(char, char*);
+struct std_ctype_char_do_tolower_Class_00ad3f50
 {
-    char* __thiscall std_ctype_char_do_tolower_00ad3f50(char* p, char* end);
+    char* __thiscall std_ctype_char_do_tolower(char* p, char* end);
 };
 void __cdecl Deallocate(void*);
 void __cdecl free(void*);
-struct FUN_00ad41c0_Class
+struct std_ctype_char_Tidy_Class
 {
     void __thiscall std_ctype_char_Tidy();
 };
-extern int DAT_010a3228;
-extern int DAT_010a31fc;
+extern int codecvt_base_vtable;
+extern int facet_locale_std_vtable;
 void __cdecl Deallocate(void*);
-struct FUN_00ad5670_class
+struct DeleteCodecvtBase_Class
 {
-    int* __thiscall FUN_00ad5670(int a);
+    int* __thiscall DeleteCodecvtBase(int a);
 };
-extern int DAT_010a3204;
-extern int DAT_010a3228;
-extern int DAT_010a31fc;
+extern int codecvt_DDH_std_vtable;
+extern int codecvt_base_vtable;
+extern int facet_locale_std_vtable;
 void __cdecl Deallocate(void*);
-struct FUN_00ad5730_Class
+struct DeleteCodecvt_Class
 {
-    void* __thiscall FUN_00ad5730(int flags);
+    void* __thiscall DeleteCodecvt(int flags);
 };
 void __fastcall BSAudioManager_SetRadioVolume(void* p);
-struct FUN_00ad87d0_Class
+struct BSAudioManager_View
 {
     void BSAudioManager_ClearSecondaryVolumes();
 };
-int __cdecl FUN_00ec34d4();
-struct FUN_00ad3a10_Class
+int __cdecl GetGlobalLocaleImpl();
+struct GetEntryAt_Class
 {
     int __thiscall GetEntryAt(int a);
 };
 void __cdecl ReportAssertionViolation(char const*, int);
 int __cdecl GetHighestSetBitIndex(unsigned int param_1);
-extern "C" char __cdecl FUN_00ec3909(char, char*);
-struct FUN_00ad3fc0_Class
+extern "C" char __cdecl ConvertCharCaseSecondary(char, char*);
+struct std_ctype_char_do_toupper_Class_00ad3fc0
 {
-    char* __thiscall std_ctype_char_do_toupper_00ad3fc0(char* p, char* pEnd);
+    char* __thiscall std_ctype_char_do_toupper(char* p, char* pEnd);
 };
-struct FUN_00ac1120_Class
+struct ScaleToPoint3_Class
 {
     float f0;
     float f4;
     float f8;
     NiPoint3* __thiscall ScaleToPoint3(NiPoint3* pDest, float scale);
 };
-struct FUN_00ac52b0_class
+struct readHeader_Class
 {
     void FutBinaryFileC_readHeader(int a, int b, int num);
     void FutBinaryFileC_read(int data, int size, int num);
 };
 unsigned __int64 __cdecl __time64(unsigned __int64*);
-void __cdecl FUN_00ecada6(unsigned int);
+void __cdecl SeedRandomGenerator(unsigned int);
 int __cdecl GetRandomNumber();
-extern double DAT_01031140;
-extern unsigned char DAT_011f6c78;
-double Object_ProcessEntries_00ac6220();
+extern double kDouble_32768;
+extern unsigned char g_bRandomSeeded;
+double GenerateRandomUnitDouble();
 char AddSaturateBytes(unsigned char a, unsigned char b);
 char __cdecl ClampSumToChar(char a, char b);
-struct GlobalObjectO2_00ec3a75
+struct DestroyThroughAdjustedBase_GlobalObjectO2
 {
-    ~GlobalObjectO2_00ec3a75();
+    ~DestroyThroughAdjustedBase_GlobalObjectO2();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_00acdf60_class
+struct DestroyAndDeallocate_Class
 {
     void* __thiscall DestroyAndDeallocate(int flags);
 };
-extern int DAT_010a30a8;
-void FUN_00ec3205(void*);
-struct FUN_00ace330_class
+extern int _basic_istream_DU_char_traits_D_std_vtable;
+void DestroyIosBase(void*);
+struct BaseCleanup_Class
 {
-    void UpdateState_00ace330();
+    void BaseCleanup();
 };
-struct FUN_00ec32e3_t
+struct ConstructLockGuard_Class_00ec32e3
 {
     char b[4];
-    void FUN_00ec32e3(int);
-    void FUN_00ec330b();
+    void ConstructLockGuard_Class(int);
+    void DestroyLockGuard();
 };
-struct FUN_00ace790_class
+struct IncrementCounter_Class
 {
     int m_iWordAt00;
     unsigned int m_iWordAt04;
     void IncrementCounter();
 };
-struct FUN_00ad3ee0
+struct DeleteCtypeBase_Class
 {
     void* m_vft;
-    FUN_00ad3ee0(int a);
+    DeleteCtypeBase_Class(int a);
 };
-char __cdecl FUN_00ec379c(char, char*);
-struct FUN_00ad3f20_Class
+char __cdecl ConvertCharCasePrimary(char, char*);
+struct std_ctype_char_do_tolower_Class
 {
     int m_iWordAt00;
     int m_iWordAt04;
     char __thiscall std_ctype_char_do_tolower(char c);
 };
-extern "C" char __cdecl FUN_00ec3909(char, char*);
-struct FUN_00ad3f90_Class
+extern "C" char __cdecl ConvertCharCaseSecondary(char, char*);
+struct std_ctype_char_do_toupper_Class
 {
     char m0;
     char m1;
@@ -237,23 +237,23 @@ struct FUN_00ad3f90_Class
     char m7;
     char std_ctype_char_do_toupper(char c);
 };
-struct FUN_00ad56e0_class
+struct std_codecvt_char_char_int_do_unshift_Class
 {
     int std_codecvt_char_char_int_do_unshift(void* a, void* b, void* c, void* d);
 };
-unsigned int __cdecl FUN_00ec7c56(void);
-struct FUN_00ac0460_cls
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
+struct Compare_Class
 {
     unsigned int m_iWordAt00;
     unsigned int m_iWordAt04;
-    int __thiscall ProcessAndReturnValue_00ac0460(FUN_00ac0460_cls* other);
+    int __thiscall Compare_00ac0460(Compare_Class* other);
 };
-void __cdecl Runtime_EvaluateValue_00ac1d10(int a, int b, int c, unsigned char d, unsigned char e, unsigned char f);
+void __cdecl CopyInsertPointsBackward(int a, int b, int c, unsigned char d, unsigned char e, unsigned char f);
 struct ByteBox
 {
     unsigned char v;
 };
-struct FUN_00ac1530_Pad
+struct MoveInsertPointsBackwardTagged_Pad
 {
     unsigned int m_p0;
     unsigned int m_p1;
@@ -265,8 +265,8 @@ struct FUN_00ac1530_Pad
     unsigned int m_p7;
     unsigned int m_p8;
 };
-void __cdecl Runtime_UpdateState_00ac1530(int p0, int p1, int p2);
-extern int DAT_010173f0;
+void __cdecl MoveInsertPointsBackwardTagged(int p0, int p1, int p2);
+extern int npos_010173f0_2;
 class SpawnSub
 {
   public:
@@ -292,23 +292,23 @@ class SpawnEntry
     void Init(SpawnEntry* a3, int zero, int value);
 };
 void InitRange(SpawnEntry* first, SpawnEntry* last, SpawnEntry* src);
-struct FUN_00ac1720_pool
+struct MemoryManager_pool
 {
     void* Game_DoHeapAlloc(unsigned int size);
 };
-extern "C" FUN_00ac1720_pool DAT_011f6238;
-extern "C" char DAT_010176f8[];
-extern "C" char DAT_01140ef8[];
-extern "C" void __stdcall FUN_00ec7894(void* err2, const char* msg);
-struct FUN_00ac1720_err
+extern "C" MemoryManager_pool g_memoryManager_011f6238_2;
+extern "C" char bad_alloc_std_vtable[];
+extern "C" char g_kBadAllocThrowInfo[];
+extern "C" void __stdcall __CxxThrowException_00ec7894(void* err2, const char* msg);
+struct Object_AllocateCheckedWords_err
 {
     void* m_vptr;
     unsigned int unk04;
     unsigned int unk08;
-    void FUN_00ec78f1(unsigned int* out);
+    void Init_00ec78f1(unsigned int* out);
 };
 void __cdecl Object_AllocateCheckedWords(unsigned int count);
-struct FUN_00ac2760_Frame
+struct CopyFrom_Frame
 {
     int unk00;
     int unk04;
@@ -403,16 +403,16 @@ struct FUN_00ac2760_Frame
     int unk168;
     int unk16C;
 };
-struct FUN_0044a580_cls
+struct assign_Class
 {
     void AssignSubstring(int a, int b, int c);
 };
-struct FUN_00ac2ca0_cls
+struct AssignVectorElements_Class
 {
     int unk00;
     void AssignVectorElements(int a);
 };
-struct FUN_00ac2760_cls
+struct CopyFrom_Class
 {
     int unk00;
     int unk04;
@@ -422,11 +422,11 @@ struct FUN_00ac2760_cls
     int unk14;
     int unk18;
     int m_1c;
-    FUN_00ac2ca0_cls m_20;
-    FUN_00ac2760_cls* CopyFrom(int a);
+    AssignVectorElements_Class m_20;
+    CopyFrom_Class* CopyFrom(int a);
     void AssignSubstring(int a, int b, int c);
 };
-extern int DAT_010173f0;
+extern int npos_010173f0_2;
 struct CopyRecord
 {
     unsigned int first;
@@ -471,8 +471,8 @@ struct IterRange
     unsigned int unk04;
     IterPos m_last;
 };
-void __cdecl Object_DestroyElementRange_00ac3900(IterPos first, IterPos last, int a3, int a4, EmptyTag tagA, EmptyTag tagB);
-void __cdecl Runtime_UpdateState_00ac3690(IterPos a1, IterPos a2, int a3, int a4);
+void __cdecl CopyConstructPoints(IterPos first, IterPos last, int a3, int a4, EmptyTag tagA, EmptyTag tagB);
+void __cdecl RelocatePointRangeTagged(IterPos a1, IterPos a2, int a3, int a4);
 struct Tag1
 {
     char c;
@@ -493,9 +493,9 @@ struct E0
 struct ED : E0
 {
 };
-void Object_ProcessEntries_00ac39e0(Iter a, Iter b, int c, int d, Tag1 e, Tag2 f);
+void UninitializedCopyObjects(Iter a, Iter b, int c, int d, Tag1 e, Tag2 f);
 void CallWithIterators(Iter a, Iter b, int c, int d);
-struct S_00ac3f40_Arg
+struct FutBinaryFileC_Arg
 {
     int unk00;
     int unk04;
@@ -504,7 +504,7 @@ struct S_00ac3f40_Arg
     int unk10;
     int unk14;
 };
-struct S_00ac3f40_Inner
+struct FutBinaryFileC_Inner
 {
     int unk00;
     unsigned char* unk04;
@@ -514,9 +514,9 @@ struct S_00ac3f40_Inner
     int unk14;
     int unk18;
 
-    void __thiscall AssignSubstring(S_00ac3f40_Arg* arg, int value, int flag);
+    void __thiscall AssignSubstring(FutBinaryFileC_Arg* arg, int value, int flag);
 };
-struct S_00ac3f40_Class
+struct FutBinaryFileC_View
 {
     int unk00;
     int unk04;
@@ -526,23 +526,23 @@ struct S_00ac3f40_Class
     int unk14;
     int unk18;
     int unk1c;
-    S_00ac3f40_Inner unk20;
+    FutBinaryFileC_Inner unk20;
     int unk3c;
 
-    void __thiscall ProcessEntries_00ac3f40(S_00ac3f40_Arg* arg);
+    void __thiscall changeFileId(FutBinaryFileC_Arg* arg);
 };
-extern int DAT_010173f0;
-class Holder40_FUN_00ac5c00
+extern int npos_010173f0_2;
+class BSFaceGenBinaryFile_Holder40_FUN
 {
   public:
     virtual int vDel(int flags);
 };
-class Holder44_FUN_00ac5c00
+class LoadedFile_Holder44_FUN
 {
   public:
     void Reset();
 };
-class FUN_00ac5c00_cls
+class BSFaceGenBinaryFile
 {
   public:
     unsigned int unk00;
@@ -561,8 +561,8 @@ class FUN_00ac5c00_cls
     unsigned int unk34;
     unsigned int unk38;
     unsigned int unk3c;
-    Holder40_FUN_00ac5c00* m_40;
-    Holder44_FUN_00ac5c00* m_44;
+    BSFaceGenBinaryFile_Holder40_FUN* m_40;
+    LoadedFile_Holder44_FUN* m_44;
 
     void ClearHolders();
 };
@@ -572,7 +572,7 @@ struct Pad_X
     unsigned int unk4;
     unsigned int unk8;
 };
-class FUN_00ac5c70_target
+class TransferShortArray_target
 {
   public:
     virtual void vSlot00();
@@ -595,7 +595,7 @@ class FUN_00ac5c70_target
     virtual unsigned int vSlot17(void* a1, unsigned int a2);
     unsigned int m_04;
 };
-class FUN_00ac5c70_cls
+class TransferShortArray_Class
 {
   public:
     unsigned int unk00;
@@ -614,9 +614,9 @@ class FUN_00ac5c70_cls
     unsigned int unk34;
     unsigned int unk38;
     unsigned int unk3C;
-    FUN_00ac5c70_target* m_40;
+    TransferShortArray_target* m_40;
 
-    unsigned char UpdateState_00ac5c70(void* a1, unsigned int a2);
+    unsigned char TransferShortArray(void* a1, unsigned int a2);
 };
 void __cdecl ReportAssertionViolation(char const*, int);
 struct FgBinaryStream;
@@ -648,8 +648,8 @@ struct FgBinaryFile
     FgBinaryStream* m_pBinaryStream;
     bool BSFaceGenBinaryFile_read(void* data, unsigned int size, unsigned int num);
 };
-extern int DAT_010a2480;
-class FUN_00ac5e90_Target
+extern int kSeekFromStart;
+class SeekFromBeginning_Target
 {
   public:
     virtual void v0();
@@ -659,7 +659,7 @@ class FUN_00ac5e90_Target
     virtual void v4();
     virtual void v5(int a, int g);
 };
-class FUN_00ac5e90_cls
+class SeekFromBeginning_Class
 {
   public:
     int unk00;
@@ -678,11 +678,11 @@ class FUN_00ac5e90_cls
     int unk34;
     int unk38;
     int unk3C;
-    FUN_00ac5e90_Target* m_40;
+    SeekFromBeginning_Target* m_40;
 
     bool CallTargetVFunc(int a);
 };
-struct FUN_00ac6100_cls
+struct compare_Class
 {
     int unk00;
     char* m_04;
@@ -692,17 +692,17 @@ struct FUN_00ac6100_cls
     unsigned int m_14;
     unsigned int m_18;
 
-    int ProcessAndReturnValue_00ac6100(unsigned int a1, unsigned int a2, int a3, unsigned int a4);
+    int compare_00ac6100(unsigned int a1, unsigned int a2, int a3, unsigned int a4);
 };
-int __cdecl FUN_00ec4835(char* p, int a, unsigned int n);
-void __cdecl FUN_00ec30e8();
-extern double DAT_01011590;
-extern double DAT_0101a6b0;
-extern double DAT_0106d4c8;
-double __cdecl Object_ProcessEntries_00ac6220();
-double __cdecl FUN_00eca920(double x);
-double __cdecl FUN_00ec6054(double x);
-class FUN_00ac62b0_cls
+int __cdecl _memcmp_00ec4835(char* p, int a, unsigned int n);
+void __cdecl StrXran_00ec30e8();
+extern double kDouble_2_01011590;
+extern double b4225_kCompareConst;
+extern double kDouble_m2;
+double __cdecl GenerateRandomUnitDouble();
+double __cdecl ComputeNaturalLog(double x);
+double __cdecl SquareRoot(double x);
+class SampleNormal_Class
 {
   public:
     double m_00;
@@ -710,30 +710,30 @@ class FUN_00ac62b0_cls
     double m_10;
     double SampleNormal();
 };
-extern double DAT_01011590;
-extern double DAT_0101a6b0;
-extern double DAT_0106d4c8;
-double __cdecl Object_ProcessEntries_00ac6220();
-double __cdecl FUN_00eca920(double value);
-double __cdecl FUN_00ec6054(double value);
+extern double kDouble_2_01011590;
+extern double b4225_kCompareConst;
+extern double kDouble_m2;
+double __cdecl GenerateRandomUnitDouble();
+double __cdecl ComputeNaturalLog(double value);
+double __cdecl SquareRoot(double value);
 double __cdecl GenerateGaussianRandom();
-extern "C" int __cdecl FUN_00ec6130(char* p);
+extern "C" int __cdecl _strlen_00ec6130(char* p);
 struct Ac6510Target
 {
-    void FUN_0044a7f0(char* p, int v);
+    void assign_0044a7f0(char* p, int v);
 };
 struct Ac6510Frame
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     int unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
 };
-extern char DAT_011f6c8c;
-extern int DAT_011f6c88;
+extern char g_acLastErrorMessage;
+extern int g_iLastErrorCode;
 int __cdecl ApplyGlobalToTarget(int a1);
 void __cdecl ReportAssertionViolation(char const*, int);
 void __cdecl FindPairByIndex(unsigned int count, unsigned int target, unsigned int* outA, unsigned int* outB);
 short __cdecl ClampToShort(short a, short b);
-void __cdecl FUN_00ec3205(void*);
+void __cdecl DestroyIosBase(void*);
 struct SpawnedBase
 {
     unsigned int unk00;
@@ -746,15 +746,15 @@ struct SpawnedObject
 
     void InitSub();
 };
-extern int DAT_010a2f9c;
-extern int DAT_010a2fa4;
-void __cdecl FUN_00ec3205(void* p);
+extern int ios_base_std_vtable;
+extern int _basic_ios_DU_char_traits_D_std_vtable;
+void __cdecl DestroyIosBase(void* p);
 struct Sub58
 {
     void* m_vptr;
     void Init();
 };
-struct FUN_00ac9cb0_cls
+struct InitSub58_Class
 {
     int m_00;
     int m_04;
@@ -781,7 +781,7 @@ struct FUN_00ac9cb0_cls
     Sub58 m_58;
     void InitSub58();
 };
-struct S_00ac9da0_string
+struct compare_string
 {
     int unk00;
     void* unk04;
@@ -791,7 +791,7 @@ struct S_00ac9da0_string
     int unk14;
     unsigned int unk18;
 };
-struct S_00ac9da0_class
+struct compare_Class_00ac9da0
 {
     int unk00;
     int unk04;
@@ -800,10 +800,10 @@ struct S_00ac9da0_class
     int unk10;
     int unk14;
 
-    void __thiscall ProcessAndReturnValue_00ac6100(int a, int b, void* c, int d);
-    void __thiscall UpdateFields_00ac9da0(S_00ac9da0_string* a);
+    void __thiscall compare_00ac6100(int a, int b, void* c, int d);
+    void __thiscall compare_00ac9da0(compare_string* a);
 };
-struct FUN_00aca4e0_frame
+struct setstate_frame
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -872,7 +872,7 @@ struct FUN_00aca4e0_frame
     unsigned int unk100;
     unsigned int unk104;
 };
-struct FUN_00aca4e0_cls
+struct std_ios_base
 {
     int unk00;
     int unk04;
@@ -885,28 +885,28 @@ struct FUN_00aca4e0_cls
     int unk20;
     int unk24;
     unsigned int m_28;
-    void UpdateState_00ac9ff0(unsigned int flags, unsigned char mode);
+    void std_ios_base_clear(unsigned int flags, unsigned char mode);
     void AddStateFlags(unsigned int a1, unsigned char a2);
 };
-struct FUN_00ec3280_class
+struct UnlockStreamMutex_Class
 {
-    void __thiscall FUN_00ec3280();
+    void __thiscall UnlockStreamMutex();
 };
-struct FUN_00aca9a0_base
+struct UnlockSentryStreamBuffer_base
 {
     int* vtable;
 };
-struct FUN_00aca9a0_class
+struct UnlockSentryStreamBuffer_Class_00aca9a0
 {
-    FUN_00aca9a0_base* m_p;
+    UnlockSentryStreamBuffer_base* m_p;
 
-    void __thiscall UpdateFields_00aca9a0();
+    void __thiscall UnlockSentryStreamBuffer();
 };
-struct FUN_00aca9f0_P
+struct current_P
 {
     unsigned char* m_00;
 };
-struct FUN_00aca9f0_Cls
+struct current_Class
 {
     virtual void v0();
     virtual void v1();
@@ -914,10 +914,10 @@ struct FUN_00aca9f0_Cls
     virtual void v3();
     virtual int v4();
     char _04[0x1c];
-    FUN_00aca9f0_P* m_20;
+    current_P* m_20;
     char _24[0xc];
     int* m_30;
-    int UpdateState_00aca9f0();
+    int current_00aca9f0();
 };
 struct ListSentinelNode
 {
@@ -925,7 +925,7 @@ struct ListSentinelNode
     ListSentinelNode* m_04;
     ListSentinelNode* m_08;
 };
-struct FUN_00acb1a0_cls
+struct ResetListSentinel_Class
 {
     int m_00;
     int m_04;
@@ -936,33 +936,33 @@ struct FUN_00acb1a0_cls
     ListSentinelNode* m_18;
     int m_1c;
 
-    void ProcessEntries_00acf0b0(void* p);
+    void TreeNode_00acf0b0(void* p);
     void ResetListSentinel();
 };
-extern int DAT_010a30fc;
-void __cdecl FormHeapFreeAndLog_00401030(void*);
-class Sub_00acb6b0
+extern int _basic_streambuf_DU_char_traits_D_std_vtable;
+void __cdecl TESFile_FreeDecompressedBuffer(void*);
+class DestroyStreamBuffer_Sub
 {
   public:
     unsigned int m_00;
-    void UpdateFields_00acb720();
+    void DestroyLocale();
 };
-class Mem_00acb6b0
+class DestroyStreamBuffer_Mem
 {
   public:
     unsigned int m_00;
-    void FUN_00ec3260();
+    void DestroyStreamMutex();
 };
-class FUN_00ec3260_cls
+class DestroyStreamMutex_Class
 {
   public:
-    void FUN_00ec3260();
+    void DestroyStreamMutex();
 };
-class FUN_00acb6b0_cls
+class DestroyStreamBuffer_Class
 {
   public:
     void* m_vft;
-    Mem_00acb6b0 m_04;
+    DestroyStreamBuffer_Mem m_04;
     unsigned int unk08;
     unsigned int unk0c;
     unsigned int unk10;
@@ -975,8 +975,8 @@ class FUN_00acb6b0_cls
     unsigned int unk2c;
     unsigned int unk30;
     unsigned int unk34;
-    Sub_00acb6b0* m_38;
-    void UpdateState_00acb6b0();
+    DestroyStreamBuffer_Sub* m_38;
+    void DestroyStreamBuffer();
 };
 class CB770Lockit
 {
@@ -994,7 +994,7 @@ class CB770Facet
     void* m_ppVirtualMethodTable;
     unsigned int m_uiRefs;
 };
-struct FUN_00acb850_cls
+struct CallSlot7WithUnlimitedCount_Class
 {
     virtual void v00();
     virtual void v01();
@@ -1005,9 +1005,9 @@ struct FUN_00acb850_cls
     virtual void v06();
     virtual void v07(int a, int b, int c);
 
-    void ForwardCall_00acb850(int a, int b);
+    void CallSlot7WithUnlimitedCount(int a, int b);
 };
-extern "C" int __cdecl FUN_00ec7c66(void* dst, unsigned int dstSize, const void* src, unsigned int count);
+extern "C" int __cdecl acd100_memcpy_s_00ec7c66(void* dst, unsigned int dstSize, const void* src, unsigned int count);
 struct SecureCharTraitsTag
 {
     char unk00;
@@ -1031,18 +1031,18 @@ struct StreamBufStub
     int* pPutCount;
     int WriteChars(const char* ptr, int count);
 };
-class FUN_00acd930_cls;
-int __cdecl Unk_ecd7e8(int a, int b, int c, int d);
-class FUN_00acd930_cls
+class SetFileBufferStorage_Class;
+int __cdecl SetStreamBuffering(int a, int b, int c, int d);
+class SetFileBufferStorage_Class
 {
   public:
     int m_00, m_04, m_08, m_0c, m_10, m_14, m_18, m_1c, m_20, m_24, m_28, m_2c, m_30, m_34, m_38, m_3c, m_40, m_44,
         m_48;
     int m_4c;
-    FUN_00acd930_cls* EvaluateValue_00acd930(int a1, int a2);
-    void Unk_acfc10(int a, int b);
+    SetFileBufferStorage_Class* SetFileBufferStorage(int a1, int a2);
+    void std_basic_filebuf_char_std_char_traits_char_Init(int a, int b);
 };
-int __cdecl FUN_00ecda70(void* resource);
+int __cdecl CloseFileStream(void* resource);
 struct ResourceOwner
 {
     virtual void unusedVirtual();
@@ -1068,13 +1068,13 @@ struct ResourceOwner
     void* m_resource;
     int QueryResourceStatus();
 };
-struct FUN_00acda10_Obj
+struct SetObject_Class
 {
     virtual void unk00();
     virtual bool unk04();
 };
-FUN_00acda10_Obj* __cdecl Runtime_UpdateState_00ad4fd0(int a);
-struct FUN_00acda10_Big
+SetObject_Class* __cdecl GetCodecvtFacet(int a);
+struct SetObject_Big
 {
     int unk00;
     int unk04;
@@ -1128,7 +1128,7 @@ struct FUN_00acda10_Big
     int unkc4;
     int unkc8;
 };
-struct FUN_00acda10_cls
+struct SetObject_Class_00acda10
 {
     int unk00;
     int unk04;
@@ -1145,46 +1145,46 @@ struct FUN_00acda10_cls
     int unk30;
     int unk34;
     int unk38;
-    FUN_00acda10_Obj* m_3c;
+    SetObject_Class* m_3c;
 
-    void UpdateFields_00ad0720();
+    void _Init();
     void SetObject(int a1);
 };
-extern int DAT_010a318c;
-struct FUN_00acde90_class
+extern int _basic_ostream_DU_char_traits_D_std_vtable;
+struct DestroyOutputStreamBase_Class
 {
-    void __thiscall SetVtableAndProcessState_00acde90();
+    void __thiscall DestroyOutputStreamBase();
 };
-void __cdecl FormHeapFreeAndLog_00401030(void* apMemory);
-struct FUN_00acdff0_prim
+void __cdecl TESFile_FreeDecompressedBuffer(void* apMemory);
+struct DeleteBasicInputStream_prim
 {
     int unk00;
     int unk04;
 
     void BaseCleanup();
 };
-struct FUN_00acdff0_cls
+struct DeleteBasicInputStream_Class
 {
     int unk00;
     int unk04;
 
-    FUN_00acdff0_prim* FUN_00acdff0(unsigned int auiFlags);
+    DeleteBasicInputStream_prim* DeleteBasicInputStream(unsigned int auiFlags);
 };
 void __cdecl Deallocate(void*);
-void __cdecl FUN_00ec3205(void*);
-extern int DAT_010a2f9c;
-extern int DAT_010a2fa4;
-struct FUN_00acdeb0_cls
+void __cdecl DestroyIosBase(void*);
+extern int ios_base_std_vtable;
+extern int _basic_ios_DU_char_traits_D_std_vtable;
+struct DestroyStreamIosBase_Class_00acdeb0
 {
-    void FUN_00acdeb0();
+    void DestroyStreamIosBase_Class();
 };
-struct FUN_00ace260_cls
+struct DestroyAndFree_Class
 {
     void* m_vptr;
 
-    FUN_00ace260_cls* DestroyAndFree(unsigned int acFlags);
+    DestroyAndFree_Class* DestroyAndFree(unsigned int acFlags);
 };
-class FUN_00ace860_cls
+class sbumpc_Class
 {
   public:
     virtual void vSlot00();
@@ -1208,7 +1208,7 @@ class FUN_00ace860_cls
     int* m_30;
 
     unsigned char* DecrementAndPostIncrement();
-    int ProcessAndReturnValue_00ace860();
+    int sbumpc();
 };
 class AceHolder
 {
@@ -1229,9 +1229,9 @@ class AceHolder
     unsigned int unk30;
     int* m_34;
     unsigned char* DecrementCounterAndPostIncrementOther();
-    int ProcessAndReturnValue_00ace8c0(unsigned char b);
+    int sputc(unsigned char b);
 };
-struct FUN_00ace930_cls
+struct std_basic_streambuf_char_std_char_traits_char_Gndec_Class
 {
     void* m_00;
     void* m_04;
@@ -1249,7 +1249,7 @@ struct FUN_00ace930_cls
 
     int std_basic_streambuf_char_std_char_traits_char_Gndec();
 };
-struct FUN_00ace970_Class
+struct DecrementAndPostIncrement_Class
 {
     void* m_iWordAt00;
     void* m_iWordAt04;
@@ -1267,7 +1267,7 @@ struct FUN_00ace970_Class
 
     int DecrementAndPostIncrement();
 };
-struct FUN_00acea00_class
+struct DecrementCounterAndPostIncrementOther_Class
 {
     void* unk00;
     void* unk04;
@@ -1286,7 +1286,7 @@ struct FUN_00acea00_class
 
     int __thiscall DecrementCounterAndPostIncrementOther();
 };
-class FUN_00aced20_pad
+class _Buy_pad
 {
   public:
     unsigned int unk00;
@@ -1324,7 +1324,7 @@ class FUN_00aced20_pad
     unsigned int unk80;
     unsigned int unk84;
 };
-class FUN_00aced20_cls
+class _Buy_Class
 {
   public:
     unsigned int unk00;
@@ -1333,11 +1333,11 @@ class FUN_00aced20_cls
     void* m_0c;
     void* m_10;
     void* m_14;
-    bool ProcessAndReturnValue_00aced20(unsigned int count);
+    bool _Buy(unsigned int count);
 };
 void Object_Length_error_Thunk();
 void* Runtime_AllocateElementArray28Checked(unsigned int count, unsigned int flags);
-struct S_00acfb90_Class
+struct close_Class
 {
     int unk00;
     int unk04;
@@ -1360,12 +1360,12 @@ struct S_00acfb90_Class
     int unk48;
     void* unk4c;
 
-    bool __thiscall ProcessEntries_00acfcd0();
+    bool __thiscall FlushShiftSequence();
     void __thiscall std_basic_filebuf_char_std_char_traits_char_Init(int param_1, int param_2);
-    void* __thiscall UpdateState_00acfb90();
+    void* __thiscall close_00acfb90();
 };
-int __cdecl FUN_00ec9907(void*);
-struct FNV_ad0470_class
+int __cdecl _fclose_00ec9907(void*);
+struct std_ios_base_FNV_class
 {
     int unk00;
     int unk04;
@@ -1381,16 +1381,16 @@ struct FNV_ad0470_class
     int unk2c;
     unsigned char unk30;
     void Initialize();
-    unsigned char ProcessAndReturnValue_00ad30c0(int flags);
-    void UpdateState_00ac9ff0(unsigned int value, int extra);
-    void UpdateState_00ad0470(int n, bool flag);
+    unsigned char WidenCharacter(int flags);
+    void std_ios_base_clear(unsigned int value, int extra);
+    void init_00ad0470(int n, bool flag);
 };
-void __cdecl FUN_00ec31b3(void* p);
-struct FUN_00ac9ff0_Class
+void __cdecl InitializeStreamObject(void* p);
+struct std_ios_base_View
 {
-    void UpdateState_00ac9ff0(int a, int b);
+    void std_ios_base_clear(int a, int b);
 };
-struct FUN_00ad0550_cls
+struct Initialize_Class
 {
     int m_00;
     int m_04;
@@ -1405,18 +1405,18 @@ struct FUN_00ad0550_cls
     void Initialize();
 };
 void* __cdecl FormHeap_Allocate(unsigned int size);
-int __cdecl FUN_00ec36a6();
-struct FUN_00ac9da0_Class
+int __cdecl GetCurrentLocaleImpl();
+struct compare_Class_00ac9da0_2
 {
     int unk00;
-    int UpdateFields_00ac9da0(int a);
+    int compare_00ac9da0(int a);
 };
-struct FUN_00ad1790_Node
+struct FindLowerBound_Node
 {
-    FUN_00ad1790_Node* m_pLeftChild;   // +0x00
-    FUN_00ad1790_Node* m_pParent;      // +0x04
-    FUN_00ad1790_Node* m_pRightChild;  // +0x08
-    FUN_00ac9da0_Class m_key;          // +0x0c
+    FindLowerBound_Node* m_pLeftChild;   // +0x00
+    FindLowerBound_Node* m_pParent;      // +0x04
+    FindLowerBound_Node* m_pRightChild;  // +0x08
+    compare_Class_00ac9da0_2 m_key;          // +0x0c
     int unk10;
     int unk14;
     int unk18;
@@ -1433,7 +1433,7 @@ struct FUN_00ad1790_Node
     char unk44;
     signed char m_b45;  // +0x45
 };
-struct FUN_00ad1790_Cls
+struct FindLowerBound_Class
 {
     int unk00;
     int unk04;
@@ -1441,8 +1441,8 @@ struct FUN_00ad1790_Cls
     int unk0c;
     int unk10;
     int unk14;
-    FUN_00ad1790_Node* m_pHead;  // +0x18
-    FUN_00ad1790_Node* FindLowerBound(int a1);
+    FindLowerBound_Node* m_pHead;  // +0x18
+    FindLowerBound_Node* FindLowerBound(int a1);
 };
 struct Ad1800Node
 {
@@ -1471,7 +1471,7 @@ struct Ad1800Head
     int unk00;
     Ad1800Node* m_f4;
 };
-struct FUN_00ad1800_cls
+struct RotateTreeLeft_Class
 {
     int unk00;
     int unk04;
@@ -1480,7 +1480,7 @@ struct FUN_00ad1800_cls
     int unk10;
     int unk14;
     Ad1800Head* m_18;
-    void UpdateFields_00ad1800(Ad1800Node* p);
+    void RotateTreeLeft(Ad1800Node* p);
 };
 struct LinkNodeB4589
 {
@@ -1504,7 +1504,7 @@ struct LinkNodeB4589
     unsigned char unk44;
     signed char m_flag45;
 };
-class FUN_00ad18b0_cls
+class RotateTreeRight_Class
 {
   public:
     unsigned int unk00;
@@ -1514,9 +1514,9 @@ class FUN_00ad18b0_cls
     unsigned int unk10;
     unsigned int unk14;
     LinkNodeB4589* m_pHead18;
-    void UpdateState_00ad18b0(LinkNodeB4589* a1);
+    void RotateTreeRight(LinkNodeB4589* a1);
 };
-struct FUN_00ad2f30_Head
+struct GetPosition_Head
 {
     unsigned int m_unk00;
     unsigned int m_dataPtr;
@@ -1526,25 +1526,25 @@ struct FUN_00ad2f30_Head
     unsigned int m_length14;
     unsigned int m_capacity18;
 };
-class FUN_00ad2f30_cls
+class GetPosition_Class
 {
   public:
-    FUN_00ad2f30_Head* m_pHead;
+    GetPosition_Head* m_pHead;
     unsigned int m_uiPos;
     unsigned int GetPosition();
 };
-class FUN_00ec3277_cls
+class LockStreamMutex_Class
 {
   public:
-    void FUN_00ec3277();
+    void LockStreamMutex();
 };
-class FUN_00ad2fa0_sub
+class ConstructSentryAndLockBuffer_sub
 {
   public:
     int unk00;
-    FUN_00ec3277_cls m_04;
+    LockStreamMutex_Class m_04;
 };
-class FUN_00ad2fa0_vbase
+class ConstructSentryAndLockBuffer_vbase
 {
   public:
     int unk00;
@@ -1557,18 +1557,18 @@ class FUN_00ad2fa0_vbase
     int unk1C;
     int unk20;
     int unk24;
-    FUN_00ad2fa0_sub* m_28;
+    ConstructSentryAndLockBuffer_sub* m_28;
 };
-class FUN_00ad2fa0_obj : public virtual FUN_00ad2fa0_vbase
+class ConstructSentryAndLockBuffer_Class_00ad2fa0_2 : public virtual ConstructSentryAndLockBuffer_vbase
 {
   public:
 };
-class FUN_00ad2fa0_cls
+class ConstructSentryAndLockBuffer_Class_00ad2fa0
 {
   public:
-    FUN_00ad2fa0_obj* m_00;
+    ConstructSentryAndLockBuffer_Class_00ad2fa0_2* m_00;
 
-    FUN_00ad2fa0_cls* ProcessAndReturnValue_00ad2fa0(FUN_00ad2fa0_obj* obj);
+    ConstructSentryAndLockBuffer_Class_00ad2fa0* ConstructSentryAndLockBuffer(ConstructSentryAndLockBuffer_Class_00ad2fa0_2* obj);
 };
 struct FNVSourceStringX
 {
@@ -1580,16 +1580,16 @@ struct FNVSourceStringX
     unsigned int m_uiCharacterCount;
     unsigned int m_uiCapacity;
 };
-struct FUN_00ad3550_cls
+struct InitFromSource_Class
 {
     FNVSourceStringX* m_pSource;
     char* m_pPos;
-    FUN_00ad3550_cls* __thiscall InitFromSource(char* a1, FNVSourceStringX* a2);
+    InitFromSource_Class* __thiscall InitFromSource(char* a1, FNVSourceStringX* a2);
 };
 // ForwardToV07: thiscall member (3 stack args) that forwards to its own
 // virtual slot 7 (vftable offset 0x1C) with four arguments, the last one
 // being the difference between the second and the first argument.
-struct FUN_00ad4010_cls
+struct ForwardToV07_Class
 {
     virtual void v00();
     virtual void v01();
@@ -1601,7 +1601,7 @@ struct FUN_00ad4010_cls
     virtual void v07(int a, int b, int c, int d);
     void ForwardToV07(int a, int b, int c);
 };
-struct S_00ad4090
+struct ForwardRangeWithLength_Class
 {
     virtual void v0();
     virtual void v1();
@@ -1643,7 +1643,7 @@ struct FNV_Flag4
     bool m_kPointB;
     char m_auiShapeKeys[3];
 };
-int Runtime_UpdateState_00ad6ab0(void* pBegin, void* pEnd, void* pDest, int unused);
+int MoveCharsReturnEnd(void* pBegin, void* pEnd, void* pDest, int unused);
 struct BAD6B10Iterator
 {
     int* m_piPtr;
@@ -1655,16 +1655,16 @@ struct BAD6B10PtrCategory
 struct BAD6B10CheckedTag
 {
 };
-void __cdecl Runtime_AllocateStorage_00ad6d30(BAD6B10Iterator kFirst, BAD6B10Iterator kLast, int* piDest, void* pvAllocator,
+void __cdecl CopyConstructPairs(BAD6B10Iterator kFirst, BAD6B10Iterator kLast, int* piDest, void* pvAllocator,
                           BAD6B10PtrCategory kCategory, BAD6B10CheckedTag kChecked);
-void __cdecl Runtime_UpdateState_00ad6b10(BAD6B10Iterator kFirst, BAD6B10Iterator kLast, int* piDest, void* pvAllocator);
-// Candidate: FUN_00ad6b60
+void __cdecl ForwardRangeToStorageCopy(BAD6B10Iterator kFirst, BAD6B10Iterator kLast, int* piDest, void* pvAllocator);
+// Candidate: ForwardUninitializedCopy
 struct FlagBox
 {
     unsigned char v;
 };
-int __cdecl Object_ProcessEntries_00ad6e20(int a0, int a1, int a2, int a3, unsigned char f4, unsigned char f5);
-int __cdecl Object_ProcessAndReturnValue_00ad6b60(int a0, int a1, int a2, int a3);
+int __cdecl UninitializedCopyElements(int a0, int a1, int a2, int a3, unsigned char f4, unsigned char f5);
+int __cdecl ForwardUninitializedCopy(int a0, int a1, int a2, int a3);
 // Constructor: defaults, with the enabled flag taken from its INI setting (or false when the setting is missing).
 class AD6F40Setting
 {
@@ -1682,10 +1682,10 @@ class AD6F40List
     void* m_pkTail;
     unsigned int m_uiCount;
 };
-class FUN_00ad6f40
+class ConstructAudioState_Class
 {
   public:
-    FUN_00ad6f40();
+    ConstructAudioState_Class();
     virtual void Unk_00();
 
     bool m_bModifierActive;
@@ -1702,22 +1702,22 @@ class FUN_00ad6f40
     int m_iValue30;
     int m_iValue34;
 };
-struct S_ad8700_Sub
+struct BSAudio_Sub
 {
     int unk00, unk04, unk08;
 };
-struct S_ad8700_Cb
+struct BSAudio_Cb
 {
     void Call();
 };
-struct S_ad8700
+struct BSAudio_View
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
-    S_ad8700_Sub sub14;
+    BSAudio_Sub sub14;
     int unk20;
     int unk24;
     int unk28;
@@ -1780,22 +1780,22 @@ AllocElem48* Runtime_AllocateElementArray72Checked(unsigned int _Count, AllocEle
     return (AllocElem48*)::operator new(_Count * sizeof(AllocElem48));
 }
 
-struct S_00ad53d0_exc
+struct AllocateLargeRecordArray_exc
 {
-    virtual ~S_00ad53d0_exc();
+    virtual ~AllocateLargeRecordArray_exc();
     const char* unk04;
     int unk08;
-    S_00ad53d0_exc(const char* const& what);
+    AllocateLargeRecordArray_exc(const char* const& what);
 };
-struct S_00ad53d0_bad : S_00ad53d0_exc
+struct AllocateLargeRecordArray_bad : AllocateLargeRecordArray_exc
 {
-    __forceinline S_00ad53d0_bad(const char* what) throw() : S_00ad53d0_exc(what)
+    __forceinline AllocateLargeRecordArray_bad(const char* what) throw() : AllocateLargeRecordArray_exc(what)
     {}
 };
 void* __cdecl FormHeap_Allocate(unsigned int);
 // @fnv 0x00ad53d0
-// src: GUESS 0x00ad53d0 (confidence: low)
-void* __cdecl Runtime_UpdateState_00ad53d0(unsigned int n)
+// src: GUESS 0x00ad53d0 (confidence: medium)
+void* __cdecl AllocateLargeRecordArray(unsigned int n)
 {
     if (n <= 0)
     {
@@ -1803,7 +1803,7 @@ void* __cdecl Runtime_UpdateState_00ad53d0(unsigned int n)
     }
     else if (0xFFFFFFFFu / n < 0x38)
     {
-        throw S_00ad53d0_bad(0);
+        throw AllocateLargeRecordArray_bad(0);
     }
     return FormHeap_Allocate(n * 0x38);
 }
@@ -1812,18 +1812,18 @@ struct PoolX
 {
     void MemoryManager_Deallocate(void* apMem);
 };
-extern "C" PoolX g_pool_011f6238;
-struct FUN_00ac05b0
+extern "C" PoolX g_pool_g_memoryManager;
+struct ConstructStringValueCopy_Class
 {
     char b[0x38];
-    FUN_00ac05b0(const FUN_00ac05b0& o);
-    void FUN_0065edd0();
+    ConstructStringValueCopy_Class(const ConstructStringValueCopy_Class& o);
+    void DestroyVectorMemberAt20_Class();
 };
-inline void Del(FUN_00ac05b0* p, unsigned int f)
+inline void Del(ConstructStringValueCopy_Class* p, unsigned int f)
 {
-    p->FUN_0065edd0();
+    p->DestroyVectorMemberAt20_Class();
     if (f & 1)
-        g_pool_011f6238.MemoryManager_Deallocate(p);
+        g_pool_g_memoryManager.MemoryManager_Deallocate(p);
 }
 inline void DeadX()
 {
@@ -1853,17 +1853,17 @@ inline void DeadX()
     int x23;
     int x24;
 }
-inline void Construct(FUN_00ac05b0* p, const FUN_00ac05b0& v)
+inline void Construct(ConstructStringValueCopy_Class* p, const ConstructStringValueCopy_Class& v)
 {
     void* vp = p;
-    ::new (vp) FUN_00ac05b0(v);
+    ::new (vp) ConstructStringValueCopy_Class(v);
     DeadX();
 }
 // @fnv 0x00ac2650
-// src: GUESS 0x00ac2650 (confidence: low)
-void Runtime_ProcessEntries_00ac2650(FUN_00ac05b0* first, unsigned int n, const FUN_00ac05b0& val)
+// src: GUESS 0x00ac2650 (confidence: medium)
+void UninitializedFillRecords(ConstructStringValueCopy_Class* first, unsigned int n, const ConstructStringValueCopy_Class& val)
 {
-    FUN_00ac05b0* next = first;
+    ConstructStringValueCopy_Class* next = first;
     try
     {
         for (; n > 0; --n, ++first)
@@ -2164,8 +2164,8 @@ inline const CharFacet& facet(const Locale& _Loc)
 }
 
 // @fnv 0x00ad43a0
-// src: GUESS 0x00ad43a0 (confidence: low)
-Input& __cdecl Object_ProcessEntries_00ad43a0(Input& _Istr, Text& _Str)
+// src: GUESS 0x00ad43a0 (confidence: high)
+Input& __cdecl ExtractWordFromStream(Input& _Istr, Text& _Str)
 {
     int _State = 0;
     bool _Changed = false;
@@ -2206,11 +2206,11 @@ Input& __cdecl Object_ProcessEntries_00ad43a0(Input& _Istr, Text& _Str)
 }
 
 // vector<char>::_Buy. max_size/allocate inline under /Ob1.
-// FUN_00ac0b00 is _Xlen; its body is the size-refused inline the compiler
+// Object_Length_error_Thunk is _Xlen; its body is the size-refused inline the compiler
 // reserves (35 slots, 0x8c) and then calls out of line.
 extern "C" char* __cdecl AllocateChecked(unsigned int count, char* hint);
 
-struct FUN_00ac03a0_cls
+struct AllocateVectorStorage_Class
 {
     int unk00;
     int unk04;
@@ -2228,7 +2228,7 @@ struct FUN_00ac03a0_cls
     {
         return AllocateChecked(_Count, (char*)0);
     }
-    bool ProcessAndReturnValue_00ac03a0(unsigned int n);
+    bool AllocateVectorStorage(unsigned int n);
 };
 
 // src: GUESS 0x00ac0b00 (confidence: medium)
@@ -2319,8 +2319,8 @@ inline void Object_Length_error_Thunk()
 }
 
 // @fnv 0x00ac03a0
-// src: GUESS 0x00ac03a0 (confidence: low)
-bool FUN_00ac03a0_cls::ProcessAndReturnValue_00ac03a0(unsigned int n)
+// src: GUESS 0x00ac03a0 (confidence: high)
+bool AllocateVectorStorage_Class::AllocateVectorStorage(unsigned int n)
 {
     m_0c = 0, m_10 = 0, m_14 = 0;
     if (n == 0)
@@ -2544,12 +2544,12 @@ struct Alloc12 : AllocBase12
 struct AuxAlloc12
 {
 };
-struct FUN_0065dc90
+struct ConstructContainerWithProxy_Class
 {
     void* _Myownedaux;
     AuxAlloc12 _Alaux;
-    FUN_0065dc90(Alloc12);
-    ~FUN_0065dc90();
+    ConstructContainerWithProxy_Class(Alloc12);
+    ~ConstructContainerWithProxy_Class();
 };
 struct Container12
 {
@@ -2609,16 +2609,16 @@ inline const Record12* checked_base(ConstIterator12& _It)
 }
 Record12* __cdecl Runtime_CopyElementRange(const Record12*, const Record12*, Record12*, Alloc12&, PointerCategory12,
                                CheckedRange12);
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 template <class In, class Out> inline Out unchecked_copy(In _First, In _Last, Out _Dest, Alloc12& _Al)
 {
     return Runtime_CopyElementRange(checked_base(_First), checked_base(_Last), _Dest, _Al, ptr_cat(_First, _Dest),
                         CheckedRange12());
 }
-struct Vector12 : FUN_0065dc90
+struct Vector12 : ConstructContainerWithProxy_Class
 {
     Alloc12 allocator;
-    Vector12(Alloc12 _Al) : FUN_0065dc90(_Al), allocator(_Al)
+    Vector12(Alloc12 _Al) : ConstructContainerWithProxy_Class(_Al), allocator(_Al)
     {}
     Record12* first;
     Record12* last;
@@ -2650,7 +2650,7 @@ struct Vector12 : FUN_0065dc90
     {
         destroy_range(_First, _Last, allocator);
     }
-    void FUN_0065d050()
+    void TidyVector12Byte_Class()
     {
         if (first != 0)
         {
@@ -2682,19 +2682,20 @@ inline ConstIterator12::ConstIterator12(Record12* _Ptr, const Container12* _Pvec
         if (!(_Pvector != 0 && ((Vector12*)_Pvector)->first <= _Ptr && _Ptr <= ((Vector12*)_Pvector)->last))
         {
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
     }
     set_container(_Pvector);
     position = _Ptr;
 }
-struct FUN_00ac0640 : Vector12
+struct ConstructVector12Copy_Class : Vector12
 {
-    FUN_00ac0640(const FUN_00ac0640& source);
+    ConstructVector12Copy_Class(const ConstructVector12Copy_Class& source);
 };
 // @fnv 0x00ac0640
-FUN_00ac0640::FUN_00ac0640(const FUN_00ac0640& source) : Vector12(source.allocator)
+// src: GUESS 0x00ac0640 (confidence: high)
+ConstructVector12Copy_Class::ConstructVector12Copy_Class(const ConstructVector12Copy_Class& source) : Vector12(source.allocator)
 {
     if (ReserveItems(source.size()))
     {
@@ -2704,13 +2705,13 @@ FUN_00ac0640::FUN_00ac0640(const FUN_00ac0640& source) : Vector12(source.allocat
         }
         catch (...)
         {
-            FUN_0065d050();
+            TidyVector12Byte_Class();
             throw;
         }
     }
 }
 
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 void __cdecl length_error_helper();
@@ -2795,11 +2796,11 @@ struct LengthException : LogicException
     {}
 };
 extern const char vector_length_message[];
-struct FUN_00ad33c0 : AuxContainer
+struct ConstructContainerAuxiliary_Class : AuxContainer
 {
     EmptyAllocator<AuxContainer> aux_allocator;
-    FUN_00ad33c0(EmptyAllocator<unsigned int>);
-    ~FUN_00ad33c0();
+    ConstructContainerAuxiliary_Class(EmptyAllocator<unsigned int>);
+    ~ConstructContainerAuxiliary_Class();
 };
 struct IteratorBase
 {
@@ -2855,7 +2856,7 @@ template <class I, class P, class A> inline P copy_scalar(I first, I last, P des
     return result;
 }
 // src: GUESS 0x00ac2060 (confidence: low)
-template <class I, class P, class A> inline P __cdecl Object_ProcessAndReturnValue_00ac2060(I first, I last, P dest, A& allocator)
+template <class I, class P, class A> inline P __cdecl UninitializedCopyInts_00ac2060(I first, I last, P dest, A& allocator)
 {
     return copy_scalar(checked_base(first), checked_base(last), dest, allocator, pointer_category(first, dest),
                        RangeCategory());
@@ -2866,13 +2867,13 @@ template <class P, class A> inline void destroy_range(P first, P last, A& alloca
 {
     destroy_range(first, last, allocator, pointer_category(first, last));
 }
-template <class T> struct VectorDataT : FUN_00ad33c0
+template <class T> struct VectorDataT : ConstructContainerAuxiliary_Class
 {
     EmptyAllocator<unsigned int> allocator;
     unsigned int* first;
     unsigned int* last;
     unsigned int* end;
-    VectorDataT(EmptyAllocator<unsigned int> a) : FUN_00ad33c0(a), allocator(a)
+    VectorDataT(EmptyAllocator<unsigned int> a) : ConstructContainerAuxiliary_Class(a), allocator(a)
     {}
     EmptyAllocator<unsigned int> get_allocator() const
     {
@@ -2918,7 +2919,7 @@ template <class T> struct VectorDataT : FUN_00ad33c0
     {
         destroy_range(f, l, allocator);
     }
-    void FUN_0065f240()
+    void Tidy_Class_0065f240()
     {
         if (first != 0)
         {
@@ -2929,22 +2930,23 @@ template <class T> struct VectorDataT : FUN_00ad33c0
     }
     unsigned int* ucopy(Iterator f, Iterator l, unsigned int* dest)
     {
-        return Object_ProcessAndReturnValue_00ac2060(f, l, dest, allocator);
+        return UninitializedCopyInts_00ac2060(f, l, dest, allocator);
     }
 };
 inline Iterator::Iterator(unsigned int* p, const AuxContainer* c)
 {
     if (!(c && ((const VectorData*)c)->first <= p && p <= ((const VectorData*)c)->last))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     set_container(c);
     pointer = p;
 }
-struct FUN_00ac08b0 : VectorData
+struct ConstructZeroedVectorCopy_Class : VectorData
 {
-    FUN_00ac08b0(const FUN_00ac08b0& right);
+    ConstructZeroedVectorCopy_Class(const ConstructZeroedVectorCopy_Class& right);
 };
 // @fnv 0x00ac08b0
-FUN_00ac08b0::FUN_00ac08b0(const FUN_00ac08b0& right) : VectorData(right.allocator)
+// src: GUESS 0x00ac08b0 (confidence: medium)
+ConstructZeroedVectorCopy_Class::ConstructZeroedVectorCopy_Class(const ConstructZeroedVectorCopy_Class& right) : VectorData(right.allocator)
 {
     if (AllocateZeroedElementStorage(right.size()))
     {
@@ -2954,7 +2956,7 @@ FUN_00ac08b0::FUN_00ac08b0(const FUN_00ac08b0& right) : VectorData(right.allocat
         }
         catch (...)
         {
-            FUN_0065f240();
+            Tidy_Class_0065f240();
             throw;
         }
     }
@@ -3430,15 +3432,15 @@ inline void unchecked_uninitialized_fill_nS(_FwdIt _First, _Diff _Count, const _
 {
     _Uninit_fill_nS(_First, _Count, _Val, _Al, _Ptr_catS(_First, _First), _Range_checked_iterator_tagS());
 }
-class FUN_00ac0ab0_Vector : public vectorS<int>
+class fill_new_Vector : public vectorS<int>
 {
   public:
-    pointer EvaluateValue_00ac0ab0(pointer _Ptr, size_type _Count, const int& _Val);
+    pointer fill_new(pointer _Ptr, size_type _Count, const int& _Val);
 };
 
 // @fnv 0x00ac0ab0
 // src: GUESS 0x00ac0ab0 (confidence: low)
-FUN_00ac0ab0_Vector::pointer FUN_00ac0ab0_Vector::EvaluateValue_00ac0ab0(pointer _Ptr, size_type _Count, const int& _Val)
+fill_new_Vector::pointer fill_new_Vector::fill_new(pointer _Ptr, size_type _Count, const int& _Val)
 {
     unchecked_uninitialized_fill_nS(_Ptr, _Count, _Val, this->_Alval);
     return (_Ptr + _Count);
@@ -3490,16 +3492,16 @@ struct VectorXC0B80 : public ContainerBaseAuxXC0B80
     ElemXC0B80* _Mylast;
     ElemXC0B80* _Myend;
 };
-class FUN_00ac0b80_It : public IteratorBaseAuxXC0B80
+class AdvanceCheckedIteratorFifth_It : public IteratorBaseAuxXC0B80
 {
   public:
-    FUN_00ac0b80_It& ProcessAndReturnValue_00ac0b80(int _Off);
+    AdvanceCheckedIteratorFifth_It& AdvanceCheckedIteratorFifth(int _Off);
     ElemXC0B80* _Myptr;
 };
 
 // @fnv 0x00ac0b80
-// src: GUESS 0x00ac0b80 (confidence: low)
-FUN_00ac0b80_It& FUN_00ac0b80_It::ProcessAndReturnValue_00ac0b80(int _Off)
+// src: GUESS 0x00ac0b80 (confidence: high)
+AdvanceCheckedIteratorFifth_It& AdvanceCheckedIteratorFifth_It::AdvanceCheckedIteratorFifth(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXC0B80();
@@ -3559,16 +3561,16 @@ struct VectorXC0C40 : public ContainerBaseAuxXC0C40
     ElemXC0C40* _Mylast;
     ElemXC0C40* _Myend;
 };
-class FUN_00ac0c40_It : public IteratorBaseAuxXC0C40
+class func_0x_It : public IteratorBaseAuxXC0C40
 {
   public:
-    FUN_00ac0c40_It& ProcessAndReturnValue_00ac0c40(int _Off);
+    func_0x_It& func_0x(int _Off);
     ElemXC0C40* _Myptr;
 };
 
 // @fnv 0x00ac0c40
 // src: GUESS 0x00ac0c40 (confidence: low)
-FUN_00ac0c40_It& FUN_00ac0c40_It::ProcessAndReturnValue_00ac0c40(int _Off)
+func_0x_It& func_0x_It::func_0x(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXC0C40();
@@ -3630,16 +3632,16 @@ struct VectorXC0D00 : public ContainerBaseAuxXC0D00
     ElemXC0D00* _Mylast;
     ElemXC0D00* _Myend;
 };
-class FUN_00ac0d00_It : public IteratorBaseAuxXC0D00
+class AdvanceCheckedIteratorSixth_It : public IteratorBaseAuxXC0D00
 {
   public:
-    FUN_00ac0d00_It& ProcessAndReturnValue_00ac0d00(int _Off);
+    AdvanceCheckedIteratorSixth_It& AdvanceCheckedIteratorSixth(int _Off);
     ElemXC0D00* _Myptr;
 };
 
 // @fnv 0x00ac0d00
-// src: GUESS 0x00ac0d00 (confidence: low)
-FUN_00ac0d00_It& FUN_00ac0d00_It::ProcessAndReturnValue_00ac0d00(int _Off)
+// src: GUESS 0x00ac0d00 (confidence: high)
+AdvanceCheckedIteratorSixth_It& AdvanceCheckedIteratorSixth_It::AdvanceCheckedIteratorSixth(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXC0D00();
@@ -3691,16 +3693,16 @@ struct VectorXC0DC0 : public ContainerBaseAuxXC0DC0
     ElemXC0DC0* _Mylast;
     ElemXC0DC0* _Myend;
 };
-class FUN_00ac0dc0_It : public IteratorBaseAuxXC0DC0
+class AdvanceCheckedIteratorSeventh_It : public IteratorBaseAuxXC0DC0
 {
   public:
-    FUN_00ac0dc0_It& ProcessAndReturnValue_00ac0dc0(int _Off);
+    AdvanceCheckedIteratorSeventh_It& AdvanceCheckedIteratorSeventh(int _Off);
     ElemXC0DC0* _Myptr;
 };
 
 // @fnv 0x00ac0dc0
-// src: GUESS 0x00ac0dc0 (confidence: low)
-FUN_00ac0dc0_It& FUN_00ac0dc0_It::ProcessAndReturnValue_00ac0dc0(int _Off)
+// src: GUESS 0x00ac0dc0 (confidence: high)
+AdvanceCheckedIteratorSeventh_It& AdvanceCheckedIteratorSeventh_It::AdvanceCheckedIteratorSeventh(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXC0DC0();
@@ -3753,16 +3755,16 @@ struct VectorXC0E80 : public ContainerBaseAuxXC0E80
     ElemXC0E80* _Mylast;
     ElemXC0E80* _Myend;
 };
-class FUN_00ac0e80_It : public IteratorBaseAuxXC0E80
+class AdvanceCheckedIteratorEighth_It : public IteratorBaseAuxXC0E80
 {
   public:
-    FUN_00ac0e80_It& ProcessAndReturnValue_00ac0e80(int _Off);
+    AdvanceCheckedIteratorEighth_It& AdvanceCheckedIteratorEighth(int _Off);
     ElemXC0E80* _Myptr;
 };
 
 // @fnv 0x00ac0e80
-// src: GUESS 0x00ac0e80 (confidence: low)
-FUN_00ac0e80_It& FUN_00ac0e80_It::ProcessAndReturnValue_00ac0e80(int _Off)
+// src: GUESS 0x00ac0e80 (confidence: high)
+AdvanceCheckedIteratorEighth_It& AdvanceCheckedIteratorEighth_It::AdvanceCheckedIteratorEighth(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXC0E80();
@@ -3813,16 +3815,16 @@ struct VectorXC0F40 : public ContainerBaseAuxXC0F40
     ElemXC0F40* _Mylast;
     ElemXC0F40* _Myend;
 };
-class FUN_00ac0f40_It : public IteratorBaseAuxXC0F40
+class AdvanceCheckedIteratorNinth_It : public IteratorBaseAuxXC0F40
 {
   public:
-    FUN_00ac0f40_It& ProcessAndReturnValue_00ac0f40(int _Off);
+    AdvanceCheckedIteratorNinth_It& AdvanceCheckedIteratorNinth(int _Off);
     ElemXC0F40* _Myptr;
 };
 
 // @fnv 0x00ac0f40
-// src: GUESS 0x00ac0f40 (confidence: low)
-FUN_00ac0f40_It& FUN_00ac0f40_It::ProcessAndReturnValue_00ac0f40(int _Off)
+// src: GUESS 0x00ac0f40 (confidence: high)
+AdvanceCheckedIteratorNinth_It& AdvanceCheckedIteratorNinth_It::AdvanceCheckedIteratorNinth(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXC0F40();
@@ -3872,16 +3874,16 @@ struct VectorXC1000 : public ContainerBaseAuxXC1000
     ElemXC1000* _Mylast;
     ElemXC1000* _Myend;
 };
-class FUN_00ac1000_It : public IteratorBaseAuxXC1000
+class AdvanceCheckedIteratorTenth_It : public IteratorBaseAuxXC1000
 {
   public:
-    FUN_00ac1000_It& ProcessAndReturnValue_00ac1000(int _Off);
+    AdvanceCheckedIteratorTenth_It& AdvanceCheckedIteratorTenth(int _Off);
     ElemXC1000* _Myptr;
 };
 
 // @fnv 0x00ac1000
-// src: GUESS 0x00ac1000 (confidence: low)
-FUN_00ac1000_It& FUN_00ac1000_It::ProcessAndReturnValue_00ac1000(int _Off)
+// src: GUESS 0x00ac1000 (confidence: high)
+AdvanceCheckedIteratorTenth_It& AdvanceCheckedIteratorTenth_It::AdvanceCheckedIteratorTenth(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXC1000();
@@ -3892,7 +3894,7 @@ FUN_00ac1000_It& FUN_00ac1000_It::ProcessAndReturnValue_00ac1000(int _Off)
     return *this;
 }
 
-namespace fnv_00ac1170 {
+namespace fnv_CopyRecordRange {
 struct input_iterator_tagS
 {
 };
@@ -3995,15 +3997,15 @@ struct ElemC117
     int unk08;
 };
 // @fnv 0x00ac1170
-// src: GUESS 0x00ac1170 (confidence: low)
-ElemC117* __cdecl Runtime_EvaluateValue_00ac1170(ElemC117* _First, ElemC117* _Last, ElemC117* _Dest)
+// src: GUESS 0x00ac1170 (confidence: medium)
+ElemC117* __cdecl CopyRecordRange(ElemC117* _First, ElemC117* _Last, ElemC117* _Dest)
 {
     return (_Copy_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                        _Ptr_catS(_First, _Dest), _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac1170
+}  // namespace fnv_CopyRecordRange
 
-namespace fnv_00ac1220 {
+namespace fnv_CopyEraseElementRange {
 struct input_iterator_tagS
 {
 };
@@ -4495,15 +4497,15 @@ struct E1220
     int unk0C;
 };
 // @fnv 0x00ac1220
-// src: GUESS 0x00ac1220 (confidence: low)
-E1220* __cdecl Object_ProcessAndReturnValue_00ac1220(E1220* _First, E1220* _Last, E1220* _Dest)
+// src: GUESS 0x00ac1220 (confidence: medium)
+E1220* __cdecl CopyEraseElementRange(E1220* _First, E1220* _Last, E1220* _Dest)
 {
     return (_Copy_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                        _Ptr_catS(_First, _Dest), _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac1220
+}  // namespace fnv_CopyEraseElementRange
 
-namespace fnv_00ac12d0 {
+namespace fnv_CopyOffsetElementRange {
 struct input_iterator_tagS
 {
 };
@@ -4994,14 +4996,14 @@ struct E12D0
 };
 // @fnv 0x00ac12d0
 // src: GUESS 0x00ac12d0 (confidence: low)
-E12D0* __cdecl Runtime_EvaluateValue_00ac12d0(E12D0* _First, E12D0* _Last, E12D0* _Dest)
+E12D0* __cdecl CopyOffsetElementRange(E12D0* _First, E12D0* _Last, E12D0* _Dest)
 {
     return (_Copy_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                        _Ptr_catS(_First, _Dest), _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac12d0
+}  // namespace fnv_CopyOffsetElementRange
 
-namespace fnv_00ac1370 {
+namespace fnv_MoveVector3Backward {
 struct input_iterator_tagS
 {
 };
@@ -5489,15 +5491,15 @@ struct EUMB
     int unk14;
 };
 // @fnv 0x00ac1370
-// src: GUESS 0x00ac1370 (confidence: low)
-EUMB* __cdecl Runtime_EvaluateValue_00ac1370(EUMB* _First, EUMB* _Last, EUMB* _Dest)
+// src: GUESS 0x00ac1370 (confidence: high)
+EUMB* __cdecl MoveVector3Backward(EUMB* _First, EUMB* _Last, EUMB* _Dest)
 {
     return (_Move_backward_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                                 _Move_catS(_Dest), _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac1370
+}  // namespace fnv_MoveVector3Backward
 
-namespace fnv_00ac13c0 {
+namespace fnv_CopyIntRange {
 struct input_iterator_tagS
 {
 };
@@ -5871,15 +5873,15 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
     pointer _Myend;
 };
 // @fnv 0x00ac13c0
-// src: GUESS 0x00ac13c0 (confidence: low)
-int* __cdecl Object_ProcessAndReturnValue_00ac13c0(int* _First, int* _Last, int* _Dest)
+// src: GUESS 0x00ac13c0 (confidence: high)
+int* __cdecl CopyIntRange(int* _First, int* _Last, int* _Dest)
 {
     return (_Copy_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                        _Ptr_catS(_First, _Dest), _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac13c0
+}  // namespace fnv_CopyIntRange
 
-namespace fnv_00ac1440 {
+namespace fnv_MoveIntsBackward {
 struct input_iterator_tagS
 {
 };
@@ -6358,22 +6360,22 @@ inline _BidIt2 _Move_backward_optS(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest,
                                _Range_checked_iterator_tagS());
 }
 // @fnv 0x00ac1440
-// src: GUESS 0x00ac1440 (confidence: low)
-int* __cdecl Object_ProcessAndReturnValue_00ac1440(int* _First, int* _Last, int* _Dest)
+// src: GUESS 0x00ac1440 (confidence: high)
+int* __cdecl MoveIntsBackward(int* _First, int* _Last, int* _Dest)
 {
     return (_Move_backward_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                                 _Move_catS(_Dest), _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac1440
+}  // namespace fnv_MoveIntsBackward
 
-extern "C" void __cdecl Runtime_EvaluateValue_00ac1bf0(void* p0, void* p1, int p2, unsigned char b3, unsigned char b4, unsigned char b5);
+extern "C" void __cdecl CopyBlock16Backward(void* p0, void* p1, int p2, unsigned char b3, unsigned char b4, unsigned char b5);
 
 inline __int64 ac14e0_zero64(void)
 {
     return 0;
 }
 
-struct FUN_00ac14e0_W
+struct MoveRangeBackwardTagged_W
 {
     int unk00;
     int unk04;
@@ -6395,24 +6397,24 @@ struct FUN_00ac14e0_W
 };
 
 // @fnv 0x00ac14e0
-// src: GUESS 0x00ac14e0 (confidence: low)
-void Object_UpdateFields_00ac14e0(void* a0, void* a1, int a2)
+// src: GUESS 0x00ac14e0 (confidence: medium)
+void MoveRangeBackwardTagged(void* a0, void* a1, int a2)
 {
-    FUN_00ac14e0_W w;
+    MoveRangeBackwardTagged_W w;
     w.unk37 = (unsigned int)ac14e0_zero64();
     w.unk36 = w.unk34;
     w.unk2c = a1;
     w.unk24 = a0;
-    Runtime_EvaluateValue_00ac1bf0(w.unk24, w.unk2c, a2, w.unk35, w.unk36, w.unk37);
+    CopyBlock16Backward(w.unk24, w.unk2c, a2, w.unk35, w.unk36, w.unk37);
 }
 
 void __cdecl operator delete(void* _Ptr) throw();
 namespace ucpyac15 {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 extern "C" size_t __cdecl strlen(const char* _Str);
 extern "C" int __cdecl memcmp(const void* _Buf1, const void* _Buf2, size_t _Size);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -6420,12 +6422,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -6544,12 +6546,12 @@ struct BxString : public BxStringVal
     }
     BxString& assign(const BxString& _Right)
     {
-        return assign(_Right, 0, DAT_010173f0);
+        return assign(_Right, 0, npos_010173f0_2);
     }
     BxString(const BxString& _Right) : BxStringVal(_Right)
     {
         _Tidy();
-        assign(_Right, 0, DAT_010173f0);
+        assign(_Right, 0, npos_010173f0_2);
     }
     ~BxString()
     {
@@ -6565,7 +6567,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         do
         {
@@ -6733,7 +6735,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         return _Myptr()[_Off];
     }
@@ -6748,7 +6750,7 @@ struct BxString : public BxStringVal
         {
             _Count = _Num;
         }
-        if (DAT_010173f0 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
+        if (npos_010173f0_2 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
         {
             _Xlen();
         }
@@ -6765,7 +6767,7 @@ struct BxString : public BxStringVal
         {
             return append(*this, _Ptr - _Myptr(), _Count);
         }
-        if (DAT_010173f0 - _Mysize <= _Count)
+        if (npos_010173f0_2 - _Mysize <= _Count)
         {
             _Xlen();
         }
@@ -6859,7 +6861,7 @@ template <class T> inline T* GvHeapAllocate(unsigned int _Count, T*)
     {
         throw BxBadAlloc(0);
     }
-    return (T*)((GvHeap*)&DAT_011f6238)->Game_DoHeapAlloc(_Count * sizeof(T));
+    return (T*)((GvHeap*)&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(_Count * sizeof(T));
 }
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
@@ -6880,7 +6882,7 @@ template <class T> struct GvAlloc
     }
     void deallocate(pointer _Ptr, unsigned int)
     {
-        ((GvHeap*)&DAT_011f6238)->MemoryManager_Deallocate(_Ptr);
+        ((GvHeap*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(_Ptr);
     }
     void destroy(pointer _Ptr)
     {
@@ -7056,7 +7058,7 @@ template <class I, class O, class C> inline O GvCopyOpt(I _First, I _Last, O _De
     int _Off = _Last - _First;
     O _Result = _Dest + _Off;
     if (_Off > 0)
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     return _Result;
 }
 template <class I, class O> inline O GvUncheckedCopy(I _First, I _Last, O _Dest)
@@ -7091,7 +7093,7 @@ inline F GvUninitCopy(I _First, I _Last, F _Dest, A&, GvScalarTag, GvRangeChecke
     unsigned int _Count = (unsigned int)(_Last - _First);
     F _Result = _Dest + _Count;
     if (_Count > 0)
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     return _Result;
 }
 template <class I, class F, class A> inline F GvUncheckedUninitCopy(I _First, I _Last, F _Dest, A& _Al)
@@ -7182,7 +7184,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Pvector != 0 && ((GvVector<T>*)_Pvector)->_Myfirst <= _Ptr &&
                   _Ptr <= ((GvVector<T>*)_Pvector)->_Mylast))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -7196,7 +7198,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!this->_Has_container())
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -7206,7 +7208,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Myptr + _Off <= ((GvVector<T>*)this->_Getmycont())->_Mylast &&
                   _Myptr + _Off >= ((GvVector<T>*)this->_Getmycont())->_Myfirst))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -7220,7 +7222,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -7240,7 +7242,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -7422,7 +7424,7 @@ template <class T> struct GvVector : GvVectorVal<T>
         {
             if (!(_Pos < size()))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -7509,8 +7511,8 @@ struct GvNamedEntry
 }
 using namespace ucpyac15;
 // @fnv 0x00ac1580
-// src: GUESS 0x00ac1580 (confidence: low)
-GvNamedEntry* Object_ProcessAndReturnValue_00ac1580(GvNamedEntry* _First, GvNamedEntry* _Last, GvNamedEntry* _Dest)
+// src: GUESS 0x00ac1580 (confidence: medium)
+GvNamedEntry* MovePointPairRange(GvNamedEntry* _First, GvNamedEntry* _Last, GvNamedEntry* _Dest)
 {
     return GvMoveOpt(GvCheckedBase(_First), GvCheckedBase(_Last), _Dest, GvIterRandom(_First, _Dest), GvMoveCat(_Dest),
                      GvRangeCheckedTag());
@@ -7531,20 +7533,20 @@ inline void UninitFillN(char* first, unsigned int count, char* val, void*, Tag1,
 }
 
 // @fnv 0x00ac16e0
-// src: GUESS 0x00ac16e0 (confidence: low)
-void __cdecl Object_ProcessState_00ac16e0(char* first, unsigned int count, char* val, void* al)
+// src: GUESS 0x00ac16e0 (confidence: high)
+void __cdecl UninitializedFillCharsTagged(char* first, unsigned int count, char* val, void* al)
 {
     UninitFillN(first, count, val, al, PtrCat(first, first), Tag2());
 }
 
-namespace fnv_00ac1780 {
+namespace fnv_CopyNamedEntriesReturnEnd {
 void __cdecl operator delete(void* _Ptr) throw();
 namespace cpyac17 {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 extern "C" size_t __cdecl strlen(const char* _Str);
 extern "C" int __cdecl memcmp(const void* _Buf1, const void* _Buf2, size_t _Size);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -7552,12 +7554,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -7676,12 +7678,12 @@ struct BxString : public BxStringVal
     }
     BxString& assign(const BxString& _Right)
     {
-        return assign(_Right, 0, DAT_010173f0);
+        return assign(_Right, 0, npos_010173f0_2);
     }
     BxString(const BxString& _Right) : BxStringVal(_Right)
     {
         _Tidy();
-        assign(_Right, 0, DAT_010173f0);
+        assign(_Right, 0, npos_010173f0_2);
     }
     ~BxString()
     {
@@ -7697,7 +7699,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         do
         {
@@ -7865,7 +7867,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         return _Myptr()[_Off];
     }
@@ -7880,7 +7882,7 @@ struct BxString : public BxStringVal
         {
             _Count = _Num;
         }
-        if (DAT_010173f0 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
+        if (npos_010173f0_2 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
         {
             _Xlen();
         }
@@ -7897,7 +7899,7 @@ struct BxString : public BxStringVal
         {
             return append(*this, _Ptr - _Myptr(), _Count);
         }
-        if (DAT_010173f0 - _Mysize <= _Count)
+        if (npos_010173f0_2 - _Mysize <= _Count)
         {
             _Xlen();
         }
@@ -7991,7 +7993,7 @@ template <class T> inline T* GvHeapAllocate(unsigned int _Count, T*)
     {
         throw BxBadAlloc(0);
     }
-    return (T*)((GvHeap*)&DAT_011f6238)->Game_DoHeapAlloc(_Count * sizeof(T));
+    return (T*)((GvHeap*)&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(_Count * sizeof(T));
 }
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
@@ -8012,7 +8014,7 @@ template <class T> struct GvAlloc
     }
     void deallocate(pointer _Ptr, unsigned int)
     {
-        ((GvHeap*)&DAT_011f6238)->MemoryManager_Deallocate(_Ptr);
+        ((GvHeap*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(_Ptr);
     }
     void destroy(pointer _Ptr)
     {
@@ -8188,7 +8190,7 @@ template <class I, class O, class C> inline O GvCopyOpt(I _First, I _Last, O _De
     int _Off = _Last - _First;
     O _Result = _Dest + _Off;
     if (_Off > 0)
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     return _Result;
 }
 template <class I, class O> inline O GvUncheckedCopy(I _First, I _Last, O _Dest)
@@ -8223,7 +8225,7 @@ inline F GvUninitCopy(I _First, I _Last, F _Dest, A&, GvScalarTag, GvRangeChecke
     unsigned int _Count = (unsigned int)(_Last - _First);
     F _Result = _Dest + _Count;
     if (_Count > 0)
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     return _Result;
 }
 template <class I, class F, class A> inline F GvUncheckedUninitCopy(I _First, I _Last, F _Dest, A& _Al)
@@ -8314,7 +8316,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Pvector != 0 && ((GvVector<T>*)_Pvector)->_Myfirst <= _Ptr &&
                   _Ptr <= ((GvVector<T>*)_Pvector)->_Mylast))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -8328,7 +8330,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!this->_Has_container())
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -8338,7 +8340,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Myptr + _Off <= ((GvVector<T>*)this->_Getmycont())->_Mylast &&
                   _Myptr + _Off >= ((GvVector<T>*)this->_Getmycont())->_Myfirst))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -8352,7 +8354,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -8372,7 +8374,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -8554,7 +8556,7 @@ template <class T> struct GvVector : GvVectorVal<T>
         {
             if (!(_Pos < size()))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -8628,17 +8630,17 @@ struct GvNamedEntry
 }
 using namespace cpyac17;
 // @fnv 0x00ac1780
-// src: GUESS 0x00ac1780 (confidence: low)
-GvNamedEntry* Object_ProcessAndReturnValue_00ac1780(GvNamedEntry* _First, GvNamedEntry* _Last, GvNamedEntry* _Dest, GvRandomTag, GvNonscalarTag,
+// src: GUESS 0x00ac1780 (confidence: medium)
+GvNamedEntry* CopyNamedEntriesReturnEnd(GvNamedEntry* _First, GvNamedEntry* _Last, GvNamedEntry* _Dest, GvRandomTag, GvNonscalarTag,
                            GvRangeCheckedTag)
 {
     GvNamedEntry* _Result = _Dest + (_Last - _First);
     GvCopyOpt(_First, _Last, GvCheckedBase(_Dest), GvForwardTag(), GvNonscalarTag(), GvRangeCheckedTag());
     return _Result;
 }
-}  // namespace fnv_00ac1780
+}  // namespace fnv_CopyNamedEntriesReturnEnd
 
-extern int DAT_010173f0;
+extern int npos_010173f0_2;
 extern "C" int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 extern "C" int __cdecl memmove_s(void*, size_t, const void*, size_t);
 void* __cdecl operator new(unsigned int);
@@ -8945,14 +8947,14 @@ struct Elem
     {
         u = o.u;
         r = o.r;
-        s.assign(o.s, 0, DAT_010173f0);
+        s.assign(o.s, 0, npos_010173f0_2);
         return *this;
     }
 };
 
 // @fnv 0x00ac1810
-// src: GUESS 0x00ac1810 (confidence: low)
-Elem* __cdecl Runtime_UpdateState_00ac1810(Elem* _First, Elem* _Last, Elem* _Dest, staging_std::random_access_iterator_tag,
+// src: GUESS 0x00ac1810 (confidence: medium)
+Elem* __cdecl CopyNonScalarElementsReturnEnd(Elem* _First, Elem* _Last, Elem* _Dest, staging_std::random_access_iterator_tag,
                            staging_std::_Nonscalar_ptr_iterator_tag, staging_std::_Range_checked_iterator_tag)
 {
     Elem* _Result = _Dest + (_Last - _First);
@@ -8961,9 +8963,9 @@ Elem* __cdecl Runtime_UpdateState_00ac1810(Elem* _First, Elem* _Last, Elem* _Des
     return _Result;
 }
 
-extern int DAT_010173f0;
+extern int npos_010173f0_2;
 
-struct S00ac1980_Head
+struct CopyStringElementsReturnEnd_Head
 {
     int m_i00;
     int m_i04;
@@ -8972,10 +8974,10 @@ struct S00ac1980_Head
     int m_i10;
     int m_i14;
     int m_i18;
-    void AssignSubstring(S00ac1980_Head* src, int zero, int flag);
+    void AssignSubstring(CopyStringElementsReturnEnd_Head* src, int zero, int flag);
 };
 
-struct S00ac1980_Tail
+struct CopyStringElementsReturnEnd_Tail
 {
     int m_i00;
     int m_i04;
@@ -8983,46 +8985,46 @@ struct S00ac1980_Tail
     int m_i0c;
     int m_i10;
     int m_i14;
-    void AssignVectorElements(S00ac1980_Tail* src);
+    void AssignVectorElements(CopyStringElementsReturnEnd_Tail* src);
 };
 
-struct S00ac1980_Elem
+struct CopyStringElementsReturnEnd_Elem
 {
-    S00ac1980_Head m_pFirstNode;
+    CopyStringElementsReturnEnd_Head m_pFirstNode;
     int m_1c;
-    S00ac1980_Tail m_pTail;
+    CopyStringElementsReturnEnd_Tail m_pTail;
 };
 
-struct S00ac1980_Tag1
+struct CopyStringElementsReturnEnd_Tag1
 {
 };
-struct S00ac1980_Tag2
+struct CopyStringElementsReturnEnd_Tag2
 {
 };
 
-inline void S00ac1980_Copy(S00ac1980_Elem* first, S00ac1980_Elem* last, S00ac1980_Elem* dest, S00ac1980_Tag1,
-                           S00ac1980_Tag2)
+inline void CopyStringElementsReturnEnd_Copy(CopyStringElementsReturnEnd_Elem* first, CopyStringElementsReturnEnd_Elem* last, CopyStringElementsReturnEnd_Elem* dest, CopyStringElementsReturnEnd_Tag1,
+                           CopyStringElementsReturnEnd_Tag2)
 {
 
     unsigned int scratch[0x49];
     for (; first != last; ++dest, ++first)
     {
-        dest->m_pFirstNode.AssignSubstring(&first->m_pFirstNode, 0, DAT_010173f0);
+        dest->m_pFirstNode.AssignSubstring(&first->m_pFirstNode, 0, npos_010173f0_2);
         dest->m_1c = first->m_1c;
         dest->m_pTail.AssignVectorElements(&first->m_pTail);
     }
 }
 
 // @fnv 0x00ac1980
-// src: GUESS 0x00ac1980 (confidence: low)
-S00ac1980_Elem* Object_ProcessAndReturnValue_00ac1980(S00ac1980_Elem* first, S00ac1980_Elem* last, S00ac1980_Elem* dest)
+// src: GUESS 0x00ac1980 (confidence: medium)
+CopyStringElementsReturnEnd_Elem* CopyStringElementsReturnEnd(CopyStringElementsReturnEnd_Elem* first, CopyStringElementsReturnEnd_Elem* last, CopyStringElementsReturnEnd_Elem* dest)
 {
-    S00ac1980_Elem* result = dest + (last - first);
-    S00ac1980_Copy(first, last, dest, S00ac1980_Tag1(), S00ac1980_Tag2());
+    CopyStringElementsReturnEnd_Elem* result = dest + (last - first);
+    CopyStringElementsReturnEnd_Copy(first, last, dest, CopyStringElementsReturnEnd_Tag1(), CopyStringElementsReturnEnd_Tag2());
     return result;
 }
 
-namespace fnv_00ac1af0 {
+namespace fnv_UninitializedMoveVector3 {
 struct input_iterator_tagS
 {
 };
@@ -9402,15 +9404,15 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00ac1af0
-// src: GUESS 0x00ac1af0 (confidence: low)
-ElemMOVE* __cdecl Runtime_EvaluateValue_00ac1af0(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00ac1af0 (confidence: high)
+ElemMOVE* __cdecl UninitializedMoveVector3(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac1af0
+}  // namespace fnv_UninitializedMoveVector3
 
-namespace fnv_00ac1b70 {
+namespace fnv_UninitializedMoveElementRange {
 struct input_iterator_tagS
 {
 };
@@ -9790,15 +9792,15 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00ac1b70
-// src: GUESS 0x00ac1b70 (confidence: low)
-ElemMOVE* __cdecl Runtime_EvaluateValue_00ac1b70(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00ac1b70 (confidence: medium)
+ElemMOVE* __cdecl UninitializedMoveElementRange(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac1b70
+}  // namespace fnv_UninitializedMoveElementRange
 
-namespace fnv_00ac1bf0 {
+namespace fnv_CopyBlock16Backward {
 struct input_iterator_tagS
 {
 };
@@ -10290,16 +10292,16 @@ struct E1BF0
     int unk0C;
 };
 // @fnv 0x00ac1bf0
-// src: GUESS 0x00ac1bf0 (confidence: low)
-E1BF0* __cdecl Runtime_EvaluateValue_00ac1bf0(E1BF0* _First, E1BF0* _Last, E1BF0* _Dest, random_access_iterator_tagS _First_dest_cat,
+// src: GUESS 0x00ac1bf0 (confidence: medium)
+E1BF0* __cdecl CopyBlock16Backward(E1BF0* _First, E1BF0* _Last, E1BF0* _Dest, random_access_iterator_tagS _First_dest_cat,
                             _Undefined_move_tagS, _Range_checked_iterator_tagS)
 {
     return _Copy_backward_optS(_First, _Last, _Dest, _First_dest_cat, _Ptr_catS(_First, _Dest),
                                _Range_checked_iterator_tagS());
 }
-}  // namespace fnv_00ac1bf0
+}  // namespace fnv_CopyBlock16Backward
 
-namespace fnv_00ac1c90 {
+namespace fnv_UninitializedMoveInsertPoints {
 struct input_iterator_tagS
 {
 };
@@ -10679,15 +10681,15 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00ac1c90
-// src: GUESS 0x00ac1c90 (confidence: low)
-ElemMOVE* __cdecl Runtime_EvaluateValue_00ac1c90(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00ac1c90 (confidence: high)
+ElemMOVE* __cdecl UninitializedMoveInsertPoints(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac1c90
+}  // namespace fnv_UninitializedMoveInsertPoints
 
-namespace fnv_00ac1d10 {
+namespace fnv_CopyInsertPointsBackward {
 struct input_iterator_tagS
 {
 };
@@ -11171,16 +11173,16 @@ struct E1D10
     int unk04;
 };
 // @fnv 0x00ac1d10
-// src: GUESS 0x00ac1d10 (confidence: low)
-E1D10* __cdecl Runtime_EvaluateValue_00ac1d10(E1D10* _First, E1D10* _Last, E1D10* _Dest, random_access_iterator_tagS _First_dest_cat,
+// src: GUESS 0x00ac1d10 (confidence: medium)
+E1D10* __cdecl CopyInsertPointsBackward(E1D10* _First, E1D10* _Last, E1D10* _Dest, random_access_iterator_tagS _First_dest_cat,
                             _Undefined_move_tagS, _Range_checked_iterator_tagS)
 {
     return _Copy_backward_optS(_First, _Last, _Dest, _First_dest_cat, _Ptr_catS(_First, _Dest),
                                _Range_checked_iterator_tagS());
 }
-}  // namespace fnv_00ac1d10
+}  // namespace fnv_CopyInsertPointsBackward
 
-namespace fnv_00ac1da0 {
+namespace fnv_UninitializedMovePointPairs {
 struct input_iterator_tagS
 {
 };
@@ -11560,15 +11562,15 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00ac1da0
-// src: GUESS 0x00ac1da0 (confidence: low)
-ElemMOVE* __cdecl Object_ProcessAndReturnValue_00ac1da0(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00ac1da0 (confidence: high)
+ElemMOVE* __cdecl UninitializedMovePointPairs(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac1da0
+}  // namespace fnv_UninitializedMovePointPairs
 
-namespace fnv_00ac1e20 {
+namespace fnv_UninitializedMoveInsertItems {
 struct input_iterator_tagS
 {
 };
@@ -11948,13 +11950,13 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00ac1e20
-// src: GUESS 0x00ac1e20 (confidence: low)
-ElemMOVE* __cdecl Object_ProcessAndReturnValue_00ac1e20(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00ac1e20 (confidence: high)
+ElemMOVE* __cdecl UninitializedMoveInsertItems(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac1e20
+}  // namespace fnv_UninitializedMoveInsertItems
 
 struct TagB
 {
@@ -11962,7 +11964,7 @@ struct TagB
 };
 
 // src: GUESS 0x00ac30c0 (confidence: low)
-inline void __cdecl Object_ProcessAndReturnValue_00ac30c0(int a, int b, int c, TagB d, TagB e, TagB f)
+inline void __cdecl CopyBackwardItems(int a, int b, int c, TagB d, TagB e, TagB f)
 {
     int w00, w01, w02, w03, w04, w05, w06, w07, w08, w09, w10, w11, w12, w13;
     int w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25;
@@ -12021,16 +12023,16 @@ inline void __cdecl Object_ProcessAndReturnValue_00ac30c0(int a, int b, int c, T
 }
 
 // @fnv 0x00ac1ea0
-// src: GUESS 0x00ac1ea0 (confidence: low)
-void __cdecl Object_UpdateFields_00ac1ea0(int a, int b, int c, TagB d)
+// src: GUESS 0x00ac1ea0 (confidence: medium)
+void __cdecl UninitializedMoveItemsTagged(int a, int b, int c, TagB d)
 {
     TagB cat4 = {};
     TagB t;
     TagB zt = t;
-    Object_ProcessAndReturnValue_00ac30c0(a, b, c, d, zt, cat4);
+    CopyBackwardItems(a, b, c, d, zt, cat4);
 }
 
-namespace fnv_00ac1ee0 {
+namespace fnv_UninitializedMoveRangeAlternate {
 struct input_iterator_tagS
 {
 };
@@ -12411,14 +12413,14 @@ struct ElemMOVE
 };
 // @fnv 0x00ac1ee0
 // src: GUESS 0x00ac1ee0 (confidence: low)
-ElemMOVE* __cdecl Object_ProcessAndReturnValue_00ac1ee0(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+ElemMOVE* __cdecl UninitializedMoveRangeAlternate(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac1ee0
+}  // namespace fnv_UninitializedMoveRangeAlternate
 
-namespace fnv_00ac1fa0 {
+namespace fnv_UninitializedMoveRangeSecondAlternate {
 struct input_iterator_tagS
 {
 };
@@ -12799,12 +12801,12 @@ struct ElemMOVE
 };
 // @fnv 0x00ac1fa0
 // src: GUESS 0x00ac1fa0 (confidence: low)
-ElemMOVE* __cdecl Object_ProcessAndReturnValue_00ac1fa0(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+ElemMOVE* __cdecl UninitializedMoveRangeSecondAlternate(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac1fa0
+}  // namespace fnv_UninitializedMoveRangeSecondAlternate
 
 struct Elem12
 {
@@ -12822,8 +12824,8 @@ inline void destroy_elem(Elem12* ptr)
     ptr->~Elem12();
 }
 // @fnv 0x00ac20d0
-// src: GUESS 0x00ac20d0 (confidence: low)
-void __cdecl Runtime_ProcessEntries_00ac20d0(Elem12* first, unsigned int count, const Elem12& val)
+// src: GUESS 0x00ac20d0 (confidence: high)
+void __cdecl UninitializedFillElements12(Elem12* first, unsigned int count, const Elem12& val)
 {
     Elem12* next = first;
     try
@@ -12859,8 +12861,8 @@ template <class T> inline void DestroyAt(T* ptr)
     ptr->~T();
 }
 // @fnv 0x00ac2290
-// src: GUESS 0x00ac2290 (confidence: low)
-void __cdecl Runtime_ProcessEntries_00ac2290(FloatPair2290* first, unsigned int count, const FloatPair2290& val)
+// src: GUESS 0x00ac2290 (confidence: high)
+void __cdecl UninitializedFillFloatPairs(FloatPair2290* first, unsigned int count, const FloatPair2290& val)
 {
     FloatPair2290* next = first;
     try
@@ -12876,7 +12878,7 @@ void __cdecl Runtime_ProcessEntries_00ac2290(FloatPair2290* first, unsigned int 
     }
 }
 
-namespace fnv_00ac2440 {
+namespace fnv_UninitializedFillElements {
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 namespace staging_std {
@@ -13148,8 +13150,8 @@ template <class T> inline void construct_at(T* ptr, const T& val)
     ::new (p) T(val);
 }
 // @fnv 0x00ac2440
-// src: GUESS 0x00ac2440 (confidence: low)
-void __cdecl Object_ProcessEntries_00ac2440(Elem* first, unsigned count, const Elem& val)
+// src: GUESS 0x00ac2440 (confidence: high)
+void __cdecl UninitializedFillElements(Elem* first, unsigned count, const Elem& val)
 {
     Elem* next = first;
     try
@@ -13164,12 +13166,12 @@ void __cdecl Object_ProcessEntries_00ac2440(Elem* first, unsigned count, const E
         throw;
     }
 }
-}  // namespace fnv_00ac2440
+}  // namespace fnv_UninitializedFillElements
 
 namespace asgnac2 {
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -13177,12 +13179,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -13499,8 +13501,8 @@ struct AsHeap
     void* Game_DoHeapAlloc(unsigned int _Size);
     void MemoryManager_Deallocate(void* apMem);
 };
-void FUN_00ec7c56();
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+void InvalidParameterNoInfoS_00ec7c56();
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct AsNonscalarTag
 {
 };
@@ -13567,7 +13569,7 @@ template <class I, class O, class C> inline O AsCopyOpt(I _First, I _Last, O _De
     O _Result = _Dest + _Off;
     if (_Off > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     }
     return _Result;
 }
@@ -13582,7 +13584,7 @@ template <class T1, class T2> inline T2 AsUninitCopy(T1 _First, T1 _Last, T2 _De
     T2 _Result = _Dest + _Count;
     if (_Count > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     }
     return _Result;
 }
@@ -13607,7 +13609,7 @@ template <class T> inline T* AsHeapAllocate(unsigned int _Count, T*)
     {
         throw BxBadAlloc(0);
     }
-    return (T*)((AsHeap*)&DAT_011f6238)->Game_DoHeapAlloc(_Count * sizeof(T));
+    return (T*)((AsHeap*)&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(_Count * sizeof(T));
 }
 template <class T> struct AsAlloc
 {
@@ -13618,7 +13620,7 @@ template <class T> struct AsAlloc
     {}
     void deallocate(pointer _Ptr, unsigned int)
     {
-        ((AsHeap*)&DAT_011f6238)->MemoryManager_Deallocate(_Ptr);
+        ((AsHeap*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(_Ptr);
     }
     pointer allocate(unsigned int _Count)
     {
@@ -13759,7 +13761,7 @@ struct AsVector : AsContainer
 inline AsConstIterator::AsConstIterator(AsElem* _Ptr, const AsContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((AsVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((AsVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
@@ -13805,7 +13807,7 @@ AsVector& AsVector::AssignVectorElements(const AsVector& _Right)
     return *this;
 }
 
-namespace fnv_00ac2f70 {
+namespace fnv_ClearAllElements {
 struct input_iterator_tagS
 {
 };
@@ -14143,7 +14145,7 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
     pointer _Mylast;
     pointer _Myend;
 };
-class FUN_00ac2f70_Vector : public vectorS<int>
+class ClearAllElements_Vector : public vectorS<int>
 {
   public:
     void ClearAllElements();
@@ -14151,13 +14153,13 @@ class FUN_00ac2f70_Vector : public vectorS<int>
 
 // @fnv 0x00ac2f70
 // src: GUESS 0x00ac2f70 (confidence: high)
-void FUN_00ac2f70_Vector::ClearAllElements()
+void ClearAllElements_Vector::ClearAllElements()
 {
     erase(begin(), end());
 }
-}  // namespace fnv_00ac2f70
+}  // namespace fnv_ClearAllElements
 
-extern int DAT_010173f0;
+extern int npos_010173f0_2;
 
 struct Str3170
 {
@@ -14409,7 +14411,7 @@ struct Elem3170
     RecordSequenceStorage items;
     Elem3170& operator=(const Elem3170& rhs)
     {
-        name.assign(rhs.name, 0, DAT_010173f0);
+        name.assign(rhs.name, 0, npos_010173f0_2);
         items = rhs.items;
         return *this;
     }
@@ -14452,8 +14454,8 @@ inline _It loop3(_It _First, _It _Last, _It _Dest, forward_iterator_tag, _Nonsca
 }
 
 // @fnv 0x00ac3170
-// src: GUESS 0x00ac3170 (confidence: low)
-Elem3170* __cdecl Runtime_UpdateState_00ac3170(Elem3170* _First, Elem3170* _Last, Elem3170* _Dest)
+// src: GUESS 0x00ac3170 (confidence: medium)
+Elem3170* __cdecl CopyBackwardEntries(Elem3170* _First, Elem3170* _Last, Elem3170* _Dest)
 {
     Elem3170* _Result = _Dest - (_Last - _First);
     loop3(_First, _Last, _Checked_base(_Dest), forward_iterator_tag(), _Nonscalar_ptr_iterator_tag(),
@@ -14461,7 +14463,7 @@ Elem3170* __cdecl Runtime_UpdateState_00ac3170(Elem3170* _First, Elem3170* _Last
     return _Result;
 }
 
-namespace fnv_00ac35d0 {
+namespace fnv_UninitializedCopyInts_00ac35d0 {
 struct input_iterator_tagS
 {
 };
@@ -14890,15 +14892,15 @@ inline _FwdIt unchecked_uninitialized_copyS(_InIt _First, _InIt _Last, _FwdIt _D
                           _Range_checked_iterator_tagS()));
 }
 // @fnv 0x00ac35d0
-// src: GUESS 0x00ac35d0 (confidence: low)
-int* __cdecl Runtime_EvaluateValue_00ac35d0(int* _First, int* _Last, int* _Dest)
+// src: GUESS 0x00ac35d0 (confidence: high)
+int* __cdecl UninitializedCopyInts(int* _First, int* _Last, int* _Dest)
 {
     return (_Uninit_copyS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Ptr_catS(_First, _Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac35d0
+}  // namespace fnv_UninitializedCopyInts_00ac35d0
 
-namespace fnv_00ac3730 {
+namespace fnv_UninitializedCopyInsertItems {
 struct input_iterator_tagS
 {
 };
@@ -15246,15 +15248,15 @@ _FwdIt _Uninit_copyS(_InIt _First, _InIt _Last, _FwdIt _Dest, _Alloc& _Al, _Nons
                      _Range_checked_iterator_tagS);
 
 // @fnv 0x00ac3730
-// src: GUESS 0x00ac3730 (confidence: low)
-Elem3730* __cdecl Runtime_EvaluateValue_00ac3730(Elem3730* _First, Elem3730* _Last, Elem3730* _Dest, allocatorS<Elem3730>& _Al)
+// src: GUESS 0x00ac3730 (confidence: medium)
+Elem3730* __cdecl UninitializedCopyInsertItems(Elem3730* _First, Elem3730* _Last, Elem3730* _Dest, allocatorS<Elem3730>& _Al)
 {
     return (_Uninit_copyS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Ptr_catS(_First, _Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac3730
+}  // namespace fnv_UninitializedCopyInsertItems
 
-namespace fnv_00ac3780 {
+namespace fnv_UninitializedCopyItemRange {
 struct input_iterator_tagS
 {
 };
@@ -15602,15 +15604,15 @@ _FwdIt _Uninit_copyS(_InIt _First, _InIt _Last, _FwdIt _Dest, _Alloc& _Al, _Nons
                      _Range_checked_iterator_tagS);
 
 // @fnv 0x00ac3780
-// src: GUESS 0x00ac3780 (confidence: low)
-Elem3730* __cdecl Object_ProcessAndReturnValue_00ac3780(Elem3730* _First, Elem3730* _Last, Elem3730* _Dest, allocatorS<Elem3730>& _Al)
+// src: GUESS 0x00ac3780 (confidence: medium)
+Elem3730* __cdecl UninitializedCopyItemRange(Elem3730* _First, Elem3730* _Last, Elem3730* _Dest, allocatorS<Elem3730>& _Al)
 {
     return (_Uninit_copyS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Ptr_catS(_First, _Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac3780
+}  // namespace fnv_UninitializedCopyItemRange
 
-namespace fnv_00ac37d0 {
+namespace fnv_UninitializedCopyRecords {
 struct input_iterator_tagS
 {
 };
@@ -15958,13 +15960,13 @@ _FwdIt _Uninit_copyS(_InIt _First, _InIt _Last, _FwdIt _Dest, _Alloc& _Al, _Nons
                      _Range_checked_iterator_tagS);
 
 // @fnv 0x00ac37d0
-// src: GUESS 0x00ac37d0 (confidence: low)
-Elem37d0* __cdecl Runtime_EvaluateValue_00ac37d0(Elem37d0* _First, Elem37d0* _Last, Elem37d0* _Dest, allocatorS<Elem37d0>& _Al)
+// src: GUESS 0x00ac37d0 (confidence: medium)
+Elem37d0* __cdecl UninitializedCopyRecords(Elem37d0* _First, Elem37d0* _Last, Elem37d0* _Dest, allocatorS<Elem37d0>& _Al)
 {
     return (_Uninit_copyS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Ptr_catS(_First, _Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac37d0
+}  // namespace fnv_UninitializedCopyRecords
 
 struct PtC
 {
@@ -15986,7 +15988,7 @@ template <class T> inline void Destroy(T* ptr)
 }
 // @fnv 0x00ac3900
 // src: GUESS 0x00ac3900 (confidence: medium)
-PtC* __cdecl Object_DestroyElementRange_00ac3900(PtC* first, PtC* last, PtC* dest)
+PtC* __cdecl CopyConstructPoints(PtC* first, PtC* last, PtC* dest)
 {
     PtC* next = dest;
     try
@@ -16027,34 +16029,34 @@ struct Elem38
         g_memoryManager.Deallocate(p);
     }
 };
-inline void S00ac3ce0_Pad()
+inline void CopyConstructItemsViaAllocator_Pad()
 {
     int scratch[25];
 }
-template <class T1, class T2> inline void S00ac3ce0_Construct(T1* p, const T2& v)
+template <class T1, class T2> inline void CopyConstructItemsViaAllocator_Construct(T1* p, const T2& v)
 {
     void* vp = p;
     ::new (vp) T1(v);
-    S00ac3ce0_Pad();
+    CopyConstructItemsViaAllocator_Pad();
 }
-template <class T> inline void S00ac3ce0_Destroy(T* p)
+template <class T> inline void CopyConstructItemsViaAllocator_Destroy(T* p)
 {
     p->~T();
 }
-template <class T> struct S00ac3ce0_Alloc
+template <class T> struct CopyConstructItemsViaAllocator_Alloc
 {
     void construct(T* p, const T& v)
     {
-        S00ac3ce0_Construct(p, v);
+        CopyConstructItemsViaAllocator_Construct(p, v);
     }
     void destroy(T* p)
     {
-        S00ac3ce0_Destroy(p);
+        CopyConstructItemsViaAllocator_Destroy(p);
     }
 };
 // @fnv 0x00ac3ce0
-// src: GUESS 0x00ac3ce0 (confidence: medium)
-Elem38* Object_DestroyElementRange_00ac3ce0(Elem38* first, Elem38* last, Elem38* dest, S00ac3ce0_Alloc<Elem38>& al)
+// src: GUESS 0x00ac3ce0 (confidence: high)
+Elem38* CopyConstructItemsViaAllocator(Elem38* first, Elem38* last, Elem38* dest, CopyConstructItemsViaAllocator_Alloc<Elem38>& al)
 {
     Elem38* next = dest;
     try
@@ -16071,14 +16073,14 @@ Elem38* Object_DestroyElementRange_00ac3ce0(Elem38* first, Elem38* last, Elem38*
     return dest;
 }
 
-namespace fnv_00ac4f00 {
+namespace fnv_openForAppend {
 void __cdecl operator delete(void* _Ptr) throw();
 namespace bfopen {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 extern "C" size_t __cdecl strlen(const char* _Str);
 extern "C" int __cdecl memcmp(const void* _Buf1, const void* _Buf2, size_t _Size);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -16086,12 +16088,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -16210,12 +16212,12 @@ struct BxString : public BxStringVal
     }
     BxString& assign(const BxString& _Right)
     {
-        return assign(_Right, 0, DAT_010173f0);
+        return assign(_Right, 0, npos_010173f0_2);
     }
     BxString(const BxString& _Right) : BxStringVal(_Right)
     {
         _Tidy();
-        assign(_Right, 0, DAT_010173f0);
+        assign(_Right, 0, npos_010173f0_2);
     }
     ~BxString()
     {
@@ -16231,7 +16233,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         do
         {
@@ -16399,7 +16401,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         return _Myptr()[_Off];
     }
@@ -16414,7 +16416,7 @@ struct BxString : public BxStringVal
         {
             _Count = _Num;
         }
-        if (DAT_010173f0 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
+        if (npos_010173f0_2 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
         {
             _Xlen();
         }
@@ -16431,7 +16433,7 @@ struct BxString : public BxStringVal
         {
             return append(*this, _Ptr - _Myptr(), _Count);
         }
-        if (DAT_010173f0 - _Mysize <= _Count)
+        if (npos_010173f0_2 - _Mysize <= _Count)
         {
             _Xlen();
         }
@@ -16525,7 +16527,7 @@ template <class T> inline T* GvHeapAllocate(unsigned int _Count, T*)
     {
         throw BxBadAlloc(0);
     }
-    return (T*)((GvHeap*)&DAT_011f6238)->Game_DoHeapAlloc(_Count * sizeof(T));
+    return (T*)((GvHeap*)&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(_Count * sizeof(T));
 }
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
@@ -16546,7 +16548,7 @@ template <class T> struct GvAlloc
     }
     void deallocate(pointer _Ptr, unsigned int)
     {
-        ((GvHeap*)&DAT_011f6238)->MemoryManager_Deallocate(_Ptr);
+        ((GvHeap*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(_Ptr);
     }
     void destroy(pointer _Ptr)
     {
@@ -16722,7 +16724,7 @@ template <class I, class O, class C> inline O GvCopyOpt(I _First, I _Last, O _De
     int _Off = _Last - _First;
     O _Result = _Dest + _Off;
     if (_Off > 0)
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     return _Result;
 }
 template <class I, class O> inline O GvUncheckedCopy(I _First, I _Last, O _Dest)
@@ -16757,7 +16759,7 @@ inline F GvUninitCopy(I _First, I _Last, F _Dest, A&, GvScalarTag, GvRangeChecke
     unsigned int _Count = (unsigned int)(_Last - _First);
     F _Result = _Dest + _Count;
     if (_Count > 0)
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     return _Result;
 }
 template <class I, class F, class A> inline F GvUncheckedUninitCopy(I _First, I _Last, F _Dest, A& _Al)
@@ -16848,7 +16850,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Pvector != 0 && ((GvVector<T>*)_Pvector)->_Myfirst <= _Ptr &&
                   _Ptr <= ((GvVector<T>*)_Pvector)->_Mylast))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -16862,7 +16864,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!this->_Has_container())
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -16872,7 +16874,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Myptr + _Off <= ((GvVector<T>*)this->_Getmycont())->_Mylast &&
                   _Myptr + _Off >= ((GvVector<T>*)this->_Getmycont())->_Myfirst))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -16886,7 +16888,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -16906,7 +16908,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -17088,7 +17090,7 @@ template <class T> struct GvVector : GvVectorVal<T>
         {
             if (!(_Pos < size()))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -17167,14 +17169,14 @@ struct GvBinaryFile
     virtual void v00();
     void FutBinaryFileC_close();
     bool FutBinaryFileC_readHeader(char* data, unsigned int count, bool num);
-    bool ProcessAndReturnValue_00ac4f00(const BxString& path);
+    bool openForAppend(const BxString& path);
 };
 // @fnv 0x00ac4f00
-// src: GUESS 0x00ac4f00 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00ac4f00
 // pdb: FutBinaryFileC::openForAppend | binaryFile.obj | debug, object-file gap fill, medium
 // pdb params: fname
 // pdb locals: buff
-bool GvBinaryFile::ProcessAndReturnValue_00ac4f00(const BxString& path)
+bool GvBinaryFile::openForAppend(const BxString& path)
 {
     FutBinaryFileC_close();
     pFile = fopen(path.c_str(), "a+b");
@@ -17198,9 +17200,9 @@ bool GvBinaryFile::ProcessAndReturnValue_00ac4f00(const BxString& path)
     kPath = path;
     return true;
 }
-}  // namespace fnv_00ac4f00
+}  // namespace fnv_openForAppend
 
-namespace fnv_00ac61c0 {
+namespace fnv_UninitializedCopyByteRange {
 struct input_iterator_tagS
 {
 };
@@ -17710,38 +17712,38 @@ inline _BidIt2 _Move_backward_optS(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest,
                                _Range_checked_iterator_tagS());
 }
 // @fnv 0x00ac61c0
-// src: GUESS 0x00ac61c0 (confidence: low)
+// src: GUESS 0x00ac61c0 (confidence: high)
 // pdb: std::vector<char,std::allocator<char> >::_Ucopy<std::_Vector_const_iterator<std::_Vector_val<char,std::allocator<char> > > > | binaryFile.obj | debug, object-file run extension, low
 // pdb params: _First, _Last, _Ptr
-unsigned char* __cdecl Object_ProcessAndReturnValue_00ac61c0(_Vector_const_iteratorS<unsigned char> _First,
+unsigned char* __cdecl UninitializedCopyByteRange(_Vector_const_iteratorS<unsigned char> _First,
                                     _Vector_const_iteratorS<unsigned char> _Last, unsigned char* _Dest)
 {
     return (_Uninit_copyS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Ptr_catS(_First, _Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac61c0
+}  // namespace fnv_UninitializedCopyByteRange
 
 struct Str
 {
     char buf[28];
-    void __thiscall fopen_0044a730(int a, int b);
+    void __thiscall _Tidy_0044a730(int a, int b);
     Str(int a, int b);
     __forceinline ~Str()
     {
-        fopen_0044a730(1, 0);
+        _Tidy_0044a730(1, 0);
     }
 };
-void __cdecl Object_ProcessAndReturnValue_00ac6540(Str* obj);
+void __cdecl CalculateExportCount(Str* obj);
 void __cdecl ReportFr2Error(const char* fname, int line, const char* msg);
 struct Q
 {
-    static void __cdecl UpdateState_00ac6850();
+    static void __cdecl futPrintLastError();
 };
 // @fnv 0x00ac6850
-// src: GUESS 0x00ac6850 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00ac6850
 // pdb: futPrintLastError | lastError.obj | debug, unique string literal, high
 // pdb locals: txt
-void __cdecl Q::UpdateState_00ac6850()
+void __cdecl Q::futPrintLastError()
 {
     {
         char c;
@@ -17761,16 +17763,16 @@ void __cdecl Q::UpdateState_00ac6850()
         int u10;
     }
     Str s(0, 0);
-    Object_ProcessAndReturnValue_00ac6540(&s);
+    CalculateExportCount(&s);
     ReportFr2Error("FUT System", 0, "Error");
 }
 
-namespace fnv_00ac71f0 {
+namespace fnv_RemoveInvalidFileNameChars {
 namespace sanac7 {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -17778,12 +17780,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -17898,12 +17900,12 @@ struct BxString : public BxStringVal
     }
     BxString& assign(const BxString& _Right)
     {
-        return assign(_Right, 0, DAT_010173f0);
+        return assign(_Right, 0, npos_010173f0_2);
     }
     BxString(const BxString& _Right) : BxStringVal(_Right)
     {
         _Tidy();
-        assign(_Right, 0, DAT_010173f0);
+        assign(_Right, 0, npos_010173f0_2);
     }
     ~BxString()
     {
@@ -17919,7 +17921,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         do
         {
@@ -18087,7 +18089,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         return _Myptr()[_Off];
     }
@@ -18102,7 +18104,7 @@ struct BxString : public BxStringVal
         {
             _Count = _Num;
         }
-        if (DAT_010173f0 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
+        if (npos_010173f0_2 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
         {
             _Xlen();
         }
@@ -18119,7 +18121,7 @@ struct BxString : public BxStringVal
         {
             return append(*this, _Ptr - _Myptr(), _Count);
         }
-        if (DAT_010173f0 - _Mysize <= _Count)
+        if (npos_010173f0_2 - _Mysize <= _Count)
         {
             _Xlen();
         }
@@ -18177,8 +18179,8 @@ struct BxLengthError : public BxLogicError
 using namespace sanac7;
 
 // @fnv 0x00ac71f0
-// src: GUESS 0x00ac71f0 (confidence: low)
-BxString Runtime_ProcessEntries_00ac71f0(const BxString& name)
+// src: GUESS 0x00ac71f0 (confidence: high)
+BxString RemoveInvalidFileNameChars(const BxString& name)
 {
     BxString kResult("");
     char acChar[2];
@@ -18196,11 +18198,11 @@ BxString Runtime_ProcessEntries_00ac71f0(const BxString& name)
     }
     return kResult;
 }
-}  // namespace fnv_00ac71f0
+}  // namespace fnv_RemoveInvalidFileNameChars
 
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
-void __cdecl FUN_00ec30e8();
-extern "C" int __cdecl FUN_00ec4835(const void*, const void*, unsigned int);
+void __cdecl StrXran_00ec30e8();
+extern "C" int __cdecl _memcmp_00ec4835(const void*, const void*, unsigned int);
 struct FnvAllocator
 {
     __forceinline FnvAllocator() throw()
@@ -18223,9 +18225,9 @@ struct FnvString : FnvStringBase
     char m_smallString[16];
     unsigned int m_fRestLength;
     unsigned int m_pRayCursor;
-    void fopen_0044a730(bool release, unsigned int numLines);
-    void FUN_0044a4c0(const char* text);
-    void InitializeFields_0044a500(const FnvString* other);
+    void _Tidy_0044a730(bool release, unsigned int numLines);
+    void CIdvFilename(const char* text);
+    void ConstructStringException(const FnvString* other);
     __forceinline unsigned int size() const
     {
         return m_fRestLength;
@@ -18236,40 +18238,40 @@ struct FnvString : FnvStringBase
         return result;
     }
 // src: GUESS 0x00ac9da0 (confidence: low)
-    inline int UpdateFields_00ac9da0(const FnvString* other) const
+    inline int compare_00ac9da0(const FnvString* other) const
     {
         unsigned int otherLength = other->size();
         const char* otherData = other->data();
-        return const_cast<FnvString*>(this)->ProcessAndReturnValue_00ac6100(0, m_fRestLength, otherData, otherLength);
+        return const_cast<FnvString*>(this)->compare_00ac6100(0, m_fRestLength, otherData, otherLength);
     }
 // src: GUESS 0x00ac6100 (confidence: low)
-    inline int ProcessAndReturnValue_00ac6100(unsigned int pos, unsigned int length, const char* text, unsigned int numLines)
+    inline int compare_00ac6100(unsigned int pos, unsigned int length, const char* text, unsigned int numLines)
     {
         if (m_fRestLength < pos)
-            FUN_00ec30e8();
+            StrXran_00ec30e8();
         if (m_fRestLength - pos < length)
             length = m_fRestLength - pos;
         unsigned int common = length < numLines ? length : numLines;
         const char* data = m_pRayCursor < 16 ? m_smallString : *reinterpret_cast<char* const*>(m_smallString);
-        int result = FUN_00ec4835(data + pos, text, common);
+        int result = _memcmp_00ec4835(data + pos, text, common);
         return result != 0 ? result : length < numLines ? -1 : length == numLines ? 0 : 1;
     }
     __forceinline FnvString() : FnvStringBase(FnvAllocator())
     {
-        fopen_0044a730(false, 0);
+        _Tidy_0044a730(false, 0);
     }
-    FnvString* FUN_0044a7f0(const char* text, unsigned int count);
+    FnvString* assign_0044a7f0(const char* text, unsigned int count);
     inline FnvString* AssignCString(const char* text)
     {
-        return FUN_0044a7f0(text, length(text));
+        return assign_0044a7f0(text, length(text));
     }
     FnvString* EraseRange(unsigned int pos, unsigned int count);
-    bool FUN_0044aa30(unsigned int size);
-    void FUN_0044ab60(unsigned int size);
+    bool TryAllocateElementStorage(unsigned int size);
+    void ReserveElementStorage(unsigned int size);
     __forceinline FnvString* AssignSubstring(const FnvString* other, unsigned int offset, unsigned int count)
     {
         if (other->size() < offset)
-            FUN_00ec30e8();
+            StrXran_00ec30e8();
         unsigned int num = other->size() - offset;
         if (count < num)
             num = count;
@@ -18278,34 +18280,34 @@ struct FnvString : FnvStringBase
             EraseRange(offset + num, 0xffffffff);
             EraseRange(0, offset);
         }
-        else if (FUN_0044aa30(num))
+        else if (TryAllocateElementStorage(num))
         {
             memcpy(const_cast<char*>(data()), other->data() + offset, num);
-            FUN_0044ab60(num);
+            ReserveElementStorage(num);
         }
         return this;
     }
     inline FnvString(const char* text) : FnvStringBase(FnvAllocator())
     {
-        fopen_0044a730(false, 0);
+        _Tidy_0044a730(false, 0);
         AssignCString(text);
     }
     __declspec(noinline) FnvString(const FnvString& other);
     __forceinline ~FnvString()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
     __forceinline bool equal(const FnvString& other) const
     {
-        return const_cast<FnvString*>(this)->UpdateFields_00ac9da0(&other) == 0;
+        return const_cast<FnvString*>(this)->compare_00ac9da0(&other) == 0;
     }
     __forceinline static unsigned int length(const char* text)
     {
-        return FUN_00ec6130(const_cast<char*>(text));
+        return _strlen_00ec6130(const_cast<char*>(text));
     }
     __forceinline int compare(const char* text)
     {
-        return ProcessAndReturnValue_00ac6100(0, m_fRestLength, text, length(text));
+        return compare_00ac6100(0, m_fRestLength, text, length(text));
     }
     __forceinline bool equal(const char* text)
     {
@@ -18326,7 +18328,7 @@ struct FnvIos
     void* m_ppVirtualMethodTable;
     unsigned int m_reserved;
     unsigned int m_uiContentCount;
-    char ProcessAndReturnValue_00ad30c0(char value);
+    char WidenCharacter(char value);
     __forceinline unsigned int rdstate() const
     {
         return m_uiContentCount;
@@ -18343,12 +18345,12 @@ struct FnvIos
 struct FnvInput
 {
     FnvInputVtable* m_ppVirtualMethodTable;
-    int ProcessAndReturnValue_00aca7a0();
-    int ProcessAndReturnValue_00aca560();
+    int ReadNextCharacter();
+    int ReadCharacter();
 };
-extern char DAT_01011584;
-extern "C" void __cdecl Object_ProcessEntries_00ad43a0(FnvInput*, FnvString*);
-extern "C" void __cdecl Runtime_ProcessEntries_00ad5770(FnvInput*, FnvString*, char);
+extern char g_emptyTopicInfoPrompt_01011584;
+extern "C" void __cdecl ExtractWordFromStream(FnvInput*, FnvString*);
+extern "C" void __cdecl ReadLineFromStream(FnvInput*, FnvString*, char);
 template <class A, class B> struct FnvPair
 {
     A first;
@@ -18371,7 +18373,7 @@ struct FnvMapIterator
 };
 struct FnvMap
 {
-    FnvMapIterator ProcessEntries_00acaf50(const FnvMapPair& value);
+    FnvMapIterator InsertTreeValue(const FnvMapPair& value);
 };
 
 __forceinline void PadAfter92()
@@ -18383,7 +18385,7 @@ __forceinline void PadTail36()
     int pad36[9];
 }
 // @fnv 0x00ac7aa0
-// src: XBOX_PDB 0x00ac7aa0
+// src: XBOX_DEBUG_PDB 0x00ac7aa0
 // pdb: FutPairParser | algs.obj | debug, call graph, high
 // pdb params: istr, m, commentID, numLines
 // pdb locals: lineCount, s1, s2, ch
@@ -18394,7 +18396,7 @@ bool __cdecl FutPairParser(FnvInput* istr, FnvMap* m, FnvString* commentID, int 
     while (!((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->eof() &&
            !((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->fail() && (limit == 0 || numLines < limit))
     {
-        Object_ProcessEntries_00ad43a0(istr, &line);
+        ExtractWordFromStream(istr, &line);
         if (((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->eof() ||
             ((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->fail())
             break;
@@ -18402,24 +18404,24 @@ bool __cdecl FutPairParser(FnvInput* istr, FnvMap* m, FnvString* commentID, int 
         while (!((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->eof() &&
                !((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->fail())
         {
-            ch = (char)istr->ProcessAndReturnValue_00aca7a0();
+            ch = (char)istr->ReadNextCharacter();
             if (ch == '\n' || ((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->eof() ||
                 ((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->fail())
                 break;
             else if (ch == ' ' || ch == '\t')
-                ch = (char)istr->ProcessAndReturnValue_00aca560();
+                ch = (char)istr->ReadCharacter();
             else
                 break;
         }
-        FnvString text(&DAT_01011584);
+        FnvString text(&g_emptyTopicInfoPrompt_01011584);
         if (!((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->eof() &&
             !((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->fail())
         {
-            Runtime_ProcessEntries_00ad5770(istr, &text, ((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->ProcessAndReturnValue_00ad30c0('\n'));
+            ReadLineFromStream(istr, &text, ((FnvIos*)((char*)istr + istr->m_ppVirtualMethodTable->m_iosOffset))->WidenCharacter('\n'));
         }
-        if (line.equal(*commentID) && commentID->notEqual(&DAT_01011584))
+        if (line.equal(*commentID) && commentID->notEqual(&g_emptyTopicInfoPrompt_01011584))
             continue;
-        m->ProcessEntries_00acaf50(FnvPair<FnvString, FnvString>(line, text));
+        m->InsertTreeValue(FnvPair<FnvString, FnvString>(line, text));
         ++numLines;
     }
     PadAfter92();
@@ -18435,8 +18437,8 @@ bool __cdecl FutPairParser(FnvInput* istr, FnvMap* m, FnvString* commentID, int 
 
 __declspec(noinline) FnvString::FnvString(const FnvString& other) : FnvStringBase(other)
 {
-    fopen_0044a730(false, 0);
-    AssignSubstring(&other, 0, DAT_010173f0);
+    _Tidy_0044a730(false, 0);
+    AssignSubstring(&other, 0, npos_010173f0_2);
 }
 
 namespace vecdac9 {
@@ -18515,7 +18517,7 @@ template <class T> struct VdVector : VdAuxBase
         _Myend = 0;
     }
 };
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct VsSecureTag
 {
 };
@@ -18523,7 +18525,7 @@ struct VsStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static void assign(char& _Left, const char& _Right)
@@ -18620,26 +18622,27 @@ template <class T> struct VdVectorImpl : VdAuxBase
 }
 using namespace vecdac9;
 
-struct FUN_00ac9cf0 : public VdVectorImpl<VsString>
+struct DestroyStringVector_Class : public VdVectorImpl<VsString>
 {
-    ~FUN_00ac9cf0();
+    ~DestroyStringVector_Class();
 };
 
 // @fnv 0x00ac9cf0
-FUN_00ac9cf0::~FUN_00ac9cf0()
+// src: GUESS 0x00ac9cf0 (confidence: high)
+DestroyStringVector_Class::~DestroyStringVector_Class()
 {
     _Tidy();
 }
 
-extern int DAT_010a2f9c;
-extern int DAT_010a2fa4;
+extern int ios_base_std_vtable;
+extern int _basic_ios_DU_char_traits_D_std_vtable;
 
-void __cdecl FUN_00ec3205(void*);
+void __cdecl DestroyIosBase(void*);
 
-struct S_00acdeb0_class
+struct DestroyStreamIosBase_Class_00acdeb0_2
 {
     void* m_vptr;
-    void FUN_00acdeb0();
+    void DestroyStreamIosBase_Class();
     void Release()
     {
         int t0;
@@ -18647,13 +18650,13 @@ struct S_00acdeb0_class
         int t2;
         int t3;
         int t4;
-        m_vptr = &DAT_010a2fa4;
-        m_vptr = &DAT_010a2f9c;
-        FUN_00ec3205(this);
+        m_vptr = &_basic_ios_DU_char_traits_D_std_vtable;
+        m_vptr = &ios_base_std_vtable;
+        DestroyIosBase(this);
     }
 };
 
-struct S_00ac9d60_class
+struct DestroyMemberAt54_Class
 {
     int unk00;
     int unk04;
@@ -18676,16 +18679,16 @@ struct S_00ac9d60_class
     int unk48;
     int unk4c;
     int unk50;
-    S_00acdeb0_class unk54;
+    DestroyStreamIosBase_Class_00acdeb0_2 unk54;
 
-    void ProcessState_00ac9d60();
+    void DestroyMemberAt54();
 };
 
 // @fnv 0x00ac9d60
 // src: GUESS 0x00ac9d60 (confidence: low)
-void S_00ac9d60_class::ProcessState_00ac9d60()
+void DestroyMemberAt54_Class::DestroyMemberAt54()
 {
-    unk54.FUN_00acdeb0();
+    unk54.DestroyStreamIosBase_Class();
     unk54.Release();
 }
 
@@ -18759,7 +18762,7 @@ inline void Dead51()
 }
 struct SbQ
 {
-    int ProcessAndReturnValue_00ace8c0(char c);
+    int sputc(char c);
 };
 struct IosBaseQ
 {
@@ -18768,7 +18771,7 @@ struct IosBaseQ
     int m_Mystate;
     int m0c[7];
     SbQ* m28;
-    void UpdateState_00ac9ff0(unsigned int st, unsigned char re);
+    void std_ios_base_clear(unsigned int st, unsigned char re);
 };
 struct IosQ : IosBaseQ
 {
@@ -18782,7 +18785,7 @@ struct IosQ : IosBaseQ
     }
     void clear(int st, bool re)
     {
-        IosBaseQ::UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        IosBaseQ::std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void setstate(int st, bool re = false)
     {
@@ -18796,7 +18799,7 @@ struct IosQ : IosBaseQ
     void clear2(int st, bool re)
     {
         Dead51();
-        IosBaseQ::UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        IosBaseQ::std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void setstate2(int st, bool re = false)
     {
@@ -18812,47 +18815,47 @@ inline bool EqInt(const int& l, const int& r)
 {
     return l == r;
 }
-bool FUN_00ec3241();
-struct FUN_00ac9df0_Q;
-struct FUN_00aca9a0
+bool uncaught_exception_00ec3241();
+struct PutCharacter_Q;
+struct UnlockSentryStreamBuffer_Class
 {
-    FUN_00ac9df0_Q* _Myostr;
-    ~FUN_00aca9a0();
+    PutCharacter_Q* _Myostr;
+    ~UnlockSentryStreamBuffer_Class();
 };
-struct FUN_00ad0210 : FUN_00aca9a0
+struct ConstructOutputSentry_Class : UnlockSentryStreamBuffer_Class
 {
     bool _Ok;
-    FUN_00ad0210(FUN_00ac9df0_Q& s);
-    ~FUN_00ad0210();
+    ConstructOutputSentry_Class(PutCharacter_Q& s);
+    ~ConstructOutputSentry_Class();
     operator bool() const
     {
         Dead6();
         return _Ok;
     }
 };
-struct FUN_00ac9df0_Q : virtual IosQ
+struct PutCharacter_Q : virtual IosQ
 {
-    void ProcessState_00ad03e0();
-    FUN_00ac9df0_Q& UpdateState_00ac9df0(char c);
+    void _Osfx();
+    PutCharacter_Q& PutCharacter(char c);
 };
-inline FUN_00ad0210::~FUN_00ad0210()
+inline ConstructOutputSentry_Class::~ConstructOutputSentry_Class()
 {
-    if (!FUN_00ec3241())
-        _Myostr->ProcessState_00ad03e0();
+    if (!uncaught_exception_00ec3241())
+        _Myostr->_Osfx();
 }
 // @fnv 0x00ac9df0
-// src: GUESS 0x00ac9df0 (confidence: low)
-FUN_00ac9df0_Q& FUN_00ac9df0_Q::UpdateState_00ac9df0(char _Ch)
+// src: GUESS 0x00ac9df0 (confidence: high)
+PutCharacter_Q& PutCharacter_Q::PutCharacter(char _Ch)
 {
     int _State = 0;
-    const FUN_00ad0210 _Ok(*this);
+    const ConstructOutputSentry_Class _Ok(*this);
     if (!_Ok)
         _State |= 4;
     else
     {
         try
         {
-            if (EqInt(Eof(), rdbuf()->ProcessAndReturnValue_00ace8c0(_Ch)))
+            if (EqInt(Eof(), rdbuf()->sputc(_Ch)))
                 _State |= 4;
         }
         catch (...)
@@ -19026,12 +19029,12 @@ struct Bios : public Ios
 struct Ostream : virtual public Bios
 {
     typedef Bios _Myios;
-    Ostream& ProcessAndReturnValue_00aca3c0();
+    Ostream& flush_00aca3c0();
 };
 
 // @fnv 0x00aca3c0
 // src: GUESS 0x00aca3c0 (confidence: low)
-Ostream& Ostream::ProcessAndReturnValue_00aca3c0()
+Ostream& Ostream::flush_00aca3c0()
 {
     Ios::iostate _State = Ios::goodbit;
     if (!Ios::fail() && _Myios::rdbuf()->pubsync() == -1)
@@ -19040,7 +19043,7 @@ Ostream& Ostream::ProcessAndReturnValue_00aca3c0()
     return (*this);
 }
 
-namespace fnv_00aca560 {
+namespace fnv_ReadCharacter {
 inline void Dead2()
 {
     int d0;
@@ -19106,7 +19109,7 @@ inline void Dead51()
 }
 struct SbQ
 {
-    int ProcessAndReturnValue_00ace860();
+    int sbumpc();
 };
 struct IosBaseQ
 {
@@ -19115,7 +19118,7 @@ struct IosBaseQ
     int m_Mystate;
     int m0c[7];
     SbQ* m28;
-    void UpdateState_00ac9ff0(unsigned int st, unsigned char re);
+    void std_ios_base_clear(unsigned int st, unsigned char re);
 };
 struct IosQ : IosBaseQ
 {
@@ -19138,12 +19141,12 @@ struct IosQ : IosBaseQ
     }
     void clear(int st, bool re)
     {
-        IosBaseQ::UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        IosBaseQ::std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void clear2(int st, bool re)
     {
         Dead51();
-        IosBaseQ::UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        IosBaseQ::std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void setstate(int st, bool re = false)
     {
@@ -19159,41 +19162,41 @@ inline bool EqInt(const int& l, const int& r)
 {
     return l == r;
 }
-struct FUN_00aca560_Q;
-struct FUN_00ad2fa0
+struct ReadCharacter_Q;
+struct ConstructSentryAndLockBuffer_Class
 {
-    FUN_00aca560_Q* _Myistr;
-    FUN_00ad2fa0(FUN_00aca560_Q& s);
-    ~FUN_00ad2fa0();
+    ReadCharacter_Q* _Myistr;
+    ConstructSentryAndLockBuffer_Class(ReadCharacter_Q& s);
+    ~ConstructSentryAndLockBuffer_Class();
 };
-struct FUN_00aca9a0 : FUN_00ad2fa0
+struct UnlockSentryStreamBuffer_Class : ConstructSentryAndLockBuffer_Class
 {
     bool _Ok;
-    FUN_00aca9a0(FUN_00aca560_Q& s, bool n);
-    ~FUN_00aca9a0();
+    UnlockSentryStreamBuffer_Class(ReadCharacter_Q& s, bool n);
     operator bool() const
     {
         return _Ok;
     }
 };
-struct FUN_00aca560_Q : virtual IosQ
+struct ReadCharacter_Q : virtual IosQ
 {
     int _Chcount;
-    bool ProcessEntries_00ace390(bool n);
-    int ProcessAndReturnValue_00aca560();
+    bool prefix_00ace390(bool n);
+    int ReadCharacter();
 };
 // @fnv 0x00aca560
-inline FUN_00aca9a0::FUN_00aca9a0(FUN_00aca560_Q& s, bool n) : FUN_00ad2fa0(s)
+// src: GUESS 0x00aca560 (confidence: medium)
+inline UnlockSentryStreamBuffer_Class::UnlockSentryStreamBuffer_Class(ReadCharacter_Q& s, bool n) : ConstructSentryAndLockBuffer_Class(s)
 {
-    _Ok = _Myistr->ProcessEntries_00ace390(n);
+    _Ok = _Myistr->prefix_00ace390(n);
 }
 // src: GUESS 0x00aca560 (confidence: low)
-int FUN_00aca560_Q::ProcessAndReturnValue_00aca560()
+int ReadCharacter_Q::ReadCharacter()
 {
     int _Meta = 0;
     int _State = 0;
     _Chcount = 0;
-    const FUN_00aca9a0 _Ok(*this, true);
+    const UnlockSentryStreamBuffer_Class _Ok(*this, true);
     Dead2();
     if (!_Ok)
         _Meta = Eof();
@@ -19201,7 +19204,7 @@ int FUN_00aca560_Q::ProcessAndReturnValue_00aca560()
     {
         try
         {
-            if (EqInt(Eof(), _Meta = rdbuf()->ProcessAndReturnValue_00ace860()))
+            if (EqInt(Eof(), _Meta = rdbuf()->sbumpc()))
                 _State |= 3;
             else
                 ++_Chcount;
@@ -19216,9 +19219,9 @@ int FUN_00aca560_Q::ProcessAndReturnValue_00aca560()
     Dead2();
     return _Meta;
 }
-}  // namespace fnv_00aca560
+}  // namespace fnv_ReadCharacter
 
-namespace fnv_00aca7a0 {
+namespace fnv_ReadNextCharacter {
 inline void Dead2()
 {
     int d0;
@@ -19284,7 +19287,7 @@ inline void Dead51()
 }
 struct SbQ
 {
-    int UpdateState_00aca9f0();
+    int current_00aca9f0();
 };
 struct IosBaseQ
 {
@@ -19293,7 +19296,7 @@ struct IosBaseQ
     int m_Mystate;
     int m0c[7];
     SbQ* m28;
-    void UpdateState_00ac9ff0(unsigned int st, unsigned char re);
+    void std_ios_base_clear(unsigned int st, unsigned char re);
 };
 struct IosQ : IosBaseQ
 {
@@ -19316,12 +19319,12 @@ struct IosQ : IosBaseQ
     }
     void clear(int st, bool re)
     {
-        IosBaseQ::UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        IosBaseQ::std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void clear2(int st, bool re)
     {
         Dead51();
-        IosBaseQ::UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        IosBaseQ::std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void setstate(int st, bool re = false)
     {
@@ -19337,41 +19340,41 @@ inline bool EqInt(const int& l, const int& r)
 {
     return l == r;
 }
-struct FUN_00aca7a0_Q;
-struct FUN_00ad2fa0
+struct ReadNextCharacter_Q;
+struct ConstructSentryAndLockBuffer_Class
 {
-    FUN_00aca7a0_Q* _Myistr;
-    FUN_00ad2fa0(FUN_00aca7a0_Q& s);
-    ~FUN_00ad2fa0();
+    ReadNextCharacter_Q* _Myistr;
+    ConstructSentryAndLockBuffer_Class(ReadNextCharacter_Q& s);
+    ~ConstructSentryAndLockBuffer_Class();
 };
-struct FUN_00aca9a0 : FUN_00ad2fa0
+struct UnlockSentryStreamBuffer_Class : ConstructSentryAndLockBuffer_Class
 {
     bool _Ok;
-    FUN_00aca9a0(FUN_00aca7a0_Q& s, bool n);
-    ~FUN_00aca9a0();
+    UnlockSentryStreamBuffer_Class(ReadNextCharacter_Q& s, bool n);
     operator bool() const
     {
         return _Ok;
     }
 };
-struct FUN_00aca7a0_Q : virtual IosQ
+struct ReadNextCharacter_Q : virtual IosQ
 {
     int _Chcount;
-    bool ProcessEntries_00ace390(bool n);
-    int ProcessAndReturnValue_00aca7a0();
+    bool prefix_00ace390(bool n);
+    int ReadNextCharacter();
 };
 // @fnv 0x00aca7a0
-inline FUN_00aca9a0::FUN_00aca9a0(FUN_00aca7a0_Q& s, bool n) : FUN_00ad2fa0(s)
+// src: GUESS 0x00aca7a0 (confidence: medium)
+inline UnlockSentryStreamBuffer_Class::UnlockSentryStreamBuffer_Class(ReadNextCharacter_Q& s, bool n) : ConstructSentryAndLockBuffer_Class(s)
 {
-    _Ok = _Myistr->ProcessEntries_00ace390(n);
+    _Ok = _Myistr->prefix_00ace390(n);
 }
 // src: GUESS 0x00aca7a0 (confidence: low)
-int FUN_00aca7a0_Q::ProcessAndReturnValue_00aca7a0()
+int ReadNextCharacter_Q::ReadNextCharacter()
 {
     int _State = 0;
     _Chcount = 0;
     int _Meta = 0;
-    const FUN_00aca9a0 _Ok(*this, true);
+    const UnlockSentryStreamBuffer_Class _Ok(*this, true);
     Dead2();
     if (!_Ok)
         _Meta = Eof();
@@ -19379,7 +19382,7 @@ int FUN_00aca7a0_Q::ProcessAndReturnValue_00aca7a0()
     {
         try
         {
-            if (EqInt(Eof(), _Meta = rdbuf()->UpdateState_00aca9f0()))
+            if (EqInt(Eof(), _Meta = rdbuf()->current_00aca9f0()))
                 _State |= 1;
         }
         catch (...)
@@ -19392,19 +19395,19 @@ int FUN_00aca7a0_Q::ProcessAndReturnValue_00aca7a0()
     Dead2();
     return _Meta;
 }
-}  // namespace fnv_00aca7a0
+}  // namespace fnv_ReadNextCharacter
 
-namespace fnv_00acaa50 {
+namespace fnv_ConstructEmptyStringVector {
 void __cdecl operator delete(void* _Ptr) throw();
 namespace ctoraca {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -19412,12 +19415,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -19923,7 +19926,7 @@ template <class I, class O, class C> inline O GvCopyOpt(I _First, I _Last, O _De
     int _Off = _Last - _First;
     O _Result = _Dest + _Off;
     if (_Off > 0)
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     return _Result;
 }
 template <class I, class O> inline O GvUncheckedCopy(I _First, I _Last, O _Dest)
@@ -19958,7 +19961,7 @@ inline F GvUninitCopy(I _First, I _Last, F _Dest, A&, GvScalarTag, GvRangeChecke
     unsigned int _Count = (unsigned int)(_Last - _First);
     F _Result = _Dest + _Count;
     if (_Count > 0)
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     return _Result;
 }
 template <class I, class F, class A> inline F GvUncheckedUninitCopy(I _First, I _Last, F _Dest, A& _Al)
@@ -20049,7 +20052,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Pvector != 0 && ((GvVector<T>*)_Pvector)->_Myfirst <= _Ptr &&
                   _Ptr <= ((GvVector<T>*)_Pvector)->_Mylast))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         this->_Set_container(_Pvector);
@@ -20060,14 +20063,14 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!this->_Has_container())
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         {
             if (!(_Myptr + _Off <= ((GvVector<T>*)this->_Getmycont())->_Mylast &&
                   _Myptr + _Off >= ((GvVector<T>*)this->_Getmycont())->_Myfirst))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         _Myptr += _Off;
@@ -20078,7 +20081,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         do
@@ -20095,7 +20098,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return _Myptr - _Right._Myptr;
@@ -20270,7 +20273,7 @@ template <class T> struct GvVector : GvVectorVal<T>
         {
             if (!(_Pos < size()))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return *(_Myfirst + _Pos);
@@ -20368,16 +20371,17 @@ template <class T> struct GvVectorStore : GvAuxBase<GvAlloc<T> >
 };
 }
 using namespace ctoraca;
-struct FUN_00acaa50 : GvVectorStore<BxString>
+struct ConstructEmptyStringVector_Class : GvVectorStore<BxString>
 {
-    FUN_00acaa50();
+    ConstructEmptyStringVector_Class();
 };
 // @fnv 0x00acaa50
-FUN_00acaa50::FUN_00acaa50() : GvVectorStore<BxString>()
+// src: GUESS 0x00acaa50 (confidence: high)
+ConstructEmptyStringVector_Class::ConstructEmptyStringVector_Class() : GvVectorStore<BxString>()
 {
     _Buy(0);
 }
-}  // namespace fnv_00acaa50
+}  // namespace fnv_ConstructEmptyStringVector
 
 extern "C" void __cdecl _invalid_parameter_noinfo();
 
@@ -20433,8 +20437,8 @@ struct IntStdVector : VecVal
     int* endp;
     MutIter begin();
     MutIter end();
-    CMutIter ProcessAndReturnValue_00aceb80(CMutIter a, CMutIter b);
-    void ProcessState_00acac40();
+    CMutIter EraseStringRange(CMutIter a, CMutIter b);
+    void clear_00acac40();
 };
 
 inline CMutIter::CMutIter(int* p, const ContainerBase* v)
@@ -20458,7 +20462,7 @@ inline MutIter IntStdVector::end()
     return MutIter(last, this);
 }
 // src: GUESS 0x00aceb80 (confidence: low)
-inline CMutIter IntStdVector::ProcessAndReturnValue_00aceb80(CMutIter a, CMutIter b)
+inline CMutIter IntStdVector::EraseStringRange(CMutIter a, CMutIter b)
 {
     int k0, k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16, k17, k18, k19, k20, k21, k22, k23,
         k24, k25, k26, k27, k28;
@@ -20536,17 +20540,17 @@ inline CMutIter IntStdVector::ProcessAndReturnValue_00aceb80(CMutIter a, CMutIte
 }
 // @fnv 0x00acac40
 // src: GUESS 0x00acac40 (confidence: low)
-inline void IntStdVector::ProcessState_00acac40()
+inline void IntStdVector::clear_00acac40()
 {
-    ProcessAndReturnValue_00aceb80(begin(), end());
+    EraseStringRange(begin(), end());
 }
 
 void fnv_keep(IntStdVector* v)
 {
-    v->ProcessState_00acac40();
+    v->clear_00acac40();
 }
 
-namespace fnv_00acae90 {
+namespace fnv_ClearAllElements_00acae90 {
 struct input_iterator_tagS
 {
 };
@@ -20884,7 +20888,7 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
     pointer _Mylast;
     pointer _Myend;
 };
-class FUN_00acae90_Vector : public vectorS<int>
+class ClearAllElements_Vector_00acae90 : public vectorS<int>
 {
   public:
     void ClearAllElements();
@@ -20892,13 +20896,13 @@ class FUN_00acae90_Vector : public vectorS<int>
 
 // @fnv 0x00acae90
 // src: GUESS 0x00acae90 (confidence: high)
-void FUN_00acae90_Vector::ClearAllElements()
+void ClearAllElements_Vector_00acae90::ClearAllElements()
 {
     erase(begin(), end());
 }
-}  // namespace fnv_00acae90
+}  // namespace fnv_ClearAllElements_00acae90
 
-namespace fnv_00acaf50 {
+namespace fnv_InsertTreeValue {
 inline void Dead1()
 {
     int d0;
@@ -20951,15 +20955,15 @@ inline void Dead21()
     int d20;
 }
 
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 struct StrQ
 {
     int m[7];
-    int UpdateFields_00ac9da0(const StrQ& r) const;
+    int compare_00ac9da0(const StrQ& r) const;
 };
 inline bool operator<(const StrQ& l, const StrQ& r)
 {
-    return l.UpdateFields_00ac9da0(r) < 0;
+    return l.compare_00ac9da0(r) < 0;
 }
 struct ValQ
 {
@@ -20976,14 +20980,14 @@ struct NodeQ
     char _Isnil;
 };
 struct TreeQ;
-struct FUN_00ad1a50
+struct ConstructCheckedIterator_Class
 {
     TreeQ* _Mycont;
     NodeQ* _Ptr;
-    FUN_00ad1a50()
+    ConstructCheckedIterator_Class()
     {}
-    FUN_00ad1a50(NodeQ* p, TreeQ* c);
-    FUN_00ad1a50& ProcessEntries_00ad3450();
+    ConstructCheckedIterator_Class(NodeQ* p, TreeQ* c);
+    ConstructCheckedIterator_Class& DecrementTreeIterator();
     NodeQ* _Mynode() const
     {
         return _Ptr;
@@ -20992,23 +20996,23 @@ struct FUN_00ad1a50
     {
         return _Mycont != 0;
     }
-    bool _Same_container(const FUN_00ad1a50& r) const
+    bool _Same_container(const ConstructCheckedIterator_Class& r) const
     {
         return _Mycont == r._Mycont;
     }
-    bool operator==(const FUN_00ad1a50& r) const
+    bool operator==(const ConstructCheckedIterator_Class& r) const
     {
         if (!(_Has_container() && _Same_container(r)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return _Ptr == r._Ptr;
     }
 };
 // Tree insertion at 0x00acaf50 returns an 8-byte checked iterator plus bool; shared Pair holds two ints.
 struct TreeInsertResult
 {
-    FUN_00ad1a50 first;
+    ConstructCheckedIterator_Class first;
     bool second;
-    TreeInsertResult(const FUN_00ad1a50& a, const bool& b) : first(a), second(b)
+    TreeInsertResult(const ConstructCheckedIterator_Class& a, const bool& b) : first(a), second(b)
     {}
 };
 struct TreeQ
@@ -21051,16 +21055,16 @@ struct TreeQ
     {
         return _Left(_Myhead);
     }
-    FUN_00ad1a50 begin()
+    ConstructCheckedIterator_Class begin()
     {
-        return FUN_00ad1a50(_Lmost(), this);
+        return ConstructCheckedIterator_Class(_Lmost(), this);
     }
-    FUN_00ad1a50 ProcessEntries_00acf120(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val);
-    TreeInsertResult ProcessEntries_00acaf50(const ValQ& _Val);
+    ConstructCheckedIterator_Class InsertTreeNode(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val);
+    TreeInsertResult InsertTreeValue(const ValQ& _Val);
 };
 // @fnv 0x00acaf50
-// src: GUESS 0x00acaf50 (confidence: low)
-TreeInsertResult TreeQ::ProcessEntries_00acaf50(const ValQ& _Val)
+// src: GUESS 0x00acaf50 (confidence: high)
+TreeInsertResult TreeQ::InsertTreeValue(const ValQ& _Val)
 {
     NodeQ* _Trynode = _Root();
     NodeQ* _Wherenode = _Myhead;
@@ -21074,29 +21078,29 @@ TreeInsertResult TreeQ::ProcessEntries_00acaf50(const ValQ& _Val)
     if (_Multi)
     {
         Dead20();
-        return TreeInsertResult(ProcessEntries_00acf120(_Addleft, _Wherenode, _Val), true);
+        return TreeInsertResult(InsertTreeNode(_Addleft, _Wherenode, _Val), true);
     }
     else
     {
-        FUN_00ad1a50 _Where = FUN_00ad1a50(_Wherenode, this);
+        ConstructCheckedIterator_Class _Where = ConstructCheckedIterator_Class(_Wherenode, this);
         if (!_Addleft)
             ;
         else if (_Where == begin())
-            return TreeInsertResult(ProcessEntries_00acf120(true, _Wherenode, _Val), true);
+            return TreeInsertResult(InsertTreeNode(true, _Wherenode, _Val), true);
         else
-            _Where.ProcessEntries_00ad3450();
+            _Where.DecrementTreeIterator();
         if (_Key(_Where._Mynode()) < _Kfn(_Val))
         {
             Dead1();
-            return TreeInsertResult(ProcessEntries_00acf120(_Addleft, _Wherenode, _Val), true);
+            return TreeInsertResult(InsertTreeNode(_Addleft, _Wherenode, _Val), true);
         }
         else
             return TreeInsertResult(_Where, false);
     }
 }
-}  // namespace fnv_00acaf50
+}  // namespace fnv_InsertTreeValue
 
-// FUN_00acb4d0: std::basic_istringstream<char>::basic_istringstream(const string&, openmode)
+// ConstructInputStringStream: std::basic_istringstream<char>::basic_istringstream(const string&, openmode)
 // RTTI of the vtables stored here prove it: ios_base (0x10a2f9c), basic_ios (0x10a2fa4),
 // basic_istream (0x10a30a8), basic_istringstream (0x10a30a0), basic_stringbuf (0x10a30c0, built by 0xacf900).
 // The members below are a stand-in replica of the VC9 Dinkumware hierarchy (ios_base / basic_ios /
@@ -21286,22 +21290,23 @@ class stringbuf_stub : public streambuf_stub
 
 }
 
-enum FUN_00acb4d0_mode
+enum ConstructInputStringStream_mode
 {
-    FUN_00acb4d0_modeDefault = 0
+    ConstructInputStringStream_modeDefault = 0
 };
 
 class FnvIStringStream : public fnvstd::basic_istream_stub
 {
   public:
-    FnvIStringStream(const fnvstd::string_stub& str, FUN_00acb4d0_mode mode);
+    FnvIStringStream(const fnvstd::string_stub& str, ConstructInputStringStream_mode mode);
 
   private:
     fnvstd::stringbuf_stub m_Stringbuffer;
 };
 
 // @fnv 0x00acb4d0
-FnvIStringStream::FnvIStringStream(const fnvstd::string_stub& str, FUN_00acb4d0_mode mode)
+// src: GUESS 0x00acb4d0 (confidence: medium)
+FnvIStringStream::FnvIStringStream(const fnvstd::string_stub& str, ConstructInputStringStream_mode mode)
     : fnvstd::basic_istream_stub(&m_Stringbuffer), m_Stringbuffer(str, (int)mode | 1)
 {}
 
@@ -21474,15 +21479,15 @@ class basic_ostreamB610 : virtual public basic_iosB610
     int unk04;
 };
 
-class FUN_00acb610 : public basic_ostreamB610
+class Init_Class : public basic_ostreamB610
 {
   public:
-    virtual ~FUN_00acb610();
+    virtual ~Init_Class();
     basic_stringbufB610 _Stringbuffer;
 };
 
 // @fnv 0x00acb610
-FUN_00acb610::~FUN_00acb610()
+Init_Class::~Init_Class()
 {}
 
 struct char_traitsB7F0
@@ -21515,18 +21520,18 @@ class basic_streambufB7F0
     virtual int_type pbackfail(int_type);
     virtual int showmanyc();
     virtual int_type underflow();
-    int_type EvaluateValue_00acb7f0();
+    int_type ReadCharacterAndAdvance();
     _Elem* _Gninc();
 };
 
 // @fnv 0x00acb7f0
-// src: GUESS 0x00acb7f0 (confidence: low)
-basic_streambufB7F0::int_type basic_streambufB7F0::EvaluateValue_00acb7f0()
+// src: GUESS 0x00acb7f0 (confidence: high)
+basic_streambufB7F0::int_type basic_streambufB7F0::ReadCharacterAndAdvance()
 {
     return (_Traits::eq_int_type(_Traits::eof(), underflow()) ? _Traits::eof() : _Traits::to_int_type(*_Gninc()));
 }
 
-struct FUN_00acbf60_Tr
+struct PutBackStringCharacter_Tr
 {
     static int eof()
     {
@@ -21549,7 +21554,7 @@ struct FUN_00acbf60_Tr
         return m != eof() ? m : !eof();
     }
 };
-struct FUN_00acbf60_SB
+struct PutBackStringCharacter_SB
 {
     char pad0[0x10];
     char** m_IGfirst;  // 0x10
@@ -21574,14 +21579,14 @@ struct FUN_00acbf60_SB
         *m_IGcount -= n;
         *m_IGnext += n;
     }
-    int ProcessAndReturnValue_00acbf60(int meta);
+    int PutBackStringCharacter(int meta);
 };
-typedef FUN_00acbf60_Tr Tr;
+typedef PutBackStringCharacter_Tr Tr;
 // @fnv 0x00acbf60
-// src: GUESS 0x00acbf60 (confidence: low)
+// src: GUESS 0x00acbf60 (confidence: high)
 // pdb: std::basic_stringbuf<char,std::char_traits<char>,std::allocator<char> >::pbackfail | algs.obj | debug, object-file run extension, low
 // pdb params: _Meta
-int FUN_00acbf60_SB::ProcessAndReturnValue_00acbf60(int meta)
+int PutBackStringCharacter_SB::PutBackStringCharacter(int meta)
 {
     if (gptr() == 0 || gptr() <= eback() ||
         (!Tr::eq_int_type(Tr::eof(), meta) && !Tr::eq(Tr::to_char_type(meta), gptr()[-1]) && (m_iSeekLow & 2) != 0))
@@ -21595,7 +21600,7 @@ int FUN_00acbf60_SB::ProcessAndReturnValue_00acbf60(int meta)
     }
 }
 
-struct FUN_00acc070_SB
+struct PeekStringBufferCharacter_SB
 {
     char pad0[0x10];
     char** m_IGfirst;  // 0x10
@@ -21633,12 +21638,12 @@ struct FUN_00acc070_SB
     {
         return (unsigned char)c;
     }
-    int UpdateState_00acc070();
+    int PeekStringBufferCharacter();
 };
 // @fnv 0x00acc070
-// src: GUESS 0x00acc070 (confidence: low)
+// src: GUESS 0x00acc070 (confidence: high)
 // pdb: std::basic_stringbuf<char,std::char_traits<char>,std::allocator<char> >::underflow | algs.obj | debug, object-file run extension, low
-int FUN_00acc070_SB::UpdateState_00acc070()
+int PeekStringBufferCharacter_SB::PeekStringBufferCharacter()
 {
     if (gptr() == 0)
         return -1;
@@ -21655,22 +21660,20 @@ int FUN_00acc070_SB::UpdateState_00acc070()
     }
 }
 
-extern int DAT_010a3138;
-struct Tracked970
+extern int _basic_filebuf_DU_char_traits_D_std_vtable;
+struct C970Base
 {
-    ~Tracked970()
-    {}
-};
-struct C970
-{
-    void* m_vft;
+    virtual ~C970Base();
     unsigned int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     unsigned int unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
+};
+struct C970 : C970Base
+{
     unsigned char m_48;
-    void UpdateState_00acc970();
+    virtual ~C970();
 };
 // src: GUESS 0x00acfb90 (confidence: low)
-inline void* __thiscall S_00acfb90_Class::UpdateState_00acfb90()
+inline void* __thiscall close_Class::close_00acfb90()
 {
     unsigned int d00, d01, d02, d03, d04, d05, d06, d07, d08, d09, d0a, d0b, d0c, d0d, d0e, d0f;
     unsigned int d10, d11, d12, d13, d14, d15, d16, d17, d18, d19, d1a, d1b, d1c, d1d, d1e, d1f;
@@ -21753,19 +21756,15 @@ inline void* __thiscall S_00acfb90_Class::UpdateState_00acfb90()
 }
 // @fnv 0x00acc970
 // src: GUESS 0x00acc970 (confidence: low)
-void C970::UpdateState_00acc970()
+C970::~C970()
 {
-    m_vft = (void*)&DAT_010a3138;
-    {
-        Tracked970 obj;
-        if (m_48)
-            ((S_00acfb90_Class*)this)->UpdateState_00acfb90();
-    }
-    ((FUN_00ace030_class*)this)->UpdateState_00acb6b0();
+    int unused;
+    if (m_48)
+        ((close_Class*)this)->close_00acfb90();
 }
 
-int FUN_00ecd5bf(int c, void* f);
-struct FUN_00accef0_Tr
+int WriteFileCharacter(int c, void* f);
+struct PutBackFileCharacter_Tr
 {
     static int eof()
     {
@@ -21788,12 +21787,12 @@ struct FUN_00accef0_Tr
         return m != eof() ? m : !eof();
     }
 };
-typedef FUN_00accef0_Tr TrF;
+typedef PutBackFileCharacter_Tr TrF;
 inline bool UngetcQ(const char& ch, void* f)
 {
-    return FUN_00ecd5bf((unsigned char)ch, f) != -1;
+    return WriteFileCharacter((unsigned char)ch, f) != -1;
 }
-struct FUN_00accef0_FB
+struct PutBackFileCharacter_FB
 {
     char pad0[0x10];
     char** m_IGfirst;  // 0x10
@@ -21822,11 +21821,11 @@ struct FUN_00accef0_FB
         *m_IGcount = (int)(l - n);
     }
     int std_basic_streambuf_char_std_char_traits_char_Gndec();
-    int UpdateState_00accef0(int meta);
+    int PutBackFileCharacter(int meta);
 };
 // @fnv 0x00accef0
-// src: GUESS 0x00accef0 (confidence: low)
-int FUN_00accef0_FB::UpdateState_00accef0(int meta)
+// src: GUESS 0x00accef0 (confidence: high)
+int PutBackFileCharacter_FB::PutBackFileCharacter(int meta)
 {
     if (gptr() != 0 && eback() < gptr() &&
         (TrF::eq_int_type(TrF::eof(), meta) || TrF::eq_int_type(TrF::to_int_type(gptr()[-1]), meta)))
@@ -21849,8 +21848,8 @@ int FUN_00accef0_FB::UpdateState_00accef0(int meta)
 }
 
 namespace vecacd {
-void FUN_00ec7c56();
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+void InvalidParameterNoInfoS_00ec7c56();
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 
 struct VdNonscalarTag
 {
@@ -21927,7 +21926,7 @@ template <class T> struct VdVector : VdAuxBase
         _Myend = 0;
     }
 };
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct VsSecureTag
 {
 };
@@ -21935,7 +21934,7 @@ struct VsStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static void assign(char& _Left, const char& _Right)
@@ -22056,7 +22055,7 @@ struct VcConstIterator : VcIterBase
     int operator-(const VcConstIterator& _Right) const
     {
         if (!(this->_Has_container() && this->_Same_container(_Right)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - _Right._Myptr;
     }
 };
@@ -22128,7 +22127,7 @@ inline VcElem* VcCopyOpt(VcElem* _First, VcElem* _Last, VcElem* _Dest, VcRandomT
     return _Result;
 }
 // src: GUESS 0x00ad5180 (confidence: low)
-template <class _InIt, class _OutIt> inline _OutIt Object_ProcessAndReturnValue_00ad5180(_InIt _First, _InIt _Last, _OutIt _Dest)
+template <class _InIt, class _OutIt> inline _OutIt CopyVectorRange(_InIt _First, _InIt _Last, _OutIt _Dest)
 {
     return VcCopyOpt(VcCheckedBase(_First), VcCheckedBase(_Last), _Dest, VcIterRandom(_First, _Dest),
                      VcPtrCatC(_First, _Dest), VcRangeCheckedTag());
@@ -22185,28 +22184,28 @@ struct VcVector : VcContainer
         VcIterator _Last = _Make_iter(_Last_arg);
         if (_First != _Last)
         {
-            VcElem* _Ptr = Object_ProcessAndReturnValue_00ad5180(_Last._Myptr, _Mylast, _First._Myptr);
+            VcElem* _Ptr = CopyVectorRange(_Last._Myptr, _Mylast, _First._Myptr);
             _Destroy(_Ptr, _Mylast);
             _Mylast = _Ptr;
         }
         return _First;
     }
-    void ProcessState_00acdba0();
+    void clear_00acdba0();
 };
 inline VcConstIterator::VcConstIterator(VcElem* _Ptr, const VcContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((VcVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((VcVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
 inline VcConstIterator& VcConstIterator::operator+=(int _Off)
 {
     if (!this->_Has_container())
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(_Myptr + _Off <= ((VcVector*)this->_Getmycont())->_Mylast &&
           _Myptr + _Off >= ((VcVector*)this->_Getmycont())->_Myfirst))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myptr += _Off;
     return *this;
 }
@@ -22215,7 +22214,7 @@ using namespace vecacd;
 
 // @fnv 0x00acdba0
 // src: GUESS 0x00acdba0 (confidence: low)
-void VcVector::ProcessState_00acdba0()
+void VcVector::clear_00acdba0()
 {
     erase(begin(), end());
 }
@@ -22432,18 +22431,19 @@ class basic_ostreamDEB0 : virtual public basic_iosDEB0
     {}
 };
 
-class FUN_00acdeb0 : public basic_ostreamDEB0
+class DestroyStreamIosBase_Class : public basic_ostreamDEB0
 {
   public:
-    virtual ~FUN_00acdeb0();
+    virtual ~DestroyStreamIosBase_Class();
     basic_filebufDEB0 _Filebuffer;
 };
 
 // @fnv 0x00acdeb0
-FUN_00acdeb0::~FUN_00acdeb0()
+// src: GUESS 0x00acdeb0 (confidence: low)
+DestroyStreamIosBase_Class::~DestroyStreamIosBase_Class()
 {}
 
-namespace fnv_00ace390 {
+namespace fnv_prefix {
 inline void Dead1()
 {
     int d0;
@@ -22527,13 +22527,13 @@ inline void Dead51()
 
 struct SbQ
 {
-    int UpdateState_00aca9f0();
-    int EvaluateValue_00ace7d0();
+    int current_00aca9f0();
+    int next_00ace7d0();
 };
-struct FUN_00acb720
+struct DestroyLocale_Class
 {
     void* _Ptr;
-    ~FUN_00acb720();
+    ~DestroyLocale_Class();
 };
 struct CtypeQ
 {
@@ -22544,10 +22544,10 @@ struct CtypeQ
         return (_Table[(unsigned char)_Ch] & _Maskval) != 0;
     }
 };
-const CtypeQ& Runtime_UpdateState_00ad38d0(const FUN_00acb720& _Loc);
+const CtypeQ& facet_00ad38d0(const DestroyLocale_Class& _Loc);
 struct OstrQ
 {
-    OstrQ& ProcessAndReturnValue_00aca3c0();
+    OstrQ& flush_00aca3c0();
 };
 struct IosBaseQ
 {
@@ -22559,8 +22559,8 @@ struct IosBaseQ
     int m14[5];
     SbQ* m28;
     OstrQ* m2c;
-    void UpdateState_00ac9ff0(unsigned int st, unsigned char re);
-    FUN_00acb720 CopyEntryAndIncrementCounter() const;
+    void std_ios_base_clear(unsigned int st, unsigned char re);
+    DestroyLocale_Class CopyEntryAndIncrementCounter() const;
     int flags() const
     {
         Dead5();
@@ -22597,7 +22597,7 @@ struct IosQ : IosBaseQ
     }
     void clear(int st, bool re)
     {
-        IosBaseQ::UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        IosBaseQ::std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void setstate(int st, bool re = false)
     {
@@ -22611,7 +22611,7 @@ struct IosQ : IosBaseQ
     void clear2(int st, bool re)
     {
         Dead51();
-        IosBaseQ::UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        IosBaseQ::std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void setstate2(int st, bool re = false)
     {
@@ -22633,23 +22633,23 @@ inline char ToChar(const int& m)
 }
 struct IstrQ : virtual IosQ
 {
-    bool ProcessEntries_00ace390(bool _Noskip);
+    bool prefix_00ace390(bool _Noskip);
 };
 // @fnv 0x00ace390
 // src: GUESS 0x00ace390 (confidence: low)
-bool IstrQ::ProcessEntries_00ace390(bool _Noskip)
+bool IstrQ::prefix_00ace390(bool _Noskip)
 {
     if (IosBaseQ::good())
     {
         if (IosQ::tie() != 0)
-            IosQ::tie()->ProcessAndReturnValue_00aca3c0();
+            IosQ::tie()->flush_00aca3c0();
         if (!_Noskip && IosBaseQ::flags() & 1)
         {
-            const CtypeQ& _Ctype_fac = Runtime_UpdateState_00ad38d0(IosBaseQ::CopyEntryAndIncrementCounter());
+            const CtypeQ& _Ctype_fac = facet_00ad38d0(IosBaseQ::CopyEntryAndIncrementCounter());
             try
             {
-                int _Meta = IosQ::rdbufA()->UpdateState_00aca9f0();
-                for (;; _Meta = IosQ::rdbufB()->EvaluateValue_00ace7d0())
+                int _Meta = IosQ::rdbufA()->current_00aca9f0();
+                for (;; _Meta = IosQ::rdbufB()->next_00ace7d0())
                     if (EqInt(Eof(), _Meta))
                     {
                         Dead5();
@@ -22670,11 +22670,11 @@ bool IstrQ::ProcessEntries_00ace390(bool _Noskip)
     IosQ::setstate2(2);
     return false;
 }
-}  // namespace fnv_00ace390
+}  // namespace fnv_prefix
 
-namespace fnv_00acea50 {
+namespace fnv_InsertVectorElement {
 namespace vecace {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 struct VcElem
 {
     int unk00;
@@ -22729,7 +22729,7 @@ struct VcConstIterator : VcIterBase
     int operator-(const VcConstIterator& _Right) const
     {
         if (!(this->_Has_container() && this->_Same_container(_Right)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - _Right._Myptr;
     }
 };
@@ -22763,23 +22763,23 @@ struct VcVector : VcContainer
     {
         return VcIterator(_Myfirst, this);
     }
-    void InsertFilledElements_00ad07c0(VcConstIterator _Where, unsigned int _Count, const VcElem& _Val);
-    VcIterator UpdateState_00acea50(VcConstIterator _Where, const VcElem& _Val);
+    void InsertFilledElements(VcConstIterator _Where, unsigned int _Count, const VcElem& _Val);
+    VcIterator InsertVectorElement(VcConstIterator _Where, const VcElem& _Val);
 };
 inline VcConstIterator::VcConstIterator(VcElem* _Ptr, const VcContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((VcVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((VcVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
 inline VcConstIterator& VcConstIterator::operator+=(int _Off)
 {
     if (!this->_Has_container())
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(_Myptr + _Off <= ((VcVector*)this->_Getmycont())->_Mylast &&
           _Myptr + _Off >= ((VcVector*)this->_Getmycont())->_Myfirst))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myptr += _Off;
     return *this;
 }
@@ -22787,16 +22787,16 @@ inline VcConstIterator& VcConstIterator::operator+=(int _Off)
 using namespace vecace;
 
 // @fnv 0x00acea50
-// src: GUESS 0x00acea50 (confidence: low)
-VcIterator VcVector::UpdateState_00acea50(VcConstIterator _Where, const VcElem& _Val)
+// src: GUESS 0x00acea50 (confidence: high)
+VcIterator VcVector::InsertVectorElement(VcConstIterator _Where, const VcElem& _Val)
 {
     unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-    InsertFilledElements_00ad07c0(_Where, 1, _Val);
+    InsertFilledElements(_Where, 1, _Val);
     return begin() + _Off;
 }
-}  // namespace fnv_00acea50
+}  // namespace fnv_InsertVectorElement
 
-namespace fnv_00acefd0 {
+namespace fnv_erase {
 struct input_iterator_tagS
 {
 };
@@ -23134,15 +23134,15 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
     pointer _Mylast;
     pointer _Myend;
 };
-class FUN_00acefd0_Vector : public vectorS<int>
+class erase_Vector : public vectorS<int>
 {
   public:
-    iterator UpdateState_00acefd0(const_iterator _First_arg, const_iterator _Last_arg);
+    iterator erase_00acefd0(const_iterator _First_arg, const_iterator _Last_arg);
 };
 
 // @fnv 0x00acefd0
 // src: GUESS 0x00acefd0 (confidence: low)
-FUN_00acefd0_Vector::iterator FUN_00acefd0_Vector::UpdateState_00acefd0(const_iterator _First_arg, const_iterator _Last_arg)
+erase_Vector::iterator erase_Vector::erase_00acefd0(const_iterator _First_arg, const_iterator _Last_arg)
 {
     iterator _First = _Make_iter(_First_arg);
     iterator _Last = _Make_iter(_Last_arg);
@@ -23154,9 +23154,9 @@ FUN_00acefd0_Vector::iterator FUN_00acefd0_Vector::UpdateState_00acefd0(const_it
     }
     return (_First);
 }
-}  // namespace fnv_00acefd0
+}  // namespace fnv_erase
 
-namespace fnv_00acf500 {
+namespace fnv_ConstructEmptyObject {
 namespace staging_std {
 template <class T> struct char_traits
 {
@@ -23229,19 +23229,20 @@ template <class _Elem, class _Traits, class _Ax> class basic_string : public _St
 };
 }
 
-struct FUN_00acf500
+struct ConstructEmptyObject_Class
 {
     staging_std::basic_string<char, staging_std::char_traits<char>, staging_std::allocator<char> > a;
     staging_std::basic_string<char, staging_std::char_traits<char>, staging_std::allocator<char> > b;
-    FUN_00acf500();
+    ConstructEmptyObject_Class();
 };
 
 // @fnv 0x00acf500
-FUN_00acf500::FUN_00acf500()
+// src: GUESS 0x00acf500 (confidence: low)
+ConstructEmptyObject_Class::ConstructEmptyObject_Class()
 {}
-}  // namespace fnv_00acf500
+}  // namespace fnv_ConstructEmptyObject
 
-namespace fnv_00acf580 {
+namespace fnv_ResizeElementVector {
 inline void Dead31()
 {
     int d0;
@@ -23276,14 +23277,14 @@ inline void Dead31()
     int d29;
     int d30;
 }
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 struct StrQ
 {
     int m[7];
-    void fopen_0044a730(bool b, unsigned int n);
+    void _Tidy_0044a730(bool b, unsigned int n);
     ~StrQ()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
 };
 struct ElemQ
@@ -23299,7 +23300,7 @@ struct CItQ
     CItQ()
     {}
     CItQ(ElemQ* _Ptr, const VecQ* _Pvector);
-    CItQ& UpdateState_00ad3750(int _Off);
+    CItQ& AdvanceCheckedCursor(int _Off);
 };
 struct ItQ : CItQ
 {
@@ -23309,7 +23310,7 @@ struct ItQ : CItQ
     {}
     ItQ& operator+=(int _Off)
     {
-        (*(CItQ*)this).UpdateState_00ad3750(_Off);
+        (*(CItQ*)this).AdvanceCheckedCursor(_Off);
         return (*this);
     }
     ItQ operator+(int _Off) const
@@ -23338,35 +23339,35 @@ struct VecQ
     {
         return ItQ(_Mylast, this);
     }
-    void UpdateState_00ad1c10(CItQ _Where, unsigned int _Count, const ElemQ& _Val);
-    ItQ FUN_00ad1a90(CItQ _First, CItQ _Last);
-    void ProcessState_00acf580(unsigned int _Newsize, ElemQ _Val);
+    void InsertElementCopies(CItQ _Where, unsigned int _Count, const ElemQ& _Val);
+    ItQ EraseStringPairRange_Class(CItQ _First, CItQ _Last);
+    void ResizeElementVector(unsigned int _Newsize, ElemQ _Val);
 };
 inline CItQ::CItQ(ElemQ* _Ptr, const VecQ* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myaux = _Pvector->_Myownedaux;
     _Myptr = _Ptr;
 }
 // @fnv 0x00acf580
-// src: GUESS 0x00acf580 (confidence: low)
-void VecQ::ProcessState_00acf580(unsigned int _Newsize, ElemQ _Val)
+// src: GUESS 0x00acf580 (confidence: high)
+void VecQ::ResizeElementVector(unsigned int _Newsize, ElemQ _Val)
 {
     int _Unused;
     if (size() < _Newsize)
-        UpdateState_00ad1c10(end(), _Newsize - size(), _Val);
+        InsertElementCopies(end(), _Newsize - size(), _Val);
     else if (_Newsize < size())
     {
-        FUN_00ad1a90(begin() + _Newsize, end());
+        EraseStringPairRange_Class(begin() + _Newsize, end());
         Dead31();
     }
 }
-}  // namespace fnv_00acf580
+}  // namespace fnv_ResizeElementVector
 
-namespace fnv_00acffe0 {
+namespace fnv_InsertStringListElement {
 namespace vecacf {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 struct VcElem
 {
     int unk00;
@@ -23420,7 +23421,7 @@ struct VcConstIterator : VcIterBase
     int operator-(const VcConstIterator& _Right) const
     {
         if (!(this->_Has_container() && this->_Same_container(_Right)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - _Right._Myptr;
     }
 };
@@ -23454,23 +23455,23 @@ struct VcVector : VcContainer
     {
         return VcIterator(_Myfirst, this);
     }
-    void UpdateState_00ad26f0(VcConstIterator _Where, unsigned int _Count, const VcElem& _Val);
-    VcIterator ProcessAndReturnValue_00acffe0(VcConstIterator _Where, const VcElem& _Val);
+    void InsertStringListCopies(VcConstIterator _Where, unsigned int _Count, const VcElem& _Val);
+    VcIterator InsertStringListElement(VcConstIterator _Where, const VcElem& _Val);
 };
 inline VcConstIterator::VcConstIterator(VcElem* _Ptr, const VcContainer* _Pvector)
 {
     if (!(_Pvector != 0 && ((VcVector*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((VcVector*)_Pvector)->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     this->_Set_container(_Pvector);
     _Myptr = _Ptr;
 }
 inline VcConstIterator& VcConstIterator::operator+=(int _Off)
 {
     if (!this->_Has_container())
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     if (!(_Myptr + _Off <= ((VcVector*)this->_Getmycont())->_Mylast &&
           _Myptr + _Off >= ((VcVector*)this->_Getmycont())->_Myfirst))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myptr += _Off;
     return *this;
 }
@@ -23478,46 +23479,47 @@ inline VcConstIterator& VcConstIterator::operator+=(int _Off)
 using namespace vecacf;
 
 // @fnv 0x00acffe0
-// src: GUESS 0x00acffe0 (confidence: low)
-VcIterator VcVector::ProcessAndReturnValue_00acffe0(VcConstIterator _Where, const VcElem& _Val)
+// src: GUESS 0x00acffe0 (confidence: medium)
+VcIterator VcVector::InsertStringListElement(VcConstIterator _Where, const VcElem& _Val)
 {
     unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-    UpdateState_00ad26f0(_Where, 1, _Val);
+    InsertStringListCopies(_Where, 1, _Val);
     return begin() + _Off;
 }
-}  // namespace fnv_00acffe0
+}  // namespace fnv_InsertStringListElement
 
-namespace fnv_00ad02f0 {
+namespace fnv_DestroyOutputSentry {
 inline void Dead2()
 {
     int d0;
     int d1;
 }
-bool FUN_00ec3241();
+bool uncaught_exception_00ec3241();
 struct OstrQ
 {
-    void ProcessState_00ad03e0();
+    void _Osfx();
 };
-struct FUN_00aca9a0
+struct UnlockSentryStreamBuffer_Class
 {
     OstrQ* _Myostr;
-    ~FUN_00aca9a0();
+    ~UnlockSentryStreamBuffer_Class();
 };
-struct FUN_00ad02f0 : FUN_00aca9a0
+struct DestroyOutputSentry_Class : UnlockSentryStreamBuffer_Class
 {
     bool _Ok;
-    ~FUN_00ad02f0();
+    ~DestroyOutputSentry_Class();
 };
 // @fnv 0x00ad02f0
-FUN_00ad02f0::~FUN_00ad02f0()
+// src: GUESS 0x00ad02f0 (confidence: high)
+DestroyOutputSentry_Class::~DestroyOutputSentry_Class()
 {
     Dead2();
-    if (!FUN_00ec3241())
-        _Myostr->ProcessState_00ad03e0();
+    if (!uncaught_exception_00ec3241())
+        _Myostr->_Osfx();
 }
-}  // namespace fnv_00ad02f0
+}  // namespace fnv_DestroyOutputSentry
 
-namespace fnv_00ad03e0 {
+namespace fnv__Osfx {
 inline void Dead73()
 {
     int d0;
@@ -23612,25 +23614,25 @@ struct IosQ : IosBaseQ
 };
 struct OstrQ : virtual IosQ
 {
-    OstrQ& ProcessAndReturnValue_00aca3c0();
-    void ProcessState_00ad03e0();
+    OstrQ& flush_00aca3c0();
+    void _Osfx();
 };
 // @fnv 0x00ad03e0
 // src: GUESS 0x00ad03e0 (confidence: low)
-void OstrQ::ProcessState_00ad03e0()
+void OstrQ::_Osfx()
 {
     try
     {
         if (flags() & 2)
-            ProcessAndReturnValue_00aca3c0();
+            flush_00aca3c0();
     }
     catch (...)
     {}
     Dead73();
 }
-}  // namespace fnv_00ad03e0
+}  // namespace fnv__Osfx
 
-inline void FUN_00ace790_class::IncrementCounter()
+inline void IncrementCounter_Class::IncrementCounter()
 {
     int n = 0;
     n = n + 1;
@@ -23664,22 +23666,22 @@ inline void FUN_00ace790_class::IncrementCounter()
 struct LocaleBlock
 {
     int ptr;
-    LocaleBlock() throw() : ptr(FUN_00ec36a6())
+    LocaleBlock() throw() : ptr(GetCurrentLocaleImpl())
     {
-        ((FUN_00ace790_class*)FUN_00ec34d4())->IncrementCounter();
+        ((IncrementCounter_Class*)GetGlobalLocaleImpl())->IncrementCounter();
     }
 };
 
-struct FUN_00ec3246
+struct ConstructLockMember_Class
 {
     int unk00;
-    FUN_00ec3246();
-    ~FUN_00ec3246();
+    ConstructLockMember_Class();
+    ~ConstructLockMember_Class();
 };
 
-struct FUN_00ad0630
+struct ConstructStreamBuffer_Class
 {
-    FUN_00ec3246 m04;
+    ConstructLockMember_Class m04;
     int unk08;
     int unk0c;
     int unk10;
@@ -23693,24 +23695,25 @@ struct FUN_00ad0630
     int unk30;
     int unk34;
     LocaleBlock* m38;
-    virtual void S00ad0630_vf();
-    FUN_00ad0630();
-    void UpdateFields_00ad0720();
+    virtual void ConstructStreamBuffer_vf();
+    ConstructStreamBuffer_Class();
+    void _Init();
 };
 
-FUN_00ec3246::FUN_00ec3246()
+ConstructLockMember_Class::ConstructLockMember_Class()
 {}
 
-FUN_00ec3246::~FUN_00ec3246()
+ConstructLockMember_Class::~ConstructLockMember_Class()
 {}
 
 // @fnv 0x00ad0630
-FUN_00ad0630::FUN_00ad0630() : m38(new LocaleBlock)
+// src: GUESS 0x00ad0630 (confidence: medium)
+ConstructStreamBuffer_Class::ConstructStreamBuffer_Class() : m38(new LocaleBlock)
 {
-    UpdateFields_00ad0720();
+    _Init();
 }
 
-struct S00ad0720_Obj
+struct _Init_Class
 {
     int unk00;
     int unk04;
@@ -23741,12 +23744,12 @@ struct S00ad0720_Obj
         *_IGcount = (int)(_Last - _Next);
     }
 
-    void UpdateFields_00ad0720();
+    void _Init();
 };
 
 // @fnv 0x00ad0720
 // src: GUESS 0x00ad0720 (confidence: low)
-void S00ad0720_Obj::UpdateFields_00ad0720()
+void _Init_Class::_Init()
 {
     _IGfirst = &_Gfirst, _IPfirst = &_Pfirst;
     _IGnext = &_Gnext, _IPnext = &_Pnext;
@@ -23754,7 +23757,7 @@ void S00ad0720_Obj::UpdateFields_00ad0720()
     setp(0, 0), setg(0, 0, 0);
 }
 
-namespace fnv_00ad10e0 {
+namespace fnv_InsertFilledElements {
 struct ScalarIteratorTag
 {
 };
@@ -23833,18 +23836,18 @@ inline void __cdecl Object_Length_error_Thunk()
     throw VectorLengthError(VectorString("vector<T> too long"));
 }
 
-int __cdecl FUN_00ec7ce3(void*, unsigned int, const void*, unsigned int);
+int __cdecl C44E4A0MemMoveS_00ec7ce3(void*, unsigned int, const void*, unsigned int);
 inline char* scalar_copy(char* _First, char* _Last, char* _Dest, VectorAllocator&, ScalarIteratorTag,
                          CheckedIteratorTag)
 {
     unsigned int _Count = (unsigned int)(_Last - _First);
     char* _Result = _Dest + _Count;
     if (_Count > 0)
-        FUN_00ec7ce3(_Dest, _Count, _First, _Count);
+        C44E4A0MemMoveS_00ec7ce3(_Dest, _Count, _First, _Count);
     return _Result;
 }
 // src: GUESS 0x00ad6ab0 (confidence: low)
-inline char* __cdecl Runtime_UpdateState_00ad6ab0(char* _First, char* _Last, char* _Dest, VectorAllocator* _Al)
+inline char* __cdecl MoveCharsReturnEnd(char* _First, char* _Last, char* _Dest, VectorAllocator* _Al)
 {
     return scalar_copy(checked_base(_First), checked_base(_Last), _Dest, *_Al, pointer_category(_First, _Dest),
                        CheckedIteratorTag());
@@ -23892,7 +23895,7 @@ inline char* scalar_backward(char* _First, char* _Last, char* _Dest, RandomItera
     unsigned int _Count = (unsigned int)(_Last - _First);
     char* _Result = _Dest - _Count;
     if (_Count > 0)
-        FUN_00ec7ce3(_Result, _Count, _First, _Count);
+        C44E4A0MemMoveS_00ec7ce3(_Result, _Count, _First, _Count);
     return _Result;
 }
 inline char* backward_dispatch(char* _First, char* _Last, char* _Dest, RandomIteratorTag _Cat, MoveIteratorTag,
@@ -23901,7 +23904,7 @@ inline char* backward_dispatch(char* _First, char* _Last, char* _Dest, RandomIte
     return scalar_backward(_First, _Last, _Dest, _Cat, pointer_category(_First, _Dest), CheckedIteratorTag());
 }
 // src: GUESS 0x00ab4490 (confidence: low)
-inline char* __cdecl Runtime_EvaluateValue_00ab4490(char* _First, char* _Last, char* _Dest)
+inline char* __cdecl MoveCharsBackward(char* _First, char* _Last, char* _Dest)
 {
     return backward_dispatch(checked_base(_First), checked_base(_Last), _Dest, random_category(_First, _Dest),
                              move_category(_Dest), CheckedIteratorTag());
@@ -23909,7 +23912,7 @@ inline char* __cdecl Runtime_EvaluateValue_00ab4490(char* _First, char* _Last, c
 inline char* copy_dispatch(char* _First, char* _Last, char* _Dest, VectorAllocator& _Al, ScalarIteratorTag,
                            CheckedIteratorTag)
 {
-    return Runtime_UpdateState_00ad6ab0(_First, _Last, _Dest, &_Al);
+    return MoveCharsReturnEnd(_First, _Last, _Dest, &_Al);
 }
 inline char* raw_copy(char* _First, char* _Last, char* _Dest, VectorAllocator& _Al)
 {
@@ -23944,10 +23947,10 @@ inline void range_fill(char* _First, char* _Last, const char& _Val)
 inline char* move_dispatch(char* _First, char* _Last, char* _Dest, VectorAllocator& _Al, MoveIteratorTag,
                            CheckedIteratorTag)
 {
-    return Runtime_UpdateState_00ad6ab0(_First, _Last, _Dest, &_Al);
+    return MoveCharsReturnEnd(_First, _Last, _Dest, &_Al);
 }
 // src: GUESS 0x00ad5e20 (confidence: low)
-inline char* __cdecl Object_ProcessAndReturnValue_00ad5e20(char* _First, char* _Last, char* _Dest, VectorAllocator* _Al)
+inline char* __cdecl UninitializedMoveBytes(char* _First, char* _Last, char* _Dest, VectorAllocator* _Al)
 {
     return move_dispatch(checked_base(_First), checked_base(_Last), _Dest, *_Al, move_category(_Dest),
                          CheckedIteratorTag());
@@ -23992,7 +23995,7 @@ struct ByteVector
     }
     inline char* move(char* begin, char* finish, char* dest)
     {
-        return Object_ProcessAndReturnValue_00ad5e20(begin, finish, dest, &allocator);
+        return UninitializedMoveBytes(begin, finish, dest, &allocator);
     }
     inline char* fill(char* dest, unsigned int count, const char& value)
     {
@@ -24004,11 +24007,11 @@ struct ByteVector
         raw_fill(_Ptr, _Count, _Val, allocator);
         return _Ptr + _Count;
     }
-    void InsertFilledElements_00ad10e0(ByteInsertIterator where, unsigned int count, const char& value);
+    void InsertFilledElements(ByteInsertIterator where, unsigned int count, const char& value);
 };
 // @fnv 0x00ad10e0
 // src: GUESS 0x00ad10e0 (confidence: medium)
-void ByteVector::InsertFilledElements_00ad10e0(ByteInsertIterator where, unsigned int count, const char& value)
+void ByteVector::InsertFilledElements(ByteInsertIterator where, unsigned int count, const char& value)
 {
     unsigned int _Capacity = capacity();
     if (count == 0)
@@ -24067,23 +24070,23 @@ void ByteVector::InsertFilledElements_00ad10e0(ByteInsertIterator where, unsigne
         char _Tmp = value;
         char* _Oldend = last;
         last = move(_Oldend - count, _Oldend, last);
-        Runtime_EvaluateValue_00ab4490(where.position, _Oldend - count, _Oldend);
+        MoveCharsBackward(where.position, _Oldend - count, _Oldend);
         range_fill(where.position, where.position + count, _Tmp);
     }
 }
-}  // namespace fnv_00ad10e0
+}  // namespace fnv_InsertFilledElements
 
-namespace fnv_00ad1a90 {
+namespace fnv_EraseStringPairRange {
 namespace erasead1 {
-void FUN_00ec7c56();
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+void InvalidParameterNoInfoS_00ec7c56();
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -24091,12 +24094,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -24211,12 +24214,12 @@ struct BxString : public BxStringVal
     }
     BxString& assign(const BxString& _Right)
     {
-        return assign(_Right, 0, DAT_010173f0);
+        return assign(_Right, 0, npos_010173f0_2);
     }
     BxString(const BxString& _Right) : BxStringVal(_Right)
     {
         _Tidy();
-        assign(_Right, 0, DAT_010173f0);
+        assign(_Right, 0, npos_010173f0_2);
     }
     ~BxString()
     {
@@ -24232,7 +24235,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         do
         {
@@ -24400,7 +24403,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         return _Myptr()[_Off];
     }
@@ -24415,7 +24418,7 @@ struct BxString : public BxStringVal
         {
             _Count = _Num;
         }
-        if (DAT_010173f0 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
+        if (npos_010173f0_2 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
         {
             _Xlen();
         }
@@ -24432,7 +24435,7 @@ struct BxString : public BxStringVal
         {
             return append(*this, _Ptr - _Myptr(), _Count);
         }
-        if (DAT_010173f0 - _Mysize <= _Count)
+        if (npos_010173f0_2 - _Mysize <= _Count)
         {
             _Xlen();
         }
@@ -24623,7 +24626,7 @@ template <class I, class O, class C> inline O GvCopyOpt(I _First, I _Last, O _De
     O _Result = _Dest + _Off;
     if (_Off > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     }
     return _Result;
 }
@@ -24634,7 +24637,7 @@ inline T2 GvUninitCopy(T1 _First, T1 _Last, T2 _Dest, A&, GvScalarTag, GvRangeCh
     T2 _Result = _Dest + _Count;
     if (_Count > 0)
     {
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     }
     return _Result;
 }
@@ -24738,24 +24741,24 @@ template <class T> struct GvConstIterator : GvIterBase
     GvConstIterator(T* _Ptr, const GvContainer* _Pvector)
     {
         if (!(_Pvector != 0 && ((GvVector<T>*)_Pvector)->_Myfirst <= _Ptr && _Ptr <= ((GvVector<T>*)_Pvector)->_Mylast))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         this->_Set_container(_Pvector);
         _Myptr = _Ptr;
     }
     GvConstIterator& operator+=(int _Off)
     {
         if (!this->_Has_container())
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         if (!(_Myptr + _Off <= ((GvVector<T>*)this->_Getmycont())->_Mylast &&
               _Myptr + _Off >= ((GvVector<T>*)this->_Getmycont())->_Myfirst))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         _Myptr += _Off;
         return *this;
     }
     int operator-(const GvConstIterator& _Right) const
     {
         if (!(this->_Has_container() && this->_Same_container(_Right)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - _Right._Myptr;
     }
 };
@@ -24941,14 +24944,14 @@ struct GvStrPair
 };
 }
 using namespace erasead1;
-struct FUN_00ad1a90 : public GvVector<GvStrPair>
+struct EraseStringPairRange_Class : public GvVector<GvStrPair>
 {
-    GvIterator<GvStrPair> UpdateState_00ad1a90(GvConstIterator<GvStrPair> _First_arg,
+    GvIterator<GvStrPair> EraseStringPairRange(GvConstIterator<GvStrPair> _First_arg,
                                              GvConstIterator<GvStrPair> _Last_arg);
 };
 // @fnv 0x00ad1a90
-// src: GUESS 0x00ad1a90 (confidence: low)
-GvIterator<GvStrPair> FUN_00ad1a90::UpdateState_00ad1a90(GvConstIterator<GvStrPair> _First_arg,
+// src: GUESS 0x00ad1a90 (confidence: high)
+GvIterator<GvStrPair> EraseStringPairRange_Class::EraseStringPairRange(GvConstIterator<GvStrPair> _First_arg,
                                                        GvConstIterator<GvStrPair> _Last_arg)
 {
     GvIterator<GvStrPair> _First = _Make_iter(_First_arg);
@@ -24961,7 +24964,7 @@ GvIterator<GvStrPair> FUN_00ad1a90::UpdateState_00ad1a90(GvConstIterator<GvStrPa
     }
     return _First;
 }
-}  // namespace fnv_00ad1a90
+}  // namespace fnv_EraseStringPairRange
 
 namespace sbufad2 {
 struct SbBadAlloc
@@ -24983,7 +24986,7 @@ template <class T> inline T* SbAllocate(unsigned int count, T*)
     }
     return (T*)operator new(count * sizeof(T));
 }
-int FUN_00ec7c66(void* dst, unsigned int dstSize, const void* src, unsigned int count);
+int acd100_memcpy_s_00ec7c66(void* dst, unsigned int dstSize, const void* src, unsigned int count);
 struct SbSecureTag
 {
 };
@@ -24991,7 +24994,7 @@ struct SbTraits
 {
     static char* _Copy_s(char* first1, unsigned int size, const char* first2, unsigned int count)
     {
-        FUN_00ec7c66(first1, size, first2, count);
+        acd100_memcpy_s_00ec7c66(first1, size, first2, count);
         return first1;
     }
 };
@@ -25058,14 +25061,14 @@ struct SbStringBuf : public SbStreamBuf
     char* _Seekhigh;
     int _Mystate;
     SbAlloc _Al;
-    void UpdateFields_00ad2500(const char* ptr, unsigned int count, int state);
+    void _Init(const char* ptr, unsigned int count, int state);
 };
 }
 using namespace sbufad2;
 
 // @fnv 0x00ad2500
 // src: GUESS 0x00ad2500 (confidence: low)
-void SbStringBuf::UpdateFields_00ad2500(const char* ptr, unsigned int count, int state)
+void SbStringBuf::_Init(const char* ptr, unsigned int count, int state)
 {
     _Seekhigh = 0;
     _Mystate = state;
@@ -25090,7 +25093,7 @@ void SbStringBuf::UpdateFields_00ad2500(const char* ptr, unsigned int count, int
     }
 }
 
-namespace fnv_00ad2640 {
+namespace fnv_DestroyStringRange {
 void __cdecl operator delete(void*) throw();
 
 struct _Nonscalar_ptr_iterator_tag
@@ -25283,7 +25286,7 @@ inline void _Destroy_range(typename _Alloc::pointer _First, typename _Alloc::poi
     _Destroy_range(_First, _Last, _Al, _Ptr_cat(_First, _Last));
 }
 
-struct FUN_00ad2640_class : _Vector_val<VecStr, allocator<VecStr> >
+struct DestroyStringRange_Class : _Vector_val<VecStr, allocator<VecStr> >
 {
     VecStr* _Myfirst;
     VecStr* _Mylast;
@@ -25293,11 +25296,11 @@ struct FUN_00ad2640_class : _Vector_val<VecStr, allocator<VecStr> >
 
 // @fnv 0x00ad2640
 // src: GUESS 0x00ad2640 (confidence: medium)
-void __thiscall FUN_00ad2640_class::_Destroy_range_Thunk(VecStr* _First, VecStr* _Last)
+void __thiscall DestroyStringRange_Class::_Destroy_range_Thunk(VecStr* _First, VecStr* _Last)
 {
     _Destroy_range(_First, _Last, this->_Alval);
 }
-}  // namespace fnv_00ad2640
+}  // namespace fnv_DestroyStringRange
 
 namespace widenad3 {
 struct GvLockit
@@ -25463,28 +25466,28 @@ using namespace widenad3;
 struct GvIos
 {
     GvLocale CopyEntryAndIncrementCounter() const;
-    char ProcessAndReturnValue_00ad30c0(char _Byte) const;
+    char WidenCharacter(char _Byte) const;
 };
 
 // @fnv 0x00ad30c0
-// src: GUESS 0x00ad30c0 (confidence: low)
-char GvIos::ProcessAndReturnValue_00ad30c0(char _Byte) const
+// src: GUESS 0x00ad30c0 (confidence: high)
+char GvIos::WidenCharacter(char _Byte) const
 {
     const GvCtype& _Ctype_fac = GvUseFacet<GvCtype>(CopyEntryAndIncrementCounter());
     return _Ctype_fac.widen(_Byte);
 }
 
-namespace fnv_00ad33c0 {
+namespace fnv_ConstructContainerAuxiliary {
 void __cdecl operator delete(void* _Ptr) throw();
 namespace auxad33 {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
     _Ptr->~T();
 }
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -25492,12 +25495,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -26003,7 +26006,7 @@ template <class I, class O, class C> inline O GvCopyOpt(I _First, I _Last, O _De
     int _Off = _Last - _First;
     O _Result = _Dest + _Off;
     if (_Off > 0)
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     return _Result;
 }
 template <class I, class O> inline O GvUncheckedCopy(I _First, I _Last, O _Dest)
@@ -26038,7 +26041,7 @@ inline F GvUninitCopy(I _First, I _Last, F _Dest, A&, GvScalarTag, GvRangeChecke
     unsigned int _Count = (unsigned int)(_Last - _First);
     F _Result = _Dest + _Count;
     if (_Count > 0)
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     return _Result;
 }
 template <class I, class F, class A> inline F GvUncheckedUninitCopy(I _First, I _Last, F _Dest, A& _Al)
@@ -26129,7 +26132,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Pvector != 0 && ((GvVector<T>*)_Pvector)->_Myfirst <= _Ptr &&
                   _Ptr <= ((GvVector<T>*)_Pvector)->_Mylast))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         this->_Set_container(_Pvector);
@@ -26140,14 +26143,14 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!this->_Has_container())
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         {
             if (!(_Myptr + _Off <= ((GvVector<T>*)this->_Getmycont())->_Mylast &&
                   _Myptr + _Off >= ((GvVector<T>*)this->_Getmycont())->_Myfirst))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         _Myptr += _Off;
@@ -26158,7 +26161,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         do
@@ -26175,7 +26178,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return _Myptr - _Right._Myptr;
@@ -26354,7 +26357,7 @@ template <class T> struct GvVector : GvVectorVal<T>
         {
             if (!(_Pos < size()))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return *(_Myfirst + _Pos);
@@ -26419,17 +26422,18 @@ template <class T> struct GvVector : GvVectorVal<T>
 };
 }
 using namespace auxad33;
-struct FUN_00ad33c0 : GvContainer
+struct ConstructContainerAuxiliary_Class : GvContainer
 {
     GvAlloc<GvAuxCont> _Alaux;
-    explicit FUN_00ad33c0(GvAlloc<char> _Al);
+    explicit ConstructContainerAuxiliary_Class(GvAlloc<char> _Al);
 };
 // @fnv 0x00ad33c0
-FUN_00ad33c0::FUN_00ad33c0(GvAlloc<char> _Al) : _Alaux(_Al)
+// src: GUESS 0x00ad33c0 (confidence: medium)
+ConstructContainerAuxiliary_Class::ConstructContainerAuxiliary_Class(GvAlloc<char> _Al) : _Alaux(_Al)
 {
     _Myownedaux = new (_Alaux.allocate(1)) GvAuxCont(this);
 }
-}  // namespace fnv_00ad33c0
+}  // namespace fnv_ConstructContainerAuxiliary
 
 void __cdecl InvalidParameterNoInfoXD35E0();
 struct ContainerBaseAuxXD35E0
@@ -26476,16 +26480,16 @@ struct VectorXD35E0 : public ContainerBaseAuxXD35E0
     ElemXD35E0* _Mylast;
     ElemXD35E0* _Myend;
 };
-class FUN_00ad35e0_It : public IteratorBaseAuxXD35E0
+class AdvanceCheckedIterator_It : public IteratorBaseAuxXD35E0
 {
   public:
-    FUN_00ad35e0_It& ProcessAndReturnValue_00ad35e0(int _Off);
+    AdvanceCheckedIterator_It& AdvanceCheckedIterator(int _Off);
     ElemXD35E0* _Myptr;
 };
 
 // @fnv 0x00ad35e0
-// src: GUESS 0x00ad35e0 (confidence: low)
-FUN_00ad35e0_It& FUN_00ad35e0_It::ProcessAndReturnValue_00ad35e0(int _Off)
+// src: GUESS 0x00ad35e0 (confidence: high)
+AdvanceCheckedIterator_It& AdvanceCheckedIterator_It::AdvanceCheckedIterator(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXD35E0();
@@ -26535,16 +26539,16 @@ struct VectorXD36A0 : public ContainerBaseAuxXD36A0
     ElemXD36A0* _Mylast;
     ElemXD36A0* _Myend;
 };
-class FUN_00ad36a0_It : public IteratorBaseAuxXD36A0
+class advance_It : public IteratorBaseAuxXD36A0
 {
   public:
-    FUN_00ad36a0_It& ProcessAndReturnValue_00ad36a0(int _Off);
+    advance_It& advance_00ad36a0(int _Off);
     ElemXD36A0* _Myptr;
 };
 
 // @fnv 0x00ad36a0
 // src: GUESS 0x00ad36a0 (confidence: low)
-FUN_00ad36a0_It& FUN_00ad36a0_It::ProcessAndReturnValue_00ad36a0(int _Off)
+advance_It& advance_It::advance_00ad36a0(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXD36A0();
@@ -26607,16 +26611,16 @@ struct VectorXD3750 : public ContainerBaseAuxXD3750
     ElemXD3750* _Mylast;
     ElemXD3750* _Myend;
 };
-class FUN_00ad3750_It : public IteratorBaseAuxXD3750
+class AdvanceCheckedCursor_It : public IteratorBaseAuxXD3750
 {
   public:
-    FUN_00ad3750_It& UpdateState_00ad3750(int _Off);
+    AdvanceCheckedCursor_It& AdvanceCheckedCursor(int _Off);
     ElemXD3750* _Myptr;
 };
 
 // @fnv 0x00ad3750
-// src: GUESS 0x00ad3750 (confidence: low)
-FUN_00ad3750_It& FUN_00ad3750_It::UpdateState_00ad3750(int _Off)
+// src: GUESS 0x00ad3750 (confidence: high)
+AdvanceCheckedCursor_It& AdvanceCheckedCursor_It::AdvanceCheckedCursor(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXD3750();
@@ -26671,16 +26675,16 @@ struct VectorXD3810 : public ContainerBaseAuxXD3810
     ElemXD3810* _Mylast;
     ElemXD3810* _Myend;
 };
-class FUN_00ad3810_It : public IteratorBaseAuxXD3810
+class AdvanceCheckedPosition_It : public IteratorBaseAuxXD3810
 {
   public:
-    FUN_00ad3810_It& UpdateState_00ad3810(int _Off);
+    AdvanceCheckedPosition_It& AdvanceCheckedPosition(int _Off);
     ElemXD3810* _Myptr;
 };
 
 // @fnv 0x00ad3810
-// src: GUESS 0x00ad3810 (confidence: low)
-FUN_00ad3810_It& FUN_00ad3810_It::UpdateState_00ad3810(int _Off)
+// src: GUESS 0x00ad3810 (confidence: high)
+AdvanceCheckedPosition_It& AdvanceCheckedPosition_It::AdvanceCheckedPosition(int _Off)
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoXD3810();
@@ -26691,7 +26695,7 @@ FUN_00ad3810_It& FUN_00ad3810_It::UpdateState_00ad3810(int _Off)
     return *this;
 }
 
-namespace fnv_00ad3ca0 {
+namespace fnv_ConstructLocaleInfo {
 extern "C" int __cdecl memcpy_s(void* _Dst, size_t _DstSize, const void* _Src, size_t _MaxCount);
 namespace staging_std {
 struct _Secure_char_traits_tag
@@ -26801,28 +26805,29 @@ template <class _Elem, class _Traits, class _Ax> class basic_string : public _St
 };
 typedef basic_string<char, char_traits<char>, allocator<char> > string;
 }
-struct FUN_00ec32e3
+struct ConstructLockGuard_Class
 {
-    FUN_00ec32e3(int);
-    ~FUN_00ec32e3();
+    ConstructLockGuard_Class(int);
+    ~ConstructLockGuard_Class();
 };
-class FUN_00ad3ca0
+class ConstructLocaleInfo_Class
 {
   public:
-    FUN_00ad3ca0(const char* pszLocName);
-    FUN_00ec32e3 _Lock;
+    ConstructLocaleInfo_Class(const char* pszLocName);
+    ConstructLockGuard_Class _Lock;
     staging_std::string _Days;
     staging_std::string _Months;
     staging_std::string _Oldlocname;
     staging_std::string _Newlocname;
 };
-void __cdecl FUN_00ec3740(FUN_00ad3ca0*, const char*);
+void __cdecl AssignStringCopy(ConstructLocaleInfo_Class*, const char*);
 // @fnv 0x00ad3ca0
-FUN_00ad3ca0::FUN_00ad3ca0(const char* pszLocName) : _Lock(0)
+// src: GUESS 0x00ad3ca0 (confidence: medium)
+ConstructLocaleInfo_Class::ConstructLocaleInfo_Class(const char* pszLocName) : _Lock(0)
 {
-    FUN_00ec3740(this, pszLocName);
+    AssignStringCopy(this, pszLocName);
 }
-}  // namespace fnv_00ad3ca0
+}  // namespace fnv_ConstructLocaleInfo
 
 class Sub_b7137
 {
@@ -26834,10 +26839,10 @@ class Sub_b7137
     unsigned int m_10;
     unsigned int m_14;
     unsigned int m_18;
-    void fopen_0044a730(int, int);
+    void _Tidy_0044a730(int, int);
     __forceinline ~Sub_b7137()
     {
-        fopen_0044a730(1, 0);
+        _Tidy_0044a730(1, 0);
     }
 };
 
@@ -26845,27 +26850,28 @@ class Base_b7137
 {
   public:
     unsigned int m_00;
-    void FUN_00ec330b();
+    void DestroyLockGuard();
     __forceinline ~Base_b7137()
     {
-        FUN_00ec330b();
+        DestroyLockGuard();
     }
 };
 
-void __cdecl FUN_00ec35d7(void*);
+void __cdecl ReleaseObjectStorage(void*);
 
-class FUN_00ad3db0 : public Base_b7137
+class DestroyLocaleInfo_Class : public Base_b7137
 {
   public:
     Sub_b7137 m_04;
     Sub_b7137 m_20;
     Sub_b7137 m_3c;
     Sub_b7137 m_58;
-    ~FUN_00ad3db0();
+    ~DestroyLocaleInfo_Class();
 };
 
 // @fnv 0x00ad3db0
-FUN_00ad3db0::~FUN_00ad3db0()
+// src: GUESS 0x00ad3db0 (confidence: medium)
+DestroyLocaleInfo_Class::~DestroyLocaleInfo_Class()
 {
     unsigned int u00;
     unsigned int u01;
@@ -26887,7 +26893,7 @@ FUN_00ad3db0::~FUN_00ad3db0()
     unsigned int u17;
     unsigned int u18;
     unsigned int u19;
-    FUN_00ec35d7(this);
+    ReleaseObjectStorage(this);
 }
 
 struct Facet4110
@@ -26924,11 +26930,12 @@ struct Ctype4110 : CtypeBase4110
         std_ctype_char_Tidy();
     }
 
-    Ctype4110* FUN_00ad4110(unsigned int flags);
+    Ctype4110* DeleteCtypeFacet(unsigned int flags);
 };
 
 // @fnv 0x00ad4110
-Ctype4110* Ctype4110::FUN_00ad4110(unsigned int flags)
+// src: GUESS 0x00ad4110 (confidence: high)
+Ctype4110* Ctype4110::DeleteCtypeFacet(unsigned int flags)
 {
     this->Ctype4110::~Ctype4110();
     if (flags & 1)
@@ -26936,7 +26943,7 @@ Ctype4110* Ctype4110::FUN_00ad4110(unsigned int flags)
     return this;
 }
 
-namespace fnv_00ad47f0 {
+namespace fnv_WriteCStringToStream {
 extern "C" size_t __cdecl strlen(const char*);
 namespace staging_std {
 bool __cdecl uncaught_exception();
@@ -27159,8 +27166,8 @@ template <class C, class T> class basic_ostream : public virtual basic_ios<C, T>
 typedef staging_std::char_traits<char> Traits;
 typedef staging_std::basic_ostream<char, Traits> Ostream;
 // @fnv 0x00ad47f0
-// src: GUESS 0x00ad47f0 (confidence: low)
-Ostream& __cdecl Runtime_ProcessEntries_00ad47f0(Ostream& _Ostr, const char* _Val)
+// src: GUESS 0x00ad47f0 (confidence: high)
+Ostream& __cdecl WriteCStringToStream(Ostream& _Ostr, const char* _Val)
 {
     int _State = 0;
     int _Count = (int)Traits::length(_Val);
@@ -27198,9 +27205,9 @@ Ostream& __cdecl Runtime_ProcessEntries_00ad47f0(Ostream& _Ostr, const char* _Va
     _Ostr.setstate(_State);
     return _Ostr;
 }
-}  // namespace fnv_00ad47f0
+}  // namespace fnv_WriteCStringToStream
 
-namespace fnv_00ad5110 {
+namespace fnv_CopyByteRange {
 struct input_iterator_tagS
 {
 };
@@ -27634,15 +27641,15 @@ template <class _Ty> class vectorS : public _Vector_valS<_Ty>
     pointer _Myend;
 };
 // @fnv 0x00ad5110
-// src: GUESS 0x00ad5110 (confidence: low)
-unsigned char* __cdecl Runtime_EvaluateValue_00ad5110(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest)
+// src: GUESS 0x00ad5110 (confidence: high)
+unsigned char* __cdecl CopyByteRange(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest)
 {
     return (_Copy_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                        _Ptr_catS(_First, _Dest), _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ad5110
+}  // namespace fnv_CopyByteRange
 
-namespace fnv_00ad5250 {
+namespace fnv_MoveStringRange {
 namespace staging_std {
 
 struct input_iterator_tag
@@ -27760,16 +27767,16 @@ inline _BidIt2 _Mb_ra(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest, random_acces
 }
 
 // @fnv 0x00ad5250
-// src: GUESS 0x00ad5250 (confidence: low)
-staging_std::String* __cdecl Runtime_EvaluateValue_00ad5250(staging_std::String* _First, staging_std::String* _Last, staging_std::String* _Dest)
+// src: GUESS 0x00ad5250 (confidence: medium)
+staging_std::String* __cdecl MoveStringRange(staging_std::String* _First, staging_std::String* _Last, staging_std::String* _Dest)
 {
     return staging_std::_Mb_ra(staging_std::_Checked_base_local(_First), staging_std::_Checked_base_local(_Last), _Dest,
                        staging_std::_Iter_random_local(_First, _Dest), staging_std::_Move_cat_local(_Dest),
                        staging_std::_Range_checked_iterator_tag());
 }
-}  // namespace fnv_00ad5250
+}  // namespace fnv_MoveStringRange
 
-namespace fnv_00ad5770 {
+namespace fnv_ReadLineFromStream {
 inline void DeadC()
 {
     char c0;
@@ -27860,9 +27867,9 @@ inline void Dead51()
 }
 struct SbQ
 {
-    int UpdateState_00aca9f0();
-    int EvaluateValue_00ace7d0();
-    int ProcessAndReturnValue_00ace860();
+    int current_00aca9f0();
+    int next_00ace7d0();
+    int sbumpc();
 };
 struct IosBaseQ
 {
@@ -27871,7 +27878,7 @@ struct IosBaseQ
     int m_Mystate;
     int m0c[7];
     SbQ* m28;
-    void UpdateState_00ac9ff0(unsigned int st, unsigned char re);
+    void std_ios_base_clear(unsigned int st, unsigned char re);
 };
 struct IosQ : IosBaseQ
 {
@@ -27894,12 +27901,12 @@ struct IosQ : IosBaseQ
     }
     void clear(int st, bool re)
     {
-        IosBaseQ::UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        IosBaseQ::std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void clear2(int st, bool re)
     {
         Dead51();
-        IosBaseQ::UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        IosBaseQ::std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void setstate(int st, bool re = false)
     {
@@ -27915,33 +27922,33 @@ inline bool EqInt(const int& l, const int& r)
 {
     return l == r;
 }
-struct FUN_00ad5770_Q;
+struct ReadLineFromStream_Q;
 
-struct FUN_00ad2fa0
+struct ConstructSentryAndLockBuffer_Class
 {
-    FUN_00ad5770_Q* _Myistr;
-    FUN_00ad2fa0(FUN_00ad5770_Q& s);
-    ~FUN_00ad2fa0();
+    ReadLineFromStream_Q* _Myistr;
+    ConstructSentryAndLockBuffer_Class(ReadLineFromStream_Q& s);
+    ~ConstructSentryAndLockBuffer_Class();
 };
-struct FUN_00aca9a0 : FUN_00ad2fa0
+struct UnlockSentryStreamBuffer_Class : ConstructSentryAndLockBuffer_Class
 {
     bool _Ok;
-    FUN_00aca9a0(FUN_00ad5770_Q& s, bool n);
-    ~FUN_00aca9a0();
+    UnlockSentryStreamBuffer_Class(ReadLineFromStream_Q& s, bool n);
     operator bool() const
     {
         return _Ok;
     }
 };
-struct FUN_00ad5770_Q : virtual IosQ
+struct ReadLineFromStream_Q : virtual IosQ
 {
     int _Chcount;
-    bool ProcessEntries_00ace390(bool n);
+    bool prefix_00ace390(bool n);
 };
 // @fnv 0x00ad5770
-inline FUN_00aca9a0::FUN_00aca9a0(FUN_00ad5770_Q& s, bool n) : FUN_00ad2fa0(s)
+// src: GUESS 0x00ad5770 (confidence: high)
+inline UnlockSentryStreamBuffer_Class::UnlockSentryStreamBuffer_Class(ReadLineFromStream_Q& s, bool n) : ConstructSentryAndLockBuffer_Class(s)
 {
-    _Ok = _Myistr->ProcessEntries_00ace390(n);
+    _Ok = _Myistr->prefix_00ace390(n);
 }
 struct AlQ
 {
@@ -27982,11 +27989,11 @@ inline int ToInt(const char& c)
     return (unsigned char)c;
 }
 // src: GUESS 0x00ad5770 (confidence: low)
-FUN_00ad5770_Q& Runtime_ProcessEntries_00ad5770(FUN_00ad5770_Q& _Istr, StrQ& _Str, const char _Delim)
+ReadLineFromStream_Q& ReadLineFromStream(ReadLineFromStream_Q& _Istr, StrQ& _Str, const char _Delim)
 {
     int _State = 0;
     bool _Changed = false;
-    const FUN_00aca9a0 _Ok(_Istr, true);
+    const UnlockSentryStreamBuffer_Class _Ok(_Istr, true);
     if (_Ok)
     {
         try
@@ -27994,9 +28001,9 @@ FUN_00ad5770_Q& Runtime_ProcessEntries_00ad5770(FUN_00ad5770_Q& _Istr, StrQ& _St
             _Str.EraseRange(0, (unsigned int)-1);
             const int _Metadelim = ToInt(_Delim);
             Dead6();
-            int _Meta = _Istr.rdbuf()->UpdateState_00aca9f0();
+            int _Meta = _Istr.rdbuf()->current_00aca9f0();
             Dead1();
-            for (;; _Meta = _Istr.rdbuf()->EvaluateValue_00ace7d0())
+            for (;; _Meta = _Istr.rdbuf()->next_00ace7d0())
                 if (EqInt(Eof(), _Meta))
                 {
                     _State |= 1;
@@ -28006,7 +28013,7 @@ FUN_00ad5770_Q& Runtime_ProcessEntries_00ad5770(FUN_00ad5770_Q& _Istr, StrQ& _St
                 {
                     _Changed = true;
                     Dead5();
-                    _Istr.rdbuf()->ProcessAndReturnValue_00ace860();
+                    _Istr.rdbuf()->sbumpc();
                     break;
                 }
                 else
@@ -28036,9 +28043,9 @@ FUN_00ad5770_Q& Runtime_ProcessEntries_00ad5770(FUN_00ad5770_Q& _Istr, StrQ& _St
     Dead2();
     return _Istr;
 }
-}  // namespace fnv_00ad5770
+}  // namespace fnv_ReadLineFromStream
 
-namespace fnv_00ad5b00 {
+namespace fnv_FillConstructStrings {
 extern "C" int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 extern "C" int __cdecl memmove_s(void*, size_t, const void*, size_t);
 void __cdecl operator delete(void*);
@@ -28183,7 +28190,7 @@ template <class E, class A> class Str : public Val<E, A>
         Tr<E>::assign(data()[mysize = n], E());
     }
 // src: XBOX_PDB 0x0044a730
-    void fopen_0044a730(bool built = false, size_type neu = 0)
+    void _Tidy_0044a730(bool built = false, size_type neu = 0)
     {
         if (!built)
             ;
@@ -28218,13 +28225,13 @@ template <class E, class A> class Str : public Val<E, A>
             }
             catch (...)
             {
-                fopen_0044a730(true);
+                _Tidy_0044a730(true);
                 throw;
             }
         }
         if (0 < oldlen)
             th::copy_s<Tr<E> >(p, newres + 1, data(), oldlen);
-        fopen_0044a730(true);
+        _Tidy_0044a730(true);
         bx.ptr = p;
         myres = newres;
         eos(oldlen);
@@ -28236,7 +28243,7 @@ template <class E, class A> class Str : public Val<E, A>
         if (myres < newsize)
             copy(newsize, mysize);
         else if (trim && newsize < 16)
-            fopen_0044a730(true, newsize < mysize ? newsize : mysize);
+            _Tidy_0044a730(true, newsize < mysize ? newsize : mysize);
         else if (newsize == 0)
             eos(0);
         return (0 < newsize);
@@ -28272,12 +28279,12 @@ template <class E, class A> class Str : public Val<E, A>
     }
     Str(const Str& r) : Val<E, A>(r)
     {
-        fopen_0044a730();
+        _Tidy_0044a730();
         assign(r, 0, npos);
     }
     ~Str()
     {
-        fopen_0044a730(true);
+        _Tidy_0044a730(true);
     }
 };
 // src: GUESS 0x00ad6990 (confidence: medium)
@@ -28298,8 +28305,8 @@ template <class T> struct Box
     }
 };
 // @fnv 0x00ad5b00
-// src: GUESS 0x00ad5b00 (confidence: medium)
-void __cdecl Object_DestroyElementRange_00ad5b00(Str<char, Al<char> >* _First, unsigned _Count, const Str<char, Al<char> >& _Val,
+// src: GUESS 0x00ad5b00 (confidence: high)
+void __cdecl FillConstructStrings(Str<char, Al<char> >* _First, unsigned _Count, const Str<char, Al<char> >& _Val,
                           Box<Str<char, Al<char> > >& _Al)
 {
     typedef Str<char, Al<char> > S;
@@ -28316,9 +28323,9 @@ void __cdecl Object_DestroyElementRange_00ad5b00(Str<char, Al<char> >* _First, u
         throw;
     }
 }
-}  // namespace fnv_00ad5b00
+}  // namespace fnv_FillConstructStrings
 
-struct S00ad5bd0_Elem
+struct ConstructElementArray_Elem
 {
     int unk00;
     int unk04;
@@ -28335,13 +28342,13 @@ struct S00ad5bd0_Elem
     int unk30;
     int unk34;
 
-    int FUN_00ad3000(int a);
-    void FUN_00ad6a30(int a);
+    int ConstructPairCopy_Class(int a);
+    void kill_Class(int a);
 };
 
-struct S00ad5bd0_Blk
+struct ConstructElementArray_Blk
 {
-    ~S00ad5bd0_Blk()
+    ~ConstructElementArray_Blk()
     {}
     int unk00;
     int unk04;
@@ -28363,43 +28370,43 @@ struct S00ad5bd0_Blk
     int unk44;
 };
 
-struct S00ad5bd0_Tmp
+struct ConstructElementArray_Tmp
 {
     int v;
-    S00ad5bd0_Tmp()
+    ConstructElementArray_Tmp()
     {}
-    ~S00ad5bd0_Tmp()
+    ~ConstructElementArray_Tmp()
     {}
 };
 
 // @fnv 0x00ad5bd0
-// src: GUESS 0x00ad5bd0 (confidence: low)
-void Runtime_ProcessEntries_00ad5bd0(S00ad5bd0_Elem* arr, unsigned int count, int flag)
+// src: GUESS 0x00ad5bd0 (confidence: medium)
+void ConstructElementArray(ConstructElementArray_Elem* arr, unsigned int count, int flag)
 {
-    S00ad5bd0_Elem* start = arr;
+    ConstructElementArray_Elem* start = arr;
 
     try
     {
         for (; count > 0; --count, ++arr)
         {
-            S00ad5bd0_Elem* current2 = arr;
-            S00ad5bd0_Elem* target3 = current2;
+            ConstructElementArray_Elem* current2 = arr;
+            ConstructElementArray_Elem* target3 = current2;
             int spare;
-            S00ad5bd0_Blk guard3;
-            int result = target3 ? target3->FUN_00ad3000(flag) : 0;
+            ConstructElementArray_Blk guard3;
+            int result = target3 ? target3->ConstructPairCopy_Class(flag) : 0;
         }
     }
     catch (...)
     {
         for (; start != arr; ++start)
         {
-            start->FUN_00ad6a30(0);
+            start->kill_Class(0);
         }
-        FUN_00ec7894(0, 0);
+        __CxxThrowException_00ec7894(0, 0);
     }
 }
 
-struct S00ad5cc0_Base
+struct S_Construct_Base
 {
     void* m_p;
     int unk04;
@@ -28407,49 +28414,49 @@ struct S00ad5cc0_Base
     int unk0C;
     int unk10;
     int unk14;
-    S00ad5cc0_Base(const S00ad5cc0_Base& o);
-    ~S00ad5cc0_Base()
+    S_Construct_Base(const S_Construct_Base& o);
+    ~S_Construct_Base()
     {
         delete m_p;
     }
 };
-struct S00ad5cc0_Elem : S00ad5cc0_Base
+struct S_Construct_Elem : S_Construct_Base
 {
     void DestroyAndClearElementStorage();
-    ~S00ad5cc0_Elem()
+    ~S_Construct_Elem()
     {
         DestroyAndClearElementStorage();
     }
 };
-template <class T> inline void S00ad5cc0_Construct(T* p, const T& v)
+template <class T> inline void S_Construct_Construct(T* p, const T& v)
 {
     void* vp = p;
     ::new (vp) T(v);
 }
-template <class T> inline void S00ad5cc0_Destroy(T* p)
+template <class T> inline void S_Construct_Destroy(T* p)
 {
     int scratch[14];
     p->~T();
 }
 // @fnv 0x00ad5cc0
 // src: GUESS 0x00ad5cc0 (confidence: low)
-void __cdecl Object_ProcessEntries_00ad5cc0(S00ad5cc0_Elem* first, unsigned int count, const S00ad5cc0_Elem& val)
+void __cdecl S_Construct(S_Construct_Elem* first, unsigned int count, const S_Construct_Elem& val)
 {
-    S00ad5cc0_Elem* next = first;
+    S_Construct_Elem* next = first;
     try
     {
         for (; 0 < count; --count, ++first)
-            S00ad5cc0_Construct(first, val);
+            S_Construct_Construct(first, val);
     }
     catch (...)
     {
         for (; next != first; ++next)
-            S00ad5cc0_Destroy(next);
+            S_Construct_Destroy(next);
         throw;
     }
 }
 
-namespace fnv_00ad5ec0 {
+namespace fnv_CopyStringPairRange {
 extern "C" int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 extern "C" int __cdecl memmove_s(void*, size_t, const void*, size_t);
 void* __cdecl operator new(unsigned int);
@@ -28761,17 +28768,17 @@ void assign_string(staging_std::basic_string<char, staging_std::char_traits<char
 }
 
 // @fnv 0x00ad5ec0
-// src: GUESS 0x00ad5ec0 (confidence: low)
-TwoStr* __cdecl Object_ProcessAndReturnValue_00ad5ec0(TwoStr* _First, TwoStr* _Last, TwoStr* _Dest)
+// src: GUESS 0x00ad5ec0 (confidence: medium)
+TwoStr* __cdecl CopyStringPairRange(TwoStr* _First, TwoStr* _Last, TwoStr* _Dest)
 {
     TwoStr* _Result = _Dest + (_Last - _First);
     staging_std::_Copy_opt(_First, _Last, staging_std::_Checked_base(_Dest), staging_std::forward_iterator_tag(),
                    staging_std::_Nonscalar_ptr_iterator_tag());
     return _Result;
 }
-}  // namespace fnv_00ad5ec0
+}  // namespace fnv_CopyStringPairRange
 
-namespace fnv_00ad5f80 {
+namespace fnv_UninitializedMoveElements {
 struct input_iterator_tagS
 {
 };
@@ -29151,15 +29158,15 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00ad5f80
-// src: GUESS 0x00ad5f80 (confidence: low)
-ElemMOVE* __cdecl Object_ProcessAndReturnValue_00ad5f80(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00ad5f80 (confidence: medium)
+ElemMOVE* __cdecl UninitializedMoveElements(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ad5f80
+}  // namespace fnv_UninitializedMoveElements
 
-namespace fnv_00ad6040 {
+namespace fnv_UninitializedMoveItems {
 struct input_iterator_tagS
 {
 };
@@ -29539,15 +29546,15 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00ad6040
-// src: GUESS 0x00ad6040 (confidence: low)
-ElemMOVE* __cdecl Object_ProcessAndReturnValue_00ad6040(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00ad6040 (confidence: medium)
+ElemMOVE* __cdecl UninitializedMoveItems(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ad6040
+}  // namespace fnv_UninitializedMoveItems
 
-namespace fnv_00ad6800 {
+namespace fnv_CopyStringPairsBackward {
 extern "C" int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 extern "C" int __cdecl memmove_s(void*, size_t, const void*, size_t);
 
@@ -29864,8 +29871,8 @@ inline _BidIt2 _Copy_backward_opt(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest, 
 typedef staging_std::pair<staging_std::string, staging_std::string> PairSS;
 
 // @fnv 0x00ad6800
-// src: GUESS 0x00ad6800 (confidence: low)
-PairSS* __cdecl Object_ProcessAndReturnValue_00ad6800(PairSS* _First, PairSS* _Last, PairSS* _Dest, staging_std::random_access_iterator_tag,
+// src: GUESS 0x00ad6800 (confidence: high)
+PairSS* __cdecl CopyStringPairsBackward(PairSS* _First, PairSS* _Last, PairSS* _Dest, staging_std::random_access_iterator_tag,
                              staging_std::_Nonscalar_ptr_iterator_tag, staging_std::_Range_checked_iterator_tag)
 {
     PairSS* _Result = _Dest - (_Last - _First);
@@ -29879,9 +29886,9 @@ template <class _Elem, class _Traits, class _Ax>
 const typename basic_string<_Elem, _Traits, _Ax>::size_type basic_string<_Elem, _Traits, _Ax>::npos =
     (typename basic_string<_Elem, _Traits, _Ax>::size_type)(-1);
 }
-}  // namespace fnv_00ad6800
+}  // namespace fnv_CopyStringPairsBackward
 
-namespace fnv_00ad68c0 {
+namespace fnv_CopyConstructStrings {
 void __cdecl operator delete(void*);
 extern "C" int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 struct SecureTag
@@ -29992,8 +29999,8 @@ struct CheckedTag
 {
 };
 // @fnv 0x00ad68c0
-// src: GUESS 0x00ad68c0 (confidence: medium)
-String* __cdecl Object_DestroyElementRange_00ad68c0(String* first, String* last, String* dest, Alloc<String>& al, NonscalarTag, CheckedTag)
+// src: GUESS 0x00ad68c0 (confidence: high)
+String* __cdecl CopyConstructStrings(String* first, String* last, String* dest, Alloc<String>& al, NonscalarTag, CheckedTag)
 {
     String* next = dest;
     try
@@ -30009,7 +30016,7 @@ String* __cdecl Object_DestroyElementRange_00ad68c0(String* first, String* last,
     }
     return dest;
 }
-}  // namespace fnv_00ad68c0
+}  // namespace fnv_CopyConstructStrings
 
 struct Str28
 {
@@ -30065,8 +30072,8 @@ __declspec(noinline) void Pair56::kill(int)
     b.~Str28();
 }
 // @fnv 0x00ad6d30
-// src: GUESS 0x00ad6d30 (confidence: low)
-Pair56* __cdecl Runtime_AllocateStorage_00ad6d30(Pair56* first, Pair56* last, Pair56* dest)
+// src: GUESS 0x00ad6d30 (confidence: high)
+Pair56* __cdecl CopyConstructPairs(Pair56* first, Pair56* last, Pair56* dest)
 {
     Pair56* next = dest;
     try
@@ -30101,21 +30108,21 @@ template <> inline NiPointer<NiAVObject>::~NiPointer()
     if (m_pObject)
         reinterpret_cast<NiRefObject*>(m_pObject)->DecRefCount();
 }
-extern NiPoint3 DAT_011f426c;
-BSAudioManager* __cdecl BSAudioManager_QInstance_00ad9060();
-struct FUN_00ad8650_cls
+extern NiPoint3 ZERO_011f426c;
+BSAudioManager* __cdecl QInstance();
+struct ExitDialogue_Class
 {
     void BSAudio_ExitDialogue();
 };
 // @fnv 0x00ad8650
-// src: XBOX_PDB 0x00ad8650
+// src: XBOX_RETAIL_PDB 0x00ad8650
 // pdb: BSAudio::ExitDialogue | BSAudio.obj | retail, upstream name already matches, high
-void FUN_00ad8650_cls::BSAudio_ExitDialogue()
+void ExitDialogue_Class::BSAudio_ExitDialogue()
 {
-    BSAudioManager_QInstance_00ad9060()->BSAudioManager_ComposeMessage(0xd, 0, 0, 0, 0, DAT_011f426c);
+    QInstance()->BSAudioManager_ComposeMessage(0xd, 0, 0, 0, 0, ZERO_011f426c);
 }
 
-namespace fnv_00ac2060 {
+namespace fnv_UninitializedCopyInts {
 struct input_iterator_tagS
 {
 };
@@ -30625,16 +30632,16 @@ inline _BidIt2 _Move_backward_optS(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest,
                                _Range_checked_iterator_tagS());
 }
 // @fnv 0x00ac2060
-// src: GUESS 0x00ac2060 (confidence: low)
-int* __cdecl Object_ProcessAndReturnValue_00ac2060(_Vector_const_iteratorS<int> _First, _Vector_const_iteratorS<int> _Last, int* _Dest)
+// src: GUESS 0x00ac2060 (confidence: high)
+int* __cdecl UninitializedCopyInts_00ac2060(_Vector_const_iteratorS<int> _First, _Vector_const_iteratorS<int> _Last, int* _Dest)
 {
     return (_Uninit_copyS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Ptr_catS(_First, _Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ac2060
+}  // namespace fnv_UninitializedCopyInts
 
-namespace fnv_00ac30c0 {
-extern int DAT_010173f0;
+namespace fnv_CopyBackwardItems {
+extern int npos_010173f0_2;
 
 struct input_iterator_tag
 {
@@ -30681,7 +30688,7 @@ struct String28
     String28& assign(const String28& right, unsigned int off, unsigned int count);
     String28& operator=(const String28& right)
     {
-        return assign(right, 0, DAT_010173f0);
+        return assign(right, 0, npos_010173f0_2);
     }
 };
 
@@ -30733,8 +30740,8 @@ inline _BidIt2 _Copy_backward_opt_fwd(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _De
 }
 
 // @fnv 0x00ac30c0
-// src: GUESS 0x00ac30c0 (confidence: low)
-Elem* __cdecl Object_ProcessAndReturnValue_00ac30c0(Elem* _First, Elem* _Last, Elem* _Dest, random_access_iterator_tag,
+// src: GUESS 0x00ac30c0 (confidence: high)
+Elem* __cdecl CopyBackwardItems(Elem* _First, Elem* _Last, Elem* _Dest, random_access_iterator_tag,
                            _Nonscalar_ptr_iterator_tag, _Range_checked_iterator_tag)
 {
     Elem* _Result = _Dest - (_Last - _First);
@@ -30742,7 +30749,7 @@ Elem* __cdecl Object_ProcessAndReturnValue_00ac30c0(Elem* _First, Elem* _Last, E
                            _Range_checked_iterator_tag());
     return _Result;
 }
-}  // namespace fnv_00ac30c0
+}  // namespace fnv_CopyBackwardItems
 
 void __cdecl operator delete(void* pv);
 
@@ -30883,11 +30890,12 @@ class StringbufDataE0D0 : public basic_streambufE0D0
     allocatorE0D0<_Elem> _Al;
 };
 
-class FUN_00ace0d0 : public StringbufDataE0D0
+class DestroyStringBuffer_Class : public StringbufDataE0D0
 {
 // @fnv 0x00ace0d0
+// src: GUESS 0x00ace0d0 (confidence: medium)
   public:
-    virtual ~FUN_00ace0d0()
+    virtual ~DestroyStringBuffer_Class()
     {
         _Tidy();
     }
@@ -30895,10 +30903,10 @@ class FUN_00ace0d0 : public StringbufDataE0D0
 
 void* MakeStringbufE0D0()
 {
-    return new FUN_00ace0d0;
+    return new DestroyStringBuffer_Class;
 }
 
-namespace fnv_00ace1c0 {
+namespace fnv_DestroyFileBuffer {
 struct File
 {
     char* _ptr;
@@ -31187,11 +31195,12 @@ int BufBase::overflow(int)
     return -1;
 }
 
-class FUN_00ace1c0 : public BufBase
+class DestroyFileBuffer_Class : public BufBase
 {
 // @fnv 0x00ace1c0
+// src: GUESS 0x00ace1c0 (confidence: medium)
   public:
-    virtual ~FUN_00ace1c0()
+    virtual ~DestroyFileBuffer_Class()
     {
         if (closef)
             close();
@@ -31200,9 +31209,9 @@ class FUN_00ace1c0 : public BufBase
 
 void* force_emit()
 {
-    return new FUN_00ace1c0();
+    return new DestroyFileBuffer_Class();
 }
-}  // namespace fnv_00ace1c0
+}  // namespace fnv_DestroyFileBuffer
 
 inline void Dead24()
 {
@@ -31246,17 +31255,17 @@ struct Str8Q : StrValQ
     } _Bx;
     unsigned int _Mysize;
     unsigned int _Myres;
-    void fopen_0044a730(bool _Built, unsigned int _Newsize);
-    Str8Q& InitializeFields_00ad0360(unsigned int _Count, char _Ch);
+    void _Tidy_0044a730(bool _Built, unsigned int _Newsize);
+    Str8Q& AssignRepeatedChar(unsigned int _Count, char _Ch);
     Str8Q& AppendChars(unsigned int _Count, char _Ch);
     Str8Q(unsigned int _Count, char _Ch)
     {
-        fopen_0044a730(false, 0);
-        InitializeFields_00ad0360(_Count, _Ch);
+        _Tidy_0044a730(false, 0);
+        AssignRepeatedChar(_Count, _Ch);
     }
     ~Str8Q()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
     char* _Myptr()
     {
@@ -31292,10 +31301,10 @@ struct CvtQ
         return do_unshift(_State, _First2, _Last2, _Mid2);
     }
 };
-extern "C" unsigned int __cdecl FUN_00ecb086(const void*, unsigned int, unsigned int, void*);
+extern "C" unsigned int __cdecl WriteFileElements(const void*, unsigned int, unsigned int, void*);
 // @fnv 0x00acfcd0
-// src: GUESS 0x00acfcd0 (confidence: low)
-bool S_00acfb90_Class::ProcessEntries_00acfcd0()
+// src: GUESS 0x00acfcd0 (confidence: high)
+bool close_Class::FlushShiftSequence()
 {
     if (unk3c == 0 || !*(bool*)((char*)this + 0x41))
         return true;
@@ -31313,7 +31322,7 @@ bool S_00acfb90_Class::ProcessEntries_00acfcd0()
                 *(bool*)((char*)this + 0x41) = false;
             case 1: {
                 unsigned int _Count = _Dest - &*_Str.begin();
-                if (0 < _Count && _Count != FUN_00ecb086(&*_Str.begin(), 1, _Count, unk4c))
+                if (0 < _Count && _Count != WriteFileElements(&*_Str.begin(), 1, _Count, unk4c))
                     return false;
                 if (!*(bool*)((char*)this + 0x41))
                     return true;
@@ -31330,7 +31339,7 @@ bool S_00acfb90_Class::ProcessEntries_00acfcd0()
     }
 }
 
-namespace fnv_00ad0210 {
+namespace fnv_ConstructOutputSentry {
 inline void Dead61()
 {
     int d0;
@@ -31426,32 +31435,33 @@ struct IosQ : IosBaseQ
 };
 struct OstrQ : virtual IosQ
 {
-    OstrQ& ProcessAndReturnValue_00aca3c0();
+    OstrQ& flush_00aca3c0();
 };
-struct FUN_00ad2fa0
+struct ConstructSentryAndLockBuffer_Class
 {
     OstrQ* _Myostr;
-    FUN_00ad2fa0(OstrQ& s);
-    ~FUN_00ad2fa0();
+    ConstructSentryAndLockBuffer_Class(OstrQ& s);
+    ~ConstructSentryAndLockBuffer_Class();
 };
-struct FUN_00ad0210_Q : FUN_00ad2fa0
+struct ConstructOutputSentry_Q : ConstructSentryAndLockBuffer_Class
 {
     bool _Ok;
-    FUN_00ad0210_Q(OstrQ& s);
+    ConstructOutputSentry_Q(OstrQ& s);
 };
 // @fnv 0x00ad0210
-FUN_00ad0210_Q::FUN_00ad0210_Q(OstrQ& _Ostr) : FUN_00ad2fa0(_Ostr)
+// src: GUESS 0x00ad0210 (confidence: high)
+ConstructOutputSentry_Q::ConstructOutputSentry_Q(OstrQ& _Ostr) : ConstructSentryAndLockBuffer_Class(_Ostr)
 {
     Dead2();
     if (_Ostr.good() && _Ostr.tie() != 0)
-        _Ostr.tie()->ProcessAndReturnValue_00aca3c0();
+        _Ostr.tie()->flush_00aca3c0();
     Dead61();
     _Ok = _Ostr.good();
 }
-}  // namespace fnv_00ad0210
+}  // namespace fnv_ConstructOutputSentry
 
-namespace fnv_00ad5180 {
-// A 24-byte std::vector element: 0x00ad61e0 = its operator=; FUN_00ad5180 = std::copy over a range of them.
+namespace fnv_CopyVectorRange {
+// A 24-byte std::vector element: 0x00ad61e0 = its operator=; CopyVectorRange = std::copy over a range of them.
 struct StdVector24
 {
     int unk00;
@@ -31460,9 +31470,9 @@ struct StdVector24
     int unk0C;
     int unk10;
     int unk14;
-    // /Ob1 size-refuses this body after reserving one slot per local. Those slots are the dead gap in FUN_00ad5180.
+    // /Ob1 size-refuses this body after reserving one slot per local. Those slots are the dead gap in CopyVectorRange.
 // src: GUESS 0x00ad61e0 (confidence: low)
-    inline StdVector24& ReleaseStorage_00ad61e0(const StdVector24& _Right)
+    inline StdVector24& AssignVector(const StdVector24& _Right)
     {
         int l0, l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20, l21, l22,
             l23, l24, l25, l26, l27, l28, l29, l30, l31, l32, l33, l34, l35, l36, l37, l38, l39, l40, l41, l42, l43,
@@ -31594,7 +31604,7 @@ inline _OutIt _Copy_opt(_InIt _First, _InIt _Last, _OutIt _Dest, _InOutItCat, _N
                         _Range_checked_iterator_tag)
 {
     for (; _First != _Last; ++_Dest, ++_First)
-        _Dest->ReleaseStorage_00ad61e0(*_First);
+        _Dest->AssignVector(*_First);
     return (_Dest);
 }
 template <class _InIt, class _OutIt>
@@ -31607,15 +31617,15 @@ inline _OutIt _Copy_opt(_InIt _First, _InIt _Last, _OutIt _Dest, random_access_i
     return _Result;
 }
 // @fnv 0x00ad5180
-// src: GUESS 0x00ad5180 (confidence: low)
-StdVector24* __cdecl Object_ProcessAndReturnValue_00ad5180(StdVector24* _First, StdVector24* _Last, StdVector24* _Dest)
+// src: GUESS 0x00ad5180 (confidence: medium)
+StdVector24* __cdecl CopyVectorRange(StdVector24* _First, StdVector24* _Last, StdVector24* _Dest)
 {
     return _Copy_opt(_Checked_base(_First), _Checked_base(_Last), _Dest, _Iter_random(_First, _Dest),
                      _Ptr_cat(_First, _Dest), _Range_checked_iterator_tag());
 }
-}  // namespace fnv_00ad5180
+}  // namespace fnv_CopyVectorRange
 
-namespace fnv_00ad5e20 {
+namespace fnv_UninitializedMoveBytes {
 struct input_iterator_tagS
 {
 };
@@ -32094,20 +32104,20 @@ inline _BidIt2 _Move_backward_optS(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest,
                                _Range_checked_iterator_tagS());
 }
 // @fnv 0x00ad5e20
-// src: GUESS 0x00ad5e20 (confidence: low)
-unsigned char* __cdecl Object_ProcessAndReturnValue_00ad5e20(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest,
+// src: GUESS 0x00ad5e20 (confidence: high)
+unsigned char* __cdecl UninitializedMoveBytes(unsigned char* _First, unsigned char* _Last, unsigned char* _Dest,
                                     allocatorS<unsigned char>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ad5e20
+}  // namespace fnv_UninitializedMoveBytes
 
-struct TreeNode00acf0b0
+struct TreeNode_TreeNode
 {
-    TreeNode00acf0b0* m_00;
-    TreeNode00acf0b0* m_04;
-    TreeNode00acf0b0* m_08;
+    TreeNode_TreeNode* m_00;
+    TreeNode_TreeNode* m_04;
+    TreeNode_TreeNode* m_08;
     int m_0c;
     int m_10;
     int m_14;
@@ -32125,56 +32135,56 @@ struct TreeNode00acf0b0
     char m_44;
     char m_45;
 
-    void FUN_00ad5490();
+    void DestroyTrivialObject_Class();
     static void Dead11()
     {
         int aiD[11];
     }
     void Destroy(unsigned int flags)
     {
-        FUN_00ad5490();
+        DestroyTrivialObject_Class();
         if (flags & 1)
-            FormHeapFreeAndLog_00401030(this);
+            TESFile_FreeDecompressedBuffer(this);
         Dead11();
     }
 };
 
 // @fnv 0x00acf0b0
 // src: GUESS 0x00acf0b0 (confidence: low)
-void FUN_00acb1a0_cls::ProcessEntries_00acf0b0(void* p)
+void ResetListSentinel_Class::TreeNode_00acf0b0(void* p)
 {
-    for (TreeNode00acf0b0* node = (TreeNode00acf0b0*)p; !node->m_45; p = node)
+    for (TreeNode_TreeNode* node = (TreeNode_TreeNode*)p; !node->m_45; p = node)
     {
-        ProcessEntries_00acf0b0(node->m_08);
+        TreeNode_00acf0b0(node->m_08);
         node = node->m_00;
-        ((TreeNode00acf0b0*)p)->Destroy(0);
-        FormHeapFreeAndLog_00401030(p);
+        ((TreeNode_TreeNode*)p)->Destroy(0);
+        TESFile_FreeDecompressedBuffer(p);
     }
 }
 
-namespace fnv_00ac2540 {
+namespace fnv_UninitializedFillElements_00ac2540 {
 struct PoolX
 {
     void MemoryManager_Deallocate(void* apMem);
 };
-extern "C" PoolX g_pool_011f6238;
+extern "C" PoolX g_pool_g_memoryManager;
 inline void* operator new(unsigned int, void* p)
 {
     return p;
 }
 inline void operator delete(void*, void*)
 {}
-struct FUN_00ac0530
+struct CopyStringAndMember_Class
 {
     char b[0x34];
-    void FUN_0065ed70();
-    FUN_00ac0530(const FUN_00ac0530& o);
+    void DestroyEmptyElement52Byte_Class();
+    CopyStringAndMember_Class(const CopyStringAndMember_Class& o);
 };
-inline void Del(FUN_00ac0530* p, unsigned int f)
+inline void Del(CopyStringAndMember_Class* p, unsigned int f)
 {
-    p->FUN_0065ed70();
+    p->DestroyEmptyElement52Byte_Class();
     if (f & 1)
-        g_pool_011f6238.MemoryManager_Deallocate(p);
+        g_pool_g_memoryManager.MemoryManager_Deallocate(p);
 }
 inline void DeadX()
 {
@@ -32205,17 +32215,17 @@ inline void DeadX()
     int x24;
     int x25;
 }
-inline void Construct(FUN_00ac0530* p, const FUN_00ac0530& v)
+inline void Construct(CopyStringAndMember_Class* p, const CopyStringAndMember_Class& v)
 {
     void* vp = p;
-    ::new (vp) FUN_00ac0530(v);
+    ::new (vp) CopyStringAndMember_Class(v);
     DeadX();
 }
 // @fnv 0x00ac2540
-// src: GUESS 0x00ac2540 (confidence: low)
-void Object_ProcessEntries_00ac2540(FUN_00ac0530* first, unsigned int count, const FUN_00ac0530& val)
+// src: GUESS 0x00ac2540 (confidence: medium)
+void UninitializedFillElements_00ac2540(CopyStringAndMember_Class* first, unsigned int count, const CopyStringAndMember_Class& val)
 {
-    FUN_00ac0530* next = first;
+    CopyStringAndMember_Class* next = first;
     try
     {
         for (; 0 < count; --count, ++first)
@@ -32228,9 +32238,9 @@ void Object_ProcessEntries_00ac2540(FUN_00ac0530* first, unsigned int count, con
         throw;
     }
 }
-}  // namespace fnv_00ac2540
+}  // namespace fnv_UninitializedFillElements_00ac2540
 
-namespace fnv_00ac3030 {
+namespace fnv_CopyBackwardElements {
 struct input_iterator_tagS
 {
 };
@@ -33093,8 +33103,8 @@ struct SB3030
     String m_kName;
 };
 // @fnv 0x00ac3030
-// src: GUESS 0x00ac3030 (confidence: low)
-SB3030* __cdecl Runtime_UpdateState_00ac3030(SB3030* _First, SB3030* _Last, SB3030* _Dest, random_access_iterator_tagS,
+// src: GUESS 0x00ac3030 (confidence: high)
+SB3030* __cdecl CopyBackwardElements(SB3030* _First, SB3030* _Last, SB3030* _Dest, random_access_iterator_tagS,
                              _Nonscalar_ptr_iterator_tagS, _Range_checked_iterator_tagS)
 {
     SB3030* _Result = _Dest - (_Last - _First);
@@ -33102,14 +33112,14 @@ SB3030* __cdecl Runtime_UpdateState_00ac3030(SB3030* _First, SB3030* _Last, SB30
                         _Range_checked_iterator_tagS());
     return _Result;
 }
-}  // namespace fnv_00ac3030
+}  // namespace fnv_CopyBackwardElements
 
-namespace fnv_00ac3ac0 {
+namespace fnv_UninitializedCopySources {
 struct PoolX
 {
     void MemoryManager_Deallocate(void* apMem);
 };
-extern "C" PoolX g_pool_011f6238;
+extern "C" PoolX g_pool_g_memoryManager;
 inline void* operator new(unsigned int, void* p)
 {
     return p;
@@ -33119,7 +33129,7 @@ inline void operator delete(void*, void*)
 struct StrY
 {
     char b[0x1c];
-    void fopen_0044a730(bool b, unsigned n);
+    void _Tidy_0044a730(bool b, unsigned n);
 };
 struct CopyFromSource
 {
@@ -33129,9 +33139,9 @@ struct CopyFromSource
 };
 inline void Del(CopyFromSource* p, unsigned int f)
 {
-    p->s.fopen_0044a730(true, 0);
+    p->s._Tidy_0044a730(true, 0);
     if (f & 1)
-        g_pool_011f6238.MemoryManager_Deallocate(p);
+        g_pool_g_memoryManager.MemoryManager_Deallocate(p);
 }
 inline void DeadX()
 {
@@ -33161,8 +33171,8 @@ inline void Construct(CopyFromSource* p, const CopyFromSource& v)
     DeadX();
 }
 // @fnv 0x00ac3ac0
-// src: GUESS 0x00ac3ac0 (confidence: low)
-CopyFromSource* Object_ProcessEntries_00ac3ac0(CopyFromSource* first, CopyFromSource* last, CopyFromSource* dest)
+// src: GUESS 0x00ac3ac0 (confidence: medium)
+CopyFromSource* UninitializedCopySources(CopyFromSource* first, CopyFromSource* last, CopyFromSource* dest)
 {
     CopyFromSource* next = dest;
     try
@@ -33178,31 +33188,31 @@ CopyFromSource* Object_ProcessEntries_00ac3ac0(CopyFromSource* first, CopyFromSo
     }
     return dest;
 }
-}  // namespace fnv_00ac3ac0
+}  // namespace fnv_UninitializedCopySources
 
-namespace fnv_00ac3bd0 {
+namespace fnv_UninitializedCopyEntries {
 struct PoolX
 {
     void MemoryManager_Deallocate(void* apMem);
 };
-extern "C" PoolX g_pool_011f6238;
+extern "C" PoolX g_pool_g_memoryManager;
 inline void* operator new(unsigned int, void* p)
 {
     return p;
 }
 inline void operator delete(void*, void*)
 {}
-struct FUN_00ac0530
+struct CopyStringAndMember_Class
 {
     char b[0x34];
-    void FUN_0065ed70();
-    FUN_00ac0530(const FUN_00ac0530& o);
+    void DestroyEmptyElement52Byte_Class();
+    CopyStringAndMember_Class(const CopyStringAndMember_Class& o);
 };
-inline void Del(FUN_00ac0530* p, unsigned int f)
+inline void Del(CopyStringAndMember_Class* p, unsigned int f)
 {
-    p->FUN_0065ed70();
+    p->DestroyEmptyElement52Byte_Class();
     if (f & 1)
-        g_pool_011f6238.MemoryManager_Deallocate(p);
+        g_pool_g_memoryManager.MemoryManager_Deallocate(p);
 }
 inline void DeadX()
 {
@@ -33233,17 +33243,17 @@ inline void DeadX()
     int x24;
     int x25;
 }
-inline void Construct(FUN_00ac0530* p, const FUN_00ac0530& v)
+inline void Construct(CopyStringAndMember_Class* p, const CopyStringAndMember_Class& v)
 {
     void* vp = p;
-    ::new (vp) FUN_00ac0530(v);
+    ::new (vp) CopyStringAndMember_Class(v);
     DeadX();
 }
 // @fnv 0x00ac3bd0
-// src: GUESS 0x00ac3bd0 (confidence: low)
-FUN_00ac0530* Runtime_ProcessEntries_00ac3bd0(FUN_00ac0530* first, FUN_00ac0530* last, FUN_00ac0530* dest)
+// src: GUESS 0x00ac3bd0 (confidence: medium)
+CopyStringAndMember_Class* UninitializedCopyEntries(CopyStringAndMember_Class* first, CopyStringAndMember_Class* last, CopyStringAndMember_Class* dest)
 {
-    FUN_00ac0530* next = dest;
+    CopyStringAndMember_Class* next = dest;
     try
     {
         for (; first != last; ++dest, ++first)
@@ -33257,19 +33267,19 @@ FUN_00ac0530* Runtime_ProcessEntries_00ac3bd0(FUN_00ac0530* first, FUN_00ac0530*
     }
     return dest;
 }
-}  // namespace fnv_00ac3bd0
+}  // namespace fnv_UninitializedCopyEntries
 
-namespace fnv_00ac43b0 {
+namespace fnv_openForRead {
 #include <stdio.h>
 #include <string.h>
 
 typedef unsigned int u32;
 
-extern int DAT_010173f0;
-extern "C" void __stdcall FUN_00ec7894(void*, const char*);
-unsigned int __cdecl FUN_00ec7c56();
+extern int npos_010173f0_2;
+extern "C" void __stdcall __CxxThrowException_00ec7894(void*, const char*);
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 
-struct PoolAdapter : FUN_00ac1720_pool
+struct PoolAdapter : MemoryManager_pool
 {
     void MemoryManager_Deallocate(void* apMem);
 };
@@ -33278,7 +33288,7 @@ struct Alloc43B0
 {
     void deallocate(void* p, unsigned int)
     {
-        static_cast<PoolAdapter&>(DAT_011f6238).MemoryManager_Deallocate(p);
+        static_cast<PoolAdapter&>(g_memoryManager_011f6238_2).MemoryManager_Deallocate(p);
     }
 };
 
@@ -33323,23 +33333,23 @@ struct Str43B0
     u32 m_Mysize;
     u32 m_Myres;
 
-    void fopen_0044a730(bool _Built, u32 _Newsize);
+    void _Tidy_0044a730(bool _Built, u32 _Newsize);
     Str43B0& AssignSubstring(Str43B0 const& _Right, u32 _Roff, u32 _Count);
-    int ProcessAndReturnValue_00ac6100(u32 a1, u32 a2, char* a3, u32 a4);
+    int compare_00ac6100(u32 a1, u32 a2, char* a3, u32 a4);
 
     Str43B0()
     {
-        fopen_0044a730(false, 0);
+        _Tidy_0044a730(false, 0);
     }
     Str43B0(Str43B0 const& _Right);
     Str43B0(Str43B0 const& _Right, u32 _Roff)
     {
-        fopen_0044a730(false, 0);
-        AssignSubstring(_Right, _Roff, DAT_010173f0);
+        _Tidy_0044a730(false, 0);
+        AssignSubstring(_Right, _Roff, npos_010173f0_2);
     }
     ~Str43B0()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
 
     char* _Myptr()
@@ -33361,13 +33371,13 @@ struct Str43B0
     }
     int compare(char* p)
     {
-        return ProcessAndReturnValue_00ac6100(0, m_Mysize, p, length(p));
+        return compare_00ac6100(0, m_Mysize, p, length(p));
     }
 
     char& operator[](u32 _Off)
     {
         if (!(_Off <= m_Mysize))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         do
         {
         } while (0);
@@ -33391,7 +33401,7 @@ struct Str43B0
     char const& operator[](u32 _Off) const
     {
         if (!(_Off <= m_Mysize))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         do
         {
         } while (0);
@@ -33416,7 +33426,7 @@ struct Buf43B0 : VecVal43B0
     char* begin()
     {
         if (!((m_last - m_pHeadNode) != 0))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         do
         {
         } while (0);
@@ -33425,7 +33435,7 @@ struct Buf43B0 : VecVal43B0
     char& operator[](unsigned int i)
     {
         if (!((m_last - m_pHeadNode) > i))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         do
         {
         } while (0);
@@ -33466,7 +33476,7 @@ struct C43B0
 };
 
 // @fnv 0x00ac43b0
-// src: XBOX_PDB 0x00ac43b0
+// src: XBOX_RETAIL_PDB 0x00ac43b0
 // pdb: FutBinaryFileC::openForRead | binaryFile.obj | retail, upstream name already matches, high
 // pdb params: a_fname
 // pdb locals: buff, buff2
@@ -33498,17 +33508,17 @@ bool C43B0::FutBinaryFileC_openForRead(Str43B0 a_fname)
         return false;
     }
     m_str20[5] = v[5];
-    m_str04.AssignSubstring(a_fname, 0, DAT_010173f0);
+    m_str04.AssignSubstring(a_fname, 0, npos_010173f0_2);
     return true;
 }
-}  // namespace fnv_00ac43b0
+}  // namespace fnv_openForRead
 
-namespace fnv_00ac9bd0 {
+namespace fnv_DestroyNoOpObject {
 extern "C" size_t __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, size_t uiDstSize, const void* pvSrc, size_t ItemUpdateArray);
 extern "C" int __cdecl memmove_s(void* pvDst, size_t uiDstSize, const void* pvSrc, size_t ItemUpdateArray);
 void* __cdecl operator new(unsigned int uiSize);
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 namespace staging_std {
 class bad_alloc
 {
@@ -33693,7 +33703,7 @@ struct String : public StringVal
     const char& operator[](unsigned int uiOff) const
     {
         if (!(uiOff <= m_uiSize))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         do
         {
         } while (0);
@@ -33785,19 +33795,20 @@ struct String : public StringVal
     unsigned int m_uiRes;
 };
 extern "C" char* __cdecl strcpy(char* pcDst, const char* pcSrc);
-struct FUN_00ac9bd0
+struct DestroyNoOpObject_Class
 {
     String m_kFirst;
     String m_kSecond;
-    ~FUN_00ac9bd0();
+    ~DestroyNoOpObject_Class();
 };
 
 // @fnv 0x00ac9bd0
-FUN_00ac9bd0::~FUN_00ac9bd0()
+// src: GUESS 0x00ac9bd0 (confidence: low)
+DestroyNoOpObject_Class::~DestroyNoOpObject_Class()
 {}
-}  // namespace fnv_00ac9bd0
+}  // namespace fnv_DestroyNoOpObject
 
-namespace fnv_00acf900 {
+namespace fnv_ConstructStringBufferFromString {
 extern "C" int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
@@ -33970,19 +33981,20 @@ struct Base
     }
 };
 
-struct FUN_00acf900 : Base
+struct ConstructStringBufferFromString_Class : Base
 {
-    FUN_00acf900(const Str& _Str, int _Mode);
+    ConstructStringBufferFromString_Class(const Str& _Str, int _Mode);
 };
 
 // @fnv 0x00acf900
-FUN_00acf900::FUN_00acf900(const Str& _Str, int _Mode)
+// src: GUESS 0x00acf900 (confidence: medium)
+ConstructStringBufferFromString_Class::ConstructStringBufferFromString_Class(const Str& _Str, int _Mode)
 {
     _Init(_Str.c_str(), _Str.size(), _Getstate(_Mode));
 }
-}  // namespace fnv_00acf900
+}  // namespace fnv_ConstructStringBufferFromString
 
-namespace fnv_00acfab0 {
+namespace fnv_OpenFileBuffer {
 struct File
 {
     char* _ptr;
@@ -34200,7 +34212,7 @@ struct basic_streambuf
     }
 };
 
-extern "C" File* __cdecl FUN_00ec33da(const char*, int, int);
+extern "C" File* __cdecl OpenFileStream(const char*, int, int);
 
 struct basic_filebuf : basic_streambuf
 {
@@ -34248,28 +34260,28 @@ struct basic_filebuf : basic_streambuf
         }
     }
 
-    basic_filebuf* UpdateState_00acfab0(const char* _Filename, int _Mode, int _Prot);
+    basic_filebuf* OpenFileBuffer(const char* _Filename, int _Mode, int _Prot);
 };
 
 // @fnv 0x00acfab0
-// src: GUESS 0x00acfab0 (confidence: low)
-basic_filebuf* basic_filebuf::UpdateState_00acfab0(const char* _Filename, int _Mode, int _Prot)
+// src: GUESS 0x00acfab0 (confidence: high)
+basic_filebuf* basic_filebuf::OpenFileBuffer(const char* _Filename, int _Mode, int _Prot)
 {
     File* _File;
-    if (_Myfile != 0 || (_File = FUN_00ec33da(_Filename, _Mode, _Prot)) == 0)
+    if (_Myfile != 0 || (_File = OpenFileStream(_Filename, _Mode, _Prot)) == 0)
         return (0);
     _Init(_File, _Openfl);
     _Initcvt((codecvt*)&use_facet<codecvt>(getloc()));
     return (this);
 }
-}  // namespace fnv_00acfab0
+}  // namespace fnv_OpenFileBuffer
 
-namespace fnv_00ad5490 {
+namespace fnv_DestroyTrivialObject {
 extern "C" size_t __cdecl strlen(const char* pcString);
 extern "C" int __cdecl memcpy_s(void* pvDst, size_t uiDstSize, const void* pvSrc, size_t ItemUpdateArray);
 extern "C" int __cdecl memmove_s(void* pvDst, size_t uiDstSize, const void* pvSrc, size_t ItemUpdateArray);
 void* __cdecl operator new(unsigned int uiSize);
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 namespace staging_std {
 class bad_alloc
 {
@@ -34454,7 +34466,7 @@ struct String : public StringVal
     const char& operator[](unsigned int uiOff) const
     {
         if (!(uiOff <= m_uiSize))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         do
         {
         } while (0);
@@ -34552,23 +34564,24 @@ struct StringPair_ad54
     String second;
 };
 
-struct FUN_00ad5490
+struct DestroyTrivialObject_Class
 {
-    FUN_00ad5490* _Left;
-    FUN_00ad5490* _Parent;
-    FUN_00ad5490* _Right;
+    DestroyTrivialObject_Class* _Left;
+    DestroyTrivialObject_Class* _Parent;
+    DestroyTrivialObject_Class* _Right;
     StringPair_ad54 _Myval;
     char _Color;
     char _Isnil;
-    ~FUN_00ad5490();
+    ~DestroyTrivialObject_Class();
 };
 
 // @fnv 0x00ad5490
-FUN_00ad5490::~FUN_00ad5490()
+// src: GUESS 0x00ad5490 (confidence: low)
+DestroyTrivialObject_Class::~DestroyTrivialObject_Class()
 {}
-}  // namespace fnv_00ad5490
+}  // namespace fnv_DestroyTrivialObject
 
-namespace fnv_00ad5a80 {
+namespace fnv_CopyStringRangeForward {
 struct input_iterator_tagS
 {
 };
@@ -35420,8 +35433,8 @@ inline _BidIt2 _Move_backward_optS(_BidIt1 _First, _BidIt1 _Last, _BidIt2 _Dest,
                                _Range_checked_iterator_tagS());
 }
 // @fnv 0x00ad5a80
-// src: GUESS 0x00ad5a80 (confidence: low)
-String* __cdecl Object_ProcessAndReturnValue_00ad5a80(String* _First, String* _Last, String* _Dest, random_access_iterator_tagS,
+// src: GUESS 0x00ad5a80 (confidence: medium)
+String* __cdecl CopyStringRangeForward(String* _First, String* _Last, String* _Dest, random_access_iterator_tagS,
                              _Nonscalar_ptr_iterator_tagS, _Range_checked_iterator_tagS)
 {
     String* _Result = _Dest + (_Last - _First);
@@ -35429,9 +35442,9 @@ String* __cdecl Object_ProcessAndReturnValue_00ad5a80(String* _First, String* _L
                _Range_checked_iterator_tagS());
     return _Result;
 }
-}  // namespace fnv_00ad5a80
+}  // namespace fnv_CopyStringRangeForward
 
-namespace fnv_00ad60c0 {
+namespace fnv_CopyStringVectorsBackward {
 extern "C" size_t __cdecl strlen(const char*);
 extern "C" int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 extern "C" void __cdecl _invalid_parameter_noinfo();
@@ -35959,7 +35972,7 @@ template <class T, class Al = allocator<T> > class vector : public _Vector_val<T
         return stdext::unchecked_uninitialized_copy(first, last, out, this->_Alval);
     }
 // src: GUESS 0x00ad61e0 (confidence: low)
-    vector& ReleaseStorage_00ad61e0(const vector& rhs)
+    vector& AssignVector(const vector& rhs)
     {
         if (this != &rhs)
         {
@@ -35995,7 +36008,7 @@ template <class I, class O, class Cat>
 inline O backwardCopy(I first, I last, O out, Cat, _Nonscalar_ptr_iterator_tag, _Range_checked_iterator_tag)
 {
     while (first != last)
-        (--out)->ReleaseStorage_00ad61e0(*--last);
+        (--out)->AssignVector(*--last);
     return out;
 }
 template <class I, class O>
@@ -36010,15 +36023,15 @@ inline O backwardCopy(I first, I last, O out, random_access_iterator_tag, _Nonsc
 }
 typedef staging_std::vector<staging_std::string> StringVector;
 // @fnv 0x00ad60c0
-// src: GUESS 0x00ad60c0 (confidence: low)
-StringVector* __cdecl Object_ProcessAndReturnValue_00ad60c0(StringVector* first, StringVector* last, StringVector* out,
+// src: GUESS 0x00ad60c0 (confidence: medium)
+StringVector* __cdecl CopyStringVectorsBackward(StringVector* first, StringVector* last, StringVector* out,
                                    staging_std::random_access_iterator_tag category)
 {
     return staging_std::backwardCopy(first, last, out, category, staging_std::_Ptr_cat(first, out), staging_std::_Range_checked_iterator_tag());
 }
-}  // namespace fnv_00ad60c0
+}  // namespace fnv_CopyStringVectorsBackward
 
-namespace fnv_00ad61e0 {
+namespace fnv_AssignVector {
 extern "C" size_t __cdecl strlen(const char*);
 extern "C" int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 // VS2008 vector<string> assignment and its inline library helpers.
@@ -36862,8 +36875,8 @@ template <class _Ty, class _Ax = allocator<_Ty> > class vector : public _Vector_
         return (stdext::unchecked_uninitialized_copy(_First, _Last, _Ptr, this->_Alval));
     }
 // @fnv 0x00ad61e0
-// src: GUESS 0x00ad61e0 (confidence: low)
-    vector& ReleaseStorage_00ad61e0(const vector& _Right)
+// src: GUESS 0x00ad61e0 (confidence: high)
+    vector& AssignVector(const vector& _Right)
     {  // assign _Right
         if (this != &_Right)
         {  // worth doing
@@ -36900,11 +36913,11 @@ template <class _Ty, class _Ax = allocator<_Ty> > class vector : public _Vector_
 }
 void force_vector_assignment(staging_std::vector<staging_std::string>& a, const staging_std::vector<staging_std::string>& b)
 {
-    a.ReleaseStorage_00ad61e0(b);
+    a.AssignVector(b);
 }
-}  // namespace fnv_00ad61e0
+}  // namespace fnv_AssignVector
 
-namespace fnv_00ad6690 {
+namespace fnv_CopyStringElements {
 struct input_iterator_tagS
 {
 };
@@ -37762,16 +37775,16 @@ inline _OutIt _Move_optS(_InIt _First, _InIt _Last, _OutIt _Dest, _InOutItCat _F
     return _Copy_optS(_First, _Last, _Dest, _First_dest_cat, _Ptr_catS(_First, _Dest), _Range_checked_iterator_tagS());
 }
 // @fnv 0x00ad6690
-// src: GUESS 0x00ad6690 (confidence: low)
-String* __cdecl Runtime_EvaluateValue_00ad6690(String* _First, String* _Last, String* _Dest)
+// src: GUESS 0x00ad6690 (confidence: medium)
+String* __cdecl CopyStringElements(String* _First, String* _Last, String* _Dest)
 {
     return (_Copy_optS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Iter_randomS(_First, _Dest),
                        _Ptr_catS(_First, _Dest), _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00ad6690
+}  // namespace fnv_CopyStringElements
 
-namespace fnv_00ad6e20 {
-void FormHeapFreeAndLog_00401030(void* p);
+namespace fnv_UninitializedCopyElements {
+void TESFile_FreeDecompressedBuffer(void* p);
 inline void* operator new(unsigned int, void* p)
 {
     return p;
@@ -37780,7 +37793,7 @@ inline void operator delete(void*, void*)
 {}
 inline void FreeQ(void* p)
 {
-    FormHeapFreeAndLog_00401030(p);
+    TESFile_FreeDecompressedBuffer(p);
 }
 struct VBQ
 {
@@ -37789,21 +37802,21 @@ struct VBQ
         FreeQ(*(void**)this);
     }
 };
-struct FUN_00acede0
+struct _Tidy_Class
 {
     char b[0x18];
-    ~FUN_00acede0();
+    ~_Tidy_Class();
 };
 struct ElemQ : VBQ
 {
-    FUN_00acede0 m;
-    void FUN_00ad3150(const ElemQ& o);
+    _Tidy_Class m;
+    void ConstructStringVectorCopy_Class(const ElemQ& o);
 };
 struct InitQ
 {
     InitQ(const ElemQ& o)
     {
-        ((ElemQ*)this)->FUN_00ad3150(o);
+        ((ElemQ*)this)->ConstructStringVectorCopy_Class(o);
     }
 };
 __forceinline void Del(ElemQ* p, unsigned int f)
@@ -37834,8 +37847,8 @@ inline void Construct(ElemQ* p, const ElemQ& v)
     DeadX();
 }
 // @fnv 0x00ad6e20
-// src: GUESS 0x00ad6e20 (confidence: low)
-ElemQ* Object_ProcessEntries_00ad6e20(ElemQ* first, ElemQ* last, ElemQ* dest)
+// src: GUESS 0x00ad6e20 (confidence: medium)
+ElemQ* UninitializedCopyElements(ElemQ* first, ElemQ* last, ElemQ* dest)
 {
     ElemQ* next = dest;
     try
@@ -37851,62 +37864,62 @@ ElemQ* Object_ProcessEntries_00ad6e20(ElemQ* first, ElemQ* last, ElemQ* dest)
     }
     return dest;
 }
-}  // namespace fnv_00ad6e20
+}  // namespace fnv_UninitializedCopyElements
 
-inline void Dead8_acad60()
+inline void AppendCharacter()
 {
     int a[8];
 }
-inline void Dead11_acad60()
+inline void AppendCharacter_00acad60()
 {
     int a[11];
 }
-struct AlQ_acad60
+struct AppendCharacter_AlQ
 {
 };
-struct CatQ_acad60
+struct AppendCharacter_CatQ
 {
 };
-struct TagQ_acad60
+struct AppendCharacter_TagQ
 {
 };
-inline CatQ_acad60 PtrCat_acad60(char*&, char*&)
+inline AppendCharacter_CatQ AppendCharacter_00acad60_2(char*&, char*&)
 {
-    CatQ_acad60 c;
+    AppendCharacter_CatQ c;
     return c;
 }
 void __cdecl memset_(char* _First, unsigned int _Count, const char& _Val);
-inline void UFill2_acad60(char* _First, unsigned int _Count, const char& _Val, AlQ_acad60& _Al, CatQ_acad60,
-                          TagQ_acad60)
+inline void AppendCharacter_00acad60_3(char* _First, unsigned int _Count, const char& _Val, AppendCharacter_AlQ& _Al, AppendCharacter_CatQ,
+                          AppendCharacter_TagQ)
 {
-    Dead8_acad60();
+    AppendCharacter();
     memset_(_First, _Count, _Val);
 }
-inline void UFillN_acad60(char* _First, unsigned int _Count, const char& _Val, AlQ_acad60& _Al)
+inline void AppendCharacter_00acad60_4(char* _First, unsigned int _Count, const char& _Val, AppendCharacter_AlQ& _Al)
 {
-    UFill2_acad60(_First, _Count, _Val, _Al, PtrCat_acad60(_First, _First), TagQ_acad60());
+    AppendCharacter_00acad60_3(_First, _Count, _Val, _Al, AppendCharacter_00acad60_2(_First, _First), AppendCharacter_TagQ());
 }
-struct VecQ_acad60;
-struct CItQ_acad60
+struct AppendCharacter_VecQ;
+struct AppendCharacter_CItQ
 {
     void* _Myaux;
     char* _Myptr;
-    CItQ_acad60()
+    AppendCharacter_CItQ()
     {}
-    CItQ_acad60(char* _Ptr, const VecQ_acad60* _Pvector);
+    AppendCharacter_CItQ(char* _Ptr, const AppendCharacter_VecQ* _Pvector);
 };
-struct ItQ_acad60 : CItQ_acad60
+struct AppendCharacter_ItQ : AppendCharacter_CItQ
 {
-    ItQ_acad60()
+    AppendCharacter_ItQ()
     {}
-    ItQ_acad60(char* _Ptr, const VecQ_acad60* _Pvector) : CItQ_acad60(_Ptr, _Pvector)
+    AppendCharacter_ItQ(char* _Ptr, const AppendCharacter_VecQ* _Pvector) : AppendCharacter_CItQ(_Ptr, _Pvector)
     {}
 };
-struct VecQ_acad60
+struct AppendCharacter_VecQ
 {
     void* _Myownedaux;
     int m04;
-    AlQ_acad60 _Alval;
+    AppendCharacter_AlQ _Alval;
     char p09[3];
     char* _Myfirst;
     char* _Mylast;
@@ -37919,121 +37932,121 @@ struct VecQ_acad60
     {
         return _Myfirst == 0 ? 0 : _Myend - _Myfirst;
     }
-    ItQ_acad60 end()
+    AppendCharacter_ItQ end()
     {
-        return ItQ_acad60(_Mylast, this);
+        return AppendCharacter_ItQ(_Mylast, this);
     }
     char* _Ufill(char* _Ptr, unsigned int _Count, const char& _Val)
     {
-        UFillN_acad60(_Ptr, _Count, _Val, _Alval);
+        AppendCharacter_00acad60_4(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_acad60 UpdateState_00aceeb0(CItQ_acad60 _Where, const char& _Val);
-    void UpdateFields_00acad60(const char& _Val);
+    AppendCharacter_ItQ InsertCharacter(AppendCharacter_CItQ _Where, const char& _Val);
+    void AppendCharacter_00acad60_5(const char& _Val);
 };
-inline CItQ_acad60::CItQ_acad60(char* _Ptr, const VecQ_acad60* _Pvector) : _Myaux(0)
+inline AppendCharacter_CItQ::AppendCharacter_CItQ(char* _Ptr, const AppendCharacter_VecQ* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
-        ::FUN_00ec7c56();
+        ::InvalidParameterNoInfoS_00ec7c56();
     _Myaux = _Pvector->_Myownedaux;
     _Myptr = _Ptr;
 }
 // @fnv 0x00acad60
-// src: GUESS 0x00acad60 (confidence: low)
-void VecQ_acad60::UpdateFields_00acad60(const char& _Val)
+// src: GUESS 0x00acad60 (confidence: high)
+void AppendCharacter_VecQ::AppendCharacter_00acad60_5(const char& _Val)
 {
     if (size() < capacity())
         _Mylast = _Ufill(_Mylast, 1, _Val);
     else
     {
-        UpdateState_00aceeb0(end(), _Val);
-        Dead11_acad60();
+        InsertCharacter(end(), _Val);
+        AppendCharacter_00acad60();
     }
 }
 
-typedef S00ad5bd0_Elem ElQ_acb3c0;
-struct AlQ_acb3c0
+typedef ConstructElementArray_Elem AppendKeyValuePair_ElQ;
+struct AppendKeyValuePair_AlQ
 {
 };
-struct CatQ_acb3c0
+struct AppendKeyValuePair_CatQ
 {
 };
-struct TagQ_acb3c0
+struct AppendKeyValuePair_TagQ
 {
 };
-inline CatQ_acb3c0 PtrCat_acb3c0(ElQ_acb3c0*&, ElQ_acb3c0*&)
+inline AppendKeyValuePair_CatQ AppendKeyValuePair(AppendKeyValuePair_ElQ*&, AppendKeyValuePair_ElQ*&)
 {
-    CatQ_acb3c0 c;
+    AppendKeyValuePair_CatQ c;
     return c;
 }
-void __cdecl Runtime_ProcessEntries_00ad5bd0(ElQ_acb3c0* _First, unsigned int _Count, const ElQ_acb3c0& _Val, AlQ_acb3c0& _Al, CatQ_acb3c0,
-                          TagQ_acb3c0);
-inline void UFillN_acb3c0(ElQ_acb3c0* _First, unsigned int _Count, const ElQ_acb3c0& _Val, AlQ_acb3c0& _Al)
+void __cdecl ConstructElementArray(AppendKeyValuePair_ElQ* _First, unsigned int _Count, const AppendKeyValuePair_ElQ& _Val, AppendKeyValuePair_AlQ& _Al, AppendKeyValuePair_CatQ,
+                          AppendKeyValuePair_TagQ);
+inline void AppendKeyValuePair_00acb3c0(AppendKeyValuePair_ElQ* _First, unsigned int _Count, const AppendKeyValuePair_ElQ& _Val, AppendKeyValuePair_AlQ& _Al)
 {
-    Runtime_ProcessEntries_00ad5bd0(_First, _Count, _Val, _Al, PtrCat_acb3c0(_First, _First), TagQ_acb3c0());
+    ConstructElementArray(_First, _Count, _Val, _Al, AppendKeyValuePair(_First, _First), AppendKeyValuePair_TagQ());
 }
-struct VecQ_acb3c0;
-struct AuxQ_acb3c0
+struct AppendKeyValuePair_VecQ;
+struct AppendKeyValuePair_AuxQ
 {
-    const VecQ_acb3c0* owner;
-    const VecQ_acb3c0* GetContainer() const
+    const AppendKeyValuePair_VecQ* owner;
+    const AppendKeyValuePair_VecQ* GetContainer() const
     {
         return owner;
     }
 };
-struct CItQ_acb3c0
+struct AppendKeyValuePair_CItQ
 {
-    const AuxQ_acb3c0* _Myaux;
-    ElQ_acb3c0* _Myptr;
-    CItQ_acb3c0()
+    const AppendKeyValuePair_AuxQ* _Myaux;
+    AppendKeyValuePair_ElQ* _Myptr;
+    AppendKeyValuePair_CItQ()
     {}
-    CItQ_acb3c0(ElQ_acb3c0* _Ptr, const VecQ_acb3c0* _Pvector);
+    AppendKeyValuePair_CItQ(AppendKeyValuePair_ElQ* _Ptr, const AppendKeyValuePair_VecQ* _Pvector);
     bool IsContainerSet() const
     {
         return _Myaux != 0;
     }
-    bool SameContainer(const CItQ_acb3c0& other) const
+    bool SameContainer(const AppendKeyValuePair_CItQ& other) const
     {
         return _Myaux == other._Myaux;
     }
-    const VecQ_acb3c0* GetContainer() const
+    const AppendKeyValuePair_VecQ* GetContainer() const
     {
         return _Myaux ? _Myaux->GetContainer() : 0;
     }
-    void SetContainer(const VecQ_acb3c0* owner);
-    int operator-(const CItQ_acb3c0& other) const
+    void SetContainer(const AppendKeyValuePair_VecQ* owner);
+    int operator-(const AppendKeyValuePair_CItQ& other) const
     {
         if (!(IsContainerSet() && SameContainer(other)))
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - other._Myptr;
     }
-    CItQ_acb3c0& operator+=(int distance);
+    AppendKeyValuePair_CItQ& operator+=(int distance);
 };
-struct ItQ_acb3c0 : CItQ_acb3c0
+struct AppendKeyValuePair_ItQ : AppendKeyValuePair_CItQ
 {
-    ItQ_acb3c0()
+    AppendKeyValuePair_ItQ()
     {}
-    ItQ_acb3c0(ElQ_acb3c0* _Ptr, const VecQ_acb3c0* _Pvector) : CItQ_acb3c0(_Ptr, _Pvector)
+    AppendKeyValuePair_ItQ(AppendKeyValuePair_ElQ* _Ptr, const AppendKeyValuePair_VecQ* _Pvector) : AppendKeyValuePair_CItQ(_Ptr, _Pvector)
     {}
-    ItQ_acb3c0& operator+=(int distance)
+    AppendKeyValuePair_ItQ& operator+=(int distance)
     {
-        CItQ_acb3c0::operator+=(distance);
+        AppendKeyValuePair_CItQ::operator+=(distance);
         return *this;
     }
-    ItQ_acb3c0 operator+(int distance) const
+    AppendKeyValuePair_ItQ operator+(int distance) const
     {
-        ItQ_acb3c0 result = *this;
+        AppendKeyValuePair_ItQ result = *this;
         return result += distance;
     }
 };
-struct VecQ_acb3c0
+struct AppendKeyValuePair_VecQ
 {
-    AuxQ_acb3c0* _Myownedaux;
+    AppendKeyValuePair_AuxQ* _Myownedaux;
     int m04;
-    AlQ_acb3c0 _Alval;
-    ElQ_acb3c0* _Myfirst;
-    ElQ_acb3c0* _Mylast;
-    ElQ_acb3c0* _Myend;
+    AppendKeyValuePair_AlQ _Alval;
+    AppendKeyValuePair_ElQ* _Myfirst;
+    AppendKeyValuePair_ElQ* _Mylast;
+    AppendKeyValuePair_ElQ* _Myend;
     unsigned int size() const
     {
         return _Mylast - _Myfirst;
@@ -38042,78 +38055,78 @@ struct VecQ_acb3c0
     {
         return _Myfirst == 0 ? 0 : _Myend - _Myfirst;
     }
-    ItQ_acb3c0 end()
+    AppendKeyValuePair_ItQ end()
     {
-        return ItQ_acb3c0(_Mylast, this);
+        return AppendKeyValuePair_ItQ(_Mylast, this);
     }
-    ItQ_acb3c0 begin()
+    AppendKeyValuePair_ItQ begin()
     {
-        return ItQ_acb3c0(_Myfirst, this);
+        return AppendKeyValuePair_ItQ(_Myfirst, this);
     }
-    ElQ_acb3c0* _Ufill(ElQ_acb3c0* _Ptr, unsigned int _Count, const ElQ_acb3c0& _Val)
+    AppendKeyValuePair_ElQ* _Ufill(AppendKeyValuePair_ElQ* _Ptr, unsigned int _Count, const AppendKeyValuePair_ElQ& _Val)
     {
-        UFillN_acb3c0(_Ptr, _Count, _Val, _Alval);
+        AppendKeyValuePair_00acb3c0(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    void InsertCount(CItQ_acb3c0 where, unsigned int count, const ElQ_acb3c0& value);
+    void InsertCount(AppendKeyValuePair_CItQ where, unsigned int count, const AppendKeyValuePair_ElQ& value);
 // src: GUESS 0x00acf7d0 (confidence: low)
-    ItQ_acb3c0 UpdateState_00acf7d0(CItQ_acb3c0 where, const ElQ_acb3c0& value)
+    AppendKeyValuePair_ItQ InsertPairElement_00acf7d0_2(AppendKeyValuePair_CItQ where, const AppendKeyValuePair_ElQ& value)
     {
         unsigned int offset = size() == 0 ? 0 : where - begin();
         InsertCount(where, 1, value);
         return begin() + offset;
     }
-    void UpdateFields_00acb3c0(const ElQ_acb3c0& _Val);
+    void AppendKeyValuePair_00acb3c0_2(const AppendKeyValuePair_ElQ& _Val);
 };
-inline void CItQ_acb3c0::SetContainer(const VecQ_acb3c0* owner)
+inline void AppendKeyValuePair_CItQ::SetContainer(const AppendKeyValuePair_VecQ* owner)
 {
     _Myaux = owner->_Myownedaux;
 }
-inline CItQ_acb3c0::CItQ_acb3c0(ElQ_acb3c0* _Ptr, const VecQ_acb3c0* _Pvector) : _Myaux(0)
+inline AppendKeyValuePair_CItQ::AppendKeyValuePair_CItQ(AppendKeyValuePair_ElQ* _Ptr, const AppendKeyValuePair_VecQ* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
-        ::FUN_00ec7c56();
+        ::InvalidParameterNoInfoS_00ec7c56();
     SetContainer(_Pvector);
     _Myptr = _Ptr;
 }
-inline CItQ_acb3c0& CItQ_acb3c0::operator+=(int distance)
+inline AppendKeyValuePair_CItQ& AppendKeyValuePair_CItQ::operator+=(int distance)
 {
     if (!IsContainerSet())
-        ::FUN_00ec7c56();
+        ::InvalidParameterNoInfoS_00ec7c56();
     if (!(_Myptr + distance <= GetContainer()->_Mylast && _Myptr + distance >= GetContainer()->_Myfirst))
-        ::FUN_00ec7c56();
+        ::InvalidParameterNoInfoS_00ec7c56();
     _Myptr += distance;
     return *this;
 }
 // @fnv 0x00acb3c0
-// src: GUESS 0x00acb3c0 (confidence: low)
-void VecQ_acb3c0::UpdateFields_00acb3c0(const ElQ_acb3c0& _Val)
+// src: GUESS 0x00acb3c0 (confidence: high)
+void AppendKeyValuePair_VecQ::AppendKeyValuePair_00acb3c0_2(const AppendKeyValuePair_ElQ& _Val)
 {
     if (size() < capacity())
         _Mylast = _Ufill(_Mylast, 1, _Val);
     else
     {
-        UpdateState_00acf7d0(end(), _Val);
+        InsertPairElement_00acf7d0_2(end(), _Val);
     }
 }
 
-struct CatQ_acb880
+struct ReadCharacterBlock_CatQ
 {
 };
-inline CatQ_acb880 Cat_acb880()
+inline ReadCharacterBlock_CatQ ReadCharacterBlock()
 {
-    CatQ_acb880 c;
+    ReadCharacterBlock_CatQ c;
     return c;
 }
-inline void CopyS2_acb880(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count, CatQ_acb880)
+inline void ReadCharacterBlock_00acb880_2(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count, ReadCharacterBlock_CatQ)
 {
-    ::FUN_00ec7c66(_First1, _Size, _First2, _Count);
+    ::acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
 }
-inline void CopyS_acb880(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
+inline void ReadCharacterBlock_00acb880(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
 {
-    CopyS2_acb880(_First1, _Size, _First2, _Count, Cat_acb880());
+    ReadCharacterBlock_00acb880_2(_First1, _Size, _First2, _Count, ReadCharacterBlock());
 }
-struct SBQ_acb880
+struct ReadCharacterBlock_SBQ
 {
     virtual void v0();
     virtual void v1();
@@ -38158,11 +38171,11 @@ struct SBQ_acb880
     {
         return (char)m;
     }
-    int ProcessEntries_00acb880(char* _Ptr, unsigned int _Ptr_size, int _Count);
+    int ReadCharacterBlock_00acb880_3(char* _Ptr, unsigned int _Ptr_size, int _Count);
 };
 // @fnv 0x00acb880
-// src: GUESS 0x00acb880 (confidence: low)
-int SBQ_acb880::ProcessEntries_00acb880(char* _Ptr, unsigned int _Ptr_size, int _Count)
+// src: GUESS 0x00acb880 (confidence: high)
+int ReadCharacterBlock_SBQ::ReadCharacterBlock_00acb880_3(char* _Ptr, unsigned int _Ptr_size, int _Count)
 {
     int _Copied = 0;
     while (0 < _Count)
@@ -38173,7 +38186,7 @@ int SBQ_acb880::ProcessEntries_00acb880(char* _Ptr, unsigned int _Ptr_size, int 
             int _Num = _Size;
             if (_Count < _Num)
                 _Num = _Count;
-            CopyS_acb880(_Ptr, _Ptr_size, gptr(), _Num);
+            ReadCharacterBlock_00acb880(_Ptr, _Ptr_size, gptr(), _Num);
             _Ptr += _Num;
             _Copied += _Num;
             _Count -= _Num;
@@ -38195,7 +38208,7 @@ int SBQ_acb880::ProcessEntries_00acb880(char* _Ptr, unsigned int _Ptr_size, int 
     return _Copied;
 }
 
-struct CharTraits_ace7d0
+struct next_CharTraits
 {
     typedef char char_type;
     typedef int int_type;
@@ -38255,29 +38268,29 @@ struct ReadBuf
     }
     int sbumpc()
     {
-        return (0 < _Gnavail() ? CharTraits_ace7d0::to_int_type(*_Gninc()) : uflow());
+        return (0 < _Gnavail() ? next_CharTraits::to_int_type(*_Gninc()) : uflow());
     }
     int sgetc()
     {
-        return (0 < _Gnavail() ? CharTraits_ace7d0::to_int_type(*gptr()) : underflow());
+        return (0 < _Gnavail() ? next_CharTraits::to_int_type(*gptr()) : underflow());
     }
-    int EvaluateValue_00ace7d0();
+    int next_00ace7d0();
 };
 
 // @fnv 0x00ace7d0
 // src: GUESS 0x00ace7d0 (confidence: low)
-int ReadBuf::EvaluateValue_00ace7d0()
+int ReadBuf::next_00ace7d0()
 {
-    return (1 < _Gnavail() ? CharTraits_ace7d0::to_int_type(*_Gnpreinc())
-            : CharTraits_ace7d0::eq_int_type(CharTraits_ace7d0::eof(), sbumpc()) ? CharTraits_ace7d0::eof()
+    return (1 < _Gnavail() ? next_CharTraits::to_int_type(*_Gnpreinc())
+            : next_CharTraits::eq_int_type(next_CharTraits::eof(), sbumpc()) ? next_CharTraits::eof()
                                                                                  : sgetc());
 }
 
-struct FUN_00ad3450_node
+struct DecrementTreeIterator_node
 {
-    FUN_00ad3450_node* m_00;
-    FUN_00ad3450_node* m_04;
-    FUN_00ad3450_node* m_08;
+    DecrementTreeIterator_node* m_00;
+    DecrementTreeIterator_node* m_04;
+    DecrementTreeIterator_node* m_08;
     int unk0C;
     int unk10;
     int unk14;
@@ -38296,27 +38309,27 @@ struct FUN_00ad3450_node
     signed char m_45;
 };
 
-class FUN_00ad3450_cls
+class DecrementTreeIterator_Class
 {
   public:
-    FUN_00ad3450_node* m_00;
-    FUN_00ad3450_node* m_04;
+    DecrementTreeIterator_node* m_00;
+    DecrementTreeIterator_node* m_04;
     inline bool has() const
     {
         return m_00 != 0;
     }
-    void ProcessEntries_00ad3450();
+    void DecrementTreeIterator();
 };
 
 // @fnv 0x00ad3450
-// src: GUESS 0x00ad3450 (confidence: low)
-void FUN_00ad3450_cls::ProcessEntries_00ad3450()
+// src: GUESS 0x00ad3450 (confidence: high)
+void DecrementTreeIterator_Class::DecrementTreeIterator()
 {
     {
         if (!this->has())
         {
             ((void)0);
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         }
     }
     if (m_04->m_45 != 0)
@@ -38326,16 +38339,16 @@ void FUN_00ad3450_cls::ProcessEntries_00ad3450()
         {
             {
                 ((void)0);
-                ::FUN_00ec7c56();
+                ::InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return;
     }
-    FUN_00ad3450_node* node = m_04;
+    DecrementTreeIterator_node* node = m_04;
     if (node->m_00->m_45 == 0)
     {
-        FUN_00ad3450_node* b = m_04;
-        FUN_00ad3450_node* c = b->m_00;
+        DecrementTreeIterator_node* b = m_04;
+        DecrementTreeIterator_node* c = b->m_00;
         while (c->m_08->m_45 == 0)
         {
             c = c->m_08;
@@ -38343,7 +38356,7 @@ void FUN_00ad3450_cls::ProcessEntries_00ad3450()
         m_04 = c;
         return;
     }
-    FUN_00ad3450_node* next;
+    DecrementTreeIterator_node* next;
     while ((next = m_04->m_04)->m_45 == 0 && m_04 == next->m_00)
     {
         m_04 = next;
@@ -38352,7 +38365,7 @@ void FUN_00ad3450_cls::ProcessEntries_00ad3450()
     {
         {
             ((void)0);
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         }
     }
     else
@@ -38382,7 +38395,7 @@ struct StrQ
     const char& operator[](unsigned int _Off) const
     {
         if (_Off > _Mysize)
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         return _Myptr()[_Off];
     }
 };
@@ -38432,7 +38445,7 @@ struct StringIos : StringIosBase
     }
     void clear(int st, bool re)
     {
-        ((IosBaseQ*)this)->UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        ((IosBaseQ*)this)->std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void setstate(int st, bool re = false)
     {
@@ -38446,7 +38459,7 @@ struct StringIos : StringIosBase
     void clear2(int st, bool re)
     {
         Dead51();
-        ((IosBaseQ*)this)->UpdateState_00ac9ff0(m28 == 0 ? st | 4 : st, re);
+        ((IosBaseQ*)this)->std_ios_base_clear(m28 == 0 ? st | 4 : st, re);
     }
     void setstate2(int st, bool re = false)
     {
@@ -38457,21 +38470,21 @@ struct StringIos : StringIosBase
 struct StringOstream : virtual StringIos
 {
 };
-inline bool StringSentryReady(const FUN_00ad0210& sentry)
+inline bool StringSentryReady(const ConstructOutputSentry_Class& sentry)
 {
     Dead2();
     Dead2();
     return sentry._Ok;
 }
 // @fnv 0x00ad4ba0
-// src: GUESS 0x00ad4ba0 (confidence: low)
-StringOstream& Object_ProcessEntries_00ad4ba0(StringOstream& _Ostr, const StrQ& _Str)
+// src: GUESS 0x00ad4ba0 (confidence: high)
+StringOstream& WriteStringToStream(StringOstream& _Ostr, const StrQ& _Str)
 {
     int _State = 0;
     unsigned int _Size = _Str.size();
     unsigned int _Pad =
         _Ostr.width() <= 0 || (unsigned int)_Ostr.width() <= _Size ? 0 : (unsigned int)_Ostr.width() - _Size;
-    const FUN_00ad0210 _Ok((FUN_00ac9df0_Q&)_Ostr);
+    const ConstructOutputSentry_Class _Ok((PutCharacter_Q&)_Ostr);
     if (!StringSentryReady(_Ok))
         _State |= 4;
     else
@@ -38480,7 +38493,7 @@ StringOstream& Object_ProcessEntries_00ad4ba0(StringOstream& _Ostr, const StrQ& 
         {
             if ((_Ostr.flags() & 0x1c0) != 0x40)
                 for (; 0 < _Pad; --_Pad)
-                    if (EqInt(Eof(), _Ostr.rdbuf()->ProcessAndReturnValue_00ace8c0(_Ostr.fill())))
+                    if (EqInt(Eof(), _Ostr.rdbuf()->sputc(_Ostr.fill())))
                     {
                         _State |= 4;
                         break;
@@ -38488,7 +38501,7 @@ StringOstream& Object_ProcessEntries_00ad4ba0(StringOstream& _Ostr, const StrQ& 
             Dead2();
             if (_State == 0)
                 for (unsigned int _Count = 0; _Count < _Size; ++_Count)
-                    if (EqInt(Eof(), _Ostr.rdbuf()->ProcessAndReturnValue_00ace8c0(_Str[_Count])))
+                    if (EqInt(Eof(), _Ostr.rdbuf()->sputc(_Str[_Count])))
                     {
                         _State |= 4;
                         break;
@@ -38496,7 +38509,7 @@ StringOstream& Object_ProcessEntries_00ad4ba0(StringOstream& _Ostr, const StrQ& 
             Dead2();
             if (_State == 0)
                 for (; 0 < _Pad; --_Pad)
-                    if (EqInt(Eof(), _Ostr.rdbuf()->ProcessAndReturnValue_00ace8c0(_Ostr.fill())))
+                    if (EqInt(Eof(), _Ostr.rdbuf()->sputc(_Ostr.fill())))
                     {
                         _State |= 4;
                         break;
@@ -38519,8 +38532,8 @@ struct Quad21b0
     unsigned int x, y, z, w;
 };
 // @fnv 0x00ac21b0
-// src: GUESS 0x00ac21b0 (confidence: low)
-void __cdecl Runtime_ProcessEntries_00ac21b0(Quad21b0* first, unsigned int count, const Quad21b0& val)
+// src: GUESS 0x00ac21b0 (confidence: high)
+void __cdecl UninitializedFillQuads(Quad21b0* first, unsigned int count, const Quad21b0& val)
 {
     Quad21b0* next = first;
     try
@@ -38576,11 +38589,11 @@ struct FileGuard
 }  // namespace ac3_signature
 
 // @fnv 0x00ac3fe0
-// src: GUESS 0x00ac3fe0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00ac3fe0
 // pdb: FutBinaryFileC::isCorrectFileId | binaryFile.obj | debug, object-file gap fill, medium
 // pdb params: fname
 // pdb locals: fp, buff
-bool FutBinaryFileC::ProcessAndReturnValue_00ac3fe0(const ::BxString& path)
+bool FutBinaryFileC::isCorrectFileId(const ::BxString& path)
 {
     using ac3_signature::FileGuard;
     using ac3_signature::futSetLastError;
@@ -38618,24 +38631,24 @@ template <class T> struct HexConstIterator : ucpyac15::GvIterBase
     {
         if (!(container != 0 && ((HexVectorView<T>*)container)->_Myfirst <= ptr &&
               ptr <= ((HexVectorView<T>*)container)->_Mylast))
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         this->_Set_container(container);
         _Myptr = ptr;
     }
     HexConstIterator& operator+=(int offset)
     {
         if (!this->_Has_container())
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         if (!(_Myptr + offset <= ((HexVectorView<T>*)this->_Getmycont())->_Mylast &&
               _Myptr + offset >= ((HexVectorView<T>*)this->_Getmycont())->_Myfirst))
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         _Myptr += offset;
         return *this;
     }
     bool operator==(const HexConstIterator& other) const
     {
         if (!(this->_Has_container() && this->_Same_container(other)))
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         return _Myptr == other._Myptr;
     }
     bool operator!=(const HexConstIterator& other) const
@@ -38645,7 +38658,7 @@ template <class T> struct HexConstIterator : ucpyac15::GvIterBase
     int operator-(const HexConstIterator& other) const
     {
         if (!(this->_Has_container() && this->_Same_container(other)))
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - other._Myptr;
     }
 };
@@ -38723,7 +38736,7 @@ template <class T> struct HexVectorView : ucpyac15::GvVectorVal<T>
             if (!(pos < size()))
             {
                 (void)0;
-                ::FUN_00ec7c56();
+                ::InvalidParameterNoInfoS_00ec7c56();
             }
         }
         return *(_Myfirst + pos);
@@ -38734,7 +38747,7 @@ template <class T> struct HexVectorView : ucpyac15::GvVectorVal<T>
         erase(begin(), end());
     }
 // src: GUESS 0x00acad60 (confidence: low)
-    void UpdateFields_00acad60(const T& value)
+    void AppendCharacter_00acad60_5(const T& value)
     {
         if (size() < capacity())
         {
@@ -38748,15 +38761,15 @@ template <class T> struct HexVectorView : ucpyac15::GvVectorVal<T>
 };
 typedef HexVectorView<char> HexByteVector;
 // @fnv 0x00ac7380
-// src: GUESS 0x00ac7380 (confidence: low)
-void __cdecl Object_ProcessEntries_00ac7380(const HexByteVector& s, HexByteVector& out)
+// src: GUESS 0x00ac7380 (confidence: high)
+void __cdecl EncodeBytesAsHexText(const HexByteVector& s, HexByteVector& out)
 {
     out.ClearAllElements();
     for (int i = 0; i < s.size(); i++)
     {
         char c1, c2;
         if (i > 0 && i % 2 == 0)
-            out.UpdateFields_00acad60(' ');
+            out.AppendCharacter_00acad60_5(' ');
         unsigned char hi = (unsigned char)s[i] >> 4;
         unsigned char low = s[i] & 0xf;
         if (hi >= 10)
@@ -38767,18 +38780,18 @@ void __cdecl Object_ProcessEntries_00ac7380(const HexByteVector& s, HexByteVecto
             c2 = low + 55;
         else
             c2 = low + 48;
-        out.UpdateFields_00acad60(c1);
-        out.UpdateFields_00acad60(c2);
+        out.AppendCharacter_00acad60_5(c1);
+        out.AppendCharacter_00acad60_5(c2);
     }
 }
 
-namespace fnv_00ac74a0 {
+namespace fnv_DecodeHexTextToBytes {
 struct HexByteVector : ucpyac15::GvVector<char>
 {
     __forceinline const char& operator[](unsigned int pos) const
     {
         if (!(pos < size()))
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         return _Myfirst[pos];
     }
     const char& GetElementAt(unsigned int pos) const;
@@ -38788,7 +38801,7 @@ struct HexByteVector : ucpyac15::GvVector<char>
         erase(begin(), end());
     }
 // src: GUESS 0x00acad60 (confidence: low)
-    __declspec(noinline) void UpdateFields_00acad60(const char& value)
+    __declspec(noinline) void AppendCharacter_00acad60_5(const char& value)
     {
         if (size() < capacity())
             _Mylast = _Ufill(_Mylast, 1, value);
@@ -38797,8 +38810,8 @@ struct HexByteVector : ucpyac15::GvVector<char>
     }
 };
 // @fnv 0x00ac74a0
-// src: GUESS 0x00ac74a0 (confidence: low)
-void __cdecl Object_ProcessEntries_00ac74a0(const HexByteVector& s, HexByteVector& out)
+// src: GUESS 0x00ac74a0 (confidence: high)
+void __cdecl DecodeHexTextToBytes(const HexByteVector& s, HexByteVector& out)
 {
     out.ClearAllElements();
     int n = s.size();
@@ -38825,85 +38838,85 @@ void __cdecl Object_ProcessEntries_00ac74a0(const HexByteVector& s, HexByteVecto
             c += s[i] - 87;
         else if (s[i] >= '0' && s.GetElementAt(i) <= '9')
             c += s.GetElementAt(i) - 48;
-        out.UpdateFields_00acad60(c);
+        out.AppendCharacter_00acad60_5(c);
     }
 }
-}  // namespace fnv_00ac74a0
+}  // namespace fnv_DecodeHexTextToBytes
 
-typedef vecdac9::VsString ElQ_acab30;
-struct AlQ_acab30
+typedef vecdac9::VsString push_back_ElQ;
+struct push_back_AlQ
 {
 };
-struct CatQ_acab30
+struct push_back_CatQ
 {
 };
-struct TagQ_acab30
+struct push_back_TagQ
 {
 };
-inline CatQ_acab30 PtrCat_acab30(ElQ_acab30*&, ElQ_acab30*&)
+inline push_back_CatQ push_back_00acab30(push_back_ElQ*&, push_back_ElQ*&)
 {
-    CatQ_acab30 c;
+    push_back_CatQ c;
     return c;
 }
-void __cdecl Object_DestroyElementRange_00ad5b00(ElQ_acab30* _First, unsigned int _Count, const ElQ_acab30& _Val, AlQ_acab30& _Al, CatQ_acab30,
-                          TagQ_acab30);
-inline void UFillN_acab30(ElQ_acab30* _First, unsigned int _Count, const ElQ_acab30& _Val, AlQ_acab30& _Al)
+void __cdecl FillConstructStrings(push_back_ElQ* _First, unsigned int _Count, const push_back_ElQ& _Val, push_back_AlQ& _Al, push_back_CatQ,
+                          push_back_TagQ);
+inline void push_back_00acab30_2(push_back_ElQ* _First, unsigned int _Count, const push_back_ElQ& _Val, push_back_AlQ& _Al)
 {
-    Object_DestroyElementRange_00ad5b00(_First, _Count, _Val, _Al, PtrCat_acab30(_First, _First), TagQ_acab30());
+    FillConstructStrings(_First, _Count, _Val, _Al, push_back_00acab30(_First, _First), push_back_TagQ());
 }
-struct VecQ_acab30;
-struct VectorOwner_acab30
+struct push_back_VecQ;
+struct push_back_VectorOwner
 {
-    const VecQ_acab30* container;
-    const VecQ_acab30* GetContainer() const
+    const push_back_VecQ* container;
+    const push_back_VecQ* GetContainer() const
     {
         return container;
     }
 };
-struct CItQ_acab30
+struct push_back_CItQ
 {
     void* _Myaux;
-    ElQ_acab30* _Myptr;
-    CItQ_acab30()
+    push_back_ElQ* _Myptr;
+    push_back_CItQ()
     {}
-    CItQ_acab30(ElQ_acab30* _Ptr, const VecQ_acab30* _Pvector);
-    const VecQ_acab30* GetOwner() const
+    push_back_CItQ(push_back_ElQ* _Ptr, const push_back_VecQ* _Pvector);
+    const push_back_VecQ* GetOwner() const
     {
-        return _Myaux == 0 ? 0 : ((VectorOwner_acab30*)_Myaux)->GetContainer();
+        return _Myaux == 0 ? 0 : ((push_back_VectorOwner*)_Myaux)->GetContainer();
     }
-    int operator-(const CItQ_acab30& other) const
+    int operator-(const push_back_CItQ& other) const
     {
         if (!(_Myaux != 0 && _Myaux == other._Myaux))
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - other._Myptr;
     }
-    CItQ_acab30& operator+=(int offset);
+    push_back_CItQ& operator+=(int offset);
 };
-struct ItQ_acab30 : CItQ_acab30
+struct push_back_ItQ : push_back_CItQ
 {
-    ItQ_acab30()
+    push_back_ItQ()
     {}
-    ItQ_acab30& operator+=(int offset)
+    push_back_ItQ& operator+=(int offset)
     {
-        (*(CItQ_acab30*)this) += offset;
+        (*(push_back_CItQ*)this) += offset;
         return *this;
     }
-    ItQ_acab30 operator+(int offset) const
+    push_back_ItQ operator+(int offset) const
     {
-        ItQ_acab30 result = *this;
+        push_back_ItQ result = *this;
         return result += offset;
     }
-    ItQ_acab30(ElQ_acab30* _Ptr, const VecQ_acab30* _Pvector) : CItQ_acab30(_Ptr, _Pvector)
+    push_back_ItQ(push_back_ElQ* _Ptr, const push_back_VecQ* _Pvector) : push_back_CItQ(_Ptr, _Pvector)
     {}
 };
-struct VecQ_acab30
+struct push_back_VecQ
 {
     void* _Myownedaux;
     int m04;
-    AlQ_acab30 _Alval;
-    ElQ_acab30* _Myfirst;
-    ElQ_acab30* _Mylast;
-    ElQ_acab30* _Myend;
+    push_back_AlQ _Alval;
+    push_back_ElQ* _Myfirst;
+    push_back_ElQ* _Mylast;
+    push_back_ElQ* _Myend;
     unsigned int size() const
     {
         return _Mylast - _Myfirst;
@@ -38912,54 +38925,54 @@ struct VecQ_acab30
     {
         return _Myfirst == 0 ? 0 : _Myend - _Myfirst;
     }
-    ItQ_acab30 begin()
+    push_back_ItQ begin()
     {
-        return ItQ_acab30(_Myfirst, this);
+        return push_back_ItQ(_Myfirst, this);
     }
-    ItQ_acab30 end()
+    push_back_ItQ end()
     {
-        return ItQ_acab30(_Mylast, this);
+        return push_back_ItQ(_Mylast, this);
     }
-    ElQ_acab30* _Ufill(ElQ_acab30* _Ptr, unsigned int _Count, const ElQ_acab30& _Val)
+    push_back_ElQ* _Ufill(push_back_ElQ* _Ptr, unsigned int _Count, const push_back_ElQ& _Val)
     {
-        UFillN_acab30(_Ptr, _Count, _Val, _Alval);
+        push_back_00acab30_2(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    void InsertCopies(CItQ_acab30 where, unsigned int count, const ElQ_acab30& value);
+    void InsertCopies(push_back_CItQ where, unsigned int count, const push_back_ElQ& value);
 // src: GUESS 0x00acea50 (confidence: low)
-    ItQ_acab30 UpdateState_00acea50(CItQ_acab30 where, const ElQ_acab30& value)
+    push_back_ItQ InsertVectorElement(push_back_CItQ where, const push_back_ElQ& value)
     {
         unsigned int offset = size() == 0 ? 0 : where - begin();
         InsertCopies(where, 1, value);
         return begin() + offset;
     }
-    void UpdateState_00acab30(const ElQ_acab30& _Val);
+    void push_back(const push_back_ElQ& _Val);
 };
-inline CItQ_acab30::CItQ_acab30(ElQ_acab30* _Ptr, const VecQ_acab30* _Pvector) : _Myaux(0)
+inline push_back_CItQ::push_back_CItQ(push_back_ElQ* _Ptr, const push_back_VecQ* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
-        ::FUN_00ec7c56();
+        ::InvalidParameterNoInfoS_00ec7c56();
     _Myaux = _Pvector->_Myownedaux;
     _Myptr = _Ptr;
 }
-inline CItQ_acab30& CItQ_acab30::operator+=(int offset)
+inline push_back_CItQ& push_back_CItQ::operator+=(int offset)
 {
     if (!_Myaux)
-        ::FUN_00ec7c56();
+        ::InvalidParameterNoInfoS_00ec7c56();
     if (!(_Myptr + offset <= GetOwner()->_Mylast && _Myptr + offset >= GetOwner()->_Myfirst))
-        ::FUN_00ec7c56();
+        ::InvalidParameterNoInfoS_00ec7c56();
     _Myptr += offset;
     return *this;
 }
 // @fnv 0x00acab30
 // src: GUESS 0x00acab30 (confidence: low)
-void VecQ_acab30::UpdateState_00acab30(const ElQ_acab30& _Val)
+void push_back_VecQ::push_back(const push_back_ElQ& _Val)
 {
     if (size() < capacity())
         _Mylast = _Ufill(_Mylast, 1, _Val);
     else
     {
-        UpdateState_00acea50(end(), _Val);
+        InsertVectorElement(end(), _Val);
     }
 }
 
@@ -38978,7 +38991,7 @@ template <class T> inline T* AllocateB80(unsigned int count, T*)
         throw AllocationFailureB80(0);
     return static_cast<T*>(::operator new(count * sizeof(T)));
 }
-template <class T> struct AlQ_acbb80
+template <class T> struct ReleaseEntries_AlQ
 {
 // src: COMMUNITY 0x0065f7a0
     T* std_allocator_char_allocate(unsigned int _Count)
@@ -38991,15 +39004,15 @@ struct CopyTraitsB80
     typedef char char_type;
     static char* _Copy_s(char* dst, unsigned int size, const char* src, unsigned int count)
     {
-        ::FUN_00ec7c66(dst, size, src, count);
+        ::acd100_memcpy_s_00ec7c66(dst, size, src, count);
         return dst;
     }
 };
-struct SBQ_acbb80 : basic_streambufB610
+struct ReleaseEntries_SBQ : basic_streambufB610
 {
     char* _Seekhigh;
     int _Mystate;
-    AlQ_acbb80<char> _Al;
+    ReleaseEntries_AlQ<char> _Al;
     char* pbase() const
     {
         return *_IPfirst;
@@ -39037,13 +39050,13 @@ struct SBQ_acbb80 : basic_streambufB610
     }
     void deallocate(char* p, unsigned int)
     {
-        FormHeapFreeAndLog_00401030(p);
+        TESFile_FreeDecompressedBuffer(p);
     }
-    int ReleaseEntries_00acbb80(int _Meta);
+    int ReleaseEntries(int _Meta);
 };
 // @fnv 0x00acbb80
 // src: GUESS 0x00acbb80 (confidence: low)
-int SBQ_acbb80::ReleaseEntries_00acbb80(int _Meta)
+int ReleaseEntries_SBQ::ReleaseEntries(int _Meta)
 {
     if ((_Mystate & 8) && pptr() != 0 && pptr() < _Seekhigh)
         setp(pbase(), _Seekhigh, epptr());
@@ -39098,16 +39111,16 @@ int SBQ_acbb80::ReleaseEntries_00acbb80(int _Meta)
     }
 }
 
-extern int DAT_01011d78;
-extern int DAT_010f1e40;
-extern "C" int __cdecl FUN_00ecb65a(void* f, long off, int way);
-extern "C" int __cdecl FUN_00ecd735(void* f, __int64* pos);
+extern int g_fZeroE36120_01011d78;
+extern int _BADOFF_010f1e40;
+extern "C" int __cdecl _fseek(void* f, long off, int way);
+extern "C" int __cdecl GetFilePosition(void* f, __int64* pos);
 struct PosQ
 {
     int m_Myoff;
     __int64 m_Fpos;
     int m_Mystate;
-    PosQ(int off) : m_Myoff(off), m_Fpos(0), m_Mystate(DAT_01011d78)
+    PosQ(int off) : m_Myoff(off), m_Fpos(0), m_Mystate(g_fZeroE36120_01011d78)
     {}
     PosQ(int state, __int64 fpos) : m_Myoff(0), m_Fpos(fpos), m_Mystate(state)
     {}
@@ -39159,7 +39172,7 @@ struct SeekString : ucpyac15::BxStringVal
         {
             if (!(s != 0 && p != 0 && s->data() <= p && p <= s->data() + s->length))
             {
-                ::FUN_00ec7c56();
+                ::InvalidParameterNoInfoS_00ec7c56();
             }
             owner = s;
             pointer = p;
@@ -39170,11 +39183,11 @@ struct SeekString : ucpyac15::BxStringVal
             {
                 if (!has_container())
                 {
-                    ::FUN_00ec7c56();
+                    ::InvalidParameterNoInfoS_00ec7c56();
                 }
                 if (!(pointer < owner->data() + owner->length))
                 {
-                    ::FUN_00ec7c56();
+                    ::InvalidParameterNoInfoS_00ec7c56();
                 }
             }
             return *pointer;
@@ -39225,7 +39238,7 @@ struct FileSeekView : basic_filebufDEB0
 {
     virtual int overflow(int ch = SeekTraits::eof());
 // src: GUESS 0x00acfcd0 (confidence: low)
-    bool ProcessEntries_00acfcd0()
+    bool FlushShiftSequence()
     {
         if (_Pcvt == 0 || !_Wrotesome)
             return true;
@@ -39259,74 +39272,74 @@ struct FileSeekView : basic_filebufDEB0
                 }
         }
     }
-    PosQ UpdateState_00acd5b0(int off, int way, int mode);
+    PosQ SeekFileByOffset(int off, int way, int mode);
 };
 // @fnv 0x00acd5b0
-// src: GUESS 0x00acd5b0 (confidence: low)
-PosQ FileSeekView::UpdateState_00acd5b0(int off, int way, int mode)
+// src: GUESS 0x00acd5b0 (confidence: high)
+PosQ FileSeekView::SeekFileByOffset(int off, int way, int mode)
 {
     __int64 fpos;
     if (gptr() == &_Mychar && way == 1 && _Pcvt == 0)
         off -= 1;
-    if (_Myfile == 0 || !ProcessEntries_00acfcd0() || (off != 0 || way != 1) && FUN_00ecb65a(_Myfile, off, way) != 0 ||
-        FUN_00ecd735(_Myfile, &fpos) != 0)
-        return PosQ(DAT_010f1e40);
+    if (_Myfile == 0 || !FlushShiftSequence() || (off != 0 || way != 1) && _fseek(_Myfile, off, way) != 0 ||
+        GetFilePosition(_Myfile, &fpos) != 0)
+        return PosQ(_BADOFF_010f1e40);
     if (gptr() == &_Mychar)
         setg(&_Mychar, &_Mychar + 1, &_Mychar + 1);
     return PosQ(_State, fpos);
 }
 
-namespace rework_acda90 {
-void FUN_00ec7c56();
-struct ElQ_acda90
+namespace push_back_rework {
+void InvalidParameterNoInfoS_00ec7c56();
+struct push_back_ElQ_00acda90
 {
     int m[6];
 };
-struct AlQ_acda90
+struct push_back_AlQ_00acda90
 {
 };
-struct CatQ_acda90
+struct push_back_CatQ_00acda90
 {
 };
-struct TagQ_acda90
+struct push_back_TagQ_00acda90
 {
 };
-inline CatQ_acda90 PtrCat_acda90(ElQ_acda90*&, ElQ_acda90*&)
+inline push_back_CatQ_00acda90 push_back_00acda90_2(push_back_ElQ_00acda90*&, push_back_ElQ_00acda90*&)
 {
-    CatQ_acda90 c;
+    push_back_CatQ_00acda90 c;
     return c;
 }
-void __cdecl Object_ProcessEntries_00ad5cc0(ElQ_acda90* _First, unsigned int _Count, const ElQ_acda90& _Val, AlQ_acda90& _Al, CatQ_acda90,
-                          TagQ_acda90);
-inline void UFillN_acda90(ElQ_acda90* _First, unsigned int _Count, const ElQ_acda90& _Val, AlQ_acda90& _Al)
+void __cdecl S_Construct(push_back_ElQ_00acda90* _First, unsigned int _Count, const push_back_ElQ_00acda90& _Val, push_back_AlQ_00acda90& _Al, push_back_CatQ_00acda90,
+                          push_back_TagQ_00acda90);
+inline void push_back_00acda90_3(push_back_ElQ_00acda90* _First, unsigned int _Count, const push_back_ElQ_00acda90& _Val, push_back_AlQ_00acda90& _Al)
 {
-    Object_ProcessEntries_00ad5cc0(_First, _Count, _Val, _Al, PtrCat_acda90(_First, _First), TagQ_acda90());
+    S_Construct(_First, _Count, _Val, _Al, push_back_00acda90_2(_First, _First), push_back_TagQ_00acda90());
 }
-struct VecQ_acda90;
-struct CItQ_acda90
+struct std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ;
+struct push_back_CItQ_00acda90
 {
     void* _Myaux;
-    ElQ_acda90* _Myptr;
-    CItQ_acda90()
+    push_back_ElQ_00acda90* _Myptr;
+    push_back_CItQ_00acda90()
     {}
-    CItQ_acda90(ElQ_acda90* _Ptr, const VecQ_acda90* _Pvector);
+    push_back_CItQ_00acda90(push_back_ElQ_00acda90* _Ptr, const std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ* _Pvector);
 };
-struct ItQ_acda90 : CItQ_acda90
+struct push_back_ItQ_00acda90 : push_back_CItQ_00acda90
 {
-    ItQ_acda90()
+    push_back_ItQ_00acda90()
     {}
-    ItQ_acda90(ElQ_acda90* _Ptr, const VecQ_acda90* _Pvector) : CItQ_acda90(_Ptr, _Pvector)
+    push_back_ItQ_00acda90(push_back_ElQ_00acda90* _Ptr, const std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ* _Pvector) : push_back_CItQ_00acda90(_Ptr, _Pvector)
     {}
 };
-struct VecQ_acda90
+struct std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ
 {
     void* _Myownedaux;
     int m04;
-    AlQ_acda90 _Alval;
+    push_back_AlQ_00acda90 _Alval;
     char p09[3];
-    ElQ_acda90* _Myfirst;
-    ElQ_acda90* _Mylast;
-    ElQ_acda90* _Myend;
+    push_back_ElQ_00acda90* _Myfirst;
+    push_back_ElQ_00acda90* _Mylast;
+    push_back_ElQ_00acda90* _Myend;
     unsigned int size() const
     {
         return _Mylast - _Myfirst;
@@ -39335,26 +39348,26 @@ struct VecQ_acda90
     {
         return _Myfirst == 0 ? 0 : _Myend - _Myfirst;
     }
-    ItQ_acda90 end()
+    push_back_ItQ_00acda90 end()
     {
-        return ItQ_acda90(_Mylast, this);
+        return push_back_ItQ_00acda90(_Mylast, this);
     }
-    ElQ_acda90* _Ufill(ElQ_acda90* _Ptr, unsigned int _Count, const ElQ_acda90& _Val)
+    push_back_ElQ_00acda90* _Ufill(push_back_ElQ_00acda90* _Ptr, unsigned int _Count, const push_back_ElQ_00acda90& _Val)
     {
-        UFillN_acda90(_Ptr, _Count, _Val, _Alval);
+        push_back_00acda90_3(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_acda90 ProcessAndReturnValue_00acffe0(CItQ_acda90 _Where, const ElQ_acda90& _Val);
-    void UpdateState_00acda90(const ElQ_acda90& _Val);
+    push_back_ItQ_00acda90 InsertStringListElement(push_back_CItQ_00acda90 _Where, const push_back_ElQ_00acda90& _Val);
+    void push_back(const push_back_ElQ_00acda90& _Val);
 };
-inline CItQ_acda90::CItQ_acda90(ElQ_acda90* _Ptr, const VecQ_acda90* _Pvector) : _Myaux(0)
+inline push_back_CItQ_00acda90::push_back_CItQ_00acda90(push_back_ElQ_00acda90* _Ptr, const std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myaux = _Pvector->_Myownedaux;
     _Myptr = _Ptr;
 }
-inline void Dead12_acda90()
+inline void push_back_00acda90()
 {
     int d0;
     int d1;
@@ -39370,20 +39383,20 @@ inline void Dead12_acda90()
 }
 // @fnv 0x00acda90
 // src: GUESS 0x00acda90 (confidence: low)
-void VecQ_acda90::UpdateState_00acda90(const ElQ_acda90& _Val)
+void std_vector_SIdvBranchFlare_std_allocator_SIdvBranchFlare_VecQ::push_back(const push_back_ElQ_00acda90& _Val)
 {
     if (size() < capacity())
         _Mylast = _Ufill(_Mylast, 1, _Val);
     else
     {
-        ProcessAndReturnValue_00acffe0(end(), _Val);
-        Dead12_acda90();
+        InsertStringListElement(end(), _Val);
+        push_back_00acda90();
     }
 }
 }
 
 struct CharVectorInsert;
-struct ConstCharPosition : FUN_00ad36a0_It
+struct ConstCharPosition : advance_It
 {
     ConstCharPosition(ElemXD36A0* pointer, const CharVectorInsert* owner);
     bool sameOwner(const ConstCharPosition& other) const
@@ -39393,7 +39406,7 @@ struct ConstCharPosition : FUN_00ad36a0_It
     int operator-(const ConstCharPosition& other) const
     {
         if (!(_Has_container() && sameOwner(other)))
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - other._Myptr;
     }
     ConstCharPosition& advance(int offset);
@@ -39423,116 +39436,116 @@ struct CharVectorInsert : VectorXD36A0
     {
         return CharPosition(_Myfirst, this);
     }
-    void InsertFilledElements_00ad10e0(ConstCharPosition where, unsigned int count, const char& value);
-    CharPosition UpdateState_00aceeb0(ConstCharPosition where, const char& value);
+    void InsertFilledElements(ConstCharPosition where, unsigned int count, const char& value);
+    CharPosition InsertCharacter(ConstCharPosition where, const char& value);
 };
 inline ConstCharPosition::ConstCharPosition(ElemXD36A0* pointer, const CharVectorInsert* owner)
 {
     _Myaux = 0;
     if (!(owner != 0 && owner->_Myfirst <= pointer && pointer <= owner->_Mylast))
-        ::FUN_00ec7c56();
+        ::InvalidParameterNoInfoS_00ec7c56();
     _Myaux = owner->_Myownedaux;
     _Myptr = pointer;
 }
 inline ConstCharPosition& ConstCharPosition::advance(int offset)
 {
     if (!_Has_container())
-        ::FUN_00ec7c56();
+        ::InvalidParameterNoInfoS_00ec7c56();
     if (!(_Myptr + offset <= ((VectorXD36A0*)_Getmycont())->_Mylast &&
           _Myptr + offset >= ((VectorXD36A0*)_Getmycont())->_Myfirst))
-        ::FUN_00ec7c56();
+        ::InvalidParameterNoInfoS_00ec7c56();
     _Myptr += offset;
     return *this;
 }
 // @fnv 0x00aceeb0
-// src: GUESS 0x00aceeb0 (confidence: low)
-CharPosition CharVectorInsert::UpdateState_00aceeb0(ConstCharPosition where, const char& value)
+// src: GUESS 0x00aceeb0 (confidence: high)
+CharPosition CharVectorInsert::InsertCharacter(ConstCharPosition where, const char& value)
 {
     unsigned int offset = size() == 0 ? 0 : where - begin();
-    InsertFilledElements_00ad10e0(where, 1, value);
+    InsertFilledElements(where, 1, value);
     return begin() + offset;
 }
 
-struct ElQ_acf7d0
+struct InsertPairElement_ElQ
 {
     int m[14];
 };
-struct AlQ_acf7d0
+struct InsertPairElement_AlQ
 {
 };
-struct CatQ_acf7d0
+struct InsertPairElement_CatQ
 {
 };
-struct TagQ_acf7d0
+struct InsertPairElement_TagQ
 {
 };
-struct ElQ_acf7d0;
-inline CatQ_acf7d0 PtrCat_acf7d0(ElQ_acf7d0*&, ElQ_acf7d0*&)
+struct InsertPairElement_ElQ;
+inline InsertPairElement_CatQ InsertPairElement(InsertPairElement_ElQ*&, InsertPairElement_ElQ*&)
 {
-    CatQ_acf7d0 c;
+    InsertPairElement_CatQ c;
     return c;
 }
-void __cdecl Runtime_ProcessEntries_00ac20d0(ElQ_acf7d0* _First, unsigned int _Count, const ElQ_acf7d0& _Val, AlQ_acf7d0& _Al, CatQ_acf7d0,
-                          TagQ_acf7d0);
-inline void UFillN_acf7d0(ElQ_acf7d0* _First, unsigned int _Count, const ElQ_acf7d0& _Val, AlQ_acf7d0& _Al)
+void __cdecl UninitializedFillElements12(InsertPairElement_ElQ* _First, unsigned int _Count, const InsertPairElement_ElQ& _Val, InsertPairElement_AlQ& _Al, InsertPairElement_CatQ,
+                          InsertPairElement_TagQ);
+inline void InsertPairElement_00acf7d0(InsertPairElement_ElQ* _First, unsigned int _Count, const InsertPairElement_ElQ& _Val, InsertPairElement_AlQ& _Al)
 {
-    Runtime_ProcessEntries_00ac20d0(_First, _Count, _Val, _Al, PtrCat_acf7d0(_First, _First), TagQ_acf7d0());
+    UninitializedFillElements12(_First, _Count, _Val, _Al, InsertPairElement(_First, _First), InsertPairElement_TagQ());
 }
-struct VecQ_acf7d0;
+struct InsertPairElement_VecQ;
 inline void Dead2_q()
 {
     int a[2];
 }
-struct CItQ_acf7d0
+struct InsertPairElement_CItQ
 {
     void* _Myaux;
-    ElQ_acf7d0* _Myptr;
-    CItQ_acf7d0()
+    InsertPairElement_ElQ* _Myptr;
+    InsertPairElement_CItQ()
     {}
-    CItQ_acf7d0(ElQ_acf7d0* _Ptr, const VecQ_acf7d0* _Pvector);
+    InsertPairElement_CItQ(InsertPairElement_ElQ* _Ptr, const InsertPairElement_VecQ* _Pvector);
     bool _Has() const
     {
         return _Myaux != 0;
     }
-    bool _Same(const CItQ_acf7d0& r) const
+    bool _Same(const InsertPairElement_CItQ& r) const
     {
         return _Myaux == r._Myaux;
     }
-    CItQ_acf7d0& UpdateState_00ad3750(int _Off);
-    int operator-(const CItQ_acf7d0& _Right) const
+    InsertPairElement_CItQ& AdvanceCheckedCursor(int _Off);
+    int operator-(const InsertPairElement_CItQ& _Right) const
     {
         if (!(_Has() && _Same(_Right)))
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         return _Myptr - _Right._Myptr;
     }
 };
-struct ItQ_acf7d0 : CItQ_acf7d0
+struct InsertPairElement_ItQ : InsertPairElement_CItQ
 {
-    ItQ_acf7d0()
+    InsertPairElement_ItQ()
     {}
-    ItQ_acf7d0(ElQ_acf7d0* _Ptr, const VecQ_acf7d0* _Pvector) : CItQ_acf7d0(_Ptr, _Pvector)
+    InsertPairElement_ItQ(InsertPairElement_ElQ* _Ptr, const InsertPairElement_VecQ* _Pvector) : InsertPairElement_CItQ(_Ptr, _Pvector)
     {}
-    ItQ_acf7d0& operator+=(int _Off)
+    InsertPairElement_ItQ& operator+=(int _Off)
     {
-        UpdateState_00ad3750(_Off);
+        AdvanceCheckedCursor(_Off);
         return *this;
     }
-    ItQ_acf7d0 operator+(int _Off) const
+    InsertPairElement_ItQ operator+(int _Off) const
     {
-        ItQ_acf7d0 _Tmp = *this;
+        InsertPairElement_ItQ _Tmp = *this;
         Dead2_q();
         return (_Tmp += _Off);
     }
 };
-struct VecQ_acf7d0
+struct InsertPairElement_VecQ
 {
     void* _Myownedaux;
     int m04;
-    AlQ_acf7d0 _Alval;
+    InsertPairElement_AlQ _Alval;
     char p09[3];
-    ElQ_acf7d0* _Myfirst;
-    ElQ_acf7d0* _Mylast;
-    ElQ_acf7d0* _Myend;
+    InsertPairElement_ElQ* _Myfirst;
+    InsertPairElement_ElQ* _Mylast;
+    InsertPairElement_ElQ* _Myend;
     unsigned int size() const
     {
         return _Mylast - _Myfirst;
@@ -39541,46 +39554,46 @@ struct VecQ_acf7d0
     {
         return _Myfirst == 0 ? 0 : _Myend - _Myfirst;
     }
-    ItQ_acf7d0 begin()
+    InsertPairElement_ItQ begin()
     {
-        return ItQ_acf7d0(_Myfirst, this);
+        return InsertPairElement_ItQ(_Myfirst, this);
     }
-    void UpdateState_00ad1c10(CItQ_acf7d0 _Where, unsigned int _Count, const ElQ_acf7d0& _Val);
-    ItQ_acf7d0 end()
+    void InsertElementCopies(InsertPairElement_CItQ _Where, unsigned int _Count, const InsertPairElement_ElQ& _Val);
+    InsertPairElement_ItQ end()
     {
-        return ItQ_acf7d0(_Mylast, this);
+        return InsertPairElement_ItQ(_Mylast, this);
     }
-    ElQ_acf7d0* _Ufill(ElQ_acf7d0* _Ptr, unsigned int _Count, const ElQ_acf7d0& _Val)
+    InsertPairElement_ElQ* _Ufill(InsertPairElement_ElQ* _Ptr, unsigned int _Count, const InsertPairElement_ElQ& _Val)
     {
-        UFillN_acf7d0(_Ptr, _Count, _Val, _Alval);
+        InsertPairElement_00acf7d0(_Ptr, _Count, _Val, _Alval);
         return _Ptr + _Count;
     }
-    ItQ_acf7d0 UpdateState_00acf7d0(CItQ_acf7d0 _Where, const ElQ_acf7d0& _Val);
+    InsertPairElement_ItQ InsertPairElement_00acf7d0_2(InsertPairElement_CItQ _Where, const InsertPairElement_ElQ& _Val);
 };
-inline CItQ_acf7d0::CItQ_acf7d0(ElQ_acf7d0* _Ptr, const VecQ_acf7d0* _Pvector) : _Myaux(0)
+inline InsertPairElement_CItQ::InsertPairElement_CItQ(InsertPairElement_ElQ* _Ptr, const InsertPairElement_VecQ* _Pvector) : _Myaux(0)
 {
     if (!(_Pvector != 0 && _Pvector->_Myfirst <= _Ptr && _Ptr <= _Pvector->_Mylast))
-        ::FUN_00ec7c56();
+        ::InvalidParameterNoInfoS_00ec7c56();
     _Myaux = _Pvector->_Myownedaux;
     _Myptr = _Ptr;
 }
 // @fnv 0x00acf7d0
-// src: GUESS 0x00acf7d0 (confidence: low)
-ItQ_acf7d0 VecQ_acf7d0::UpdateState_00acf7d0(CItQ_acf7d0 _Where, const ElQ_acf7d0& _Val)
+// src: GUESS 0x00acf7d0 (confidence: medium)
+InsertPairElement_ItQ InsertPairElement_VecQ::InsertPairElement_00acf7d0_2(InsertPairElement_CItQ _Where, const InsertPairElement_ElQ& _Val)
 {
     unsigned int _Off = size() == 0 ? 0 : _Where - begin();
-    UpdateState_00ad1c10(_Where, 1, _Val);
+    InsertElementCopies(_Where, 1, _Val);
     return begin() + _Off;
 }
 
 class StringbufCleanup : public StringbufDataB610
 {
   public:
-    void ReleaseStorage_00acf9e0();
+    void _Tidy_00acf9e0();
 };
 // @fnv 0x00acf9e0
 // src: GUESS 0x00acf9e0 (confidence: medium)
-void StringbufCleanup::ReleaseStorage_00acf9e0()
+void StringbufCleanup::_Tidy_00acf9e0()
 {
     if (_Mystate & 1)
         _Al.deallocate(eback(), (pptr() != 0 ? epptr() : egptr()) - eback());
@@ -39660,7 +39673,7 @@ struct EraseIteratorView
         return cursor == other.cursor;
     }
 // src: GUESS 0x00ac0460 (confidence: low)
-    bool ProcessAndReturnValue_00ac0460(const EraseIteratorView& other) const
+    bool Compare_00ac0460(const EraseIteratorView& other) const
     {
         return !(*this == other);
     }
@@ -39672,18 +39685,18 @@ struct EraseVectorView : vecacd::VcVector
     {
         _Destroy_rangeS<EraseAlloc<EraseInner> >(from, to, (EraseAlloc<EraseInner>&)_Alval);
     }
-    vecacd::VcIterator UpdateState_00ad0110(vecacd::VcConstIterator first, vecacd::VcConstIterator last);
+    vecacd::VcIterator erase_00ad0110(vecacd::VcConstIterator first, vecacd::VcConstIterator last);
 };
 // @fnv 0x00ad0110
 // src: GUESS 0x00ad0110 (confidence: low)
-vecacd::VcIterator EraseVectorView::UpdateState_00ad0110(vecacd::VcConstIterator first, vecacd::VcConstIterator last)
+vecacd::VcIterator EraseVectorView::erase_00ad0110(vecacd::VcConstIterator first, vecacd::VcConstIterator last)
 {
     vecacd::VcIterator a = _Make_iter(first);
     vecacd::VcIterator b = _Make_iter(last);
     vecacd::VcElem* pos;
-    if (((EraseIteratorView*)&a)->ProcessAndReturnValue_00ac0460(*(EraseIteratorView*)&b))
+    if (((EraseIteratorView*)&a)->Compare_00ac0460(*(EraseIteratorView*)&b))
     {
-        pos = vecacd::Object_ProcessAndReturnValue_00ad5180(b._Myptr, _Mylast, a._Myptr);
+        pos = vecacd::CopyVectorRange(b._Myptr, _Mylast, a._Myptr);
         _Destroy_range_Thunk((EraseInner*)pos, (EraseInner*)_Mylast);
         _Mylast = pos;
     }
@@ -39692,11 +39705,11 @@ vecacd::VcIterator EraseVectorView::UpdateState_00ad0110(vecacd::VcConstIterator
 
 void __cdecl operator delete(void* _Ptr) throw();
 namespace bfopenrw {
-void FUN_00ec7c56();
+void InvalidParameterNoInfoS_00ec7c56();
 extern "C" size_t __cdecl strlen(const char* _Str);
 extern "C" int __cdecl memcmp(const void* _Buf1, const void* _Buf2, size_t _Size);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -39704,12 +39717,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -39829,12 +39842,12 @@ struct BxString : public BxStringVal
     }
     BxString& assign(const BxString& _Right)
     {
-        return assign(_Right, 0, DAT_010173f0);
+        return assign(_Right, 0, npos_010173f0_2);
     }
     BxString(const BxString& _Right) : BxStringVal(_Right)
     {
         _Tidy();
-        assign(_Right, 0, DAT_010173f0);
+        assign(_Right, 0, npos_010173f0_2);
     }
     ~BxString()
     {
@@ -39850,7 +39863,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         do
         {
@@ -40018,7 +40031,7 @@ struct BxString : public BxStringVal
     {
         if (!(_Off <= _Mysize))
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         return _Myptr()[_Off];
     }
@@ -40033,7 +40046,7 @@ struct BxString : public BxStringVal
         {
             _Count = _Num;
         }
-        if (DAT_010173f0 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
+        if (npos_010173f0_2 - _Mysize <= _Count || _Mysize + _Count < _Mysize)
         {
             _Xlen();
         }
@@ -40050,7 +40063,7 @@ struct BxString : public BxStringVal
         {
             return append(*this, _Ptr - _Myptr(), _Count);
         }
-        if (DAT_010173f0 - _Mysize <= _Count)
+        if (npos_010173f0_2 - _Mysize <= _Count)
         {
             _Xlen();
         }
@@ -40144,7 +40157,7 @@ template <class T> inline T* GvHeapAllocate(unsigned int _Count, T*)
     {
         throw BxBadAlloc(0);
     }
-    return (T*)((GvHeap*)&DAT_011f6238)->Game_DoHeapAlloc(_Count * sizeof(T));
+    return (T*)((GvHeap*)&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(_Count * sizeof(T));
 }
 template <class T> inline void GvDestroyOne(T* _Ptr)
 {
@@ -40165,7 +40178,7 @@ template <class T> struct GvAlloc
     }
     void deallocate(pointer _Ptr, unsigned int)
     {
-        ((GvHeap*)&DAT_011f6238)->MemoryManager_Deallocate(_Ptr);
+        ((GvHeap*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(_Ptr);
     }
     void destroy(pointer _Ptr)
     {
@@ -40341,7 +40354,7 @@ template <class I, class O, class C> inline O GvCopyOpt(I _First, I _Last, O _De
     int _Off = _Last - _First;
     O _Result = _Dest + _Off;
     if (_Off > 0)
-        FUN_00ec7c6b(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Off * sizeof(*_First), &*_First, _Off * sizeof(*_First));
     return _Result;
 }
 template <class I, class O> inline O GvUncheckedCopy(I _First, I _Last, O _Dest)
@@ -40376,7 +40389,7 @@ inline F GvUninitCopy(I _First, I _Last, F _Dest, A&, GvScalarTag, GvRangeChecke
     unsigned int _Count = (unsigned int)(_Last - _First);
     F _Result = _Dest + _Count;
     if (_Count > 0)
-        FUN_00ec7c6b(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
+        CopyMemoryChecked(&*_Dest, _Count * sizeof(*_First), &*_First, _Count * sizeof(*_First));
     return _Result;
 }
 template <class I, class F, class A> inline F GvUncheckedUninitCopy(I _First, I _Last, F _Dest, A& _Al)
@@ -40414,20 +40427,20 @@ struct GvContainer
     ~GvContainer()
     {}
 };
-struct FUN_00abc120 : GvContainer
+struct FreeOwnedBuffer_Class : GvContainer
 {
     GvAlloc<GvAuxCont> _Alaux;
-    template <class A> explicit FUN_00abc120(A _Al) : _Alaux(_Al)
+    template <class A> explicit FreeOwnedBuffer_Class(A _Al) : _Alaux(_Al)
     {
         _Myownedaux = new (_Alaux.allocate(1)) GvAuxCont(this);
     }
-    FUN_00abc120(const FUN_00abc120& _Right) : _Alaux(_Right._Alaux)
+    FreeOwnedBuffer_Class(const FreeOwnedBuffer_Class& _Right) : _Alaux(_Right._Alaux)
     {
         _Myownedaux = new (_Alaux.allocate(1)) GvAuxCont(this);
     }
-    ~FUN_00abc120();
+    ~FreeOwnedBuffer_Class();
 };
-inline FUN_00abc120::~FUN_00abc120()
+inline FreeOwnedBuffer_Class::~FreeOwnedBuffer_Class()
 {
     _Myownedaux->~GvAuxCont();
     _Alaux.deallocate(_Myownedaux, 1);
@@ -40468,7 +40481,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Pvector != 0 && ((GvVector<T>*)_Pvector)->_Myfirst <= _Ptr &&
                   _Ptr <= ((GvVector<T>*)_Pvector)->_Mylast))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -40482,7 +40495,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!this->_Has_container())
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -40492,7 +40505,7 @@ template <class T> struct GvConstIterator : GvIterBase
             if (!(_Myptr + _Off <= ((GvVector<T>*)this->_Getmycont())->_Mylast &&
                   _Myptr + _Off >= ((GvVector<T>*)this->_Getmycont())->_Myfirst))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -40506,7 +40519,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -40526,7 +40539,7 @@ template <class T> struct GvConstIterator : GvIterBase
         {
             if (!(this->_Has_container() && this->_Same_container(_Right)))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -40550,10 +40563,10 @@ template <class T> struct GvIterator : GvConstIterator<T>
         return (_Tmp += _Off);
     }
 };
-template <class T> struct GvVectorVal : FUN_00abc120
+template <class T> struct GvVectorVal : FreeOwnedBuffer_Class
 {
     GvAlloc<T> _Alval;
-    GvVectorVal(GvAlloc<T> _Al = GvAlloc<T>()) : FUN_00abc120(_Al), _Alval(_Al)
+    GvVectorVal(GvAlloc<T> _Al = GvAlloc<T>()) : FreeOwnedBuffer_Class(_Al), _Alval(_Al)
     {}
 };
 template <class T> struct GvVector : GvVectorVal<T>
@@ -40708,7 +40721,7 @@ template <class T> struct GvVector : GvVectorVal<T>
         {
             if (!(_Pos < size()))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             do
             {
@@ -40788,15 +40801,15 @@ struct GvBinaryFile
     virtual void v00();
     void FutBinaryFileC_close();
     bool FutBinaryFileC_readHeader(char* data, unsigned int count, bool num);
-    bool ProcessAndReturnValue_00ac4b00(const BxString& path);
+    bool openForUpdate(const BxString& path);
 };
 
 // @fnv 0x00ac4b00
-// src: GUESS 0x00ac4b00 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00ac4b00
 // pdb: FutBinaryFileC::openForUpdate | binaryFile.obj | debug, object-file gap fill, medium
 // pdb params: fname
 // pdb locals: buff, buff2
-bool GvBinaryFile::ProcessAndReturnValue_00ac4b00(const BxString& path)
+bool GvBinaryFile::openForUpdate(const BxString& path)
 {
     FutBinaryFileC_close();
     pFile = fopen(path.c_str(), "r+b");
@@ -40824,7 +40837,7 @@ bool GvBinaryFile::ProcessAndReturnValue_00ac4b00(const BxString& path)
 }
 }
 
-namespace fnv_00ac5540 {
+namespace fnv_openForRead_00ac5540 {
 struct S5540_Alloc
 {
     void deallocate(char* p, unsigned int)
@@ -40852,7 +40865,7 @@ struct S5540_String : S5540_StringVal
         staging_std::char_traits<char>::assign(_Myptr()[_Mysize = newsize], char());
     }
 // src: XBOX_PDB 0x0044a730
-    __declspec(noinline) void fopen_0044a730(bool built, unsigned int newsize)
+    __declspec(noinline) void _Tidy_0044a730(bool built, unsigned int newsize)
     {
         if (!built)
             ;
@@ -40898,19 +40911,19 @@ struct S5540_String : S5540_StringVal
         }
         return *this;
     }
-    int ProcessAndReturnValue_00ac6100(unsigned int off, unsigned int n0, const char* ptr, unsigned int count) const;
+    int compare_00ac6100(unsigned int off, unsigned int n0, const char* ptr, unsigned int count) const;
     S5540_String(const S5540_String& right) : S5540_StringVal(right._Alval)
     {
-        fopen_0044a730(false, 0);
-        AssignSubstring(right, 0, DAT_010173f0);
+        _Tidy_0044a730(false, 0);
+        AssignSubstring(right, 0, npos_010173f0_2);
     }
     ~S5540_String()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
     S5540_String& assign(const S5540_String& right)
     {
-        return AssignSubstring(right, 0, DAT_010173f0);
+        return AssignSubstring(right, 0, npos_010173f0_2);
     }
     S5540_String& operator=(const S5540_String& right)
     {
@@ -40934,16 +40947,16 @@ struct S5540_String : S5540_StringVal
     }
     static unsigned int length(const char* ptr)
     {
-        return FUN_00ec6130(const_cast<char*>(ptr));
+        return _strlen_00ec6130(const_cast<char*>(ptr));
     }
     int compare(const char* ptr) const
     {
-        return ProcessAndReturnValue_00ac6100(0, _Mysize, ptr, length(ptr));
+        return compare_00ac6100(0, _Mysize, ptr, length(ptr));
     }
     char& operator[](unsigned int off)
     {
         if (!(off <= _Mysize))
-            (static_cast<unsigned int(__cdecl*)()>(&FUN_00ec7c56))();
+            (static_cast<unsigned int(__cdecl*)()>(&InvalidParameterNoInfoS_00ec7c56))();
         do
         {
         } while (0);
@@ -40961,11 +40974,11 @@ inline bool operator!=(const S5540_String& left, const char* right)
 
 inline void __cdecl S5540_Free(void* p)
 {
-    ((GvHeap*)&DAT_011f6238)->MemoryManager_Deallocate(p);
+    ((GvHeap*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(p);
 }
 inline void __cdecl operator delete(void* p)
 {
-    ((GvHeap*)&DAT_011f6238)->MemoryManager_Deallocate(p);
+    ((GvHeap*)&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(p);
 }
 struct S5540_AuxCont
 {
@@ -41077,7 +41090,7 @@ struct S5540_Buffer : S5540_VectorVal
     char& operator[](unsigned int pos)
     {
         if (!(pos < size()))
-            (static_cast<unsigned int(__cdecl*)()>(&FUN_00ec7c56))();
+            (static_cast<unsigned int(__cdecl*)()>(&InvalidParameterNoInfoS_00ec7c56))();
         do
         {
         } while (0);
@@ -41086,7 +41099,7 @@ struct S5540_Buffer : S5540_VectorVal
 };
 
 void __cdecl futSetLastError(int err, S5540_String txt);
-void* __cdecl FUN_00afdf20(const char* apName, int aeMode, int aiSize, int aiArchiveType);
+void* __cdecl FileFinder_GetFile(const char* apName, int aeMode, int aiSize, int aiArchiveType);
 
 struct S5540_File
 {
@@ -41119,7 +41132,7 @@ struct S5540_Loader
 {
     S5540_File* GetHolderValue(const char* apFileName);
 };
-extern S5540_Loader* DAT_011c3b3c;
+extern S5540_Loader* g_modelLoader_011c3b3c;
 
 struct S5540_FilePtr
 {
@@ -41165,7 +41178,7 @@ static __forceinline void HeaderCleanupScratch()
 }
 
 // @fnv 0x00ac5540
-// src: XBOX_PDB 0x00ac5540
+// src: XBOX_RETAIL_PDB 0x00ac5540
 // pdb: BSFaceGenBinaryFile::openForRead | binaryFile.obj | retail, upstream name already matches, high
 // pdb params: apFileName, abCTLFile
 // pdb locals: aetype, sploadedFile, buff, buff2
@@ -41174,7 +41187,7 @@ bool S5540_Stream::BSFaceGenBinaryFile_openForRead(S5540_String apFileName, bool
     int archive = 1;
     if (abCTLFile)
         archive = 0x100;
-    S5540_FilePtr copy(DAT_011c3b3c ? DAT_011c3b3c->GetHolderValue(apFileName.c_str()) : 0);
+    S5540_FilePtr copy(g_modelLoader_011c3b3c ? g_modelLoader_011c3b3c->GetHolderValue(apFileName.c_str()) : 0);
     if (copy.m_p)
     {
         m_44 = copy.m_p;
@@ -41183,7 +41196,7 @@ bool S5540_Stream::BSFaceGenBinaryFile_openForRead(S5540_String apFileName, bool
     }
     else
     {
-        m_40 = FUN_00afdf20(apFileName.c_str(), 0, 0x2800, archive);
+        m_40 = FileFinder_GetFile(apFileName.c_str(), 0, 0x2800, archive);
     }
     if (m_40 == 0)
     {
@@ -41199,7 +41212,7 @@ bool S5540_Stream::BSFaceGenBinaryFile_openForRead(S5540_String apFileName, bool
     if (m_20 != &vec[0])
     {
         futSetLastError(2, apFileName);
-        ((FUN_00ac5c00_cls*)this)->ClearHolders();
+        ((BSFaceGenBinaryFile*)this)->ClearHolders();
         return false;
     }
     if (flags[5] > '0')
@@ -41207,7 +41220,7 @@ bool S5540_Stream::BSFaceGenBinaryFile_openForRead(S5540_String apFileName, bool
         if (m_20[5] != flags[5])
         {
             futSetLastError(4, apFileName);
-            ((FUN_00ac5c00_cls*)this)->ClearHolders();
+            ((BSFaceGenBinaryFile*)this)->ClearHolders();
             return false;
         }
     }
@@ -41216,7 +41229,7 @@ bool S5540_Stream::BSFaceGenBinaryFile_openForRead(S5540_String apFileName, bool
     return (bool)(m_40 != 0);
     HeaderCleanupScratch();
 }
-}  // namespace fnv_00ac5540
+}  // namespace fnv_openForRead_00ac5540
 
 template <class T> inline T* ByteAllocate(unsigned int count, T*)
 {
@@ -41251,14 +41264,14 @@ template <class I, class P, class A> inline P byte_copy(I first, I last, P dest,
     return result;
 }
 // src: GUESS 0x00ac61c0 (confidence: low)
-template <class I, class P, class A> inline P __cdecl Object_ProcessAndReturnValue_00ac61c0(I first, I last, P dest, A& al)
+template <class I, class P, class A> inline P __cdecl UninitializedCopyByteRange(I first, I last, P dest, A& al)
 {
     return byte_copy(byte_base(first), byte_base(last), dest, al, pointer_category(first, dest), RangeCategory());
 }
-struct ByteVectorVal : FUN_00ad33c0
+struct ByteVectorVal : ConstructContainerAuxiliary_Class
 {
     EmptyAllocator<unsigned char> allocator;
-    ByteVectorVal(EmptyAllocator<unsigned char> a) : FUN_00ad33c0(a), allocator(a)
+    ByteVectorVal(EmptyAllocator<unsigned char> a) : ConstructContainerAuxiliary_Class(a), allocator(a)
     {}
     unsigned char* first;
     unsigned char* last;
@@ -41276,7 +41289,7 @@ struct ByteVectorVal : FUN_00ad33c0
         throw LengthException(vector_length_message);
     }
 // src: GUESS 0x00ac03a0 (confidence: low)
-    bool ProcessAndReturnValue_00ac03a0(unsigned int count)
+    bool AllocateVectorStorage(unsigned int count)
     {
         first = 0, last = 0, end = 0;
         if (count == 0)
@@ -41301,7 +41314,7 @@ struct ByteVectorVal : FUN_00ad33c0
     }
     unsigned char* ucopy(ByteIterator f, ByteIterator l, unsigned char* dest)
     {
-        return Object_ProcessAndReturnValue_00ac61c0(f, l, dest, allocator);
+        return UninitializedCopyByteRange(f, l, dest, allocator);
     }
     void destroy(unsigned char* f, unsigned char* l)
     {
@@ -41318,14 +41331,14 @@ struct ByteVectorVal : FUN_00ad33c0
         first = 0, last = 0, end = 0;
     }
 };
-struct FUN_00ac5f00 : ByteVectorVal
+struct ConstructByteVectorCopy_Class : ByteVectorVal
 {
-    FUN_00ac5f00(const FUN_00ac5f00& right);
+    ConstructByteVectorCopy_Class(const ConstructByteVectorCopy_Class& right);
 };
 inline ByteIterator::ByteIterator(unsigned char* p, const AuxContainer* c)
 {
-    if (!(c && ((const FUN_00ac5f00*)c)->first <= p && p <= ((const FUN_00ac5f00*)c)->last))
-        ::FUN_00ec7c56();
+    if (!(c && ((const ConstructByteVectorCopy_Class*)c)->first <= p && p <= ((const ConstructByteVectorCopy_Class*)c)->last))
+        ::InvalidParameterNoInfoS_00ec7c56();
     do
     {
     } while (0);
@@ -41333,12 +41346,13 @@ inline ByteIterator::ByteIterator(unsigned char* p, const AuxContainer* c)
     pointer = p;
 }
 // @fnv 0x00ac5f00
+// src: GUESS 0x00ac5f00 (confidence: high)
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::compare | binaryFile.obj | debug, object-file run extension, low
 // pdb params: _Off, _N0, _Ptr, _Count
 // pdb locals: _Ans
-FUN_00ac5f00::FUN_00ac5f00(const FUN_00ac5f00& right) : ByteVectorVal(right.allocator)
+ConstructByteVectorCopy_Class::ConstructByteVectorCopy_Class(const ConstructByteVectorCopy_Class& right) : ByteVectorVal(right.allocator)
 {
-    if (ProcessAndReturnValue_00ac03a0(right.size()))
+    if (AllocateVectorStorage(right.size()))
     {
         try
         {
@@ -41352,13 +41366,13 @@ FUN_00ac5f00::FUN_00ac5f00(const FUN_00ac5f00& right) : ByteVectorVal(right.allo
     }
 }
 
-extern char DAT_01011584;
+extern char g_emptyTopicInfoPrompt_01011584;
 namespace parser839 {
 template <class C> struct Traits
 {
     static unsigned int length(const C* text)
     {
-        return ::FUN_00ec6130(const_cast<C*>(text));
+        return ::_strlen_00ec6130(const_cast<C*>(text));
     }
 };
 template <class C> class Alloc : public staging_std::allocator<C>
@@ -41422,10 +41436,10 @@ template <class C, class T, class A> inline bool operator<(const Text<C, T, A>& 
 typedef Text<char, Traits<char>, Alloc<char> > String;
 struct IosBase
 {
-    static void __cdecl FUN_00ec3205(IosBase* self);
+    static void __cdecl DestroyIosBase(IosBase* self);
     virtual ~IosBase()
     {
-        FUN_00ec3205(this);
+        DestroyIosBase(this);
     }
     unsigned int standardStream;
     int state;
@@ -41537,7 +41551,7 @@ template <class K> struct Tree : TreeValues<K>
         bool operator==(const ConstIterator& other) const
         {
             if (!(this->hasContainer() && this->sameContainer(other)))
-                ::FUN_00ec7c56();
+                ::InvalidParameterNoInfoS_00ec7c56();
             return pointer == other.pointer;
         }
         Node* getNode() const
@@ -41577,7 +41591,7 @@ template <class K> struct Tree : TreeValues<K>
         return Iterator(lowerNode(value), this);
     }
 // src: GUESS 0x00acb200 (confidence: low)
-    Iterator ProcessAndReturnValue_00acb200(const K& value)
+    Iterator FindByKey(const K& value)
     {
         Iterator where = lower_bound(value);
         return where == end() || this->comparator(value, key(where.getNode())) ? end() : where;
@@ -41591,7 +41605,7 @@ struct BlkMapView : Tree<String>
 void futSetLastError(int, parser839::String);
 bool FutPairParser(parser839::Input<char, parser839::Traits<char> >&, parser839::BlkMapView&, const parser839::String&, bool);
 // @fnv 0x00ac8390
-// src: XBOX_PDB 0x00ac8390
+// src: XBOX_DEBUG_PDB 0x00ac8390
 // pdb: FutBufferPairParser | algs.obj | debug, upstream name already matches, high
 // pdb params: buffer, bufferID, m
 // pdb locals: iss
@@ -41609,14 +41623,14 @@ bool FutBufferPairParser(const char* buffer, const parser839::String& bufferID, 
         return false;
     }
     m.ResetListSentinel();
-    if (bufferID != &DAT_01011584)
+    if (bufferID != &g_emptyTopicInfoPrompt_01011584)
     {
         if (!FutPairParser(stream, m, "//", true))
         {
             futSetLastError(11, "Unable to parse string stream.");
             return false;
         }
-        if (m.ProcessAndReturnValue_00acb200(bufferID) == m.end())
+        if (m.FindByKey(bufferID) == m.end())
         {
             futSetLastError(2, "string stream buffer");
             return false;
@@ -41642,16 +41656,16 @@ struct Alloc87 : staging_std::allocator<char>
     __forceinline Alloc87(const Alloc87&) throw()
     {}
 };
-struct FUN_0044a4c0 : PackString87
+struct CIdvFilename : PackString87
 {
     int ComparePart(unsigned, unsigned, const char*, unsigned) const;
-    __forceinline int Compare(const FUN_0044a4c0& s) const
+    __forceinline int Compare(const CIdvFilename& s) const
     {
         unsigned length = _Mysize;
         return ComparePart(0, length, s._Myptr(), s.size());
     }
-    void fopen_0044a730(bool, unsigned);
-    __forceinline FUN_0044a4c0& AssignChars(const char* p, unsigned n)
+    void _Tidy_0044a730(bool, unsigned);
+    __forceinline CIdvFilename& AssignChars(const char* p, unsigned n)
     {
         if (_Inside(p))
         {
@@ -41665,44 +41679,44 @@ struct FUN_0044a4c0 : PackString87
         }
         return *this;
     }
-    __forceinline FUN_0044a4c0(Alloc87 a = Alloc87())
+    __forceinline CIdvFilename(Alloc87 a = Alloc87())
     {
         _Alval = a;
     }
-    __forceinline FUN_0044a4c0(const FUN_0044a4c0& s)
+    __forceinline CIdvFilename(const CIdvFilename& s)
     {}
-    FUN_0044a4c0(const char* s)
+    CIdvFilename(const char* s)
     {
-        fopen_0044a730(false, 0);
+        _Tidy_0044a730(false, 0);
         Assign(s);
     }
-    __forceinline FUN_0044a4c0& Assign(const char* s)
+    __forceinline CIdvFilename& Assign(const char* s)
     {
         AssignChars(s, ::strlen(s));
         return *this;
     }
 };
-struct FUN_0044a500 : FUN_0044a4c0
+struct CIdvFilename_View : CIdvFilename
 {
-    FUN_0044a500()
+    CIdvFilename_View()
     {
-        fopen_0044a730(false, 0);
+        _Tidy_0044a730(false, 0);
     }
-    FUN_0044a500(const char* s) : FUN_0044a4c0(s)
+    CIdvFilename_View(const char* s) : CIdvFilename(s)
     {}
-    FUN_0044a500(const FUN_0044a500& s);
-    FUN_0044a500(const FUN_0044a500& s, unsigned off) : FUN_0044a4c0(s)
+    CIdvFilename_View(const CIdvFilename_View& s);
+    CIdvFilename_View(const CIdvFilename_View& s, unsigned off) : CIdvFilename(s)
     {
-        fopen_0044a730(false, 0);
-        assign(s, off, DAT_010173f0);
+        _Tidy_0044a730(false, 0);
+        assign(s, off, npos_010173f0_2);
     }
-    ~FUN_0044a500()
+    ~CIdvFilename_View()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
 };
 
-typedef FUN_0044a500 QString;
+typedef CIdvFilename_View QString;
 __forceinline bool operator<(const QString& a, const QString& b)
 {
     return a.Compare(b) < 0;
@@ -41711,8 +41725,8 @@ struct Tail87b0
 {
     Tail87b0();
     virtual ~Tail87b0();
-    void FUN_00acc8c0();
-    void SetVtableAndProcessState_00aca4b0();
+    void Init_Class_00acc8c0();
+    void DestroyBasicIos();
     int m_standardStream;
     int m_uiContentCount;
     int m_exceptions;
@@ -41783,29 +41797,29 @@ class Stream87b0 : public Input87
     }
 };
 
-struct FUN_00ad1a50 : _Iterator_base_auxS
+struct ConstructCheckedIterator_Class : _Iterator_base_auxS
 {
     int m_q;
-    FUN_00ad1a50(int node, const _Container_base_auxS* owner) : m_q(node)
+    ConstructCheckedIterator_Class(int node, const _Container_base_auxS* owner) : m_q(node)
     {
         if (owner == 0)
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         this->_Set_container(owner);
     }
     __forceinline int& Node()
     {
         return m_q;
     }
-    bool operator==(const FUN_00ad1a50& r) const
+    bool operator==(const ConstructCheckedIterator_Class& r) const
     {
         if (!(this->_Has_container() && this->_Same_container(r)))
-            ::FUN_00ec7c56();
+            ::InvalidParameterNoInfoS_00ec7c56();
         return m_q == r.m_q;
     }
 };
-struct It87b0 : FUN_00ad1a50
+struct It87b0 : ConstructCheckedIterator_Class
 {
-    It87b0(int node, const _Container_base_auxS* owner) : FUN_00ad1a50(node, owner)
+    It87b0(int node, const _Container_base_auxS* owner) : ConstructCheckedIterator_Class(node, owner)
     {}
 };
 
@@ -41906,7 +41920,7 @@ template <class T> class Table87 : public TreeData87<T>
         return p.key;
     }
 // src: GUESS 0x00acb200 (confidence: low)
-    It87b0 ProcessAndReturnValue_00acb200(const QString& key)
+    It87b0 FindByKey(const QString& key)
     {
         It87b0 where = LowerBound(key);
         return (where == End() || this->comp(key, Key(where.Node())) ? End() : where);
@@ -41923,11 +41937,11 @@ void futSetLastError(int err, QString txt);
 unsigned char FutPairParser(Stream87b0* istr, List87b0* m, const QString& commentID, int flag);
 
 // @fnv 0x00ac87b0
-// src: GUESS 0x00ac87b0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00ac87b0
 // pdb: FutFilePairParser | algs.obj | debug, object-file gap fill, medium
 // pdb params: fname, fileID, m
 // pdb locals: tagData, ifs
-bool Runtime_EvaluateValue_00ac87b0(QString* pStr, const QString& a2, List87b0* a3)
+bool FutFilePairParser(QString* pStr, const QString& a2, List87b0* a3)
 {
     QString path;
     Stream87b0 stream(pStr->_Myptr(), 1, 0x40);
@@ -41942,7 +41956,7 @@ bool Runtime_EvaluateValue_00ac87b0(QString* pStr, const QString& a2, List87b0* 
         futSetLastError(4, QString(*pStr, 0u));
         return false;
     }
-    if (a3->ProcessAndReturnValue_00acb200(a2) == a3->End())
+    if (a3->FindByKey(a2) == a3->End())
     {
         futSetLastError(2, QString(*pStr, 0u));
         return false;
@@ -42023,8 +42037,8 @@ struct StrC9F0
     C9Size m_Mysize;
     C9Size m_Myres;
 
-    void fopen_0044a730(bool _Built, C9Size _Newsize);
-    StrC9F0& InitializeFields_00ad0360(C9Size _Count, char _Ch);
+    void _Tidy_0044a730(bool _Built, C9Size _Newsize);
+    StrC9F0& AssignRepeatedChar(C9Size _Count, char _Ch);
     StrC9F0& AppendChars(C9Size _Count, char _Ch);
 
     StrC9F0(C9Size _Count, char _Ch)
@@ -42033,12 +42047,12 @@ struct StrC9F0
         char _ch;
         char* _ptr;
         _ptr = &_ch;
-        fopen_0044a730(false, 0);
-        InitializeFields_00ad0360(_Count, _Ch);
+        _Tidy_0044a730(false, 0);
+        AssignRepeatedChar(_Count, _Ch);
     }
     ~StrC9F0()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
 
     char* _Myptr()
@@ -42138,12 +42152,12 @@ struct FBC9F0
         return ((*m24)++);
     }
 
-    int ProcessEntries_00acc9f0(int _Meta);
+    int WriteOverflowCharacter(int _Meta);
 };
 
 // @fnv 0x00acc9f0
-// src: GUESS 0x00acc9f0 (confidence: low)
-int FBC9F0::ProcessEntries_00acc9f0(int _Meta)
+// src: GUESS 0x00acc9f0 (confidence: high)
+int FBC9F0::WriteOverflowCharacter(int _Meta)
 {
     if (TrC9F0::eq_int_type(TrC9F0::eof(), _Meta))
         return (TrC9F0::not_eof(_Meta));
@@ -42285,15 +42299,15 @@ template <class T> struct StringImpl : StringBase
     unsigned _Mysize, _Myres;
     __forceinline StringImpl() : StringBase()
     {
-        fopen_0044a730();
+        _Tidy_0044a730();
     }
     __forceinline ~StringImpl()
     {
-        fopen_0044a730(true);
+        _Tidy_0044a730(true);
     }
     static char* copy_s(char*, unsigned, const char*, unsigned);
 // src: XBOX_PDB 0x0044a730
-    void fopen_0044a730(bool _Built = false, unsigned _Newsize = 0)
+    void _Tidy_0044a730(bool _Built = false, unsigned _Newsize = 0)
     {
         if (!_Built)
             ;
@@ -42446,11 +42460,11 @@ struct LocalFilebuf
             return true;
         }
     }
-    int ProcessEntries_00acd100();
+    int ReadFileCharacter();
 };
 // @fnv 0x00acd100
-// src: GUESS 0x00acd100 (confidence: low)
-int LocalFilebuf::ProcessEntries_00acd100()
+// src: GUESS 0x00acd100 (confidence: high)
+int LocalFilebuf::ReadFileCharacter()
 {
     if (gptr() != 0 && gptr() < egptr())
     {
@@ -42966,7 +42980,7 @@ template <class _Ty, class _Alloc> class Vector_s1c10 : public VectorVal<_Ty, _A
     {
         return (_Unchecked_uninitialized_move(_First, _Last, _Ptr, this->_Alval));
     }
-    void UpdateState_00ad1c10(const_iterator _Where, size_type _Count, const _Ty& _Val);
+    void InsertElementCopies(const_iterator _Where, size_type _Count, const _Ty& _Val);
 
     pointer _Myfirst;
     pointer _Mylast;
@@ -42974,9 +42988,10 @@ template <class _Ty, class _Alloc> class Vector_s1c10 : public VectorVal<_Ty, _A
 };
 
 // @fnv 0x00ad1c10
+// src: GUESS 0x00ad1c10 (confidence: high)
 template <class _Ty, class _Alloc>
 // src: GUESS 0x00ad1c10 (confidence: low)
-void Vector_s1c10<_Ty, _Alloc>::UpdateState_00ad1c10(const_iterator _Where, size_type _Count, const _Ty& _Val)
+void Vector_s1c10<_Ty, _Alloc>::InsertElementCopies(const_iterator _Where, size_type _Count, const _Ty& _Val)
 {
     size_type _Capacity = capacity();
 
@@ -43046,7 +43061,7 @@ void Vector_s1c10<_Ty, _Alloc>::UpdateState_00ad1c10(const_iterator _Where, size
 }
 
 typedef Vector_s1c10<StringPair, allocator<StringPair> > StringPairVector;
-template void StringPairVector::UpdateState_00ad1c10(StringPairVector::const_iterator, StringPairVector::size_type,
+template void StringPairVector::InsertElementCopies(StringPairVector::const_iterator, StringPairVector::size_type,
                                              const StringPair&);
 }
 
@@ -45419,12 +45434,13 @@ template <class _Ty, class _Ax> class vector : public _Vector_val<_Ty, _Ax>
     template <class _Iter> pointer _Umove(_Iter _First, _Iter _Last, pointer _Ptr)
     {
 // @fnv 0x00ad26f0
+// src: GUESS 0x00ad26f0 (confidence: medium)
         return (::rstdext::_Unchecked_uninitialized_move(_First, _Last, _Ptr, this->_Alval));
     }
 
   protected:
 // src: GUESS 0x00ad26f0 (confidence: low)
-    void UpdateState_00ad26f0(const_iterator _Where, size_type _Count, const _Ty& _Val)
+    void InsertStringListCopies(const_iterator _Where, size_type _Count, const _Ty& _Val)
     {
         size_type _Capacity = capacity();
         if (_Count == 0)
@@ -45513,7 +45529,7 @@ struct StringList
 {
     rstd::vector<rstd::string> kStrings;
 };
-template void rstd::vector<StringList>::UpdateState_00ad26f0(rstd::vector<StringList>::const_iterator, unsigned int,
+template void rstd::vector<StringList>::InsertStringListCopies(rstd::vector<StringList>::const_iterator, unsigned int,
                                                      const StringList&);
 
 struct StringPairMemberQ : staging_std::basic_string<char, staging_std::char_traits<char>, staging_std::allocator<char> >
@@ -45524,18 +45540,18 @@ struct StringPairMemberQ : staging_std::basic_string<char, staging_std::char_tra
     }
 };
 
-struct FUN_00ad6a30
+struct kill_Class
 {
     StringPairMemberQ first;
     StringPairMemberQ second;
 // @fnv 0x00ad6a30
-    ~FUN_00ad6a30()
+    ~kill_Class()
     {}
 };
 
-void emit_ad6a30(void* p)
+void kill_00ad6a30(void* p)
 {
-    delete static_cast<FUN_00ad6a30*>(p);
+    delete static_cast<kill_Class*>(p);
 }
 
 struct E39_String
@@ -45547,10 +45563,10 @@ struct E39_String
     int u10;
     int u14;
     int u18;
-    void __thiscall fopen_0044a730(int built, unsigned int size);
+    void __thiscall _Tidy_0044a730(int built, unsigned int size);
     ~E39_String()
     {
-        fopen_0044a730(1, 0);
+        _Tidy_0044a730(1, 0);
     }
 };
 
@@ -45560,12 +45576,12 @@ struct E39_Element
     E39_String str;
     void operator delete(void* p)
     {
-        reinterpret_cast<fnv_00ac43b0::PoolAdapter*>(&DAT_011f6238)->MemoryManager_Deallocate(p);
+        reinterpret_cast<fnv_openForRead::PoolAdapter*>(&g_memoryManager_011f6238_2)->MemoryManager_Deallocate(p);
     }
 };
 
 // src: GUESS 0x00ac34c0 (confidence: low)
-extern "C" inline void Object_UpdateFields_00ac34c0(void* item, void* arg)
+extern "C" inline void ConstructIdNameCopy(void* item, void* arg)
 {
     int l0 = 0;
     int l1 = 1;
@@ -45682,14 +45698,14 @@ extern "C" inline void Object_UpdateFields_00ac34c0(void* item, void* arg)
 }
 
 // @fnv 0x00ac39e0
-// src: GUESS 0x00ac39e0 (confidence: low)
-E39_Element* __cdecl Object_ProcessEntries_00ac39e0(E39_Element* _First, E39_Element* _Last, E39_Element* _Dest)
+// src: GUESS 0x00ac39e0 (confidence: medium)
+E39_Element* __cdecl UninitializedCopyObjects(E39_Element* _First, E39_Element* _Last, E39_Element* _Dest)
 {
     E39_Element* _Next = _Dest;
     try
     {
         for (; _First != _Last; ++_Dest, ++_First)
-            Object_UpdateFields_00ac34c0(_Dest, _First);
+            ConstructIdNameCopy(_Dest, _First);
     }
     catch (...)
     {
@@ -45733,7 +45749,7 @@ class StringVectorStorage : public rstd::_Container_base_aux_alloc_real<rstd::al
         throw rstd::length_error("vector<T> too long");
     }
 // src: GUESS 0x00aced20 (confidence: low)
-    bool ProcessAndReturnValue_00aced20(size_type count)
+    bool _Buy(size_type count)
     {
         first = 0, last = 0, limit = 0;
         if (count == 0)
@@ -45771,16 +45787,17 @@ class StringVectorStorage : public rstd::_Container_base_aux_alloc_real<rstd::al
     pointer limit;
 };
 
-class FUN_00ad3150 : public StringVectorStorage
+class ConstructStringVectorCopy_Class : public StringVectorStorage
 {
   public:
-    FUN_00ad3150(const FUN_00ad3150& source);
+    ConstructStringVectorCopy_Class(const ConstructStringVectorCopy_Class& source);
 };
 
 // @fnv 0x00ad3150
-FUN_00ad3150::FUN_00ad3150(const FUN_00ad3150& source) : StringVectorStorage(source._Alval)
+// src: GUESS 0x00ad3150 (confidence: high)
+ConstructStringVectorCopy_Class::ConstructStringVectorCopy_Class(const ConstructStringVectorCopy_Class& source) : StringVectorStorage(source._Alval)
 {
-    if (ProcessAndReturnValue_00aced20(source.size()))
+    if (_Buy(source.size()))
     {
         try
         {
@@ -45794,7 +45811,7 @@ FUN_00ad3150::FUN_00ad3150(const FUN_00ad3150& source) : StringVectorStorage(sou
     }
 }
 
-extern "C" int __cdecl FUN_00ecd7a3(void*, const __int64*);
+extern "C" int __cdecl SetFilePosition64(void*, const __int64*);
 struct FilePositionView : PosQ
 {
     FilePositionView(int off) : PosQ(off)
@@ -45816,17 +45833,17 @@ struct FilePositionView : PosQ
 };
 struct SeekPositionView : FileSeekView
 {
-    FilePositionView ProcessAndReturnValue_00acd760(FilePositionView pos, int mode);
+    FilePositionView SeekFileToPosition(FilePositionView pos, int mode);
 };
 // @fnv 0x00acd760
-// src: GUESS 0x00acd760 (confidence: low)
-FilePositionView SeekPositionView::ProcessAndReturnValue_00acd760(FilePositionView pos, int mode)
+// src: GUESS 0x00acd760 (confidence: high)
+FilePositionView SeekPositionView::SeekFileToPosition(FilePositionView pos, int mode)
 {
     __int64 position = pos.file_position();
     long offset = (long)pos - (long)position;
-    if (_Myfile == 0 || !ProcessEntries_00acfcd0() || FUN_00ecd7a3(_Myfile, &position) != 0 ||
-        offset != 0 && FUN_00ecb65a(_Myfile, offset, 1) != 0 || FUN_00ecd735(_Myfile, &position) != 0)
-        return FilePositionView(DAT_010f1e40);
+    if (_Myfile == 0 || !FlushShiftSequence() || SetFilePosition64(_Myfile, &position) != 0 ||
+        offset != 0 && _fseek(_Myfile, offset, 1) != 0 || GetFilePosition(_Myfile, &position) != 0)
+        return FilePositionView(_BADOFF_010f1e40);
     _State = pos.state();
     if (gptr() == &_Mychar)
         setg(&_Mychar, &_Mychar + 1, &_Mychar + 1);
@@ -45834,11 +45851,11 @@ FilePositionView SeekPositionView::ProcessAndReturnValue_00acd760(FilePositionVi
 }
 
 namespace output_file {
-const fnv_00acfab0::codecvt& GetConversion(const fnv_00acfab0::locale&);
-class FUN_00ad0630 : public basic_streambufDEB0
+const fnv_OpenFileBuffer::codecvt& GetConversion(const fnv_OpenFileBuffer::locale&);
+class ConstructStreamBuffer_Class : public basic_streambufDEB0
 {
   public:
-    FUN_00ad0630()
+    ConstructStreamBuffer_Class()
     {
         _Plocale = reinterpret_cast<localeDEB0*>(new LocaleBlock);
         _InitSB();
@@ -45846,10 +45863,10 @@ class FUN_00ad0630 : public basic_streambufDEB0
 };
 class StreamError : public rstd::exception
 {
-    fnv_00ad47f0::staging_std::StreamMessage message;
+    fnv_WriteCStringToStream::staging_std::StreamMessage message;
 
   public:
-    explicit StreamError(const fnv_00ad47f0::staging_std::StreamMessage& text) : message(text)
+    explicit StreamError(const fnv_WriteCStringToStream::staging_std::StreamMessage& text) : message(text)
     {}
     virtual ~StreamError()
     {}
@@ -45857,7 +45874,7 @@ class StreamError : public rstd::exception
 class StreamFailure : public StreamError
 {
   public:
-    explicit StreamFailure(const fnv_00ad47f0::staging_std::StreamMessage& text) : StreamError(text)
+    explicit StreamFailure(const fnv_WriteCStringToStream::staging_std::StreamMessage& text) : StreamError(text)
     {}
     virtual ~StreamFailure()
     {}
@@ -45878,7 +45895,7 @@ class Control
         return state;
     }
 // src: GUESS 0x00ac9ff0 (confidence: low)
-    void UpdateState_00ac9ff0(int value, bool reraise)
+    void std_ios_base_clear(int value, bool reraise)
     {
         state = value & 0x17;
         if ((state & exceptions) == 0)
@@ -45896,16 +45913,16 @@ class Control
 class Ios : public Control
 {
   public:
-    FUN_00ad0630* buffer;
+    ConstructStreamBuffer_Class* buffer;
     void* tied;
     char fill;
     Ios()
     {}
     virtual ~Ios();
-    void UpdateState_00ad0470(FUN_00ad0630*, bool);
+    void init_00ad0470(ConstructStreamBuffer_Class*, bool);
     void clear(int value, bool reraise = false)
     {
-        Control::UpdateState_00ac9ff0(buffer == 0 ? value | 4 : value, reraise);
+        Control::std_ios_base_clear(buffer == 0 ? value | 4 : value, reraise);
     }
     void setstate(int value, bool reraise = false)
     {
@@ -45916,28 +45933,28 @@ class Ios : public Control
 class Output : public virtual Ios
 {
   public:
-    explicit Output(FUN_00ad0630* buffer, bool standard = false)
+    explicit Output(ConstructStreamBuffer_Class* buffer, bool standard = false)
     {
-        UpdateState_00ad0470(buffer, standard);
+        init_00ad0470(buffer, standard);
     }
     virtual ~Output();
 };
-class FileBuffer : public FUN_00ad0630
+class FileBuffer : public ConstructStreamBuffer_Class
 {
   public:
-    fnv_00acfab0::codecvt* conversion;
+    fnv_OpenFileBuffer::codecvt* conversion;
     char character;
     bool wrote;
     int conversionState;
     bool closeFile;
-    fnv_00acfab0::File* file;
-    FileBuffer(fnv_00acfab0::File* opened = 0)
+    fnv_OpenFileBuffer::File* file;
+    FileBuffer(fnv_OpenFileBuffer::File* opened = 0)
     {
         std_basic_filebuf_char_std_char_traits_char_Init(opened, 0);
     }
     virtual ~FileBuffer();
 // src: COMMUNITY 0x00acfc10
-    void std_basic_filebuf_char_std_char_traits_char_Init(fnv_00acfab0::File* opened, int which)
+    void std_basic_filebuf_char_std_char_traits_char_Init(fnv_OpenFileBuffer::File* opened, int which)
     {
         static int initialState;
         closeFile = which == 1;
@@ -45956,39 +45973,40 @@ class FileBuffer : public FUN_00ad0630
         conversion = 0;
     }
 // src: GUESS 0x00acfab0 (confidence: low)
-    FileBuffer* UpdateState_00acfab0(const char* name, int mode, int protection)
+    FileBuffer* OpenFileBuffer(const char* name, int mode, int protection)
     {
-        fnv_00acfab0::File* opened;
-        if (file != 0 || (opened = fnv_00acfab0::FUN_00ec33da(name, mode, protection)) == 0)
+        fnv_OpenFileBuffer::File* opened;
+        if (file != 0 || (opened = fnv_OpenFileBuffer::OpenFileStream(name, mode, protection)) == 0)
             return 0;
         std_basic_filebuf_char_std_char_traits_char_Init(opened, 1);
-        reinterpret_cast<fnv_00acfab0::basic_filebuf*>(this)->_Initcvt(
-            (fnv_00acfab0::codecvt*)&GetConversion(reinterpret_cast<fnv_00acfab0::basic_filebuf*>(this)->getloc()));
+        reinterpret_cast<fnv_OpenFileBuffer::basic_filebuf*>(this)->_Initcvt(
+            (fnv_OpenFileBuffer::codecvt*)&GetConversion(reinterpret_cast<fnv_OpenFileBuffer::basic_filebuf*>(this)->getloc()));
         return this;
     }
 };
 }
-class FUN_00acdc90 : public output_file::Output
+class ConstructOutputFileStream_Class : public output_file::Output
 {
   public:
     output_file::FileBuffer fileBuffer;
-    FUN_00acdc90(const char* name, int mode, int protection);
-    virtual ~FUN_00acdc90();
+    ConstructOutputFileStream_Class(const char* name, int mode, int protection);
+    virtual ~ConstructOutputFileStream_Class();
 };
 // @fnv 0x00acdc90
-FUN_00acdc90::FUN_00acdc90(const char* name, int mode, int protection) : output_file::Output(&fileBuffer)
+// src: GUESS 0x00acdc90 (confidence: high)
+ConstructOutputFileStream_Class::ConstructOutputFileStream_Class(const char* name, int mode, int protection) : output_file::Output(&fileBuffer)
 {
-    if (fileBuffer.UpdateState_00acfab0(name, mode | 2, protection) == 0)
+    if (fileBuffer.OpenFileBuffer(name, mode | 2, protection) == 0)
         output_file::Ios::setstate(2);
 }
 
 struct EraseStringVector : rstd::vector<rstd::string>
 {
-    iterator ProcessAndReturnValue_00aceb80(const_iterator firstArg, const_iterator lastArg);
+    iterator EraseStringRange(const_iterator firstArg, const_iterator lastArg);
 };
 // @fnv 0x00aceb80
-// src: GUESS 0x00aceb80 (confidence: low)
-EraseStringVector::iterator EraseStringVector::ProcessAndReturnValue_00aceb80(const_iterator firstArg, const_iterator lastArg)
+// src: GUESS 0x00aceb80 (confidence: high)
+EraseStringVector::iterator EraseStringVector::EraseStringRange(const_iterator firstArg, const_iterator lastArg)
 {
     iterator first = _Make_iter(firstArg);
     iterator last = _Make_iter(lastArg);
@@ -46084,7 +46102,7 @@ struct CharFacet38 : CharBase38
 using namespace widenad3;
 // @fnv 0x00ad38d0
 // src: GUESS 0x00ad38d0 (confidence: low)
-const CharFacet38& Runtime_UpdateState_00ad38d0(const Locale38& _Loc)
+const CharFacet38& facet_00ad38d0(const Locale38& _Loc)
 {
     {
         GvLockit _Lock(0);
@@ -46271,8 +46289,8 @@ template <class F> const locale::facet* _Facetptr<F>::_Psave = 0;
 }
 
 // @fnv 0x00ad4fd0
-// src: GUESS 0x00ad4fd0 (confidence: low)
-const staging_std::codecvt<char, char, int>& __cdecl Runtime_UpdateState_00ad4fd0(const staging_std::locale& _Loc)
+// src: GUESS 0x00ad4fd0 (confidence: high)
+const staging_std::codecvt<char, char, int>& __cdecl GetCodecvtFacet(const staging_std::locale& _Loc)
 {
     {
         staging_std::_Lockit _Lock(0);

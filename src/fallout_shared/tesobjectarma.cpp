@@ -44,6 +44,7 @@ extern int __cdecl Warning(const char* format, ...);
 
 // Zeroes the ARMA's data block with memset.
 // @fnv 0x00512010
+// src: XBOX_DEBUG_PDB 0x00512010
 // pdb: TESObjectARMA::InitializeData | TESObjectARMA.obj | debug, object-file gap fill, medium
 void TESObjectARMA::ResetFormData()
 {
@@ -52,6 +53,7 @@ void TESObjectARMA::ResetFormData()
 
 // Initializes the armor form: warns if no biped slots are set, then initializes destructible and biped data and marks the form initialized.
 // @fnv 0x00512030
+// src: XBOX_RETAIL_PDB 0x00512030
 // pdb: TESObjectARMA::InitItem | TESObjectARMA.obj | retail, upstream name already matches, high
 void TESObjectARMA::InitItem()
 {
@@ -65,6 +67,7 @@ void TESObjectARMA::InitItem()
 }
 
 // @fnv 0x005120a0
+// src: XBOX_RETAIL_PDB 0x005120a0
 // pdb: TESObjectARMA::Load | TESObjectARMA.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, olddata, tempint
@@ -221,6 +224,7 @@ bool TESObjectARMA::Load(TESFile* apFile)
 }
 
 // @fnv 0x00511e40
+// src: XBOX_RETAIL_PDB 0x00511e40
 // pdb: TESObjectARMA::TESObjectARMA | TESObjectARMA.obj | retail, upstream name already matches, high
 TESObjectARMA::TESObjectARMA()
 {
@@ -228,22 +232,23 @@ TESObjectARMA::TESObjectARMA()
     ResetFormData();
 }
 
-struct FUN_00484d60_holder
+struct TESForm_holder
 {
     void SaveIfChanged(unsigned int);
 };
-struct FUN_0048ea40_holder
+struct TESValueForm_holder
 {
-    void SaveGameBGS_0048ea40(unsigned int);
+    void SaveGame_0048ea40(unsigned int);
 };
 
 // @fnv 0x005144c0
+// src: XBOX_RETAIL_PDB 0x005144c0
 // pdb: TESObjectCLOT::SaveGame | TESObjectCLOT.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void ArmorAddonOperations::SaveArmorGame(unsigned int apSaveGameBuffer)
 {
-    reinterpret_cast<FUN_00484d60_holder*>(this)->SaveIfChanged(apSaveGameBuffer);
-    reinterpret_cast<FUN_0048ea40_holder*>(reinterpret_cast<char*>(this) + 0x58)->SaveGameBGS_0048ea40(apSaveGameBuffer);
+    reinterpret_cast<TESForm_holder*>(this)->SaveIfChanged(apSaveGameBuffer);
+    reinterpret_cast<TESValueForm_holder*>(reinterpret_cast<char*>(this) + 0x58)->SaveGame_0048ea40(apSaveGameBuffer);
 }
 
 struct TESFormBufferAccess
@@ -253,6 +258,7 @@ struct TESFormBufferAccess
 
 // Loads the form buffer via TESFormBufferAccess::LoadGame, then loads the value form at offset 0x58 via TESValueForm::LoadGame.
 // @fnv 0x005160a0
+// src: XBOX_RETAIL_PDB 0x005160a0
 // pdb: TESObjectCLOT::LoadGame | TESObjectCLOT.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void ArmorAddonOperations::LoadArmorGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -275,6 +281,7 @@ void* ArmorAddonOperations::DestroyIfFlagged(unsigned int flags)
 }
 
 // @fnv 0x00511f60
+// src: XBOX_RETAIL_PDB 0x00511f60
 // pdb: TESObjectARMA::~TESObjectARMA | TESObjectARMA.obj | retail, upstream name already matches, high
 TESObjectARMA::~TESObjectARMA()
 {
@@ -294,12 +301,13 @@ void BIPED_MODEL_OLD::BSEndian_Thunk()
 }
 
 void* __memcpy(void*, const void*, unsigned int);
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
-// If apCopy is a TESObjectARMO, copies 0xc bytes at offset 0x178 from apCopy into this and calls FUN_004851b0(apCopy).
+// If apCopy is a TESObjectARMO, copies 0xc bytes at offset 0x178 from apCopy into this and calls CopyAllComponents(apCopy).
 // @fnv 0x005128e0
+// src: XBOX_RETAIL_PDB 0x005128e0
 // pdb: TESObjectARMA::Copy | TESObjectARMA.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: parmo
@@ -309,26 +317,26 @@ void ArmorAddonOperations::CopyArmor(TESForm* apCopy)
     if (parmo == 0)
         return;
     __memcpy((char*)this + 0x178, (char*)apCopy + 0x178, 0xc);
-    ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(apCopy);
+    ((Copy_Class_005e78f0*)this)->TESForm_CopyAllComponents(apCopy);
 }
 
-struct FUN_004855a0_shell
+struct StartForm_Class
 {
     void M();
 };
-struct S_00487010
+struct SaveName_Class
 {
-    void Save_00487010();
+    void SaveName_00487010();
 };
-struct FUN_00479350_shell
+struct Save_Class_00479350
 {
     void BGSEquipType_Save();
 };
-struct FUN_00485e00_shell
+struct SaveData_Class
 {
     void TESForm_SaveData();
 };
-struct FUN_00485680_shell
+struct CloseForm_Class
 {
     void M();
 };
@@ -341,28 +349,30 @@ struct BipedModelSaveAccess
 };
 
 // @fnv 0x00512840
+// src: XBOX_RETAIL_PDB 0x00512840
 // pdb: TESObjectARMA::Save | TESObjectARMA.obj | retail, vtable slot, high
 void ArmorAddonOperations::SaveArmor()
 {
-    ((FUN_004855a0_shell*)this)->M();
-    ((S_00487010*)((char*)this + 0x30))->Save_00487010();
+    ((StartForm_Class*)this)->M();
+    ((SaveName_Class*)((char*)this + 0x30))->SaveName_00487010();
     ((BipedModelSaveAccess*)((char*)this + 0x70))->TESBipedModelForm_Save();
-    ((FUN_00479350_shell*)((char*)this + 0x154))->BGSEquipType_Save();
-    ((FUN_00485e00_shell*)this)->TESForm_SaveData();
+    ((Save_Class_00479350*)((char*)this + 0x154))->BGSEquipType_Save();
+    ((SaveData_Class*)this)->TESForm_SaveData();
     if (TESForm_QEndianSwapOnSave())
         ((ArmorDataEndianAccess*)((char*)this + 0x178))->Endian();
     AppendChunk(0x4d414e44, (char*)this + 0x178, 0xc);
     if (TESForm_QEndianSwapOnSave())
         ((ArmorDataEndianAccess*)((char*)this + 0x178))->Endian();
-    ((FUN_00485680_shell*)this)->M();
+    ((CloseForm_Class*)this)->M();
 }
 
 extern int __cdecl _memcmp(const void* a, const void* b, unsigned int n);
-struct FUN_005e79a0_t
+struct Compare_Class
 {
     bool TESForm_CompareAllComponents(TESForm*);
 };
 // @fnv 0x00512940
+// src: XBOX_RETAIL_PDB 0x00512940
 // pdb: TESObjectARMA::Compare | TESObjectARMA.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -371,7 +381,7 @@ bool ArmorAddonOperations::CompareArmor(TESForm* apCompare)
     TESObjectARMA* pcomp = dynamic_cast<TESObjectARMA*>(apCompare);
     if (!pcomp)
         return true;
-    if (((FUN_005e79a0_t*)this)->TESForm_CompareAllComponents(pcomp))
+    if (((Compare_Class*)this)->TESForm_CompareAllComponents(pcomp))
         return true;
     if (_memcmp(&data, &pcomp->data, sizeof(data)))
         return true;

@@ -18,7 +18,7 @@ class NetworkSystemUtility
     static void operator delete(void* pointer);
 };
 extern MemoryManager g_memoryManager;
-extern NetworkSystemUtility* DAT_011f7270;
+extern NetworkSystemUtility* g_pNetworkSystemUtility;
 __forceinline void* NetworkSystemUtility::operator new(unsigned int size)
 {
     return g_memoryManager.Allocate(size);

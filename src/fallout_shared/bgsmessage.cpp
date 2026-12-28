@@ -18,6 +18,7 @@ struct BGSMessageInitItemLocals
 };
 
 // @fnv 0x00590530
+// src: XBOX_RETAIL_PDB 0x00590530
 // pdb: BGSMessage::BGSMessage | BGSMessage.obj | retail, upstream name already matches, high
 BGSMessage::BGSMessage()
 {
@@ -34,6 +35,7 @@ void BGSMessage::ResetFormData()
 }
 
 // @fnv 0x005906d0
+// src: XBOX_DEBUG_PDB 0x005906d0
 // pdb: BGSMessage::ClearData | BGSMessage.obj | debug, upstream name already matches, high
 void BGSMessage::ClearData()
 {
@@ -42,6 +44,7 @@ void BGSMessage::ClearData()
 }
 
 // @fnv 0x005906f0
+// src: XBOX_RETAIL_PDB 0x005906f0
 // pdb: BGSMessage::InitItem | BGSMessage.obj | retail, upstream name already matches, high
 // pdb locals: plist, iindex, itempInt, pitem, iwarnings, iprevwarnings
 void BGSMessage::InitItem()
@@ -102,6 +105,7 @@ struct BGSMessageLoadLocals
 };
 
 // @fnv 0x00590880
+// src: XBOX_RETAIL_PDB 0x00590880
 // pdb: BGSMessage::Load | BGSMessage.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, plastitem, btn, formid, iid, pMessage, ptext, pbutton
@@ -202,10 +206,10 @@ bool BGSMessage::IsFlagSet()
 
 // If apItem is non-null, appends it to the button list.
 // @fnv 0x005911d0
-// src: COMMUNITY 0x005911d0
+// src: XBOX_DEBUG_PDB 0x005911d0
 // pdb: BGSMessage::AddButton | BGSMessage.obj | debug, call graph, high
 // pdb params: apItem
-void BGSMessage::AddButton_005911d0(PerkButtonEntry* apItem)
+void BGSMessage::BGSMessage_AddButton(PerkButtonEntry* apItem)
 {
     if (apItem != 0)
     {
@@ -221,12 +225,13 @@ void BGSMessage::SetEnabled(bool enabled)
 
 // @fnv 0x00590ef0
 // src: COMMUNITY 0x00590ef0
-void BGSMessage::SetAutoDisplay_00590ef0(bool enabled)
+void BGSMessage::SetMessageBoxFlag_00590ef0(bool enabled)
 {
     enabled ? iFlags |= 2 : iFlags &= ~2;
 }
 
 // @fnv 0x00590610
+// src: XBOX_RETAIL_PDB 0x00590610
 // pdb: BGSMessage::~BGSMessage | BGSMessage.obj | retail, upstream name already matches, high
 BGSMessage::~BGSMessage()
 {
@@ -245,6 +250,7 @@ struct ConditionCopyAccess
 
 // Clears the message data, copies icon, auto-display, message-box flag, quest and button list from form, then copies the base form.
 // @fnv 0x00590d20
+// src: XBOX_RETAIL_PDB 0x00590d20
 // pdb: BGSMessage::Copy | BGSMessage.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: plist, pcopy, pcopyitem, pitem
@@ -286,35 +292,36 @@ struct Button0bc0
 };
 struct List0bc0
 {
-    bool FUN_008256d0();
-    Button0bc0*& FUN_006815c0();
-    List0bc0* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    Button0bc0*& GetItem_Class_006815c0();
+    List0bc0* BSstrcat_00726070();
 };
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl AddChunk_00485910(unsigned int, unsigned int);
 int __cdecl BSstrlen(const char*);
 void __cdecl TESForm_AddChunkArray(unsigned int, const char*, unsigned int);
 // @fnv 0x00590bc0
+// src: XBOX_RETAIL_PDB 0x00590bc0
 // pdb: BGSMessage::Save | BGSMessage.obj | retail, vtable slot, high
 // pdb locals: plist, iid, pitem
 void BGSMessage::WriteToStream()
 {
     BeginFormRecord();
-    TESDescription::Save_00482cb0();
-    TESFullName::Save_00487010();
-    unsigned int id = GetIcon() ? GetIcon()->GetHavokWorldObjectCountInSceneGraph_0084e3a0() : 0;
-    TESForm_AddChunk_00485910(0x4d414e49, id);
-    TESForm_AddChunk_00485910(0x4d414e44, iFlags);
+    TESDescription::TESDescription_Save();
+    TESFullName::SaveName_00487010();
+    unsigned int id = GetIcon() ? GetIcon()->GetFormID_0084e3a0_2() : 0;
+    AddChunk_00485910(0x4d414e49, id);
+    AddChunk_00485910(0x4d414e44, iFlags);
     if (!GetIsMessageBox())
-        TESForm_AddChunk_00485910(0x4d414e54, iDisplayTime);
+        AddChunk_00485910(0x4d414e54, iDisplayTime);
     List0bc0* node = reinterpret_cast<List0bc0*>(GetButtonList());
-    while (node && !node->FUN_008256d0())
+    while (node && !node->IsEmpty_Class_008256d0())
     {
-        Button0bc0* button = node->FUN_006815c0();
-        node = node->FUN_00726070();
+        Button0bc0* button = node->GetItem_Class_006815c0();
+        node = node->BSstrcat_00726070();
         if (button->text.Modelloader_GetReferencedThis())
             TESForm_AddChunkArray(0x54585449, button->text.Modelloader_GetReferencedThis(), BSstrlen(button->text.Modelloader_GetReferencedThis()) + 1);
         else
-            TESForm_AddChunk_00485910(0x54585449, 0);
+            AddChunk_00485910(0x54585449, 0);
         button->conditions.Save();
     }
     FinishFormRecord();
@@ -322,22 +329,23 @@ void BGSMessage::WriteToStream()
 
 struct ButtonConditionView
 {
-    bool FUN_00680b70(ButtonConditionView*);
+    bool TESCondition_Compare(ButtonConditionView*);
 };
 struct ButtonView
 {
     int text00, text04;
     ButtonConditionView conditions;
-    bool FUN_00501c30(ButtonView*);
+    bool BSStringsNotEqual(ButtonView*);
 };
 struct ButtonListView
 {
-    int FUN_005ae380();
-    bool FUN_008256d0();
-    ButtonView** FUN_006815c0();
-    ButtonListView* FUN_00726070();
+    int srand_005ae380();
+    bool IsEmpty_Class_008256d0();
+    ButtonView** GetItem_Class_006815c0();
+    ButtonListView* BSstrcat_00726070();
 };
 // @fnv 0x00590f40
+// src: XBOX_RETAIL_PDB 0x00590f40
 // pdb: BGSMessage::Compare | BGSMessage.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp, plist, pcomplist, pcompitem, pitem
@@ -356,18 +364,18 @@ bool BGSMessage::IsNotEqual(TESForm* apCompare)
         return true;
     ButtonListView* left = reinterpret_cast<ButtonListView*>(GetButtonList());
     ButtonListView* other = reinterpret_cast<ButtonListView*>(right->GetButtonList());
-    if (left->FUN_005ae380() != other->FUN_005ae380())
+    if (left->srand_005ae380() != other->srand_005ae380())
         return true;
-    while (other && !other->FUN_008256d0() && left && !left->FUN_008256d0())
+    while (other && !other->IsEmpty_Class_008256d0() && left && !left->IsEmpty_Class_008256d0())
     {
-        ButtonView* rhs = *other->FUN_006815c0();
-        ButtonView* lhs = *left->FUN_006815c0();
-        if (lhs->FUN_00501c30(rhs))
+        ButtonView* rhs = *other->GetItem_Class_006815c0();
+        ButtonView* lhs = *left->GetItem_Class_006815c0();
+        if (lhs->BSStringsNotEqual(rhs))
             return true;
-        if (lhs->conditions.FUN_00680b70(&rhs->conditions))
+        if (lhs->conditions.TESCondition_Compare(&rhs->conditions))
             return true;
-        other = other->FUN_00726070();
-        left = left->FUN_00726070();
+        other = other->BSstrcat_00726070();
+        left = left->BSstrcat_00726070();
     }
     if (TESForm::Compare(apCompare))
         return true;

@@ -8,10 +8,10 @@ public:
     ListBox_ItemChange___();
     ~ListBox_ItemChange___();
     void Initialize(Tile*, const char*);
-    void FUN_007a1930(bool);
+    void ClearSelection(bool);
     Tile* GetHighlightedItem();
     void ListBox_ItemChange_SetListState(float, float);
-    Tile* FUN_00825c00();
+    Tile* GetSection_00825c00();
     void ApplyFilter(void (__cdecl*)());
     void ListBox_ItemChange_Traverse(void (__cdecl*)(void*, int), int, int);
     void ListBox_ItemChange_Traverse(void (__cdecl*)(Tile*), int, int);

@@ -17,7 +17,7 @@ extern "C" const char kBGSIdleCollectionMissingIdle[];
 extern "C" const char kBGSIdleCollectionMissingAnim[];
 int Warning(const char* format, ...);
 
-bool FUN_00479e20(unsigned int);
+bool IsIdleCollectionChunk_00479e20(unsigned int);
 template <int N> struct EndianSizeTag
 {
 };

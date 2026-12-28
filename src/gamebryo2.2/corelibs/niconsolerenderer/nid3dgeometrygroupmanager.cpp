@@ -16,7 +16,7 @@ public:
     unsigned int m_pRayCursor;
 
     void Realloc(unsigned int);
-    void ProcessEntries_00a56e60(unsigned int ItemUpdateArray);
+    void GrowUpdateTaskPool(unsigned int ItemUpdateArray);
     unsigned int Find(Item* item);
     int Find(unsigned int value);
     void Add(Item* item);
@@ -35,10 +35,11 @@ class Direct3DDeviceInterface
     virtual unsigned long __stdcall Release() = 0;
 };
 
-extern void* DAT_010ef718[];
+extern void* NiD3DGeometryGroupManager_vtable[];
 
 // Allocates and initialises a NiD3DGeometryGroupManager, stores the device and buffers, and AddRefs the device.
 // @fnv 0x00e88eb0
+// src: XBOX_RETAIL_PDB 0x00e88eb0
 // pdb: NiD3DGeometryGroupManager::Create | NiD3DGeometryGroupManager.obj | retail, upstream name already matches, high
 // pdb params: pkD3DDevice, pkVBManager
 // pdb locals: pkManager
@@ -49,7 +50,7 @@ NiD3DGeometryGroupManager* NiD3DGeometryGroupManager::Create(Direct3DDeviceInter
     if (p)
     {
         p->Initialize();
-        *(void***)p = DAT_010ef718;
+        *(void***)p = NiD3DGeometryGroupManager_vtable;
         p->m_kGroups = 0;
         p->m_08 = 0;
         p->m_0c = 0;
@@ -81,6 +82,7 @@ bool __fastcall NiD3DGeometryGroupManager_AddObjectToGroup(NiD3DGeometryGroupMan
 }
 
 // @fnv 0x00e88c90
+// src: XBOX_DEBUG_PDB 0x00e88c90
 // pdb: NiD3DGeometryGroupManager::IsGroupEmpty | NiD3DGeometryGroupManager.obj | debug, upstream name already matches, high
 // pdb params: pkGroup
 bool __fastcall IsGroupEmpty(NiD3DGeometryGroupManager*, int, NiGeometryGroup* pkGroup)
@@ -88,14 +90,14 @@ bool __fastcall IsGroupEmpty(NiD3DGeometryGroupManager*, int, NiGeometryGroup* p
     return pkGroup->m_uiRefCount == 0;
 }
 
-struct FUN_00e88ca0_Data
+struct CheckAndDispatch_Data
 {
     int _pad[7];
     int m1c;
 };
 // Returns false if pkData->m1c is nonzero; otherwise dispatches to the group and returns true.
 // @fnv 0x00e88ca0
-bool __fastcall CheckAndDispatch(NiD3DGeometryGroupManager*, int, NiGeometryGroup* pkGroup, FUN_00e88ca0_Data* pkData)
+bool __fastcall CheckAndDispatch(NiD3DGeometryGroupManager*, int, NiGeometryGroup* pkGroup, CheckAndDispatch_Data* pkData)
 {
     if (pkData->m1c != 0)
         return false;
@@ -127,7 +129,7 @@ void __fastcall DestroyGeometryGroupManager(NiD3DGeometryGroupManager* manager, 
 {
     unsigned int n = manager->m_0c;
     unsigned int i = 0;
-    *(void***)manager = DAT_010ef718;
+    *(void***)manager = NiD3DGeometryGroupManager_vtable;
     for (; i < n; ++i)
     {
         NiGeometryGroup* e = reinterpret_cast<NiGeometryGroup**>(manager->m_kGroups)[i];
@@ -167,7 +169,7 @@ struct FUN_P
     FUN_Elem* m_0C;
 };
 // @fnv 0x00e88d00
-// src: XBOX_PDB 0x00e88d00
+// src: XBOX_RETAIL_PDB 0x00e88d00
 // pdb: NiD3DGeometryGroupManager::RemoveSkinPartitionFromGroup | NiD3DGeometryGroupManager.obj | retail, upstream name already matches, high
 // pdb params: pkSkinPartition
 // pdb locals: pkPartitions, uiPartitionCount, pkGroup, bReturn, pkBuffData, ui, kPartition, pkPartitionGroup
@@ -316,6 +318,7 @@ static __forceinline void AddGroup(NiD3DGeometryGroupManager* manager, NiGeometr
 
 // Creates a geometry group for the given repacking behavior, adds it to the manager's set, and returns it (or null for an unknown behavior).
 // @fnv 0x00e88f10
+// src: XBOX_RETAIL_PDB 0x00e88f10
 // pdb: NiD3DGeometryGroupManager::CreateGroup | NiD3DGeometryGroupManager.obj | retail, upstream name already matches, high
 // pdb params: eBehavior
 // pdb locals: pkGroup
@@ -386,6 +389,7 @@ struct HkBody
 };
 // Processes each element of the info array when enabled; otherwise calls Process once with null if body->unk34 is zero.
 // @fnv 0x00e88dc0
+// src: XBOX_RETAIL_PDB 0x00e88dc0
 // pdb: NiD3DGeometryGroupManager::AddObjectToGroup | NiD3DGeometryGroupManager.obj | retail, call graph (shared callers), medium
 // pdb params: pkGroup, pkData, pkSkinInstance
 bool __stdcall ProcessCollector(NiGeometryGroup* collector, HkBody* body, HkInput* input, bool flag, int unused1,

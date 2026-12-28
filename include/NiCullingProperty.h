@@ -11,9 +11,9 @@ class NiCullingProperty : public NiProperty
 
     void NiProperty_CopyMembers(void* destination, CloningProcess& kCloning);
     void NiProperty_CopyMembers(NiCullingProperty* destination, CloningProcess& kCloning);
-    NiCullingProperty* CreateClone_00a8f530(CloningProcess& kCloning);
+    NiCullingProperty* CreateClone(CloningProcess& kCloning);
     NiCullingProperty* NiDitherProperty_CreateClone(CloningProcess& kCloning);
-    void LoadBinary_00a8f650(NiStream& kStream);
+    void NiCullingProperty_LoadBinary(NiStream& kStream);
     void NiFogProperty_CopyMembers(void* pkDest, CloningProcess& kCloning);
     void NiShadeProperty_CopyMembers(void* pDest, CloningProcess& kCloning);
 

@@ -22,12 +22,13 @@ struct CpuObject
     unsigned int unk00;
     unsigned short size;
     void ReleaseAllBucketsAndReset();
-    CpuObject* FUN_00dfe940(unsigned int flags);
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls ReleaseAllBucketsAndReset, then if flags has bit 0 set, invokes the allocator from FUN_00c85750 on this with size, and returns this.
+// Calls ReleaseAllBucketsAndReset, then if flags has bit 0 set, invokes the allocator from hkMemoryRouter_getInstance on this with size, and returns this.
 // @fnv 0x00dfe940
+// src: EXE 0x00dfe940
 // pdb: hkaAnimationContainer::`scalar deleting destructor' | hkaAnimationContainerClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dfe940(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
     ReleaseAllBucketsAndReset();
     if (flags & 1)
@@ -40,7 +41,7 @@ CpuObject* CpuObject::FUN_00dfe940(unsigned int flags)
 
 struct CpuItem
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct CpuAllocatorSlots
@@ -88,7 +89,7 @@ __forceinline static void ReleaseBucket(CpuBucket& b)
         CpuItem* p = items[i];
         if (p != 0)
         {
-            p->FUN_00c905b0();
+            p->hkReferencedObject_removeReference();
         }
         items[i] = 0;
     }

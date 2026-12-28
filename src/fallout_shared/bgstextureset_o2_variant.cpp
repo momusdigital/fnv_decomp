@@ -10,16 +10,16 @@ class BGSTextureSet;
 void BGSTextureSet_ClearNullTextureSet();
 BGSTextureSet* __cdecl BGSTextureSet_GetNullTextureSet();
 void __cdecl _Deallocate(void*);
-struct S591140
+struct MESSAGEBOX_BUTTON
 {
-    void FUN_00591170();
-    void* FUN_00591140(unsigned int);
+    void MESSAGEBOX_BUTTON_View();
+    void* DeleteMessageBoxButton(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
 struct Holder
 {
-    void FUN_005923c0();
-    void* FUN_00592380(unsigned int flags);
+    void BGSTextureSet_Destruct();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 struct FullNameEx
 {
@@ -28,7 +28,7 @@ struct FullNameEx
     int _m2;
     void SetFullName(char const*);
 };
-struct Holder00592cc0
+struct SetFullNameByType_Holder
 {
     char _pad[56];
     FullNameEx _arr[6];
@@ -36,11 +36,11 @@ struct Holder00592cc0
 };
 
 float __cdecl BSMIN(float, float);
-extern float DAT_011f945c;
-extern float DAT_011f9460;
-extern float DAT_011f9464;
-extern float DAT_011f9468;
-struct FUN_00b66c40_t
+extern float g_fEnvMapLODFadeStart;
+extern float g_fFadeDistanceFlag80;
+extern float g_fEyeEnvMapLODFadeStart;
+extern float g_fDecalFadeDistance;
+struct BSShaderPPLightingProperty
 {
     char pad00[0x20];
     unsigned int uiFlags;
@@ -50,35 +50,35 @@ struct FUN_00b66c40_t
     float BSShaderPPLightingProperty_GetEnvMapLODFade();
 };
 // @fnv 0x00b66c40
-// src: XBOX_PDB 0x00b66c40
+// src: XBOX_DEBUG_PDB 0x00b66c40
 // pdb: BSShaderPPLightingProperty::GetEnvMapLODFade | BSShaderPPLightingProperty.obj | debug, upstream name already matches, high
 // pdb locals: bcheckEyeEnvMap, fenvMapLODFade, bcheckEnvMap
-float FUN_00b66c40_t::BSShaderPPLightingProperty_GetEnvMapLODFade()
+float BSShaderPPLightingProperty::BSShaderPPLightingProperty_GetEnvMapLODFade()
 {
-    bool bFadeInActive = (uiFlags & 0x80) > 0 && !((uiFlags2 & 0x800000) > 0) && DAT_011f9460 > 0.0f;
-    bool bFadeOut = (uiFlags & 0x20000) > 0 && !((uiFlags2 & 0x800000) > 0) && DAT_011f9468 > 0.0f;
+    bool bFadeInActive = (uiFlags & 0x80) > 0 && !((uiFlags2 & 0x800000) > 0) && g_fFadeDistanceFlag80 > 0.0f;
+    bool bFadeOut = (uiFlags & 0x20000) > 0 && !((uiFlags2 & 0x800000) > 0) && g_fDecalFadeDistance > 0.0f;
     float fResult = 1.0f;
     if (bFadeOut)
     {
-        if (fTime < DAT_011f9464)
+        if (fTime < g_fEyeEnvMapLODFadeStart)
             fResult = 1.0f;
-        else if (fTime >= DAT_011f9468)
+        else if (fTime >= g_fDecalFadeDistance)
             fResult = 0.0f;
         else
         {
-            fResult = (fTime - DAT_011f9464) / (DAT_011f9468 - DAT_011f9464);
+            fResult = (fTime - g_fEyeEnvMapLODFadeStart) / (g_fDecalFadeDistance - g_fEyeEnvMapLODFadeStart);
             fResult = 1.0f - (1.0f < fResult ? 1.0f : fResult);
         }
     }
     else if (bFadeInActive)
     {
-        if (fTime < DAT_011f945c)
+        if (fTime < g_fEnvMapLODFadeStart)
             fResult = 1.0f;
-        else if (fTime >= DAT_011f9460)
+        else if (fTime >= g_fFadeDistanceFlag80)
             fResult = 0.0f;
         else
         {
-            fResult = (fTime - DAT_011f945c) / (DAT_011f9460 - DAT_011f945c);
+            fResult = (fTime - g_fEnvMapLODFadeStart) / (g_fFadeDistanceFlag80 - g_fEnvMapLODFadeStart);
             fResult = 1.0f - BSMIN(1.0f, fResult);
         }
     }
@@ -87,7 +87,7 @@ float FUN_00b66c40_t::BSShaderPPLightingProperty_GetEnvMapLODFade()
 
 
 
-struct FUN_00b66db0_Object
+struct BSShaderPPLightingProperty_PrecacheTextures_Class
 {
     virtual void v00();
     virtual void v01();
@@ -156,7 +156,7 @@ struct FUN_00b66db0_Object
 
 // @fnv 0x00b66db0
 // src: XBOX_PDB 0x00b66db0
-void FUN_00b66db0_Object::BSShaderPPLightingProperty_PrecacheTextures()
+void BSShaderPPLightingProperty_PrecacheTextures_Class::BSShaderPPLightingProperty_PrecacheTextures()
 {
     NiRenderer* pkRenderer = NiRenderer::ms_pRenderer;
     for (int i = 0; i < 6; ++i)
@@ -175,10 +175,10 @@ void FUN_00b66db0_Object::BSShaderPPLightingProperty_PrecacheTextures()
     }
 }
 
-extern float DAT_011f9458;
-extern float DAT_011f9454;
+extern float g_fFadeDistanceFlag01;
+extern float g_fSpecularLODFadeStart;
 
-class FUN_00b66b80_cls
+class BSShaderPPLightingProperty_GetSpecularLODFade_Class
 {
   public:
     unsigned int unk00;
@@ -208,26 +208,26 @@ class FUN_00b66b80_cls
 // pdb note: debug build links it to BSShaderPPLightingProperty::GetSpecularLODFade
 // pdb params: apGeom
 // pdb locals: balphaTest, palpha, bvertexcolors
-float FUN_00b66b80_cls::BSShaderPPLightingProperty_GetSpecularLODFade()
+float BSShaderPPLightingProperty_GetSpecularLODFade_Class::BSShaderPPLightingProperty_GetSpecularLODFade()
 {
-    bool ok = (m_20 & 1u) > 0 && !((m_24 & 0x800000u) > 0) && DAT_011f9458 > 0.0f;
+    bool ok = (m_20 & 1u) > 0 && !((m_24 & 0x800000u) > 0) && g_fFadeDistanceFlag01 > 0.0f;
     float result = 1.0f;
     if (ok)
     {
-        if (m_34 < DAT_011f9454)
+        if (m_34 < g_fSpecularLODFadeStart)
             result = 1.0f;
-        else if (m_34 >= DAT_011f9458)
+        else if (m_34 >= g_fFadeDistanceFlag01)
             result = 0.0f;
         else
         {
-            float t = (m_34 - DAT_011f9454) / (DAT_011f9458 - DAT_011f9454);
+            float t = (m_34 - g_fSpecularLODFadeStart) / (g_fFadeDistanceFlag01 - g_fSpecularLODFadeStart);
             result = 1.0f - (1.0f < t ? 1.0f : t);
         }
     }
     return result;
 }
 
-// FUN_00593230 : sub ecx,0x30 ; jmp FUN_00592380
+// DeleteTextureSetViaSecondBase : sub ecx,0x30 ; jmp ScalarDeletingDestructor
 // MSVC this-adjusting (adjustor) thunk. A derived class inherits a secondary
 // base at offset 0x30 inside the primary base; the vftable slot inherited from
 // the secondary base still refers to the implementation living in the primary
@@ -235,7 +235,7 @@ float FUN_00b66b80_cls::BSShaderPPLightingProperty_GetSpecularLODFade()
 // base's size (0x30) and tail-jumps to that implementation.
 struct ThunkPrimaryBase
 {
-    virtual void* FUN_00593230(unsigned int flags);
+    virtual void* DeleteTextureSetViaSecondBase(unsigned int flags);
     int unk04;
     int unk08;
     int unk0C;
@@ -251,14 +251,15 @@ struct ThunkPrimaryBase
 
 struct ThunkSecondaryBase
 {
-    virtual void* FUN_00593230(unsigned int flags);
+    virtual void* DeleteTextureSetViaSecondBase(unsigned int flags);
 };
 
 struct ThunkDerived : ThunkPrimaryBase, ThunkSecondaryBase
 {
     ThunkDerived();
 // @fnv 0x00593230
-    virtual void* FUN_00593230(unsigned int flags);
+// src: GUESS 0x00593230 (confidence: low)
+    virtual void* DeleteTextureSetViaSecondBase(unsigned int flags);
 };
 
 ThunkDerived::ThunkDerived()
@@ -314,7 +315,7 @@ struct FnvTarget
 
 extern "C" __declspec(dllimport) LONG __stdcall InterlockedDecrement(volatile LONG* p);
 
-struct FUN_00b66ad0_cls
+struct BSShaderPPLightingProperty_View
 {
     int unk00;
     int unk04;
@@ -365,11 +366,11 @@ struct FUN_00b66ad0_cls
 };
 
 // @fnv 0x00b66ad0
-// src: COMMUNITY 0x00b66ad0
+// src: XBOX_RETAIL_PDB 0x00b66ad0
 // pdb: BSShaderPPLightingProperty::LoadTextureSet | BSShaderPPLightingProperty.obj | retail, upstream name already matches, high
 // pdb params: apcfilename, apTextureSet
 // pdb locals: ptexset, i, base, ioldMethod, psrc, pspecularfilename, ilen, pcubetex, psrctex
-void FUN_00b66ad0_cls::BSShaderPPLightingProperty_LoadTextureSet(int apcfilename, FnvTarget* apTextureSet)
+void BSShaderPPLightingProperty_View::BSShaderPPLightingProperty_LoadTextureSet(int apcfilename, FnvTarget* apTextureSet)
 {
     if (apTextureSet == 0)
     {

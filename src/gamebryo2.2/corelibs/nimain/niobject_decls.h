@@ -27,12 +27,12 @@ class NiObject
     virtual bool RegisterStreamables(NiStream&);
     virtual const NiRTTI* GetStreamableRTTI();
     NiObject();
-    void FUN_00a5d3d0();
+    void NiRefObject_Class_00a5d3d0();
     void CopyMembersStream(unsigned int, void*);
     NiObject* Clone();
     void ResolveObjectPointer(NiPointer<NiObject>&);
     void CopyMemberData(NiObject*, CloningProcess&);
-    void LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt_00528ce0(NiObject*);
+    void LockFreeMap_TESObjectREFR_NiPointer_QueuedReference_LockFreeMapInterface_RemoveAt(NiObject*);
 };
 extern "C" void NiObjectCopyInfoCtorAlias();
 extern "C" void NiTMapSetAtAlias();
@@ -93,14 +93,14 @@ class MemoryManager
     void Deallocate(void*);
 };
 extern MemoryManager g_memoryManager;
-extern unsigned int DAT_011c16bc;
-extern unsigned int DAT_0126fd98;
-extern unsigned char DAT_00f31ee0, DAT_00f31f10, DAT_00f306c8;
-extern unsigned char DAT_0102023c, DAT_010c5b54, DAT_010c5dc0, DAT_01268160;
-extern unsigned char DAT_011f426c, DAT_011f4270, DAT_011f4274, DAT_011a9448;
-extern "C" void Call_a5d3a0();
+extern unsigned int g_uiSharedDword;
+extern unsigned int g_uiTlsIndex;
+extern unsigned char g_ucExternByte_1, g_ucExternByte_2, g_ucExternByte_0;
+extern unsigned char bhkSerializable_vtable, bhkRefObject_vtable, hkLimitedHingeConstraintCinfo_vtable, bhkRefObject_ms_RTTI;
+extern unsigned char ZERO_011f426c, g_fZeroVectorY, g_fZeroVectorZ, IDENTITY_011a9448_2;
+extern "C" void NiObject_Construct();
 
-extern "C" void Call_439090();
-extern "C" void Call_4d9ae0();
+extern "C" void Equal_Call();
+extern "C" void Equal();
 
 #endif

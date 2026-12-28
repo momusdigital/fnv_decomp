@@ -3,13 +3,13 @@
 
 #include "tesspelllist.h"
 
-// sub ecx,0x7c; jmp FUN_005f18c0
+// sub ecx,0x7c; jmp SaveGame
 // MSVC adjustor thunk: a class derives from two bases that both declare the same
 // virtual, so the secondary base's vtable entry is an adjustor thunk that moves
 // `this` back by the size of the primary base (0x7c = vptr + thirty int fields).
 struct ThunkPrimaryBase
 {
-    virtual void FUN_005fbf70();
+    virtual void ForwardActorBaseSpellListVirtual5();
     int unk04;
     int unk08;
     int unk0C;
@@ -44,14 +44,15 @@ struct ThunkPrimaryBase
 
 struct ThunkSecondaryBase
 {
-    virtual void FUN_005fbf70();
+    virtual void ForwardActorBaseSpellListVirtual5();
 };
 
 struct ThunkDerived : ThunkPrimaryBase, ThunkSecondaryBase
 {
     ThunkDerived();
 // @fnv 0x005fbf70
-    virtual void FUN_005fbf70();
+// src: GUESS 0x005fbf70 (confidence: low)
+    virtual void ForwardActorBaseSpellListVirtual5();
 };
 
 ThunkDerived::ThunkDerived()
@@ -61,7 +62,7 @@ ThunkDerived::ThunkDerived()
 // the derived class defines only its constructor, so the compiler emits the this-adjusting thunk.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_005fbfe0();
+    virtual void ForwardActorBaseSpellListVirtual4();
     int unk04;
     int unk08;
     int unk0C;
@@ -96,7 +97,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_005fbfe0();
+    virtual void ForwardActorBaseSpellListVirtual4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -104,15 +105,15 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x005fbfe0
 // src: GUESS 0x005fbfe0 (confidence: low)
-    virtual void AdjustThisAndForward_005fbfe0();
+    virtual void ForwardActorBaseSpellListVirtual4();
 };
 
 Derived::Derived()
 {}
 
-namespace fnv_005fc020 {
-// Adjustor (this-adjusting) thunk for FUN_005fc020:
-//     sub ecx, 0x7c ; jmp FUN_005f1b30
+namespace fnv_ForwardActorBaseSpellListVirtual6 {
+// Adjustor (this-adjusting) thunk for ForwardActorBaseSpellListVirtual6:
+//     sub ecx, 0x7c ; jmp LoadGame
 // MSVC emits such a thunk in the vftable of a class that inherits the same
 // virtual from two bases: it converts the secondary base sub-object pointer
 // back to the derived object pointer by subtracting the size of the primary
@@ -122,7 +123,7 @@ namespace fnv_005fc020 {
 // emit the vtables and the adjusting thunk.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_005fc020();
+    virtual void ForwardActorBaseSpellListVirtual6();
     int unk04;
     int unk08;
     int unk0C;
@@ -157,7 +158,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_005fc020();
+    virtual void ForwardActorBaseSpellListVirtual6();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -165,9 +166,9 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x005fc020
 // src: GUESS 0x005fc020 (confidence: low)
-    virtual void AdjustThisAndForward_005fc020();
+    virtual void ForwardActorBaseSpellListVirtual6();
 };
 
 Derived::Derived()
 {}
-}  // namespace fnv_005fc020
+}  // namespace fnv_ForwardActorBaseSpellListVirtual6

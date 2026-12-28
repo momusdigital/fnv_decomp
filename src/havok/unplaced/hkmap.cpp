@@ -1,7 +1,7 @@
 
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00cb18f0_t
+struct hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long
 {
     int m_uiStandInValue;
     int m_iValueAfterStandIn;
@@ -12,10 +12,10 @@ struct FUN_00cb18f0_t
 };
 
 // @fnv 0x00cb1fb0
-// src: XBOX_PDB 0x00cb1fb0
+// src: XBOX_RETAIL_PDB 0x00cb1fb0
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::remove | hkMap.obj | retail, call graph (shared callers), high
 // pdb params: it
-int __thiscall FUN_00cb18f0_t::hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(int key)
+int __thiscall hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long::hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(int key)
 {
     int found = FindSlot(key);
     if (found <= m_iPairCount)
@@ -40,7 +40,7 @@ int __cdecl hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int
     return size << 4;
 }
 
-struct FUN_00cb1930_t
+struct LookupHashEntry_Class
 {
     int* m_uiStandInValue;
     int m_iValueAfterStandIn;
@@ -49,7 +49,7 @@ struct FUN_00cb1930_t
 };
 
 // @fnv 0x00cb1930
-int FUN_00cb1930_t::LookupHashEntry(int key, int defaultValue)
+int LookupHashEntry_Class::LookupHashEntry(int key, int defaultValue)
 {
     if (m_iPairCount > 0)
     {
@@ -68,8 +68,8 @@ int FUN_00cb1930_t::LookupHashEntry(int key, int defaultValue)
 }
 
 // @fnv 0x00cb17f0
-// src: GUESS 0x00cb17f0 (confidence: low)
-int Hkmap_ProcessEntries_00cb17f0(int value)
+// src: GUESS 0x00cb17f0 (confidence: high)
+int GetHashMapSizeInBytes(int value)
 {
     int required = value * 2;
     int size = 8;
@@ -92,6 +92,7 @@ struct DepthLimit
 };
 // Hashes key, and if the hash is within the limit, writes the bucket's paired value to out and returns 0; otherwise returns 1.
 // @fnv 0x00cb1980
+// src: XBOX_RETAIL_PDB 0x00cb1980
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::get | hkMap.obj | retail, call graph, high
 // pdb params: key, out
 int __fastcall LookupBucketValue(DepthLimit* self, int edx, int key, int* paiOut)
@@ -105,7 +106,7 @@ int __fastcall LookupBucketValue(DepthLimit* self, int edx, int key, int* paiOut
     return 1;
 }
 
-struct FUN_00cb1a60_t
+struct clear_Class
 {
     int* m_kPrimitiveElement;
     int m_iCapacityFlags;
@@ -114,7 +115,7 @@ struct FUN_00cb1a60_t
 };
 
 // @fnv 0x00cb1a60
-void FUN_00cb1a60_t::ResetEntries()
+void clear_Class::ResetEntries()
 {
     int i;
     int n = m_iPairCount + 1;
@@ -123,7 +124,7 @@ void FUN_00cb1a60_t::ResetEntries()
     m_iCapacityFlags &= 0x80000000;
 }
 
-namespace fnv_00cb1ac0 {
+namespace fnv_ResizeAndRehash {
 struct TypeNode
 {
     int m_key;
@@ -176,40 +177,40 @@ void DepthLimit::ResizeAndRehash(Allocator* allocator, int count)
     if (flags == 0)
         allocator->Free(pOldEntries, iOldCapacity * 8);
 }
-}  // namespace fnv_00cb1ac0
+}  // namespace fnv_ResizeAndRehash
 
-struct FUN_00cb1e40_arg_t
+struct hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate_arg_t
 {
     // Empty virtual function body that does nothing.
 // @fnv 0x00cb1e40
-    virtual void FUN_00cb1e40_dummy()
+    virtual void hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate_dummy()
     {}
 
-    virtual void FUN_00cb1e40_dummy2()
+    virtual void hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate_dummy2()
     {}
 
-    virtual void FUN_00cb1e40_op(int data, int size)
+    virtual void hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate_op(int data, int size)
     {}
 };
 
-struct FUN_00cb1e40_t
+struct hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate_Class
 {
     int m_data;
     int m_flags;
     int m_uiItemCount;
 
-    void ProcessEntries_00cb1e00();
-    void hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate(FUN_00cb1e40_arg_t* arg);
+    void savegprlr();
+    void hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate(hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate_arg_t* arg);
 };
 
 // src: XBOX_PDB 0x00cb1e40
-void FUN_00cb1e40_t::hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate(FUN_00cb1e40_arg_t* arg)
+void hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate_Class::hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate(hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate_arg_t* arg)
 {
-    ProcessEntries_00cb1e00();
+    savegprlr();
 
     if (!(m_flags & 0x80000000))
     {
-        arg->FUN_00cb1e40_op(m_data, (m_uiItemCount + 1) << 4);
+        arg->hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_clearAndDeallocate_op(m_data, (m_uiItemCount + 1) << 4);
     }
 }
 
@@ -250,7 +251,7 @@ unsigned long __fastcall LookupWithDefault(HashEntryTable* self, int edx, unsign
     return ((HashEntryTable*)((char*)self + 0xc))->FindValueForKey(key, -1);
 }
 
-struct FUN_00cb17e0_cls
+struct hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_getMemSize_Class
 {
     int m_uiStandInValue;
     int m_iValueAfterStandIn;
@@ -260,7 +261,7 @@ struct FUN_00cb17e0_cls
 
 // @fnv 0x00cb17e0
 // src: XBOX_PDB 0x00cb17e0
-int FUN_00cb17e0_cls::hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_getMemSize()
+int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_getMemSize_Class::hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_getMemSize()
 {
     return m_iPairCount * 8 + 8;
 }
@@ -300,6 +301,7 @@ class hkMapBaseCB19
 
 // Removes the map entry at the given slot, invalidates its key, and shifts later entries back to fill the gap.
 // @fnv 0x00cb19b0
+// src: XBOX_RETAIL_PDB 0x00cb19b0
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::remove | hkMap.obj | retail, call graph (shared callers), high
 // pdb params: it
 void hkMapBaseCB19::RemoveEntry(void* it) throw()
@@ -381,13 +383,13 @@ class hkMapCB1E
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    void ProcessEntries_00cb1e00();
+    void savegprlr();
 };
 
 // @fnv 0x00cb1e00
-// src: GUESS 0x00cb1e00 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00cb1e00
 // pdb: __savegprlr | crtgpr.obj | debug, call graph, medium
-void hkMapCB1E::ProcessEntries_00cb1e00()
+void hkMapCB1E::savegprlr()
 {
     int n = m_iPairCount + 1;
     for (int i = 0; i < n; i++)
@@ -397,20 +399,21 @@ void hkMapCB1E::ProcessEntries_00cb1e00()
     m_iCapacityFlags &= 0x80000000;
 }
 
-struct FUN_00cb1ac0_Obj
+struct ResizeAndRehash_Class
 {
     void ResizeAndRehash(int a1, int a2);
 };
 
-struct FUN_00cb1fe0_t
+struct D3DXShader_DynamicBitSet_unsigned_int_D3DXShader_CompilerHeap_AllocInContext_D3DXShader_CompilerHeap_FreeInContext
 {
     void EnsureCapacity(int a1, int n);
 };
 
 // @fnv 0x00cb1fe0
+// src: XBOX_RETAIL_PDB 0x00cb1fe0
 // pdb: D3DXShader::DynamicBitSet<unsigned int,&D3DXShader::CompilerHeap::AllocInContext,&D3DXShader::CompilerHeap::FreeInContext>::EnsureCapacity | regopt.obj | retail, upstream name already matches, high
 // pdb params: nBits
-void FUN_00cb1fe0_t::EnsureCapacity(int a1, int n)
+void D3DXShader_DynamicBitSet_unsigned_int_D3DXShader_CompilerHeap_AllocInContext_D3DXShader_CompilerHeap_FreeInContext::EnsureCapacity(int a1, int n)
 {
     int iWantedSize = n * 2;
     int size = 8;
@@ -418,10 +421,10 @@ void FUN_00cb1fe0_t::EnsureCapacity(int a1, int n)
     {
         size += size;
     }
-    ((FUN_00cb1ac0_Obj*)this)->ResizeAndRehash(a1, size);
+    ((ResizeAndRehash_Class*)this)->ResizeAndRehash(a1, size);
 }
 
-class FUN_00cb2000_cls
+class hkMapBase_unsigned___int64_unsigned___int64_hkMapOperations_unsigned___int64
 {
   public:
     int m_00;
@@ -430,14 +433,14 @@ class FUN_00cb2000_cls
 
     int hkMapBase_unsigned_int64_unsigned_int64_struct_hkMapOperations_unsigned_int64_findKey(int iArg0, int iArg1);
     void hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_remove(int iCount);
-    int ProcessAndReturnValue_00cb2000(int iArg0, int iArg1);
+    int hkMapBase_unsigned___int64_unsigned___int64_hkMapOperations_unsigned___int64_remove(int iArg0, int iArg1);
 };
 
 // @fnv 0x00cb2000
-// src: GUESS 0x00cb2000 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00cb2000
 // pdb: hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::remove | hkMap.obj | retail, call graph, medium
 // pdb params: it
-int FUN_00cb2000_cls::ProcessAndReturnValue_00cb2000(int iArg0, int iArg1)
+int hkMapBase_unsigned___int64_unsigned___int64_hkMapOperations_unsigned___int64::hkMapBase_unsigned___int64_unsigned___int64_hkMapOperations_unsigned___int64_remove(int iArg0, int iArg1)
 {
     int iCount = hkMapBase_unsigned_int64_unsigned_int64_struct_hkMapOperations_unsigned_int64_findKey(iArg0, iArg1);
     if (iCount <= m_pFreeList)
@@ -454,21 +457,22 @@ struct hkMapPairCB18
     unsigned int val;
 };
 
-class FUN_00cb1830
+class ConstructMapInBuffer_Class
 {
   public:
     hkMapPairCB18* m_kPrimitiveElement;
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    FUN_00cb1830(void* ptr, unsigned int sizeInBytes);
+    ConstructMapInBuffer_Class(void* ptr, unsigned int sizeInBytes);
 };
 
 // @fnv 0x00cb1830
+// src: GUESS 0x00cb1830 (confidence: high)
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::insert | hkMap.obj | retail, call graph (shared callers), low
 // pdb params: alloc, key, val
 // pdb locals: assertBuf, ostr
-FUN_00cb1830::FUN_00cb1830(void* apElements, unsigned int sizeInBytes)
+ConstructMapInBuffer_Class::ConstructMapInBuffer_Class(void* apElements, unsigned int sizeInBytes)
 {
     int maxKeys = sizeInBytes / sizeof(hkMapPairCB18);
     m_kPrimitiveElement = static_cast<hkMapPairCB18*>(apElements);
@@ -480,7 +484,7 @@ FUN_00cb1830::FUN_00cb1830(void* apElements, unsigned int sizeInBytes)
     }
 }
 
-namespace fnv_00cb1870 {
+namespace fnv_hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert {
 class hkMemoryAllocatorCB18;
 
 struct hkMapPairCB18
@@ -525,7 +529,7 @@ int hkMapBaseCB18::hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigne
     m_kPrimitiveElement[i].val = val;
     return isNewKey;
 }
-}  // namespace fnv_00cb1870
+}  // namespace fnv_hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert
 
 struct Allocator;
 struct EdgeEntry
@@ -584,7 +588,7 @@ struct Target
 };
 // Checks that every edge in the vertex list appears exactly twice with opposite orientation, returning true only when all edge keys have value 3.
 // @fnv 0x00e48e80
-// src: HAVOK_LIB 0x00e48e80
+// src: XBOX_RETAIL_PDB 0x00e48e80
 // pdb: hkpConvexVerticesConnectivity::isClosed | hkpConvexVerticesConnectivity.obj | retail, upstream name already matches, high
 // pdb locals: edgeMap
 bool* Target::hkpConvexVerticesConnectivity_isClosed(bool* apResult)
@@ -732,7 +736,7 @@ class hkMapBaseU64
 
 // Invalidates the entry at index it and rehashes subsequent entries to close the gap in the open-addressed map.
 // @fnv 0x00cb1d20
-// src: XBOX_PDB 0x00cb1d20
+// src: XBOX_RETAIL_PDB 0x00cb1d20
 // pdb: hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::remove | hkMap.obj | retail, call graph (shared callers), medium
 // pdb params: it
 void hkMapBaseU64::hkMapBase_unsigned_int64_unsigned_int64_hkMapOperations_unsigned_int64_remove(unsigned aiIndex)
@@ -890,9 +894,10 @@ int hkMapBaseCB1F::InsertKeyIfAbsent(hkMemoryAllocatorCB1F& alloc, unsigned int 
 
 // Hashes key into the open-addressing table and linearly probes for a matching entry, returning its slot index or a not-found value.
 // @fnv 0x00cb18f0
+// src: XBOX_DEBUG_PDB 0x00cb18f0
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::isValid | hkMap.obj | debug, call graph, medium
 // pdb params: it
-int FUN_00cb18f0_t::FindSlot(int key)
+int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long::FindSlot(int key)
 {
     int mod = m_iPairCount;
     if (mod > 0)

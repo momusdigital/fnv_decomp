@@ -44,6 +44,7 @@ class BSAudioDefinition
     unsigned int m_uiSoundParameter6;  // +0x238, 4 bytes
 
 // @fnv 0x00ae8770
+// src: GUESS 0x00ae8770 (confidence: high)
 // pdb: BSSoundMessage::SetSPData | BSAudioManager.obj | retail, object-file run extension, low
 // pdb params: aspIn
     BSAudioDefinition()
@@ -64,6 +65,7 @@ class BSAudioDefinition
     }
 
 // @fnv 0x00ae8830
+// src: GUESS 0x00ae8830 (confidence: high)
 // pdb: BSSoundMessage::Set | BSAudioManager.obj | retail, object-file run extension, low
 // pdb params: m, i, d, p, sp, vec
     ~BSAudioDefinition()
@@ -81,6 +83,7 @@ class BSAudioDefinition
     }
 
 // @fnv 0x00ae88c0
+// src: GUESS 0x00ae88c0 (confidence: high)
     BSAudioDefinition& operator=(const BSAudioDefinition& aCopy)
     {
         Name[0] = 0;
@@ -144,6 +147,7 @@ class BSSoundInfo
     BSAudioDefinition m_kAudioDefinition;  // +0x18, 572 bytes
 
 // @fnv 0x00ae8a40
+// src: XBOX_RETAIL_PDB 0x00ae8a40
 // pdb: BSSoundInfo::BSSoundInfo | BSAudioManager.obj | retail, upstream name already matches, high
     BSSoundInfo(BSSoundInfo* si)
     {
@@ -157,6 +161,7 @@ class BSSoundInfo
     }
 
 // @fnv 0x00ae8af0
+// src: XBOX_DEBUG_PDB 0x00ae8af0
 // pdb: BSSoundInfo::~BSSoundInfo | BSAudioManager.obj | debug, upstream name already matches, high
     ~BSSoundInfo()
     {
@@ -208,6 +213,7 @@ T NiTPointerListBase<Allocator, T>::RemoveHead()
 }
 
 // @fnv 0x00ae86d0
+// src: XBOX_RETAIL_PDB 0x00ae86d0
 // pdb: BSSoundMessage::~BSSoundMessage | BSAudioManager.obj | retail, call graph, high
 SoundMessageRecord::~SoundMessageRecord()
 {

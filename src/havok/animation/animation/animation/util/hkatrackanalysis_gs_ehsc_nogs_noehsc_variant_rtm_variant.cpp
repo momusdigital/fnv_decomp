@@ -48,33 +48,33 @@ struct TraceSink
     virtual void begin(unsigned int, const char*);
     virtual void end();
 };
-extern TraceSink* DAT_01268360;
-extern const char str_010ec758[];
-extern const char str_010ec724[];
-extern const char str_010ec74c[];
-extern const char str_010ec70c[];
-extern const char str_010ec6f4[];
-extern const char str_010ec6e0[];
-extern const char str_010ec6cc[];
-extern const char str_010ec6b4[];
-extern const char str_010ec69c[];
-extern const char str_010ec688[];
-extern const char str_010ec670[];
-extern const char str_010ec658[];
-extern const char str_010ec644[];
+extern TraceSink* s_instance_01268360;
+extern const char str_TrackAnalysis[];
+extern const char str_AnimationUtilHkaTrackAnalysisCpp[];
+extern const char str_TotalDOFs[];
+extern const char str_StaticPositionDOFs[];
+extern const char str_StaticRotationDOFs[];
+extern const char str_StaticScaleDOFs[];
+extern const char str_StaticFloatDOFs[];
+extern const char str_ClearPositionDOFs[];
+extern const char str_ClearRotationDOFs[];
+extern const char str_ClearScaleDOFs[];
+extern const char str_DynamicPositionDOFs[];
+extern const char str_DynamicRotationDOFs[];
+extern const char str_DynamicScaleDOFs[];
 extern const char str_010ec6f40[];
-extern const char str_010ec624[];
+extern const char str_Redundancy[];
 struct TextBuilder
 {
     int state;
     int length;
     int bufferCapacity;
-    void FUN_00cb1600(char*, unsigned int);
-    TextBuilder* ProcessAndReturnValue_00cc01c0(const char*, int);
-    TextBuilder* ProcessAndReturnValue_00cc01c0(const char*, float);
-    void EvaluateValue_00cc02d0();
+    void hkErrStream_View(char*, unsigned int);
+    TextBuilder* Append(const char*, int);
+    TextBuilder* Append(const char*, float);
+    void AppendFormattedInteger();
     void WriteFloat();
-    void FUN_00cc00e0();
+    void hkOstream_View();
 };
 struct TrackStatistics
 {
@@ -94,24 +94,24 @@ struct TrackStatistics
     float rate;
     void hkaTrackAnalysis_AnalysisStats_displayReport();
 };
-struct TrackHeader_e50650
+struct ExpandTrackSource_TrackHeader
 {
     int m_iUnk00;
     int m_iArrayLength;
     int m_iUnk08;
 };
-struct TrackSource_e50650
+struct ExpandTrackSource_TrackSource
 {
-    TrackHeader_e50650 m_kHeader;
+    ExpandTrackSource_TrackHeader m_kHeader;
     float m_fCoefficientA;
     float m_fB;
     float m_fC;
     float m_fD;
     unsigned char m_ucE;
 };
-struct TrackBuffers_e50650
+struct ExpandTrackSource_TrackBuffers
 {
-    TrackHeader_e50650 m_kHeader;
+    ExpandTrackSource_TrackHeader m_kHeader;
     hkArray<float> m_kA;
     hkArray<float> m_kB;
     hkArray<float> m_kC;
@@ -120,8 +120,8 @@ struct TrackBuffers_e50650
 
     void ReleaseFiveArrays();
 };
-void hkaTrackAnalysis_analyzeQsTransform(TrackBuffers_e50650* input, void* staticMask, void* staticDOFs, hkBool displayStatsReport);
-void ExpandTrackSource(const TrackSource_e50650* pkSource, void* pkArg, void* pkArgCur);
+void hkaTrackAnalysis_analyzeQsTransform(ExpandTrackSource_TrackBuffers* input, void* staticMask, void* staticDOFs, hkBool displayStatsReport);
+void ExpandTrackSource(const ExpandTrackSource_TrackSource* pkSource, void* pkArg, void* pkArgCur);
 struct StatsB0
 {
     unsigned int m_iWordAt00, m_iWordAt04, m_8, m_iThirdValue, m_10, m_14, m_18, m_1c, m_20, m_24, m_28, m_2c, m_30;
@@ -171,7 +171,7 @@ static __forceinline void ClearStatistics(TrackStatistics& s)
     s.total1 = 0;
     s.rate = 0.0f;
 }
-typedef void(__cdecl* QsAnalyzeFn)(TrackBuffers_e50650*, void*, void*, hkBool);
+typedef void(__cdecl* QsAnalyzeFn)(ExpandTrackSource_TrackBuffers*, void*, void*, hkBool);
 void __cdecl hkaTrackAnalysis_calcStatsQsTransform(const unsigned short* mask, unsigned int numTracks, TrackStatistics* out);
 void __cdecl hkaTrackAnalysis_calcStats(const unsigned short* staticMaskT, const unsigned short* staticMaskF, unsigned int numTracksT,
                           unsigned int numTracksF, TrackStatistics* out);
@@ -216,14 +216,14 @@ struct FloatLocalArray
 void __cdecl hkaTrackAnalysis_analyze(const PerTransformIn& input, const PerFloatIn& finput, unsigned short* staticMask,
                           float* staticDOFs, hkBool displayStatsReport);
 
-extern const __m128 DAT_010c7160;
-extern const __m128 DAT_010c7170;
-extern const __m128 DAT_010c71b0;
-extern const __m128 DAT_01017d10;
-extern const __m128 DAT_01267e30;
-extern unsigned char DAT_011be718[16];
-extern const float DAT_0104da48;
-extern const float DAT_0104e148;
+extern const __m128 kFloat_0;
+extern const __m128 g_rowMask_010c7170;
+extern const __m128 g_hkQuadZero_010c71b0;
+extern const __m128 absMask_01017d10;
+extern const __m128 g_vZero_01267e30;
+extern unsigned char kTrackMaskBitsTable[16];
+extern const float g_D2E9B0MaxDistance_0104da48;
+extern const float emptyMaximum_0104e148;
 
 class TrackScalar
 {
@@ -264,7 +264,7 @@ inline TrackScalar operator/(const TrackScalar& left, const TrackScalar& right)
 }
 inline TrackScalar operator-(const TrackScalar& value)
 {
-    return _mm_sub_ss(DAT_010c7160, value.raw());
+    return _mm_sub_ss(kFloat_0, value.raw());
 }
 
 class TrackComparison
@@ -347,7 +347,7 @@ class TrackVector
     }
     __forceinline void absolute(const TrackVector& other)
     {
-        lanes = _mm_and_ps(other.lanes, DAT_01017d10);
+        lanes = _mm_and_ps(other.lanes, absMask_01017d10);
     }
     __forceinline void multiply(const TrackScalar& factor, const TrackVector& other)
     {
@@ -432,7 +432,7 @@ class TrackVector
     }
     static inline const TrackVector& zeroValue()
     {
-        return reinterpret_cast<const TrackVector&>(DAT_01267e30);
+        return reinterpret_cast<const TrackVector&>(g_vZero_01267e30);
     }
 };
 
@@ -452,7 +452,7 @@ class TrackQuaternion
     }
     inline void identity()
     {
-        vector.raw() = DAT_010c71b0;
+        vector.raw() = g_hkQuadZero_010c71b0;
     }
     inline void normalize()
     {
@@ -631,8 +631,8 @@ static __forceinline void analyzeTransformTracks(const TrackInput& input, unsign
     extent.fill(0.0f);
     {
         TrackVector lower, upper;
-        lower.fill3(DAT_0104da48);
-        upper.fill3(DAT_0104e148);
+        lower.fill3(g_D2E9B0MaxDistance_0104da48);
+        upper.fill3(emptyMaximum_0104e148);
         for (unsigned int track = 0; track < input.tracks; ++track)
         {
             for (unsigned int frame = 0; frame < input.frames; ++frame)
@@ -669,8 +669,8 @@ static __forceinline void analyzeTransformTracks(const TrackInput& input, unsign
         hkBool negative = false;
         if (special)
         {
-            float maxW = DAT_0104e148;
-            float minW = DAT_0104da48;
+            float maxW = emptyMaximum_0104e148;
+            float minW = g_D2E9B0MaxDistance_0104da48;
             for (unsigned int frame = 0; frame < input.frames; ++frame)
             {
                 const float w = input.transforms[frame * input.tracks + track].orientation()(3);
@@ -704,12 +704,12 @@ static __forceinline void analyzeTransformTracks(const TrackInput& input, unsign
                     if (absoluteTolerance > 0.0f && absoluteMask != 7)
                     {
                         mask &= ~3;
-                        mask |= DAT_011be718[(~absoluteMask) & 7] << 5;
+                        mask |= kTrackMaskBitsTable[(~absoluteMask) & 7] << 5;
                     }
                     if (relativeTolerance > 0.0f && relativeMask != 7)
                     {
                         mask &= ~3;
-                        mask |= DAT_011be718[(~relativeMask) & 7] << 5;
+                        mask |= kTrackMaskBitsTable[(~relativeMask) & 7] << 5;
                     }
                 }
             }
@@ -738,7 +738,7 @@ static __forceinline void analyzeTransformTracks(const TrackInput& input, unsign
                         if (matched != 15)
                         {
                             mask &= ~12;
-                            mask |= DAT_011be718[(~matched) & 15] << 9;
+                            mask |= kTrackMaskBitsTable[(~matched) & 15] << 9;
                         }
                     }
                 }
@@ -769,7 +769,7 @@ static __forceinline void analyzeTransformTracks(const TrackInput& input, unsign
                     if (scaleTolerance > 0.0f && matched != 7)
                     {
                         mask &= ~48;
-                        mask |= DAT_011be718[(~matched) & 7] << 12;
+                        mask |= kTrackMaskBitsTable[(~matched) & 7] << 12;
                     }
                 }
             }
@@ -796,7 +796,7 @@ static __forceinline void analyzeTransformTracks(const TrackInput& input, unsign
             means[track].rotation.identity();
         }
         TrackVector unit;
-        unit = DAT_010c7170;
+        unit = g_rowMask_010c7170;
         if ((flags[track] & 48) == 16 && meanScale.equals3(unit, float(scaleTolerance * 0.5)))
         {
             flags[track] = (flags[track] & ~48) | 32;
@@ -854,11 +854,11 @@ static __forceinline void analyzeTransformTracks(const TrackInput& input, unsign
 }
 
 // @fnv 0x00e4f910
-// src: XBOX_PDB 0x00e4f910
+// src: XBOX_RETAIL_PDB 0x00e4f910
 // pdb: hkaTrackAnalysis::analyzeQsTransform | hkaTrackAnalysis.obj | retail, upstream name already matches, high
 // pdb params: input, staticMask, staticDOFs, displayStatsReport
 // pdb locals: positionAabbExtentsVector, avgData, maxPos, minPos, relativePositionTolerance, assertBuf, ostr, aComp, stats
-void __cdecl hkaTrackAnalysis_analyzeQsTransform(TrackBuffers_e50650* input, void* staticMask, void* staticDOFs, hkBool displayStatsReport)
+void __cdecl hkaTrackAnalysis_analyzeQsTransform(ExpandTrackSource_TrackBuffers* input, void* staticMask, void* staticDOFs, hkBool displayStatsReport)
 {
     analyzeTransformTracks(*reinterpret_cast<const TrackInput*>(input), static_cast<unsigned short*>(staticMask),
                            static_cast<float*>(staticDOFs), reinterpret_cast<const hkBool&>(displayStatsReport));

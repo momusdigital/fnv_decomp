@@ -39,6 +39,7 @@ void PackageTargetRecord::SetTargetKind(PACK_TARG_TYPE aeTargetType)
 
 // Returns the target reference if the target type is PACK_TARG_TYPE_PTT_REFERENCE, otherwise returns null.
 // @fnv 0x00680020
+// src: XBOX_DEBUG_PDB 0x00680020
 // pdb: PackageTarget::GetTargReference | PackageTarget.obj | debug, call graph (shared callers), high
 TESObjectREFR* PackageTargetRecord::GetReferenceTarget()
 {
@@ -50,6 +51,7 @@ TESObjectREFR* PackageTargetRecord::GetReferenceTarget()
 
 // If the package target type is PACK_TARG_TYPE_PTT_REFERENCE, stores the given reference as the target.
 // @fnv 0x00680110
+// src: XBOX_DEBUG_PDB 0x00680110
 // pdb: PackageTarget::SetTargReference | PackageTarget.obj | debug, call graph (shared callers), high
 // pdb params: apRef
 void PackageTargetRecord::SetTargetObjectReference(TESObjectREFR* apRef)
@@ -60,6 +62,7 @@ void PackageTargetRecord::SetTargetObjectReference(TESObjectREFR* apRef)
 
 // Returns pObject when the target type is PACK_TARG_TYPE_PTT_OBJECT, otherwise returns null.
 // @fnv 0x00680050
+// src: XBOX_DEBUG_PDB 0x00680050
 // pdb: PackageTarget::GetTargObject | PackageTarget.obj | debug, call graph, high
 TESForm* PackageTargetRecord::GetTargetForm()
 {
@@ -70,6 +73,7 @@ TESForm* PackageTargetRecord::GetTargetForm()
 }
 
 // @fnv 0x00680080
+// src: XBOX_DEBUG_PDB 0x00680080
 // pdb: PackageTarget::GetTargObjectType | PackageTarget.obj | debug, call graph, high
 int PackageTargetRecord::GetTargetObjectType()
 {
@@ -81,6 +85,7 @@ int PackageTargetRecord::GetTargetObjectType()
 
 // Copies location data from source into this object when copy is set or source's location type is valid, dispatching on the location type.
 // @fnv 0x0067f4d0
+// src: XBOX_DEBUG_PDB 0x0067f4d0
 // pdb: PackageLocation::Copy | PackageLocation.obj | debug, call graph, medium
 // pdb params: apCopy, abNoneOK
 void LocationDescriptor::Copy(LocationDescriptor* source, bool copy)
@@ -101,7 +106,7 @@ void LocationDescriptor::Copy(LocationDescriptor* source, bool copy)
                 break;
             case 4:
                 SetRadius(source->PackageLocation_GetRadius());
-                SetValue((TESForm*)source->FUN_0067f430());
+                SetValue((TESForm*)source->GetLocationObject_0067f430());
                 break;
             case 5:
                 SetRadius(source->PackageLocation_GetRadius());
@@ -128,6 +133,7 @@ char* Script::GetData()
 
 // Resolves the stored form ID against the owner's file and looks up the package target reference or object, warning if it is missing.
 // @fnv 0x006803b0
+// src: XBOX_RETAIL_PDB 0x006803b0
 // pdb: PackageTarget::InitItem | PackageTarget.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: tempint
@@ -176,6 +182,7 @@ void PackageTargetRecord::InitItem(TESForm* apOwner)
 
 // Initializes an object-type target with zeroed target data, value and radius.
 // @fnv 0x0067ff70
+// src: GUESS 0x0067ff70 (confidence: high)
 PackageTargetRecord::PackageTargetRecord()
 {
     eTargType = 2;
@@ -214,6 +221,7 @@ PackageTargetRecord* __fastcall CopyPackageTargetRecord(PackageTargetRecord* tar
 
 // If the package target type is PTT_OBJECT, stores apObj in pObject.
 // @fnv 0x00680140
+// src: XBOX_DEBUG_PDB 0x00680140
 // pdb: PackageTarget::SetTargObject | PackageTarget.obj | debug, call graph, high
 // pdb params: apObj
 void PackageTargetRecord::SetTargObject(TESForm* apObj)
@@ -224,6 +232,7 @@ void PackageTargetRecord::SetTargObject(TESForm* apObj)
 
 // Returns true if apCompare is null or any of the compared values differ; returns false when all compared values match.
 // @fnv 0x00680220
+// src: XBOX_DEBUG_PDB 0x00680220
 // pdb: PackageTarget::Compare | PackageTarget.obj | debug, call graph (shared callers), high
 // pdb params: apCompare
 bool PackageTargetRecord::Compare(PackageTargetRecord* apCompare)
@@ -261,7 +270,7 @@ extern "C" bool __cdecl TESForm_QEndianSwapOnSave();
 extern "C" void __cdecl AppendChunk(int id, FormValueEntry* data, unsigned int size);
 
 // @fnv 0x006802f0
-// src: XBOX_PDB 0x006802f0
+// src: XBOX_RETAIL_PDB 0x006802f0
 // pdb: PackageTarget::Save | PackageTarget.obj | retail, upstream name already matches, high
 // pdb params: aeChunk
 // pdb locals: ptfile
@@ -315,6 +324,7 @@ unsigned short PackageTargetRecord::GetSaveSize()
 
 // Writes the target type, value and radius, then the type-specific target.
 // @fnv 0x00680720
+// src: XBOX_RETAIL_PDB 0x00680720
 // pdb: PackageTarget::SaveGame | PackageTarget.obj | retail, call graph (shared callers), high
 // pdb locals: iformID
 void PackageTargetRecord::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
@@ -336,6 +346,7 @@ void PackageTargetRecord::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 
 // @fnv 0x006807b0
+// src: XBOX_RETAIL_PDB 0x006807b0
 // pdb: PackageTarget::LoadGame | PackageTarget.obj | retail, call graph (shared callers), high
 // pdb locals: iformID
 void PackageTargetRecord::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -348,7 +359,7 @@ void PackageTargetRecord::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         break;
     case 0:
     case 1:
-        apLoadGameBuffer->FUN_008648e0(&pTargetForm);
+        apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&pTargetForm);
         break;
     case 2:
         apLoadGameBuffer->LoadData(&pTargetForm, 4);
@@ -357,6 +368,7 @@ void PackageTargetRecord::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 
 // @fnv 0x00680830
+// src: XBOX_RETAIL_PDB 0x00680830
 // pdb: PackageTarget::InitLoadGame | PackageTarget.obj | retail, object-file run extension, high
 // pdb locals: iformID
 void PackageTargetRecord::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -404,7 +416,7 @@ void __fastcall SavePackageTargetRecordOLD(PackageTargetRecord* target)
 
 TESForm* TESForm_GetFormByNumericID(unsigned int formID);
 
-// For reference or object target types, replaces pTargetForm with the TESForm resolved from its formID via FUN_004839c0.
+// For reference or object target types, replaces pTargetForm with the TESForm resolved from its formID via GetFormByNumericID.
 // @fnv 0x006806e0
 // pdb: PackageTarget::InitLoadGame | PackageTarget.obj | retail, object-file run extension, low
 // pdb locals: iformID
@@ -422,29 +434,29 @@ void __fastcall ResolvePackageTargetForm(PackageTargetRecord* target)
 struct SaveLoadStub
 {
     void TESSaveLoadGame_LoadGameDataOLD(void* apData, int aiSize);
-    void FUN_00857aa0(void* data, int size);
+    void LoadNumericID_Class(void* data, int size);
 };
-extern SaveLoadStub* g_saveLoad_011de45c;
+extern SaveLoadStub* g_saveLoad_g_TESSaveLoadGame;
 // @fnv 0x00680640
 // pdb: PackageTarget::LoadGame | PackageTarget.obj | debug, object-file run extension, low
 // pdb locals: iformID
 void __fastcall LoadPackageTargetRecordOLD(PackageTargetRecord* target)
 {
-    g_saveLoad_011de45c->TESSaveLoadGame_LoadGameDataOLD(target, 1);
-    g_saveLoad_011de45c->TESSaveLoadGame_LoadGameDataOLD(&target->iValue, 4);
-    g_saveLoad_011de45c->TESSaveLoadGame_LoadGameDataOLD(&target->fAcquireRadius, 4);
+    g_saveLoad_g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(target, 1);
+    g_saveLoad_g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&target->iValue, 4);
+    g_saveLoad_g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&target->fAcquireRadius, 4);
     switch (target->eTargType)
     {
         break;
     case 0:
     case 1: {
         int value;
-        g_saveLoad_011de45c->FUN_00857aa0(&value, 4);
+        g_saveLoad_g_TESSaveLoadGame->LoadNumericID_Class(&value, 4);
         target->eObjType = (PACKAGE_OBJECT_TYPE)value;
     }
     break;
     case 2:
-        g_saveLoad_011de45c->TESSaveLoadGame_LoadGameDataOLD(&target->eObjType, 4);
+        g_saveLoad_g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&target->eObjType, 4);
         break;
     }
 }

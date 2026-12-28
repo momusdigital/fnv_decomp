@@ -4,7 +4,7 @@
 // Baseline from an unnamed contributor, 2026-10-28, packet score 58 (unverified).
 // The inherited volatile-global caller is replaced by an ordinary argument-forwarding caller.
 // No unverified non-aliasing qualifier is imposed on the result pointer.
-// Exe 0x00e625c0 FUN_00e625c0: retain this LocalM128 view; the CRT type changes the matched code.
+// Exe 0x00e625c0 UpdatePlaneFromSupportAxis: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -34,7 +34,7 @@ extern "C"
 }
 
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
-extern const LocalM128 DAT_010c44d0;
+extern const LocalM128 negateMask_010c44d0;
 struct Matrix;
 struct Scalar
 {
@@ -69,7 +69,7 @@ struct CvxDistVector4
     }
     void negative(const CvxDistVector4& n)
     {
-        v = _mm_xor_ps(n.v, DAT_010c44d0);
+        v = _mm_xor_ps(n.v, negateMask_010c44d0);
     }
     void inv(const Matrix& m, const CvxDistVector4& n);
     void point(const Matrix& m, const CvxDistVector4& b);
@@ -138,8 +138,8 @@ struct Result
     CvxDistVector4 pointA, pointB, localB, plane;
 };
 // @fnv 0x00e625c0
-// src: GUESS 0x00e625c0 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00e625c0(const Matrix* matrix, Shape* shape, Shape* other, const CvxDistVector4* normal,
+// src: GUESS 0x00e625c0 (confidence: medium)
+static __declspec(noinline) void UpdatePlaneFromSupportAxis(const Matrix* matrix, Shape* shape, Shape* other, const CvxDistVector4* normal,
                                               Result* result)
 {
     Result* output = result;
@@ -166,5 +166,5 @@ static __declspec(noinline) void Object_UpdateFields_00e625c0(const Matrix* matr
 // assign its internal register ABI. It forwards genuine function arguments.
 void ProjectShapes(const Matrix* matrix, Shape* shape, Shape* other, const CvxDistVector4* normal, Result* result)
 {
-    Object_UpdateFields_00e625c0(matrix, shape, other, normal, result);
+    UpdatePlaneFromSupportAxis(matrix, shape, other, normal, result);
 }

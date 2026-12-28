@@ -28,16 +28,16 @@ struct BoxBounds
 {
     BoxCorner m_ucLowNibble;
     BoxCorner m_ucHighNibble;
-    BoxBounds ComputeValue_00b3caa0(const Vec3Pt* p) const;
+    BoxBounds ExpandedByPoint(const Vec3Pt* p) const;
 };
 
 // @fnv 0x00b3caa0
-// src: GUESS 0x00b3caa0 (confidence: low)
+// src: GUESS 0x00b3caa0 (confidence: high)
 // pdb: CRegion::operator^ | Region.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to CRegion::operator+
 // pdb params: cVec
 // pdb locals: cTemp
-BoxBounds BoxBounds::ComputeValue_00b3caa0(const Vec3Pt* p) const
+BoxBounds BoxBounds::ExpandedByPoint(const Vec3Pt* p) const
 {
 
     BoxBounds tmp = *this;

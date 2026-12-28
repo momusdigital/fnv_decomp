@@ -35,7 +35,7 @@ inline hkSimdReal hkVector4::dot3(const hkVector4& x) const
 
 // src/havok/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/motion/default/hkadefaultanimatedreferenceframe.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00e41080_Obj
+struct GetUnk30_Class
 {
     int unk00;
     int unk04;
@@ -64,9 +64,9 @@ struct E41090Bool
         return *this;
     }
 };
-struct FUN_00e41090
+struct ConstructAnimatedReferenceFrame_Class
 {
-    FUN_00e41090();
+    ConstructAnimatedReferenceFrame_Class();
 
     int unk00;
     int unk04;
@@ -131,18 +131,18 @@ struct Config
     hkVector4 m_vEnd;
 };
 
-extern hkError* DAT_01268360;
-extern int DAT_01268700;
-extern int DAT_010e57a4;
-extern const char DAT_010ebe28[], DAT_010ebdec[], DAT_010ebdcc[], DAT_01012630[], DAT_010ebde0[], DAT_010ebd70[];
+extern hkError* s_instance_01268360;
+extern int g_kIdentityQsTransform;
+extern int getVtablehkaDefaultAnimatedReferenceFrame;
+extern const char str_ExtractingTurningMotionOnAnAnimation[], str_MotionDefault[], str_SomeMisalignment[], kSharedShortString[], str_Found[], str_ForBestResultsTryMovingTheAnimation[];
 extern "C" void __cdecl hkaDefaultAnimatedReferenceFrame_project(const Config* options, const void* transform, void* previousProjection, const void* projectionOut) throw();
-extern "C" void __cdecl hkQsTransform_UpdateState_00e41bf0(void* outTransform, float time, const hkQsTransform* transforms, int numTransforms,
+extern "C" void __cdecl SampleTransformKeys(void* outTransform, float time, const hkQsTransform* transforms, int numTransforms,
                                      float duration) throw();
 
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 extern "C" void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, void* array, int numElem, int sizeElem) throw();
 
-class FUN_00e41830
+class hkaDefaultAnimatedReferenceFrame
 {
   public:
     int* m_ppVirtualMethodTable;
@@ -154,7 +154,7 @@ class FUN_00e41830
     hkVector4 m_vEnd;
     float m_fAnimationDuration;
     hkArray<hkVector4> m_kAnimationVectorSamples;
-    FUN_00e41830(const Config& options) throw();
+    hkaDefaultAnimatedReferenceFrame(const Config& options) throw();
 };
 static __forceinline float dot3(__m128 a, __m128 b)
 {
@@ -225,10 +225,11 @@ extern "C" __declspec(noinline) void __cdecl hkaDefaultAnimatedReferenceFrame_pr
 }
 
 // @fnv 0x00e41830
+// src: XBOX_RETAIL_PDB 0x00e41830
 // pdb: hkaDefaultAnimatedReferenceFrame::hkaDefaultAnimatedReferenceFrame | hkaDefaultAnimatedReferenceFrame.obj | retail, object-file run extension, high
 // pdb params: options
 // pdb locals: initialProjection, previousProjection, assertBuf, ostr, diff, rootPose, newProjection
-FUN_00e41830::FUN_00e41830(const Config& options) throw() : m_ppVirtualMethodTable(&DAT_010e57a4), m_sReferenceCount(1)
+hkaDefaultAnimatedReferenceFrame::hkaDefaultAnimatedReferenceFrame(const Config& options) throw() : m_ppVirtualMethodTable(&getVtablehkaDefaultAnimatedReferenceFrame), m_sReferenceCount(1)
 {
     int numSamples =
         options.m_iValueAfterAnimationDuration == -1 ? options.m_numQsTransforms : options.m_iValueAfterAnimationDuration;
@@ -246,7 +247,7 @@ FUN_00e41830::FUN_00e41830(const Config& options) throw() : m_ppVirtualMethodTab
     {
         hkVector4 outV0;
         tempV0.v = _mm_setzero_ps();
-        hkaDefaultAnimatedReferenceFrame_project(&options, &DAT_01268700, &tempV0, &outV0);
+        hkaDefaultAnimatedReferenceFrame_project(&options, &g_kIdentityQsTransform, &tempV0, &outV0);
         tempV0.v = outV0.v;
     }
     if (options.m_bFlag13)
@@ -260,24 +261,24 @@ FUN_00e41830::FUN_00e41830(const Config& options) throw() : m_ppVirtualMethodTab
             {
                 char buf[512];
                 hkOstream os((void*)buf, 512);
-                os.operator<<(DAT_010ebe28);
-                DAT_01268360->message(1, 0xabba9245, (const char*)buf, DAT_010ebdec, 88);
+                os.operator<<(str_ExtractingTurningMotionOnAnAnimation);
+                s_instance_01268360->message(1, 0xabba9245, (const char*)buf, str_MotionDefault, 88);
             }
             {
                 char buf[512];
                 hkOstream os((void*)buf, 512);
-                os.operator<<(DAT_010ebdcc)
+                os.operator<<(str_SomeMisalignment)
                     .WriteFloat(dotForward)
-                    .operator<<(DAT_01012630)
+                    .operator<<(kSharedShortString)
                     .WriteFloat(dotSide)
-                    .operator<<(DAT_010ebde0);
-                DAT_01268360->message(1, 0xabba9245, (const char*)buf, DAT_010ebdec, 89);
+                    .operator<<(str_Found);
+                s_instance_01268360->message(1, 0xabba9245, (const char*)buf, str_MotionDefault, 89);
             }
             {
                 char buf[512];
                 hkOstream os((void*)buf, 512);
-                os.operator<<(DAT_010ebd70);
-                DAT_01268360->message(1, 0xabba9245, (const char*)buf, DAT_010ebdec, 90);
+                os.operator<<(str_ForBestResultsTryMovingTheAnimation);
+                s_instance_01268360->message(1, 0xabba9245, (const char*)buf, str_MotionDefault, 90);
             }
         }
     }
@@ -298,7 +299,7 @@ FUN_00e41830::FUN_00e41830(const Config& options) throw() : m_ppVirtualMethodTab
         __m128 unitScale = _mm_set1_ps(1.0f);
         float time = (float)i * dt;
         hkQsTransform curTransform;
-        hkQsTransform_UpdateState_00e41bf0(&curTransform, time, options.m_kTransforms, options.m_numQsTransforms, options.m_fAnimationDuration);
+        SampleTransformKeys(&curTransform, time, options.m_kTransforms, options.m_numQsTransforms, options.m_fAnimationDuration);
         hkQsTransform qh;
         qh.m_rotation.setMulInverse(&curTransform.m_rotation, &startTransform.m_rotation);
         qh.m_vTranslation.v = _mm_sub_ps(curTransform.m_vTranslation.v, startTransform.m_vTranslation.v);

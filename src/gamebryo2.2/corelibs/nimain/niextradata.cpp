@@ -39,7 +39,7 @@ inline NiBinaryStream* NiStream::GetBinaryStream()
 
 void* _NiMalloc(unsigned int);
 template <class T> void ReadBinaryValue(NiStream&, T*, unsigned int);
-extern const char g_011c7820_arg1[];
+extern const char BSCustomSplatterExtraData_ms_RTTI_base[];
 
 inline bool IsExactKindOf(const void* type, NiObject* object)
 {
@@ -59,6 +59,7 @@ void NiAccumulator::ClearCamera()
     m_pkCamera = 0;
 }
 // @fnv 0x00a7b3b0
+// src: XBOX_RETAIL_PDB 0x00a7b3b0
 // pdb: NiExtraData::LinkObject | NiExtraData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiExtraData::LinkObject(NiStream& kStream)
@@ -68,6 +69,7 @@ void NiExtraData::LinkObject(NiStream& kStream)
 }
 // Constructs a NiExtraData: sets the vtable, then assigns name from src with interlocked refcount updates on the string handle.
 // @fnv 0x00a7b440
+// src: XBOX_RETAIL_PDB 0x00a7b440
 // pdb: NiExtraData::NiExtraData | NiExtraData.obj | retail, object-file gap fill, medium
 // pdb note: debug build links it to BSBound::BSBound
 NiExtraData::NiExtraData(const NiFixedString& aName)
@@ -86,6 +88,7 @@ NiExtraData::NiExtraData(const NiFixedString& aName)
 }
 // Loads NiExtraData from a stream: reads a count and byte buffer for old versions, otherwise reads the name, registering a NiBinaryExtraData object.
 // @fnv 0x00a7b4a0
+// src: XBOX_RETAIL_PDB 0x00a7b4a0
 // pdb: NiExtraData::LoadBinary | NiExtraData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: uiSize, pcChunk, pkBinaryExtraData
@@ -97,7 +100,7 @@ void NiExtraData::LoadBinary(NiStream& kStream)
         kStream.ResetStreamState();
         unsigned int count;
         ReadCount(kStream, count);
-        if (count > 0 && IsExactKindOf(g_011c7820_arg1, this))
+        if (count > 0 && IsExactKindOf(BSCustomSplatterExtraData_ms_RTTI_base, this))
         {
             unsigned char* buffer = (unsigned char*)_NiMalloc(count);
             ReadBinaryValue(kStream, buffer, count);
@@ -114,6 +117,7 @@ void NiExtraData::LoadBinary(NiStream& kStream)
 
 // The shared header does not declare this override; preserve its thiscall ABI.
 // @fnv 0x00a7b290
+// src: XBOX_RETAIL_PDB 0x00a7b290
 // pdb: NiExtraData::RegisterStreamables | NiExtraData.obj | retail, vtable slot, high
 // pdb params: kStream
 bool __fastcall RegisterExtraDataStreamables(NiExtraData* self, void*, NiStream& kStream)
@@ -153,7 +157,7 @@ inline void* __cdecl operator new(unsigned int, void* p)
 }
 // Allocates a 12-byte NiExtraData, constructs it, sets its vtable and copies a stored int into offset 8, returning the object or null.
 // @fnv 0x00a7b380
-// src: EXE 0x00a7b380
+// src: XBOX_RETAIL_PDB 0x00a7b380
 // pdb: NiExtraData::CreateObject | NiExtraData.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiExtraData* NiExtraData_CreateObject()
@@ -170,6 +174,7 @@ NiExtraData* NiExtraData_CreateObject()
 }
 
 // @fnv 0x00a7b2c0
+// src: XBOX_RETAIL_PDB 0x00a7b2c0
 // pdb: NiExtraData::SaveBinary | NiExtraData.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiExtraData::SaveBinary(NiStream& kStream)
@@ -181,9 +186,9 @@ void NiExtraData::SaveBinary(NiStream& kStream)
 
 // Restores the NiExtraData vtable, releases the reference-counted object at offset 8 if not the empty sentinel, then calls the NiRefObject destructor.
 // @fnv 0x00a7b300
-// src: GUESS 0x00a7b300 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00a7b300
 // pdb: NiExtraData::~NiExtraData | NiExtraData.obj | debug, call graph, medium
-void NiExtraData::DestroyFields_00a7b300()
+void NiExtraData::NiExtraData_Destruct_00a7b300()
 {
     *reinterpret_cast<void* volatile*>(this) = kVtbl_NiExtraData;
 
@@ -196,6 +201,7 @@ void NiExtraData::DestroyFields_00a7b300()
 }
 
 // @fnv 0x00a7b2e0
+// src: XBOX_RETAIL_PDB 0x00a7b2e0
 // pdb: NiExtraData::NiExtraData | NiExtraData.obj | retail, call graph, medium
 __fastcall NiExtraData::NiExtraData()
 {
@@ -203,6 +209,7 @@ __fastcall NiExtraData::NiExtraData()
 
 // The shared header does not declare this comparison override.
 // @fnv 0x00a7b3d0
+// src: XBOX_RETAIL_PDB 0x00a7b3d0
 // pdb: NiExtraData::IsEqual | NiExtraData.obj | retail, vtable slot, high
 // pdb params: pObject
 // pdb locals: pkExtra
@@ -215,7 +222,7 @@ unsigned char __fastcall IsExtraDataEqual(NiExtraData* self, void*, NiExtraData*
 }
 
 extern "C" void _ReadWriteBarrier(void);
-void __cdecl FUN_00aa1460(void* ptr, unsigned int size);
+void __cdecl _delete_00aa1460(void* ptr, unsigned int size);
 
 // The compiler-generated deleting destructor is represented explicitly here.
 // @fnv 0x00a7b400
@@ -228,10 +235,10 @@ NiExtraData* __fastcall DestroyExtraData(NiExtraData* self, void*, unsigned char
     {
         InterlockedDecrement((long*)((char*)self->m_kName.m_kHandle - 8));
     }
-    self->NiObject::FUN_00a5d3d0();
+    self->NiObject::NiRefObject_Class_00a5d3d0();
     if (acFlags & 1)
     {
-        FUN_00aa1460(self, sizeof(NiExtraData));
+        _delete_00aa1460(self, sizeof(NiExtraData));
     }
     return self;
 }
@@ -243,16 +250,17 @@ inline void AppendExtraDataString(StrArr* strings, char* value)
         strings->SetSize(index + strings->m_usGrowBy);
     strings->SetAt(index, value);
 }
-extern const char* const g_01270908_arg1;
-extern const char DAT_01097790[];
+extern const char* const NiSCMExtraData_ms_RTTI_base;
+extern const char str_MPcName[];
 extern "C" char* NiViewerStrings_NiGetViewerString_Title(const char*);
 char* NiGetViewerString_00a7d5e0(const char*, const char*);
 // The shared header does not declare the StrArr viewer-string overload.
 // @fnv 0x00a7b580
+// src: XBOX_RETAIL_PDB 0x00a7b580
 // pdb: NiExtraData::GetViewerStrings | NiExtraData.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall GetExtraDataViewerStrings(NiExtraData* self, void*, StrArr* strings)
 {
-    AppendExtraDataString(strings, NiViewerStrings_NiGetViewerString_Title(g_01270908_arg1));
-    AppendExtraDataString(strings, NiGetViewerString_00a7d5e0(DAT_01097790, static_cast<const char*>(self->m_kName)));
+    AppendExtraDataString(strings, NiViewerStrings_NiGetViewerString_Title(NiSCMExtraData_ms_RTTI_base));
+    AppendExtraDataString(strings, NiGetViewerString_00a7d5e0(str_MPcName, static_cast<const char*>(self->m_kName)));
 }

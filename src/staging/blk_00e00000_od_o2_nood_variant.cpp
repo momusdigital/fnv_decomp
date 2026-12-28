@@ -29,8 +29,8 @@ struct __declspec(align(16)) FinishedObject
     FinishedObject(FinishingFlag);
 };
 // @fnv 0x00e005f0
-// src: GUESS 0x00e005f0 (confidence: low)
-void* __cdecl Runtime_EvaluateValue_00e005f0()
+// src: HAVOK_SRC 0x00e005f0
+void* __cdecl getVtablehkpTriSampledHeightFieldCollection()
 {
     FinishingFlag finish(0);
     FinishedObject object(finish);
@@ -39,8 +39,8 @@ void* __cdecl Runtime_EvaluateValue_00e005f0()
 
 // Havok type-registration helper: construct the class in finish-loading mode (flag 0) on the stack,
 // then return its static registration data.
-extern char DAT_010e8ab0[];
-struct __declspec(align(16)) S_00e00cd0_Obj
+extern char hkpFastMeshShape_vtable_010e8ab0[];
+struct __declspec(align(16)) getVtablehkpFastMeshShape_Class
 {
     void* m_vtbl;
     unsigned int m_04;
@@ -66,19 +66,19 @@ struct __declspec(align(16)) S_00e00cd0_Obj
     unsigned int m_54;
     unsigned int m_58;
     unsigned int m_5c;
-    S_00e00cd0_Obj(FinishingFlag flag);
+    getVtablehkpFastMeshShape_Class(FinishingFlag flag);
 };
 
 // @fnv 0x00e00cd0
-// src: HAVOK_LIB 0x00e00cd0
+// src: HAVOK_SRC 0x00e00cd0
 // pdb: getVtablehkpFastMeshShape | hkpFastMeshShapeClass.obj | retail, upstream name already matches, high
 // pdb locals: u
 const char* __cdecl getVtablehkpFastMeshShape()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S_00e00cd0_Obj obj(flag);
-    return DAT_010e8ab0;
+    getVtablehkpFastMeshShape_Class obj(flag);
+    return hkpFastMeshShape_vtable_010e8ab0;
 }
 
 // Havok vtable getter: finish-construct a throwaway instance in an aligned scratch buffer (the
@@ -112,10 +112,10 @@ struct __declspec(align(16)) hkObjectE01710
 };
 
 // @fnv 0x00e01710
-// src: GUESS 0x00e01710 (confidence: low)
+// src: HAVOK_SRC 0x00e01710
 // pdb: getVtablehkxTextureInplace | hkxTextureInplaceClass.obj | retail, object-file run extension, low
 // pdb locals: u
-void* hkObjectE01710_AllocateStorage_00e01710()
+void* getVtablehkxTextureInplace()
 {
     union
     {
@@ -127,7 +127,7 @@ void* hkObjectE01710_AllocateStorage_00e01710()
     return *(void**)u.auiStorage;
 }
 
-namespace fnv_00e01eb0 {
+namespace fnv_getVtablehkxMeshUserChannelInfo {
 
 struct FinishMember
 {
@@ -152,24 +152,24 @@ struct __declspec(align(16)) FinishObject
 };
 
 // @fnv 0x00e01eb0
-// src: GUESS 0x00e01eb0 (confidence: low)
+// src: HAVOK_SRC 0x00e01eb0
 // pdb: getVtablehkxMeshUserChannelInfo | hkxMeshClass.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkxMesh::UserChannelInfo::~UserChannelInfo
 // pdb locals: u
-void* __cdecl Runtime_UpdateState_00e01eb0()
+void* __cdecl getVtablehkxMeshUserChannelInfo()
 {
     FinishingFlag f;
     f.m_bFinishing = 0;
     FinishObject o(f);
     return *(void**)&o;
 }
-}  // namespace fnv_00e01eb0
+}  // namespace fnv_getVtablehkxMeshUserChannelInfo
 
 // RTTI identifies hkpNullCollisionFilter. The finish constructor installs its
 // primary and four interface type headers; its filter kind is at offset0x20.
-struct __declspec(align(16)) FUN_00e00a80
+struct __declspec(align(16)) ConstructEnabledObjectOnLoad_Class
 {
-    virtual ~FUN_00e00a80();
+    virtual ~ConstructEnabledObjectOnLoad_Class();
     unsigned short memorySizeAndFlags;
     short referenceCount;
     void* collidableFilterInterface;
@@ -178,7 +178,7 @@ struct __declspec(align(16)) FUN_00e00a80
     void* rayCollidableFilterInterface;
     unsigned unk18, unk1c;
     unsigned filterType;
-    FUN_00e00a80(FinishingFlag);
+    ConstructEnabledObjectOnLoad_Class(FinishingFlag);
 };
 // Complete, naturally padded object representation backs the placement lifetime.
 struct __declspec(align(16)) FilterStorage402
@@ -194,18 +194,18 @@ struct __declspec(align(16)) FilterStorage402
     unsigned filterType;
 };
 // @fnv 0x00e00a60
-// src: GUESS 0x00e00a60 (confidence: low)
-unsigned Object_ProcessAndReturnValue_00e00a60()
+// src: HAVOK_SRC 0x00e00a60
+unsigned getVtablehkpNullCollisionFilter()
 {
     FilterStorage402 storage;
-    new (&storage) FUN_00e00a80(FinishingFlag(0));
+    new (&storage) ConstructEnabledObjectOnLoad_Class(FinishingFlag(0));
     return *reinterpret_cast<unsigned*>(&storage);
 }
 
-class __declspec(align(16)) S00e000e0_Object
+class __declspec(align(16)) getVtablehkpGenericConstraintData_Class
 {
   public:
-    S00e000e0_Object(FinishingFlag f);  // FUN_00d50c00
+    getVtablehkpGenericConstraintData_Class(FinishingFlag f);  // hkpGenericConstraintData
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -234,29 +234,29 @@ class __declspec(align(16)) S00e000e0_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00e000e0
-// src: GUESS 0x00e000e0 (confidence: medium)
-const void* __cdecl Object_GetConstructedVirtualTable_00e000e0()
+// src: HAVOK_SRC 0x00e000e0
+const void* __cdecl getVtablehkpGenericConstraintData()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00e000e0_Object kObject(flag);
+    getVtablehkpGenericConstraintData_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 
-struct FUN_00e00290_sub
+struct getVtablehkpConstraintChainInstance_sub
 {
     void ReturnSelf(FinishingFlag kHandle);
     int m_00;
 };
-extern int DAT_010cc040;
-extern int DAT_010d79e8;
-struct SmallArray_e00290
+extern int hkpConstraintInstance_vtable;
+extern int hkpConstraintChainInstance_vtable;
+struct getVtablehkpConstraintChainInstance_SmallArray
 {
     void* m_pData;
     unsigned short m_usSize;
     unsigned short m_usCapacityAndFlags;
 };
-struct __declspec(align(16)) FUN_00e00290_obj
+struct __declspec(align(16)) getVtablehkpConstraintChainInstance_Class
 {
     int* m_pVtbl;
     int unk04;
@@ -266,8 +266,8 @@ struct __declspec(align(16)) FUN_00e00290_obj
     int unk14;
     int unk18;
     int unk1C;
-    SmallArray_e00290 m_kArray;
-    FUN_00e00290_sub m_kSub;
+    getVtablehkpConstraintChainInstance_SmallArray m_kArray;
+    getVtablehkpConstraintChainInstance_sub m_kSub;
     int unk2C;
     int unk30;
     int unk34;
@@ -279,25 +279,25 @@ struct __declspec(align(16)) FUN_00e00290_obj
     int unk4C;
 };
 // @fnv 0x00e00290
-// src: HAVOK_LIB 0x00e00290
+// src: HAVOK_SRC 0x00e00290
 // pdb: getVtablehkpConstraintChainInstance | hkpConstraintChainInstanceClass.obj | retail, upstream name already matches, high
 // pdb locals: u
 int* __cdecl getVtablehkpConstraintChainInstance()
 {
     FinishingFlag kHandle(0);
-    FUN_00e00290_obj kObj;
-    kObj.m_pVtbl = &DAT_010cc040;
+    getVtablehkpConstraintChainInstance_Class kObj;
+    kObj.m_pVtbl = &hkpConstraintInstance_vtable;
     kObj.m_kArray.m_pData = 0;
     kObj.m_kArray.m_usSize = 0;
     kObj.m_kArray.m_usCapacityAndFlags = 0x8000;
     kObj.m_kSub.ReturnSelf(kHandle);
-    return &DAT_010d79e8;
+    return &hkpConstraintChainInstance_vtable;
 }
 
-class __declspec(align(16)) S00e003b0_Object
+class __declspec(align(16)) getVtablehkpCachingShapePhantom_Class
 {
   public:
-    S00e003b0_Object(FinishingFlag flag);  // FUN_00e003d0
+    getVtablehkpCachingShapePhantom_Class(FinishingFlag flag);  // hkpCachingShapePhantom
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -393,19 +393,19 @@ class __declspec(align(16)) S00e003b0_Object
 };
 
 // @fnv 0x00e003b0
-// src: GUESS 0x00e003b0 (confidence: medium)
-const void* __cdecl Runtime_GetVtableFromTemporary_00e003b0()
+// src: HAVOK_SRC 0x00e003b0
+const void* __cdecl getVtablehkpCachingShapePhantom()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00e003b0_Object kObject(flag);
+    getVtablehkpCachingShapePhantom_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 
-class __declspec(align(16)) S00e004d0_Object
+class __declspec(align(16)) getVtablehkpAabbPhantom_Class
 {
   public:
-    S00e004d0_Object(FinishingFlag flag);  // FUN_00e004f0
+    getVtablehkpAabbPhantom_Class(FinishingFlag flag);  // hkpAabbPhantom
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -465,19 +465,19 @@ class __declspec(align(16)) S00e004d0_Object
 };
 
 // @fnv 0x00e004d0
-// src: GUESS 0x00e004d0 (confidence: medium)
-const void* __cdecl Runtime_GetVtableFromTemporary_00e004d0()
+// src: HAVOK_SRC 0x00e004d0
+const void* __cdecl getVtablehkpAabbPhantom()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00e004d0_Object kObject(flag);
+    getVtablehkpAabbPhantom_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 
-class __declspec(align(16)) S00e006b0_Object
+class __declspec(align(16)) getVtablehkpTriSampledHeightFieldBvTreeShape_Class
 {
   public:
-    S00e006b0_Object(FinishingFlag flag);  // FUN_00e006d0
+    getVtablehkpTriSampledHeightFieldBvTreeShape_Class(FinishingFlag flag);  // hkpTriSampledHeightFieldBvTreeShape
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -494,19 +494,19 @@ class __declspec(align(16)) S00e006b0_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00e006b0
-// src: GUESS 0x00e006b0 (confidence: medium)
-const void* __cdecl Runtime_GetVtableFromTemporary_00e006b0()
+// src: HAVOK_SRC 0x00e006b0
+const void* __cdecl getVtablehkpTriSampledHeightFieldBvTreeShape()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00e006b0_Object kObject(flag);
+    getVtablehkpTriSampledHeightFieldBvTreeShape_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 
-class __declspec(align(16)) S00e00b80_Object
+class __declspec(align(16)) getVtablehkpGroupFilter_Class
 {
   public:
-    S00e00b80_Object(FinishingFlag flag);  // FUN_00e00ba0
+    getVtablehkpGroupFilter_Class(FinishingFlag flag);  // hkpGroupFilter
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -574,21 +574,21 @@ class __declspec(align(16)) S00e00b80_Object
 };
 
 // @fnv 0x00e00b80
-// src: HAVOK_LIB 0x00e00b80
+// src: HAVOK_SRC 0x00e00b80
 // pdb: getVtablehkpGroupFilter | hkpGroupFilterClass.obj | retail, upstream name already matches, high
 // pdb locals: u
 const void* __cdecl getVtablehkpGroupFilter()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00e00b80_Object kObject(flag);
+    getVtablehkpGroupFilter_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 
-class __declspec(align(16)) S00e00f90_Object
+class __declspec(align(16)) getVtablehkpConvexPieceMeshShape_Class
 {
   public:
-    S00e00f90_Object(FinishingFlag flag);  // FUN_00e00fb0
+    getVtablehkpConvexPieceMeshShape_Class(FinishingFlag flag);  // ConstructConvexPieceMeshShapeOnLoad_Class
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -605,21 +605,21 @@ class __declspec(align(16)) S00e00f90_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00e00f90
-// src: GUESS 0x00e00f90 (confidence: medium)
+// src: HAVOK_SRC 0x00e00f90
 // pdb: getVtablehkpConvexPieceMeshShape | hkpConvexPieceMeshShapeClass.obj | debug, object-file run extension, low
 // pdb locals: u
-const void* __cdecl Runtime_GetVtableFromTemporary_00e00f90()
+const void* __cdecl getVtablehkpConvexPieceMeshShape()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00e00f90_Object kObject(flag);
+    getVtablehkpConvexPieceMeshShape_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 
-class __declspec(align(16)) S00e01230_Object
+class __declspec(align(16)) getVtablehkpCollisionFilterList_Class
 {
   public:
-    S00e01230_Object(FinishingFlag flag);  // FUN_00e01250
+    getVtablehkpCollisionFilterList_Class(FinishingFlag flag);  // hkpCollisionFilterList
     virtual void vf00();
     int unk04;
     int unk08;
@@ -639,12 +639,12 @@ class __declspec(align(16)) S00e01230_Object
 };
 
 // @fnv 0x00e01230
-// src: GUESS 0x00e01230 (confidence: low)
-const void* __cdecl Runtime_UpdateState_00e01230()
+// src: HAVOK_SRC 0x00e01230
+const void* __cdecl getVtablehkpCollisionFilterList()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00e01230_Object kObject(flag);
+    getVtablehkpCollisionFilterList_Class kObject(flag);
     return *reinterpret_cast<const void**>(&kObject);
 }
 
@@ -664,11 +664,11 @@ struct __declspec(align(16)) LoadedObject
     {}
 };
 // @fnv 0x00e01830
-// src: GUESS 0x00e01830 (confidence: low)
+// src: HAVOK_SRC 0x00e01830
 // pdb: hkxTextureFile::hkxTextureFile | hkxTextureFileClass.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkxTextureFile::~hkxTextureFile
 // pdb params: f
-const void* Runtime_UpdateState_00e01830()
+const void* getVtablehkxTextureFile()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
@@ -676,10 +676,10 @@ const void* Runtime_UpdateState_00e01830()
     return *reinterpret_cast<const void**>(&object);
 }
 
-class __declspec(align(16)) S00e01e50_Object
+class __declspec(align(16)) getVtablehkxMesh_Class
 {
   public:
-    S00e01e50_Object(FinishingFlag flag);  // FUN_00e4ad00
+    getVtablehkxMesh_Class(FinishingFlag flag);  // Handle
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -692,19 +692,19 @@ class __declspec(align(16)) S00e01e50_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00e01e50
-// src: GUESS 0x00e01e50 (confidence: medium)
-const void* __cdecl Runtime_GetVtableFromTemporary_00e01e50()
+// src: HAVOK_SRC 0x00e01e50
+const void* __cdecl getVtablehkxMesh()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00e01e50_Object kObject(flag);
+    getVtablehkxMesh_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 
-class __declspec(align(16)) S00e020f0_Object
+class __declspec(align(16)) getVtablehkxMaterialShaderSet_Class
 {
   public:
-    S00e020f0_Object(FinishingFlag flag);  // FUN_00e4ae80
+    getVtablehkxMaterialShaderSet_Class(FinishingFlag flag);  // IgnoreIntArgument
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -717,30 +717,30 @@ class __declspec(align(16)) S00e020f0_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00e020f0
-// src: GUESS 0x00e020f0 (confidence: medium)
-const void* __cdecl Runtime_GetVtableFromTemporary_00e020f0()
+// src: HAVOK_SRC 0x00e020f0
+const void* __cdecl getVtablehkxMaterialShaderSet()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00e020f0_Object kObject(flag);
+    getVtablehkxMaterialShaderSet_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 
-struct FUN_00e02180_sub
+struct getVtablehkxMaterialShader_sub
 {
     void ReturnSelf(FinishingFlag kHandle);
     int m_00;
 };
-extern int DAT_010e9ccc;
-struct __declspec(align(16)) FUN_00e02180_obj
+extern int hkxMaterialShader_vtable;
+struct __declspec(align(16)) getVtablehkxMaterialShader_Class
 {
     int* m_pVtbl;
     int unk04;
-    FUN_00e02180_sub m_kSub08;
+    getVtablehkxMaterialShader_sub m_kSub08;
     int unk0C;
-    FUN_00e02180_sub m_kSub10;
-    FUN_00e02180_sub m_kSub14;
-    FUN_00e02180_sub m_kSub18;
+    getVtablehkxMaterialShader_sub m_kSub10;
+    getVtablehkxMaterialShader_sub m_kSub14;
+    getVtablehkxMaterialShader_sub m_kSub18;
     int unk1C;
     int unk20;
     int unk24;
@@ -748,14 +748,14 @@ struct __declspec(align(16)) FUN_00e02180_obj
     int unk2C;
 };
 // @fnv 0x00e02180
-// src: GUESS 0x00e02180 (confidence: low)
+// src: HAVOK_SRC 0x00e02180
 // pdb: hkxMaterialShader::hkxMaterialShader | hkxMaterialShaderClass.obj | retail, object-file run extension, low
 // pdb params: f
-int* __cdecl Object_ProcessAndReturnValue_00e02180()
+int* __cdecl getVtablehkxMaterialShader()
 {
     FinishingFlag kHandle(0);
-    FUN_00e02180_obj kObj;
-    kObj.m_pVtbl = &DAT_010e9ccc;
+    getVtablehkxMaterialShader_Class kObj;
+    kObj.m_pVtbl = &hkxMaterialShader_vtable;
     kObj.m_kSub08.ReturnSelf(kHandle);
     kObj.m_kSub10.ReturnSelf(kHandle);
     kObj.m_kSub14.ReturnSelf(kHandle);
@@ -763,10 +763,10 @@ int* __cdecl Object_ProcessAndReturnValue_00e02180()
     return kObj.m_pVtbl;
 }
 
-class __declspec(align(16)) S00e02730_Object
+class __declspec(align(16)) getVtablehkAlignSceneToNodeOptions_Class
 {
   public:
-    S00e02730_Object(FinishingFlag flag);  // FUN_00e4af80
+    getVtablehkAlignSceneToNodeOptions_Class(FinishingFlag flag);  // Process_Class
     void* m_ppVirtualMethodTable;
     int unk04;
     int unk08;
@@ -779,42 +779,42 @@ class __declspec(align(16)) S00e02730_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00e02730
-// src: GUESS 0x00e02730 (confidence: medium)
-const void* __cdecl Runtime_GetVtableFromTemporary_00e02730()
+// src: HAVOK_SRC 0x00e02730
+const void* __cdecl getVtablehkAlignSceneToNodeOptions()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00e02730_Object kObject(flag);
+    getVtablehkAlignSceneToNodeOptions_Class kObject(flag);
     return kObject.m_ppVirtualMethodTable;
 }
 
 #include <xmmintrin.h>
-struct S_00e11530_Node
+struct S__Owner_Node
 {
-    S_00e11530_Node* next;
+    S__Owner_Node* next;
     int unk04;
     int unk08;
     int unk0c;
     __m128 bounds;
 };
 
-struct S_00e11530_Owner
+struct S__Owner_Owner
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
-    S_00e11530_Node* unk14;
+    S__Owner_Node* unk14;
 
-    __m128* ProcessEntries_00e11530(__m128* out);
+    __m128* S__Owner(__m128* out);
 };
 
 // @fnv 0x00e11530
 // src: GUESS 0x00e11530 (confidence: low)
-__m128* S_00e11530_Owner::ProcessEntries_00e11530(__m128* out)
+__m128* S__Owner_Owner::S__Owner(__m128* out)
 {
-    S_00e11530_Node* node = unk14;
+    S__Owner_Node* node = unk14;
     __m128 value = unk14->bounds;
     out[0] = value;
     out[1] = value;
@@ -840,7 +840,7 @@ struct VecQ
     float x, y, z, w;
 };
 
-extern VecQ DAT_012683a0;
+extern VecQ g_vRotationTransformTranslation;
 
 struct __declspec(align(16)) RotationQ
 {
@@ -849,59 +849,59 @@ struct __declspec(align(16)) RotationQ
 
 struct ShapeQ
 {
-    void ProcessEntries_00e11a90(const Transform* t);
-    void UpdateFields_00e11b40(const RotationQ* r);
+    void SetMatrix(const Transform* t);
+    void SetRotationMatrixTransform(const RotationQ* r);
 };
 
 // @fnv 0x00e11b40
-// src: GUESS 0x00e11b40 (confidence: low)
-void ShapeQ::UpdateFields_00e11b40(const RotationQ* r)
+// src: GUESS 0x00e11b40 (confidence: medium)
+void ShapeQ::SetRotationMatrixTransform(const RotationQ* r)
 {
     __declspec(align(16)) Transform t;
-    *reinterpret_cast<VecQ*>(&t.m_f30) = DAT_012683a0;
+    *reinterpret_cast<VecQ*>(&t.m_f30) = g_vRotationTransformTranslation;
     t.r[0] = *(const __m128*)&r->m_col[0];
     t.r[1] = *(const __m128*)&r->m_col[4];
     t.r[2] = *(const __m128*)&r->m_col[8];
-    ProcessEntries_00e11a90(&t);
+    SetMatrix(&t);
 }
 
-extern unsigned __int64 g_unk01268370[6];
+extern unsigned __int64 g_kIdentityTransformC8C[6];
 struct __declspec(align(16)) Rot
 {
     unsigned __int64 d[6];
 };
 struct Owner
 {
-    void ProcessEntries_00e11a90(const Transform* xf);
-    void UpdateFields_00e11ca0(const __m128* src);
+    void SetMatrix(const Transform* xf);
+    void SetTranslationTransform(const __m128* src);
 };
 // @fnv 0x00e11ca0
-// src: GUESS 0x00e11ca0 (confidence: low)
-void Owner::UpdateFields_00e11ca0(const __m128* src)
+// src: GUESS 0x00e11ca0 (confidence: medium)
+void Owner::SetTranslationTransform(const __m128* src)
 {
     Rot rot;
-    rot.d[0] = g_unk01268370[0];
-    rot.d[1] = g_unk01268370[1];
-    rot.d[2] = g_unk01268370[2];
-    rot.d[3] = g_unk01268370[3];
-    rot.d[4] = g_unk01268370[4];
-    rot.d[5] = g_unk01268370[5];
+    rot.d[0] = g_kIdentityTransformC8C[0];
+    rot.d[1] = g_kIdentityTransformC8C[1];
+    rot.d[2] = g_kIdentityTransformC8C[2];
+    rot.d[3] = g_kIdentityTransformC8C[3];
+    rot.d[4] = g_kIdentityTransformC8C[4];
+    rot.d[5] = g_kIdentityTransformC8C[5];
     __declspec(align(16)) Transform xf;
     xf.r[0] = *(__m128*)&rot.d[0];
     xf.r[1] = *(__m128*)&rot.d[2];
     xf.r[2] = *(__m128*)&rot.d[4];
     xf.r[3] = *src;
-    ProcessEntries_00e11a90(&xf);
+    SetMatrix(&xf);
 }
 
-struct S00e00d70_Arg
+struct S_Object_Arg
 {
     int value;
-    S00e00d70_Arg(int v) : value(v)
+    S_Object_Arg(int v) : value(v)
     {}
 };
 
-struct __declspec(align(16)) S00e00d70_Object
+struct __declspec(align(16)) S_Object_Class
 {
     void* first;
     int unk04;
@@ -927,20 +927,20 @@ struct __declspec(align(16)) S00e00d70_Object
     int unk54;
     int unk58;
     int unk5c;
-    void hkpCylinderShape_hkpCylinderShape_00d57b20(S00e00d70_Arg arg);
+    void getVtablehkpCylinderShape(S_Object_Arg arg);
 };
 
 // @fnv 0x00e00d70
 // src: GUESS 0x00e00d70 (confidence: low)
-int __cdecl hkpCylinderShape_hkpCylinderShape_00d57b20_EvaluateValue_00e00d70()
+int __cdecl hkpCylinderShape_hkpCylinderShape_getVtablehkpCylinderShape_EvaluateValue_00e00d70()
 {
-    S00e00d70_Object object;
-    object.hkpCylinderShape_hkpCylinderShape_00d57b20(S00e00d70_Arg(0));
+    S_Object_Class object;
+    object.getVtablehkpCylinderShape(S_Object_Arg(0));
     return (int)object.first;
 }
 
 namespace N {
-// Exe 0x00e195c0 FUN_00e195c0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e195c0 appendConcaveEdges: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -1144,8 +1144,8 @@ struct EdgeMemory
 };
 EdgeMemory* hkMemoryRouter_getInstance();
 void hkArrayUtil__reserve(void*, void*, int, int);
-void FUN_00c90940(void*, void*, int);
-float Hkgpmesh_ComputeValues_00e13870(EdgeNode*, int);
+void reserveMore(void*, void*, int);
+float ComputeTetrahedronVolume6(EdgeNode*, int);
 float ClampedAcos(float);
 template <class T> inline void EdgeAllocator::reserve(EdgeArray<T>& array, int needed, int elementSize)
 {
@@ -1162,7 +1162,7 @@ template <class T> inline void EdgeArray<T>::grow(int elementSize)
 {
     EdgeMemory* memory = hkMemoryRouter_getInstance();
     if (size == (capacity & 0x3fffffff))
-        FUN_00c90940(memory->allocator, this, elementSize);
+        reserveMore(memory->allocator, this, elementSize);
 }
 template <class T> inline void EdgeAllocator::clear(EdgeArray<T>& array, int elementSize)
 {
@@ -1214,20 +1214,20 @@ struct PointerSlotArray
     int unk10;
     void* slots[1];
 };
-extern PointerSlotArray* DAT_0126ebe8;
-extern int DAT_0126ebec;
-extern int DAT_0126ebf0;
+extern PointerSlotArray* edge_0126ebe8;
+extern int g_uiBlankEdgeIndex;
+extern int g_uiBlankEdgeInitFlags;
 inline void registerEdge(EdgeNode* node, int tag)
 {
-    if (!(DAT_0126ebf0 & 1))
+    if (!(g_uiBlankEdgeInitFlags & 1))
     {
-        DAT_0126ebf0 |= 1;
-        DAT_0126ebe8 = 0;
-        DAT_0126ebec = 0;
+        g_uiBlankEdgeInitFlags |= 1;
+        edge_0126ebe8 = 0;
+        g_uiBlankEdgeIndex = 0;
     }
-    node->edges[tag] = (unsigned int)DAT_0126ebe8 + DAT_0126ebec;
-    if (DAT_0126ebe8)
-        DAT_0126ebe8->slots[DAT_0126ebec] = (void*)((unsigned int)node + tag);
+    node->edges[tag] = (unsigned int)edge_0126ebe8 + g_uiBlankEdgeIndex;
+    if (edge_0126ebe8)
+        edge_0126ebe8->slots[g_uiBlankEdgeIndex] = (void*)((unsigned int)node + tag);
 }
 struct EdgeProcessor
 {
@@ -1266,7 +1266,7 @@ void EdgeProcessor::hkgpMesh_appendConcaveEdges(float minConcavity, float extrus
             Vertex* second = current.second();
             Vertex* first = current.first();
             if (!(vertexLess(second, first) && (node->edges[edge] & ~3u)))
-                if ((node->edges[edge] & ~3u) && Hkgpmesh_ComputeValues_00e13870(node, edge) > 0.0f)
+                if ((node->edges[edge] & ~3u) && ComputeTetrahedronVolume6(node, edge) > 0.0f)
                 {
                     refs.grow(8);
                     EdgeRef* ref = (EdgeRef*)refs.data + refs.size;
@@ -1367,7 +1367,7 @@ class __declspec(align(16)) ChainAction_E001F0 : public ChainActionBase_E001F0
 };
 
 // @fnv 0x00e001f0
-// src: HAVOK_LIB 0x00e001f0
+// src: HAVOK_SRC 0x00e001f0
 // pdb: getVtablehkpConstraintChainInstanceAction | hkpConstraintChainInstanceActionClass.obj | retail, upstream name already matches, high
 // pdb locals: u
 const void* __cdecl getVtablehkpConstraintChainInstanceAction()
@@ -1378,16 +1378,16 @@ const void* __cdecl getVtablehkpConstraintChainInstanceAction()
     return *reinterpret_cast<const void**>(&kObject);
 }
 
-struct S00e01490_Member
+struct getVtablehkMemoryMeshShape_Member
 {
-    S00e01490_Member(FinishingFlag flag);
+    getVtablehkMemoryMeshShape_Member(FinishingFlag flag);
     int m_iWordAt00;
 };
 
-class __declspec(align(16)) S00e01490_Object
+class __declspec(align(16)) hkMemoryMeshShape
 {
   public:
-    S00e01490_Object(FinishingFlag flag) : m_kMember(flag)
+    hkMemoryMeshShape(FinishingFlag flag) : m_kMember(flag)
     {}
     virtual void vf00();
     int unk04;
@@ -1400,16 +1400,16 @@ class __declspec(align(16)) S00e01490_Object
     int unk20;
     int unk24;
     int unk28;
-    S00e01490_Member m_kMember;
+    getVtablehkMemoryMeshShape_Member m_kMember;
 };
 
 // @fnv 0x00e01490
-// src: GUESS 0x00e01490 (confidence: low)
-const void* __cdecl Runtime_UpdateState_00e01490()
+// src: HAVOK_SRC 0x00e01490
+const void* __cdecl getVtablehkMemoryMeshShape()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00e01490_Object kObject(flag);
+    hkMemoryMeshShape kObject(flag);
     return *reinterpret_cast<const void**>(&kObject);
 }
 
@@ -1437,11 +1437,11 @@ struct __declspec(align(16)) SceneFinishObject
 };
 
 // @fnv 0x00e01c60
-// src: GUESS 0x00e01c60 (confidence: medium)
+// src: HAVOK_SRC 0x00e01c60
 // pdb: getVtablehkxScene | hkxSceneClass.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkxScene::operator delete
 // pdb locals: u
-void* __cdecl Object_GetConstructedVirtualTable_00e01c60()
+void* __cdecl getVtablehkxScene()
 {
     FinishingFlag f;
     f.m_bFinishing = 0;
@@ -1449,9 +1449,9 @@ void* __cdecl Object_GetConstructedVirtualTable_00e01c60()
     return *(void**)&o;
 }
 
-struct S00e01d10_Member
+struct getVtablehkxNodeSelectionSet_Member
 {
-    S00e01d10_Member(FinishingFlag flag);  // FUN_00cb0a70
+    getVtablehkxNodeSelectionSet_Member(FinishingFlag flag);  // ReturnSelf_Class
     int m_iWordAt00;
 };
 
@@ -1468,17 +1468,17 @@ class __declspec(align(16)) hkxNodeSelectionSet // src: EXE 0x010e9a34 (vtable; 
     int unk14;
     int unk18;
     int unk1C;
-    S00e01d10_Member m_kMember;
+    getVtablehkxNodeSelectionSet_Member m_kMember;
     int unk24;
     int unk28;
     int unk2C;
 };
 
 // @fnv 0x00e01d10
-// src: GUESS 0x00e01d10 (confidence: low)
+// src: HAVOK_SRC 0x00e01d10
 // pdb: getVtablehkxNodeSelectionSet | hkxNodeSelectionSetClass.obj | retail, object-file run extension, low
 // pdb locals: u
-const void* __cdecl Runtime_UpdateState_00e01d10()
+const void* __cdecl getVtablehkxNodeSelectionSet()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
@@ -1486,9 +1486,9 @@ const void* __cdecl Runtime_UpdateState_00e01d10()
     return *reinterpret_cast<const void**>(&kObject);
 }
 
-struct S00e022a0_Member
+struct getVtablehkxMaterialEffect_Member
 {
-    S00e022a0_Member(FinishingFlag flag);  // FUN_00cb0a70
+    getVtablehkxMaterialEffect_Member(FinishingFlag flag);  // ReturnSelf_Class
     int m_iWordAt00;
 };
 
@@ -1499,7 +1499,7 @@ class __declspec(align(16)) hkxMaterialEffect // src: EXE 0x010e9dec (vtable; ol
     {}
     virtual void vf00();
     int unk04;
-    S00e022a0_Member m_kMember;
+    getVtablehkxMaterialEffect_Member m_kMember;
     int unk0C;
     int unk10;
     int unk14;
@@ -1508,8 +1508,8 @@ class __declspec(align(16)) hkxMaterialEffect // src: EXE 0x010e9dec (vtable; ol
 };
 
 // @fnv 0x00e022a0
-// src: GUESS 0x00e022a0 (confidence: low)
-const void* __cdecl Object_ProcessAndReturnValue_00e022a0()
+// src: HAVOK_SRC 0x00e022a0
+const void* __cdecl getVtablehkxMaterialEffect()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;

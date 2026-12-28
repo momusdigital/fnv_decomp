@@ -13,7 +13,7 @@
 class ActiveEffect;
 template <class T> class BSSimpleList;
 
-extern NiCamera* DAT_011e07d0;
+extern NiCamera* xpCameraB_011e07d0;
 
 class Actor;
 class Animation;
@@ -738,7 +738,7 @@ class Animation
 {
   public:
     bool IsGroupQueued(unsigned short);
-    float FUN_00453700();
+    float GetCoverOffset();
     void SetAnimationAmount(float);
     void Animation_ForceSection(int, int, int, float, int);
     NiControllerSequence* GetControllerSequence(int);
@@ -761,14 +761,14 @@ class VATS
 class TimeGlobal
 {
   public:
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
-class GlobalObject_0045d260
+class TutorialMenu_GlobalObject
 {
   public:
     bool IsInCombat();
 };
-class GlobalObject_0044f440
+class ConstructRegisteredFloatSetting_GlobalObject
 {
   public:
     char data;
@@ -784,9 +784,9 @@ class SettingT_GameSettingCollection_
   public:
     SETTING_VALUE* Float();
 };
-extern GlobalObject_0045d260 g_011df69c;
-extern GlobalObject_0044f440 g_011f2ac4, g_011f2ad8, g_011f2b10, g_011f2c10;
-extern VATS DAT_011f2250;
+extern TutorialMenu_GlobalObject g_kActorMovementQueryObject;
+extern ConstructRegisteredFloatSetting_GlobalObject fAICombatTurnSpeedScale, fAITurnSpeedScale, fCreatureCombatTurnSpeedScale, fCreatureTurnSpeedScale;
+extern VATS actorVats_011f2250;
 extern TimeGlobal g_timeGlobal;
-extern Actor* DAT_011f21cc;
+extern Actor* g_pkUAMVATSTarget_011f21cc;
 #endif

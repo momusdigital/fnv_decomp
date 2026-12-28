@@ -50,7 +50,7 @@ inline void* __cdecl hkErrStream::operator new(std::size_t, void* p) { return p;
 // src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00d74dd0_Class {
+struct deleteUserObject_Class {
     void* m_00;
     void* m_04;
     void* m_08;
@@ -60,9 +60,9 @@ struct FUN_00d74dd0_Class {
 };
 
 // @fnv 0x00d74dd0
-// src: HAVOK_LIB 0x00d74dd0
+// src: XBOX_RETAIL_PDB 0x00d74dd0
 // pdb: hkgpConvexHull::deleteUserObject | hkgpConvexHull.obj | retail, upstream name already matches, high
-void FUN_00d74dd0_Class::hkgpConvexHull_deleteUserObject()
+void deleteUserObject_Class::hkgpConvexHull_deleteUserObject()
 {
     if (m_10) {
         (*(void (__thiscall*)(void*, int))(*reinterpret_cast<void***>(*reinterpret_cast<void****>(m_10))))(m_10, 1);
@@ -70,21 +70,21 @@ void FUN_00d74dd0_Class::hkgpConvexHull_deleteUserObject()
     m_10 = 0;
 }
 
-struct FUN_00d7ac40_class {
+struct reset_Class_00d7ac40 {
     void hkgpConvexHullImpl_reset(int);
 };
-struct FUN_00d75850_class {
+struct reset_Class_00d75850 {
     int m0;
     int m1;
-    FUN_00d7ac40_class* m2;
+    reset_Class_00d7ac40* m2;
     int m3;
     int m4;
     void hkgpConvexHull_reset();
 };
 // @fnv 0x00d75850
-// src: HAVOK_LIB 0x00d75850
+// src: XBOX_RETAIL_PDB 0x00d75850
 // pdb: hkgpConvexHull::reset | hkgpConvexHull.obj | retail, upstream name already matches, high
-void FUN_00d75850_class::hkgpConvexHull_reset()
+void reset_Class_00d75850::hkgpConvexHull_reset()
 {
     m2->hkgpConvexHullImpl_reset(0);
     if (m4) {
@@ -95,7 +95,7 @@ void FUN_00d75850_class::hkgpConvexHull_reset()
 }
 
 // @fnv 0x00d76300
-// src: HAVOK_LIB 0x00d76300
+// src: XBOX_DEBUG_PDB 0x00d76300
 // pdb: hkgpConvexHull::getNeighbour | hkgpConvexHull.obj | debug, upstream name already matches, high
 // pdb params: triangle, index
 // pdb locals: assertBuf, ostr
@@ -104,22 +104,22 @@ int __stdcall hkgpConvexHull_getNeighbour(const int* triangle, int index)
     return (triangle[index + 5] & ~3);
 }
 
-struct FUN_00d7c200_cls { void __thiscall FreeAll(); };
+struct FreeAll_Class_00d7c200 { void __thiscall FreeAll(); };
 void __fastcall FlushQueuedElements(QueuedElements_hkgpconvexhull* self);
-struct FUN_00d7c950_cls {
-    void __thiscall ProcessState_00d7c950();
+struct hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator {
+    void __thiscall reset();
 };
 // @fnv 0x00d7c950
-// src: GUESS 0x00d7c950 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d7c950
 // pdb: hkgpAbstractMesh<hkgpConvexHullImpl::Edge,hkgpConvexHullImpl::Vertex,hkgpConvexHullImpl::Triangle,hkContainerHeapAllocator>::reset | hkgpConvexHull.obj | retail, vtable slot, high
-void __thiscall FUN_00d7c950_cls::ProcessState_00d7c950()
+void __thiscall hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator::reset()
 {
-    ((FUN_00d7c200_cls*)((char*)this + 8))->FreeAll();
+    ((FreeAll_Class_00d7c200*)((char*)this + 8))->FreeAll();
     FlushQueuedElements((QueuedElements_hkgpconvexhull*)((char*)this + 0x20));
 }
 
 // @fnv 0x00d752c0
-// src: HAVOK_LIB 0x00d752c0
+// src: XBOX_DEBUG_PDB 0x00d752c0
 // pdb: hkgpConvexHull::getVertex | hkgpConvexHull.obj | debug, upstream name already matches, high
 // pdb params: triangle, index
 // pdb locals: assertBuf, ostr
@@ -319,7 +319,7 @@ struct Implementation {
     ValueBlock m_kValue;
 };
 
-struct FUN_00d74e50_cls {
+struct GetValueBlock_Class {
     int unk00;
     int unk04;
     Implementation* m_pImpl;
@@ -329,7 +329,7 @@ struct FUN_00d74e50_cls {
 
 // Returns the ValueBlock stored in the object's Implementation.
 // @fnv 0x00d74e50
-ValueBlock FUN_00d74e50_cls::GetValueBlock()
+ValueBlock GetValueBlock_Class::GetValueBlock()
 {
     return m_pImpl->m_kValue;
 }
@@ -350,17 +350,17 @@ int* __stdcall Hkgpconvexhull_GetPayloadAddress(PayloadOwner* apOwner)
 }
 
 struct TargetCallee {
-    void ProcessEntries_00d7a5a0(void* p1, void* p2, void* p3, void* p4, float p5);
+    void ClipSegmentByPlanes(void* p1, void* p2, void* p3, void* p4, float p5);
 };
 
-struct FUN_00d74ee0_Class : FUN_00d74dd0_Class {
+struct ForwardToCallee_Class : deleteUserObject_Class {
     void ForwardToCallee(void* p1, void* p2, void* p3, void* p4, float p5);
 };
 
-// Forwards the five arguments to the callee stored at m_08 via FUN_00d7a5a0.
+// Forwards the five arguments to the callee stored at m_08 via ClipSegmentByPlanes.
 // @fnv 0x00d74ee0
-void FUN_00d74ee0_Class::ForwardToCallee(void* p1, void* p2, void* p3, void* p4, float p5) {
-    ((TargetCallee*)m_08)->ProcessEntries_00d7a5a0(p1, p2, p3, p4, p5);
+void ForwardToCallee_Class::ForwardToCallee(void* p1, void* p2, void* p3, void* p4, float p5) {
+    ((TargetCallee*)m_08)->ClipSegmentByPlanes(p1, p2, p3, p4, p5);
 }
 
 struct D75060Inner {
@@ -381,12 +381,12 @@ struct D75060Outer {
     int unk04;
     D75060Inner* unk08;
 
-    int GetUnk24_00d75060();
+    int GetUnk24();
 };
 
 // @fnv 0x00d75060
 // src: GUESS 0x00d75060 (confidence: low)
-int D75060Outer::GetUnk24_00d75060()
+int D75060Outer::GetUnk24()
 {
     return unk08->unk24;
 }
@@ -522,7 +522,7 @@ struct Request {
     int unk34;
 };
 
-extern hkError* DAT_01268360;
+extern hkError* s_instance_01268360;
 void __debugbreak();
 
 struct Owner {
@@ -552,7 +552,7 @@ int Owner::hkgpConvexHull_getIndex(Request* request) {
     if (child->flag1b5 == 0) {
         new(&text) hkErrStream(textStorage + sizeof(hkErrStream) / sizeof(unsigned int), 512);
         text.hkOstream::operator<<("No index available (") << static_cast<unsigned int>(child->unk1b0) << ")";
-        if (DAT_01268360->message(3, 0x79f9d886, reinterpret_cast<char*>(textStorage + sizeof(hkErrStream) / sizeof(unsigned int)), ".\\GeometryProcessing\\ConvexHull\\hkgpConvexHull.cpp", 0x148))
+        if (s_instance_01268360->message(3, 0x79f9d886, reinterpret_cast<char*>(textStorage + sizeof(hkErrStream) / sizeof(unsigned int)), ".\\GeometryProcessing\\ConvexHull\\hkgpConvexHull.cpp", 0x148))
             __debugbreak();
         text.hkOstream::~hkOstream();
     }
@@ -560,8 +560,8 @@ int Owner::hkgpConvexHull_getIndex(Request* request) {
 }
 
 // @fnv 0x00d75120
-// src: GUESS 0x00d75120 (confidence: low)
-int __stdcall Object_ReadPointedValue_00d75120(int* p)
+// src: GUESS 0x00d75120 (confidence: medium)
+int __stdcall ReadLinkedNodeNext(int* p)
 {
     return *p;
 }
@@ -591,39 +591,39 @@ struct D75130Outer {
     int unk04;
     D75130Inner* unk08;
 
-    int EvaluateValue_00d75130();
+    int GetTriangleCount();
 };
 
 // @fnv 0x00d75130
-// src: GUESS 0x00d75130 (confidence: low)
-int D75130Outer::EvaluateValue_00d75130()
+// src: GUESS 0x00d75130 (confidence: medium)
+int D75130Outer::GetTriangleCount()
 {
     return unk08->unk40;
 }
 
-namespace fnv_00d75140 {
+namespace fnv_GetFirstTriangle {
 
 struct Owner {
     int unk00;
     int unk04;
     Data* unk08;
-    int* ComputeValue_00d75140();
+    int* GetFirstTriangle();
 };
 // @fnv 0x00d75140
-// src: GUESS 0x00d75140 (confidence: low)
-int* Owner::ComputeValue_00d75140() { return *reinterpret_cast<int**>(reinterpret_cast<char*>(unk08) + 0x3c); }
-}  // namespace fnv_00d75140
+// src: GUESS 0x00d75140 (confidence: medium)
+int* Owner::GetFirstTriangle() { return *reinterpret_cast<int**>(reinterpret_cast<char*>(unk08) + 0x3c); }
+}  // namespace fnv_GetFirstTriangle
 
 // @fnv 0x00d75200
-// src: GUESS 0x00d75200 (confidence: low)
-int __stdcall Object_ReadPointedValue_00d75200(const int* value)
+// src: GUESS 0x00d75200 (confidence: medium)
+int __stdcall ReadNextFacetPointer(const int* value)
 {
     return *value;
 }
 
 extern hkError* g_hkError;
 
-struct S_00d75210_Data {
+struct getPlaneIndex_Data {
     int unk00;
     int unk04;
     int unk08;
@@ -641,7 +641,7 @@ struct S_00d75210_Data {
     int m_uiEdgeIndex;
 };
 
-struct S_00d75210_Config {
+struct hkgpConvexHull_Config {
     int unk000;
     int unk004;
     int unk008;
@@ -755,20 +755,20 @@ struct S_00d75210_Config {
     bool m_hasIndex;
 };
 
-struct S_00d75210_Self {
+struct getPlaneIndex_Class {
     int unk00;
     int unk04;
-    S_00d75210_Config* m_pConfiguration;
-    int hkgpConvexHull_getPlaneIndex(const S_00d75210_Data* triangle) const throw();
+    hkgpConvexHull_Config* m_pConfiguration;
+    int hkgpConvexHull_getPlaneIndex(const getPlaneIndex_Data* triangle) const throw();
 };
 
 // @fnv 0x00d75210
-// src: HAVOK_LIB 0x00d75210
+// src: XBOX_RETAIL_PDB 0x00d75210
 // pdb: hkgpConvexHull::getPlaneIndex | hkgpConvexHull.obj | retail, upstream name already matches, high
 // pdb params: triangle
-int S_00d75210_Self::hkgpConvexHull_getPlaneIndex(const S_00d75210_Data* triangle) const throw()
+int getPlaneIndex_Class::hkgpConvexHull_getPlaneIndex(const getPlaneIndex_Data* triangle) const throw()
 {
-    S_00d75210_Config* cfg = m_pConfiguration;
+    hkgpConvexHull_Config* cfg = m_pConfiguration;
     if (!cfg->m_hasIndex)
     {
         // Havok builds this with /GS-; a non-char buffer keeps /GS from adding a cookie.
@@ -793,12 +793,12 @@ struct D762F0Owner {
     int unk04;
     D762F0Target* m_target;
 
-    void ForwardCall_00d762f0();
+    void UpdateHeldTarget();
 };
 
 // @fnv 0x00d762f0
 // src: GUESS 0x00d762f0 (confidence: low)
-void D762F0Owner::ForwardCall_00d762f0()
+void D762F0Owner::UpdateHeldTarget()
 {
     m_target->update();
 }
@@ -808,35 +808,35 @@ struct D76910Owner {
     int unk00;
     int unk04;
     D76910Inner* inner;
-    void ForwardCall_00d76910();
+    void ComputeImplEdgeLengths();
 };
 // @fnv 0x00d76910
-// src: GUESS 0x00d76910 (confidence: low)
-void D76910Owner::ForwardCall_00d76910()
+// src: GUESS 0x00d76910 (confidence: medium)
+void D76910Owner::ComputeImplEdgeLengths()
 {
     inner->hkgpConvexHullImpl_getEdgeLengths();
 }
 
-struct FUN_00d76990_State {
+struct hkgpConvexHullImpl_State {
     int unk00;
     float unk04;
-    void ProcessEntries_00d7d2a0();
+    void buildIndices_hkgpConvexHullImpl_PositionAsTransform();
 };
 
-struct FUN_00d76990_Class {
+struct SetValue_Class {
     int unk00;
     int unk04;
-    FUN_00d76990_State* unk08;
+    hkgpConvexHullImpl_State* unk08;
     void SetValue(float value, bool clearFlag);
 };
 
-// Optionally clears a byte at offset 0x1b5 of unk08, stores value into unk08->unk04, then calls unk08->FUN_00d7d2a0().
+// Optionally clears a byte at offset 0x1b5 of unk08, stores value into unk08->unk04, then calls unk08->buildIndices_hkgpConvexHullImpl_PositionAsTransform().
 // @fnv 0x00d76990
-void FUN_00d76990_Class::SetValue(float value, bool clearFlag) {
+void SetValue_Class::SetValue(float value, bool clearFlag) {
     if (clearFlag)
         *(reinterpret_cast<unsigned char*>(unk08) + 0x1b5) = 0;
     unk08->unk04 = value;
-    unk08->ProcessEntries_00d7d2a0();
+    unk08->buildIndices_hkgpConvexHullImpl_PositionAsTransform();
 }
 
 extern "C" __m128 _mm_setr_ps(float a, float b, float c, float d);
@@ -846,26 +846,26 @@ struct __declspec(align(16)) hkVec4 {
 };
 
 struct Shape {
-    float ComputeValues_00d768b0(const hkVec4& v);
-    float ProcessAndReturnValue_00d76840(const hkVec4& v);
-    float ProcessAndReturnValue_00d769c0(const NiPoint3& p);
+    float GetMaximumDistanceFromPlane(const hkVec4& v);
+    float GetMinimumDistanceFromPlane(const hkVec4& v);
+    float GetExtentAlongDirection(const NiPoint3& p);
 };
 
-// Builds a 4-component vector from p and returns the difference of FUN_00d768b0 and FUN_00d76840 evaluated on it.
+// Builds a 4-component vector from p and returns the difference of GetMaximumDistanceFromPlane and GetMinimumDistanceFromPlane evaluated on it.
 // @fnv 0x00d769c0
-// src: GUESS 0x00d769c0 (confidence: low)
-float Shape::ProcessAndReturnValue_00d769c0(const NiPoint3& p)
+// src: GUESS 0x00d769c0 (confidence: high)
+float Shape::GetExtentAlongDirection(const NiPoint3& p)
 {
     hkVec4 v;
     *(__m128*)&v.x = _mm_setr_ps(p.x, p.y, p.z, 0.0f);
-    return ComputeValues_00d768b0(v) - ProcessAndReturnValue_00d76840(v);
+    return GetMaximumDistanceFromPlane(v) - GetMinimumDistanceFromPlane(v);
 }
 
 struct AudioSink {
     void hkgpConvexHullImpl_generateIndexedFaces_int_int(void* vpf, void* vi, bool useSourceIndex, void* maximizeArea);
 };
 
-struct FUN_00d76c50_cls {
+struct DispatchToSink_Class {
     int unk00;
     int unk04;
     AudioSink* m_pSink;
@@ -873,125 +873,125 @@ struct FUN_00d76c50_cls {
     void DispatchToSink(void* apKey, void* apFirst, void* apSecond, void* apThird);
 };
 
-// Forwards apFirst, apSecond, apThird and whether apKey is null to the sink's FUN_00d7df60.
+// Forwards apFirst, apSecond, apThird and whether apKey is null to the sink's generateIndexedFaces_int_int.
 // @fnv 0x00d76c50
-void FUN_00d76c50_cls::DispatchToSink(void* apKey, void* apFirst, void* apSecond,
+void DispatchToSink_Class::DispatchToSink(void* apKey, void* apFirst, void* apSecond,
                                     void* apThird)
 {
     m_pSink->hkgpConvexHullImpl_generateIndexedFaces_int_int(apFirst, apSecond, apKey == 0, apThird);
 }
 
-namespace fnv_00d76c80 {
+namespace fnv_DispatchCall {
 struct Target { float Call(int projectionPlane, int b, int worldTransform); };
 struct Owner { int unk00; int unk04; Target* unk08; void DispatchCall(int a, int b, int c); };
 // @fnv 0x00d76c80
 void Owner::DispatchCall(int aiArg1, int aiArg2, int aiArg3) { unk08->Call(aiArg1, aiArg2, aiArg3); }
-}  // namespace fnv_00d76c80
+}  // namespace fnv_DispatchCall
 
 struct Vec4i {
     int x, y, z, w;
 };
 
-struct FUN_00d81510_Class {
+struct build_Class_00d81510 {
     Vec4i m_00;
     void hkgpConvexHullImpl_build(int a, int b, int forcePlanar, int domain);
 };
 
-struct FUN_00d771c0_Owner {
+struct hkgpConvexHull_Owner {
     int unk00;
     int unk04;
-    FUN_00d81510_Class* unk08;
+    build_Class_00d81510* unk08;
     void hkgpConvexHull_build(int a, int b, const Vec4i& v);
 };
 
-// Stores v into the m_00 field of unk08, then calls unk08's FUN_00d81510 with a, b, 0, 0.
+// Stores v into the m_00 field of unk08, then calls unk08's build with a, b, 0, 0.
 // @fnv 0x00d771c0
-// src: HAVOK_LIB 0x00d771c0
+// src: XBOX_RETAIL_PDB 0x00d771c0
 // pdb: hkgpConvexHull::build | hkgpConvexHull.obj | retail, upstream name already matches, high
 // pdb params: points, config
 // pdb locals: set
-void FUN_00d771c0_Owner::hkgpConvexHull_build(int a, int b, const Vec4i& v)
+void hkgpConvexHull_Owner::hkgpConvexHull_build(int a, int b, const Vec4i& v)
 {
     unk08->m_00 = v;
     unk08->hkgpConvexHullImpl_build(a, b, 0, 0);
 }
 
-struct FUN_00d83430_class {
-    void AllocateStorage_00d83430(int, int, int, float);
+struct splitByPlane_hkgpConvexHullImpl_PositionAsSource_Class {
+    void splitByPlane_hkgpConvexHullImpl_PositionAsSource(int, int, int, float);
 };
-struct FUN_00d790a0_class {
+struct hkgpConvexHull_splitByPlane_Class {
     int unk00;
     int unk04;
-    FUN_00d83430_class* unk08;
+    splitByPlane_hkgpConvexHullImpl_PositionAsSource_Class* unk08;
     void hkgpConvexHull_splitByPlane(int a, int b, int c, float d);
 };
-// Calls FUN_00d83430 on the object stored at unk08, passing the four arguments through unchanged.
+// Calls splitByPlane_hkgpConvexHullImpl_PositionAsSource on the object stored at unk08, passing the four arguments through unchanged.
 // @fnv 0x00d790a0
 // src: HAVOK_LIB 0x00d790a0
 // pdb: hkgpConvexHull::createCompound | hkgpConvexHull.obj | debug, object-file run extension, low
 // pdb params: inputs, a, b
 // pdb locals: set
-void FUN_00d790a0_class::hkgpConvexHull_splitByPlane(int aiArg1, int aiArg2, int aiArg3, float afArg4) {
-    unk08->AllocateStorage_00d83430(aiArg1, aiArg2, aiArg3, afArg4);
+void hkgpConvexHull_splitByPlane_Class::hkgpConvexHull_splitByPlane(int aiArg1, int aiArg2, int aiArg3, float afArg4) {
+    unk08->splitByPlane_hkgpConvexHullImpl_PositionAsSource(aiArg1, aiArg2, aiArg3, afArg4);
 }
 
-struct S_00d79f90_Opts
+struct hkgpConvexHull_Opts
 {
     int mode;
     float value;
-    S_00d79f90_Opts();
+    hkgpConvexHull_Opts();
 };
 
-struct S_00d79f90_Result
+struct hkgpConvexHull_Result
 {
-    virtual ~S_00d79f90_Result();
-    void hkgpConvexHull_absoluteScale(float offset, const S_00d79f90_Opts& config);
+    virtual ~hkgpConvexHull_Result();
+    void hkgpConvexHull_absoluteScale(float offset, const hkgpConvexHull_Opts& config);
 };
 
-struct S_00d79f90_World
+struct createVoronoiFeatures_World
 {
-    S_00d79f90_Result* hkgpConvexHull_clone();
+    hkgpConvexHull_Result* hkgpConvexHull_clone();
 };
 
-void __cdecl hkgpConvexHull_createVoronoiCells(S_00d79f90_World* world, int a, void* b, float c);
-void __cdecl hkgpConvexHull_booleanSubtraction_00d79580(S_00d79f90_Result* operandA, void* operandsB, int n, float thickness);
+void __cdecl hkgpConvexHull_createVoronoiCells(createVoronoiFeatures_World* world, int a, void* b, float c);
+void __cdecl booleanSubtraction(hkgpConvexHull_Result* operandA, void* operandsB, int n, float thickness);
 
 // @fnv 0x00d79f90
-// src: HAVOK_LIB 0x00d79f90
+// src: XBOX_RETAIL_PDB 0x00d79f90
 // pdb: hkgpConvexHull::createVoronoiFeatures | hkgpConvexHull.obj | retail, upstream name already matches, high
 // pdb params: domain, points, cells, edges, margin
-void __cdecl hkgpConvexHull_createVoronoiFeatures(S_00d79f90_World* domain, int points, void* cells, int edges, float margin)
+void __cdecl hkgpConvexHull_createVoronoiFeatures(createVoronoiFeatures_World* domain, int points, void* cells, int edges, float margin)
 {
     hkgpConvexHull_createVoronoiCells(domain, points, cells, margin);
-    S_00d79f90_Result* res = domain->hkgpConvexHull_clone();
-    res->hkgpConvexHull_absoluteScale(-margin, S_00d79f90_Opts());
-    hkgpConvexHull_booleanSubtraction_00d79580(res, cells, edges, 1e-07f);
+    hkgpConvexHull_Result* res = domain->hkgpConvexHull_clone();
+    res->hkgpConvexHull_absoluteScale(-margin, hkgpConvexHull_Opts());
+    booleanSubtraction(res, cells, edges, 1e-07f);
     delete res;
 }
 
 
-struct S_00d7a010_Obj {
-    virtual ~S_00d7a010_Obj() throw();
+struct DeleteCollectedObjects_Class {
+    virtual ~DeleteCollectedObjects_Class() throw();
     void operator delete(void* p) throw();
 };
 
-void __cdecl hkgpConvexHull_createVoronoiFeatures(int domain, int points, hkArrayBase<S_00d7a010_Obj*>& cells, int edges, float margin) throw();
+void __cdecl hkgpConvexHull_createVoronoiFeatures(int domain, int points, hkArrayBase<DeleteCollectedObjects_Class*>& cells, int edges, float margin) throw();
 
-// Calls FUN_00d79f90 to fill an array of objects, deletes each element, then clears and deallocates the array via the heap.
+// Calls createVoronoiFeatures to fill an array of objects, deletes each element, then clears and deallocates the array via the heap.
 // @fnv 0x00d7a010
 // pdb: hkgpConvexHull::createVoronoiEdges | hkgpConvexHull.obj | retail, object-file run extension, low
 // pdb params: domain, points, edges, margin
 // pdb locals: cells
 void __cdecl DeleteCollectedObjects(int a, int b, int c, float f)
 {
-    hkArrayBase<S_00d7a010_Obj*> objs;
+    hkArrayBase<DeleteCollectedObjects_Class*> objs;
     hkgpConvexHull_createVoronoiFeatures(a, b, objs, c, f);
     for (int i = 0; i < objs.GetLogicalSize(); i++)
         delete objs[i];
     objs._clearAndDeallocate(getHavokMonitorStream().heap());
 }
 
-struct S_00d7c200 {
+struct FreeAll_Class {
     void** m_kBlocks;
     int m_iBlockCount;
     int unk8;
@@ -1001,7 +1001,7 @@ struct S_00d7c200 {
 };
 // @fnv 0x00d7c200
 // pdb: hkgpAbstractMeshDefinitions::List<hkgpConvexHullImpl::Vertex,hkgpAbstractMeshDefinitions::List<hkgpConvexHullImpl::Vertex,hkgpConvexHull::Vertex,hkGeometryProcessing::PoolAllocator<hkgpConvexHullImpl::Vertex,32,hkContainerHeapAllocator> >::Item,hkGeometryProcessing::PoolAllocator<hkgpConvexHullImpl::Vertex,32,hkContainerHeapAllocator> >::reset | hkgpConvexHull.obj | retail, object-file run extension, low
-void S_00d7c200::FreeAll() {
+void FreeAll_Class::FreeAll() {
     for (int i = 0; i < m_iBlockCount; i++) {
         void* p = m_kBlocks[i];
         getHavokMonitorStream().heap().blockFree(p, 0x808);
@@ -1014,37 +1014,37 @@ void S_00d7c200::FreeAll() {
 hkMemoryRouter* hkMemoryRouter_getInstance();
 int ResizeAudioStream(hkMemoryAllocator* mem, void* array, int sizeElem);
 
-struct S_00d7c340_Elem {
-    S_00d7c340_Elem* next;
+struct AllocateBlock_Elem {
+    AllocateBlock_Elem* next;
     int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
     int unk40; int unk44;
 };
-struct S_00d7c340_Block {
-    S_00d7c340_Elem elems[32];
-    S_00d7c340_Elem* freeList;
+struct AllocateBlock_Block {
+    AllocateBlock_Elem elems[32];
+    AllocateBlock_Elem* freeList;
     int numUsed;
 };
 
-struct S_00d7c340 {
-    S_00d7c340_Block** m_data;
+struct AllocateBlock_Class {
+    AllocateBlock_Block** m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    S_00d7c340_Block* AllocateBlock();
+    AllocateBlock_Block* AllocateBlock();
 };
 
 // @fnv 0x00d7c340
 // pdb: hkGeometryProcessing::PoolAllocator<hkgpConvexHullImpl::Triangle,32,hkContainerHeapAllocator>::allocateNewPool | hkgpConvexHull.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkgpConvexHullImpl::removeTriangle
 // pdb locals: pool
-S_00d7c340_Block* S_00d7c340::AllocateBlock()
+AllocateBlock_Block* AllocateBlock_Class::AllocateBlock()
 {
     hkMemoryAllocator* heap = &hkMemoryRouter_getInstance()->heap();
-    S_00d7c340_Elem* next = 0;
-    S_00d7c340_Block* block = (S_00d7c340_Block*)heap->blockAlloc(sizeof(S_00d7c340_Block));
-    S_00d7c340_Elem* head;
+    AllocateBlock_Elem* next = 0;
+    AllocateBlock_Block* block = (AllocateBlock_Block*)heap->blockAlloc(sizeof(AllocateBlock_Block));
+    AllocateBlock_Elem* head;
     for (int i = 31; i >= 0; --i) {
-        S_00d7c340_Elem* e = &block->elems[i];
+        AllocateBlock_Elem* e = &block->elems[i];
         e->next = next;
         head = e;
         next = e;
@@ -1054,21 +1054,21 @@ S_00d7c340_Block* S_00d7c340::AllocateBlock()
 
     hkMemoryAllocator* alloc = &hkMemoryRouter_getInstance()->heap();
     if (m_iElementCount == (m_iCapacityState & 0x3fffffff))
-        ResizeAudioStream(alloc, this, sizeof(S_00d7c340_Block*));
-    S_00d7c340_Block** p = m_data + m_iElementCount;
+        ResizeAudioStream(alloc, this, sizeof(AllocateBlock_Block*));
+    AllocateBlock_Block** p = m_data + m_iElementCount;
     for (int k = 0; k < 1; k++)
         p[k] = block;
     m_iElementCount++;
     if (m_iElementCount > 1)
     {
-        S_00d7c340_Block* t = m_data[0];
+        AllocateBlock_Block* t = m_data[0];
         m_data[0] = m_data[m_iElementCount - 1];
         m_data[m_iElementCount - 1] = t;
     }
     return block;
 }
 
-namespace fnv_00d7c8d0 {
+namespace fnv_DestroyQueuedElements {
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
@@ -1091,66 +1091,67 @@ void __fastcall DestroyQueuedElements(QueuedElements_hkgpconvexhull* self) throw
     self->m_08 = 0x80000000;
     self->m_00 = 0;
 }
-}  // namespace fnv_00d7c8d0
+}  // namespace fnv_DestroyQueuedElements
 
-namespace fnv_00d7ce20 {
+namespace fnv_hkgpConvexHullImpl {
 
 hkMemoryRouter* hkMemoryRouter_getInstance() throw();
 
 
-struct S_00d7ce20_Elem16 { int unk0; int unk4; int unk8; int unkC; };
-struct S_00d7ce20_Elem48 { int unk0; int unk4; int unk8; int unkC; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; };
-struct S_00d7ce20_Elem64 { int unk0; int unk4; int unk8; int unkC; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; };
+struct hkgpConvexHullImpl_Elem16 { int unk0; int unk4; int unk8; int unkC; };
+struct hkgpConvexHullImpl_Elem48 { int unk0; int unk4; int unk8; int unkC; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; };
+struct hkgpConvexHullImpl_Elem64 { int unk0; int unk4; int unk8; int unkC; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; };
 
 void __fastcall ClearPointBlocks(hkArrayBase<void*>* blocks) throw();
-struct S_00d7ce20_FreeListA {
+struct hkgpConvexHullImpl_FreeListA {
     hkArrayBase<void*> m_kBlocks;
     int unkC;
     int unk10;
     int unk14;
     void FreeAll() throw();
-    ~S_00d7ce20_FreeListA() throw()
+    ~hkgpConvexHullImpl_FreeListA() throw()
     {
         FreeAll();
         ClearPointBlocks(&m_kBlocks);
     }
 };
-struct S_00d7ce20_Base {
-    virtual ~S_00d7ce20_Base() throw() {}
+struct hkgpConvexHullImpl_Base {
+    virtual ~hkgpConvexHullImpl_Base() throw() {}
 };
-struct S_00d7ce20_Pools : S_00d7ce20_Base {
+struct hkgpConvexHullImpl_Pools : hkgpConvexHullImpl_Base {
     int unk4;
-    S_00d7ce20_FreeListA m_kPointA;
+    hkgpConvexHullImpl_FreeListA m_kPointA;
     QueuedElements_hkgpconvexhull m_kPointB;
     int unk44;
-    virtual ~S_00d7ce20_Pools() throw()
+    virtual ~hkgpConvexHullImpl_Pools() throw()
     {
         ::FlushQueuedElements(&m_kPointB);
-        fnv_00d7c8d0::DestroyQueuedElements(&m_kPointB);
+        fnv_DestroyQueuedElements::DestroyQueuedElements(&m_kPointB);
     }
 };
 
-struct FUN_00d7ce20 {
+struct hkgpConvexHullImpl_View {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d7ce20_Pools m_pools;
-    hkArray<S_00d7ce20_Elem64> m_48;
-    hkArray<S_00d7ce20_Elem16> m_54;
-    hkArray<S_00d7ce20_Elem48> m_60;
+    hkgpConvexHullImpl_Pools m_pools;
+    hkArray<hkgpConvexHullImpl_Elem64> m_48;
+    hkArray<hkgpConvexHullImpl_Elem16> m_54;
+    hkArray<hkgpConvexHullImpl_Elem48> m_60;
 
     void hkgpConvexHullImpl_reset(int) throw();
-    ~FUN_00d7ce20() throw();
+    ~hkgpConvexHullImpl_View() throw();
 };
 
 // @fnv 0x00d7ce20
+// src: XBOX_RETAIL_PDB 0x00d7ce20
 // pdb: hkgpConvexHullImpl::~hkgpConvexHullImpl | hkgpConvexHull.obj | retail, object-file gap fill, high
-FUN_00d7ce20::~FUN_00d7ce20() throw()
+hkgpConvexHullImpl_View::~hkgpConvexHullImpl_View() throw()
 {
     hkgpConvexHullImpl_reset(0);
 }
-}  // namespace fnv_00d7ce20
+}  // namespace fnv_hkgpConvexHullImpl
 
 struct UnknownBlock {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -1217,33 +1218,34 @@ Node *PoolList::hkgpAbstractMeshDefinitions_List_hkgpConvexHullImpl_Vertex_hkgpA
     return node;
 }
 
-namespace fnv_00d7f060 {
-struct D76940Shell { void ReleaseStorage_00d76940(); };
+namespace fnv_ScalarDeletingDestructor {
+struct D76940Shell { void FinishA(); };
 struct D7f060Owner;
 
 BSAudio* __cdecl hkMemoryRouter_getInstance();
 struct D7f060Owner {
     int unk00;
     unsigned short soundId;
-    D7f060Owner* FUN_00d7f060(unsigned int flags);
+    D7f060Owner* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00d76940, and if flags has bit 0 set, releases this object's soundId through the audio service, then returns this.
+// Calls FinishA, and if flags has bit 0 set, releases this object's soundId through the audio service, then returns this.
 // @fnv 0x00d7f060
+// src: EXE 0x00d7f060
 // pdb: hkgpConvexHull::`scalar deleting destructor' | hkgpConvexHull.obj | retail, vtable slot, high
-D7f060Owner* D7f060Owner::FUN_00d7f060(unsigned int flags)
+D7f060Owner* D7f060Owner::ScalarDeletingDestructor(unsigned int flags)
 {
-    ((D76940Shell*)this)->ReleaseStorage_00d76940();
+    ((D76940Shell*)this)->FinishA();
     if (flags & 1) {
         BSAudio* audio = hkMemoryRouter_getInstance();
         reinterpret_cast<hkMemoryAllocator*>(audio->pListener)->blockFree(this, soundId);
     }
     return this;
 }
-}  // namespace fnv_00d7f060
+}  // namespace fnv_ScalarDeletingDestructor
 
-extern float DAT_0106ea1c;
+extern float s_faderClearedAlpha_0106ea1c;
 
-class FUN_00d74d40_cls
+class hkgpConvexHull_BuildConfig_BuildConfig_Class
 {
 public:
     unsigned char m_00;
@@ -1255,15 +1257,15 @@ public:
     volatile unsigned char m_0c;
     volatile unsigned char m_0d;
 
-    FUN_00d74d40_cls* hkgpConvexHull_BuildConfig_BuildConfig();
+    hkgpConvexHull_BuildConfig_BuildConfig_Class* hkgpConvexHull_BuildConfig_BuildConfig();
 };
 
-// Sets m_04 from DAT_0106ea1c and initialises the byte flags m_00 and m_08 through m_0d, then returns this.
+// Sets m_04 from s_faderClearedAlpha_0106ea1c and initialises the byte flags m_00 and m_08 through m_0d, then returns this.
 // @fnv 0x00d74d40
 // src: HAVOK_LIB 0x00d74d40
-FUN_00d74d40_cls* FUN_00d74d40_cls::hkgpConvexHull_BuildConfig_BuildConfig()
+hkgpConvexHull_BuildConfig_BuildConfig_Class* hkgpConvexHull_BuildConfig_BuildConfig_Class::hkgpConvexHull_BuildConfig_BuildConfig()
 {
-    m_04 = DAT_0106ea1c;
+    m_04 = s_faderClearedAlpha_0106ea1c;
     m_00 = 0;
     m_08 = 0;
     m_09 = 1;
@@ -1274,19 +1276,19 @@ FUN_00d74d40_cls* FUN_00d74d40_cls::hkgpConvexHull_BuildConfig_BuildConfig()
     return this;
 }
 
-struct FUN_00d74d70_cls {
+struct hkgpConvexHull_SimplifyConfig_SimplifyConfig_Class {
     int m_00;
     unsigned char m_04;
     float m_08;
     float m_0c;
     unsigned char m_10;
     unsigned char m_11;
-    FUN_00d74d70_cls* hkgpConvexHull_SimplifyConfig_SimplifyConfig();
+    hkgpConvexHull_SimplifyConfig_SimplifyConfig_Class* hkgpConvexHull_SimplifyConfig_SimplifyConfig();
 };
 
 // @fnv 0x00d74d70
 // src: HAVOK_LIB 0x00d74d70
-FUN_00d74d70_cls* FUN_00d74d70_cls::hkgpConvexHull_SimplifyConfig_SimplifyConfig() {
+hkgpConvexHull_SimplifyConfig_SimplifyConfig_Class* hkgpConvexHull_SimplifyConfig_SimplifyConfig_Class::hkgpConvexHull_SimplifyConfig_SimplifyConfig() {
     volatile int* p00 = (volatile int*)&m_00;
     *p00 = -1;
     m_04 = 1;
@@ -1301,20 +1303,20 @@ FUN_00d74d70_cls* FUN_00d74d70_cls::hkgpConvexHull_SimplifyConfig_SimplifyConfig
     return this;
 }
 
-extern float DAT_0104da4c;
+extern float LC_EPS;
 
-struct FUN_00d74d90_cls {
+struct InitializeBuildDefaults_Class {
     int m_i00;
     float m_f04;
 
-    FUN_00d74d90_cls* InitializeFields_00d74d90();
+    InitializeBuildDefaults_Class* InitializeBuildDefaults();
 };
 
 // @fnv 0x00d74d90
 // src: GUESS 0x00d74d90 (confidence: low)
-FUN_00d74d90_cls* FUN_00d74d90_cls::InitializeFields_00d74d90()
+InitializeBuildDefaults_Class* InitializeBuildDefaults_Class::InitializeBuildDefaults()
 {
-    m_f04 = DAT_0104da4c;
+    m_f04 = LC_EPS;
     m_i00 = 1;
     return this;
 }
@@ -1429,7 +1431,7 @@ struct SpawnedInner {
     int m_i1a8;
 };
 
-struct FUN_00d74e10_cls {
+struct GetInnerField1A8_Class {
     int unk00;
     int unk04;
     SpawnedInner* m_pInner;
@@ -1439,18 +1441,18 @@ struct FUN_00d74e10_cls {
 
 // @fnv 0x00d74e10
 // src: GUESS 0x00d74e10 (confidence: medium)
-int FUN_00d74e10_cls::GetInnerField1A8()
+int GetInnerField1A8_Class::GetInnerField1A8()
 {
     return m_pInner->m_i1a8;
 }
 
-struct FUN_00d74e20_class {
+struct GetFieldAtD0_Class {
     void* m_00; void* m_04; char* m_08;
     hkVector4 __thiscall GetFieldAtD0();
 };
 // Returns the four-int value stored at offset 0xd0 from the pointer in m_08.
 // @fnv 0x00d74e20
-hkVector4 FUN_00d74e20_class::GetFieldAtD0() {
+hkVector4 GetFieldAtD0_Class::GetFieldAtD0() {
     return *reinterpret_cast<const hkVector4*>(m_08+0xd0);
 }
 
@@ -1468,36 +1470,36 @@ struct Inner {
     int m_i28;
 };
 
-struct FUN_00d75050_cls {
+struct GetVertexCount_Class {
     int unk00;
     int unk04;
     Inner* m_pInner;
 
-    int EvaluateValue_00d75050();
+    int GetVertexCount();
 };
 
 // @fnv 0x00d75050
-// src: GUESS 0x00d75050 (confidence: low)
-int FUN_00d75050_cls::EvaluateValue_00d75050()
+// src: GUESS 0x00d75050 (confidence: medium)
+int GetVertexCount_Class::GetVertexCount()
 {
     return m_pInner->m_i28;
 }
 
-struct FUN_00d7a180_target {
-    void ProcessEntries_00d7a180();
+struct GetCentroid_target {
+    void GetCentroid();
 };
 
-struct FUN_00d752d0_cls {
+struct GetImplCentroid_Class {
     void* m_00;
     void* m_04;
-    FUN_00d7a180_target* m_08;
-    void ForwardCall_00d752d0();
+    GetCentroid_target* m_08;
+    void GetImplCentroid();
 };
 
 // @fnv 0x00d752d0
-// src: GUESS 0x00d752d0 (confidence: low)
-void FUN_00d752d0_cls::ForwardCall_00d752d0() {
-    m_08->ProcessEntries_00d7a180();
+// src: GUESS 0x00d752d0 (confidence: medium)
+void GetImplCentroid_Class::GetImplCentroid() {
+    m_08->GetCentroid();
 }
 
 extern hkError* g_diagLogger;
@@ -1615,7 +1617,7 @@ struct DiagState {
     unsigned char m_1b4;
 };
 
-struct FUN_00d75390_cls {
+struct getSurfaceArea_Class {
     unsigned int unk00;
     unsigned int unk04;
     DiagState* m_08;
@@ -1625,7 +1627,7 @@ struct FUN_00d75390_cls {
 // @fnv 0x00d75390
 // src: XBOX_RETAIL_PDB 0x00d75390
 // pdb: hkgpConvexHull::getSurfaceArea | hkgpConvexHull.obj | retail, object-file gap fill, high
-float FUN_00d75390_cls::hkgpConvexHull_getSurfaceArea() {
+float getSurfaceArea_Class::hkgpConvexHull_getSurfaceArea() {
     DiagState* st = m_08;
     if (st->m_1b4 != 0) {
     } else {
@@ -1643,89 +1645,89 @@ float FUN_00d75390_cls::hkgpConvexHull_getSurfaceArea() {
 
 extern "C" double __cdecl pow(double base, double exponent);
 
-extern const double DAT_010d35e8;
-extern const double DAT_010d35e0;
+extern const double kDouble_0p666667;
+extern const double kDouble_4p83598;
 
-struct FUN_00d75440_cls {
+struct getSphericity_Class {
     float hkgpConvexHull_getVolume();
     double hkgpConvexHull_getSurfaceArea();
     float hkgpConvexHull_getSphericity();
 };
 
-// Raises the value from FUN_00d752e0 to DAT_010d35e8, scales by DAT_010d35e0, divides by GetMass and returns the float result.
+// Raises the value from getVolume to kDouble_0p666667, scales by kDouble_4p83598, divides by GetMass and returns the float result.
 // @fnv 0x00d75440
 // src: XBOX_RETAIL_PDB 0x00d75440
 // pdb: hkgpConvexHull::getSphericity | hkgpConvexHull.obj | retail, object-file gap fill, high
-float FUN_00d75440_cls::hkgpConvexHull_getSphericity()
+float getSphericity_Class::hkgpConvexHull_getSphericity()
 {
     float base = this->hkgpConvexHull_getVolume();
-    float powered = (float)pow((double)base, DAT_010d35e8);
-    double scaled = (double)powered * DAT_010d35e0;
+    float powered = (float)pow((double)base, kDouble_0p666667);
+    double scaled = (double)powered * kDouble_4p83598;
     double dDivisor = this->hkgpConvexHull_getSurfaceArea();
     return (float)(scaled / dDivisor);
 }
 
-struct FUN_00d75820_Tmp8 {
+struct hkgpConvexHull_Tmp8 {
     int m00;
     int m04;
 };
 
-struct FUN_00d75820_Target {
-    void ProcessEntries_00d7a200(int a, float b, FUN_00d75820_Tmp8* c, int d);
+struct hkgpConvexHull_Target {
+    void S__Owner(int a, float b, hkgpConvexHull_Tmp8* c, int d);
 };
 
-struct FUN_00d75820_cls {
+struct classify_Class {
     int m00;
     int m04;
-    FUN_00d75820_Target* m08;
+    hkgpConvexHull_Target* m08;
 
     void hkgpConvexHull_classify(int plane, float thickness, int bounds);
 };
 
-// Builds a temporary FUN_00d75820_Tmp8 and forwards a1, a2, its address and a3 to m08's FUN_00d7a200.
+// Builds a temporary hkgpConvexHull_Tmp8 and forwards a1, a2, its address and a3 to m08's S__Owner.
 // @fnv 0x00d75820
 // src: XBOX_RETAIL_PDB 0x00d75820
 // pdb: hkgpConvexHull::classify | hkgpConvexHull.obj | retail, object-file gap fill, high
 // pdb params: plane, thickness, bounds
 // pdb locals: counts
-void FUN_00d75820_cls::hkgpConvexHull_classify(int plane, float thickness, int bounds)
+void classify_Class::hkgpConvexHull_classify(int plane, float thickness, int bounds)
 {
-    FUN_00d75820_Tmp8 tmpArg;
-    this->m08->ProcessEntries_00d7a200(plane, thickness, &tmpArg, bounds);
+    hkgpConvexHull_Tmp8 tmpArg;
+    this->m08->S__Owner(plane, thickness, &tmpArg, bounds);
 }
 
-struct FUN_00d7b330_cls {
-    void ProcessEntries_00d7b330(int a1, int a2, float a3);
+struct IsPointInsideHull_Class {
+    void IsPointInsideHull(int a1, int a2, float a3);
 };
 
-struct FUN_00d76100_cls {
+struct hkgpConvexHull_isPointInside_Class {
     void* unk00;
     void* unk04;
-    FUN_00d7b330_cls* m_08;
+    IsPointInsideHull_Class* m_08;
     void hkgpConvexHull_isPointInside(int a1, int a2, float a3);
 };
 
 // @fnv 0x00d76100
 // src: HAVOK_LIB 0x00d76100
-void FUN_00d76100_cls::hkgpConvexHull_isPointInside(int a1, int a2, float a3) {
-    m_08->ProcessEntries_00d7b330(a1, a2, a3);
+void hkgpConvexHull_isPointInside_Class::hkgpConvexHull_isPointInside(int a1, int a2, float a3) {
+    m_08->IsPointInsideHull(a1, a2, a3);
 }
 
-struct FUN_00d7caa0_class {
-    void __thiscall ProcessEntries_00d7caa0(float, int);
+struct buildBevelPlanes_hkgpConvexHullImpl_PositionAsTransform_Class {
+    void __thiscall buildBevelPlanes_hkgpConvexHullImpl_PositionAsTransform(float, int);
 };
 
-struct FUN_00d76920_class {
+struct hkgpConvexHull_fetchBevelPlanes_Class {
     void* m_00;
     void* m_04;
-    FUN_00d7caa0_class* m_08;
+    buildBevelPlanes_hkgpConvexHullImpl_PositionAsTransform_Class* m_08;
     void hkgpConvexHull_fetchBevelPlanes(float, int);
 };
 
 // @fnv 0x00d76920
 // src: HAVOK_LIB 0x00d76920
-void __thiscall FUN_00d76920_class::hkgpConvexHull_fetchBevelPlanes(float f, int i) {
-    m_08->ProcessEntries_00d7caa0(f, i);
+void __thiscall hkgpConvexHull_fetchBevelPlanes_Class::hkgpConvexHull_fetchBevelPlanes(float f, int i) {
+    m_08->buildBevelPlanes_hkgpConvexHullImpl_PositionAsTransform(f, i);
 }
 
 struct SpawnedObject {
@@ -1738,40 +1740,40 @@ struct TailCallee {
     void Tail();
 };
 
-class FUN_00d77bc0_cls {
+class ForwardToImpl_Class {
 public:
-    void UpdateFields_00d77bc0();
+    void ForwardToImpl();
 };
 
 // @fnv 0x00d77bc0
 // src: GUESS 0x00d77bc0 (confidence: low)
-void FUN_00d77bc0_cls::UpdateFields_00d77bc0() {
+void ForwardToImpl_Class::ForwardToImpl() {
     SpawnedObject* self = reinterpret_cast<SpawnedObject*>(this);
     TailCallee* next = reinterpret_cast<TailCallee*>(self->m_08);
     next->Tail();
 }
 
-namespace fnv_00d77bd0 {
+namespace fnv_DecimateVertices {
 struct Inner
 {
     void hkgpConvexHullImpl_decimateVertices();
 };
 
-struct FUN_00d77bd0_cls
+struct DecimateVertices_Class
 {
     int unk00;
     int unk04;
     Inner* m_pInner;
-    void ForwardCall_00d77bd0();
+    void DecimateVertices();
 };
 
 // @fnv 0x00d77bd0
-// src: GUESS 0x00d77bd0 (confidence: low)
-void FUN_00d77bd0_cls::ForwardCall_00d77bd0()
+// src: GUESS 0x00d77bd0 (confidence: medium)
+void DecimateVertices_Class::DecimateVertices()
 {
     m_pInner->hkgpConvexHullImpl_decimateVertices();
 }
-}  // namespace fnv_00d77bd0
+}  // namespace fnv_DecimateVertices
 
 struct ArgPair
 {
@@ -1781,7 +1783,7 @@ struct ArgPair
 
 void __cdecl hkgpConvexHull_createCompound(int first, ArgPair* apPairs, int count);
 
-// Builds an ArgPair from a1 and a2 and passes it with a0 and count 2 to FUN_00d78ea0.
+// Builds an ArgPair from a1 and a2 and passes it with a0 and count 2 to hkgpConvexHull_createCompound.
 // @fnv 0x00d79060
 void __cdecl CallWithPair(int aiFirst, int aiFirstValue, int aiSecondValue)
 {
@@ -1801,21 +1803,21 @@ struct D79090Owner {
     int unk04;
     D79090Target* m_target;
 
-    void ForwardCall_00d79090();
+    void UpdateOwnedImpl();
 };
 
 // @fnv 0x00d79090
 // src: GUESS 0x00d79090 (confidence: low)
-void D79090Owner::ForwardCall_00d79090()
+void D79090Owner::UpdateOwnedImpl()
 {
     m_target->update();
 }
 
-// FUN_00d79510 (0x00d79510, 102 bytes)
+// booleanSubtraction (0x00d79510, 102 bytes)
 //
 // The function walks the item table of a record and asks every item to
 // "do it" (the virtual at vtable slot 0, called with the argument 1).
-// Before that it hands the record to FUN_00d79250 (0x00d79250) with five
+// Before that it hands the record to booleanSplit (0x00d79250) with five
 // arguments: the two leading pointers, the address of the third parameter
 // (the callee clears *arg3), the record itself (the callee clears the
 // record's +4 field) and the float.
@@ -1824,48 +1826,48 @@ void D79090Owner::ForwardCall_00d79090()
 // call relocation to the original's own target 0x00d79250.
 
 // an item of the table: a virtual at vtable slot 0
-struct FUN_00d79510_Item {
-    virtual void FUN_00d79510_doIt(int);
+struct booleanSubtraction_Item {
+    virtual void booleanSubtraction_doIt(int);
 };
 
 // the record the table lives in: the item array at +0, the count at +4
-struct FUN_00d79510_Record {
-    FUN_00d79510_Item** m_00;
+struct hkgpConvexHull_Record {
+    booleanSubtraction_Item** m_00;
     int m_04;
 };
 
 // the third parameter: an object with a virtual at vtable slot 0
-struct FUN_00d79510_Object {
-    virtual void FUN_00d79510_doIt(int);
+struct booleanSubtraction_Class {
+    virtual void booleanSubtraction_doIt(int);
     int m_04;
 };
 
-struct FUN_00d79510_A;
-struct FUN_00d79510_B;
+struct hkgpConvexHull_A;
+struct hkgpConvexHull_B;
 
-void __cdecl FUN_00d79250_helper(FUN_00d79510_A* operandA, FUN_00d79510_B* operandB,
-                                 FUN_00d79510_Object** inside, void* outside, float thickness);
+void __cdecl booleanSplit_helper(hkgpConvexHull_A* operandA, hkgpConvexHull_B* operandB,
+                                 booleanSubtraction_Class** inside, void* outside, float thickness);
 
-// Calls FUN_00d79250_helper, then either invokes doIt(1) on the returned object or on each item from start to m_04, resetting m_04 to 0.
+// Calls booleanSplit_helper, then either invokes doIt(1) on the returned object or on each item from start to m_04, resetting m_04 to 0.
 // @fnv 0x00d79510
-// src: HAVOK_LIB 0x00d79510
+// src: XBOX_RETAIL_PDB 0x00d79510
 // pdb: hkgpConvexHull::booleanSubtraction | hkgpConvexHull.obj | retail, object-file gap fill, high
 // pdb params: operandA, operandB, output, thickness
 // pdb locals: intersection
-bool __cdecl hkgpConvexHull_booleanSubtraction(FUN_00d79510_A* operandA, FUN_00d79510_B* operandB,
-                          FUN_00d79510_Object* output, float thickness)
+bool __cdecl hkgpConvexHull_booleanSubtraction(hkgpConvexHull_A* operandA, hkgpConvexHull_B* operandB,
+                          booleanSubtraction_Class* output, float thickness)
 {
-    int start = ((FUN_00d79510_Record*)output)->m_04;
-    FUN_00d79510_Record* p = (FUN_00d79510_Record*)output;
-    FUN_00d79250_helper(operandA, operandB, &output, output, thickness);
+    int start = ((hkgpConvexHull_Record*)output)->m_04;
+    hkgpConvexHull_Record* p = (hkgpConvexHull_Record*)output;
+    booleanSplit_helper(operandA, operandB, &output, output, thickness);
     if (output) {
-        output->FUN_00d79510_doIt(1);
+        output->booleanSubtraction_doIt(1);
         return true;
     }
     for (int i = start; i < p->m_04; i++) {
-        FUN_00d79510_Item* pItem = p->m_00[i];
+        booleanSubtraction_Item* pItem = p->m_00[i];
         if (pItem) {
-            pItem->FUN_00d79510_doIt(1);
+            pItem->booleanSubtraction_doIt(1);
         }
     }
     p->m_04 = 0;
@@ -2002,7 +2004,7 @@ void __fastcall FlushQueuedElements(QueuedElements_hkgpconvexhull* self)
     self->m_10 = 0;
 }
 
-// FUN_00d7c2a0 - create a new object of type 0x808 and append it to the
+// hkGeometryProcessing_PoolAllocator_struct_hkgpConvexHullImpl_Vertex_32_struct_hkContainerHeapAllocator_allocateNewPool - create a new object of type 0x808 and append it to the
 // item list of this container.
 //
 // The container keeps an array of item pointers (m_00), the number of items
@@ -2020,7 +2022,7 @@ struct SlotRef {
 
 static __forceinline SlotRef MakeSlot(void** a, int i) { SlotRef r; r.m_slot = a + i; return r; }
 
-struct FUN_00d7c2a0_cls {
+struct hkGeometryProcessing_PoolAllocator_struct_hkgpConvexHullImpl_Vertex_32_struct_hkContainerHeapAllocator_allocateNewPool_Class {
     void** m_00;
     int m_04;
     int m_08;
@@ -2032,7 +2034,7 @@ struct FUN_00d7c2a0_cls {
 // pdb: hkGeometryProcessing::PoolAllocator<hkgpConvexHullImpl::Vertex,32,hkContainerHeapAllocator>::allocateNewPool | hkgpConvexHull.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkgpAbstractMeshDefinitions::List<hkgpConvexHullImpl::Triangle,hkgpAbstractMeshDefinitions::List<hkgpConvexHullImpl::Vertex,hkgpConvexHull::Vertex,hkGeometryProcessing::PoolAllocator<hkgpConvexHullImpl::Vertex,32,hkContainerHeapAllocator> >::Item,hkGeometryProcessing::PoolAllocator<hkgpConvexHullImpl::Triangle,32,hkContainerHeapAllocator> >::reset
 // pdb locals: pool
-void* FUN_00d7c2a0_cls::hkGeometryProcessing_PoolAllocator_struct_hkgpConvexHullImpl_Vertex_32_struct_hkContainerHeapAllocator_allocateNewPool()
+void* hkGeometryProcessing_PoolAllocator_struct_hkgpConvexHullImpl_Vertex_32_struct_hkContainerHeapAllocator_allocateNewPool_Class::hkGeometryProcessing_PoolAllocator_struct_hkgpConvexHullImpl_Vertex_32_struct_hkContainerHeapAllocator_allocateNewPool()
 {
     hkMemoryRouter* pManager = hkMemoryRouter_getInstance();
     void* prev = 0;
@@ -2114,7 +2116,7 @@ void D7C850_Class::ClearAndFlush()
     m_00 = 0;
 }
 
-extern char DAT_0103d078;
+extern char g_szClosingParenthesis;
 
 struct RetBlock64
 {
@@ -2153,7 +2155,7 @@ struct SharedOwner
 	unsigned char m_b1B4;
 };
 
-class FUN_00d75490_cls
+class getLocalInertia_Class
 {
 public:
 	int unk00;
@@ -2167,7 +2169,7 @@ public:
 // src: XBOX_RETAIL_PDB 0x00d75490
 // pdb: hkgpConvexHull::getLocalInertia | hkgpConvexHull.obj | retail, object-file gap fill, high
 // pdb params: inertiaSpace, inertiaDiagonal
-void FUN_00d75490_cls::hkgpConvexHull_getLocalInertia(RetBlock64 *inertiaSpace, RetBlock16 *inertiaDiagonal)
+void getLocalInertia_Class::hkgpConvexHull_getLocalInertia(RetBlock64 *inertiaSpace, RetBlock16 *inertiaDiagonal)
 {
 	SharedOwner *pOwner = m_pSharedOwner;
 	if (pOwner->m_b1B4 == 0)
@@ -2177,8 +2179,8 @@ void FUN_00d75490_cls::hkgpConvexHull_getLocalInertia(RetBlock64 *inertiaSpace, 
 		hkErrStream& dbgStr = *reinterpret_cast<hkErrStream*>(streamStorage);
 
 		new(&dbgStr) hkErrStream(buf, 0x200);
-		dbgStr.hkOstream::operator<<("No mass properties available (") << static_cast<unsigned int>(pOwner->m_i1B0) << &DAT_0103d078;
-		hkError* pAssertMgr = DAT_01268360;
+		dbgStr.hkOstream::operator<<("No mass properties available (") << static_cast<unsigned int>(pOwner->m_i1B0) << &g_szClosingParenthesis;
+		hkError* pAssertMgr = s_instance_01268360;
 		if (pAssertMgr->message(3, 0x79f9d887, (char *)buf, ".\\GeometryProcessing\\ConvexHull\\hkgpConvexHull.cpp", 0x14e))
 		{
 			__debugbreak();
@@ -2231,21 +2233,21 @@ void D76250Shape::CopyVerticesToArray(hkArrayBase<hkVector4>& vertices) const
     }
 }
 
-struct FUN_00d81510_cls {
+struct build_Class {
     void hkgpConvexHullImpl_build(int a1, int a2, int forcePlanar, int domain);
 };
 
-struct FUN_00d77320_cls {
+struct CopyAndDispatch_Class {
     int unk00;
     int unk04;
-    FUN_00d81510_cls* m_08;
+    build_Class* m_08;
 
     void CopyAndDispatch(int* a1, int a2, const __m128* a3, const unsigned int* a4);
 };
 
-// Copies four unsigned ints from a4 into m_08, stores the __m128 from a3 at offset 0xe0, then calls FUN_00d81510 on m_08 with a1, a2, 1, 0.
+// Copies four unsigned ints from a4 into m_08, stores the __m128 from a3 at offset 0xe0, then calls build on m_08 with a1, a2, 1, 0.
 // @fnv 0x00d77320
-void FUN_00d77320_cls::CopyAndDispatch(int* a1, int a2, const __m128* pVec, const unsigned int* pUInts)
+void CopyAndDispatch_Class::CopyAndDispatch(int* a1, int a2, const __m128* pVec, const unsigned int* pUInts)
 {
     unsigned int* dst = (unsigned int*)m_08;
     dst[0] = pUInts[0];
@@ -2256,20 +2258,20 @@ void FUN_00d77320_cls::CopyAndDispatch(int* a1, int a2, const __m128* pVec, cons
     m_08->hkgpConvexHullImpl_build((int)a1, a2, 1, 0);
 }
 
-struct FnvCpu_FUN_00d74e00_CpuObject {
+struct GetValue_FnvCpu_FUN_CpuObject {
     unsigned int unk00;
     unsigned int unk04;
     int value;
-    int GetValue_00d74e00();
+    int GetValue();
 };
 // @fnv 0x00d74e00
 // src: GUESS 0x00d74e00 (confidence: high)
-int FnvCpu_FUN_00d74e00_CpuObject::GetValue_00d74e00()
+int GetValue_FnvCpu_FUN_CpuObject::GetValue()
 {
     return value;
 }
 
-struct S_00d752e0_Entity {
+struct hkgpConvexHull_Entity {
     int unk000;
     int unk004;
     int unk008;
@@ -2382,34 +2384,34 @@ struct S_00d752e0_Entity {
     char unk1b4;
 };
 
-struct S_00d752e0_Class {
+struct getVolume_Class {
     int unk00;
     int unk04;
-    S_00d752e0_Entity* unk08;
+    hkgpConvexHull_Entity* unk08;
     float hkgpConvexHull_getVolume();
 };
 
-extern const char str_010d3540[];
-extern const char str_010d358c[];
+extern const char str_GeometryProcessingConvexHull_010d3540[];
+extern const char str_NoMassPropertiesAvailable[];
 
 // If the entity's unk1b4 is zero, builds a message via a local helper and asserts on failure, then returns the entity's unk1a0.
 // @fnv 0x00d752e0
-// src: HAVOK_LIB 0x00d752e0
+// src: XBOX_RETAIL_PDB 0x00d752e0
 // pdb: hkgpConvexHull::getVolume | hkgpConvexHull.obj | retail, upstream name already matches, high
-float S_00d752e0_Class::hkgpConvexHull_getVolume() {
-    S_00d752e0_Entity* entity = this->unk08;
+float getVolume_Class::hkgpConvexHull_getVolume() {
+    hkgpConvexHull_Entity* entity = this->unk08;
     if (entity->unk1b4 == 0) {
         unsigned int streamStorage[sizeof(hkErrStream) / sizeof(unsigned int) + 128];
         hkErrStream& localBuilder = *reinterpret_cast<hkErrStream*>(streamStorage);
         new(&localBuilder) hkErrStream(streamStorage + sizeof(hkErrStream) / sizeof(unsigned int), 0x200);
 
-        localBuilder.hkOstream::operator<<(str_010d358c) << static_cast<unsigned int>(entity->unk1b0) << &DAT_0103d078;
+        localBuilder.hkOstream::operator<<(str_NoMassPropertiesAvailable) << static_cast<unsigned int>(entity->unk1b0) << &g_szClosingParenthesis;
 
-        if (DAT_01268360->message(
+        if (s_instance_01268360->message(
                 3,
                 0x79f9d887,
                 reinterpret_cast<char*>(streamStorage + sizeof(hkErrStream) / sizeof(unsigned int)),
-                str_010d3540,
+                str_GeometryProcessingConvexHull_010d3540,
                 0x14e)) {
             __debugbreak();
         }
@@ -2551,7 +2553,7 @@ void Hkgpconvexhull_SortDistanceVectors(DistanceVector* apVectors,int aiLow,int 
     }
 }
 
-struct S00d7d1c0_M08 {
+struct hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy_M08 {
     int f00;
     int f04;
     int f08;
@@ -2561,31 +2563,31 @@ struct S00d7d1c0_M08 {
     void FreeAll();
     void ClearAndFlush();
 };
-struct S00d7d1c0_Base {
+struct hkBaseObject_Base {
     virtual void v0();
     virtual void v1();
     virtual void v2(void* p, int size);
     unsigned short m04;
 };
 inline void* operator new(unsigned int, void* p) { return p; }
-struct S00d7d1c0_Derived : S00d7d1c0_Base {
-    S00d7d1c0_M08 m08;
+struct hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy_Derived : hkBaseObject_Base {
+    hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy_M08 m08;
     QueuedElements_hkgpconvexhull m20;
-    ~S00d7d1c0_Derived() {
+    ~hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy_Derived() {
         FlushQueuedElements(&m20);
-        fnv_00d7c8d0::DestroyQueuedElements(&m20);
+        fnv_DestroyQueuedElements::DestroyQueuedElements(&m20);
         m08.FreeAll();
         m08.ClearAndFlush();
     }
-    S00d7d1c0_Derived* hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy(int flags);
+    hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy_Derived* hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy(int flags);
 };
 // @fnv 0x00d7d1c0
 // src: COMMUNITY 0x00d7d1c0
 // pdb: hkgpAbstractMesh<hkgpConvexHullImpl::Edge,hkgpConvexHullImpl::Vertex,hkgpConvexHullImpl::Triangle,hkContainerHeapAllocator>::`scalar deleting destructor' | hkgpConvexHull.obj | retail, vtable slot, high
-S00d7d1c0_Derived* S00d7d1c0_Derived::hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy(int flags)
+hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy_Derived* hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy_Derived::hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy(int flags)
 {
-    this->~S00d7d1c0_Derived();
-    new (static_cast<S00d7d1c0_Base*>(this)) S00d7d1c0_Base();
+    this->~hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_Destroy_Derived();
+    new (static_cast<hkBaseObject_Base*>(this)) hkBaseObject_Base();
     if (flags & 1) {
         hkMemoryRouter* r = (hkMemoryRouter*)hkMemoryRouter_getInstance();
         r->m_heap->blockFree(this, m04);
@@ -2601,7 +2603,7 @@ extern "C" void _mm_store_ps(float*, __m128);
 // Writes a 4x4 array using the input components and the value minus 1.
 // @fnv 0x00d74c70
 // src: GUESS 0x00d74c70 (confidence: low)
-void __cdecl Hkgpconvexhull_ComputeValues_00d74c70(const __m128* input, float value, float* apMatrix)
+void __cdecl BuildTransformFromQuadricScale(const __m128* input, float value, float* apMatrix)
 {
     float scalar = value - 1.0f;
     __m128 vector = *input;
@@ -2633,12 +2635,12 @@ void __cdecl Hkgpconvexhull_ComputeValues_00d74c70(const __m128* input, float va
 
 extern "C" __m128 _mm_sub_ps(__m128, __m128);
 extern "C" __m128 _mm_mul_ps(__m128, __m128);
-extern const double DAT_010d3698;
-extern const float DAT_010d3690;
-extern const double DAT_010d3688;
+extern const double kDouble_8191;
+extern const float kFloat_8191;
+extern const double kDouble_m8192;
 
-struct S00d75fc0_Node {
-    S00d75fc0_Node* next;
+struct HasVertexAtPosition_Node {
+    HasVertexAtPosition_Node* next;
     int unk04;
     int unk08;
     int unk0c;
@@ -2650,12 +2652,12 @@ struct S00d75fc0_Node {
     int keyY;
 };
 
-struct S00d75fc0_Key { int x, y, z; };
+struct HasVertexAtPosition_Key { int x, y, z; };
 
-struct S00d75fc0_Cell {
+struct HasVertexAtPosition_Cell {
     hkVec4 lo;
     hkVec4 hi;
-    S00d75fc0_Key key;
+    HasVertexAtPosition_Key key;
     int unk2c;
     int unk30;
     int unk34;
@@ -2663,10 +2665,10 @@ struct S00d75fc0_Cell {
     int unk3c;
 };
 
-struct S00d75fc0_Cfg {
-    bool Find(S00d75fc0_Key k) const
+struct HasVertexAtPosition_Cfg {
+    bool Find(HasVertexAtPosition_Key k) const
     {
-        for (S00d75fc0_Node* n = head; n; n = n->next) {
+        for (HasVertexAtPosition_Node* n = head; n; n = n->next) {
             if (k.x == n->keyX && k.y == n->keyY)
                 return true;
         }
@@ -2682,7 +2684,7 @@ struct S00d75fc0_Cfg {
     int unk18;
     int unk1c;
     int unk20;
-    S00d75fc0_Node* head;
+    HasVertexAtPosition_Node* head;
     int unk28;
     int unk2c;
     int unk30;
@@ -2737,30 +2739,30 @@ struct S00d75fc0_Cfg {
     __m128 invCellSize;
 };
 
-struct S00d75fc0_Grid {
+struct HasVertexAtPosition_Grid {
     int unk00;
     int unk04;
-    S00d75fc0_Cfg* cfg;
-    bool ProcessEntries_00d75fc0(const hkVec4* pos);
+    HasVertexAtPosition_Cfg* cfg;
+    bool HasVertexAtPosition(const hkVec4* pos);
 };
 
 // Transforms pos into grid cell coordinates using c->origin and c->invCellSize, then returns whether c->Find finds that cell key.
 // @fnv 0x00d75fc0
-// src: GUESS 0x00d75fc0 (confidence: low)
+// src: GUESS 0x00d75fc0 (confidence: medium)
 // pdb: hkgpConvexHull::fetchPlanes | hkgpConvexHull.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkgpConvexHull::fetchPositions
 // pdb params: planes
-bool S00d75fc0_Grid::ProcessEntries_00d75fc0(const hkVec4* apPosition)
+bool HasVertexAtPosition_Grid::HasVertexAtPosition(const hkVec4* apPosition)
 {
-    S00d75fc0_Cfg* c = cfg;
+    HasVertexAtPosition_Cfg* c = cfg;
     hkVec4 v = *apPosition;
     __m128* pv = (__m128*)&v;
     *pv = _mm_mul_ps(_mm_sub_ps(*pv, c->origin), c->invCellSize);
-    S00d75fc0_Cell cell;
+    HasVertexAtPosition_Cell cell;
     for (int i = 0; i < 3; ++i) {
         float x = (&v.x)[i];
-        float t = x > DAT_010d3698 ? DAT_010d3690 : x;
-        float c = t < DAT_010d3688 ? -8192.0f : t;
+        float t = x > kDouble_8191 ? kFloat_8191 : x;
+        float c = t < kDouble_m8192 ? -8192.0f : t;
         float fRoundOffset = c < 0.0f ? -0.5f : 0.5f;
         (&cell.key.x)[i] = (int)(fRoundOffset + c);
     }
@@ -2769,52 +2771,52 @@ bool S00d75fc0_Grid::ProcessEntries_00d75fc0(const hkVec4* apPosition)
 
 extern "C" double fabs(double);
 
-struct S00d78b90_Node {
+struct hkgpConvexHull_Node {
     virtual void Release(int flags);
-    void ForwardCall_00d762f0();
+    void UpdateHeldTarget();
     float hkgpConvexHull_getVolume();
-    bool ForwardCall_00d77bd0(int idx, int arg);
+    bool DecimateVertices(int idx, int arg);
 };
 
-struct S00d78b90_Node2 {
+struct hkgpConvexHull_Node2 {
     float hkgpConvexHull_getVolume();
 };
 
-S00d78b90_Node* hkgpConvexHull_clone();
+hkgpConvexHull_Node* hkgpConvexHull_clone();
 
-struct S00d78b90_Store {
+struct hkgpConvexHull_Store {
     int GetInnerField1A8();
-    int EvaluateValue_00d75050();
+    int GetVertexCount();
 };
 
-struct S00d78b90_Store2 {
-    S00d78b90_Node* hkgpConvexHull_clone();
+struct hkgpConvexHull_Store2 {
+    hkgpConvexHull_Node* hkgpConvexHull_clone();
 };
 
 // @fnv 0x00d78b90
-// src: HAVOK_LIB 0x00d78b90
+// src: XBOX_RETAIL_PDB 0x00d78b90
 // pdb: hkgpConvexHull::volumeSimplify | hkgpConvexHull.obj | retail, upstream name already matches, high
 // pdb params: hull, threshold, ensureContainment
-S00d78b90_Node* hkgpConvexHull_volumeSimplify(S00d78b90_Store* hull, float threshold, int ensureContainment) {
+hkgpConvexHull_Node* hkgpConvexHull_volumeSimplify(hkgpConvexHull_Store* hull, float threshold, int ensureContainment) {
     if (hull->GetInnerField1A8() == 3) {
-        S00d78b90_Node* best = hkgpConvexHull_clone();
+        hkgpConvexHull_Node* best = hkgpConvexHull_clone();
         float f = best->hkgpConvexHull_getVolume();
         int lo = 4;
-        int hi = hull->EvaluateValue_00d75050();
+        int hi = hull->GetVertexCount();
         while (((hi - lo) & ~1) != 0) {
             int mid = (hi + lo) >> 1;
-            S00d78b90_Node* node = ((S00d78b90_Store2*)hull)->hkgpConvexHull_clone();
-            node->ForwardCall_00d762f0();
-            if (!node->ForwardCall_00d77bd0(mid, ensureContainment)) {
+            hkgpConvexHull_Node* node = ((hkgpConvexHull_Store2*)hull)->hkgpConvexHull_clone();
+            node->UpdateHeldTarget();
+            if (!node->DecimateVertices(mid, ensureContainment)) {
                 if (node != 0)
                     node->Release(1);
                 break;
             }
-            float v = ((S00d78b90_Node2*)node)->hkgpConvexHull_getVolume();
+            float v = ((hkgpConvexHull_Node2*)node)->hkgpConvexHull_getVolume();
             float r = (v - f) / f;
             volatile float fAbsRatio = (float)fabs(r);
             if (fAbsRatio < threshold) {
-                S00d78b90_Node* old = best;
+                hkgpConvexHull_Node* old = best;
                 best = node;
                 hi = mid;
                 node = old;
@@ -2878,7 +2880,7 @@ struct PoolBlockArray {
     PoolBlock* AllocateBlock();
 };
 
-struct FUN_00d7efc0_cls {
+struct hkgpAbstractMeshDefinitions_List_hkgpConvexHullImpl_Triangle_hkgpAbstractMeshDefinitions_List_hkgpConvexHullImpl_Vertex_hkgpConvexHull_Vertex_hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Vertex_32_hkContainerHeapAllocator_Item_hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Triangle_32_hkContainerHeapAllocator {
     PoolBlockArray m_kBlocks;
     PoolEntry* m_pFirstNode;
     int m_uiItemCount;
@@ -2888,10 +2890,10 @@ struct FUN_00d7efc0_cls {
 
 // Allocates a new PoolEntry from the pool, copies src->data into it, and prepends it to the m_pFirstNode list.
 // @fnv 0x00d7efc0
-// src: XBOX_RETAIL_PDB 0x00d7efc0 (was HAVOK_LIB)
+// src: XBOX_RETAIL_PDB 0x00d7efc0
 // pdb: hkgpAbstractMeshDefinitions::List<hkgpConvexHullImpl::Triangle,hkgpAbstractMeshDefinitions::List<hkgpConvexHullImpl::Vertex,hkgpConvexHull::Vertex,hkGeometryProcessing::PoolAllocator<hkgpConvexHullImpl::Vertex,32,hkContainerHeapAllocator> >::Item,hkGeometryProcessing::PoolAllocator<hkgpConvexHullImpl::Triangle,32,hkContainerHeapAllocator> >::allocate | hkgpConvexHull.obj | retail, object-file gap fill, high
 // pdb params: value
-PoolEntry* FUN_00d7efc0_cls::hkgpAbstractMeshDefinitions_List_hkgpConvexHullImpl_Triangle_hkgpAbstractMeshDefinitions_List_hkgpConvexHullImpl_Vertex_hkgpConvexHull_Vertex_hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Vertex_32_hkContainerHeapAllocator_Item_hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Triangle_32_hkContainerHeapAllocator_allocate(const PoolEntry* value)
+PoolEntry* hkgpAbstractMeshDefinitions_List_hkgpConvexHullImpl_Triangle_hkgpAbstractMeshDefinitions_List_hkgpConvexHullImpl_Vertex_hkgpConvexHull_Vertex_hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Vertex_32_hkContainerHeapAllocator_Item_hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Triangle_32_hkContainerHeapAllocator::hkgpAbstractMeshDefinitions_List_hkgpConvexHullImpl_Triangle_hkgpAbstractMeshDefinitions_List_hkgpConvexHullImpl_Vertex_hkgpConvexHull_Vertex_hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Vertex_32_hkContainerHeapAllocator_Item_hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Triangle_32_hkContainerHeapAllocator_allocate(const PoolEntry* value)
 {
     PoolBlock* block;
     if (m_kBlocks.m_iElementCount == 0 || m_kBlocks.m_data[0]->freeList == 0)
@@ -2909,7 +2911,7 @@ PoolEntry* FUN_00d7efc0_cls::hkgpAbstractMeshDefinitions_List_hkgpConvexHullImpl
     return node;
 }
 
-struct FUN_00d74db0_cls {
+struct GetField0cAddress_Class {
     void* m_00;
     void* m_04;
     void* m_08;
@@ -2920,7 +2922,7 @@ struct FUN_00d74db0_cls {
 
 // @fnv 0x00d74db0
 // src: GUESS 0x00d74db0 (confidence: low)
-void* FUN_00d74db0_cls::GetField0cAddress() {
+void* GetField0cAddress_Class::GetField0cAddress() {
     return &m_0c;
 }
 
@@ -2930,21 +2932,21 @@ extern "C" __m128 _mm_mul_ps(__m128, __m128);
 extern "C" __m128 _mm_add_ss(__m128, __m128);
 extern "C" void _mm_store_ss(float*, __m128);
 
-extern const hkVec4 DAT_010c44d0;
+extern const hkVec4 negateMask_010c44d0;
 struct ShapeHelper {
     void hkgpConvexHull_getSupportingVertex(const hkVec4* direction, hkVec4* vertexOut);
 };
-// XORs the input with DAT_010c44d0, passes it to ShapeHelper, and returns three component products summed with the input's w.
+// XORs the input with negateMask_010c44d0, passes it to ShapeHelper, and returns three component products summed with the input's w.
 // @fnv 0x00d76840
-// src: GUESS 0x00d76840 (confidence: low)
+// src: GUESS 0x00d76840 (confidence: high)
 // pdb: hkgpConvexHull::getMinimumDistanceFromPlane | hkgpConvexHull.obj | retail, object-file run extension, low
 // pdb params: plane
 // pdb locals: sv
-float Shape::ProcessAndReturnValue_00d76840(const hkVec4& avInput)
+float Shape::GetMinimumDistanceFromPlane(const hkVec4& avInput)
 {
     hkVec4 kNegated;
     hkVec4 kResult;
-    *(__m128*)&kNegated = _mm_xor_ps(*(__m128*)&avInput, *(__m128*)&DAT_010c44d0);
+    *(__m128*)&kNegated = _mm_xor_ps(*(__m128*)&avInput, *(__m128*)&negateMask_010c44d0);
     ((ShapeHelper*)this)->hkgpConvexHull_getSupportingVertex(&kNegated, &kResult);
     __m128 kW;
     if (&avInput) kW = _mm_shuffle_ps(*(__m128*)&avInput, *(__m128*)&avInput, 0xff);
@@ -2957,22 +2959,22 @@ float Shape::ProcessAndReturnValue_00d76840(const hkVec4& avInput)
     return fResult;
 }
 
-struct S00d79250_Obj {
-    virtual ~S00d79250_Obj();
-    int hkgpConvexHull_splitByPlane(const hkVec4& point, S00d79250_Obj** first, S00d79250_Obj** second, float tolerance);
+struct booleanSplit_Class {
+    virtual ~booleanSplit_Class();
+    int hkgpConvexHull_splitByPlane(const hkVec4& point, booleanSplit_Class** first, booleanSplit_Class** second, float tolerance);
 };
-struct S00d79250_World { S00d79250_Obj* hkgpConvexHull_clone(); };
-struct S00d79250_Data {
+struct hkgpConvexHull_World { booleanSplit_Class* hkgpConvexHull_clone(); };
+struct hkgpConvexHull_Data {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     int unk40; int unk44; int unk48; int unk4c; int unk50;
     hkVec4* points;
 };
-struct S00d79250_Shape {
+struct hkgpConvexHull_Shape {
     int unk00; int unk04;
-    S00d79250_Data* data;
+    hkgpConvexHull_Data* data;
     int hkgpConvexHull_getNumPlanes();
-    float ProcessAndReturnValue_00d76840(const hkVec4& point);
+    float GetMinimumDistanceFromPlane(const hkVec4& point);
 };
 void __cdecl hkArrayUtil__reserve(hkMemoryAllocator* mem, void* array, int numElem, int sizeElem);
 template <typename T>
@@ -2988,17 +2990,17 @@ static __forceinline void AppendHullPointer(hkArrayBase<T*>& array, T* value)
     array.m_iElementCount++;
 }
 
-// Selects the remaining point with the highest score and passes it to FUN_00d790a0, updating or disposing of objects based on the result.
+// Selects the remaining point with the highest score and passes it to hkgpConvexHull_splitByPlane, updating or disposing of objects based on the result.
 // @fnv 0x00d79250
-// src: HAVOK_LIB 0x00d79250
+// src: XBOX_RETAIL_PDB 0x00d79250
 // pdb: hkgpConvexHull::booleanSplit | hkgpConvexHull.obj | retail, upstream name already matches, high
 // pdb params: operandA, operandB, inside, outside, thickness
 // pdb locals: planesPool, model, operand, parts
-void __cdecl hkgpConvexHull_booleanSplit(S00d79250_World* operandA, S00d79250_Shape* operandB,
-                          S00d79250_Obj** inside, hkArrayBase<S00d79250_Obj*>* outside, float thickness)
+void __cdecl hkgpConvexHull_booleanSplit(hkgpConvexHull_World* operandA, hkgpConvexHull_Shape* operandB,
+                          booleanSplit_Class** inside, hkArrayBase<booleanSplit_Class*>* outside, float thickness)
 {
-    S00d79250_Obj* current = operandA->hkgpConvexHull_clone();
-    S00d79250_Data* data = operandB->data;
+    booleanSplit_Class* current = operandA->hkgpConvexHull_clone();
+    hkgpConvexHull_Data* data = operandB->data;
     hkArrayBase<int> indices;
     if (inside) *inside = 0;
     if (outside) outside->m_iElementCount = 0;
@@ -3010,9 +3012,9 @@ void __cdecl hkgpConvexHull_booleanSplit(S00d79250_World* operandA, S00d79250_Sh
         indices[i] = i;
     while (current && indices.GetLogicalSize() > 0) {
         int best = 0;
-        float bestScore = operandB->ProcessAndReturnValue_00d76840(data->points[indices[best]]);
+        float bestScore = operandB->GetMinimumDistanceFromPlane(data->points[indices[best]]);
         for (int i = best + 1; i < indices.GetLogicalSize(); i++) {
-            float score = operandB->ProcessAndReturnValue_00d76840(data->points[indices[i]]);
+            float score = operandB->GetMinimumDistanceFromPlane(data->points[indices[i]]);
             if (score > bestScore) {
                 bestScore = score;
                 best = i;
@@ -3022,7 +3024,7 @@ void __cdecl hkgpConvexHull_booleanSplit(S00d79250_World* operandA, S00d79250_Sh
         indices.m_iElementCount--;
         if (indices.m_iElementCount != best)
             indices[best] = indices[indices.m_iElementCount];
-        S00d79250_Obj* pieces[2];
+        booleanSplit_Class* pieces[2];
         switch (current->hkgpConvexHull_splitByPlane(point, &pieces[0], &pieces[1], thickness)) {
         case 1:
             if (outside) AppendHullPointer(*outside, current);
@@ -3255,7 +3257,7 @@ static __forceinline void UnlinkNode(D7Head* head, D7ListNode* nxt, D7ListNode* 
 }
 // Recursively visits adjacent pairs when Dist(arg1) is non-negative, unlinks and removes their nodes and elements, or copies the pair to out.
 // @fnv 0x00d7c3e0
-// src: HAVOK_LIB 0x00d7c3e0
+// src: XBOX_RETAIL_PDB 0x00d7c3e0
 // pdb: hkgpConvexHullImpl::clearHorizon | hkgpConvexHull.obj | retail, upstream name already matches, high
 // pdb params: vertex, root, horizon
 void __thiscall D7Owner::hkgpConvexHullImpl_clearHorizon(D7Node* vertex, D7Pair* root, D7Pair* horizon)
@@ -3340,16 +3342,16 @@ struct hkgpEdge {
     __forceinline bool isCanonicalB() const { return !isGreaterB(start(), end()) || isNaked(); }
 };
 
-struct FUN_00d7c970_cls {
+struct hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator__EdgeIterator {
     hkgpEdge m_kEdge;
     void hkgpAbstractMesh_struct_hkgpConvexHullImpl_Edge_struct_hkgpConvexHullImpl_Vertex_struct_hkgpConvexHullImpl_Triangle_struct_hkContainerHeapAllocator_EdgeIterator_next();
 };
 
 // Advances m_kEdge through triangle edges until a canonical edge is found, returning when one is located.
 // @fnv 0x00d7c970
-// src: HAVOK_LIB 0x00d7c970
+// src: XBOX_RETAIL_PDB 0x00d7c970
 // pdb: hkgpAbstractMesh<hkgpConvexHullImpl::Edge,hkgpConvexHullImpl::Vertex,hkgpConvexHullImpl::Triangle,hkContainerHeapAllocator>::EdgeIterator::next | hkgpConvexHull.obj | retail, object-file gap fill, high
-void FUN_00d7c970_cls::hkgpAbstractMesh_struct_hkgpConvexHullImpl_Edge_struct_hkgpConvexHullImpl_Vertex_struct_hkgpConvexHullImpl_Triangle_struct_hkContainerHeapAllocator_EdgeIterator_next()
+void hkgpAbstractMesh_hkgpConvexHullImpl_Edge_hkgpConvexHullImpl_Vertex_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator__EdgeIterator::hkgpAbstractMesh_struct_hkgpConvexHullImpl_Edge_struct_hkgpConvexHullImpl_Vertex_struct_hkgpConvexHullImpl_Triangle_struct_hkContainerHeapAllocator_EdgeIterator_next()
 {
     while (m_kEdge.m_pkTriangle)
     {
@@ -3411,8 +3413,9 @@ struct HullEdgeIterator {
     HullEdgeIterator(HullEdge first);
     void hkgpAbstractMesh_struct_hkgpConvexHullImpl_Edge_struct_hkgpConvexHullImpl_Vertex_struct_hkgpConvexHullImpl_Triangle_struct_hkContainerHeapAllocator_EdgeIterator_next();
 };
-// Constructs a HullEdgeIterator from a HullEdge, calling FUN_00d7c970 if the edge has a triangle and is not canonical.
+// Constructs a HullEdgeIterator from a HullEdge, calling next if the edge has a triangle and is not canonical.
 // @fnv 0x00d7d220
+// src: XBOX_RETAIL_PDB 0x00d7d220
 // pdb: hkgpAbstractMesh<hkgpConvexHullImpl::Edge,hkgpConvexHullImpl::Vertex,hkgpConvexHullImpl::Triangle,hkContainerHeapAllocator>::EdgeIterator::EdgeIterator | hkgpConvexHull.obj | retail, object-file gap fill, high
 // pdb params: first
 HullEdgeIterator::HullEdgeIterator(HullEdge first) : m_kEdge(first)
@@ -3421,40 +3424,40 @@ HullEdgeIterator::HullEdgeIterator(HullEdge first) : m_kEdge(first)
 }
 
 #include <windows.h>
-struct S_00d7f6a0_Head {
+struct hkgpConvexHullImpl_Head {
     char m0;
     float m4;
     char m8, m9, mA, mB, mC, mD;
-    S_00d7f6a0_Head();
+    hkgpConvexHullImpl_Head();
 };
 
 
-template <int N> struct S_00d7f6a0_Pool {
+template <int N> struct hkgpConvexHullImpl_Pool {
     hkArrayBase<void*> m_items;
     int m_iThirdValue;
     int m_10;
     int m_14;
-    S_00d7f6a0_Pool() : m_iThirdValue(0), m_10(0) {}
+    hkgpConvexHullImpl_Pool() : m_iThirdValue(0), m_10(0) {}
 };
 
-struct S_00d7f6a0_RefObj {
+struct hkgpConvexHullImpl_RefObj {
     unsigned short m_usMemSizeAndFlags;
     unsigned short m_sReferenceCount;
-    S_00d7f6a0_RefObj() { m_sReferenceCount = 1; }
-    virtual ~S_00d7f6a0_RefObj() throw();
+    hkgpConvexHullImpl_RefObj() { m_sReferenceCount = 1; }
+    virtual ~hkgpConvexHullImpl_RefObj() throw();
 };
 
-struct S_00d7f6a0_Inner : S_00d7f6a0_RefObj {
-    S_00d7f6a0_Pool<0x808> m_kPointA;
-    S_00d7f6a0_Pool<0x908> m_kPointB;
-    S_00d7f6a0_Inner() {}
-    virtual ~S_00d7f6a0_Inner() throw();
+struct hkgpConvexHullImpl_Inner_00d7f6a0 : hkgpConvexHullImpl_RefObj {
+    hkgpConvexHullImpl_Pool<0x808> m_kPointA;
+    hkgpConvexHullImpl_Pool<0x908> m_kPointB;
+    hkgpConvexHullImpl_Inner_00d7f6a0() {}
+    virtual ~hkgpConvexHullImpl_Inner_00d7f6a0() throw();
 };
 
 static long s_nextId;
 
-struct FUN_00d7f6a0 : S_00d7f6a0_Head {
-    S_00d7f6a0_Inner m_inner;
+struct hkgpConvexHullImpl_Class : hkgpConvexHullImpl_Head {
+    hkgpConvexHullImpl_Inner_00d7f6a0 m_inner;
     hkArrayBase<int> m_iThirdValue;
     hkArrayBase<int> m_iFourthElementInteger;
     hkArrayBase<int> m_usTrailingValue;
@@ -3540,14 +3543,15 @@ struct FUN_00d7f6a0 : S_00d7f6a0_Head {
     int unk1a8;
     int unk1ac;
     long m_iOwnerObjectOffset;
-    FUN_00d7f6a0();
+    hkgpConvexHullImpl_Class();
     void Reset(int) throw();
 };
 
 // Assigns InterlockedExchangeAdd on s_nextId to m_iOwnerObjectOffset, then calls Reset(0).
 // @fnv 0x00d7f6a0
+// src: XBOX_RETAIL_PDB 0x00d7f6a0
 // pdb: hkgpConvexHullImpl::hkgpConvexHullImpl | hkgpConvexHull.obj | retail, object-file gap fill, high
-FUN_00d7f6a0::FUN_00d7f6a0()
+hkgpConvexHullImpl_Class::hkgpConvexHullImpl_Class()
 {
     m_iOwnerObjectOffset = InterlockedExchangeAdd(&s_nextId, 1);
     Reset(0);
@@ -3604,7 +3608,7 @@ struct S76320_Cls {
     void hkgpConvexHull_getSupportingVertex(int direction, int vertexOut);
 };
 
-// Collects node vectors into a temporary array, sorts them via m_sorter, frees the array, then calls FUN_00dea810 with a1 and a2.
+// Collects node vectors into a temporary array, sorts them via m_sorter, frees the array, then calls hkVector4_FindSupportingVertex with a1 and a2.
 // @fnv 0x00d76320
 // src: XBOX_RETAIL_PDB 0x00d76320
 // pdb: hkgpConvexHull::getSupportingVertex | hkgpConvexHull.obj | retail, object-file run extension, high
@@ -3632,9 +3636,9 @@ void S76320_Cls::hkgpConvexHull_getSupportingVertex(int direction, int vertexOut
     hkVector4_FindSupportingVertex(&owner->m_sorter, direction, vertexOut);
 }
 
-extern const float DAT_01012054;
-extern const float DAT_0106c288;
-extern const char str_010d3574[];
+extern const float kFloat_m1_01012054;
+extern const float kFloat_1em07;
+extern const char str_NoIndexAvailable_010d3574[];
 
 struct SplitObject {
     virtual ~SplitObject();
@@ -3643,7 +3647,7 @@ struct SplitObject {
     int hkgpConvexHull_getNumPlanes();
     const hkVec4& hkgpConvexHull_getPlane(int);
     __declspec(noinline) int GetInnerField1A8();
-    int ForwardCall_00d762f0();
+    int UpdateHeldTarget();
     float hkgpConvexHull_getVolume();
 };
 // src: GUESS 0x00d74e10 (confidence: medium)
@@ -3663,14 +3667,14 @@ static __forceinline void CheckSplitIndex(SplitObject* source,hkErrStream& strea
     if(!data->flag1b5) {
         unsigned int buffer[128];
         new(&stream) hkErrStream(buffer,512);
-        stream.hkOstream::operator<<(str_010d3574) << static_cast<unsigned int>(data->unk1b0) << &DAT_0103d078;
-        if(DAT_01268360->message(3,0x79f9d886,(char*)buffer,str_010d3540,0x148)) __debugbreak();
+        stream.hkOstream::operator<<(str_NoIndexAvailable_010d3574) << static_cast<unsigned int>(data->unk1b0) << &g_szClosingParenthesis;
+        if(s_instance_01268360->message(3,0x79f9d886,(char*)buffer,str_GeometryProcessingConvexHull_010d3540,0x148)) __debugbreak();
         stream.hkOstream::~hkOstream();
     }
 }
 // Iterates source planes, splits with splitter, keeps the pair with the highest score that passes predicate, returning the best score.
 // @fnv 0x00d79850
-// src: HAVOK_LIB 0x00d79850
+// src: XBOX_RETAIL_PDB 0x00d79850
 // pdb: hkgpConvexHull::findBestUnion | hkgpConvexHull.obj | retail, upstream name already matches, high
 // pdb params: a, b, f, aUnb, pb
 // pdb locals: pos, plane, neg, parms
@@ -3686,13 +3690,13 @@ float hkgpConvexHull_findBestUnion(SplitObject* source,PlaneSplitter* b,PairPred
         hkVec4 plane=*src;
         SplitObject* pFirst;
         SplitObject* pSecond;
-        int result=b->hkgpConvexHull_splitByPlane(plane,pFirst,pSecond,DAT_0106c288);
+        int result=b->hkgpConvexHull_splitByPlane(plane,pFirst,pSecond,kFloat_1em07);
         SplitObject* second=*(SplitObject* volatile*)&pSecond;
         SplitObject* first=*(SplitObject* volatile*)&pFirst;
-        if(result==3 && first && second && first->GetInnerField1A8()==3 && second->GetInnerField1A8()==3 && !second->ForwardCall_00d762f0() && second->hkgpConvexHull_getVolume()>best && !first->ForwardCall_00d762f0()) {
+        if(result==3 && first && second && first->GetInnerField1A8()==3 && second->GetInnerField1A8()==3 && !second->UpdateHeldTarget() && second->hkgpConvexHull_getVolume()>best && !first->UpdateHeldTarget()) {
             SplitObject* combined=CallWithPair(0,*(SplitObject* volatile*)&source,second);
             if(combined) {
-                if(combined->GetInnerField1A8()==3 && !combined->ForwardCall_00d762f0()) {
+                if(combined->GetInnerField1A8()==3 && !combined->UpdateHeldTarget()) {
                     workspace.pair[0]=combined;
                     workspace.pair[1]=first;
                     bool accepted;
@@ -3721,29 +3725,29 @@ extern "C" __m128 _mm_move_ss(__m128, __m128);
 extern "C" __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
 extern "C" void _mm_store_ps(float*, __m128);
 
-extern float DAT_01011d78;
-extern float DAT_0104da48;
-extern float DAT_0104e148;
-extern __m128 DAT_01267e30;
-extern __m128 DAT_01268370;
-extern __m128 DAT_01268380;
-extern __m128 DAT_01268390;
-extern __m128 DAT_012683a0;
-void* __cdecl FUN_00cd4b50();
+extern float g_fZeroE36120_01011d78;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern float emptyMaximum_0104e148;
+extern __m128 g_vZero_01267e30;
+extern __m128 g_kIdentityTransformC8C;
+extern __m128 g_kUnitAxisY;
+extern __m128 g_kUnitAxisZ;
+extern __m128 g_vRotationTransformTranslation;
+void* __cdecl GetIdentityTransform_00cd4b50();
 
-struct FUN_00d7ac40_sub {
+struct hkgpConvexHullImpl_sub {
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0c();
 };
 
-__declspec(align(16)) struct FUN_00d7ac40_cls {
+__declspec(align(16)) struct reset_Class {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    FUN_00d7ac40_sub m_10;
+    hkgpConvexHullImpl_sub m_10;
     int unk14;
     int unk18;
     int unk1c;
@@ -3798,16 +3802,16 @@ __declspec(align(16)) struct FUN_00d7ac40_cls {
     void __thiscall hkgpConvexHullImpl_reset(unsigned char keepPlane);
 };
 
-// Calls m_10.v0c(), clears several fields, and initializes vectors from constants and data returned by FUN_00cd4b50().
+// Calls m_10.v0c(), clears several fields, and initializes vectors from constants and data returned by GetIdentityTransform_00cd4b50().
 // @fnv 0x00d7ac40
-// src: XBOX_PDB 0x00d7ac40
+// src: XBOX_RETAIL_PDB 0x00d7ac40
 // pdb: hkgpConvexHullImpl::reset | hkgpConvexHull.obj | retail, upstream name already matches, high
 // pdb params: keepPlane
-void FUN_00d7ac40_cls::hkgpConvexHullImpl_reset(unsigned char keepPlane)
+void reset_Class::hkgpConvexHullImpl_reset(unsigned char keepPlane)
 {
     m_10.v0c();
-    __m128 vDefault = _mm_setr_ps(DAT_01011d78, DAT_01011d78, DAT_01011d78, DAT_0104da48);
-    __m128 bScalar = _mm_load_ss(&DAT_0104da48);
+    __m128 vDefault = _mm_setr_ps(g_fZeroE36120_01011d78, g_fZeroE36120_01011d78, g_fZeroE36120_01011d78, g_D2E9B0MaxDistance_0104da48);
+    __m128 bScalar = _mm_load_ss(&g_D2E9B0MaxDistance_0104da48);
     m_58 = 0;
     m_4c = 0;
     m_64 = 0;
@@ -3817,48 +3821,48 @@ void FUN_00d7ac40_cls::hkgpConvexHullImpl_reset(unsigned char keepPlane)
     _mm_store_ps((float*)&m_70, vDefault);
     _mm_store_ps((float*)&m_80, vDefault);
     __m128 tShuffle = _mm_move_ss(vDefault, bScalar);
-    __m128 cScalar = _mm_load_ss(&DAT_0104e148);
+    __m128 cScalar = _mm_load_ss(&emptyMaximum_0104e148);
     __m128 vb = _mm_shuffle_ps(tShuffle, tShuffle, 0);
     __m128 vc = _mm_shuffle_ps(cScalar, cScalar, 0);
     _mm_store_ps((float*)&m_90, vb);
     _mm_store_ps((float*)&m_a0, vc);
     _mm_store_ps((float*)&m_b0, vb);
     _mm_store_ps((float*)&m_c0, vc);
-    m_120 = DAT_01268370;
-    m_130 = DAT_01268380;
-    m_140 = DAT_01268390;
-    m_150 = DAT_012683a0;
-    m_160 = DAT_01267e30;
+    m_120 = g_kIdentityTransformC8C;
+    m_130 = g_kUnitAxisY;
+    m_140 = g_kUnitAxisZ;
+    m_150 = g_vRotationTransformTranslation;
+    m_160 = g_vZero_01267e30;
     float z = 0.0f;
-    char* p = (char*)FUN_00cd4b50();
+    char* p = (char*)GetIdentityTransform_00cd4b50();
     m_170 = *(__m128*)p;
     m_180 = *(__m128*)(p + 0x10);
     m_190 = *(__m128*)(p + 0x20);
-    __m128 zz = DAT_01267e30;
+    __m128 zz = g_vZero_01267e30;
     m_1a0 = z;
     m_1a4 = z;
     m_d0 = zz;
     m_1a8 = -1;
-    m_100 = DAT_01267e30;
-    m_110 = DAT_01267e30;
-    m_f0 = DAT_01267e30;
+    m_100 = g_vZero_01267e30;
+    m_110 = g_vZero_01267e30;
+    m_f0 = g_vZero_01267e30;
     if (!keepPlane) {
-        m_e0 = DAT_01267e30;
+        m_e0 = g_vZero_01267e30;
     }
 }
 
 extern "C" void _ReadWriteBarrier(void);
 
-struct S_00d790d0_Item {
-    virtual ~S_00d790d0_Item();
-    void ForwardCall_00d762f0();
-    int hkgpConvexHull_getMajorPlane(hkVector4* v, S_00d790d0_Item** a, S_00d790d0_Item** b, float f);
+struct hkgpConvexHull_Item {
+    virtual ~hkgpConvexHull_Item();
+    void UpdateHeldTarget();
+    int hkgpConvexHull_getMajorPlane(hkVector4* v, hkgpConvexHull_Item** a, hkgpConvexHull_Item** b, float f);
     int hkgpConvexHull_splitByPlane(int r);
 };
 
-struct S_00d790d0_Pair {
-    S_00d790d0_Item* a;
-    S_00d790d0_Item* b;
+struct hkgpConvexHull_Pair {
+    hkgpConvexHull_Item* a;
+    hkgpConvexHull_Item* b;
 };
 
 template <typename T>
@@ -3890,27 +3894,27 @@ __forceinline void hkArrayBase<T>::removeAt(int i)
     if (m_iElementCount != i) m_data[i] = m_data[m_iElementCount];
 }
 
-// S_00d790d0_Item* FUN_00d76cf0();
+// hkgpConvexHull_Item* clone();
 
 // Repeats the array traversal count times and replaces an item with two outputs when the result is 3 and both outputs are nonnull.
 // @fnv 0x00d790d0
-// src: HAVOK_LIB 0x00d790d0
+// src: XBOX_RETAIL_PDB 0x00d790d0
 // pdb: hkgpConvexHull::subdivide | hkgpConvexHull.obj | retail, upstream name already matches, high
 // pdb params: recursions, output, thickness
 // pdb locals: pieces
-void __stdcall hkgpConvexHull_subdivide(int recursions, hkArrayBase<S_00d790d0_Item*>* output, float thickness) {
+void __stdcall hkgpConvexHull_subdivide(int recursions, hkArrayBase<hkgpConvexHull_Item*>* output, float thickness) {
     __declspec(align(16)) hkVector4 v;
-    S_00d790d0_Pair vPair;
-    S_00d790d0_Item* a;
+    hkgpConvexHull_Pair vPair;
+    hkgpConvexHull_Item* a;
     output->m_iElementCount = 0;
-    AppendHullItem(*output, (S_00d790d0_Item*)hkgpConvexHull_clone());
+    AppendHullItem(*output, (hkgpConvexHull_Item*)hkgpConvexHull_clone());
     int n;
     if (recursions > 0) {
         n = recursions;
         do {
             for (int i = 0, sz = output->m_iElementCount; i < sz; i++) {
-                S_00d790d0_Item* e = output->m_data[i];
-                e->ForwardCall_00d762f0();
+                hkgpConvexHull_Item* e = output->m_data[i];
+                e->UpdateHeldTarget();
                 int res = e->hkgpConvexHull_getMajorPlane(&v, &vPair.a, &vPair.b, thickness);
                 int r = e->hkgpConvexHull_splitByPlane(res);
                 if (r == 3) {
@@ -3931,15 +3935,15 @@ void __stdcall hkgpConvexHull_subdivide(int recursions, hkArrayBase<S_00d790d0_I
     }
 }
 
-namespace fnv_00d74f10 {
+namespace fnv_getNumPlanes {
 extern "C" void __cdecl __debugbreak();
-extern const char DAT_010d3574[];
-extern const char DAT_0103d078[];
-extern const char DAT_010d3540[];
+extern const char str_NoIndexAvailable[];
+extern const char g_szClosingParenthesis[];
+extern const char str_GeometryProcessingConvexHull[];
 
-extern hkError* DAT_01268360;
+extern hkError* s_instance_01268360;
 
-struct FUN_00d74f10_class {
+struct getNumPlanes_Class {
     int unk00;
     int unk04;
     char* item08;
@@ -3947,31 +3951,31 @@ struct FUN_00d74f10_class {
 };
 // If the node flag at offset 0x1b5 is clear, builds a buffer and calls a service method, then returns the int at offset 0x58 of item08.
 // @fnv 0x00d74f10
-// src: HAVOK_LIB 0x00d74f10
+// src: XBOX_RETAIL_PDB 0x00d74f10
 // pdb: hkgpConvexHull::getNumPlanes | hkgpConvexHull.obj | retail, upstream name already matches, high
-int FUN_00d74f10_class::hkgpConvexHull_getNumPlanes() {
+int getNumPlanes_Class::hkgpConvexHull_getNumPlanes() {
     char* node = item08;
     void* storage[128];
     void* streamStorage[sizeof(hkErrStream) / sizeof(void*)];
     hkErrStream& b = *reinterpret_cast<hkErrStream*>(streamStorage);
     if (!node[0x1b5]) {
         new(&b) hkErrStream(storage, 512);
-        b.hkOstream::operator<<(DAT_010d3574) << *reinterpret_cast<unsigned int*>(node + 0x1b0) << DAT_0103d078;
-        int iResult = DAT_01268360->message(3,0x79f9d886,(char*)storage,DAT_010d3540,0x148);
+        b.hkOstream::operator<<(str_NoIndexAvailable) << *reinterpret_cast<unsigned int*>(node + 0x1b0) << g_szClosingParenthesis;
+        int iResult = s_instance_01268360->message(3,0x79f9d886,(char*)storage,str_GeometryProcessingConvexHull,0x148);
         if (iResult != 0) __debugbreak();
         b.hkOstream::~hkOstream();
     }
     return *(int*)(item08 + 0x58);
 }
-}  // namespace fnv_00d74f10
+}  // namespace fnv_getNumPlanes
 
-namespace fnv_00d74fb0 {
-extern const char str_010d3574[];
-extern const char str_010d3540[];
-extern const char DAT_0103d078[];
+namespace fnv_getPlane {
+extern const char str_NoIndexAvailable_010d3574[];
+extern const char str_GeometryProcessingConvexHull_010d3540[];
+extern const char g_szClosingParenthesis[];
 
-extern hkError* DAT_01268360;
-struct S_00d74fb0_Inner {
+extern hkError* s_instance_01268360;
+struct hkgpConvexHull_Inner {
     char pad[0x54];
     char* unk54;
     char pad2[0x1b0 - 0x58];
@@ -3979,34 +3983,34 @@ struct S_00d74fb0_Inner {
     char pad3[0x1b5 - 0x1b4];
     char unk1b5;
 };
-struct S_00d74fb0_Obj {
+struct getPlane_Class {
     int unk00, unk04;
-    S_00d74fb0_Inner* unk08;
+    hkgpConvexHull_Inner* unk08;
     char* hkgpConvexHull_getPlane(unsigned int index);
 };
 // If the inner object's flag is clear, reports a message using its value, then returns a pointer into its data at idx * 16.
 // @fnv 0x00d74fb0
-// src: HAVOK_LIB 0x00d74fb0
+// src: XBOX_RETAIL_PDB 0x00d74fb0
 // pdb: hkgpConvexHull::getPlane | hkgpConvexHull.obj | retail, upstream name already matches, high
 // pdb params: index
-char* S_00d74fb0_Obj::hkgpConvexHull_getPlane(unsigned int index)
+char* getPlane_Class::hkgpConvexHull_getPlane(unsigned int index)
 {
-    S_00d74fb0_Inner* p = unk08;
+    hkgpConvexHull_Inner* p = unk08;
     if (!p->unk1b5) {
         unsigned int buf[128];
         void* streamStorage[sizeof(hkErrStream) / sizeof(void*)];
         new(streamStorage) hkErrStream(buf, 0x200);
         hkErrStream& s = *reinterpret_cast<hkErrStream*>(streamStorage);
-        s.hkOstream::operator<<(str_010d3574) << static_cast<unsigned int>(p->unk1b0) << DAT_0103d078;
-        if (DAT_01268360->message(3, 0x79f9d886, (const char*)buf, str_010d3540, 0x148))
+        s.hkOstream::operator<<(str_NoIndexAvailable_010d3574) << static_cast<unsigned int>(p->unk1b0) << g_szClosingParenthesis;
+        if (s_instance_01268360->message(3, 0x79f9d886, (const char*)buf, str_GeometryProcessingConvexHull_010d3540, 0x148))
             __debugbreak();
         s.hkOstream::~hkOstream();
     }
     return unk08->unk54 + (index << 4);
 }
-}  // namespace fnv_00d74fb0
+}  // namespace fnv_getPlane
 
-namespace fnv_00d75560 {
+namespace fnv_getWorldInertia {
 struct SubObject_cls {
     int unk00;
     int unk04;
@@ -4120,16 +4124,16 @@ struct SubObject_cls {
     unsigned char m_1b4;
 };
 
-struct FUN_00d75560_cls;
+struct getWorldInertia_Class;
 
-extern hkError* DAT_01268360;
-extern char DAT_0103d078;
-extern char str_010d358c;
-extern char str_010d3540;
+extern hkError* s_instance_01268360;
+extern char g_szClosingParenthesis;
+extern char str_NoMassPropertiesAvailable;
+extern char str_GeometryProcessingConvexHull_010d3540;
 
 extern "C" void __debugbreak();
 
-struct FUN_00d75560_cls {
+struct getWorldInertia_Class {
     unsigned int unk00;
     unsigned int unk04;
     SubObject_cls* m_08;
@@ -4137,11 +4141,11 @@ struct FUN_00d75560_cls {
     void* hkgpConvexHull_getWorldInertia();
 };
 
-// If sub->m_1b4 is zero, builds a log string from sub->m_1b0 and writes it via DAT_01268360, then returns a pointer to m_08 + 0x170.
+// If sub->m_1b4 is zero, builds a log string from sub->m_1b0 and writes it via s_instance_01268360, then returns a pointer to m_08 + 0x170.
 // @fnv 0x00d75560
-// src: HAVOK_LIB 0x00d75560
+// src: XBOX_RETAIL_PDB 0x00d75560
 // pdb: hkgpConvexHull::getWorldInertia | hkgpConvexHull.obj | retail, upstream name already matches, high
-void* FUN_00d75560_cls::hkgpConvexHull_getWorldInertia()
+void* getWorldInertia_Class::hkgpConvexHull_getWorldInertia()
 {
     SubObject_cls* sub = m_08;
     if (sub->m_1b4 == 0) {
@@ -4149,23 +4153,23 @@ void* FUN_00d75560_cls::hkgpConvexHull_getWorldInertia()
         hkErrStream& sb = *reinterpret_cast<hkErrStream*>(streamStorage);
         unsigned int buf[0x80];
         new(&sb) hkErrStream(buf, 0x200);
-        sb.hkOstream::operator<<(&str_010d358c) << static_cast<unsigned int>(sub->m_1b0) << &DAT_0103d078;
-        if (DAT_01268360->message(3, 0x79f9d887, reinterpret_cast<const char*>(buf), &str_010d3540, 0x14e) != 0) {
+        sb.hkOstream::operator<<(&str_NoMassPropertiesAvailable) << static_cast<unsigned int>(sub->m_1b0) << &g_szClosingParenthesis;
+        if (s_instance_01268360->message(3, 0x79f9d887, reinterpret_cast<const char*>(buf), &str_GeometryProcessingConvexHull_010d3540, 0x14e) != 0) {
             __debugbreak();
         }
         sb.hkOstream::~hkOstream();
     }
     return (char*)m_08 + 0x170;
 }
-}  // namespace fnv_00d75560
+}  // namespace fnv_getWorldInertia
 
-namespace fnv_00d75600 {
-extern const char str_010d358c[];
-extern const char str_010d3540[];
-extern const char DAT_0103d078[];
+namespace fnv_getCenterOfMass {
+extern const char str_NoMassPropertiesAvailable[];
+extern const char str_GeometryProcessingConvexHull_010d3540[];
+extern const char g_szClosingParenthesis[];
 
-extern hkError* DAT_01268360;
-struct S_00d75600_Inner {
+extern hkError* s_instance_01268360;
+struct getCenterOfMass_Inner {
     int unk000;
     int unk004;
     int unk008;
@@ -4277,113 +4281,114 @@ struct S_00d75600_Inner {
     int unk1b0;
     char unk1b4;
 };
-struct S_00d75600_Obj {
+struct getCenterOfMass_Class {
     int unk00, unk04;
-    S_00d75600_Inner* unk08;
+    getCenterOfMass_Inner* unk08;
     int* hkgpConvexHull_getCenterOfMass();
 };
-// If the inner object's unk1b4 flag is clear, formats a debug message and reports it via DAT_01268360, then returns a pointer to the inner object's unk150 field.
+// If the inner object's unk1b4 flag is clear, formats a debug message and reports it via s_instance_01268360, then returns a pointer to the inner object's unk150 field.
 // @fnv 0x00d75600
-// src: HAVOK_LIB 0x00d75600
+// src: XBOX_RETAIL_PDB 0x00d75600
 // pdb: hkgpConvexHull::getCenterOfMass | hkgpConvexHull.obj | retail, upstream name already matches, high
-int* S_00d75600_Obj::hkgpConvexHull_getCenterOfMass()
+int* getCenterOfMass_Class::hkgpConvexHull_getCenterOfMass()
 {
-    S_00d75600_Inner* p = unk08;
+    getCenterOfMass_Inner* p = unk08;
     if (!p->unk1b4) {
         unsigned int buf[128];
         void* streamStorage[sizeof(hkErrStream) / sizeof(void*)];
         new(streamStorage) hkErrStream(buf, 0x200);
         hkErrStream& s = *reinterpret_cast<hkErrStream*>(streamStorage);
-        s.hkOstream::operator<<(str_010d358c) << static_cast<unsigned int>(p->unk1b0) << DAT_0103d078;
-        if (DAT_01268360->message(3, 0x79f9d887, (const char*)buf, str_010d3540, 0x14e))
+        s.hkOstream::operator<<(str_NoMassPropertiesAvailable) << static_cast<unsigned int>(p->unk1b0) << g_szClosingParenthesis;
+        if (s_instance_01268360->message(3, 0x79f9d887, (const char*)buf, str_GeometryProcessingConvexHull_010d3540, 0x14e))
             __debugbreak();
         s.hkOstream::~hkOstream();
     }
     return &unk08->unk150;
 }
-}  // namespace fnv_00d75600
+}  // namespace fnv_getCenterOfMass
 
-namespace fnv_00d76940 {
-extern int DAT_010d36e0;
-extern int DAT_0102e388;
+namespace fnv_FinishA {
+extern int hkgpConvexHull_vtable;
+extern int hkBaseObject_vtable;
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00d7ce20_cls {
-    void FUN_00d7ce20();
+struct hkgpConvexHullImpl_Class_00d7ce20 {
+    void hkgpConvexHullImpl_View();
 };
 
-struct FUN_00d76940_member {
+struct FinishA_member {
     virtual void vDtor(unsigned int auiFlags);
 };
 
-struct FUN_00d76940_cls {
+struct FinishA_Class {
     int m_vptr;
     int unk04;
-    FUN_00d7ce20_cls* m_08;
+    hkgpConvexHullImpl_Class_00d7ce20* m_08;
     int unk0c;
-    FUN_00d76940_member* m_10;
+    FinishA_member* m_10;
 
-    void ReleaseStorage_00d76940();
+    void FinishA();
 };
 
 // Destroys the object by releasing m_08 via the audio allocator and calling vDtor on m_10, then nulls m_10 and updates the vtable pointer.
 // @fnv 0x00d76940
 // src: GUESS 0x00d76940 (confidence: medium)
-void FUN_00d76940_cls::ReleaseStorage_00d76940()
+void FinishA_Class::FinishA()
 {
-    m_vptr = (int)&DAT_010d36e0;
-    FUN_00d7ce20_cls* pObj = m_08;
+    m_vptr = (int)&hkgpConvexHull_vtable;
+    hkgpConvexHullImpl_Class_00d7ce20* pObj = m_08;
     if (pObj != 0) {
-        pObj->FUN_00d7ce20();
+        pObj->hkgpConvexHullImpl_View();
         hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
         hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
         reinterpret_cast<hkMemoryAllocator*>(pAllocator)->blockFree(pObj, 0x1c0);
     }
-    FUN_00d76940_member* pMember = m_10;
+    FinishA_member* pMember = m_10;
     if (pMember != 0) {
         pMember->vDtor(1);
     }
     m_10 = 0;
-    m_vptr = (int)&DAT_0102e388;
+    m_vptr = (int)&hkBaseObject_vtable;
 }
-}  // namespace fnv_00d76940
+}  // namespace fnv_FinishA
 
-namespace fnv_00d76ca0 {
+namespace fnv_hkgpConvexHull {
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
 
-struct S_00d76ca0_Inner {
-    S_00d76ca0_Inner* FUN_00d7f6a0();
+struct hkgpConvexHullImpl_Inner {
+    hkgpConvexHullImpl_Inner* hkgpConvexHullImpl_Class();
 };
 
-struct __declspec(novtable) S_00d76ca0_Base {
+struct __declspec(novtable) hkgpConvexHull_Base {
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    S_00d76ca0_Base() { m_sReferenceCount = 1; }
+    hkgpConvexHull_Base() { m_sReferenceCount = 1; }
     virtual void vf0() {}
 };
 
-struct FUN_00d76ca0 : S_00d76ca0_Base {
-    S_00d76ca0_Inner* m08;
+struct hkgpConvexHull_View : hkgpConvexHull_Base {
+    hkgpConvexHullImpl_Inner* m08;
     int m0c;
     int m10;
-    FUN_00d76ca0();
+    hkgpConvexHull_View();
 };
 
-// Requests a 0x1c0-byte block from the router heap, stores the result of FUN_00d7f6a0() when nonnull, and zeros m0c and m10.
+// Requests a 0x1c0-byte block from the router heap, stores the result of hkgpConvexHullImpl_Class() when nonnull, and zeros m0c and m10.
 // @fnv 0x00d76ca0
+// src: XBOX_RETAIL_PDB 0x00d76ca0
 // pdb: hkgpConvexHull::hkgpConvexHull | hkgpConvexHull.obj | retail, call graph (shared callers), high
-FUN_00d76ca0::FUN_00d76ca0() {
+hkgpConvexHull_View::hkgpConvexHull_View() {
     hkMemoryAllocator& h = hkMemoryRouter_getInstance()->heap();
     void* p = h.blockAlloc(0x1c0);
-    m08 = p ? ((S_00d76ca0_Inner*)p)->FUN_00d7f6a0() : 0;
+    m08 = p ? ((hkgpConvexHullImpl_Inner*)p)->hkgpConvexHullImpl_Class() : 0;
     m0c = 0;
     m10 = 0;
 }
-}  // namespace fnv_00d76ca0
+}  // namespace fnv_hkgpConvexHull
 
-namespace fnv_00d76cf0 {
+namespace fnv_clone {
 
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
@@ -4399,7 +4404,7 @@ struct D76Sub {
 
 struct D76Old {
     int unk00;
-    void FUN_00d7ce20();
+    void hkgpConvexHullImpl_View();
 };
 
 struct D76Child {
@@ -4408,10 +4413,10 @@ struct D76Child {
     void* m_08;
     int m_0c;
     void* m_10;
-    D76Child* FUN_00d76ca0();
+    D76Child* hkgpConvexHull_View();
 };
 
-struct FUN_00d76cf0_cls {
+struct clone_Class {
     int unk00;
     unsigned short unk04;
     void* m_08;
@@ -4423,18 +4428,18 @@ struct FUN_00d76cf0_cls {
 
 // Allocates a D76Child, releases its existing m_08 object, then initializes m_08, m_0c, and m_10 from source fields.
 // @fnv 0x00d76cf0
-// src: HAVOK_LIB 0x00d76cf0
+// src: XBOX_RETAIL_PDB 0x00d76cf0
 // pdb: hkgpConvexHull::clone | hkgpConvexHull.obj | retail, upstream name already matches, high
-D76Child* FUN_00d76cf0_cls::hkgpConvexHull_clone()
+D76Child* clone_Class::hkgpConvexHull_clone()
 {
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = (hkMemoryAllocator*)pHolder->m_heap;
     D76Child* pNew = (D76Child*)pAllocator->blockAlloc(0x14);
     pNew->m_04 = 0x14;
-    pNew = pNew->FUN_00d76ca0();
+    pNew = pNew->hkgpConvexHull_View();
     D76Old* pOld = (D76Old*)pNew->m_08;
     if (pOld != 0) {
-        pOld->FUN_00d7ce20();
+        pOld->hkgpConvexHullImpl_View();
         hkMemoryRouter* pHolder2 = hkMemoryRouter_getInstance();
         hkMemoryAllocator* pAllocator2 = (hkMemoryAllocator*)pHolder2->m_heap;
         pAllocator2->blockFree(pOld, 0x1c0);
@@ -4451,7 +4456,7 @@ D76Child* FUN_00d76cf0_cls::hkgpConvexHull_clone()
     pNew->m_10 = pVal;
     return pNew;
 }
-}  // namespace fnv_00d76cf0
+}  // namespace fnv_clone
 
 struct TriangleVertex {
     int unk00; int unk04; int unk08; int unk0c;
@@ -4565,7 +4570,7 @@ struct HkHull : ChildData {
 
 // Builds adjacency lists from triangle edges, then flattens each list into indices and records its starting offset.
 // @fnv 0x00d80f90
-// src: HAVOK_LIB 0x00d80f90
+// src: XBOX_RETAIL_PDB 0x00d80f90
 // pdb: hkgpConvexHullImpl::generateVertexAdjacencyGraph | hkgpConvexHull.obj | retail, upstream name already matches, high
 // pdb params: edges, vertexOffsets
 // pdb locals: links
@@ -4575,8 +4580,8 @@ void HkHull::hkgpConvexHullImpl_generateVertexAdjacencyGraph(hkArray<int>& edges
         void* streamStorage[sizeof(hkErrStream) / sizeof(void*)];
         hkErrStream& stream = *reinterpret_cast<hkErrStream*>(streamStorage);
         new(&stream) hkErrStream(buffer, 512);
-        stream.hkOstream::operator<<("No index available (") << static_cast<unsigned int>(this->unk1b0) << &DAT_0103d078;
-        if (DAT_01268360->message(3, 0x79f9d886, (const char*)buffer, ".\\GeometryProcessing\\ConvexHull\\hkgpConvexHull.cpp", 328)) {
+        stream.hkOstream::operator<<("No index available (") << static_cast<unsigned int>(this->unk1b0) << &g_szClosingParenthesis;
+        if (s_instance_01268360->message(3, 0x79f9d886, (const char*)buffer, ".\\GeometryProcessing\\ConvexHull\\hkgpConvexHull.cpp", 328)) {
             fnv_Breakpoint();
         }
         stream.hkOstream::~hkOstream();
@@ -4614,29 +4619,29 @@ void HkHull::hkgpConvexHullImpl_generateVertexAdjacencyGraph(hkArray<int>& edges
 }
 
 
-bool __cdecl hkgpConvexHull_booleanSubtraction(S_00d79f90_Result*, S_00d79f90_Result*, hkArray<S_00d79f90_Result*>*, float);
-static __forceinline bool splitPiece(S_00d79f90_Result* const& a, S_00d79f90_Result* const& b, hkArray<S_00d79f90_Result*>& out, float eps) {
+bool __cdecl hkgpConvexHull_booleanSubtraction(hkgpConvexHull_Result*, hkgpConvexHull_Result*, hkArray<hkgpConvexHull_Result*>*, float);
+static __forceinline bool splitPiece(hkgpConvexHull_Result* const& a, hkgpConvexHull_Result* const& b, hkArray<hkgpConvexHull_Result*>& out, float eps) {
     out.m_iElementCount = 0;
     return hkgpConvexHull_booleanSubtraction(a, b, &out, eps);
 }
-static __forceinline void releasePiece(S_00d79f90_Result* item) {
+static __forceinline void releasePiece(hkgpConvexHull_Result* item) {
     if (item)
-        ((FUN_00d79510_Item*)item)->FUN_00d79510_doIt(1);
+        ((booleanSubtraction_Item*)item)->booleanSubtraction_doIt(1);
 }
 // Splits the world's initial piece against each input piece, collecting surviving sub-pieces into output and returning whether any remain.
 // @fnv 0x00d79580
-// src: HAVOK_LIB 0x00d79580
+// src: XBOX_RETAIL_PDB 0x00d79580
 // pdb: hkgpConvexHull::booleanSubtraction | hkgpConvexHull.obj | retail, object-file gap fill, high
 // pdb params: operandA, operandB, output, thickness
 // pdb locals: intersection
-bool __cdecl hkgpConvexHull_booleanSubtraction_00d79580(S_00d79f90_World* operandA, hkArray<S_00d79f90_Result*>* operandsB, hkArray<S_00d79f90_Result*>* output, float thickness) {
-    void* currentStorage[sizeof(hkArray<S_00d79f90_Result*>) / sizeof(void*)];
-    void* nextStorage[sizeof(hkArray<S_00d79f90_Result*>) / sizeof(void*)];
-    void* piecesStorage[sizeof(hkArray<S_00d79f90_Result*>) / sizeof(void*)];
-    hkArray<S_00d79f90_Result*>& current = *new (currentStorage) hkArray<S_00d79f90_Result*>;
-    hkArray<S_00d79f90_Result*>& next = *new (nextStorage) hkArray<S_00d79f90_Result*>;
-    hkArray<S_00d79f90_Result*>& pieces = *new (piecesStorage) hkArray<S_00d79f90_Result*>;
-    S_00d79f90_Result* pInitialPiece = operandA->hkgpConvexHull_clone();
+bool __cdecl booleanSubtraction(createVoronoiFeatures_World* operandA, hkArray<hkgpConvexHull_Result*>* operandsB, hkArray<hkgpConvexHull_Result*>* output, float thickness) {
+    void* currentStorage[sizeof(hkArray<hkgpConvexHull_Result*>) / sizeof(void*)];
+    void* nextStorage[sizeof(hkArray<hkgpConvexHull_Result*>) / sizeof(void*)];
+    void* piecesStorage[sizeof(hkArray<hkgpConvexHull_Result*>) / sizeof(void*)];
+    hkArray<hkgpConvexHull_Result*>& current = *new (currentStorage) hkArray<hkgpConvexHull_Result*>;
+    hkArray<hkgpConvexHull_Result*>& next = *new (nextStorage) hkArray<hkgpConvexHull_Result*>;
+    hkArray<hkgpConvexHull_Result*>& pieces = *new (piecesStorage) hkArray<hkgpConvexHull_Result*>;
+    hkgpConvexHull_Result* pInitialPiece = operandA->hkgpConvexHull_clone();
     AppendHullIndex(current, pInitialPiece);
     for (int i = 0; i < operandsB->m_iElementCount; ++i) {
         int count = current.m_iElementCount;
@@ -4645,8 +4650,8 @@ bool __cdecl hkgpConvexHull_booleanSubtraction_00d79580(S_00d79f90_World* operan
                 releasePiece(current.m_data[j]);
                 for (int k = 0; k < pieces.m_iElementCount; ++k) {
                     AppendHullIndex(next, pieces.m_data[k]);
-                    void (FUN_00d76990_Class::*setValue)(float, bool) = &FUN_00d76990_Class::SetValue;
-                    (((FUN_00d76990_Class*)pieces.m_data[k])->*setValue)(0.9999f, false);
+                    void (SetValue_Class::*setValue)(float, bool) = &SetValue_Class::SetValue;
+                    (((SetValue_Class*)pieces.m_data[k])->*setValue)(0.9999f, false);
                 }
             } else {
                 AppendHullIndex(next, current.m_data[j]);
@@ -4664,9 +4669,9 @@ bool __cdecl hkgpConvexHull_booleanSubtraction_00d79580(S_00d79f90_World* operan
     return result;
 }
 
-extern const char str_010d36a0[];
-extern const char str_0103d078[];
-extern const char str_010d3540[];
+extern const char str_FailedToDiagonalizeInertiaMatrix[];
+extern const char g_szClosingParenthesis_0103d078[];
+extern const char str_GeometryProcessingConvexHull_010d3540[];
 typedef float hkReal;
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -5202,7 +5207,7 @@ hkVector4 eigenValues;
 if (inertiaM.DiagonalizeSymmetric(reinterpret_cast<hkMatrix3&>(eigenVectors), eigenValues, 128, 1e-4f) == HK_FAILURE)
 {
 
-if(1) { hkUint32 assertBuf[128]; void* ostrStore[sizeof(hkErrStream) / sizeof(void*)]; new(&ostrStore) hkErrStream(assertBuf,sizeof(assertBuf)); hkErrStream& ostr = *reinterpret_cast<hkErrStream*>(&ostrStore); ostr.hkOstream::operator<<(str_010d36a0) << m_uid << str_0103d078; if ( hkError::GetMonitorStream().message(hkError::MESSAGE_ERROR, 0x45465, (const char*)assertBuf, str_010d3540, 1753) ) { fnv_Breakpoint(); } ostr.hkOstream::~hkOstream(); } else;
+if(1) { hkUint32 assertBuf[128]; void* ostrStore[sizeof(hkErrStream) / sizeof(void*)]; new(&ostrStore) hkErrStream(assertBuf,sizeof(assertBuf)); hkErrStream& ostr = *reinterpret_cast<hkErrStream*>(&ostrStore); ostr.hkOstream::operator<<(str_FailedToDiagonalizeInertiaMatrix) << m_uid << g_szClosingParenthesis_0103d078; if ( hkError::GetMonitorStream().message(hkError::MESSAGE_ERROR, 0x45465, (const char*)assertBuf, str_GeometryProcessingConvexHull_010d3540, 1753) ) { fnv_Breakpoint(); } ostr.hkOstream::~hkOstream(); } else;
 }
 reinterpret_cast<hkMatrix3&>(eigenVectors).transpose();
 eigenVectors.Orthonormalize();

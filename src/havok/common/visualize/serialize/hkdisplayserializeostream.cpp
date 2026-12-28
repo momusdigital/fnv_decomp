@@ -11,7 +11,7 @@
 __declspec(nothrow) hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 
 // @fnv 0x00dda830
-// src: HAVOK_LIB 0x00dda830
+// src: XBOX_DEBUG_PDB 0x00dda830
 // pdb: hkDisplaySerializeOStream::computeBytesRequired | hkDisplaySerializeOStream.obj | debug, upstream name already matches, high
 // pdb params: dg
 // pdb locals: assertBuf, ostr
@@ -33,13 +33,13 @@ struct RefObj
     void* m_vtbl;
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    __declspec(nothrow) void FUN_00c905b0();
+    __declspec(nothrow) void hkReferencedObject_removeReference();
 };
 
-struct FUN_00d27460 : RefObj
+struct hkBufferedStreamWriter : RefObj
 {
     int pad[(0x1c - 8) / 4];
-    __declspec(nothrow) FUN_00d27460(int a, int b);
+    __declspec(nothrow) hkBufferedStreamWriter(int a, int b);
 };
 
 inline void* hkAlloc(int n)
@@ -54,25 +54,26 @@ inline void* operator new(unsigned int, void* p)
     return p;
 }
 
-struct FUN_00d60830 : RefObj
+struct hkOArchive_View : RefObj
 {
     RefObj* m_8;
-    __declspec(nothrow) FUN_00d60830(RefObj* o, hkBool b);
+    __declspec(nothrow) hkOArchive_View(RefObj* o, hkBool b);
 };
 
-extern "C" char DAT_010d7db8[];
+extern "C" char hkDisplaySerializeOStream_vtable[];
 
-struct FUN_00dda6e0 : FUN_00d60830
+struct ConstructDisplaySerializeOStream_Class_00dda6e0 : hkOArchive_View
 {
-    FUN_00dda6e0(int a);
+    ConstructDisplaySerializeOStream_Class_00dda6e0(int a);
 };
 
-// Constructs a FUN_00d60830 base with a newly allocated FUN_00d27460(a, 0x2000), sets the vtable, and calls FUN_00c905b0 on m_8.
+// Constructs a hkOArchive_View base with a newly allocated hkBufferedStreamWriter(a, 0x2000), sets the vtable, and calls hkReferencedObject_removeReference on m_8.
 // @fnv 0x00dda6e0
-FUN_00dda6e0::FUN_00dda6e0(int a) : FUN_00d60830(new(hkAlloc(sizeof(FUN_00d27460))) FUN_00d27460(a, 0x2000), false)
+// src: GUESS 0x00dda6e0 (confidence: high)
+ConstructDisplaySerializeOStream_Class_00dda6e0::ConstructDisplaySerializeOStream_Class_00dda6e0(int a) : hkOArchive_View(new(hkAlloc(sizeof(hkBufferedStreamWriter))) hkBufferedStreamWriter(a, 0x2000), false)
 {
-    m_vtbl = DAT_010d7db8;
-    m_8->FUN_00c905b0();
+    m_vtbl = hkDisplaySerializeOStream_vtable;
+    m_8->hkReferencedObject_removeReference();
 }
 
 struct DDA7C0Vector4
@@ -125,19 +126,20 @@ void DDA7C0OStream::hkDisplaySerializeOStream_writeGeometry(const DDA7C0Geometry
         writeTriangle(g.m_uiTriangleCount.m_data[i]);
 }
 
-namespace fnv_00ddabb0 {
-struct FUN_00ddabb0_shell
+namespace fnv_ScalarDeletingDestructor {
+struct ScalarDeletingDestructor_Class
 {
     void* unk00;
     unsigned short size;
-    void ReleaseReference_00d60590();
-    FUN_00ddabb0_shell* FUN_00ddabb0(unsigned int flags);
+    void hkOArchive_Destruct();
+    ScalarDeletingDestructor_Class* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00d60590, then if bit 0 of flags is set frees this through the hkMemoryRouter heap allocator, and returns this.
+// Calls hkOArchive::~hkOArchive, then if bit 0 of flags is set frees this through the hkMemoryRouter heap allocator, and returns this.
 // @fnv 0x00ddabb0
-FUN_00ddabb0_shell* FUN_00ddabb0_shell::FUN_00ddabb0(unsigned int flags)
+// src: EXE 0x00ddabb0
+ScalarDeletingDestructor_Class* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    ReleaseReference_00d60590();
+    hkOArchive_Destruct();
     if (flags & 1)
     {
         hkMemoryRouter* holder = hkMemoryRouter_getInstance();
@@ -145,12 +147,13 @@ FUN_00ddabb0_shell* FUN_00ddabb0_shell::FUN_00ddabb0(unsigned int flags)
     }
     return this;
 }
-}  // namespace fnv_00ddabb0
+}  // namespace fnv_ScalarDeletingDestructor
 
 // 0x00d60600 is hkOArchive::WriteSwapped in hkoarchive.cpp's bindings.
 // The shared header lacks this unsigned-16 writer; the unused EDX argument
 // lets this local helper retain the original thiscall ABI without a class copy.
 // @fnv 0x00d60920
+// src: XBOX_RETAIL_PDB 0x00d60920
 // pdb: hkOArchive::write16u | hkOArchive.obj | retail, call graph (shared callers), medium
 // pdb params: u
 void __fastcall WriteUInt16(hkOArchive* archive, void*, unsigned short value)
@@ -159,7 +162,7 @@ void __fastcall WriteUInt16(hkOArchive* archive, void*, unsigned short value)
 }
 
 #include <xmmintrin.h>
-struct S_00dda740_Vector4
+struct hkDisplaySerializeOStream_Vector4
 {
     float x, y, z, w;
     __m128& q()
@@ -175,22 +178,22 @@ struct S_00dda740_Vector4
 #include "../../../../../include/hkMatrix3.h"
 
 
-struct S_00dda740_Transform
+struct hkDisplaySerializeOStream_Transform
 {
     hkMatrix3 m_rotation;
-    S_00dda740_Vector4 m_vTranslation;
+    hkDisplaySerializeOStream_Vector4 m_vTranslation;
 };
 
-struct S_00dda740_Quaternion
+struct hkDisplaySerializeOStream_Quaternion
 {
-    S_00dda740_Vector4 m_vec;
-    void FUN_00cb26e0(const hkMatrix3& r);
+    hkDisplaySerializeOStream_Vector4 m_vec;
+    void SetFromRotation_00cb26e0(const hkMatrix3& r);
 };
 
-struct S_00dda740
+struct hkDisplaySerializeOStream
 {
     void WriteFloatArray(const float* data, int n);
-    void hkDisplaySerializeOStream_writeTransform(const S_00dda740_Transform& t);
+    void hkDisplaySerializeOStream_writeTransform(const hkDisplaySerializeOStream_Transform& t);
 };
 
 // Converts the rotation matrix to a quaternion and writes the translation and quaternion components to the stream.
@@ -199,19 +202,19 @@ struct S_00dda740
 // pdb: hkDisplaySerializeOStream::writeTransform | hkDisplaySerializeOStream.obj | retail, call graph, high
 // pdb params: t
 // pdb locals: rotation, position, orientation
-void S_00dda740::hkDisplaySerializeOStream_writeTransform(const S_00dda740_Transform& t)
+void hkDisplaySerializeOStream::hkDisplaySerializeOStream_writeTransform(const hkDisplaySerializeOStream_Transform& t)
 {
-    S_00dda740_Vector4 trans = t.m_vTranslation;
+    hkDisplaySerializeOStream_Vector4 trans = t.m_vTranslation;
     __declspec(align(16)) hkMatrix3 rot = t.m_rotation;
-    __declspec(align(16)) S_00dda740_Quaternion q;
-    q.FUN_00cb26e0(rot);
+    __declspec(align(16)) hkDisplaySerializeOStream_Quaternion q;
+    q.SetFromRotation_00cb26e0(rot);
     WriteFloatArray(&trans.x, 3);
     WriteFloatArray(&q.m_vec.x, 4);
 }
 
 int hkDisplaySerializeOStream_computeBytesRequired(int dg);
 
-// Returns a constant chosen by the int at param+0x50 (0x1d plus FUN_00dda830(param+8) for 6), or 1 for other values.
+// Returns a constant chosen by the int at param+0x50 (0x1d plus computeBytesRequired(param+8) for 6), or 1 for other values.
 // @fnv 0x00dda850
 // src: HAVOK_LIB 0x00dda850
 int hkDisplaySerializeOStream_computeBytesRequired_00dda850(int param)
@@ -266,28 +269,28 @@ struct Shape
     int i70, i74, i78, i7c;
     float f80;
     int i84, i88;
-    const void* EvaluateValue_00de1150();
-    const void* ComputeValue_00de1160();
+    const void* GetFieldAt60();
+    const void* GetFieldAt70();
     void* GetValue(void* out);
     void* GetVec4At70(void* out);
     float GetField84();
     float GetValue_00de5340();
-    int GetFieldAtOffset80_00de5360();
+    int GetFieldAtOffset80();
     void* CopyVec4ToBuffer(void* out);
     void* GetQuad16(void* out);
     void* CopyStatsTo(void* out);
     float GetValue_00de4900();
-    float GetField90_00de48e0();
+    float GetField90();
     float GetField94();
     int GetField9c();
-    const void* Object_EvaluateValue_00de4df0();
-    const void* ComputeValue_00de4de0();
-    const void* ComputeValue_00de4e00();
+    const void* GetQuadAt70();
+    const void* GetQuadAt60();
+    const void* GetQuadAt80();
     const float* GetFieldAtOffset90();
 };
 struct DDA8C0Writer
 {
-    void FUN_00d605b0(int v);
+    void write8(int v);
     void hkDisplaySerializeOStream_writeTransform(const void* p);
     void hkDisplaySerializeOStream_writeQuadVector4(const void* p);
     void HashUInt(float f);
@@ -297,6 +300,7 @@ struct DDA8C0Writer
 };
 // Writes a Shape to the stream by dispatching on its tag and serializing the tag-specific fields via the writer's hash and write helpers.
 // @fnv 0x00dda8c0
+// src: XBOX_RETAIL_PDB 0x00dda8c0
 // pdb: hkDisplaySerializeOStream::writeDisplayGeometry | hkDisplaySerializeOStream.obj | retail, call graph, medium
 // pdb params: dg
 // pdb locals: assertBuf, ostr, s
@@ -304,7 +308,7 @@ void DDA8C0Writer::WriteShape(Shape* p)
 {
     Vec4A t[6];
     int tag = p->tag;
-    FUN_00d605b0(tag);
+    write8(tag);
     switch (tag)
     {
     case 6: {
@@ -345,8 +349,8 @@ void DDA8C0Writer::WriteShape(Shape* p)
         break;
     }
     case 3: {
-        hkDisplaySerializeOStream_writeQuadVector4(p->EvaluateValue_00de1150());
-        hkDisplaySerializeOStream_writeQuadVector4(p->ComputeValue_00de1160());
+        hkDisplaySerializeOStream_writeQuadVector4(p->GetFieldAt60());
+        hkDisplaySerializeOStream_writeQuadVector4(p->GetFieldAt70());
         break;
     }
     case 4: {
@@ -354,7 +358,7 @@ void DDA8C0Writer::WriteShape(Shape* p)
         hkDisplaySerializeOStream_writeQuadVector4(p->GetVec4At70(&t[2]));
         HashUInt(p->GetField84());
         HashUInt(p->GetValue_00de5340());
-        WriteInt(p->GetFieldAtOffset80_00de5360());
+        WriteInt(p->GetFieldAtOffset80());
         break;
     }
     case 5: {
@@ -362,15 +366,15 @@ void DDA8C0Writer::WriteShape(Shape* p)
         hkDisplaySerializeOStream_writeQuadVector4(p->GetQuad16(&t[4]));
         hkDisplaySerializeOStream_writeQuadVector4(p->CopyStatsTo(&t[5]));
         HashUInt(p->GetValue_00de4900());
-        HashUInt(p->GetField90_00de48e0());
+        HashUInt(p->GetField90());
         HashUInt(p->GetField94());
         WriteInt(p->GetField9c());
         break;
     }
     case 7: {
-        hkDisplaySerializeOStream_writeQuadVector4(p->Object_EvaluateValue_00de4df0());
-        hkDisplaySerializeOStream_writeQuadVector4(p->ComputeValue_00de4de0());
-        hkDisplaySerializeOStream_writeQuadVector4(p->ComputeValue_00de4e00());
+        hkDisplaySerializeOStream_writeQuadVector4(p->GetQuadAt70());
+        hkDisplaySerializeOStream_writeQuadVector4(p->GetQuadAt60());
+        hkDisplaySerializeOStream_writeQuadVector4(p->GetQuadAt80());
         HashUInt(*p->GetFieldAtOffset90());
         break;
     }

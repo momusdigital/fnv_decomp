@@ -18,7 +18,7 @@
 #include "../../../../../include/hkpWorldObject.h"
 
 // @fnv 0x00cd2930
-// src: COMMUNITY 0x00cd2930
+// src: XBOX_DEBUG_PDB 0x00cd2930
 // pdb: hkpWorldObject::setShape | hkpWorldObject.obj | debug, upstream name already matches, high
 // pdb params: shape
 // pdb locals: assertBuf, ostr
@@ -64,6 +64,7 @@ struct FNVWorldObject : hkpWorldObject
 
 // Returns if the property key already exists; otherwise appends an entry storing the key and value.
 // @fnv 0x00cd2be0
+// src: XBOX_RETAIL_PDB 0x00cd2be0
 // pdb: hkpWorldObject::addProperty | hkpWorldObject.obj | retail, call graph, high
 // pdb params: key, value
 // pdb locals: assertBuf, ostr
@@ -79,10 +80,10 @@ void FNVWorldObject::AddEntry(void* key, WorldObjectProperty::Value v)
     e.m_key = key;
 }
 
-extern char DAT_0105c390;
-extern char DAT_010cb2d8;
-extern char DAT_01020e44;
-extern char DAT_010cb2c8;
+extern char str_Shape;
+extern char str_CollAgtPtr;
+extern char str_Properties;
+extern char str_ChildShapeAabbs;
 void* __cdecl hkStatisticsCollector_getAllocatedSize(void* p, int size);
 
 // The serialization mode byte is not declared by the shared writer interface.
@@ -93,11 +94,12 @@ static inline unsigned char includesOwnedAllocations(const hkStreamWriter* write
 
 // Writes collision shape, collision entries, properties, and bounding volume child shape data to the stream writer.
 // @fnv 0x00cd2b00
+// src: XBOX_RETAIL_PDB 0x00cd2b00
 // pdb: hkpWorldObject::calcContentStatistics | hkpWorldObject.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void FNVWorldObject::WriteToStream(hkStreamWriter* collector, int cls)
 {
-    collector->WriteField(&DAT_0105c390, m_kCollidable.m_pCollisionShape, 0);
+    collector->WriteField(&str_Shape, m_kCollidable.m_pCollisionShape, 0);
 
     hkArray<char>& collisionEntries = m_kCollidable.m_collisionEntries;
     int entryCap = collisionEntries.m_iCapacityState;
@@ -105,7 +107,7 @@ void FNVWorldObject::WriteToStream(hkStreamWriter* collector, int cls)
     {
         void* entryData = collisionEntries.m_data;
         void* copy = hkStatisticsCollector_getAllocatedSize(entryData, (entryCap & 0x3fffffff) * 8);
-        collector->WriteArray(3, &DAT_010cb2d8, collisionEntries.m_data, collisionEntries.m_iElementCount * 8, copy);
+        collector->WriteArray(3, &str_CollAgtPtr, collisionEntries.m_data, collisionEntries.m_iElementCount * 8, copy);
     }
 
     int propCap = m_properties.m_iCapacityState;
@@ -113,15 +115,15 @@ void FNVWorldObject::WriteToStream(hkStreamWriter* collector, int cls)
     {
         void* propData = m_properties.m_data;
         void* copy = hkStatisticsCollector_getAllocatedSize(propData, (propCap & 0x3fffffff) * 16);
-        collector->WriteArray(3, &DAT_01020e44, m_properties.m_data, m_properties.m_iElementCount * 16, copy);
+        collector->WriteArray(3, &str_Properties, m_properties.m_data, m_properties.m_iElementCount * 16, copy);
     }
 
     hkpCollidableBoundingVolumeData& bounds = m_kCollidable.m_boundingVolumeData;
     void* firstChild = bounds.m_pChildShapeAabbs;
     if (firstChild)
     {
-        collector->hkStatisticsCollector_addNormalChunk(&DAT_010cb2c8, firstChild, (unsigned int)bounds.m_uiCapacityChildShapeAabbs * 32, 0);
-        collector->hkStatisticsCollector_addNormalChunk(&DAT_010cb2c8, bounds.m_pChildShapeKeys,
+        collector->hkStatisticsCollector_addNormalChunk(&str_ChildShapeAabbs, firstChild, (unsigned int)bounds.m_uiCapacityChildShapeAabbs * 32, 0);
+        collector->hkStatisticsCollector_addNormalChunk(&str_ChildShapeAabbs, bounds.m_pChildShapeKeys,
                                  (unsigned int)bounds.m_uiCapacityChildShapeAabbs * 4, 0);
     }
 }
@@ -205,6 +207,7 @@ hkpWorldObject* __fastcall hkpWorldObject_ctor(hkpWorldObject* self, int, Finish
 
 // Initializes members, sets the collidable's owner pointer, and retains shape when it is non-null.
 // @fnv 0x00cd2ce0
+// src: XBOX_RETAIL_PDB 0x00cd2ce0
 // pdb: hkpWorldObject::hkpWorldObject | hkpWorldObject.obj | retail, call graph (shared callers), high
 // pdb params: flag
 hkpWorldObject::hkpWorldObject(const void* shape, int type)

@@ -17,8 +17,8 @@
 
 
 // @fnv 0x00e3b720
-// src: HAVOK_LIB 0x00e3b720
-void hkpPoweredChainData::getConstraintInfo_00e3b720(int* info) const
+// src: XBOX_RETAIL_PDB 0x00e3b720
+void hkpPoweredChainData::getConstraintInfo(int* info) const
 {
     info[4] = (int)&m_atoms;
     int zero = 0;
@@ -37,30 +37,30 @@ void hkpPoweredChainData::getConstraintInfo_00e3b720(int* info) const
     info[3] = total;
 }
 
-struct FUN_00e3b7d0_second
+struct hkpPoweredChainData_second
 {
     int pad[7];
     unsigned char* data;
 };
 
-struct FUN_00e3b7d0_object
+struct disableMotor_Class
 {
     int pad0[3];
     hkpPoweredChainData* first;
     int pad1[8];
-    FUN_00e3b7d0_second* second;
+    hkpPoweredChainData_second* second;
 };
 
 // Clears a two-bit field at the given bit position in the byte at index within a 48-byte-strided block and sets it to 2.
 // @fnv 0x00e3b7d0
-// src: HAVOK_LIB 0x00e3b7d0
+// src: XBOX_DEBUG_PDB 0x00e3b7d0
 // pdb: hkpPoweredChainData::disableMotor | hkpPoweredChainData.obj | debug, upstream name already matches, high
 // pdb params: instance, constraintIndex, motorIndex
 // pdb locals: assertBuf, ostr
-void hkpPoweredChainData_disableMotor(FUN_00e3b7d0_object* instance, int constraintIndex, int motorIndex)
+void hkpPoweredChainData_disableMotor(disableMotor_Class* instance, int constraintIndex, int motorIndex)
 {
     int count = instance->first->m_infos.m_iElementCount;
-    FUN_00e3b7d0_second* second = instance->second;
+    hkpPoweredChainData_second* second = instance->second;
     unsigned char* data = second->data;
     data += count * 48;
 
@@ -84,14 +84,14 @@ class hkBaseE3B8 : public hkReferencedObject
     {}
 };
 
-struct FUN_00d21ce0_cls
+struct hkpBridgeConstraintAtom_init_Class
 {
     unsigned short m_type;
     unsigned short unk02;
     int unk04;
     int unk08;
 
-    FUN_00d21ce0_cls() throw()
+    hkpBridgeConstraintAtom_init_Class() throw()
     {
         m_type = 1;
     }
@@ -103,10 +103,10 @@ struct FUN_00d21ce0_cls
 // calls the private hkpConstraintAtom default constructor (C2248). The chain base
 // also lacks a FinishingFlag constructor.
 // Keep only the constructor views until the shared construction support is usable.
-class FUN_00e3b8f0 : public hkBaseE3B8
+class hkpPoweredChainData_View : public hkBaseE3B8
 {
   public:
-    FUN_00d21ce0_cls m_link;
+    hkpBridgeConstraintAtom_init_Class m_link;
     hkArray<void*> m_items;
     float m_24;
     float m_28;
@@ -116,14 +116,15 @@ class FUN_00e3b8f0 : public hkBaseE3B8
     float m_38;
     float m_3c;
 
-    FUN_00e3b8f0() throw();
-    virtual ~FUN_00e3b8f0() throw();
+    hkpPoweredChainData_View() throw();
+    virtual ~hkpPoweredChainData_View() throw();
 };
 
-// Initializes the float members to default values and calls m_link.FUN_00d21ce0 with this as owner.
+// Initializes the float members to default values and calls m_link.hkpBridgeConstraintAtom_init with this as owner.
 // @fnv 0x00e3b8f0
+// src: XBOX_RETAIL_PDB 0x00e3b8f0
 // pdb: hkpPoweredChainData::hkpPoweredChainData | hkpPoweredChainData.obj | retail, object-file gap fill, high
-FUN_00e3b8f0::FUN_00e3b8f0() throw()
+hkpPoweredChainData_View::hkpPoweredChainData_View() throw()
 {
     m_24 = 0.6f;
     m_28 = 1.0f;
@@ -135,8 +136,8 @@ FUN_00e3b8f0::FUN_00e3b8f0() throw()
     m_link.hkpBridgeConstraintAtom_init(this);
 }
 
-namespace fnv_00e3b960 {
-struct FUN_00d21ce0_cls
+namespace fnv_hkpPoweredChainData {
+struct hkpBridgeConstraintAtom_init_Class
 {
     int unk00;
     int unk04;
@@ -144,7 +145,7 @@ struct FUN_00d21ce0_cls
     void hkpBridgeConstraintAtom_init(void* p) throw();
 };
 
-struct hkMemberE3B9 : public FUN_00d21ce0_cls
+struct hkMemberE3B9 : public hkpBridgeConstraintAtom_init_Class
 {
     hkMemberE3B9(FinishingFlag flag)
     {
@@ -153,24 +154,25 @@ struct hkMemberE3B9 : public FUN_00d21ce0_cls
     }
 };
 
-class FUN_00e3b960 : public hkReferencedObject
+class hkpPoweredChainData_Class : public hkReferencedObject
 {
   public:
     int unk08;
     hkMemberE3B9 m_kMemberDescriptor;
 
-    FUN_00e3b960(FinishingFlag f);
-    virtual ~FUN_00e3b960();
+    hkpPoweredChainData_Class(FinishingFlag f);
+    virtual ~hkpPoweredChainData_Class();
 };
 
 // @fnv 0x00e3b960
+// src: XBOX_RETAIL_PDB 0x00e3b960
 // pdb: hkpPoweredChainData::hkpPoweredChainData | hkpPoweredChainData.obj | retail, object-file gap fill, high
-FUN_00e3b960::FUN_00e3b960(FinishingFlag f) : hkReferencedObject(f), m_kMemberDescriptor(f)
+hkpPoweredChainData_Class::hkpPoweredChainData_Class(FinishingFlag f) : hkReferencedObject(f), m_kMemberDescriptor(f)
 {
     if (f.m_bFinishing)
         m_kMemberDescriptor.hkpBridgeConstraintAtom_init(this);
 }
-}  // namespace fnv_00e3b960
+}  // namespace fnv_hkpPoweredChainData
 
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance() throw();
 
@@ -184,8 +186,8 @@ inline hkpConstraintData::~hkpConstraintData() throw()
 {}
 
 // @fnv 0x00e3b770
-// src: HAVOK_LIB 0x00e3b770
-void hkpPoweredChainData::getRuntimeInfo_00e3b770(int unused, RuntimeInfo* result)
+// src: GUESS 0x00e3b770 (confidence: high)
+void hkpPoweredChainData::GetPoweredChainRuntimeInfo(int unused, RuntimeInfo* result)
 {
     int size = m_infos.m_iElementCount;
     int stride = size * 6;
@@ -199,7 +201,7 @@ void hkpPoweredChainData::getRuntimeInfo_00e3b770(int unused, RuntimeInfo* resul
 
 struct Motor
 {
-    void FUN_00c90510();
+    void hkReferencedObject_addReference();
 };
 class hkpPoweredChainDataConstraintInfo
 {
@@ -221,10 +223,10 @@ public:
     bool enabled;
 };
 extern void __cdecl ResizeAudioStream(void* mem, hkArray<hkpPoweredChainDataConstraintInfo>* array, int sizeElem);
-extern const __m128 DAT_012683b0;
+extern const __m128 g_kIdentityQuaternion;
 // Appends a constraint entry, storing frames and motor pointers, and retaining each motor.
 // @fnv 0x00e3b850
-// src: XBOX_PDB 0x00e3b850
+// src: XBOX_RETAIL_PDB 0x00e3b850
 // pdb: hkpPoweredChainData::addConstraintInfoInBodySpace | hkpPoweredChainData.obj | retail, upstream name already matches, high
 // pdb params: pivotInA, pivotInB, aTc, xMotor, yMotor, zMotor
 void hkpPoweredChainData::addConstraintInfoInBodySpace(const __m128* pivotInA, const __m128* pivotInB, const __m128* aTc,
@@ -239,16 +241,16 @@ void hkpPoweredChainData::addConstraintInfoInBodySpace(const __m128* pivotInA, c
     info.frameB = *pivotInB;
     info.frameC = *aTc;
     info.motorA = xMotor;
-    xMotor->FUN_00c90510();
+    xMotor->hkReferencedObject_addReference();
     info.motorB = yMotor;
-    yMotor->FUN_00c90510();
+    yMotor->hkReferencedObject_addReference();
     info.motorC = zMotor;
-    zMotor->FUN_00c90510();
+    zMotor->hkReferencedObject_addReference();
     info.enabled = false;
-    info.frameD = DAT_012683b0;
+    info.frameD = g_kIdentityQuaternion;
 }
 
-struct S00e3b810_Out
+struct hk1dAngularVelocityMotorCommitJacobianInMotorInfo_Out
 {
     float m_uiX;
     float m_uiY;
@@ -257,7 +259,7 @@ struct S00e3b810_Out
     float m_v;
 };
 
-struct S00e3b810_Src
+struct hk1dAngularVelocityMotorCommitJacobianInMotorInfo_Src
 {
     float m_uiX;
     float m_uiY;
@@ -267,7 +269,7 @@ struct S00e3b810_Src
     float m_kPointB;
 };
 
-struct S00e3b810_Dst
+struct hk1dAngularVelocityMotorCommitJacobianInMotorInfo_Dst
 {
     float unk00;
     float unk04;
@@ -281,7 +283,7 @@ struct S00e3b810_Dst
 
 // @fnv 0x00e3b810
 // src: HAVOK_LIB 0x00e3b810
-static __declspec(noinline) void hk1dAngularVelocityMotorCommitJacobianInMotorInfo(const S00e3b810_Src* src, S00e3b810_Dst* d, S00e3b810_Out* out,
+static __declspec(noinline) void hk1dAngularVelocityMotorCommitJacobianInMotorInfo(const hk1dAngularVelocityMotorCommitJacobianInMotorInfo_Src* src, hk1dAngularVelocityMotorCommitJacobianInMotorInfo_Dst* d, hk1dAngularVelocityMotorCommitJacobianInMotorInfo_Out* out,
                                               const float* s)
 {
     out->m_uiX = src->m_uiZ * s[1];
@@ -292,14 +294,14 @@ static __declspec(noinline) void hk1dAngularVelocityMotorCommitJacobianInMotorIn
     d->m_h = s[2] * src->m_uiX;
 }
 
-S00e3b810_Out* volatile g_S00e3b810_out;
-const float* volatile g_S00e3b810_s;
-const S00e3b810_Src* volatile g_S00e3b810_src;
-S00e3b810_Dst* volatile g_S00e3b810_d;
+hk1dAngularVelocityMotorCommitJacobianInMotorInfo_Out* volatile g_Shk1dAngularVelocityMotorCommitJacobianInMotorInfo_out;
+const float* volatile g_Shk1dAngularVelocityMotorCommitJacobianInMotorInfo_s;
+const hk1dAngularVelocityMotorCommitJacobianInMotorInfo_Src* volatile g_Shk1dAngularVelocityMotorCommitJacobianInMotorInfo_src;
+hk1dAngularVelocityMotorCommitJacobianInMotorInfo_Dst* volatile g_Shk1dAngularVelocityMotorCommitJacobianInMotorInfo_d;
 
-void S00e3b810_Caller()
+void hk1dAngularVelocityMotorCommitJacobianInMotorInfo_Caller()
 {
-    hk1dAngularVelocityMotorCommitJacobianInMotorInfo(g_S00e3b810_src, g_S00e3b810_d, g_S00e3b810_out, g_S00e3b810_s);
+    hk1dAngularVelocityMotorCommitJacobianInMotorInfo(g_Shk1dAngularVelocityMotorCommitJacobianInMotorInfo_src, g_Shk1dAngularVelocityMotorCommitJacobianInMotorInfo_d, g_Shk1dAngularVelocityMotorCommitJacobianInMotorInfo_out, g_Shk1dAngularVelocityMotorCommitJacobianInMotorInfo_s);
 }
 
 // hkArray<T>::~hkArray() = clearAndDeallocate() on the heap allocator (slot 4 frees).
@@ -322,6 +324,7 @@ template <typename T, typename A> __forceinline hkArray<T, A>::~hkArray()
 
 // Releases all retained motors, then frees the constraint-entry array.
 // @fnv 0x00e3b9a0
+// src: XBOX_RETAIL_PDB 0x00e3b9a0
 // pdb: hkpPoweredChainData::~hkpPoweredChainData | hkpPoweredChainData.obj | retail, upstream name already matches, high
 hkpPoweredChainData::~hkpPoweredChainData() throw()
 {

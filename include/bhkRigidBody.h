@@ -28,7 +28,7 @@ public:
     virtual void SetRotation(const NiQuaternion&);
     virtual bool vf57(hkpMotion::MotionType);
     virtual void SetPosRot(const NiPoint3&, const NiQuaternion&);
-    virtual NiPoint3& GetCenterOfMassLocal_00c8d200(NiPoint3&);
+    virtual NiPoint3& GetCenterOfMassLocal(NiPoint3&);
     virtual NiPoint3& GetVec(NiPoint3&);
     virtual hkTransform& vf61(hkTransform&);
     virtual void vf62(hkAabb&);
@@ -41,11 +41,11 @@ public:
     hkpMotion* hkpRigidBody_getStoredDynamicMotion();
     float bhkRigidBody_GetMass();
     void* bhkWorldObject_GethkWorldRw();
-    const __m128& GetCenterOfMassLocal_00c8d200();
-    const __m128& FUN_00c8d240();
+    const __m128& GetCenterOfMassLocal();
+    const __m128& bhkRigidBody_GetCenterOfMassInWorld();
     void bhkRigidBody_GetPosition(NiPoint3&);
     void bhkRigidBody_GetRotation(hkVector4&);
-    bool IsActive_005609b0();
+    bool IsActive();
     int bhkRigidBody_GetMotionType();
     bool IsNonZero(int);
     void bhkRigidBody_GetLinearVelocity(NiPoint3&);
@@ -54,8 +54,8 @@ public:
     void bhkWorldObject_LinkObject(NiStream*);
     void bhkRigidBody_AddActCon(NiObject*);
     void RemoveActionConstraintsFromWorld();
-    void Remove_00c8eb00();
+    void Remove();
     void bhkEntity_Remove();
-    void LinkObject_00c8f3c0(NiStream*);
+    void bhkRigidBody_LinkObject(NiStream*);
     static NiObject* __cdecl CreateObject();
 };

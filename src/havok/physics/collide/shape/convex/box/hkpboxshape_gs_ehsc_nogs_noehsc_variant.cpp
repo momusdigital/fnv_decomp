@@ -12,32 +12,32 @@ typedef ::__m128 LocalM128;
 #include "../../../../../../../include/hkMemoryRouter.h"
 int __cdecl hkpBoxShape_ReturnConstant_8();
 float __cdecl NiMin(float a, float b);
-extern "C" void* DAT_0102e388;
-struct FUN_00c9db80_class
+extern "C" void* hkBaseObject_vtable;
+struct DestroyBoxShape_Class
 {
-    void __thiscall FUN_00c9db80();
+    void __thiscall DestroyBoxShape();
 };
-struct FUN_00c9e1b0_class
+struct DeleteBoxShape_Class
 {
     void* vftable;
     unsigned short size;
 
-    int FUN_00c9db80();
-    void* FUN_00c9e1b0(unsigned char flags);
+    int DestroyBoxShape();
+    void* DeleteBoxShape(unsigned char flags);
 };
 hkMemoryRouter* __cdecl _D1A0E0GetMemoryRouter();
 int __stdcall Object_Return0x30(int a1, int a2);
-extern "C" int DAT_01268940;
+extern "C" int hkpConvexShapeClass;
 void __cdecl hkReferencedObject_calcContentStatistics(int collector, int* cls);
 void __cdecl hkpBoxShape_calcContentStatistics(int a, int* b);
 struct hkAabb;
 void __cdecl ComputeAabbFromTransform(const hkTransform& transform, const hkVector4& halfExtents, hkReal tolerance,
                                       hkAabb& out);
-struct FUN_00c9dc10_class : public hkpBoxShape
+struct GetAabb_Class : public hkpBoxShape
 {
     void __thiscall GetAabb(const hkTransform& transform, hkReal tolerance, hkAabb& out) const;
 };
-extern void* DAT_010c70b4;
+extern void* hkpBoxShape_vtable;
 struct VectorExtents
 {
     float x, y, z, w;
@@ -65,12 +65,13 @@ using ::_mm_setzero_ps;
 using ::_mm_load_ps;
 using ::_mm_store_ps;
 using ::_mm_movemask_ps;
-extern float DAT_010c44d0[4];
-struct S00c9dc40_Box : public hkpBoxShape
+extern float negateMask_010c44d0[4];
+struct getSupportingVertexImpl_Box : public hkpBoxShape
 {
     void __thiscall getSupportingVertexImpl(const float* src, float* dst);
 };
 // @fnv 0x00c9dcb0
+// src: XBOX_RETAIL_PDB 0x00c9dcb0
 extern "C" void __stdcall ZeroResult(LocalM128* result)
 {
     *result = _mm_setzero_ps();
@@ -78,9 +79,9 @@ extern "C" void __stdcall ZeroResult(LocalM128* result)
 
 using ::_mm_mul_ps;
 
-extern "C" const LocalM128 DAT_010c7030[];
+extern "C" const LocalM128 kBoxCornerSignTable[];
 
-struct FUN_00c9dcd0_vertex
+struct hkpBoxShape_convertVertexIdsToVerticesImpl_vertex
 {
     union
     {
@@ -95,22 +96,22 @@ struct FUN_00c9dcd0_vertex
     };
 };
 
-struct FUN_00c9dcd0_object
+struct hkpBoxShape_convertVertexIdsToVerticesImpl_Class
 {
     unsigned char unknown00[0x20];
     LocalM128 halfExtents;
 
-    void __thiscall hkpBoxShape_convertVertexIdsToVerticesImpl(const unsigned short* ids, int count, FUN_00c9dcd0_vertex* output);
+    void __thiscall hkpBoxShape_convertVertexIdsToVerticesImpl(const unsigned short* ids, int count, hkpBoxShape_convertVertexIdsToVerticesImpl_vertex* output);
 };
 
 // @fnv 0x00c9dcd0
 // src: HAVOK_SRC 0x00c9dcd0
-void __thiscall FUN_00c9dcd0_object::hkpBoxShape_convertVertexIdsToVerticesImpl(const unsigned short* ids, int count, FUN_00c9dcd0_vertex* output)
+void __thiscall hkpBoxShape_convertVertexIdsToVerticesImpl_Class::hkpBoxShape_convertVertexIdsToVerticesImpl(const unsigned short* ids, int count, hkpBoxShape_convertVertexIdsToVerticesImpl_vertex* output)
 {
     for (int i = count - 1; i >= 0; --i)
     {
         unsigned int id = *ids;
-        LocalM128 value = _mm_mul_ps(DAT_010c7030[id], halfExtents);
+        LocalM128 value = _mm_mul_ps(kBoxCornerSignTable[id], halfExtents);
 
         output->quad = value;
         output->id = id | 0x3f000000u;

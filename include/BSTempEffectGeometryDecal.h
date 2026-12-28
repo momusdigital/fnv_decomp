@@ -61,13 +61,13 @@ public:
     void FinalizePath();
     unsigned short GetRuntimeFlags();
 
-    const NiRTTI* GetRTTI_006838a0() const;
-    void* FUN_006838d0(unsigned int flags);
-    bool FUN_006828a0(float f);
-    void FUN_00688770();
-    bool Update_006888a0(float f);
-    void SaveGameTES_00688b00();
-    bool LoadGameTES_00688c90();
+    const NiRTTI* NiObject_ScalarDeletingDestructor() const;
+    void* ScalarDeletingDestructor(unsigned int flags);
+    bool Update_006828a0(float f);
+    void BSTempEffectGeometryDecal_Destruct();
+    bool BSTempEffect_Update(float f);
+    void SaveGeometryDecal();
+    bool BSTempEffectGeometryDecal_LoadGame();
 
     unsigned int pDecalData; // src: XBOX_RETAIL_PDB +0x18 (old: unk18)
     NiPointer<NiAVObject> spDecalGeometry; // src: XBOX_RETAIL_PDB +0x1c (old: m_spGeometry)

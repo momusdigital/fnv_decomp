@@ -10,11 +10,12 @@
 #include "../../../../include/NiStream.h"
 #include "niblendfloatinterpolator_types_NiBlendFloatInterpolator.h"
 
-extern float DAT_0109696c;
-extern float DAT_0109a918;
+extern float INVALID_TIME_0109696c;
+extern float kFloat_m3p40282e38;
 
 // Updates the blend interpolator for the given time and target, delegating to single or multi-interpolator update paths and storing the last time.
 // @fnv 0x00a40810
+// src: XBOX_RETAIL_PDB 0x00a40810
 // pdb: NiBlendFloatInterpolator::Update | NiBlendFloatInterpolator.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkInterpTarget, fValue
 // pdb locals: bReturnValue
@@ -39,6 +40,7 @@ __forceinline void ReadFloat(NiBinaryStream* input, float* value)
 }
 // Calls the base NiBlendInterpolator::LoadBinary, then reads a float from the stream into m_fFloatValue.
 // @fnv 0x00a40870
+// src: XBOX_RETAIL_PDB 0x00a40870
 // pdb: NiBlendFloatInterpolator::LoadBinary | NiBlendFloatInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiBlendFloatInterpolator::LoadBinary(NiStream& kStream)
@@ -48,21 +50,22 @@ void NiBlendFloatInterpolator::LoadBinary(NiStream& kStream)
 }
 
 // @fnv 0x00a40640
+// src: XBOX_RETAIL_PDB 0x00a40640
 // pdb: NiBlendFloatInterpolator::StoreSingleValue | NiBlendFloatInterpolator.obj | retail, object-file run extension, high
 // pdb params: fTime, pkInterpTarget, fValue
 bool NiBlendFloatInterpolator::UpdateAccumulatedTransform(float fTime, NiObjectNET* pkInterpTarget, float& fValue)
 {
     if (m_uFlags & 1)
         fTime = m_fSingleTime;
-    if (fTime == DAT_0109696c)
+    if (fTime == INVALID_TIME_0109696c)
         return false;
     if (m_pkSingleInterpolator->UpdateFloat(fTime, pkInterpTarget, m_fFloatValue))
     {
         fValue = m_fFloatValue;
         return true;
     }
-    m_fFloatValue = DAT_0109a918;
-    fValue = DAT_0109a918;
+    m_fFloatValue = kFloat_m3p40282e38;
+    fValue = kFloat_m3p40282e38;
     return false;
 }
 
@@ -72,11 +75,12 @@ __forceinline bool NiBlendInterpolator::GetBlendUpdateTime(float& time, NiBlendI
         return false;
     if (m_uFlags & 1)
         time = item.m_fLastEvaluationTime;
-    return time != DAT_0109696c;
+    return time != INVALID_TIME_0109696c;
 }
 
 // Blends weighted float values from the interpolator array into m_fFloatValue, normalizing by total weight, and writes the result to value.
 // @fnv 0x00a406c0
+// src: XBOX_RETAIL_PDB 0x00a406c0
 // pdb: NiBlendFloatInterpolator::BlendValues | NiBlendFloatInterpolator.obj | retail, object-file run extension, high
 // pdb params: fTime, pkInterpTarget, fValue
 // pdb locals: bModifiedValue, fTotalNormalizedWeight, uc, pkInterpolator, fUpdateTime, bSuccess
@@ -107,8 +111,8 @@ bool NiBlendFloatInterpolator::UpdateSingleInterpolator(float fTime, NiObjectNET
     m_fFloatValue /= totalWeight;
     if (!valid)
     {
-        fValue = DAT_0109a918;
-        m_fFloatValue = DAT_0109a918;
+        fValue = kFloat_m3p40282e38;
+        m_fFloatValue = kFloat_m3p40282e38;
         return false;
     }
     fValue = m_fFloatValue;
@@ -124,12 +128,13 @@ bool __fastcall ControlsFloatInterpolator(NiBlendFloatInterpolator*, int, NiInte
 
 // Constructs the blend interpolator and initializes its float value.
 // @fnv 0x00a40520
+// src: XBOX_RETAIL_PDB 0x00a40520
 // pdb: NiBlendFloatInterpolator::NiBlendFloatInterpolator | NiBlendFloatInterpolator.obj | retail, upstream name already matches, high
 // pdb params: bManagerControlled, fWeightThreshold, ucArraySize
 NiBlendFloatInterpolator::NiBlendFloatInterpolator(bool bManagerControlled, float fWeightThreshold, unsigned char ucArraySize)
     : NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize)
 {
-    m_fFloatValue = DAT_0109a918;
+    m_fFloatValue = kFloat_m3p40282e38;
 }
 
 void __fastcall NiBlendInterpolator_NiBlendInterpolator(void*);
@@ -143,7 +148,7 @@ void* __cdecl CreateNiBlendFloatInterpolator()
     {
         NiBlendInterpolator_NiBlendInterpolator(pInterpolator);
         *(void**)pInterpolator = (void*)vftable_NiBlendFloatInterpolator;
-        *(float*)((char*)pInterpolator + 0x30) = DAT_0109a918;
+        *(float*)((char*)pInterpolator + 0x30) = kFloat_m3p40282e38;
         return pInterpolator;
     }
     return 0;
@@ -161,19 +166,20 @@ bool __fastcall IsFloatValueEqual(NiBlendFloatInterpolator* self, int, NiObject*
     return true;
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     int pad;
 };
-extern GlobalObjectO2_00a7b610 g_011f3e58;
+extern ConstructRtti_GlobalObjectO2 g_kBlendFloatInterpolatorRTTI;
 // @fnv 0x00a405e0
 // src: COMMUNITY 0x00a405e0
 void* __cdecl NiBlendFloatInterpolator_GetRTTI()
 {
-    return &g_011f3e58;
+    return &g_kBlendFloatInterpolatorRTTI;
 }
 
 // @fnv 0x00a408b0
+// src: XBOX_RETAIL_PDB 0x00a408b0
 // pdb: NiBlendFloatInterpolator::SaveBinary | NiBlendFloatInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void __fastcall SaveFloatBinary(NiBlendFloatInterpolator* self, int, NiStream* stream)
@@ -184,7 +190,7 @@ void __fastcall SaveFloatBinary(NiBlendFloatInterpolator* self, int, NiStream* s
     out->m_uiAbsoluteCurrentPos += out->m_pfnWrite(out, &self->m_fFloatValue, 4, &size, 1);
 }
 
-namespace fnv_00a408f0 {
+namespace fnv_GetViewerStrings {
 struct M76Arr
 {
     void* vtbl;
@@ -207,20 +213,21 @@ struct M76Glob
 {
     int pad;
 };
-extern M76Glob* g_011f3e58;
+extern M76Glob* g_kBlendFloatInterpolatorRTTI;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(M76Glob*);
 char* __cdecl NiGetViewerString_00a7d550(const char*, float);
 // Appends the base interpolator strings, type name, and formatted float value.
 // @fnv 0x00a408f0
+// src: XBOX_RETAIL_PDB 0x00a408f0
 // pdb: NiBlendFloatInterpolator::GetViewerStrings | NiBlendFloatInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall AppendFloatValueStrings(NiBlendFloatInterpolator* self, int, M76Arr* pkStrings)
 {
     self->NiBlendInterpolator::AppendInterpolatorStrings(reinterpret_cast<StrArr*>(pkStrings));
-    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_011f3e58));
+    pkStrings->Add(NiViewerStrings_NiGetViewerString_Title(g_kBlendFloatInterpolatorRTTI));
     pkStrings->Add(NiGetViewerString_00a7d550("m_fFloatValue", self->m_fFloatValue));
 }
-}  // namespace fnv_00a408f0
+}  // namespace fnv_GetViewerStrings
 
 extern void* __cdecl Object_DispatchCommandFour(unsigned int size);
 struct CopyMembersArguments
@@ -244,7 +251,7 @@ NiBlendFloatInterpolator* __fastcall CloneFloatInterpolator(NiBlendFloatInterpol
     {
         NiBlendInterpolator_NiBlendInterpolator(copy);
         *reinterpret_cast<const void***>(copy) = vftable_NiBlendFloatInterpolator;
-        copy->m_fFloatValue = DAT_0109a918;
+        copy->m_fFloatValue = kFloat_m3p40282e38;
     }
     else
     {

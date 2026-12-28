@@ -61,7 +61,7 @@ struct ScriptParameterKind
     bool isReference;
     unsigned short reserved;
 };
-extern ScriptParameterKind DAT_0118cdd0[];
+extern ScriptParameterKind g_aScriptParamTypeInfo[];
 int Warning(const char*, ...);
 bool ExtractArgs(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*,
                  ScriptLocals*, ...);
@@ -75,9 +75,9 @@ ScriptFunctionInfo* GetFunctionByOpcode(SCRIPT_OUTPUT output);
 
 #include "../../include/MEM_CONTEXT.h"
 #include "../../include/SettingT_GameSettingCollection_.h"
-extern SettingT_GameSettingCollection_ DAT_011cac68;
-extern float DAT_011cad20[8];
-extern int DAT_011cad40;
+extern SettingT_GameSettingCollection_ fQuestScriptDelayTime_011cac68;
+extern float g_afQuestScriptDelayHistory[8];
+extern int g_iQuestScriptDelaySampleCount;
 char* ourCalloc(unsigned int count, unsigned int size);
 class FormRecordMetadata
 {
@@ -86,25 +86,25 @@ class FormRecordMetadata
 };
 #include "../../include/TESSaveLoadGame.h"
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-extern BSSimpleList<TESObjectREFR*> DAT_011caca8;
-extern BSSimpleList<TESObjectREFR*> DAT_011cac98;
-extern BSSimpleList<TESObjectREFR*> DAT_011cace8;
-extern BSSimpleList<TESObjectREFR*> DAT_011cacb8;
+extern BSSimpleList<TESObjectREFR*> g_kPendingEnabledReferences_011caca8;
+extern BSSimpleList<TESObjectREFR*> g_kPendingDisabledReferences_011cac98;
+extern BSSimpleList<TESObjectREFR*> g_kDelayedScriptActionRefs_1_011cace8;
+extern BSSimpleList<TESObjectREFR*> g_kDelayedScriptActionRefs_0_011cacb8;
 class TimeGlobal
 {
   public:
-    float FUN_0084d030();
+    float BSPerformanceTimer_Start();
 };
 extern TimeGlobal g_timeGlobal;
 #include "../../include/ScriptExecutor.h"
-extern int DAT_011cae50;
+extern int g_iScriptVariableErrorNumber;
 class FormFlagRecord
 {
   public:
     TESForm* pForm;
     unsigned int iFlags;
 };
-extern bool DAT_0118c685;
+extern bool g_bProcessScripts;
 #endif
 
 typedef TESBoundObject* (__thiscall* ScriptActionEntry)(ScriptLocals*);
@@ -121,6 +121,7 @@ class TESObjectCELL;
 #include "../../include/SL.h"
 #include "../../include/AutoMemContext.h"
 // @fnv 0x005aa0f0
+// src: XBOX_RETAIL_PDB 0x005aa0f0
 // pdb: Script::Script | TESScript.obj | retail, upstream name already matches, high
 Script::Script()
 {
@@ -130,10 +131,11 @@ Script::Script()
 // @fnv 0x005ac740
 bool Script::IsConsolePlatform()
 {
-    return DAT_0118c685;
+    return g_bProcessScripts;
 }
 
 // @fnv 0x006ebc50
+// src: XBOX_DEBUG_PDB 0x006ebc50
 // pdb: PathManager::Update | PathManager.obj | debug, call graph, medium
 void __fastcall ProcessPendingTasks(ScriptLocals* locals)
 {
@@ -141,6 +143,7 @@ void __fastcall ProcessPendingTasks(ScriptLocals* locals)
 }
 
 // @fnv 0x005ab7d0
+// src: XBOX_DEBUG_PDB 0x005ab7d0
 // pdb: Script::InitItem | TESScript.obj | debug, object-file gap fill, medium
 void Script::InitItem()
 {
@@ -148,6 +151,7 @@ void Script::InitItem()
 }
 
 // @fnv 0x005acc70
+// src: XBOX_DEBUG_PDB 0x005acc70
 // pdb: Script::PutNumericIDInDouble | TESScript.obj | debug, call graph, medium
 // pdb params: aiID, adVal
 void Script::CopyIdentifierBitsToValue(const unsigned int& id, double& value)
@@ -190,6 +194,7 @@ void Script::RunScriptEffectUpdate(TESObjectREFR* apTargetRef, ScriptLocals* apE
 }
 
 // @fnv 0x005aa2a0
+// src: XBOX_RETAIL_PDB 0x005aa2a0
 // pdb: Script::ClearData | TESScript.obj | retail, upstream name already matches, high
 void Script::ClearData()
 {
@@ -209,6 +214,7 @@ void ScriptLocals::Destroy()
 
 // Zeroes the 0x14-byte object at pThis, clears the int at offset 0 and offset 0x10, and returns pThis.
 // @fnv 0x005a8b80
+// src: XBOX_RETAIL_PDB 0x005a8b80
 // pdb: ScriptLocals::ScriptLocals | TESScript.obj | retail, upstream name already matches, high
 ScriptLocals::ScriptLocals()
 {
@@ -223,6 +229,7 @@ void __fastcall ScriptLocals_ClearVariableList(void* pThis);
 
 // Calls two cleanup helpers, then deallocates the pointer stored at offset 0x10 if it is non-null.
 // @fnv 0x005a8bc0
+// src: XBOX_RETAIL_PDB 0x005a8bc0
 // pdb: ScriptLocals::~ScriptLocals | TESScript.obj | retail, upstream name already matches, high
 ScriptLocals::~ScriptLocals()
 {
@@ -237,7 +244,7 @@ ScriptLocals::~ScriptLocals()
 
 // Deletes every item in the list at offset 0xc, then deletes the list itself and nulls the pointer.
 // @fnv 0x005a8c90
-// src: XBOX_PDB 0x005a8c90
+// src: XBOX_RETAIL_PDB 0x005a8c90
 // pdb: ScriptLocals::ClearVariableList | TESScript.obj | retail, upstream name already matches, high
 // pdb locals: local
 void __fastcall ScriptLocals_ClearVariableList(void* object)
@@ -256,7 +263,7 @@ void __fastcall ScriptLocals_ClearVariableList(void* object)
 }
 
 // @fnv 0x005a8e20
-// src: XBOX_PDB 0x005a8e20
+// src: XBOX_RETAIL_PDB 0x005a8e20
 // pdb: ScriptLocals::SetActionFlag | TESScript.obj | retail, upstream name already matches, high
 // pdb params: apActionForm, aiFlag
 // pdb locals: bres, action
@@ -280,32 +287,33 @@ bool ScriptLocals::SetActionFlag(TESForm* apActionForm, unsigned int aiFlag)
     return result;
 }
 
-int* __fastcall _ref_006815c0(void* pThis);
-void* __fastcall _ref_00726070(void* pThis);
+int* __fastcall GetItem_ref_006815c0(void* pThis);
+void* __fastcall BSstrcat_00726070_2(void* pThis);
 
-// Walks the list at this+8 and sets the second int of each entry returned by _ref_006815c0 to 0 until the list or entry is null.
+// Walks the list at this+8 and sets the second int of each entry returned by GetItem_ref_006815c0 to 0 until the list or entry is null.
 // @fnv 0x005a8ea0
+// src: XBOX_DEBUG_PDB 0x005a8ea0
 // pdb: ScriptLocals::ClearActionFlags | TESScript.obj | debug, upstream name already matches, high
 // pdb locals: pList, used
 void ScriptLocals::ClearActionFlags()
 {
     void* pList = *(void**)((char*)this + 8);
-    while (pList && *_ref_006815c0(pList))
+    while (pList && *GetItem_ref_006815c0(pList))
     {
-        int* used = (int*)*_ref_006815c0(pList);
-        pList = _ref_00726070(pList);
+        int* used = (int*)*GetItem_ref_006815c0(pList);
+        pList = BSstrcat_00726070_2(pList);
         used[1] = 0;
     }
 }
 
-extern const char DAT_01015890[];
-extern int DAT_011cae50;
+extern const char str_UNKNOWN[];
+extern int g_iScriptVariableErrorNumber;
 
-bool __fastcall _ref_008256d0(unsigned int);
-ScriptLocalVariable** __fastcall _ref_006815c0(unsigned int);
-unsigned int __fastcall _ref_00726070(unsigned int);
+bool __fastcall IsEmpty_008256d0(unsigned int);
+ScriptLocalVariable** __fastcall GetItem_ref_006815c0(unsigned int);
+unsigned int __fastcall BSstrcat_00726070_2(unsigned int);
 
-struct TLS_Data_005a9140
+struct ScriptLocals_TLS_Data
 {
     char pad[0x270];
     ScriptLocalVariable* pLastLocal;
@@ -313,48 +321,50 @@ struct TLS_Data_005a9140
     void* pLastLocals;
 };
 
-__declspec(thread) TLS_Data_005a9140 tls_005a9140;
+__declspec(thread) ScriptLocals_TLS_Data ScriptLocals_GetVariable;
 
 // Looks up a script local variable by ID (using a TLS cache), returns its double value, or warns and returns 0.0 if not found.
 // @fnv 0x005a9140
+// src: XBOX_RETAIL_PDB 0x005a9140
 // pdb: ScriptLocals::GetVariable | TESScript.obj | retail, upstream name already matches, high
 // pdb params: auiID, apScript
 // pdb locals: plocalvar, plist, ptest
 double ScriptLocals::GetVariable(unsigned int auiID, Script* apScript)
 {
     ScriptLocalVariable* plocalvar = 0;
-    if (tls_005a9140.pLastLocals == this && tls_005a9140.uiLastID == auiID)
+    if (ScriptLocals_GetVariable.pLastLocals == this && ScriptLocals_GetVariable.uiLastID == auiID)
     {
-        plocalvar = tls_005a9140.pLastLocal;
+        plocalvar = ScriptLocals_GetVariable.pLastLocal;
     }
     if (plocalvar == 0)
     {
         unsigned int pCurrentElementNext = ((TESForm*)this)->GetFormID();
-        while (pCurrentElementNext != 0 && !_ref_008256d0(pCurrentElementNext))
+        while (pCurrentElementNext != 0 && !IsEmpty_008256d0(pCurrentElementNext))
         {
-            ScriptLocalVariable* pCandidate = *_ref_006815c0(pCurrentElementNext);
+            ScriptLocalVariable* pCandidate = *GetItem_ref_006815c0(pCurrentElementNext);
             if (pCandidate->uiID == auiID)
             {
                 plocalvar = pCandidate;
                 break;
             }
-            pCurrentElementNext = _ref_00726070(pCurrentElementNext);
+            pCurrentElementNext = BSstrcat_00726070_2(pCurrentElementNext);
         }
     }
-    tls_005a9140.pLastLocals = this;
-    tls_005a9140.uiLastID = auiID;
-    tls_005a9140.pLastLocal = plocalvar;
+    ScriptLocals_GetVariable.pLastLocals = this;
+    ScriptLocals_GetVariable.uiLastID = auiID;
+    ScriptLocals_GetVariable.pLastLocal = plocalvar;
     if (plocalvar != 0)
     {
         return plocalvar->fValue;
     }
     Warning(
         "SCRIPTS: Variable ID %08X not found. Try to recompile script '%s'. The script may also have a bad reference variable in an if statement on line %d.",
-        auiID, apScript ? ((TESForm*)apScript)->GetName() : DAT_01015890, DAT_011cae50);
+        auiID, apScript ? ((TESForm*)apScript)->GetName() : str_UNKNOWN, g_iScriptVariableErrorNumber);
     return 0.0;
 }
 
 // @fnv 0x005aa1a0
+// src: XBOX_RETAIL_PDB 0x005aa1a0
 // pdb: Script::~Script | TESScript.obj | retail, upstream name already matches, high
 Script::~Script()
 {
@@ -368,6 +378,7 @@ __declspec(thread) extern bool tls_bIsInitialized;
 
 // Clears the script's data fields and TLS state, then sets the form type to 0x11.
 // @fnv 0x005aa220
+// src: XBOX_RETAIL_PDB 0x005aa220
 // pdb: Script::InitializeData | TESScript.obj | retail, vtable slot, high
 void Script::InitializeComponent()
 {
@@ -384,7 +395,7 @@ void Script::InitializeComponent()
 
 // Deletes every item in the variable list and removes each head until the list is empty.
 // @fnv 0x005aa2e0
-// src: COMMUNITY 0x005aa2e0
+// src: XBOX_RETAIL_PDB 0x005aa2e0
 // pdb: Script::ClearVariableList | TESScript.obj | retail, upstream name already matches, high
 // pdb locals: pList
 void Script::ClearVariableList()
@@ -430,7 +441,7 @@ void Script::CopyResultScript(Script* apScriptToCopy)
 
 struct G2
 {
-    void _ref_00905330(int* p);
+    void BSSimpleList_VATS_COMMAND_ref(int* p);
     void AddHead(int* p);
 };
 struct ATM
@@ -438,135 +449,135 @@ struct ATM
     void QueryPerformanceCounter(int apName);
     void WaitForTasksDuringRendering();
 };
-extern G2 g_011cac98;
-extern G2 g_011caca8;
-extern ATM g_011cacf8;
+extern G2 g_kPendingDisabledReferences;
+extern G2 g_kPendingEnabledReferences;
+extern ATM g_kPendingReferenceLock;
 bool Script_IsPendingEnabledReference(int p);
-// Queries the performance counter, and if value is non-zero references it and adds it to a list unless FUN_005aa680 accepts it, then waits for rendering tasks.
+// Queries the performance counter, and if value is non-zero references it and adds it to a list unless IsPendingEnabledReference accepts it, then waits for rendering tasks.
 // @fnv 0x005aa580
-// src: XBOX_PDB 0x005aa580
+// src: XBOX_RETAIL_PDB 0x005aa580
 // pdb: Script::AddPendingEnabledReference | TESScript.obj | retail, upstream name already matches, high
 // pdb params: apRef
 void Script_AddPendingEnabledReference(int apRef)
 {
-    g_011cacf8.QueryPerformanceCounter(0);
+    g_kPendingReferenceLock.QueryPerformanceCounter(0);
     if (apRef)
     {
-        g_011cac98._ref_00905330(&apRef);
+        g_kPendingDisabledReferences.BSSimpleList_VATS_COMMAND_ref(&apRef);
         if (!Script_IsPendingEnabledReference(apRef))
-            g_011caca8.AddHead(&apRef);
+            g_kPendingEnabledReferences.AddHead(&apRef);
     }
-    g_011cacf8.WaitForTasksDuringRendering();
+    g_kPendingReferenceLock.WaitForTasksDuringRendering();
 }
 
-namespace fnv_005aa5d0 {
+namespace fnv_RemoveDelayedScriptActionReference {
 struct G2
 {
-    void _ref_00905330(int* p);
+    void BSSimpleList_VATS_COMMAND_ref(int* p);
 };
 struct ATM
 {
     void QueryPerformanceCounter(int apName);
     void WaitForTasksDuringRendering();
 };
-extern G2 g_011cac98;
-extern G2 g_011caca8;
-extern G2 g_011cacb8;
-extern G2 g_011cace8;
-extern ATM g_011cacf8;
-// If value is nonzero, queries the performance counter, passes value to four objects' _ref_00905330, then waits for tasks during rendering.
+extern G2 g_kPendingDisabledReferences;
+extern G2 g_kPendingEnabledReferences;
+extern G2 g_kDelayedScriptActionRefs_0;
+extern G2 g_kDelayedScriptActionRefs_1;
+extern ATM g_kPendingReferenceLock;
+// If value is nonzero, queries the performance counter, passes value to four objects' BSSimpleList_VATS_COMMAND_ref, then waits for tasks during rendering.
 // @fnv 0x005aa5d0
-// src: XBOX_PDB 0x005aa5d0
+// src: XBOX_RETAIL_PDB 0x005aa5d0
 // pdb: Script::RemoveDelayedScriptActionReference | TESScript.obj | retail, upstream name already matches, high
 // pdb params: apRef
 void Script_RemoveDelayedScriptActionReference(int apRef)
 {
     if (apRef)
     {
-        g_011cacf8.QueryPerformanceCounter(0);
-        g_011caca8._ref_00905330(&apRef);
-        g_011cac98._ref_00905330(&apRef);
-        g_011cace8._ref_00905330(&apRef);
-        g_011cacb8._ref_00905330(&apRef);
-        g_011cacf8.WaitForTasksDuringRendering();
+        g_kPendingReferenceLock.QueryPerformanceCounter(0);
+        g_kPendingEnabledReferences.BSSimpleList_VATS_COMMAND_ref(&apRef);
+        g_kPendingDisabledReferences.BSSimpleList_VATS_COMMAND_ref(&apRef);
+        g_kDelayedScriptActionRefs_1.BSSimpleList_VATS_COMMAND_ref(&apRef);
+        g_kDelayedScriptActionRefs_0.BSSimpleList_VATS_COMMAND_ref(&apRef);
+        g_kPendingReferenceLock.WaitForTasksDuringRendering();
     }
 }
-}  // namespace fnv_005aa5d0
+}  // namespace fnv_RemoveDelayedScriptActionReference
 
 #include "../../include/ActorTaskManager.h"
-namespace fnv_005aa630 {
-extern BSSimpleList<Actor*> g_011cac98;
-extern ActorTaskManager g_011cacf8;
+namespace fnv_IsPendingDisabledReference {
+extern BSSimpleList<Actor*> g_kPendingDisabledReferences;
+extern ActorTaskManager g_kPendingReferenceLock;
 
-// Checks whether apRef is non-null and present in g_011cac98, bracketing the check with calls on g_011cacf8, and returns the result.
+// Checks whether apRef is non-null and present in g_kPendingDisabledReferences, bracketing the check with calls on g_kPendingReferenceLock, and returns the result.
 // @fnv 0x005aa630
-// src: XBOX_PDB 0x005aa630
+// src: XBOX_RETAIL_PDB 0x005aa630
 // pdb: Script::IsPendingDisabledReference | TESScript.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: bretval
 bool __cdecl Script_IsPendingDisabledReference(Actor* apRef)
 {
     bool bretval = false;
-    g_011cacf8.QueryPerformanceCounter(0);
-    if (apRef && g_011cac98.IsInList(apRef))
+    g_kPendingReferenceLock.QueryPerformanceCounter(0);
+    if (apRef && g_kPendingDisabledReferences.IsInList(apRef))
         bretval = true;
-    g_011cacf8.WaitForTasksDuringRendering();
+    g_kPendingReferenceLock.WaitForTasksDuringRendering();
     return bretval;
 }
-}  // namespace fnv_005aa630
+}  // namespace fnv_IsPendingDisabledReference
 
-namespace fnv_005aa680 {
-extern BSSimpleList<Actor*> g_011caca8;
-extern ActorTaskManager g_011cacf8;
+namespace fnv_IsPendingEnabledReference {
+extern BSSimpleList<Actor*> g_kPendingEnabledReferences;
+extern ActorTaskManager g_kPendingReferenceLock;
 
-// Checks whether apRef is non-null and present in g_011caca8, calling QueryPerformanceCounter and WaitForTasksDuringRendering around the check.
+// Checks whether apRef is non-null and present in g_kPendingEnabledReferences, calling QueryPerformanceCounter and WaitForTasksDuringRendering around the check.
 // @fnv 0x005aa680
-// src: XBOX_PDB 0x005aa680
+// src: XBOX_RETAIL_PDB 0x005aa680
 // pdb: Script::IsPendingEnabledReference | TESScript.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: bretval
 bool __cdecl Script_IsPendingEnabledReference(Actor* apRef)
 {
     bool bretval = false;
-    g_011cacf8.QueryPerformanceCounter(0);
-    if (apRef && g_011caca8.IsInList(apRef))
+    g_kPendingReferenceLock.QueryPerformanceCounter(0);
+    if (apRef && g_kPendingEnabledReferences.IsInList(apRef))
         bretval = true;
-    g_011cacf8.WaitForTasksDuringRendering();
+    g_kPendingReferenceLock.WaitForTasksDuringRendering();
     return bretval;
 }
-}  // namespace fnv_005aa680
+}  // namespace fnv_IsPendingEnabledReference
 
-namespace fnv_005aa720 {
-extern ActorTaskManager g_011cacf8;
+namespace fnv_RunDelayedScriptActionsOnReferences {
+extern ActorTaskManager g_kPendingReferenceLock;
 
 void __fastcall TESObjectREFR_Enable(TESObjectREFR* ref);
 
-extern BSSimpleList<TESObjectREFR*> g_011caca8;
-extern BSSimpleList<TESObjectREFR*> g_011cac98;
-extern BSSimpleList<TESObjectREFR*> g_011cace8;
-extern BSSimpleList<TESObjectREFR*> g_011cacb8;
+extern BSSimpleList<TESObjectREFR*> g_kPendingEnabledReferences;
+extern BSSimpleList<TESObjectREFR*> g_kPendingDisabledReferences;
+extern BSSimpleList<TESObjectREFR*> g_kDelayedScriptActionRefs_1;
+extern BSSimpleList<TESObjectREFR*> g_kDelayedScriptActionRefs_0;
 
 // @fnv 0x005aa720
-// src: COMMUNITY 0x005aa720
+// src: XBOX_RETAIL_PDB 0x005aa720
 // pdb: Script::RunDelayedScriptActionsOnReferences | TESScript.obj | retail, upstream name already matches, high
 // pdb locals: plist, pref, pfade, pnext, pav
 void Script_RunDelayedScriptActionsOnReferences()
 {
     BSSimpleList<TESObjectREFR*>* pCurrentElementNext;
-    g_011cacf8.QueryPerformanceCounter(0);
-    while (!g_011caca8.IsEmpty())
+    g_kPendingReferenceLock.QueryPerformanceCounter(0);
+    while (!g_kPendingEnabledReferences.IsEmpty())
     {
-        TESObjectREFR* pref = g_011caca8.GetItem();
-        g_011caca8.RemoveHead();
+        TESObjectREFR* pref = g_kPendingEnabledReferences.GetItem();
+        g_kPendingEnabledReferences.RemoveHead();
         TESObjectREFR_Enable(pref);
     }
-    while (!g_011cac98.IsEmpty())
+    while (!g_kPendingDisabledReferences.IsEmpty())
     {
-        TESObjectREFR* pref = g_011cac98.GetItem();
-        g_011cac98.RemoveHead();
+        TESObjectREFR* pref = g_kPendingDisabledReferences.GetItem();
+        g_kPendingDisabledReferences.RemoveHead();
         pref->TESObjectREFR_Disable();
     }
-    pCurrentElementNext = &g_011cace8;
+    pCurrentElementNext = &g_kDelayedScriptActionRefs_1;
     while (pCurrentElementNext && !pCurrentElementNext->IsEmpty())
     {
         TESObjectREFR* pref;
@@ -578,21 +589,21 @@ void Script_RunDelayedScriptActionsOnReferences()
         if (!pfade || !pfade->IsVisible())
         {
             pref->TESObjectREFR_Disable();
-            g_011cace8.Remove(pref);
-            if (pCurrentElementNext == &g_011cace8)
-                m_pActionSuccessor = &g_011cace8;
+            g_kDelayedScriptActionRefs_1.Remove(pref);
+            if (pCurrentElementNext == &g_kDelayedScriptActionRefs_1)
+                m_pActionSuccessor = &g_kDelayedScriptActionRefs_1;
         }
         pCurrentElementNext = m_pActionSuccessor;
     }
-    while (!g_011cacb8.IsEmpty())
+    while (!g_kDelayedScriptActionRefs_0.IsEmpty())
     {
-        TESObjectREFR* pref = g_011cacb8.GetItem();
-        g_011cacb8.RemoveHead();
+        TESObjectREFR* pref = g_kDelayedScriptActionRefs_0.GetItem();
+        g_kDelayedScriptActionRefs_0.RemoveHead();
         delete pref;
     }
-    g_011cacf8.WaitForTasksDuringRendering();
+    g_kPendingReferenceLock.WaitForTasksDuringRendering();
 }
-}  // namespace fnv_005aa720
+}  // namespace fnv_RunDelayedScriptActionsOnReferences
 
 void __cdecl Deallocate(void*);
 char* __cdecl ourCalloc(unsigned int, unsigned int);
@@ -631,9 +642,9 @@ char* __cdecl ourCalloc(unsigned int aNum, unsigned int aSize)
 }
 
 void* __cdecl operator new(unsigned int);
-bool __fastcall _ref_008256d0(void*);
-int* __fastcall _ref_006815c0(void*);
-void* __fastcall _ref_00726070(void*);
+bool __fastcall IsEmpty_008256d0(void*);
+int* __fastcall GetItem_ref_006815c0(void*);
+void* __fastcall BSstrcat_00726070_2(void*);
 
 class SoundListEntry;
 class SoundListView
@@ -642,8 +653,9 @@ class SoundListView
     void AddTail(SoundListEntry* const&);
 };
 
-// Copies each element of pCopyFromList into a new FUN_005ab8b0 and appends it to pCopyToList until the source list is exhausted or _ref_008256d0 returns true.
+// Copies each element of pCopyFromList into a new SCRIPT_REFERENCED_OBJECT::SCRIPT_REFERENCED_OBJECT and appends it to pCopyToList until the source list is exhausted or IsEmpty_008256d0 returns true.
 // @fnv 0x005ab7f0
+// src: XBOX_RETAIL_PDB 0x005ab7f0
 // pdb: Script::CopyReferencedObjectList | TESScript.obj | retail, call graph (shared callers), high
 // pdb params: pCopyFromList, pCopyToList, apOwner
 // pdb locals: pNewRefObject
@@ -652,11 +664,11 @@ void __cdecl CopyListToTail(void* pSourceList, SoundListView* pCopyToList)
     if (!pCopyToList || !pSourceList)
         return;
 
-    while (pSourceList && !_ref_008256d0(pSourceList))
+    while (pSourceList && !IsEmpty_008256d0(pSourceList))
     {
-        SoundListEntry* pNewRefObject = (SoundListEntry*)new ScriptReferencedObject((ScriptReferencedObject*)*_ref_006815c0(pSourceList));
+        SoundListEntry* pNewRefObject = (SoundListEntry*)new ScriptReferencedObject((ScriptReferencedObject*)*GetItem_ref_006815c0(pSourceList));
         pCopyToList->AddTail(pNewRefObject);
-        pSourceList = _ref_00726070(pSourceList);
+        pSourceList = BSstrcat_00726070_2(pSourceList);
     }
 }
 
@@ -667,6 +679,7 @@ char* __cdecl ourCalloc(int, int);
 
 // Frees the stored string, then copies newText into a newly allocated buffer (or clears it when newText is null).
 // @fnv 0x005abe50
+// src: XBOX_RETAIL_PDB 0x005abe50
 // pdb: Script::SetText | TESScript.obj | retail, upstream name already matches, high
 // pdb params: newText
 // pdb locals: iSize
@@ -693,6 +706,7 @@ void* __fastcall CopyVariableList(Script*);
 
 // Allocates a ScriptLocals, stores the result of CopyVariableList(this) at offset 0xc and this at offset 0, then returns it.
 // @fnv 0x005abf60
+// src: XBOX_RETAIL_PDB 0x005abf60
 // pdb: Script::CloneLocals | TESScript.obj | retail, call graph, high
 // pdb locals: sl, tempMemContext
 ScriptLocals* Script::GetOrCreateScriptLocals()
@@ -706,7 +720,7 @@ ScriptLocals* Script::GetOrCreateScriptLocals()
 }
 
 // @fnv 0x005ac190
-// src: XBOX_PDB 0x005ac190
+// src: XBOX_RETAIL_PDB 0x005ac190
 // pdb: Script::InitActionList | TESScript.obj | retail, upstream name already matches, high
 // pdb params: ownerObject, apExtra
 // pdb locals: locals
@@ -722,10 +736,11 @@ void __cdecl Script_InitActionList(TESObjectREFR* ownerObject, ExtraDataList* ap
     }
 }
 
-extern SettingT_GameSettingCollection_ g_011cac68;
+extern SettingT_GameSettingCollection_ fQuestScriptDelayTime;
 
 // Runs the script via the script runner, decrementing a timer and resetting it from the game setting or a referenced value when the header flag is set.
 // @fnv 0x005ac1e0
+// src: XBOX_RETAIL_PDB 0x005ac1e0
 // pdb: Script::Run | TESScript.obj | retail, upstream name already matches, high
 // pdb params: ownerObject, ownerVars, ownerContainer, abIsPartialScript
 // pdb locals: bretVal
@@ -737,8 +752,8 @@ bool Script::Run(TESObjectREFR* ownerObject, ScriptLocals* ownerVars,
 
     if (GetHeader()->m_bQuest && fQuestScriptDelay > 0.0)
     {
-        fQuestScriptDelay -= g_timeGlobal.FUN_0084d030();
-        fQuestScriptGetSecondsBuffer += g_timeGlobal.FUN_0084d030();
+        fQuestScriptDelay -= g_timeGlobal.BSPerformanceTimer_Start();
+        fQuestScriptGetSecondsBuffer += g_timeGlobal.BSPerformanceTimer_Start();
         if (fQuestScriptDelay > 0.0)
             return false;
     }
@@ -746,7 +761,7 @@ bool Script::Run(TESObjectREFR* ownerObject, ScriptLocals* ownerVars,
     bool bretVal = ScriptRunManager::Instance()->Run(this, ownerObject, ownerVars, ownerContainer, abIsPartialScript,
                                                    false, false, 0.0f);
 
-    if (GetHeader()->m_bQuest && g_011cac68.Float()->f > 0.0)
+    if (GetHeader()->m_bQuest && fQuestScriptDelayTime.Float()->f > 0.0)
     {
         if (pOwnerQuest && pOwnerQuest->QueuedModel_GetOverriddenVisualDistance() > 0.0)
         {
@@ -754,7 +769,7 @@ bool Script::Run(TESObjectREFR* ownerObject, ScriptLocals* ownerVars,
         }
         else
         {
-            fQuestScriptDelay += g_011cac68.Float()->f;
+            fQuestScriptDelay += fQuestScriptDelayTime.Float()->f;
         }
         fQuestScriptGetSecondsBuffer = 0.0f;
     }
@@ -763,12 +778,12 @@ bool Script::Run(TESObjectREFR* ownerObject, ScriptLocals* ownerVars,
     return bretVal;
 }
 
-namespace fnv_005ac4f0 {
+namespace fnv_GetReferencedObject {
 
 void __cdecl Script_GetNumericIDFromDouble(unsigned int* apFormID, double* apValue);
-bool __fastcall _ref_008256d0(void* pList);
-void* __fastcall _ref_00726070(void* pList);
-ScriptReferencedObject** __fastcall _ref_006815c0(void* pList);
+bool __fastcall IsEmpty_008256d0(void* pList);
+void* __fastcall BSstrcat_00726070_2(void* pList);
+ScriptReferencedObject** __fastcall GetItem_ref_006815c0(void* pList);
 
 struct TLSData
 {
@@ -781,7 +796,7 @@ struct TLSData
 
 __declspec(thread) TLSData g_tlsData;
 
-} // namespace fnv_005ac4f0
+} // namespace fnv_GetReferencedObject
 
 // Returns the reference at aiIndex in this object's extra-data list, resolving its form ID via the script locals and caching the last result in TLS.
 // @fnv 0x005ac4f0
@@ -791,52 +806,52 @@ __declspec(thread) TLSData g_tlsData;
 // pdb locals: iCount, pRefObj, pList, formID, dtemp
 ScriptReferencedObject* Script::GetReferencedObject(unsigned int aiIndex, ScriptLocals* apScriptLocals)
 {
-    using namespace fnv_005ac4f0;
+    using namespace fnv_GetReferencedObject;
     if (aiIndex == 0)
         return 0;
     if (aiIndex > *(unsigned int*)((char*)this + 0x1c))
         return 0;
 
-    if (fnv_005ac4f0::g_tlsData.lastScript == this && fnv_005ac4f0::g_tlsData.lastIndex == aiIndex && fnv_005ac4f0::g_tlsData.lastLocals == apScriptLocals)
-        return fnv_005ac4f0::g_tlsData.lastRefObj;
+    if (fnv_GetReferencedObject::g_tlsData.lastScript == this && fnv_GetReferencedObject::g_tlsData.lastIndex == aiIndex && fnv_GetReferencedObject::g_tlsData.lastLocals == apScriptLocals)
+        return fnv_GetReferencedObject::g_tlsData.lastRefObj;
 
     void* pList;
     ScriptReferencedObject* pExtraDataEntry;
     unsigned int iCount = 1;
     pList = ((TESObjectREFR*)this)->GetExtraData();
 
-    while (pList && !fnv_005ac4f0::_ref_008256d0(pList) && iCount < aiIndex)
+    while (pList && !fnv_GetReferencedObject::IsEmpty_008256d0(pList) && iCount < aiIndex)
     {
         iCount++;
-        pList = fnv_005ac4f0::_ref_00726070(pList);
+        pList = fnv_GetReferencedObject::BSstrcat_00726070_2(pList);
     }
 
     if (!pList)
         return 0;
 
-    pExtraDataEntry = *fnv_005ac4f0::_ref_006815c0(pList);
+    pExtraDataEntry = *fnv_GetReferencedObject::GetItem_ref_006815c0(pList);
     if (*(unsigned int*)((char*)pExtraDataEntry + 0xc) != 0 && apScriptLocals != 0)
     {
         double dtemp =
             apScriptLocals->GetVariable(*(unsigned int*)((char*)pExtraDataEntry + 0xc), this);
         unsigned int formID = 0;
-        fnv_005ac4f0::Script_GetNumericIDFromDouble(&formID, &dtemp);
+        fnv_GetReferencedObject::Script_GetNumericIDFromDouble(&formID, &dtemp);
         if (formID != 0)
         {
             *(TESForm**)((char*)pExtraDataEntry + 8) = TESForm::GetFormByID(formID);
         }
     }
 
-    fnv_005ac4f0::g_tlsData.lastScript = this;
-    fnv_005ac4f0::g_tlsData.lastLocals = apScriptLocals;
-    fnv_005ac4f0::g_tlsData.lastIndex = aiIndex;
-    fnv_005ac4f0::g_tlsData.lastRefObj = pExtraDataEntry;
+    fnv_GetReferencedObject::g_tlsData.lastScript = this;
+    fnv_GetReferencedObject::g_tlsData.lastLocals = apScriptLocals;
+    fnv_GetReferencedObject::g_tlsData.lastIndex = aiIndex;
+    fnv_GetReferencedObject::g_tlsData.lastRefObj = pExtraDataEntry;
     return pExtraDataEntry;
 }
 
-// If apExtra has script locals, forwards apActionForm and aiFlag to the locals' FUN_005a8e20 and returns its result; otherwise returns false.
+// If apExtra has script locals, forwards apActionForm and aiFlag to the locals' SetActionFlag and returns its result; otherwise returns false.
 // @fnv 0x005ac750
-// src: XBOX_PDB 0x005ac750
+// src: XBOX_RETAIL_PDB 0x005ac750
 // pdb: Script::SetActionFlag | TESScript.obj | retail, upstream name already matches, high
 // pdb params: apActionForm, apExtra, aiFlag
 // pdb locals: bres, locals
@@ -852,7 +867,7 @@ bool __cdecl Script_SetActionFlag(TESForm* apActionForm, ExtraDataList* apExtra,
 }
 
 // @fnv 0x005acc90
-// src: XBOX_PDB 0x005acc90
+// src: XBOX_DEBUG_PDB 0x005acc90
 // pdb: Script::GetNumericIDFromDouble | TESScript.obj | debug, upstream name already matches, high
 // pdb params: aiID, adVal
 void __cdecl Script_GetNumericIDFromDouble(unsigned int* aiID, const double* adVal)
@@ -867,15 +882,16 @@ float TESQuest::QueuedModel_GetOverriddenVisualDistance()
     return data.fQuestDelayTime;
 }
 
-namespace fnv_005a8d20 {
+namespace fnv_AddActionObject {
 
 struct G2
 {
     void AddHead(int*);
 };
-} // namespace fnv_005a8d20
+} // namespace fnv_AddActionObject
 
 // @fnv 0x005a8d20
+// src: XBOX_RETAIL_PDB 0x005a8d20
 // pdb: ScriptLocals::AddActionObject | TESScript.obj | retail, object-file gap fill, high
 // pdb params: apActionForm
 // pdb locals: action, tempMemContext
@@ -891,7 +907,7 @@ void ScriptLocals::CopyActionListFrom(ScriptLocals* apActionForm)
         used = new FormFlagRecord;
         used->pForm = (TESForm*)apActionForm;
         used->iFlags = 0;
-        (*(fnv_005a8d20::G2**)((char*)this + 8))->AddHead((int*)&used);
+        (*(fnv_AddActionObject::G2**)((char*)this + 8))->AddHead((int*)&used);
     }
 }
 
@@ -906,19 +922,20 @@ struct VarX
     Flt flt;
 };
 typedef char*(__thiscall* NameFn)(void*);
-int* __fastcall _ref_006815c0(void*);
-void* __fastcall _ref_00726070(void*);
+int* __fastcall GetItem_ref_006815c0(void*);
+void* __fastcall BSstrcat_00726070_2(void*);
 // @fnv 0x005abed0
+// src: XBOX_RETAIL_PDB 0x005abed0
 // pdb: Script::GetVariableName | TESScript.obj | retail, string-set bridge, high
 // pdb params: auiID
 // pdb locals: pList, pVar
 const char* Script::GetVariableName(unsigned int auiID)
 {
     void* pList = GetVariableList();
-    while (pList && *_ref_006815c0(pList))
+    while (pList && *GetItem_ref_006815c0(pList))
     {
-        VarX* pVar = (VarX*)*_ref_006815c0(pList);
-        pList = _ref_00726070(pList);
+        VarX* pVar = (VarX*)*GetItem_ref_006815c0(pList);
+        pList = BSstrcat_00726070_2(pList);
         if (pVar->id == auiID)
             return (char*)(unsigned int)pVar->flt;
     }
@@ -927,13 +944,13 @@ const char* Script::GetVariableName(unsigned int auiID)
     return 0;
 }
 
-bool __fastcall _ref_008256d0(unsigned int);
-int* __fastcall _ref_006815c0(void*);
-void* __fastcall _ref_00726070(void*);
+bool __fastcall IsEmpty_008256d0(unsigned int);
+int* __fastcall GetItem_ref_006815c0(void*);
+void* __fastcall BSstrcat_00726070_2(void*);
 __declspec(thread) void* g_tlsSlot;
 // Clears the thread-local slot if it holds this object, then walks the extra-data list and zeroes f8 on each referenced object that has a nonzero fc.
 // @fnv 0x005ae2e0
-// src: XBOX_PDB 0x005ae2e0
+// src: XBOX_DEBUG_PDB 0x005ae2e0
 // pdb: Script::ClearLocalVariableRefObjects | TESScript.obj | debug, upstream name already matches, high
 // pdb locals: plist, prefObject
 void Script::ClearLocalVariableRefObjects()
@@ -941,18 +958,18 @@ void Script::ClearLocalVariableRefObjects()
     if (g_tlsSlot == (void*)this)
         g_tlsSlot = 0;
     void* pCurrentElementNext = ((TESObjectREFR*)this)->GetExtraData();
-    while (pCurrentElementNext && !_ref_008256d0((unsigned int)pCurrentElementNext))
+    while (pCurrentElementNext && !IsEmpty_008256d0((unsigned int)pCurrentElementNext))
     {
-        ScriptReferencedObject* prefObject = (ScriptReferencedObject*)*_ref_006815c0(pCurrentElementNext);
+        ScriptReferencedObject* prefObject = (ScriptReferencedObject*)*GetItem_ref_006815c0(pCurrentElementNext);
         if (prefObject && prefObject->m_uiFormID)
             prefObject->pForm = 0;
-        pCurrentElementNext = _ref_00726070(pCurrentElementNext);
+        pCurrentElementNext = BSstrcat_00726070_2(pCurrentElementNext);
     }
 }
 
 void __cdecl Deallocate(void*);
 
-struct FUN_005a9460_This
+struct TESSaveLoadGame_GetMostRecentSaveGame_Class
 {
     unsigned int field_1c4;
     unsigned int TESSaveLoadGame_GetMostRecentSaveGame();
@@ -960,12 +977,12 @@ struct FUN_005a9460_This
 
 // @fnv 0x005a9460
 // src: XBOX_PDB 0x005a9460
-unsigned int FUN_005a9460_This::TESSaveLoadGame_GetMostRecentSaveGame()
+unsigned int TESSaveLoadGame_GetMostRecentSaveGame_Class::TESSaveLoadGame_GetMostRecentSaveGame()
 {
     return reinterpret_cast<unsigned int*>(this)[0x1c4 / 4];
 }
 
-namespace fnv_005aae20 {
+namespace fnv_RevertPendingReferences {
 struct ATM
 {
     void QueryPerformanceCounter(int);
@@ -977,31 +994,31 @@ struct G2
     void RemoveAll();
 };
 
-struct GlobalObject2_0096a2d0
+struct BSSimpleList_VATS_COMMAND_GlobalObject2
 {
     void RemoveAll();
 };
 
-extern ATM g_011cacf8;
-extern G2 g_011cac98;
-extern G2 g_011caca8;
-extern GlobalObject2_0096a2d0 g_011cacb8;
-extern GlobalObject2_0096a2d0 g_011cace8;
+extern ATM g_kPendingReferenceLock;
+extern G2 g_kPendingDisabledReferences;
+extern G2 g_kPendingEnabledReferences;
+extern BSSimpleList_VATS_COMMAND_GlobalObject2 g_kDelayedScriptActionRefs_0;
+extern BSSimpleList_VATS_COMMAND_GlobalObject2 g_kDelayedScriptActionRefs_1;
 
 // @fnv 0x005aae20
-// src: COMMUNITY 0x005aae20
+// src: XBOX_RETAIL_PDB 0x005aae20
 // pdb: Script::RevertPendingReferences | TESScript.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void __cdecl Script_RevertPendingReferences()
 {
-    g_011cacf8.QueryPerformanceCounter(0);
-    g_011caca8.RemoveAll();
-    g_011cac98.RemoveAll();
-    g_011cacb8.RemoveAll();
-    g_011cace8.RemoveAll();
-    g_011cacf8.WaitForTasksDuringRendering();
+    g_kPendingReferenceLock.QueryPerformanceCounter(0);
+    g_kPendingEnabledReferences.RemoveAll();
+    g_kPendingDisabledReferences.RemoveAll();
+    g_kDelayedScriptActionRefs_0.RemoveAll();
+    g_kDelayedScriptActionRefs_1.RemoveAll();
+    g_kPendingReferenceLock.WaitForTasksDuringRendering();
 }
-}  // namespace fnv_005aae20
+}  // namespace fnv_RevertPendingReferences
 
 extern "C" bool __cdecl TESForm_QEndianSwapOnSave();
 extern "C" unsigned int __cdecl AppendChunk(unsigned int, void*, unsigned int);
@@ -1022,7 +1039,7 @@ void ScriptUnitOperations::Script_SaveResultScript()
 // src: XBOX_PDB 0x005ac730
 void Script_SetProcessScripts(bool abProcessScripts)
 {
-    DAT_0118c685 = abProcessScripts;
+    g_bProcessScripts = abProcessScripts;
 }
 
 __declspec(thread) int DAT_tls;
@@ -1037,7 +1054,7 @@ void Script_ClearOptimizations()
     *(int*)((char*)&DAT_tls + 0x27c) = 0;
 }
 
-struct FUN_00857bd0
+struct Init_Class_00857bd0
 {
     int m_0x00;
     int m_0x04;
@@ -1049,7 +1066,7 @@ struct FUN_00857bd0
 };
 
 // @fnv 0x00857bd0
-void FUN_00857bd0::Init(unsigned int value)
+void Init_Class_00857bd0::Init(unsigned int value)
 {
     m_0x14 += value;
 }
@@ -1068,7 +1085,7 @@ void ScriptLocals_ClearOptimizations()
     tlsVar3 = 0;
 }
 
-namespace fnv_005aa6d0 {
+namespace fnv_IsPendingFadeDisabledReference {
 struct ATM
 {
     void QueryPerformanceCounter(int);
@@ -1080,25 +1097,25 @@ struct LH
     bool IsInList(int*&);
 };
 
-extern ATM g_011cacf8;
-extern LH g_011cace8;
+extern ATM g_kPendingReferenceLock;
+extern LH g_kDelayedScriptActionRefs_1;
 
 // Queries the performance counter, checks whether arg is in the list, waits for tasks during rendering, and returns whether arg was found.
 // @fnv 0x005aa6d0
-// src: XBOX_PDB 0x005aa6d0
+// src: XBOX_RETAIL_PDB 0x005aa6d0
 // pdb: Script::IsPendingFadeDisabledReference | TESScript.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: bretval
 char __cdecl Script_IsPendingFadeDisabledReference(int* apRef)
 {
     char result = 0;
-    g_011cacf8.QueryPerformanceCounter(0);
-    if (apRef && g_011cace8.IsInList(apRef))
+    g_kPendingReferenceLock.QueryPerformanceCounter(0);
+    if (apRef && g_kDelayedScriptActionRefs_1.IsInList(apRef))
         result = 1;
-    g_011cacf8.WaitForTasksDuringRendering();
+    g_kPendingReferenceLock.WaitForTasksDuringRendering();
     return result;
 }
-}  // namespace fnv_005aa6d0
+}  // namespace fnv_IsPendingFadeDisabledReference
 
 // Unit-only flag operations missing from the shared declarations; no added layout.
 struct BSFadeNodeUnitOperations : BSFadeNode
@@ -1114,6 +1131,7 @@ bool BSFadeNodeUnitOperations::HasFlag8000()
 }
 
 // @fnv 0x005abd70
+// src: XBOX_DEBUG_PDB 0x005abd70
 // pdb: Script::SaveEdit | TESScript.obj | debug, object-file gap fill, medium
 // pdb params: pFile
 bool Script::LoadForm(TESFile* apFile)
@@ -1121,44 +1139,45 @@ bool Script::LoadForm(TESFile* apFile)
     return TESForm::LoadForm(apFile);
 }
 
-struct FUN_00857ba0_class
+struct TESSaveLoadGame_View
 {
     void __thiscall ReadFromStream(int apFile, int apData, int aiSize);
 };
 
-void __thiscall FUN_00857ba0_class::ReadFromStream(int apFile, int apData, int aiSize)
+void __thiscall TESSaveLoadGame_View::ReadFromStream(int apFile, int apData, int aiSize)
 {}
 
-struct FUN_008586d0_class
+struct LoadBuffer_Class
 {
     void __thiscall ReadFromStream_Thunk(int a, int b, int c);
 };
 
 // @fnv 0x008586d0
-// src: GUESS 0x008586d0 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x008586d0
 // pdb: TESSaveLoadGame::LoadBuffer | TESSaveLoadGame.obj | debug, object-file gap fill, medium
 // pdb params: apFile, apBuffer, aiSize
-void __thiscall FUN_008586d0_class::ReadFromStream_Thunk(int a, int b, int c)
+void __thiscall LoadBuffer_Class::ReadFromStream_Thunk(int a, int b, int c)
 {
-    reinterpret_cast<FUN_00857ba0_class*>(this)->ReadFromStream(a, b, c);
+    reinterpret_cast<TESSaveLoadGame_View*>(this)->ReadFromStream(a, b, c);
 }
 
 struct LocalListStub
 {
-    ScriptLocalVariable** _ref_006815c0();
+    ScriptLocalVariable** GetItem_ref_006815c0();
 };
 
 // Searches the script local list for the given variable ID and assigns the value, warning if the variable is not found.
 // @fnv 0x005a9290
+// src: XBOX_RETAIL_PDB 0x005a9290
 // pdb: ScriptLocals::SetVariable | TESScript.obj | retail, string-set bridge, high
 // pdb params: auiID, value
 // pdb locals: pList, bshowGenericWarning, pLocal, ploadHeader, pform, pref, pfullname
 void ScriptLocals::SetVariable(unsigned int auiID, double value)
 {
     BSSimpleList<ScriptLocalVariable*>* pList = (BSSimpleList<ScriptLocalVariable*>*)((TESForm*)this)->GetFormID();
-    while (pList && *((LocalListStub*)pList)->_ref_006815c0())
+    while (pList && *((LocalListStub*)pList)->GetItem_ref_006815c0())
     {
-        ScriptLocalVariable* pLocal = *((LocalListStub*)pList)->_ref_006815c0();
+        ScriptLocalVariable* pLocal = *((LocalListStub*)pList)->GetItem_ref_006815c0();
         pList = pList->GetNext();
         if (pLocal->uiID == auiID)
         {
@@ -1210,16 +1229,17 @@ void ScriptLocals::SetVariable(unsigned int auiID, double value)
         Warning("SCRIPTS: Trying to set variableID %d -- variable not found.", auiID);
 }
 
-namespace fnv_005a9f20 {
+namespace fnv_LoadGame {
 
-} // namespace fnv_005a9f20
+} // namespace fnv_LoadGame
 
 // @fnv 0x005a9f20
+// src: XBOX_RETAIL_PDB 0x005a9f20
 // pdb: ScriptLocals::LoadGame | TESScript.obj | retail, call graph, high
 // pdb locals: icount, istartBufferPosition, iblockSize, bhasScriptEffectData, i, iblockHeader, pheader, pform, ivarID, fvalue, irefID, icurrentBufferPosition
 void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    using namespace fnv_005a9f20;
+    using namespace fnv_LoadGame;
     bool bhasScriptEffectData;
     bool bonLoadFlagSet;
     {
@@ -1261,114 +1281,116 @@ void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         SetActionFlag(0, 0x1000);
 }
 
-namespace fnv_005ac020 {
+namespace fnv_CreateLocalList {
 
 struct SoundListView
 {
     void AddTail(char* const&);
 };
-struct S006815c0
+struct GetItem_Class
 {
-    ScriptVariableInfo** FUN_006815c0();
-    S006815c0* FUN_00726070();
+    ScriptVariableInfo** GetItem_Class_006815c0();
+    GetItem_Class* BSstrcat_00726070();
 };
 
-} // namespace fnv_005ac020
+} // namespace fnv_CreateLocalList
 
 // @fnv 0x005ac020
+// src: XBOX_RETAIL_PDB 0x005ac020
 // pdb: Script::CreateLocalList | TESScript.obj | retail, call graph (shared callers), high
 // pdb locals: tempMemContext, pList, pNewList, pLocal, pVar
 BSSimpleList<ScriptLocalVariable*>* Script::GetScriptEntryList()
 {
-    using namespace fnv_005ac020;
+    using namespace fnv_CreateLocalList;
     AutoMemHelper tempMemContext(0x15, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESScript.cpp",
                                  0xceb);
-    S006815c0* pList;
-    fnv_005ac020::SoundListView* pNewList;
+    GetItem_Class* pList;
+    fnv_CreateLocalList::SoundListView* pNewList;
 
-    pNewList = (fnv_005ac020::SoundListView*)new SL;
-    pList = (S006815c0*)GetVariableList();
-    while (pList && *pList->FUN_006815c0())
+    pNewList = (fnv_CreateLocalList::SoundListView*)new SL;
+    pList = (GetItem_Class*)GetVariableList();
+    while (pList && *pList->GetItem_Class_006815c0())
     {
         char* pLocal;
         ScriptVariableInfo* pVar;
-        pVar = *pList->FUN_006815c0();
-        pList = pList->FUN_00726070();
+        pVar = *pList->GetItem_Class_006815c0();
+        pList = pList->BSstrcat_00726070();
         pLocal = (char*)new ScriptLocalVariable(pVar);
         pNewList->AddTail(pLocal);
     }
     return (BSSimpleList<ScriptLocalVariable*>*)pNewList;
 }
 
-namespace fnv_005ab930 {
-struct FUN_005e2910
+namespace fnv_CopyVariableList {
+struct CopyConstructVariableRecord_Class
 {
     char* m_pInventoryEntryData;
     char m_bIsDeleted;
-    FUN_005e2910(char*);
-    ~FUN_005e2910();
+    CopyConstructVariableRecord_Class(char*);
+    ~CopyConstructVariableRecord_Class();
 };
 
-struct FUN_008256d0
+struct IsEmpty_Class_008256d0
 {
     char* m_pInventoryEntryData;
-    unsigned char FUN_008256d1() const;
-    FUN_005e2910* FUN_006815c0() const;
-    FUN_008256d0* FUN_00726070();
+    unsigned char IsAcceptedSourceEntry() const;
+    CopyConstructVariableRecord_Class* GetItem_Class_006815c0() const;
+    IsEmpty_Class_008256d0* BSstrcat_00726070();
 };
 
 struct SoundListView
 {
-    void AddTail(FUN_005e2910* const&);
+    void AddTail(CopyConstructVariableRecord_Class* const&);
 };
 
-struct FUN_005e2910Big
+struct CopyConstructVariableRecord_Big
 {
     char* m_pInventoryEntryData;
     char m_bIsDeleted;
-    FUN_005e2910Big(char*);
-    ~FUN_005e2910Big();
+    CopyConstructVariableRecord_Big(char*);
+    ~CopyConstructVariableRecord_Big();
     char m_bFiller[0x18];
 };
 
 // @fnv 0x005ab930
+// src: XBOX_DEBUG_PDB 0x005ab930
 // pdb: Script::CopyVariableList | TESScript.obj | debug, object-file gap fill, medium
 // pdb params: pCopyFromList, pCopyToList, apOwner
 // pdb locals: pNewVar
-void CopyListToView(FUN_008256d0* pSourceList, SoundListView* pTargetView)
+void CopyListToView(IsEmpty_Class_008256d0* pSourceList, SoundListView* pTargetView)
 {
     if (!pTargetView || !pSourceList)
         return;
 
-    while (pSourceList && !pSourceList->FUN_008256d1())
+    while (pSourceList && !pSourceList->IsAcceptedSourceEntry())
     {
-        FUN_005e2910* const pNewItem =
-            (FUN_005e2910*)new FUN_005e2910Big(pSourceList->FUN_006815c0()->m_pInventoryEntryData);
+        CopyConstructVariableRecord_Class* const pNewItem =
+            (CopyConstructVariableRecord_Class*)new CopyConstructVariableRecord_Big(pSourceList->GetItem_Class_006815c0()->m_pInventoryEntryData);
         pTargetView->AddTail(pNewItem);
-        pSourceList = pSourceList->FUN_00726070();
+        pSourceList = pSourceList->BSstrcat_00726070();
     }
 }
-}  // namespace fnv_005ab930
+}  // namespace fnv_CopyVariableList
 
-namespace fnv_005aa090 {
+namespace fnv_Revert {
 void __cdecl _Deallocate(void*);
 
 void* __fastcall CopyVariableList(Script*);
 
-} // namespace fnv_005aa090
+} // namespace fnv_Revert
 
-// Calls FUN_005a8c90 and FUN_005a8ea0, refreshes pData from pScript, frees pAlloc and clears it.
+// Calls ClearVariableList and ClearActionFlags, refreshes pData from pScript, frees pAlloc and clears it.
 // @fnv 0x005aa090
 void ScriptLocals::ResetFormData(Script* dummy)
 {
     ScriptLocals_ClearVariableList(this);
     ((ScriptLocals*)this)->ClearActionFlags();
     if (m_pMasterScript)
-        m_pLocalList = (BSSimpleList<ScriptLocalVariable*>*)fnv_005aa090::CopyVariableList(m_pMasterScript);
+        m_pLocalList = (BSSimpleList<ScriptLocalVariable*>*)fnv_Revert::CopyVariableList(m_pMasterScript);
     if (m_pScriptEffectData)
     {
         void* tmp = m_pScriptEffectData;
-        fnv_005aa090::_Deallocate(tmp);
+        fnv_Revert::_Deallocate(tmp);
     }
     m_pScriptEffectData = 0;
 }
@@ -1376,6 +1398,7 @@ void ScriptLocals::ResetFormData(Script* dummy)
 bool TESForm_QEndianSwapOnSave();
 void AppendChunk(unsigned int, char*, unsigned int);
 // @fnv 0x005abd90
+// src: XBOX_RETAIL_PDB 0x005abd90
 // pdb: Script::Save | TESScript.obj | retail, vtable slot, high
 void ScriptUnitOperations::Save()
 {
@@ -1389,27 +1412,28 @@ void ScriptUnitOperations::Save()
     TESForm::FinishFormRecord();
 }
 
-namespace fnv_005ac6a0 {
+namespace fnv_FindVariable {
 int __cdecl BSstricmp(const char*, const char*);
 struct Flt
 {
     operator unsigned int() const;
 };
-} // namespace fnv_005ac6a0
+} // namespace fnv_FindVariable
 
 // @fnv 0x005ac6a0
+// src: XBOX_RETAIL_PDB 0x005ac6a0
 // pdb: Script::FindVariable | TESScript.obj | retail, object-file run extension, high
 // pdb params: varName, auiID
 // pdb locals: pList, pVar
 char ScriptUnitOperations::FindVariableType(const char* varName, unsigned int* auiID)
 {
-    using namespace fnv_005ac6a0;
+    using namespace fnv_FindVariable;
     BSSimpleList<ScriptVariableInfo*>* node = GetVariableList();
     while (node && node->GetItem())
     {
         ScriptVariableInfo* variable = node->GetItem();
         node = node->GetNext();
-        if (BSstricmp((const char*)(unsigned int)*(fnv_005ac6a0::Flt*)((char*)variable + 0x18), varName) == 0)
+        if (BSstricmp((const char*)(unsigned int)*(fnv_FindVariable::Flt*)((char*)variable + 0x18), varName) == 0)
         {
             *auiID = variable->data.uiID;
             if (variable->data.m_bIsString)
@@ -1422,7 +1446,7 @@ char ScriptUnitOperations::FindVariableType(const char* varName, unsigned int* a
     return 0;
 }
 
-namespace fnv_005aa500 {
+namespace fnv_AddPendingDisabledReference {
 struct ATM
 {
     void QueryPerformanceCounter(int);
@@ -1439,60 +1463,60 @@ struct G2 : public ContNode
     void AddHead(int*);
 };
 
-struct GlobalObject2_0096a2d0 : public G2
+struct BSSimpleList_VATS_COMMAND_GlobalObject2 : public G2
 {
 };
 
-extern ATM g_011cacf8;
-extern G2 g_011caca8;
-extern G2 g_011cac98;
-extern GlobalObject2_0096a2d0 g_011cace8;
+extern ATM g_kPendingReferenceLock;
+extern G2 g_kPendingEnabledReferences;
+extern G2 g_kPendingDisabledReferences;
+extern BSSimpleList_VATS_COMMAND_GlobalObject2 g_kDelayedScriptActionRefs_1;
 
 bool __cdecl Script_IsPendingDisabledReference(int);
 bool __cdecl Script_IsPendingFadeDisabledReference(int);
 
 // @fnv 0x005aa500
-// src: XBOX_PDB 0x005aa500
+// src: XBOX_RETAIL_PDB 0x005aa500
 // pdb: Script::AddPendingDisabledReference | TESScript.obj | retail, upstream name already matches, high
 // pdb params: apRef, abFade
 void __cdecl Script_AddPendingDisabledReference(int apRef, unsigned char abFade)
 {
-    g_011cacf8.QueryPerformanceCounter(0);
+    g_kPendingReferenceLock.QueryPerformanceCounter(0);
 
     if (apRef != 0)
     {
-        g_011caca8.RemoveMatchingItem(&apRef);
+        g_kPendingEnabledReferences.RemoveMatchingItem(&apRef);
 
         if (abFade == 0)
         {
             if (!Script_IsPendingDisabledReference(apRef))
-                g_011cac98.AddHead(&apRef);
+                g_kPendingDisabledReferences.AddHead(&apRef);
         }
         else
         {
             if (!Script_IsPendingFadeDisabledReference(apRef))
-                g_011cace8.AddHead(&apRef);
+                g_kDelayedScriptActionRefs_1.AddHead(&apRef);
         }
     }
 
-    g_011cacf8.WaitForTasksDuringRendering();
+    g_kPendingReferenceLock.WaitForTasksDuringRendering();
 }
-}  // namespace fnv_005aa500
+}  // namespace fnv_AddPendingDisabledReference
 
-namespace fnv_005aaaf0 {
+namespace fnv_LoadReferenceLists {
 struct G2;
 
-struct List_009e03e0
+struct DetailedActorPathHandler_List
 {
     void RemoveAll();
 };
 
-struct G2 : public List_009e03e0
+struct G2 : public DetailedActorPathHandler_List
 {
     void AddHead(int* value);
 };
 
-struct GlobalObject2_0096a2d0 : public G2
+struct BSSimpleList_VATS_COMMAND_GlobalObject2 : public G2
 {
 };
 
@@ -1505,20 +1529,20 @@ class ATM
 
 TESForm* _GetFormByNumericID(unsigned int formID);
 
-G2 g_011cac98;
-G2 g_011caca8;
-GlobalObject2_0096a2d0 g_011cacb8;
-GlobalObject2_0096a2d0 g_011cace8;
-ATM g_011cacf8;
+G2 g_kPendingDisabledReferences;
+G2 g_kPendingEnabledReferences;
+BSSimpleList_VATS_COMMAND_GlobalObject2 g_kDelayedScriptActionRefs_0;
+BSSimpleList_VATS_COMMAND_GlobalObject2 g_kDelayedScriptActionRefs_1;
+ATM g_kPendingReferenceLock;
 
 // @fnv 0x005aaaf0
 void __cdecl LoadReferenceLists(BGSLoadFormBuffer* buffer)
 {
-    g_011cacf8.QueryPerformanceCounter(0);
-    g_011caca8.RemoveAll();
-    g_011cac98.RemoveAll();
-    g_011cacb8.RemoveAll();
-    g_011cace8.RemoveAll();
+    g_kPendingReferenceLock.QueryPerformanceCounter(0);
+    g_kPendingEnabledReferences.RemoveAll();
+    g_kPendingDisabledReferences.RemoveAll();
+    g_kDelayedScriptActionRefs_0.RemoveAll();
+    g_kDelayedScriptActionRefs_1.RemoveAll();
 
     {
         unsigned int count = buffer->ReadElementCount();
@@ -1528,7 +1552,7 @@ void __cdecl LoadReferenceLists(BGSLoadFormBuffer* buffer)
             {
                 TESObjectREFR* reference = new TESObjectREFR;
                 reference = dynamic_cast<TESObjectREFR*>(_GetFormByNumericID(buffer->ReadFormIdentifier()));
-                g_011caca8.AddHead(reinterpret_cast<int*>(&reference));
+                g_kPendingEnabledReferences.AddHead(reinterpret_cast<int*>(&reference));
             }
         }
     }
@@ -1541,7 +1565,7 @@ void __cdecl LoadReferenceLists(BGSLoadFormBuffer* buffer)
             {
                 TESObjectREFR* reference = new TESObjectREFR;
                 reference = dynamic_cast<TESObjectREFR*>(_GetFormByNumericID(buffer->ReadFormIdentifier()));
-                g_011cac98.AddHead(reinterpret_cast<int*>(&reference));
+                g_kPendingDisabledReferences.AddHead(reinterpret_cast<int*>(&reference));
             }
         }
     }
@@ -1554,7 +1578,7 @@ void __cdecl LoadReferenceLists(BGSLoadFormBuffer* buffer)
             {
                 TESObjectREFR* reference = new TESObjectREFR;
                 reference = dynamic_cast<TESObjectREFR*>(_GetFormByNumericID(buffer->ReadFormIdentifier()));
-                g_011cacb8.AddHead(reinterpret_cast<int*>(&reference));
+                g_kDelayedScriptActionRefs_0.AddHead(reinterpret_cast<int*>(&reference));
             }
         }
     }
@@ -1567,14 +1591,14 @@ void __cdecl LoadReferenceLists(BGSLoadFormBuffer* buffer)
             {
                 TESObjectREFR* reference = new TESObjectREFR;
                 reference = dynamic_cast<TESObjectREFR*>(_GetFormByNumericID(buffer->ReadFormIdentifier()));
-                g_011cace8.AddHead(reinterpret_cast<int*>(&reference));
+                g_kDelayedScriptActionRefs_1.AddHead(reinterpret_cast<int*>(&reference));
             }
         }
     }
 
-    g_011cacf8.WaitForTasksDuringRendering();
+    g_kPendingReferenceLock.WaitForTasksDuringRendering();
 }
-}  // namespace fnv_005aaaf0
+}  // namespace fnv_LoadReferenceLists
 
 struct CStringArgument
 {
@@ -1594,6 +1618,7 @@ struct TESFaction_RankDataView
 void* __cdecl __memcpy(void* destination, void* source, unsigned int size);
 
 // @fnv 0x005aaf20
+// src: XBOX_DEBUG_PDB 0x005aaf20
 // pdb: Script::Init | TESScript.obj | debug, object-file gap fill, medium
 // pdb params: apCompileData
 void Script::InitFromCompileData(CStringArgument* apCompileData)
@@ -1655,10 +1680,11 @@ void ScriptUnitOperations::Script_RunScriptEffectFinish(TESObjectREFR* apTargetR
 
 #include "../../include/ScriptCompiler.h"
 extern int __tls_index;
-__declspec(thread) unsigned char FUN_005ac400_tls[0x269];
+__declspec(thread) unsigned char CompileAndRun_tls[0x269];
 
 // Compiles the script with the given compiler index and owner object, and if compilation succeeds and the script has data, runs it with the owner's locals.
 // @fnv 0x005ac400
+// src: XBOX_DEBUG_PDB 0x005ac400
 // pdb: Script::CompileAndRun | TESScript.obj | debug, object-file gap fill, medium
 // pdb params: compiler, compilerIndex, ownerObject
 // pdb locals: tempMemContext, ownerVars
@@ -1672,7 +1698,7 @@ void Script::CompileScriptText(ScriptCompiler* compiler, COMPILER_NAME compilerI
         ((Script*)this)->m_header.dataSize != 0)
     {
         if (compilerIndex == 1)
-            FUN_005ac400_tls[0x268] = 1;
+            CompileAndRun_tls[0x268] = 1;
 
         ScriptLocals* ownerVars = 0;
         if (ownerObject != 0)
@@ -1680,16 +1706,17 @@ void Script::CompileScriptText(ScriptCompiler* compiler, COMPILER_NAME compilerI
 
         ((Script*)this)->Run(ownerObject, ownerVars, (TESObjectREFR*)0, true);
 
-        FUN_005ac400_tls[0x268] = 0;
+        CompileAndRun_tls[0x268] = 0;
     }
 }
 
 void* __fastcall BSFile_GetDevice(void* pThis);
-int* __fastcall FUN_006815c0(void* pThis);
-void* __fastcall FUN_00726070(void* pThis);
+int* __fastcall GetItem_Class_006815c0(void* pThis);
+void* __fastcall BSstrcat_00726070(void* pThis);
 
 // Walks the linked list from pHead and returns true if any node's item has a formID matching formID.
 // @fnv 0x005a9480
+// src: XBOX_DEBUG_PDB 0x005a9480
 // pdb: ScriptLocals::IsReferenceVariable | TESScript.obj | debug, upstream name already matches, high
 // pdb params: auiID
 // pdb locals: plist, prefObject
@@ -1700,31 +1727,31 @@ bool ScriptLocals::IsReferenceVariable(unsigned int auiID)
         return false;
     }
     void* node = BSFile_GetDevice(m_pMasterScript);
-    while (node != 0 && *FUN_006815c0(node) != 0)
+    while (node != 0 && *GetItem_Class_006815c0(node) != 0)
     {
-        ScriptReferencedObject* item = (ScriptReferencedObject*)*FUN_006815c0(node);
+        ScriptReferencedObject* item = (ScriptReferencedObject*)*GetItem_Class_006815c0(node);
         if (item->m_uiFormID == auiID)
         {
             return true;
         }
-        node = FUN_00726070(node);
+        node = BSstrcat_00726070(node);
     }
     return false;
 }
 
 struct ScriptLocalList
 {
-    ScriptLocalVariable** FUN_006815c0();
-    ScriptLocalList* FUN_00726070();
+    ScriptLocalVariable** GetItem_Class_006815c0();
+    ScriptLocalList* BSstrcat_00726070();
 };
 struct GlobalGameState
 {
     bool TESSaveLoadGame_UseSaveGameBlocks();
-    void* FUN_004fd3e0();
+    void* GetHitSound_004fd3e0();
 };
 struct FlagManager
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
 struct MessageProducer
 {
@@ -1739,11 +1766,11 @@ struct Formatter
         return fn(this, item, line, text);
     }
 };
-extern GlobalGameState* DAT_011de45c;
-extern FlagManager DAT_011de4e8;
-extern const char DAT_01036d58;
-extern const char DAT_01012cb0;
-extern const char DAT_01012c78;
+extern GlobalGameState* g_TESSaveLoadGame_011de45c_2;
+extern FlagManager bDebugSaveBuffer_011de4e8;
+extern const char str_DFallout3PlatformsCommonCodeFallout;
+extern const char str_GetSaveSizeForFormWithFlagsEndingAt;
+extern const char str_GetSaveSizeEndingAtLineInFile;
 extern Formatter* __cdecl TESForm_GetFormByNumericID(void* item);
 extern void __cdecl ProgramFlow(const char* message, ...);
 // @fnv 0x005a94f0
@@ -1754,7 +1781,7 @@ unsigned short __fastcall ScriptLocals_GetSaveSize(ScriptLocals* pLocals)
 {
     unsigned short bytes = 0;
     unsigned short original = bytes;
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         bytes += 4;
         bytes += 2;
@@ -1763,7 +1790,7 @@ unsigned short __fastcall ScriptLocals_GetSaveSize(ScriptLocals* pLocals)
     ScriptLocalList* entry = (ScriptLocalList*)pLocals->m_pLocalList;
     while (entry)
     {
-        ScriptLocalVariable* value = *entry->FUN_006815c0();
+        ScriptLocalVariable* value = *entry->GetItem_Class_006815c0();
         if (value && value->fValue != 0.0)
         {
             if (pLocals->IsReferenceVariable(value->uiID))
@@ -1771,23 +1798,23 @@ unsigned short __fastcall ScriptLocals_GetSaveSize(ScriptLocals* pLocals)
             else
                 bytes += 12;
         }
-        entry = entry->FUN_00726070();
+        entry = entry->BSstrcat_00726070();
     }
     bytes += 1;
     if (pLocals->m_pScriptEffectData)
         bytes += 8;
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
-        void* info = DAT_011de45c->FUN_004fd3e0();
+        void* info = g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (info)
         {
             Formatter* formatter = TESForm_GetFormByNumericID(*(void**)info);
-            ProgramFlow(&DAT_01012cb0, (unsigned int)bytes - (unsigned int)original, *(void**)info,
-                         ((TESForm*)formatter)->GetName(), *(int*)((char*)info + 5), 638, &DAT_01036d58);
+            ProgramFlow(&str_GetSaveSizeForFormWithFlagsEndingAt, (unsigned int)bytes - (unsigned int)original, *(void**)info,
+                         ((TESForm*)formatter)->GetName(), *(int*)((char*)info + 5), 638, &str_DFallout3PlatformsCommonCodeFallout);
         }
         else
         {
-            ProgramFlow(&DAT_01012c78, (unsigned int)bytes - (unsigned int)original, 638, &DAT_01036d58);
+            ProgramFlow(&str_GetSaveSizeEndingAtLineInFile, (unsigned int)bytes - (unsigned int)original, 638, &str_DFallout3PlatformsCommonCodeFallout);
         }
     }
     return bytes;
@@ -1796,6 +1823,7 @@ unsigned short __fastcall ScriptLocals_GetSaveSize(ScriptLocals* pLocals)
 void* __fastcall CopyVariableList(Script*);
 
 // @fnv 0x005a9d00
+// src: XBOX_RETAIL_PDB 0x005a9d00
 // pdb: ScriptLocals::Revert | TESScript.obj | retail, upstream name already matches, high
 void ScriptLocals::Revert()
 {
@@ -1811,6 +1839,7 @@ void ScriptLocals::Revert()
 void __cdecl Script_GetNumericIDFromDouble(unsigned int* aiID, const double* adVal);
 
 // @fnv 0x005a9db0
+// src: XBOX_RETAIL_PDB 0x005a9db0
 // pdb: ScriptLocals::SaveGame | TESScript.obj | retail, call graph (shared callers), high
 // pdb locals: icount, plocals, itempStartPosition, iblockSize, pcount, bhasScriptEffectData, pblockSize, iblockHeader, plocal, irefID, ivarID, icurrentBufferPosition, pheader, pform, istartBufferPosition
 void ScriptLocals::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
@@ -1828,39 +1857,40 @@ void ScriptLocals::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
                 unsigned int value7 = 0;
                 Script_GetNumericIDFromDouble(&value7, &local_->fValue);
                 unsigned int id3 = local_->uiID | 0x80000000;
-                apSaveGameBuffer->FUN_00865e50(&id3, 4, 0);
-                apSaveGameBuffer->FUN_00865db0(value7, 0);
+                apSaveGameBuffer->SaveData_00865e50(&id3, 4, 0);
+                apSaveGameBuffer->SaveFormID(value7, 0);
             }
             else
             {
-                apSaveGameBuffer->FUN_00865e50(local_, 4, 0);
-                apSaveGameBuffer->FUN_00865e50(&local_->fValue, 8, 0);
+                apSaveGameBuffer->SaveData_00865e50(local_, 4, 0);
+                apSaveGameBuffer->SaveData_00865e50(&local_->fValue, 8, 0);
             }
             count3++;
         }
         node3 = node3->GetNext();
     }
-    apSaveGameBuffer->SaveVariableSizedValue_00865ff0(count3, offset);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveVariableSizedValue(count3, offset);
     unsigned char hasEffect = m_pScriptEffectData != 0;
-    apSaveGameBuffer->FUN_00865e50(&hasEffect, 1, 0);
+    apSaveGameBuffer->SaveData_00865e50(&hasEffect, 1, 0);
     if (hasEffect)
     {
-        apSaveGameBuffer->FUN_00865e50(m_pScriptEffectData, 8, 0);
+        apSaveGameBuffer->SaveData_00865e50(m_pScriptEffectData, 8, 0);
     }
     char result2 = CheckActionFlag(0, 0x1000);
-    apSaveGameBuffer->FUN_00865e50(&result2, 1, 0);
+    apSaveGameBuffer->SaveData_00865e50(&result2, 1, 0);
 }
 
-extern unsigned char DAT_011ad7b4;
-extern double DAT_01012060;
+extern unsigned char g_bFadeNodeFadingEnabled;
+extern double _gModifierZero_01012060;
 
 // Returns true when flag 0x8000 is set, fading is disabled, or the current fade exceeds the threshold.
 // @fnv 0x005aa8c0
+// src: XBOX_DEBUG_PDB 0x005aa8c0
 // pdb: BSFadeNode::IsVisible | TESScript.obj | debug, upstream name already matches, high
 bool BSFadeNode::IsVisible()
 {
-    return (static_cast<BSFadeNodeUnitOperations*>(this)->HasFlag8000() || DAT_011ad7b4 == 0 ||
-            fCurrentFade > DAT_01012060) ? 1 : 0;
+    return (static_cast<BSFadeNodeUnitOperations*>(this)->HasFlag8000() || g_bFadeNodeFadingEnabled == 0 ||
+            fCurrentFade > _gModifierZero_01012060) ? 1 : 0;
 }
 
 int __cdecl StrICmp(const char*, const char*);
@@ -1976,14 +2006,14 @@ bool ScriptUnitOperations::Script_NeedsUpdate(CompileDataStub* apCompileData)
     return false;
 }
 
-struct FUN_005a8c00_list
+struct ScriptLocals_list
 {
-    void _ref_0063f7b0();
-    int _ref_004702f0(int flag);
+    void RemoveHead_0063f7b0();
+    int scalar_deleting_dtor(int flag);
 };
 
 // @fnv 0x005a8c00
-// src: XBOX_PDB 0x005a8c00
+// src: XBOX_RETAIL_PDB 0x005a8c00
 // pdb: ScriptLocals::ClearActionList | TESScript.obj | retail, upstream name already matches, high
 // pdb locals: used
 void __fastcall ScriptLocals_ClearActionList(void* pThis)
@@ -1994,23 +2024,23 @@ void __fastcall ScriptLocals_ClearActionList(void* pThis)
     void* l;
     if (((ScriptLocals*)pThis)->m_pActionList != 0)
     {
-        while (*_ref_006815c0(((ScriptLocals*)pThis)->m_pActionList) != 0)
+        while (*GetItem_ref_006815c0(((ScriptLocals*)pThis)->m_pActionList) != 0)
         {
-            v = *(unsigned int*)_ref_006815c0(((ScriptLocals*)pThis)->m_pActionList);
-            ((FUN_005a8c00_list*)((ScriptLocals*)pThis)->m_pActionList)->_ref_0063f7b0();
+            v = *(unsigned int*)GetItem_ref_006815c0(((ScriptLocals*)pThis)->m_pActionList);
+            ((ScriptLocals_list*)((ScriptLocals*)pThis)->m_pActionList)->RemoveHead_0063f7b0();
             arg = (void*)v;
             Deallocate(arg);
         }
         t = ((ScriptLocals*)pThis)->m_pActionList;
         l = t;
-        l != 0 ? ((FUN_005a8c00_list*)l)->_ref_004702f0(1) : 0;
+        l != 0 ? ((ScriptLocals_list*)l)->scalar_deleting_dtor(1) : 0;
         ((ScriptLocals*)pThis)->m_pActionList = 0;
     }
 }
 
 struct StateX
 {
-    char* FUN_00825c00();
+    char* GetSection_00825c00();
     void TESSaveLoadGame_SaveGameDataOLD(const void* apData, unsigned int aiSize);
     void TESSaveLoadGame_SaveNumericID(const void* apFormID, unsigned int aiSize);
 };
@@ -2018,6 +2048,7 @@ void __cdecl Warning_005b5e40(const char* pFmt, const char* file, int line);
 
 // Serializes the script local variable list to the save stream, writing a BLOCK chunk header, count, tagged values and an optional tail, with debug logging.
 // @fnv 0x005a9670
+// src: XBOX_RETAIL_PDB 0x005a9670
 // pdb: ScriptLocals::SaveGame | TESScript.obj | retail, object-file run extension, high
 // pdb locals: icount, plocals, itempStartPosition, iblockSize, pcount, bhasScriptEffectData, pblockSize, iblockHeader, plocal, irefID, ivarID, icurrentBufferPosition, pheader, pform, istartBufferPosition
 void ScriptLocals::SaveGame()
@@ -2040,23 +2071,23 @@ void ScriptLocals::SaveGame()
     char* posB;
     numHdr = 0;
     posB = 0;
-    fromPos = ((StateX*)DAT_011de45c)->FUN_00825c00();
-    if (*DAT_011de4e8.FUN_00408d60())
-        fromPos = ((StateX*)DAT_011de45c)->FUN_00825c00();
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    fromPos = ((StateX*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
+        fromPos = ((StateX*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         chunkTag = 0x424c4f4b;
-        ((StateX*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&chunkTag, 4);
-        posB = ((StateX*)DAT_011de45c)->FUN_00825c00();
-        ((StateX*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&numHdr, 2);
+        ((StateX*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&chunkTag, 4);
+        posB = ((StateX*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        ((StateX*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&numHdr, 2);
     }
     written = 0;
-    posNum = ((StateX*)DAT_011de45c)->FUN_00825c00();
-    ((StateX*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&written, 2);
+    posNum = ((StateX*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+    ((StateX*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&written, 2);
     pList = (ScriptLocalList*)m_pLocalList;
     while (pList)
     {
-        pCur = *pList->FUN_006815c0();
+        pCur = *pList->GetItem_Class_006815c0();
         if (pCur && pCur->fValue != 0.0)
         {
             if (IsReferenceVariable(pCur->uiID))
@@ -2064,29 +2095,29 @@ void ScriptLocals::SaveGame()
                 converted = 0;
                 Script_GetNumericIDFromDouble(&converted, &pCur->fValue);
                 tagged = pCur->uiID | 0x80000000;
-                ((StateX*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&tagged, 4);
-                ((StateX*)DAT_011de45c)->TESSaveLoadGame_SaveNumericID(&converted, 4);
+                ((StateX*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&tagged, 4);
+                ((StateX*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveNumericID(&converted, 4);
             }
             else
             {
-                ((StateX*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(pCur, 4);
-                ((StateX*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&pCur->fValue, 8);
+                ((StateX*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(pCur, 4);
+                ((StateX*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&pCur->fValue, 8);
             }
             written++;
         }
-        pList = pList->FUN_00726070();
+        pList = pList->BSstrcat_00726070();
     }
     *(unsigned short*)posNum = written;
     hasTail = false;
     if (m_pScriptEffectData)
         hasTail = true;
-    ((StateX*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&hasTail, 1);
+    ((StateX*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&hasTail, 1);
     if (hasTail)
-        ((StateX*)DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(m_pScriptEffectData, 8);
-    if (*DAT_011de4e8.FUN_00408d60())
+        ((StateX*)g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(m_pScriptEffectData, 8);
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
-        curPos = ((StateX*)DAT_011de45c)->FUN_00825c00();
-        formPtr = DAT_011de45c->FUN_004fd3e0();
+        curPos = ((StateX*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        formPtr = g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (formPtr)
         {
             pFmt = TESForm_GetFormByNumericID(*(void**)formPtr);
@@ -2102,9 +2133,9 @@ void ScriptLocals::SaveGame()
                          "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESScript.cpp");
         }
     }
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        endPos = ((StateX*)DAT_011de45c)->FUN_00825c00();
+        endPos = ((StateX*)g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
         posTmp = posB;
         if (endPos > posTmp + 0xffff)
             Warning_005b5e40("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
@@ -2117,7 +2148,7 @@ class BGSSaveFormBuffer_Write : public BGSSaveFormBuffer
 {
 
   public:
-    void FUN_00865df0(TESObjectREFR* reference, unsigned int flag);
+    void BGSSaveGameBuffer_SaveFormID(TESObjectREFR* reference, unsigned int flag);
 };
 
 // Writes each of four global TESObjectREFR lists to the save buffer, counting non-null entries and patching each count at its recorded offset.
@@ -2162,107 +2193,107 @@ void __cdecl WriteReferenceLists(BGSSaveFormBuffer* buffer)
 
             TESObjectREFR* item6;
 
-            g_011cacf8.QueryPerformanceCounter(0);
+            g_kPendingReferenceLock.QueryPerformanceCounter(0);
 
             count1 = 0;
 
             offset1 = buffer->StartVariableSizedValue();
 
-            list1 = &DAT_011caca8;
+            list1 = &g_kPendingEnabledReferences_011caca8;
 
             while (list1 != 0)
             {
 
-                item9 = (TESObjectREFR*)*FUN_006815c0(list1);
+                item9 = (TESObjectREFR*)*GetItem_Class_006815c0(list1);
 
                 if (item9 != 0)
                 {
 
-                    ((BGSSaveFormBuffer_Write*)buffer)->FUN_00865df0(item9, 0);
+                    ((BGSSaveFormBuffer_Write*)buffer)->BGSSaveGameBuffer_SaveFormID(item9, 0);
 
                     count1 = count1 + 1;
                 }
 
-                list1 = (BSSimpleList<TESObjectREFR*>*)FUN_00726070(list1);
+                list1 = (BSSimpleList<TESObjectREFR*>*)BSstrcat_00726070(list1);
             }
 
-            buffer->SaveVariableSizedValue_00865ff0(count1, offset1);
+            buffer->BGSSaveGameBuffer_SaveVariableSizedValue(count1, offset1);
 
             count2 = 0;
 
             offset6 = buffer->StartVariableSizedValue();
 
-            listVal = &DAT_011cac98;
+            listVal = &g_kPendingDisabledReferences_011cac98;
 
             while (listVal != 0)
             {
 
-                aItem2 = (TESObjectREFR*)*FUN_006815c0(listVal);
+                aItem2 = (TESObjectREFR*)*GetItem_Class_006815c0(listVal);
 
                 if (aItem2 != 0)
                 {
 
-                    ((BGSSaveFormBuffer_Write*)buffer)->FUN_00865df0(aItem2, 0);
+                    ((BGSSaveFormBuffer_Write*)buffer)->BGSSaveGameBuffer_SaveFormID(aItem2, 0);
 
                     count2 = count2 + 1;
                 }
 
-                listVal = (BSSimpleList<TESObjectREFR*>*)FUN_00726070(listVal);
+                listVal = (BSSimpleList<TESObjectREFR*>*)BSstrcat_00726070(listVal);
             }
 
-            buffer->SaveVariableSizedValue_00865ff0(count2, offset6);
+            buffer->BGSSaveGameBuffer_SaveVariableSizedValue(count2, offset6);
 
             count7 = 0;
 
             offsetVal = buffer->StartVariableSizedValue();
 
-            list9 = &DAT_011cacb8;
+            list9 = &g_kDelayedScriptActionRefs_0_011cacb8;
 
             while (list9 != 0)
             {
 
-                item8 = (TESObjectREFR*)*FUN_006815c0(list9);
+                item8 = (TESObjectREFR*)*GetItem_Class_006815c0(list9);
 
                 if (item8 != 0)
                 {
 
-                    ((BGSSaveFormBuffer_Write*)buffer)->FUN_00865df0(item8, 0);
+                    ((BGSSaveFormBuffer_Write*)buffer)->BGSSaveGameBuffer_SaveFormID(item8, 0);
 
                     count7 = count7 + 1;
                 }
 
-                list9 = (BSSimpleList<TESObjectREFR*>*)FUN_00726070(list9);
+                list9 = (BSSimpleList<TESObjectREFR*>*)BSstrcat_00726070(list9);
             }
 
-            buffer->SaveVariableSizedValue_00865ff0(count7, offsetVal);
+            buffer->BGSSaveGameBuffer_SaveVariableSizedValue(count7, offsetVal);
 
             count9 = 0;
 
             offset4 = buffer->StartVariableSizedValue();
 
-            list4 = &DAT_011cace8;
+            list4 = &g_kDelayedScriptActionRefs_1_011cace8;
 
             while (list4 != 0)
             {
 
-                item6 = (TESObjectREFR*)*FUN_006815c0(list4);
+                item6 = (TESObjectREFR*)*GetItem_Class_006815c0(list4);
 
                 if (item6 != 0)
                 {
 
-                    ((BGSSaveFormBuffer_Write*)buffer)->FUN_00865df0(item6, 0);
+                    ((BGSSaveFormBuffer_Write*)buffer)->BGSSaveGameBuffer_SaveFormID(item6, 0);
 
                     count9 = count9 + 1;
                 }
 
-                list4 = (BSSimpleList<TESObjectREFR*>*)FUN_00726070(list4);
+                list4 = (BSSimpleList<TESObjectREFR*>*)BSstrcat_00726070(list4);
             }
 
-            buffer->SaveVariableSizedValue_00865ff0(count9, offset4);
+            buffer->BGSSaveGameBuffer_SaveVariableSizedValue(count9, offset4);
         }
     }
 
-    g_011cacf8.WaitForTasksDuringRendering();
+    g_kPendingReferenceLock.WaitForTasksDuringRendering();
 }
 
 int _mbscmp(const unsigned char* _s1, const unsigned char* _s2);
@@ -2320,7 +2351,7 @@ bool ScriptUnitOperations::Script_CompareResultScripts(Script* apCompare)
     return false;
 }
 
-struct FUN_00501c10_s
+struct Assign_Class
 {
     void* CallAndReturnSelf(const void* arString);
 };
@@ -2329,20 +2360,21 @@ namespace ns5a {
 }
 
 // @fnv 0x005ab8b0
+// src: XBOX_DEBUG_PDB 0x005ab8b0
 // pdb: SCRIPT_REFERENCED_OBJECT::SCRIPT_REFERENCED_OBJECT | TESScript.obj | debug, object-file gap fill, medium
 // pdb params: apCopy
 ScriptReferencedObject::ScriptReferencedObject(ScriptReferencedObject* src)
 {
-    ((FUN_00501c10_s*)this)->CallAndReturnSelf(src);
+    ((Assign_Class*)this)->CallAndReturnSelf(src);
     pForm = src->pForm;
     m_uiFormID = src->m_uiFormID;
 }
 
-void FUN_005acc70(const unsigned int*, double*);
-ScriptFunctionInfo* FUN_005b1120(int);
+void PutNumericIDInDouble(const unsigned int*, double*);
+ScriptFunctionInfo* GetFunctionByOpcode_005b1120(int);
 void Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*,
                   ScriptLocals*);
-void FUN_00401460(void*, const void*, unsigned int);
+void __memcpy_00401460(void*, const void*, unsigned int);
 // @fnv 0x005ac7a0
 // src: XBOX_RETAIL_PDB 0x005ac7a0
 // pdb: Script::GetValue | TESScript.obj | retail, call graph (shared callers), high
@@ -2394,7 +2426,7 @@ bool Script_GetValue(double* adValue, const char* apCompiledData, unsigned int* 
                 else if (h == 'Z')
                 {
                     e = p->pForm->GetFormID();
-                    FUN_005acc70(&e, adValue);
+                    PutNumericIDInDouble(&e, adValue);
                     return true;
                 }
                 else
@@ -2466,7 +2498,7 @@ bool Script_GetValue(double* adValue, const char* apCompiledData, unsigned int* 
         *auiDataOffset += 4;
         return true;
     case 'z':
-        FUN_00401460(adValue, apCompiledData + *auiDataOffset, 8);
+        __memcpy_00401460(adValue, apCompiledData + *auiDataOffset, 8);
         *auiDataOffset += 8;
         return true;
     }
@@ -2475,7 +2507,7 @@ bool Script_GetValue(double* adValue, const char* apCompiledData, unsigned int* 
         b = *(short*)(apCompiledData + *auiDataOffset);
         *auiDataOffset += 2;
         *auiDataOffset += 2;
-        q = FUN_005b1120(b);
+        q = GetFunctionByOpcode_005b1120(b);
         if (!q)
             return false;
         else
@@ -2544,12 +2576,12 @@ struct ExtractParameter
     unsigned int type;
     bool optional;
 };
-bool FUN_00481f30(int);
+bool TESContainer_Compare(int);
 extern const char extractUnimplemented[];
 bool Script_GetValue(double*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*,
                      bool);
 // @fnv 0x005accb0
-// src: EXE 0x005accb0
+// src: XBOX_RETAIL_PDB 0x005accb0
 // pdb: Script::ParseParameters | TESScript.obj | retail, string-set bridge, high
 // pdb params: apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, argList
 // pdb locals: n, sActualParamCount, pRefObj, sRefObjectIndex, bOK, ppObject, ppform, ppArg, ppObjectRef, ppActor, ppCell, ppWorld, ppSpellItem, pbook, ppMagicItem, ppEffectItem, ppSoundRef, ppMusicRef, sSize, pString, dValue, iValue, fValue, pAxis ...
@@ -2566,7 +2598,7 @@ bool __cdecl Script_ParseParameters(const ExtractParameter* parameters, const ch
     short index;
     for (index = 0; index < count; ++index)
     {
-        if (DAT_0118cdd0[parameters[index].type].isReference)
+        if (g_aScriptParamTypeInfo[parameters[index].type].isReference)
         {
             if (data[(*offset)++] != 'r')
                 return false;
@@ -2579,7 +2611,7 @@ bool __cdecl Script_ParseParameters(const ExtractParameter* parameters, const ch
                 switch (parameters[index].type)
                 {
                 case 3: {
-                    if (FUN_00481f30(ref->pForm->GetFormType()))
+                    if (TESContainer_Compare(ref->pForm->GetFormType()))
                     {
                         TESForm** formOutput = va_arg(args2, TESForm**);
                         *formOutput = 0;
@@ -2591,7 +2623,7 @@ bool __cdecl Script_ParseParameters(const ExtractParameter* parameters, const ch
                 }
                 break;
                 case 50: {
-                    if (FUN_00481f30(ref->pForm->GetFormType()) ||
+                    if (TESContainer_Compare(ref->pForm->GetFormType()) ||
                         ref->pForm->GetFormType() == 85)
                     {
                         TESForm** formOutput = va_arg(args2, TESForm**);
@@ -3265,15 +3297,15 @@ bool __cdecl Script_ParseParameters(const ExtractParameter* parameters, const ch
 }
 
 void __cdecl FNV_Warning(const char* fmt, ...);
-extern int DAT_011cad40;
-extern float DAT_011cad20[8];
+extern int g_iQuestScriptDelaySampleCount;
+extern float g_afQuestScriptDelayHistory[8];
 
 struct S4eb0_list
 {
-    bool FUN_008256d0();
-    void FUN_0063f7b0();
-    ScriptReferencedObject** FUN_006815c0();
-    S4eb0_list* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    void RemoveHead();
+    ScriptReferencedObject** GetItem_Class_006815c0();
+    S4eb0_list* BSstrcat_00726070();
     void RemoveMatchingItem(ScriptReferencedObject** p);
 };
 
@@ -3281,6 +3313,7 @@ void ResolveFormID(TESForm** form, TESFile* file);
 TESForm* TESForm_GetFormByNumericID(TESForm* form);
 
 // @fnv 0x005ab400
+// src: XBOX_RETAIL_PDB 0x005ab400
 // pdb: Script::InitItem | TESScript.obj | retail, upstream name already matches, high
 // pdb params: apOwner
 // pdb locals: icount, tempMemContext, pList, pLastList, pownerFile, bValid, varID, tempID, pRefObject, ftmpTime, iquestSpread, iquestIndex, n
@@ -3298,9 +3331,9 @@ void Script::InitItem(TESForm* apOwner)
     S4eb0_list* iter = (S4eb0_list*)GetReferencedObjectList();
     S4eb0_list* pPrev = 0;
     TESFile* pTemp = apOwner ? apOwner->GetFile(-1) : 0;
-    while (iter && !iter->FUN_008256d0())
+    while (iter && !iter->IsEmpty_Class_008256d0())
     {
-        ScriptReferencedObject* refTmp = *iter->FUN_006815c0();
+        ScriptReferencedObject* refTmp = *iter->GetItem_Class_006815c0();
         TESForm* form7 = refTmp->pForm;
         unsigned int idB = refTmp->m_uiFormID;
         bool ok3 = false;
@@ -3318,18 +3351,18 @@ void Script::InitItem(TESForm* apOwner)
         if (ok3)
         {
             pPrev = iter;
-            iter = iter->FUN_00726070();
+            iter = iter->BSstrcat_00726070();
         }
         else
         {
             if (pPrev)
             {
-                pPrev->RemoveMatchingItem(iter->FUN_006815c0());
-                iter = pPrev->FUN_00726070();
+                pPrev->RemoveMatchingItem(iter->GetItem_Class_006815c0());
+                iter = pPrev->BSstrcat_00726070();
             }
             else
             {
-                iter->FUN_0063f7b0();
+                iter->RemoveHead();
             }
             if (form7)
             {
@@ -3358,18 +3391,18 @@ void Script::InitItem(TESForm* apOwner)
         TESForm::ClearData();
     if (GetHeader()->m_bQuest)
     {
-        if (DAT_011cac68.Float()->f > 0.0)
+        if (fQuestScriptDelayTime_011cac68.Float()->f > 0.0)
         {
-            float t = DAT_011cac68.Float()->f;
-            if (DAT_011cad40 == 0)
+            float t = fQuestScriptDelayTime_011cac68.Float()->f;
+            if (g_iQuestScriptDelaySampleCount == 0)
             {
                 for (int j = 0; j < 8; j++)
                 {
                     t = t / 2.0;
-                    DAT_011cad20[j] = t;
+                    g_afQuestScriptDelayHistory[j] = t;
                 }
             }
-            int mask3 = DAT_011cad40 & 0xff;
+            int mask3 = g_iQuestScriptDelaySampleCount & 0xff;
             int k = 0;
             if (pOwnerQuest != 0 && pOwnerQuest->QueuedModel_GetOverriddenVisualDistance() > 0.0)
             {
@@ -3377,19 +3410,19 @@ void Script::InitItem(TESForm* apOwner)
             }
             else if (mask3 == 0)
             {
-                fQuestScriptDelay = DAT_011cac68.Float()->f;
+                fQuestScriptDelay = fQuestScriptDelayTime_011cac68.Float()->f;
             }
             else
             {
                 while (mask3)
                 {
                     if (mask3 & 1)
-                        fQuestScriptDelay += DAT_011cad20[k];
+                        fQuestScriptDelay += g_afQuestScriptDelayHistory[k];
                     k++;
                     mask3 >>= 1;
                 }
             }
-            DAT_011cad40++;
+            g_iQuestScriptDelaySampleCount++;
         }
     }
     if (apOwner->GetFormType() == 0x47)
@@ -3397,7 +3430,7 @@ void Script::InitItem(TESForm* apOwner)
     SetInitializationState(true);
 }
 
-extern const char DAT_01015588[];
+extern const char str_SAVELOADLoadGameBufferOverrunOfBytes_01015588[];
 struct SavedFormHeader
 {
     unsigned int formID;
@@ -3409,15 +3442,16 @@ struct ScriptSaveReader : TESSaveLoadGame
 {
     bool TESSaveLoadGame_UseSaveGameBlocks();
     void TESSaveLoadGame_LoadGameDataOLD(void*, unsigned int);
-    void FUN_00857aa0(unsigned int*, unsigned int);
+    void LoadNumericID_Class(unsigned int*, unsigned int);
     SavedFormHeader* BGSProjectile_GetExplosion();
-    unsigned int FUN_00825c00();
-    unsigned char FUN_008df040();
+    unsigned int GetSection_00825c00();
+    unsigned char Version();
 };
-TESForm* __cdecl _ref_004839c0(unsigned int);
-void __cdecl FUN_005acc70(const unsigned int&, double&);
+TESForm* __cdecl GetFormByNumericID_004839c0(unsigned int);
+void __cdecl PutNumericIDInDouble(const unsigned int&, double&);
 // Reads script locals from the save stream, handling version 117+ reference encoding and optional extended locals, then verifies the block size.
 // @fnv 0x005a9950
+// src: XBOX_RETAIL_PDB 0x005a9950
 // pdb: ScriptLocals::LoadGame | TESScript.obj | retail, string-set bridge, high
 // pdb locals: icount, istartBufferPosition, iblockSize, bhasScriptEffectData, i, iblockHeader, pheader, pform, ivarID, fvalue, irefID, icurrentBufferPosition
 void ScriptLocals::LoadGame()
@@ -3436,20 +3470,20 @@ void ScriptLocals::LoadGame()
             SavedFormHeader* header = ((ScriptSaveReader*)g_TESSaveLoadGame)->BGSProjectile_GetExplosion();
             if (header)
             {
-                TESForm* form = _ref_004839c0(header->formID);
+                TESForm* form = GetFormByNumericID_004839c0(header->formID);
                 Warning(
                     "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
-                    &DAT_01036d58, 700, header->formID, form->GetName(), header->version,
+                    &str_DFallout3PlatformsCommonCodeFallout, 700, header->formID, form->GetName(), header->version,
                     *(unsigned int*)&header->flagsLow);
             }
             else
             {
                 Warning(
                     "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Current version is %i",
-                    &DAT_01036d58, 700, ((ScriptSaveReader*)g_TESSaveLoadGame)->FUN_008df040());
+                    &str_DFallout3PlatformsCommonCodeFallout, 700, ((ScriptSaveReader*)g_TESSaveLoadGame)->Version());
             }
         }
-        i = ((ScriptSaveReader*)g_TESSaveLoadGame)->FUN_00825c00();
+        i = ((ScriptSaveReader*)g_TESSaveLoadGame)->GetSection_00825c00();
         ((ScriptSaveReader*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&a, 2);
     }
     ((ScriptSaveReader*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&s, 2);
@@ -3457,22 +3491,22 @@ void ScriptLocals::LoadGame()
     {
         unsigned int i = 0;
         double p = 0.0;
-        if (((ScriptSaveReader*)g_TESSaveLoadGame)->FUN_008df040() >= 117)
+        if (((ScriptSaveReader*)g_TESSaveLoadGame)->Version() >= 117)
         {
             ((ScriptSaveReader*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&i, 4);
             if (i & 0x80000000)
             {
                 i &= 0x7fffffff;
                 unsigned int refID;
-                ((ScriptSaveReader*)g_TESSaveLoadGame)->FUN_00857aa0(&refID, 4);
-                FUN_005acc70(refID, p);
+                ((ScriptSaveReader*)g_TESSaveLoadGame)->LoadNumericID_Class(&refID, 4);
+                PutNumericIDInDouble(refID, p);
             }
             else
             {
                 ((ScriptSaveReader*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&p, 8);
             }
         }
-        if (((ScriptSaveReader*)g_TESSaveLoadGame)->FUN_008df040() < 117)
+        if (((ScriptSaveReader*)g_TESSaveLoadGame)->Version() < 117)
         {
             ((ScriptSaveReader*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&i, 4);
             ((ScriptSaveReader*)g_TESSaveLoadGame)->TESSaveLoadGame_LoadGameDataOLD(&p, 8);
@@ -3487,30 +3521,30 @@ void ScriptLocals::LoadGame()
     }
     if (((ScriptSaveReader*)g_TESSaveLoadGame)->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned int s = ((ScriptSaveReader*)g_TESSaveLoadGame)->FUN_00825c00();
+        unsigned int s = ((ScriptSaveReader*)g_TESSaveLoadGame)->GetSection_00825c00();
         SavedFormHeader* h = ((ScriptSaveReader*)g_TESSaveLoadGame)->BGSProjectile_GetExplosion();
         if (h)
         {
-            TESForm* form = _ref_004839c0(h->formID);
+            TESForm* form = GetFormByNumericID_004839c0(h->formID);
             if (s > i + a)
                 Warning(
                     "SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
-                    s - (i + a), &DAT_01036d58, 747, h->formID, form->GetName(), h->version,
+                    s - (i + a), &str_DFallout3PlatformsCommonCodeFallout, 747, h->formID, form->GetName(), h->version,
                     *(unsigned int*)&h->flagsLow);
             else if (s < i + a)
                 Warning(
                     "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
-                    i + a - s, &DAT_01036d58, 747, h->formID, form->GetName(), h->version,
+                    i + a - s, &str_DFallout3PlatformsCommonCodeFallout, 747, h->formID, form->GetName(), h->version,
                     *(unsigned int*)&h->flagsLow);
         }
         else
         {
             if (s > i + a)
                 Warning("SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Current version is %i",
-                        s - (i + a), &DAT_01036d58, 747, ((ScriptSaveReader*)g_TESSaveLoadGame)->FUN_008df040());
+                        s - (i + a), &str_DFallout3PlatformsCommonCodeFallout, 747, ((ScriptSaveReader*)g_TESSaveLoadGame)->Version());
             else if (s < i + a)
                 Warning("SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Current version is %i",
-                        i + a - s, &DAT_01036d58, 747, ((ScriptSaveReader*)g_TESSaveLoadGame)->FUN_008df040());
+                        i + a - s, &str_DFallout3PlatformsCommonCodeFallout, 747, ((ScriptSaveReader*)g_TESSaveLoadGame)->Version());
         }
     }
 }
@@ -3533,7 +3567,7 @@ void* ScriptReferenceOperations::SCRIPT_REFERENCED_OBJECT_ScalarDtor(unsigned in
     return this;
 }
 
-namespace fnv_005aa350 {
+namespace fnv_ClearAllReferenceObjects {
 struct TlsSlot
 {
     char pad[0x24F0];
@@ -3542,32 +3576,32 @@ struct TlsSlot
 
 struct ListX
 {
-    bool FUN_008256d0();
-    ScriptReferenceOperations** FUN_006815c0();
-    void FUN_0063f7b0();
+    bool IsEmpty_Class_008256d0();
+    ScriptReferenceOperations** GetItem_Class_006815c0();
+    void RemoveHead();
 };
 
-extern __declspec(thread) TlsSlot DAT_0126fd98;
+extern __declspec(thread) TlsSlot g_uiTlsIndex;
 
-} // namespace fnv_005aa350
+} // namespace fnv_ClearAllReferenceObjects
 
-// Clears the TLS cached pointer if it points to this object, then iterates the list from FUN_005d43c0 and calls FUN_005aa3f0(1) on each item.
+// Clears the TLS cached pointer if it points to this object, then iterates the list from GetDevice and calls SCRIPT_REFERENCED_OBJECT_ScalarDtor(1) on each item.
 // @fnv 0x005aa350
 // src: XBOX_RETAIL_PDB 0x005aa350
 // pdb: Script::ClearAllReferenceObjects | TESScript.obj | retail, call graph (shared callers), high
 // pdb locals: pList
 void Script::ClearAllReferenceObjects()
 {
-    using namespace fnv_005aa350;
-    if (DAT_0126fd98.pCached == this)
-        DAT_0126fd98.pCached = 0;
+    using namespace fnv_ClearAllReferenceObjects;
+    if (g_uiTlsIndex.pCached == this)
+        g_uiTlsIndex.pCached = 0;
     ListX* pList = (ListX*)GetReferencedObjectList();
-    while (pList != 0 && !pList->FUN_008256d0())
+    while (pList != 0 && !pList->IsEmpty_Class_008256d0())
     {
-        ScriptReferenceOperations* b = *pList->FUN_006815c0();
+        ScriptReferenceOperations* b = *pList->GetItem_Class_006815c0();
         ScriptReferenceOperations* pItem = b;
         // the result is discarded but stays in an implicit temp (VM /Od slot layout)
         (void)(pItem ? pItem->SCRIPT_REFERENCED_OBJECT_ScalarDtor(1) : 0);
-        pList->FUN_0063f7b0();
+        pList->RemoveHead();
     }
 }

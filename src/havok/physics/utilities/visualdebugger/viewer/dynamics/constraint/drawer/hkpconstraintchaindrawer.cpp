@@ -4,7 +4,7 @@
 // src/havok/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkpconstraintchaindrawer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/constraint/drawer/hkpconstraintchaindrawer.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// LocalVec: unit-local copy of the former shared stand-in Vec. This unit uses the stand-in's matrix/SpeedTree members (FUN_00c7f640/FUN_00c7f700 transforms, FUN_00b12790/FUN_00b13040), which NiPoint3 does not have.
+// LocalVec: unit-local copy of the former shared stand-in Vec. This unit uses the stand-in's matrix/SpeedTree members (SetTransformedPoint/setRotatedDir transforms, Normalize/Compute), which NiPoint3 does not have.
 #include <xmmintrin.h>
 class Matrix;
 class Scalar;
@@ -71,30 +71,30 @@ public:
     LocalVec Cross(const LocalVec& v) const;
     LocalVec ApplyScaled(float scale);
     LocalVec ApplyScaled(float scale) const;
-    void ProcessState_00acf580(unsigned n, Tok value);
+    void ResizeElementVector(unsigned n, Tok value);
     LocalVec GetNegatedVector();
     LocalVec GetNegatedVector() const;
-    LocalVec FUN_0053d1a0(const LocalVec& v);
-    LocalVec FUN_004b3800(const LocalVec& v);
-    LocalVec FUN_004b3800(const LocalVec& v) const;
-    LocalVec FUN_00439e90(const LocalVec& v);
-    LocalVec FUN_00439e90(const LocalVec& v) const;
+    LocalVec NiPoint3_UnitCross(const LocalVec& v);
+    LocalVec NiPoint3_Cross(const LocalVec& v);
+    LocalVec NiPoint3_Cross(const LocalVec& v) const;
+    LocalVec ProjectileLaunched_00439e90(const LocalVec& v);
+    LocalVec ProjectileLaunched_00439e90(const LocalVec& v) const;
     LocalVec SubtractIntoVector(const LocalVec& v);
     LocalVec SubtractIntoVector(const LocalVec& v) const;
-    float FUN_00457990();
-    float FUN_00457990() const;
+    float Length_00457990();
+    float Length_00457990() const;
     void Unitize_004a0c10();
-    void FUN_006815c0();
+    void GetItem_Class_006815c0();
     void ScaleComponents(float scale);
-    LocalVec& ComputeValue_0063c8a0(const LocalVec& v);
-    float FUN_004a7290();
-    float FUN_004a7290() const;
+    LocalVec& AddTo_0063c8a0(const LocalVec& v);
+    float BSMultiBound_QShape();
+    float BSMultiBound_QShape() const;
     void SetQuaternionComponentsFromVector(const float* values);
-    void FUN_00a38560();
+    void MakeUnitLength_00a38560();
     void NiQuaternion_ToRotation(void* value);
 
     LocalVec& ScaleByInverse(float divisor);
-    float FUN_00457910();
+    float NiPoint3_UnitizeGetLength();
     LocalVec* FastNavMeshTriLocation_GetLocation();
     bool HasEqualComponents(const LocalVec& v);
 
@@ -138,26 +138,26 @@ public:
     void normalize();
     void negate(const LocalVec& v);
 
-    void setTransformedPos_00c7f640(const void* matrix, const hkVector4& point);
-    void setTransformedPos_00c7f640(Mat4* matrix, void* point);
-    void setTransformedPos_00c7f640(const void* matrix, const LocalVec* point);
-    void setTransformedPos_00c7f640(const void* matrix, const void* point);
+    void SetTransformedPoint_00c7f640(const void* matrix, const hkVector4& point);
+    void SetTransformedPoint_00c7f640(Mat4* matrix, void* point);
+    void SetTransformedPoint_00c7f640(const void* matrix, const LocalVec* point);
+    void SetTransformedPoint_00c7f640(const void* matrix, const void* point);
     void hkVector4_setRotatedDir(Mat3* matrix, void* point);
     void hkVector4_setRotatedDir(const void* matrix, const LocalVec* point);
-    void Normalize_00b12790();
-    void Diff_00b13040(LocalVec* out, const LocalVec* v);
+    void CVec3_Normalize();
+    void Compute(LocalVec* out, const LocalVec* v);
     LocalVec* ScaleSwizzled(LocalVec* out, float factor);
     void AddVector(LocalVec* out, const LocalVec* v);
     float Dot(const LocalVec& v);
-    LocalVec* FUN_004a3c90(const LocalVec* v);
-    LocalVec* FUN_0062b0a0(LocalVec* out, LocalVec* v);
+    LocalVec* assignQuad_Class(const LocalVec* v);
+    LocalVec* hkVector4_dot3(LocalVec* out, LocalVec* v);
     LocalVec* hkVector4_lengthInverse3(LocalVec* target);
 
-    void FUN_00cf7690(Elem* value);
-    void UpdateState_00b1e970();
+    void queueOperation(Elem* value);
+    void _Tidy();
     Iter begin();
     Iter end();
-    CIter UpdateState_00b33030(CIter first, CIter last);
+    CIter EraseElementRange(CIter first, CIter last);
     void m_vStrips_clear();
     unsigned int size() const;
     unsigned int capacity() const;
@@ -166,9 +166,9 @@ public:
     bool InitBuffer(unsigned int count);
     Elem* _Ucopy(Elem* first, Elem* last, Elem* out);
     LocalVec& CTreeEngine_SetLeafTextures(const LocalVec& v);
-    CMutIter ProcessAndReturnValue_00aceb80(CMutIter first, CMutIter last);
-    void ProcessState_00acac40();
-    LocalVec& ReleaseStorage_00ad61e0(const LocalVec& v);
+    CMutIter EraseStringRange(CMutIter first, CMutIter last);
+    void clear_00acac40();
+    LocalVec& AssignVector(const LocalVec& v);
 };
 #include "../../../../../../../../../include/hkRotation.h"
 #include "../../../../../../../../../include/hkTransform.h"
@@ -401,8 +401,8 @@ void Obj::FireChainConstraints(ChainInstance* apChain, Listener* apListener, int
             pivotA = ((PoweredInfo*)data->m_pConstraintInfo)[iPair].m_kPivotInA;
             break;
         }
-        m50.setTransformedPos_00c7f640(&transformB, pivotB);
-        m40.setTransformedPos_00c7f640(&transformA, pivotA);
+        m50.SetTransformedPoint_00c7f640(&transformB, pivotB);
+        m40.SetTransformedPoint_00c7f640(&transformA, pivotA);
         hkpConstraintDrawer_drawPivots(aiArg1, aiArg2);
         hkpConstraintDrawer_drawBodyFrames(aiArg1, aiArg2);
         apListener->Fire(&m40, &m50, 0xffff0000, aiArg1, aiArg2);

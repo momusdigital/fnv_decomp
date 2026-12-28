@@ -16,22 +16,22 @@
 // src/gamebryo2.2/corelibs/nianimation/nimaterialcolorcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nimaterialcolorcontroller.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern "C" void* g_011f3f88;
+extern "C" void* g_kMaterialColorControllerRTTI;
 
 // @fnv 0x00a4b570
 // src: COMMUNITY 0x00a4b570
 void* __cdecl NiMaterialColorController_GetRTTI()
 {
-    return &g_011f3f88;
+    return &g_kMaterialColorControllerRTTI;
 }
 
-void __cdecl FUN_00a57c80(void*);
+void __cdecl NiPoint3InterpController_Construct(void*);
 
-extern int DAT_01098a14;
+extern int NiMaterialColorController_vtable;
 
 // Allocates a 0x3c-byte BSFadeNode, runs its constructor, zeroes the field at offset 0x38, sets its vtable, and returns the object or null.
 // @fnv 0x00a4b790
-// src: EXE 0x00a4b790
+// src: XBOX_RETAIL_PDB 0x00a4b790
 // pdb: NiMaterialColorController::CreateObject | NiMaterialColorController.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiMaterialColorController_CreateObject()
@@ -39,33 +39,33 @@ void* __cdecl NiMaterialColorController_CreateObject()
     void* p = BSFadeNode::operator new(0x3c);
     if (p)
     {
-        ((void(__thiscall*)(void*))FUN_00a57c80)(p);
+        ((void(__thiscall*)(void*))NiPoint3InterpController_Construct)(p);
         *(unsigned short*)((char*)p + 0x38) = 0;
-        *(void**)p = &DAT_01098a14;
+        *(void**)p = &NiMaterialColorController_vtable;
         return p;
     }
     return 0;
 }
 
-namespace fnv_00a4b880 {
+namespace fnv_GetViewerStrings {
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     char const* m_str;
 };
-extern GlobalObjectO2_00a7b610 g_011f3f88;
+extern ConstructRtti_GlobalObjectO2 g_kMaterialColorControllerRTTI;
 void __stdcall NiPoint3InterpController_GetViewerStrings(StrArr*);
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(char const*);
 
 // Appends the controller name, growing the string array when needed.
 // @fnv 0x00a4b880
-// src: XBOX_PDB 0x00a4b880
+// src: XBOX_RETAIL_PDB 0x00a4b880
 // pdb: NiMaterialColorController::GetViewerStrings | NiMaterialColorController.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiMaterialColorController_GetViewerStrings(StrArr* pkStrings)
 {
     NiPoint3InterpController_GetViewerStrings(pkStrings);
-    char* pStr = NiViewerStrings_NiGetViewerString_Title(g_011f3f88.m_str);
+    char* pStr = NiViewerStrings_NiGetViewerString_Title(g_kMaterialColorControllerRTTI.m_str);
     unsigned int len = pkStrings->m_usSize;
     unsigned int cnt = pkStrings->m_usMaxSize;
     if (len >= cnt)
@@ -74,7 +74,7 @@ void __stdcall NiMaterialColorController_GetViewerStrings(StrArr* pkStrings)
     }
     pkStrings->SetAt(len, pStr);
 }
-}  // namespace fnv_00a4b880
+}  // namespace fnv_GetViewerStrings
 
 extern "C" void* BSClearZNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01201f74 (old: g_01201f74)
 
@@ -85,9 +85,9 @@ void* __cdecl BSClearZNode_GetRTTI()
     return &BSClearZNode_ms_RTTI;
 }
 
-extern unsigned int DAT_011f4998;
-extern unsigned int DAT_011f499c;
-extern unsigned int DAT_011f49a0;
+extern unsigned int g_kColorZero;
+extern unsigned int g_fDefaultColorGreen;
+extern unsigned int g_fDefaultColorBlue;
 // Selects an RGB color from global constants, source fields, or a color pointer based on mode, then writes the three floats into output.
 // @fnv 0x00a4b3c0
 void __fastcall GetMaterialColor(NiMaterialColorController* self, void*, float* afOut)
@@ -101,9 +101,9 @@ void __fastcall GetMaterialColor(NiMaterialColorController* self, void*, float* 
     {
     case 0:
     case 1:
-        *(unsigned int*)&red = DAT_011f4998;
-        *(unsigned int*)&green = DAT_011f499c;
-        *(unsigned int*)&blue = DAT_011f49a0;
+        *(unsigned int*)&red = g_kColorZero;
+        *(unsigned int*)&green = g_fDefaultColorGreen;
+        *(unsigned int*)&blue = g_fDefaultColorBlue;
         break;
     case 2:
         *(unsigned int*)&red = source->m_spec;
@@ -125,6 +125,7 @@ void __fastcall GetMaterialColor(NiMaterialColorController* self, void*, float* 
 
 // Returns the name string selected by the low 3 bits of the flags field at offset 0x38.
 // @fnv 0x00a4b470
+// src: XBOX_DEBUG_PDB 0x00a4b470
 // pdb: NiMaterialColorController::GetCtlrID | NiMaterialColorController.obj | debug, unique string literal, high
 const char* NiMaterialColorController::GetChannelName()
 {
@@ -194,6 +195,7 @@ void __fastcall LinkMaterialColor(NiMaterialColorController* self, void*, NiStre
 
 // Compares the base controller and the low three material-channel flag bits.
 // @fnv 0x00a4b540
+// src: XBOX_RETAIL_PDB 0x00a4b540
 // pdb: NiMaterialColorController::IsEqual | NiMaterialColorController.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkCtrl
@@ -304,22 +306,22 @@ struct RefObj
 };
 struct BaseB
 {
-    void FUN_00a6d290();
+    void NiTimeController_Class();
 };
 
-// Sets the vtable pointer, decrements p->m_ref and calls p->f1() at zero, calls FUN_00a6d290, then conditionally deletes this.
+// Sets the vtable pointer, decrements p->m_ref and calls p->f1() at zero, calls NiTimeController_Class, then conditionally deletes this.
 // @fnv 0x00a4b6f0
 // pdb: NiMaterialColorController::`scalar deleting destructor' | NiMaterialColorController.obj | retail, object-file run extension, low
 void* __fastcall ReleaseMaterialColor(NiMaterialColorController* self, void*, unsigned int uiFlags)
 {
-    *(void* volatile*)self = (void*)&DAT_01098a14;
+    *(void* volatile*)self = (void*)&NiMaterialColorController_vtable;
     RefObj* p = (RefObj* volatile&)self->m_spInterpolator.m_pObject;
     if (p)
     {
         if (InterlockedDecrement((volatile long*)&p->m_ref) == 0)
             p->f1();
     }
-    ((BaseB*)self)->FUN_00a6d290();
+    ((BaseB*)self)->NiTimeController_Class();
     if (uiFlags & 1)
         _delete(self, 0x3c);
     return self;
@@ -336,8 +338,8 @@ NiMaterialColorController* NiMaterialColorController::Clone(CloningProcess& kClo
     NiMaterialColorController* pkObject = (NiMaterialColorController*)BSFadeNode::operator new(0x3c);
     if (pkObject)
     {
-        ((void(__thiscall*)(NiLightColorController*))FUN_00a57c80)((NiLightColorController*)pkObject);
-        *(void**)pkObject = (void*)&DAT_01098a14;
+        ((void(__thiscall*)(NiLightColorController*))NiPoint3InterpController_Construct)((NiLightColorController*)pkObject);
+        *(void**)pkObject = (void*)&NiMaterialColorController_vtable;
         pkObject->m_uiObjectFlags = 0;
     }
     else
@@ -359,7 +361,7 @@ struct StreamRecord
 inline StreamRecord* NiStream::record() { return *(StreamRecord**)((char*)this + 0x24c); }
 inline unsigned int NiStream::version() { return *(unsigned int*)((char*)this + 0xd8); }
 inline unsigned short NiStream::savedFlags() { return *(unsigned short*)((char*)this + 0x286); }
-void __stdcall FUN_00a57c70(NiStream*);
+void __stdcall NiFloatInterpController_LoadBinary(NiStream*);
 
 // @fnv 0x00a4b7c0
 // pdb: NiMaterialColorController::LoadBinary | NiMaterialColorController.obj | retail, object-file run extension, low
@@ -367,7 +369,7 @@ void __stdcall FUN_00a57c70(NiStream*);
 void __fastcall LoadMaterialColor(NiMaterialColorController* self, void*, NiStream* stream)
 {
     unsigned int value;
-    FUN_00a57c70(stream);
+    NiFloatInterpController_LoadBinary(stream);
     if (stream->version() < 0x0a000102)
     {
         self->m_uiObjectFlags = (stream->savedFlags() >> 5) & 0xff;
@@ -384,24 +386,25 @@ void __fastcall LoadMaterialColor(NiMaterialColorController* self, void*, NiStre
         stream->ResetStreamState();
 }
 
-extern float DAT_010ba600;
-extern int DAT_010ba608;
-struct FUN_00bc2980 : NiNode
+extern float kFloat_283840;
+extern int Destroy_vtable;
+struct BSClearZNode : NiNode
 {
     unsigned char m_ac;
     unsigned char m_ad;
     float m_b0;
     float m_b4;
-    FUN_00bc2980();
+    BSClearZNode();
 };
-// Constructs a NiNode-derived object, sets m_b4 to 100.0f, m_b0 to DAT_010ba600, m_ad and m_ac to 0, and sets the vtable pointer to DAT_010ba608.
+// Constructs a NiNode-derived object, sets m_b4 to 100.0f, m_b0 to kFloat_283840, m_ad and m_ac to 0, and sets the vtable pointer to Destroy_vtable.
 // @fnv 0x00bc2980
+// src: XBOX_DEBUG_PDB 0x00bc2980
 // pdb: BSClearZNode::BSClearZNode | BSClearZNode.obj | debug, call graph, medium
-FUN_00bc2980::FUN_00bc2980() : NiNode(0)
+BSClearZNode::BSClearZNode() : NiNode(0)
 {
     m_b4 = 100.0f;
-    *(void**)this = (void*)&DAT_010ba608;
-    m_b0 = DAT_010ba600;
+    *(void**)this = (void*)&Destroy_vtable;
+    m_b0 = kFloat_283840;
     m_ad = 0;
     m_ac = 0;
 }
@@ -409,7 +412,7 @@ FUN_00bc2980::FUN_00bc2980() : NiNode(0)
 void __cdecl NiNode_GetViewerStrings();
 
 // @fnv 0x00bc29c0
-// src: XBOX_PDB 0x00bc29c0
+// src: XBOX_DEBUG_PDB 0x00bc29c0
 // pdb: BSClearZNode::GetViewerStrings | BSClearZNode.obj | debug, upstream name already matches, high
 // pdb params: pkStrings
 void __cdecl BSClearZNode_GetViewerStrings()
@@ -417,21 +420,21 @@ void __cdecl BSClearZNode_GetViewerStrings()
     NiNode_GetViewerStrings();
 }
 
-extern void __fastcall UpdateFields_00c5faa0(NiMaterialColorController*);
-extern "C" void __cdecl __Dummy_00b6fef0(NiMaterialColorController*, int);
+extern void __fastcall DestroyDerivedSceneNode(NiMaterialColorController*);
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(NiMaterialColorController*, int);
 
 // Resets the node fields, runs base destruction, and optionally frees the object.
 // @fnv 0x00bc29e0
 NiMaterialColorController* __thiscall NiMaterialColorController::Destroy(int aiFlags)
 {
     ((float*)this)[0x2d] = 100.0f;
-    ((float*)this)[0x2c] = DAT_010ba600;
-    ((void**)this)[0] = &DAT_010ba608;
+    ((float*)this)[0x2c] = kFloat_283840;
+    ((void**)this)[0] = &Destroy_vtable;
     ((unsigned char*)this)[0xad] = 0;
     ((unsigned char*)this)[0xac] = 0;
-    UpdateFields_00c5faa0(this);
+    DestroyDerivedSceneNode(this);
     if (aiFlags & 1)
-        __Dummy_00b6fef0(this, 0xb8);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0xb8);
     return this;
 }
 

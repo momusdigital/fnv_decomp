@@ -77,6 +77,7 @@ float sqrt_004019b0(float);
 
 // Copies min, max, vertices and triangles from this NavMeshBounds into dest.
 // @fnv 0x0069cc80
+// src: XBOX_RETAIL_PDB 0x0069cc80
 // pdb: NavMeshBounds::CopyTo | NavMeshBounds.obj | retail, upstream name already matches, high
 // pdb params: apDestBounds
 void NavMeshBounds::CopyTo(NavMeshBounds* apDestBounds)
@@ -88,7 +89,7 @@ void NavMeshBounds::CopyTo(NavMeshBounds* apDestBounds)
 }
 // Picks start/end by direction, computes the span and the angle relative to the first endpoint, and tests the relative angle against the span.
 // @fnv 0x006a0660
-// src: XBOX_PDB 0x006a0660
+// src: XBOX_RETAIL_PDB 0x006a0660
 // pdb: AngleSinCosArc::WithinRange | NavMeshPOVSearch.obj | retail, upstream name already matches, high
 // pdb params: aAngle
 // pdb locals: ccwStart, ccwEnd, Delta, relativeAngle
@@ -178,46 +179,49 @@ int NavMeshPOVSearch::FindSphereTangents(const Sphere& aSphereA, const Sphere& a
     return sumSquared;
 }
 
-struct FUN_00404920
+struct Setting_View
 {
-    virtual ~FUN_00404920();
+    virtual ~Setting_View();
     int a4;
     int a8;
-    FUN_00404920(int x, int y);
+    Setting_View(int x, int y);
 };
 // Stores x into a8 and y into a4.
 // @fnv 0x00404920
+// src: GUESS 0x00404920 (confidence: low)
 // pdb: NiPointer<NiInterpolator>::~NiPointer<NiInterpolator> | EffectItem.obj | debug, object-file run extension, low
-FUN_00404920::FUN_00404920(int aiA8, int aiA4)
+Setting_View::Setting_View(int aiA8, int aiA4)
 {
     a8 = aiA8;
     a4 = aiA4;
 }
 
-struct _FUN_0052aa80_shell
+struct IsNotEqualTo_Class
 {
     int m_pObject;
     bool operator!=(int pObject) const;
 };
 
 // @fnv 0x0052aa80
-bool _FUN_0052aa80_shell::operator!=(int pObject) const
+// src: GUESS 0x0052aa80 (confidence: high)
+bool IsNotEqualTo_Class::operator!=(int pObject) const
 {
     return m_pObject != pObject;
 }
 
-extern int DAT_010326fc;
+extern int NiFormArray_vtable;
 struct NTL
 {
     void NiTLargePrimitiveArray(unsigned int, unsigned int);
 };
-// Calls NiTLargePrimitiveArray(0, 1) on self, sets self's vtable pointer to DAT_010326fc, and returns self.
+// Calls NiTLargePrimitiveArray(0, 1) on self, sets self's vtable pointer to NiFormArray_vtable, and returns self.
 // @fnv 0x006197c0
+// src: XBOX_DEBUG_PDB 0x006197c0
 // pdb: TopicInfoArray::TopicInfoArray | TESTopic.obj | debug, object-file gap fill, medium
 void* __fastcall InitLargePrimitiveArray(void* self)
 {
     ((NTL*)self)->NiTLargePrimitiveArray(0, 1);
-    *(int**)self = &DAT_010326fc;
+    *(int**)self = &NiFormArray_vtable;
     return self;
 }
 
@@ -228,7 +232,7 @@ struct FakePoint3
     FakePoint3(float, float, float);
 };
 
-struct FUN_0069e0c0_shell
+struct AngleSinCos
 {
     float fCos;
     float fSin;
@@ -237,15 +241,16 @@ struct FUN_0069e0c0_shell
 
 // Builds a point from the shell's stored cosine and sine scaled by afRadius, with z set to 0.0f.
 // @fnv 0x0069e0c0
+// src: XBOX_DEBUG_PDB 0x0069e0c0
 // pdb: AngleSinCos::ComputePoint3 | NavMeshPOVSearch.obj | debug, call graph, high
 // pdb params: afRadius
-FakePoint3 FUN_0069e0c0_shell::MakePointOnCircle(float afRadius)
+FakePoint3 AngleSinCos::MakePointOnCircle(float afRadius)
 {
     return FakePoint3(afRadius * fCos, afRadius * fSin, 0.0f);
 }
 }
 
-struct _Dummy_0069e390
+struct PathingRequest_Dummy
 {
     char _pad[0x94];
     BSStringT<char> m_str;
@@ -253,8 +258,9 @@ struct _Dummy_0069e390
 };
 
 // @fnv 0x0069e390
+// src: XBOX_DEBUG_PDB 0x0069e390
 // pdb: PathingRequest::GetAvoidNodeArray | NavMeshPOVSearch.obj | debug, call graph, high
-const char* _Dummy_0069e390::GetString() const
+const char* PathingRequest_Dummy::GetString() const
 {
     return m_str;
 }
@@ -265,7 +271,7 @@ float __fastcall GetFloatAtOffset68(const char* pThis)
     return *(const float*)(pThis + 0x68);
 }
 
-void __fastcall _ref_006815c0(void*);
+void __fastcall GetItem_ref_006815c0(void*);
 
 // @fnv 0x006a0480
 // src: XBOX_DEBUG_PDB 0x006a0480
@@ -273,7 +279,7 @@ void __fastcall _ref_006815c0(void*);
 void* __fastcall FastNavMeshEdgeLocation_ctor(void* aLocation)
 {
     ((NiBound*)aLocation)->NiBound::NiBound();
-    _ref_006815c0((char*)aLocation + 0xC);
+    GetItem_ref_006815c0((char*)aLocation + 0xC);
     return aLocation;
 }
 
@@ -282,19 +288,19 @@ struct AngleSinCosHelper
     int d[2];
     AngleSinCosHelper& operator=(const AngleSinCosHelper&);
 };
-struct FUN_006a05e0_cls
+struct AngleSinCosArc
 {
     AngleSinCosHelper a;
     AngleSinCosHelper b;
     int dir;
-    FUN_006a05e0_cls* AngleSinCosArc_ctor(const AngleSinCosHelper* aStart, const AngleSinCosHelper* aEnd, int aeDir);
+    AngleSinCosArc* AngleSinCosArc_ctor(const AngleSinCosHelper* aStart, const AngleSinCosHelper* aEnd, int aeDir);
 };
 // Copies the start and end angle values and the direction into the object and returns this.
 // @fnv 0x006a05e0
 // src: XBOX_DEBUG_PDB 0x006a05e0
 // pdb: AngleSinCosArc::AngleSinCosArc | NavMeshPOVSearch.obj | debug, call graph, high
 // pdb params: aStart, aEnd, aeDir
-FUN_006a05e0_cls* FUN_006a05e0_cls::AngleSinCosArc_ctor(const AngleSinCosHelper* aStart, const AngleSinCosHelper* aEnd, int aeDir)
+AngleSinCosArc* AngleSinCosArc::AngleSinCosArc_ctor(const AngleSinCosHelper* aStart, const AngleSinCosHelper* aEnd, int aeDir)
 {
     a = *aStart;
     b = *aEnd;
@@ -330,18 +336,18 @@ AngleSinCosArc_Helper& AngleSinCosArc_Helper::AngleSinCosArc_ctor(const AngleSin
     return *this;
 }
 
-struct FUN_006a0840_shell : public SineCosine
+struct AngleSinCos_View : public SineCosine
 {
     float AngleSinCos_GetAngle();
 };
 
 float __cdecl atan2_004b5570(float, float);
 
-// Returns the result of FUN_004b5570 called with the object's second float and first float.
+// Returns the result of atan2 called with the object's second float and first float.
 // @fnv 0x006a0840
-// src: COMMUNITY 0x006a0840
+// src: XBOX_DEBUG_PDB 0x006a0840
 // pdb: AngleSinCos::GetAngle | NavMeshPOVSearch.obj | debug, upstream name already matches, high
-float FUN_006a0840_shell::AngleSinCos_GetAngle()
+float AngleSinCos_View::AngleSinCos_GetAngle()
 {
     return atan2_004b5570(((float*)this)[1], ((float*)this)[0]);
 }
@@ -349,54 +355,54 @@ float FUN_006a0840_shell::AngleSinCos_GetAngle()
 void __stdcall compiler_vector_constructor_iterator(void*, unsigned int, int, void*(__fastcall*)(void*));
 void* __fastcall TESWorldSpace_OFFSET_DATA_OFFSET_DATA(void*);
 
-struct Dummy_006a0870
+struct Construct_Dummy
 {
     void* __thiscall Construct();
 };
 
 // @fnv 0x006a0870
-void* __thiscall Dummy_006a0870::Construct()
+void* __thiscall Construct_Dummy::Construct()
 {
     compiler_vector_constructor_iterator((char*)this + 4, 0x14, 2, TESWorldSpace_OFFSET_DATA_OFFSET_DATA);
     return this;
 }
 
-struct Hh6a0e50
+struct CopyNavMeshEdgeDataAndLocation_Hh
 {
     void NavMeshEdgeData(const void*);
 };
-struct E6a0e50
+struct CopyNavMeshEdgeDataAndLocation_E
 {
     char base[12];
     NiPoint3 loc;
-    E6a0e50* CopyNavMeshEdgeDataAndLocation(const E6a0e50* o);
+    CopyNavMeshEdgeDataAndLocation_E* CopyNavMeshEdgeDataAndLocation(const CopyNavMeshEdgeDataAndLocation_E* o);
 };
 // @fnv 0x006a0e50
 // src: GUESS 0x006a0e50 (confidence: medium)
 // pdb: BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024>::Clear | NavMeshPOVSearch.obj | retail, object-file run extension, low
 // pdb note: debug build links it to FastNavMeshEdgeLocation::FastNavMeshEdgeLocation
 // pdb params: abFreeMemory
-E6a0e50* E6a0e50::CopyNavMeshEdgeDataAndLocation(const E6a0e50* apOther)
+CopyNavMeshEdgeDataAndLocation_E* CopyNavMeshEdgeDataAndLocation_E::CopyNavMeshEdgeDataAndLocation(const CopyNavMeshEdgeDataAndLocation_E* apOther)
 {
-    ((Hh6a0e50*)this)->NavMeshEdgeData(apOther);
+    ((CopyNavMeshEdgeDataAndLocation_Hh*)this)->NavMeshEdgeData(apOther);
     loc = apOther->loc;
     return this;
 }
 
-struct ASC6a0e90
+struct Multiply_ASC
 {
     float s, c;
-    void _ref_006815c0();
-    ASC6a0e90& operator=(const ASC6a0e90&);
-    ASC6a0e90* Multiply(ASC6a0e90* out, const ASC6a0e90* a);
+    void GetItem_ref_006815c0();
+    Multiply_ASC& operator=(const Multiply_ASC&);
+    Multiply_ASC* Multiply(Multiply_ASC* out, const Multiply_ASC* a);
 };
 // @fnv 0x006a0e90
 // pdb: NavMeshPOV::NavMeshPOV | NavMeshPOVSearch.obj | retail, object-file run extension, low
 // pdb note: debug build links it to AngleSinCos::operator+
-ASC6a0e90* ASC6a0e90::Multiply(ASC6a0e90* out, const ASC6a0e90* apOther)
+Multiply_ASC* Multiply_ASC::Multiply(Multiply_ASC* out, const Multiply_ASC* apOther)
 {
-    ASC6a0e90 ret;
-    ret._ref_006815c0();
+    Multiply_ASC ret;
+    ret.GetItem_ref_006815c0();
     ret.s = s * apOther->s - c * apOther->c;
     ret.c = c * apOther->s + s * apOther->c;
     *out = ret;
@@ -409,7 +415,7 @@ struct S3e60
     bool BSSimpleArray_PathingAvoidNode_1024_GetAt(unsigned int f);
 };
 // @fnv 0x006a1400
-// src: XBOX_PDB 0x006a1400
+// src: XBOX_DEBUG_PDB 0x006a1400
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::GetAt | NavMeshPOVSearch.obj | debug, call graph, medium
 // pdb params: aiIndex
 bool S3e60::BSSimpleArray_PathingAvoidNode_1024_GetAt(unsigned int auiFlag)
@@ -436,68 +442,69 @@ void S2f760::CopyAndSleep(const void* apData)
     Sleep(t);
 }
 
-struct FUN_0069e1d0_shell
+struct DestroyIfFlagged_Class
 {
-    void FUN_0069e200();
+    void NavMeshPOVSearch_Destruct();
     void* DestroyIfFlagged(unsigned int flags);
 };
 
-// Calls FUN_0069e200, then deletes this when flags has bit 0 set, and returns this.
+// Calls NavMeshPOVSearch_Destruct, then deletes this when flags has bit 0 set, and returns this.
 // @fnv 0x0069e1d0
 // pdb: NavMeshPOVSearch::`scalar deleting destructor' | NavMeshPOVSearch.obj | retail, vtable slot, high
-void* FUN_0069e1d0_shell::DestroyIfFlagged(unsigned int flags)
+void* DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_0069e200();
+    NavMeshPOVSearch_Destruct();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
-struct FUN_0069ef40_shell
+struct GetMaskedValue_Class
 {
     unsigned short m_iWordAt00;
     int GetMaskedValue();
 };
 
 // @fnv 0x0069ef40
-int FUN_0069ef40_shell::GetMaskedValue()
+int GetMaskedValue_Class::GetMaskedValue()
 {
     return m_iWordAt00 & 0x3fff;
 }
 
-struct FUN_0069ef60_shell
+struct GetTopBits_Class
 {
     unsigned short m_00;
     int GetTopBits();
 };
 
 // @fnv 0x0069ef60
-int FUN_0069ef60_shell::GetTopBits()
+int GetTopBits_Class::GetTopBits()
 {
     return (m_00 & 0xc000) >> 0xe;
 }
 
-struct POV_006a08a0
+struct NavMeshPOVSearch_POV
 {
     int eType;
 };
-struct Node_006a08a0
+struct NavMeshSearchNode_Node
 {
-    POV_006a08a0* m_pAvoidNode;
+    NavMeshPOVSearch_POV* m_pAvoidNode;
 };
 struct SeqObj
 {
-    const Node_006a08a0& GetName() const;
+    const NavMeshSearchNode_Node& GetName() const;
 };
-struct This_006a08a0
+struct IsGoalNode_Class
 {
     bool IsTypeFour(const SeqObj* apNode);
 };
 // Returns true when the node's name entry has eType equal to 4.
 // @fnv 0x006a08a0
+// src: XBOX_DEBUG_PDB 0x006a08a0
 // pdb: NavMeshPOVSearch::IsGoalNode | NavMeshPOVSearch.obj | debug, vtable slot, medium
 // pdb params: apNode
-bool This_006a08a0::IsTypeFour(const SeqObj* apNode)
+bool IsGoalNode_Class::IsTypeFour(const SeqObj* apNode)
 {
     return apNode->GetName().m_pAvoidNode->eType == 4;
 }
@@ -508,55 +515,57 @@ struct S12
     int b;
     int c;
 };
-struct FUN_006a0c10
+struct FastNavMeshEdgeLocation
 {
     NavMeshEdgeData m1;
     S12 m2;
-    FUN_006a0c10(NavMeshEdgeData const&, S12 const&);
+    FastNavMeshEdgeLocation(NavMeshEdgeData const&, S12 const&);
 };
 // @fnv 0x006a0c10
+// src: XBOX_DEBUG_PDB 0x006a0c10
 // pdb: FastNavMeshEdgeLocation::FastNavMeshEdgeLocation | NavMeshPOVSearch.obj | debug, call graph, medium
 // pdb params: aHandle, aLocation
-FUN_006a0c10::FUN_006a0c10(NavMeshEdgeData const& aSource, S12 const& aOther) : m1(aSource), m2(aOther)
+FastNavMeshEdgeLocation::FastNavMeshEdgeLocation(NavMeshEdgeData const& aSource, S12 const& aOther) : m1(aSource), m2(aOther)
 {}
 
 struct AX
 {
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 };
-extern int DAT_0106b3b0;
-struct C006a14b0
+extern int BSSimpleArray_PAUNavMeshPOV_vtable;
+struct BSSimpleArray_NavMeshPOV_1024
 {
-    C006a14b0* SetVtableAndProcessState_006a14b0();
+    BSSimpleArray_NavMeshPOV_1024* BSSimpleArray_NavMeshPOV_1024_Construct();
 };
-// Sets the vtable pointer to DAT_0106b3b0, calls FUN_006b3eb0 with 0, 0, and returns this.
+// Sets the vtable pointer to BSSimpleArray_PAUNavMeshPOV_vtable, calls BSSimpleArray_float_1024_InitialSetup with 0, 0, and returns this.
 // @fnv 0x006a14b0
-// src: GUESS 0x006a14b0 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x006a14b0
 // pdb: BSSimpleArray<NavMeshPOV *,1024>::BSSimpleArray<NavMeshPOV *,1024> | NavMeshPOVSearch.obj | debug, call graph, medium
-C006a14b0* C006a14b0::SetVtableAndProcessState_006a14b0()
+BSSimpleArray_NavMeshPOV_1024* BSSimpleArray_NavMeshPOV_1024::BSSimpleArray_NavMeshPOV_1024_Construct()
 {
-    *(void**)this = (void*)&DAT_0106b3b0;
+    *(void**)this = (void*)&BSSimpleArray_PAUNavMeshPOV_vtable;
     ((AX*)this)->BSSimpleArray_float_1024_InitialSetup(0, 0);
     return this;
 }
 
-struct GlobalObject_00869f00
+struct ConstructNavMeshArray_GlobalObject
 {
     void Clear(bool);
 };
-struct FUN_006a2580
+struct BSSimpleArray_AStarNode_NavMeshPOVSearchNode_NavMeshPOVSearchLink_1024
 {
-    virtual ~FUN_006a2580();
+    virtual ~BSSimpleArray_AStarNode_NavMeshPOVSearchNode_NavMeshPOVSearchLink_1024();
 };
-struct FUN_006a25d0 : FUN_006a2580
+struct BSSimpleArray_AStarNode_NavMeshPOVSearchNode_NavMeshPOVSearchLink_1024_View : BSSimpleArray_AStarNode_NavMeshPOVSearchNode_NavMeshPOVSearchLink_1024
 {
-    virtual ~FUN_006a25d0();
+    virtual ~BSSimpleArray_AStarNode_NavMeshPOVSearchNode_NavMeshPOVSearchLink_1024_View();
 };
 // Destructor that calls Clear(true) on the object at this address.
 // @fnv 0x006a25d0
-FUN_006a25d0::~FUN_006a25d0()
+// src: GUESS 0x006a25d0 (confidence: medium)
+BSSimpleArray_AStarNode_NavMeshPOVSearchNode_NavMeshPOVSearchLink_1024_View::~BSSimpleArray_AStarNode_NavMeshPOVSearchNode_NavMeshPOVSearchLink_1024_View()
 {
-    ((GlobalObject_00869f00*)this)->Clear(true);
+    ((ConstructNavMeshArray_GlobalObject*)this)->Clear(true);
 }
 
 class SpawnedBase_b7454
@@ -2700,7 +2709,7 @@ class SubObj32_b7454
     ~SubObj32_b7454();
 };
 
-class FUN_0069e110 : public SpawnedBase_b7454
+class NavMeshPOVSearch_View : public SpawnedBase_b7454
 {
   public:
     SubObj16_b7454 m_2058;
@@ -2710,15 +2719,16 @@ class FUN_0069e110 : public SpawnedBase_b7454
     SubObj16b_b7454 m_20d8;
     SubObj16c_b7454 m_20e8;
 
-    FUN_0069e110();
-    virtual ~FUN_0069e110();
+    NavMeshPOVSearch_View();
+    virtual ~NavMeshPOVSearch_View();
     virtual void unk00();
 };
 
 // Default constructor for the class; initializes its member subobjects and base class.
 // @fnv 0x0069e110
+// src: XBOX_RETAIL_PDB 0x0069e110
 // pdb: NavMeshPOVSearch::NavMeshPOVSearch | NavMeshPOVSearch.obj | retail, object-file run extension, high
-FUN_0069e110::FUN_0069e110()
+NavMeshPOVSearch_View::NavMeshPOVSearch_View()
 {}
 
 struct Blk40
@@ -2741,9 +2751,9 @@ struct Blk40
     int unk3C;
 };
 
-struct Base_69e200
+struct NavMeshPOVSearch_Base
 {
-    virtual ~Base_69e200();
+    virtual ~NavMeshPOVSearch_Base();
 };
 
 struct Mem_A
@@ -2816,7 +2826,7 @@ struct Mem_F
     ~Mem_F();
 };
 
-class FUN_0069e200_cls : public Base_69e200
+class NavMeshPOVSearch_Class : public NavMeshPOVSearch_Base
 {
   public:
     Blk40 blk0004;
@@ -2960,13 +2970,14 @@ class FUN_0069e200_cls : public Base_69e200
     Mem_E m_20d8;
     Mem_F m_20e8;
 
-    virtual ~FUN_0069e200_cls();
+    virtual ~NavMeshPOVSearch_Class();
 };
 
 // Destructor for the class; the body is empty and member destructors run automatically.
 // @fnv 0x0069e200
+// src: XBOX_RETAIL_PDB 0x0069e200
 // pdb: NavMeshPOVSearch::~NavMeshPOVSearch | NavMeshPOVSearch.obj | retail, call graph (shared callers), high
-FUN_0069e200_cls::~FUN_0069e200_cls()
+NavMeshPOVSearch_Class::~NavMeshPOVSearch_Class()
 {}
 
 
@@ -3402,7 +3413,7 @@ extern B6A1330NodePtr g_spB6A1330Root;
 B6A1330Node* __cdecl MakeLine(const char* aStart, int aStartColor, int aEnd, int aEndColor, bool abWithNoLightingProp);
 
 // @fnv 0x006a1330
-// src: COMMUNITY 0x006a1330
+// src: XBOX_RETAIL_PDB 0x006a1330
 // pdb: NavMeshPOVSearch::DrawLine | NavMeshPOVSearch.obj | retail, upstream name already matches, high
 // pdb params: aStart, aGoal, aColor
 // pdb locals: UpdateData, splines
@@ -3416,7 +3427,7 @@ void __cdecl NavMeshPOVSearch_DrawLine(const char* aStart, int aGoal, int aColor
 }
 
 void* FormHeap_Allocate(unsigned int uiSize);
-void FormHeapFreeAndLog_00401030(void* pvMem);
+void TESFile_FreeDecompressedBuffer(void* pvMem);
 
 class Helper69E
 {
@@ -3429,16 +3440,16 @@ class Helper69E
     }
     static void operator delete(void* pvMem)
     {
-        FormHeapFreeAndLog_00401030(pvMem);
+        TESFile_FreeDecompressedBuffer(pvMem);
     }
 
     int unk00, unk04, unk08, unk0C;
 };
 
-class FUN_0069e2c0
+class ConstructNavMeshPOV_Class
 {
   public:
-    FUN_0069e2c0();
+    ConstructNavMeshPOV_Class();
 
     int m_iIndex;
     NiPoint3 m_kPathOffset;
@@ -3451,8 +3462,9 @@ class FUN_0069e2c0
 
 // Initializes the index to -1, the point to ZERO, the value to 0.0f and the scale to 1.0f, then allocates a Helper69E for m_pkHelper.
 // @fnv 0x0069e2c0
+// src: GUESS 0x0069e2c0 (confidence: medium)
 // pdb: NavMeshPOV::NavMeshPOV | NavMeshPOVSearch.obj | debug, object-file run extension, low
-FUN_0069e2c0::FUN_0069e2c0() : m_iIndex(-1), m_kPathOffset(NiPoint3::ZERO), m_fValue(0.0f), m_fScale(1.0f)
+ConstructNavMeshPOV_Class::ConstructNavMeshPOV_Class() : m_iIndex(-1), m_kPathOffset(NiPoint3::ZERO), m_fValue(0.0f), m_fScale(1.0f)
 {
     m_pkHelper = new Helper69E;
 }
@@ -3488,8 +3500,8 @@ struct Mesh
     unsigned int CollectTrianglePOVs(unsigned short, Words*);
     unsigned int AppendTriangleVerticesInList(unsigned short, Words*);
     bool LookupPOVValueWithInitialization(unsigned short, EdgePair*);
-    const NiPoint3& GetVertex_0068f0a0(unsigned short);
-    Tri* FUN_005582f0(unsigned short);
+    const NiPoint3& Vertex_0068f0a0(unsigned short);
+    Tri* NavMesh_GetTriangle(unsigned short);
     void NavMesh_GetEdgeVertices_0(VertPair*, unsigned short, int);
 };
 struct Handle
@@ -3504,7 +3516,7 @@ struct Handles
     int a, b, c, d;
     unsigned int Count();
     Handle* At(unsigned int);
-    bool ProcessAndTransformResult_006a1460(const Handle&);
+    bool ProcessAndTransformResult(const Handle&);
     void Add(const Handle&);
 };
 struct GroupHandles
@@ -5659,14 +5671,14 @@ bool Owner::BuildGroups(Input* input, Groups* output)
         for (unsigned int inner = 0; inner < count; inner++)
         {
             Handle handle(input->At(outer)->mesh, indices3.At(inner));
-            if (!first3.At(outer)->ProcessAndTransformResult_006a1460(handle))
+            if (!first3.At(outer)->ProcessAndTransformResult(handle))
                 first3.At(outer)->Add(handle);
         }
         count = input->At(outer)->mesh->AppendTriangleVerticesInList(input->At(outer)->index, &indices3);
         for (unsigned int innerB = 0; innerB < count; innerB++)
         {
             Handle handleB(input->At(outer)->mesh, indices3.At(innerB));
-            if (!first3.At(outer)->ProcessAndTransformResult_006a1460(handleB) && !second7.At(outer)->ProcessAndTransformResult_006a1460(handleB))
+            if (!first3.At(outer)->ProcessAndTransformResult(handleB) && !second7.At(outer)->ProcessAndTransformResult(handleB))
                 second7.At(outer)->Add(handleB);
         }
     }
@@ -5680,11 +5692,11 @@ bool Owner::BuildGroups(Input* input, Groups* output)
                 continue;
             Record* recordA = new Record;
             recordA->type = 0;
-            recordA->position = current2->mesh->GetVertex_0068f0a0(current2->index);
+            recordA->position = current2->mesh->Vertex_0068f0a0(current2->index);
             recordA->radius = request->GetFloatAtOffset68();
             recordA->index = current2->index;
-            Tri* triA5 = current2->mesh->FUN_005582f0(edges7.first.GetMaskedValue());
-            Tri* triB9 = current2->mesh->FUN_005582f0(edges7.second.GetMaskedValue());
+            Tri* triA5 = current2->mesh->NavMesh_GetTriangle(edges7.first.GetMaskedValue());
+            Tri* triB9 = current2->mesh->NavMesh_GetTriangle(edges7.second.GetMaskedValue());
             if (triA5->IsEdgeFlagSet(edges7.first.GetTopBits()) || triB9->IsEdgeFlagSet(edges7.second.GetTopBits()))
                 recordA->type = 1;
             VertPair pointsA2;
@@ -5705,13 +5717,13 @@ bool Owner::BuildGroups(Input* input, Groups* output)
             Handle* currentB = second7.At(groupB)->At(indexB);
             Record* recordB5 = new Record;
             recordB5->type = 2;
-            recordB5->position = currentB->mesh->GetVertex_0068f0a0(currentB->index);
+            recordB5->position = currentB->mesh->Vertex_0068f0a0(currentB->index);
             recordB5->radius = request->GetFloatAtOffset68();
             recordB5->index = currentB->index;
             output->At(groupB)->Add(recordB5);
             Record* partner2 = new Record;
             partner2->type = 2;
-            partner2->position = currentB->mesh->GetVertex_0068f0a0(currentB->index);
+            partner2->position = currentB->mesh->Vertex_0068f0a0(currentB->index);
             partner2->radius = 10.0f;
             partner2->index = currentB->index;
             partner2->cost = 2.0f;
@@ -5733,7 +5745,7 @@ bool Owner::BuildGroups(Input* input, Groups* output)
                     for (unsigned int next = index + 1; next < output->At(other)->Count(); next++)
                     {
                         if ((output->At(group)->At(index)->position - output->At(other)->At(next)->position)
-                                .FUN_004a7290() < threshold9)
+                                .BSMultiBound_QShape() < threshold9)
                         {
                             if (removalsTmp.FindMatchingEntry(Pair(group, index), 0, CallMethodOnObject) == -1)
                                 removalsTmp.Add(Pair(group, index));
@@ -5745,7 +5757,7 @@ bool Owner::BuildGroups(Input* input, Groups* output)
                     for (unsigned int nextOther = 0; nextOther < output->At(other)->Count(); nextOther++)
                     {
                         if ((output->At(group)->At(index)->position - output->At(other)->At(nextOther)->position)
-                                .FUN_004a7290() < threshold9)
+                                .BSMultiBound_QShape() < threshold9)
                         {
                             if (removalsTmp.FindMatchingEntry(Pair(group, index), 0, CallMethodOnObject) == -1)
                                 removalsTmp.Add(Pair(group, index));
@@ -5767,10 +5779,10 @@ struct P072Point
 {
     float x, y, z;
     P072Point SubtractIntoVector(const P072Point&) const;
-    P072Point FUN_00439e90(const P072Point&) const;
-    P072Point FUN_004b3800(const P072Point&) const;
+    P072Point ProjectileLaunched_00439e90(const P072Point&) const;
+    P072Point NiPoint3_Cross(const P072Point&) const;
     float GetSquaredXYLength() const;
-    float FUN_00457990() const;
+    float Length_00457990() const;
 };
 struct P072Angle
 {
@@ -5790,7 +5802,7 @@ struct P072Arc
     P072Arc(const P072Angle&, const P072Angle&, int);
     P072Arc(const P072Arc&);
     bool AngleSinCosArc_WithinRange(const P072Angle&);
-    float FUN_006a07a0(float);
+    float GetLength(float);
 };
 struct P072Sphere
 {
@@ -5832,7 +5844,7 @@ struct P072Handle
     int edge;
     P072Point pos;
     void FastNavMeshEdgeLocation_ctor();
-    P072Handle& CopyFields_006cf900(const P072Handle&);
+    P072Handle& CopyFields(const P072Handle&);
 };
 struct P072Details
 {
@@ -5846,38 +5858,38 @@ struct P072Node
     int unk00, unk04, unk08, unk0c, unk10;
     P072Angle start, end;
     P072Handle first, second;
-    P072Input* FUN_00413f40();
-    P072Details* FUN_007d6bb0();
+    P072Input* GetName_Class();
+    P072Details* GetTargetList();
     P072Node* GetField54();
-    float AStarSearch_EvaluateValue_006a7f50();
+    float GetX_006a7f50();
     void TESRegionPoint_SetX(float);
 };
 struct P072List
 {
-    void FUN_007cb2e0(P072Node*&);
+    void AddUninitialized(P072Node*&);
 };
 struct P072Inner
 {
-    unsigned int FUN_0044ddc0();
-    P072Data*& FUN_00877a30(unsigned int);
+    unsigned int GetFlags_0044ddc0_2();
+    P072Data*& NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int);
 };
 struct P072Outer
 {
     unsigned int unk00, unk04, unk08, unk0c;
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     P072Inner* GetElementAddress16(unsigned int);
 };
 class NavMesh;
 struct P072Location
 {
-    bool FUN_006dd640(NavMeshPtr&, unsigned short&);
-    P072Point FUN_005c3420();
+    bool GetNavMeshAndTriangle(NavMeshPtr&, unsigned short&);
+    P072Point GetLocation_005c3420();
 };
-extern P072Point DAT_011f426c;
-extern bool DAT_011d6dcc;
-extern char DAT_011a9c20, DAT_011a9bf0, DAT_011a9c00;
-int FUN_006bb570(const P072Sphere&, const P072Sphere&, int, P072Tangents&);
-float FUN_00408840(float);
+extern P072Point ZERO_011f426c;
+extern bool g_bPOVPathDebugEnabled;
+extern char g_kPOVDebugLineColor_2, g_kPOVDebugLineColor_0, g_kPOVDebugLineColor_1;
+int FindSphereTangents_006bb570(const P072Sphere&, const P072Sphere&, int, P072Tangents&);
+float FloatAbs_00408840(float);
 void NavMeshPOVSearch_DrawArc(const P072Point&, float, const P072Angle&, const P072Angle&, int, const char*);
 void NavMeshPOVSearch_DrawLine(const P072Point&, const P072Point&, const char*);
 struct P072Search
@@ -7969,25 +7981,26 @@ struct P072Search
     void SetEdgeFromSphere(P072Node*, P072Data*, int, unsigned int);
 };
 // @fnv 0x0069f9d0
+// src: XBOX_RETAIL_PDB 0x0069f9d0
 // pdb: NavMeshPOVSearch::GetNodeConnections | NavMeshPOVSearch.obj | retail, vtable slot, high
 // pdb params: apNode, apRetNodes
 // pdb locals: parentPOVNode, parentPOVLink, imasterSize, imaster, isize, thisPOVArray, i, fzSqrDist, pPOV, thisPOVSphere, tangentResults, iValidSideCount, fxySqrDist, parentPOVSphere, vecToNode, e, arcToTangent, delta, parentEntryLocation, entryLoc, cross1, favoidNodeArcFactor, exitLocation, entryLocation ...
 bool P072Search::FindNeighborNodes(P072Node* apNode, P072List* apRetNodes)
 {
-    P072Input* info = apNode->FUN_00413f40();
-    P072Details* groupCount = apNode->FUN_007d6bb0();
-    unsigned int details = groups.FUN_0044ddc0();
+    P072Input* info = apNode->GetName_Class();
+    P072Details* groupCount = apNode->GetTargetList();
+    unsigned int details = groups.GetFlags_0044ddc0_2();
     for (unsigned int group = info->group; group < details; group++)
     {
         unsigned int objects;
         P072Inner* objectCount = groups.GetElementAddress16(group);
-        objects = objectCount->FUN_0044ddc0();
+        objects = objectCount->GetFlags_0044ddc0_2();
         for (unsigned int item = 0; item < objects; item++)
         {
-            P072Data* object = objectCount->FUN_00877a30(item);
+            P072Data* object = objectCount->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(item);
             if (object == info->object)
                 continue;
-            if (apNode->GetField54() && object == apNode->GetField54()->FUN_00413f40()->object)
+            if (apNode->GetField54() && object == apNode->GetField54()->GetName_Class()->object)
                 continue;
             P072Point tangents = object->pos.SubtractIntoVector(info->object->pos);
             int self;
@@ -8002,7 +8015,7 @@ bool P072Search::FindNeighborNodes(P072Node* apNode, P072List* apRetNodes)
             P072Sphere delta;
             delta.SetCenterAndRadius(object->pos, object->radius);
             P072Tangents distance;
-            self = FUN_006bb570(tangentCount, delta, info->direction, distance);
+            self = FindSphereTangents_006bb570(tangentCount, delta, info->direction, distance);
             if (self == 0)
                 continue;
             for (int tangent = 0; tangent < self; tangent++)
@@ -8026,10 +8039,10 @@ bool P072Search::FindNeighborNodes(P072Node* apNode, P072List* apRetNodes)
                     if (excluded.AngleSinCosArc_WithinRange(distance.tangents[tangent].start))
                         continue;
                 }
-                start = DAT_011f426c;
-                P072Point lineCost = DAT_011f426c;
+                start = ZERO_011f426c;
+                P072Point lineCost = ZERO_011f426c;
                 P072Point endPoint =
-                    delta.center.FUN_00439e90(distance.tangents[tangent].end.MakePointOnCircle(delta.radius))
+                    delta.center.ProjectileLaunched_00439e90(distance.tangents[tangent].end.MakePointOnCircle(delta.radius))
                         .SubtractIntoVector(tangentCount.center)
                         .SubtractIntoVector(distance.tangents[tangent].start.MakePointOnCircle(tangentCount.radius));
                 if (info->object->type != 3 && object->type == 0)
@@ -8040,8 +8053,8 @@ bool P072Search::FindNeighborNodes(P072Node* apNode, P072List* apRetNodes)
                     second2.z = 0.0f;
                     P072Point first = object->second;
                     first.z = 0.0f;
-                    start = second2.FUN_004b3800(endPoint);
-                    lineCost = first.FUN_004b3800(endPoint);
+                    start = second2.NiPoint3_Cross(endPoint);
+                    lineCost = first.NiPoint3_Cross(endPoint);
                     if (start.z > limit && lineCost.z > limit)
                         continue;
                 }
@@ -8064,70 +8077,70 @@ bool P072Search::FindNeighborNodes(P072Node* apNode, P072List* apRetNodes)
                 {
                     NavMeshPtr mesh;
                     unsigned short triangle;
-                    if (!location.FUN_006dd640(mesh, triangle))
+                    if (!location.GetNavMeshAndTriangle(mesh, triangle))
                         return false;
                     arc2.mesh = mesh.Modelloader_GetReferencedThis();
                     arc2.triangle = triangle;
                     arc2.edge = -1;
-                    arc2.pos = location.FUN_005c3420();
+                    arc2.pos = location.GetLocation_005c3420();
                 }
                 else
-                    arc2.CopyFields_006cf900(groupCount->handle);
+                    arc2.CopyFields(groupCount->handle);
                 endBlockTmp = 1.0f;
                 P072Handle cost;
                 cost.FastNavMeshEdgeLocation_ctor();
                 if (!apNode->GetField54())
-                    cost.CopyFields_006cf900(arc2);
+                    cost.CopyFields(arc2);
                 else
                 {
                     if (!NavMeshPOVSearch_CheckArcAgainstNavMesh2(arc2, tangentCount.center, node, cost))
                     {
-                        if (DAT_011d6dcc)
+                        if (g_bPOVPathDebugEnabled)
                             NavMeshPOVSearch_DrawArc(tangentCount.center, tangentCount.radius, node.start, node.end, node.direction,
-                                         &DAT_011a9c20);
+                                         &g_kPOVDebugLineColor_2);
                         continue;
                     }
-                    if (FUN_00408840(cost.pos.SubtractIntoVector(tangentCount.center).z) >= 180.0)
+                    if (FloatAbs_00408840(cost.pos.SubtractIntoVector(tangentCount.center).z) >= 180.0)
                         continue;
                     endBlockTmp = NavMeshPOVSearch_CheckArcAgainstPOVs(info->object, node, object);
                     if (endBlockTmp == 3.4028234663852886e38)
                     {
-                        if (DAT_011d6dcc)
+                        if (g_bPOVPathDebugEnabled)
                             NavMeshPOVSearch_DrawArc(tangentCount.center, tangentCount.radius, node.start, node.end, node.direction,
-                                         &DAT_011a9bf0);
+                                         &g_kPOVDebugLineColor_0);
                         continue;
                     }
                 }
                 P072Handle crossFirst;
                 crossFirst.FastNavMeshEdgeLocation_ctor();
                 P072Point initialPoint5 =
-                    delta.center.FUN_00439e90(distance.tangents[tangent].end.MakePointOnCircle(delta.radius));
+                    delta.center.ProjectileLaunched_00439e90(distance.tangents[tangent].end.MakePointOnCircle(delta.radius));
                 if (!FindPath(cost, initialPoint5, crossFirst))
                 {
-                    if (DAT_011d6dcc)
-                        NavMeshPOVSearch_DrawLine(cost.pos, crossFirst.pos, &DAT_011a9c20);
+                    if (g_bPOVPathDebugEnabled)
+                        NavMeshPOVSearch_DrawLine(cost.pos, crossFirst.pos, &g_kPOVDebugLineColor_2);
                     continue;
                 }
-                if (FUN_00408840(crossFirst.pos.SubtractIntoVector(delta.center).z) >= 180.0)
+                if (FloatAbs_00408840(crossFirst.pos.SubtractIntoVector(delta.center).z) >= 180.0)
                     continue;
                 float crossSecond = NavMeshPOVSearch_CheckSegmentAgainstPOVs(info->object, cost.pos, crossFirst.pos, object);
                 if (crossSecond == 3.4028234663852886e38)
                 {
-                    if (DAT_011d6dcc)
-                        NavMeshPOVSearch_DrawLine(cost.pos, crossFirst.pos, &DAT_011a9bf0);
+                    if (g_bPOVPathDebugEnabled)
+                        NavMeshPOVSearch_DrawLine(cost.pos, crossFirst.pos, &g_kPOVDebugLineColor_0);
                     continue;
                 }
-                if (DAT_011d6dcc)
+                if (g_bPOVPathDebugEnabled)
                 {
                     if (apNode->GetField54())
                         NavMeshPOVSearch_DrawArc(tangentCount.center, tangentCount.radius, node.start, node.end, node.direction,
-                                     &DAT_011a9c00);
-                    NavMeshPOVSearch_DrawLine(cost.pos, crossFirst.pos, &DAT_011a9c00);
+                                     &g_kPOVDebugLineColor_1);
+                    NavMeshPOVSearch_DrawLine(cost.pos, crossFirst.pos, &g_kPOVDebugLineColor_1);
                 }
-                float direction = apNode->AStarSearch_EvaluateValue_006a7f50();
+                float direction = apNode->GetX_006a7f50();
                 if (apNode->GetField54())
-                    direction += node.FUN_006a07a0(info->object->radius) * (object->cost + endBlockTmp + crossSecond);
-                direction += crossFirst.pos.SubtractIntoVector(cost.pos).FUN_00457990();
+                    direction += node.GetLength(info->object->radius) * (object->cost + endBlockTmp + crossSecond);
+                direction += crossFirst.pos.SubtractIntoVector(cost.pos).Length_00457990();
                 P072Node* arcCost;
                 switch (
                     AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_GetOrCreateAStarNode(GetKeyForNode(object, distance.tangents[tangent].direction), direction, &arcCost))
@@ -8135,12 +8148,12 @@ bool P072Search::FindNeighborNodes(P072Node* apNode, P072List* apRetNodes)
                 case 0:
                     SetEdgeFromSphere(arcCost, object, distance.tangents[tangent].direction, group);
                 case 1:
-                    arcCost->first.CopyFields_006cf900(cost);
-                    arcCost->second.CopyFields_006cf900(crossFirst);
+                    arcCost->first.CopyFields(cost);
+                    arcCost->second.CopyFields(crossFirst);
                     arcCost->start.CopyFloatPair(distance.tangents[tangent].start);
                     arcCost->end.CopyFloatPair(distance.tangents[tangent].end);
                     arcCost->TESRegionPoint_SetX(direction);
-                    apRetNodes->FUN_007cb2e0(arcCost);
+                    apRetNodes->AddUninitialized(arcCost);
                     break;
                 }
             }
@@ -8156,9 +8169,9 @@ struct Pos4
     NiPoint3 pos04;
 };
 
-struct Edge6a08d0;
+struct NavMeshPOVSearch_Edge;
 
-struct Ctx6a08d0 : SpawnedBase_b7454
+struct NavMeshPOVSearch_Ctx : SpawnedBase_b7454
 {
     int unk2058;
     int unk205C;
@@ -8170,10 +8183,10 @@ struct Ctx6a08d0 : SpawnedBase_b7454
     int unk2074;
     int unk2078;
     Pos4* unk207c;
-    void SetEdgeFromSphere(Edge6a08d0* a1, NavObj* a2, int a3, int a4);
+    void SetEdgeFromSphere(NavMeshPOVSearch_Edge* a1, NavObj* a2, int a3, int a4);
 };
 
-struct Edge6a08d0
+struct NavMeshPOVSearch_Edge
 {
     int unk00;
     float f04;
@@ -8183,9 +8196,10 @@ struct Edge6a08d0
 // This is a NavObj: type at 0, position at 4 and radius at 0x10; Sphere has its center at 0.
 // Stores the sphere pointer and two ints into the edge's name and sets f04 to 0.75 times the distance from the sphere center to unk207c's position.
 // @fnv 0x006a08d0
+// src: XBOX_DEBUG_PDB 0x006a08d0
 // pdb: NavMeshPOVSearch::SetNodeData | NavMeshPOVSearch.obj | debug, object-file gap fill, medium
 // pdb params: apNode, apPOV, aDirection, aiMasterIndex
-void Ctx6a08d0::SetEdgeFromSphere(Edge6a08d0* a1, NavObj* pSphere, int a3, int a4)
+void NavMeshPOVSearch_Ctx::SetEdgeFromSphere(NavMeshPOVSearch_Edge* a1, NavObj* pSphere, int a3, int a4)
 {
     a1->GetName().a = (int)pSphere;
     a1->GetName().b = a3;
@@ -8273,7 +8287,7 @@ bool Search::NavMeshPOVSearch_CheckArcAgainstNavMesh2(const Edge& aEntryLocation
     return true;
 }
 
-namespace fnv_006a0ef0 {
+namespace fnv_Test {
 struct Mesh;
 struct Handle
 {
@@ -8282,7 +8296,7 @@ struct Handle
     unsigned short flags;
     int edge;
     Handle* FastNavMeshEdgeHandle_FastNavMeshEdgeHandle(const Handle&);
-    Handle* FUN_0069a6c0(Mesh*, unsigned short, int);
+    Handle* FastNavMeshEdgeHandle_Construct(Mesh*, unsigned short, int);
     Handle& operator=(const Handle&);
 };
 struct Start
@@ -8323,7 +8337,7 @@ struct Mesh
 {
     Hit FindInterectingEdge2(unsigned short, int, const NiPoint3&, const NiPoint3&);
     bool MatchNavMesh(const Handle&, NeighborEdgeHandle&);
-    Triangle* FUN_005582f0(unsigned short);
+    Triangle* NavMesh_GetTriangle(unsigned short);
     EdgeInfo* GetEdgeExtraInfo(unsigned short, int);
     Vertices NavMesh_GetEdgeVertices_0(unsigned short, int);
 };
@@ -8335,14 +8349,14 @@ struct PathResult
 };
 struct Output
 {
-    void CopyFields_006cf900(const PathResult&);
+    void CopyFields(const PathResult&);
 };
 struct Request
 {
     float GetFloatAtOffset68();
 };
-extern Setting DAT_011d6ef0;
-NiPoint3 NiPoint3_UpdateState_006ba550(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);
+extern Setting fPathingLargeActorRadius;
+NiPoint3 ClosestPointOnSegmentToLine(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);
 struct Walker
 {
     int unk0000;
@@ -10447,19 +10461,19 @@ bool Walker::FindPath(const Start* start, const NiPoint3& target, Output* output
         Hit hit2 = handle8.mesh->FindInterectingEdge2(handle8.triangle, handle8.edge, current, destination5);
         if (!hit2.mesh)
         {
-            output->CopyFields_006cf900(PathResult(handle8, destination5));
+            output->CopyFields(PathResult(handle8, destination5));
             return true;
         }
         else
         {
             Handle edge7;
-            edge7.FUN_0069a6c0(handle8.mesh, handle8.triangle, hit2.edge);
+            edge7.FastNavMeshEdgeHandle_Construct(handle8.mesh, handle8.triangle, hit2.edge);
             NeighborEdgeHandle next;
             bool kPass4 = edge7.mesh->MatchNavMesh(edge7, next);
             if (kPass4)
             {
-                if (request->GetFloatAtOffset68() > *DAT_011d6ef0.Setting_Float_00403e20() &&
-                    next.mesh->FUN_005582f0(next.triangle)->IsNoLargeCreature())
+                if (request->GetFloatAtOffset68() > *fPathingLargeActorRadius.Float_00403e20() &&
+                    next.mesh->NavMesh_GetTriangle(next.triangle)->IsNoLargeCreature())
                     kPass4 = false;
                 EdgeInfo* info = edge7.mesh->GetEdgeExtraInfo(edge7.triangle, edge7.edge);
                 if (info && info->type == 1)
@@ -10471,7 +10485,7 @@ bool Walker::FindPath(const Start* start, const NiPoint3& target, Output* output
                 {
                     Vertices vertices3 = next.mesh->NavMesh_GetEdgeVertices_0(next.triangle, next.edge);
                     NiPoint3 midpointA = (*vertices3.first + *vertices3.second) * 0.5f;
-                    current = NiPoint3_UpdateState_006ba550(*vertices3.first, *vertices3.second, hit2.position, destination5);
+                    current = ClosestPointOnSegmentToLine(*vertices3.first, *vertices3.second, hit2.position, destination5);
                     current += (midpointA - current) * 0.01f;
                 }
                 else
@@ -10480,17 +10494,17 @@ bool Walker::FindPath(const Start* start, const NiPoint3& target, Output* output
             }
             else
             {
-                output->CopyFields_006cf900(PathResult(edge7, hit2.position));
+                output->CopyFields(PathResult(edge7, hit2.position));
                 return false;
             }
         }
     }
     return false;
 }
-}  // namespace fnv_006a0ef0
+}  // namespace fnv_Test
 
-extern float DAT_01064f64;
-extern float DAT_0106b3a8;
+extern float kFloat_0p261799;
+extern float kFloat_m0p261799;
 
 struct ArcPoint3
 {
@@ -10518,7 +10532,7 @@ struct ArcRange
 void __cdecl ArcSegmentStep(ArcPoint3* aStart, ArcPoint3* aGoal, int aColor);
 
 // @fnv 0x006a1180
-// src: COMMUNITY 0x006a1180
+// src: XBOX_RETAIL_PDB 0x006a1180
 // pdb: NavMeshPOVSearch::DrawArc | NavMeshPOVSearch.obj | retail, upstream name already matches, high
 // pdb params: aCenter, afRadius, aStartAngle, aGoalAngle, aDirection, aColor
 // pdb locals: aAngleStep, icount, currentGoalAngle, arc, currentStartAngle, lastGoalLoc, currentStartLoc, currentGoalLoc
@@ -10527,7 +10541,7 @@ void __cdecl NavMeshPOVSearch_DrawArc(const ArcPoint3& aCenter, float afRadius, 
 {
     ArcRange kArc(aStartAngle, aGoalAngle, aDirection);
     ArcAngle kStep5;
-    kStep5.SetAngle(aDirection == 0 ? DAT_01064f64 : DAT_0106b3a8);
+    kStep5.SetAngle(aDirection == 0 ? kFloat_0p261799 : kFloat_m0p261799);
     ArcAngle kCur4;
     kCur4 = *aStartAngle;
     ArcAngle kNext = kCur4 + kStep5;
@@ -10550,7 +10564,7 @@ void __cdecl NavMeshPOVSearch_DrawArc(const ArcPoint3& aCenter, float afRadius, 
     ArcSegmentStep(&kFromX, &kTo5, aColor);
 }
 
-namespace fnv_006a0940 {
+namespace fnv_CheckArcAgainstPOVs {
 struct ArcAngle
 {
     float fCos, fSin;
@@ -10572,7 +10586,7 @@ struct NavOwnerArc : NavOwner
 
 // Checks grouped NavObj spheres against the arc and returns a matching object's type cost, or 1.0f.
 // @fnv 0x006a0940
-// src: COMMUNITY 0x006a0940
+// src: XBOX_RETAIL_PDB 0x006a0940
 // pdb: NavMeshPOVSearch::CheckArcAgainstPOVs | NavMeshPOVSearch.obj | retail, upstream name already matches, high
 // pdb params: apThisPOV, aArc, apIgnorePOV
 // pdb locals: start, thisSphere, i, j, otherSphere, ppov
@@ -10592,7 +10606,7 @@ float NavOwnerArc::NavMeshPOVSearch_CheckArcAgainstPOVs(NavObj* apThisPOV, ArcSt
             if (pObj->pList->Find(apThisPOV, 0, CompareObj) != -1)
                 continue;
             Sphere kOther4((const NiPoint3&)pObj->pos, pObj->radius);
-            if ((kOther4.Center - kPoint).FUN_004a7290() < kOther4.fRadius * kOther4.fRadius)
+            if ((kOther4.Center - kPoint).BSMultiBound_QShape() < kOther4.fRadius * kOther4.fRadius)
                 continue;
             if (!ArcBlockedBySphere(kSelf, aArc, kOther4))
             {
@@ -10605,4 +10619,4 @@ float NavOwnerArc::NavMeshPOVSearch_CheckArcAgainstPOVs(NavObj* apThisPOV, ArcSt
     }
     return 1.0f;
 }
-}  // namespace fnv_006a0940
+}  // namespace fnv_CheckArcAgainstPOVs

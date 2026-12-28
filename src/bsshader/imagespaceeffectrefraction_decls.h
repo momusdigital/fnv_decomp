@@ -103,8 +103,8 @@ class RefractionImageSpaceEffect : public ImageSpaceEffect
 
 #include "../../include/ImageSpaceManager.h"
 
-extern BSTextureManager* DAT_011f91a8;
-extern int DAT_011bf400;
+extern BSTextureManager* g_pkBSTextureManager_011f91a8;
+extern int g_iTextureDiscardMode;
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 109

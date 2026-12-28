@@ -18,15 +18,15 @@ void* __cdecl NiDitherProperty_GetRTTI()
 
 // @fnv 0x00dc9bc0
 // src: GUESS 0x00dc9bc0 (confidence: low)
-int __cdecl Object_ComputeValue_00dc9bc0()
+int __cdecl ReturnEight()
 {
     return 8;
 }
 
-extern void* DAT_010a0f6c;
+extern void* NiDitherProperty_vtable;
 
 // @fnv 0x00a9a640
-// src: EXE 0x00a9a640
+// src: XBOX_RETAIL_PDB 0x00a9a640
 // pdb: NiDitherProperty::CreateObject | NiDitherProperty.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiDitherProperty_CreateObject()
@@ -37,15 +37,15 @@ void* __cdecl NiDitherProperty_CreateObject()
         NiProperty* property = static_cast<NiProperty*>(p);
         property->NiProperty::NiProperty();
         *(short*)((char*)p + 0x18) = 0;
-        *(void**)((char*)p + 0) = &DAT_010a0f6c;
+        *(void**)((char*)p + 0) = &NiDitherProperty_vtable;
         return p;
     }
     return 0;
 }
 
-// Allocates and constructs a copy of this NiCullingProperty, runs FUN_00a5d7a0 on it, copies m_usFlags, and returns the copy.
+// Allocates and constructs a copy of this NiCullingProperty, runs CopyMembers on it, copies m_usFlags, and returns the copy.
 // @fnv 0x00a9a5f0
-// src: XBOX_PDB 0x00a9a5f0
+// src: XBOX_RETAIL_PDB 0x00a9a5f0
 // pdb: NiDitherProperty::CreateClone | NiDitherProperty.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -55,7 +55,7 @@ NiCullingProperty* NiCullingProperty::NiDitherProperty_CreateClone(CloningProces
     if (copy)
     {
         copy->NiProperty::NiProperty();
-        *(void**)copy = &DAT_010a0f6c;
+        *(void**)copy = &NiDitherProperty_vtable;
         copy->m_uFlags = 0;
     }
     else
@@ -84,6 +84,7 @@ union Temporary
 };
 // Appends the g_011f5f48 string and a formatted "m_bDither" flag value to the array, growing it as needed.
 // @fnv 0x00a9a670
+// src: XBOX_RETAIL_PDB 0x00a9a670
 // pdb: NiDitherProperty::GetViewerStrings | NiDitherProperty.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiDitherProperty::AppendDitherSettings(StrArr* pkStrings)

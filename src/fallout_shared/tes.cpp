@@ -80,7 +80,7 @@ class ProcessTarget_tes
 {
 public:
     TESObjectREFR* MiddleHighProcess_SetTargetData(Actor*, TESPackage*, PackageTargetData*);
-    PackageRuntime* FUN_008d0430();
+    PackageRuntime* GetCurrentPackageData_008d0430();
     TESObjectREFR* MiddleHighProcess_GetTargetForPackage(Actor*, TESPackage*);
 };
 #include "../../include/SceneGraph.h"
@@ -128,10 +128,10 @@ struct TESCoordinateLookup : TES
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 
-struct GlobalObject_00a7b610
+struct NiObject_GlobalObject
 {
 };
-extern GlobalObject_00a7b610 g_01202df8;
+extern NiObject_GlobalObject BSTempNodeManager_ms_RTTI;
 
 
 struct TemporaryNodeManagerRTTI : BSTempNodeManager
@@ -142,63 +142,64 @@ struct TemporaryNodeManagerRTTI : BSTempNodeManager
 // @fnv 0x00450620
 const NiRTTI* TemporaryNodeManagerRTTI::GetNiRTTI() const
 {
-    return (const NiRTTI*)&g_01202df8;
+    return (const NiRTTI*)&BSTempNodeManager_ms_RTTI;
 }
 
 
-extern "C" void __cdecl FUN_00c44e20(BSTempNodeManager*);
-extern void __cdecl __Dummy_00b6fef0(void*, unsigned int);
+extern "C" void __cdecl BSTempNodeManager_Class(BSTempNodeManager*);
+extern void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
 
 // @fnv 0x00450630
+// src: EXE 0x00450630
 // pdb: BSTempNodeManager::`scalar deleting destructor' | TES.obj | retail, vtable slot, high
-void* BSTempNodeManager::FUN_00450630(unsigned int flags)
+void* BSTempNodeManager::ScalarDeletingDestructor(unsigned int flags)
 {
     this->BSTempNodeManager::~BSTempNodeManager();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0xb0);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0xb0);
     return this;
 }
 
-struct FUN_004512a0_shell
+struct SetState_Class
 {
     unsigned char m_ucState;
     void SetState(unsigned char ucState);
 };
 
 // @fnv 0x004512a0
-void FUN_004512a0_shell::SetState(unsigned char ucState)
+void SetState_Class::SetState(unsigned char ucState)
 {
     *reinterpret_cast<unsigned char*>(this + 0x26) = ucState;
 }
 
-extern char DAT_01189184;
+extern char g_bCanopyShadowMaskCleared;
 
 // @fnv 0x00451520
 // src: XBOX_PDB 0x00451520
 void GridCellArray_SetRecreateCanopyShadowMaskTexture(unsigned char value)
 {
-    DAT_01189184 = value;
+    g_bCanopyShadowMaskCleared = value;
 }
 
 
-extern NP DAT_011f95e8;
+extern NP g_pGrassPassTexture_1;
 
 // @fnv 0x00451570
-// src: XBOX_PDB 0x00451570
+// src: XBOX_DEBUG_PDB 0x00451570
 // pdb: BSShaderManager::SetProjectedShadowMaskTexture | TES.obj | debug, upstream name already matches, high
 // pdb params: apTexture
 void BSShaderManager_SetProjectedShadowMaskTexture(void* apTexture)
 {
-    DAT_011f95e8 = apTexture;
+    g_pGrassPassTexture_1 = apTexture;
 }
 
-extern unsigned char DAT_011ad86c;
+extern unsigned char g_bGrassBackgroundLoading;
 
 // @fnv 0x00451590
 // src: XBOX_PDB 0x00451590
 void TallGrassShaderProperty_SetUseBackgroundLoading(unsigned char value)
 {
-    DAT_011ad86c = value;
+    g_bGrassBackgroundLoading = value;
 }
 
 struct blob12
@@ -239,14 +240,14 @@ struct SaveLoadStateQuery : BGSSaveLoadGame
 int __fastcall GetByteAtOffset38(void*);
 
 // @fnv 0x004523c0
-// src: XBOX_PDB 0x004523c0
+// src: XBOX_DEBUG_PDB 0x004523c0
 // pdb: TESObjectCELL::GetAttaching | TES.obj | debug, upstream name already matches, high
 bool SaveLoadStateQuery::TESObjectCELL_GetAttaching()
 {
     return GetByteAtOffset38(this) == 5;
 }
 
-struct FUN_00452420_shell
+struct GetFlag_Class
 {
     unsigned int pad0;   // +0x00
     unsigned int pad1;   // +0x04
@@ -257,7 +258,7 @@ struct FUN_00452420_shell
 };
 
 // @fnv 0x00452420
-bool FUN_00452420_shell::GetFlag(unsigned int aiFlags) const
+bool GetFlag_Class::GetFlag(unsigned int aiFlags) const
 {
     return (flags & aiFlags) ? true : false;
 }
@@ -273,7 +274,7 @@ struct FormFlagQuery : TESForm
 };
 
 // @fnv 0x00452440
-// src: XBOX_PDB 0x00452440
+// src: XBOX_DEBUG_PDB 0x00452440
 // pdb: BGSPlaceableWater::IsAutomaticWater | TES.obj | debug, upstream name already matches, high
 bool __thiscall FormCollisionQuery::BGSPlaceableWater_IsAutomaticWater()
 {
@@ -290,26 +291,26 @@ bool __thiscall BGSPlaceableWater::IsFlagSet(unsigned int aeFlag)
     return (this->GetExtraPartList()->flags & aeFlag) ? true : false;
 }
 
-extern unsigned char DAT_0119b8c8;
+extern unsigned char g_bUseCanopyShadows;
 
 // @fnv 0x00452480
 // src: XBOX_PDB 0x00452480
 unsigned char BSTreeManager_GetUseCanopyShadows()
 {
-    return DAT_0119b8c8;
+    return g_bUseCanopyShadows;
 }
 
 int __fastcall NiTArray_char_NiTMallocInterface_char_GetEffectiveSize(void*);
 
-struct FUN_00453470_shell
+struct NiNode_View
 {
     int __thiscall NiNode_GetChildCount(void);
 };
 
 // @fnv 0x00453470
-// src: XBOX_PDB 0x00453470
+// src: XBOX_DEBUG_PDB 0x00453470
 // pdb: NiNode::GetChildCount | TES.obj | debug, upstream name already matches, high
-int __thiscall FUN_00453470_shell::NiNode_GetChildCount(void)
+int __thiscall NiNode_View::NiNode_GetChildCount(void)
 {
     return NiTArray_char_NiTMallocInterface_char_GetEffectiveSize(reinterpret_cast<char*>(this) + 0x9c);
 }
@@ -319,7 +320,7 @@ int __thiscall FUN_00453470_shell::NiNode_GetChildCount(void)
 void __thiscall TESForm::Revert(unsigned int)
 {}
 
-struct FUN_00453500_shell
+struct BGSSaveLoadGame_SetDeferInitForms_Class
 {
     void BGSSaveLoadGame_SetDeferInitForms(bool set);
 };
@@ -328,7 +329,7 @@ struct FUN_00453500_shell
 // src: XBOX_PDB 0x00453500
 // pdb: TES::SyncCellActorHavok | TES.obj | debug, object-file run extension, low
 // pdb locals: pcell
-void FUN_00453500_shell::BGSSaveLoadGame_SetDeferInitForms(bool set)
+void BGSSaveLoadGame_SetDeferInitForms_Class::BGSSaveLoadGame_SetDeferInitForms(bool set)
 {
     if (set)
     {
@@ -341,23 +342,23 @@ void FUN_00453500_shell::BGSSaveLoadGame_SetDeferInitForms(bool set)
 }
 
 
-BSAudio* DAT_011f6d98;
+BSAudio* audioInstance_011f6d98;
 
 // @fnv 0x00453a70
-// src: XBOX_PDB 0x00453a70
+// src: XBOX_DEBUG_PDB 0x00453a70
 // pdb: BSAudio::QInstance | TES.obj | debug, upstream name already matches, high
 BSAudio* BSAudio_QInstance()
 {
-    return DAT_011f6d98;
+    return audioInstance_011f6d98;
 }
 
-extern unsigned char DAT_011f9427;
+extern unsigned char g_bSuppressShaderEffects;
 
 // @fnv 0x00454440
 // src: XBOX_PDB 0x00454440
 void BSShaderManager_SetInterior(unsigned char value)
 {
-    DAT_011f9427 = value;
+    g_bSuppressShaderEffects = value;
 }
 
 struct FNStub
@@ -370,15 +371,15 @@ char const* FNStub::GetFullName() const
     return 0;
 }
 
-struct FUN_00454b50_shell
+struct TESWorldSpace_View
 {
     char const* TESWorldSpace_GetWaterNoiseTextureName() const;
 };
 
 // @fnv 0x00454b50
-// src: XBOX_PDB 0x00454b50
+// src: XBOX_DEBUG_PDB 0x00454b50
 // pdb: TESWorldSpace::GetWaterNoiseTextureName | TES.obj | debug, upstream name already matches, high
-char const* FUN_00454b50_shell::TESWorldSpace_GetWaterNoiseTextureName() const
+char const* TESWorldSpace_View::TESWorldSpace_GetWaterNoiseTextureName() const
 {
     return ((FNStub*)((char*)this + 0xe0))->GetFullName();
 }
@@ -397,66 +398,66 @@ struct TESFaction_RankDataView
 };
 
 // @fnv 0x00455620
-// src: XBOX_PDB 0x00455620
+// src: XBOX_DEBUG_PDB 0x00455620
 // pdb: TESQuest::GetEnabled | TES.obj | debug, upstream name already matches, high
 bool TESFaction_RankDataView::TESQuest_GetEnabled()
 {
     return (*GetRankDataList() & 1) != 0;
 }
 
-extern int DAT_011c56e8;
+extern int g_iAnimationCloneCountThisLoop;
 
 // @fnv 0x00455680
 // src: COMMUNITY 0x00455680
 void ClearAnimationCloneCount()
 {
-    DAT_011c56e8 = 0;
+    g_iAnimationCloneCountThisLoop = 0;
 }
 
-struct FUN_004565f0_shell
+struct GetMinX_Class
 {
     float m_f;
     float GetFloat();
 };
 
 // @fnv 0x004565f0
-float FUN_004565f0_shell::GetFloat()
+float GetMinX_Class::GetFloat()
 {
     return *(float*)((char*)this + 0xa0);
 }
 
-extern const void* const g_01202e00;
+extern const void* const BSTempNode_ms_RTTI;
 
-struct FUN_00458f20_shell
+struct BSTempNode_GetRTTI_Class
 {
     const void* const* BSTempNode_GetRTTI() const;
 };
 
 // @fnv 0x00458f20
 // src: COMMUNITY 0x00458f20
-const void* const* __thiscall FUN_00458f20_shell::BSTempNode_GetRTTI() const
+const void* const* __thiscall BSTempNode_GetRTTI_Class::BSTempNode_GetRTTI() const
 {
-    return &g_01202e00;
+    return &BSTempNode_ms_RTTI;
 }
 
-extern "C" void __fastcall UpdateFields_00c5faa0(void*);
-extern int DAT_01017d24;
+extern "C" void __fastcall DestroyDerivedSceneNode(void*);
+extern int BSTempNode_vtable;
 
-struct FUN_00458f70_shell
+struct BSTempNode_Class
 {
-    void __thiscall SetVtableAndProcessState_00458f70();
+    void __thiscall BSTempNode_Destruct();
 };
 
 // @fnv 0x00458f70
-// src: GUESS 0x00458f70 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00458f70
 // pdb: BSTempNode::~BSTempNode | TES.obj | debug, call graph, medium
-void __thiscall FUN_00458f70_shell::SetVtableAndProcessState_00458f70()
+void __thiscall BSTempNode_Class::BSTempNode_Destruct()
 {
-    *(int*)this = (int)&DAT_01017d24;
-    UpdateFields_00c5faa0(this);
+    *(int*)this = (int)&BSTempNode_vtable;
+    DestroyDerivedSceneNode(this);
 }
 
-namespace fnv_0045a520 {
+namespace fnv_UnloadDefaultModels {
 
 // pdb: class ModelLoader, size 0x30, 12 members
 struct ModelLoader
@@ -466,35 +467,36 @@ struct ModelLoader
 
 
 extern ModelLoader* g_modelLoader;
-extern StartMenu g_011cebb0;
-extern StartMenu g_011d0ce4;
-extern StartMenu g_011d12c0;
-extern StartMenu g_011d14c4;
+extern StartMenu sBloodParticleDefault;
+extern StartMenu sExplosionSplashParticles;
+extern StartMenu sSplashParticles;
+extern StartMenu sRagdollDataDefault;
 
-struct FUN_0045a520_shell
+struct UnloadDefaultModels_Class
 {
     void LoadStartMenuModels();
 };
 
 // @fnv 0x0045a520
+// src: XBOX_DEBUG_PDB 0x0045a520
 // pdb: TES::UnloadDefaultModels | TES.obj | debug, object-file gap fill, medium
-void __thiscall FUN_0045a520_shell::LoadStartMenuModels()
+void __thiscall UnloadDefaultModels_Class::LoadStartMenuModels()
 {
-    if (static_cast<const StartMenu&>(g_011d14c4).GetMenuTitle()[0])
-        g_modelLoader->ModelLoader_ReleaseFile(static_cast<const StartMenu&>(g_011d14c4).GetMenuTitle());
+    if (static_cast<const StartMenu&>(sRagdollDataDefault).GetMenuTitle()[0])
+        g_modelLoader->ModelLoader_ReleaseFile(static_cast<const StartMenu&>(sRagdollDataDefault).GetMenuTitle());
 
-    if (static_cast<const StartMenu&>(g_011cebb0).GetMenuTitle()[0])
-        g_modelLoader->ModelLoader_ReleaseFile(static_cast<const StartMenu&>(g_011cebb0).GetMenuTitle());
+    if (static_cast<const StartMenu&>(sBloodParticleDefault).GetMenuTitle()[0])
+        g_modelLoader->ModelLoader_ReleaseFile(static_cast<const StartMenu&>(sBloodParticleDefault).GetMenuTitle());
 
-    if (static_cast<const StartMenu&>(g_011d12c0).GetMenuTitle()[0])
-        g_modelLoader->ModelLoader_ReleaseFile(static_cast<const StartMenu&>(g_011d12c0).GetMenuTitle());
+    if (static_cast<const StartMenu&>(sSplashParticles).GetMenuTitle()[0])
+        g_modelLoader->ModelLoader_ReleaseFile(static_cast<const StartMenu&>(sSplashParticles).GetMenuTitle());
 
-    if (static_cast<const StartMenu&>(g_011d0ce4).GetMenuTitle()[0])
-        g_modelLoader->ModelLoader_ReleaseFile(static_cast<const StartMenu&>(g_011d0ce4).GetMenuTitle());
+    if (static_cast<const StartMenu&>(sExplosionSplashParticles).GetMenuTitle()[0])
+        g_modelLoader->ModelLoader_ReleaseFile(static_cast<const StartMenu&>(sExplosionSplashParticles).GetMenuTitle());
 
     ((NP*)((char*)this + 0xa8))->operator=((void*)0);
 }
-}  // namespace fnv_0045a520
+}  // namespace fnv_UnloadDefaultModels
 
 struct AnimIdle;
 struct Animation;
@@ -633,16 +635,16 @@ struct ModelLoader
 typedef char _sizecheck_ModelLoader[sizeof(ModelLoader) == 48 ? 1 : -1];
 #endif
 #line 628
-struct FUN_0045a5e0_shell : public ModelLoader
+struct ModelLoader_View : public ModelLoader
 {
     void ModelLoader_ReleaseFile(char*);
 };
 
 // @fnv 0x0045a5e0
-// src: XBOX_PDB 0x0045a5e0
+// src: XBOX_DEBUG_PDB 0x0045a5e0
 // pdb: ModelLoader::ReleaseFile | TES.obj | debug, upstream name already matches, high
 // pdb params: apModelFileName
-void FUN_0045a5e0_shell::ModelLoader_ReleaseFile(char* apModelFileName)
+void ModelLoader_View::ModelLoader_ReleaseFile(char* apModelFileName)
 {
     QueueModelLoad(apModelFileName, true, 1);
 }
@@ -655,7 +657,7 @@ void __cdecl BSFaceGenModelExtraData_InitSDM(void);
 void __cdecl BSFaceGenBaseMorphExtraData_InitSDM(void);
 
 // @fnv 0x0045b020
-// src: COMMUNITY 0x0045b020
+// src: XBOX_RETAIL_PDB 0x0045b020
 // pdb: TES::InitSDM | TES.obj | retail, upstream name already matches, high
 void __cdecl TES_InitSDM(void)
 {
@@ -667,14 +669,14 @@ void __cdecl TES_InitSDM(void)
     CreateCSDFadeNode();
 }
 
-struct FUN_0045c650_shell
+struct hkpMotion_getLinearVelocity_Class
 {
     void* hkpMotion_getLinearVelocity();
 };
 
 // @fnv 0x0045c650
 // src: XBOX_PDB 0x0045c650
-void* FUN_0045c650_shell::hkpMotion_getLinearVelocity()
+void* hkpMotion_getLinearVelocity_Class::hkpMotion_getLinearVelocity()
 {
     return reinterpret_cast<char*>(this) + 0xD0;
 }
@@ -684,23 +686,23 @@ struct Flt
     operator unsigned int(void) const;
 };
 
-extern Flt g_011deb7c;
+extern Flt g_spWorldSceneGraph;
 
 // @fnv 0x0045c670
-// src: XBOX_PDB 0x0045c670
+// src: XBOX_DEBUG_PDB 0x0045c670
 // pdb: Main::GetWorldSceneGraph | TES.obj | debug, upstream name already matches, high
 unsigned int Main_GetWorldSceneGraph()
 {
-    return g_011deb7c;
+    return g_spWorldSceneGraph;
 }
 
 
 void TESObjectREFR_AddMasterParticleAddonNodes(TESObjectREFR* apNode);
 void TESObjectREFR_RemoveMasterParticleAddonNodes(TESObjectREFR* apNode);
 
-// Calls FUN_00578060 on arg when flag is true, otherwise calls FUN_00578170 on arg.
+// Calls AddMasterParticleAddonNodes on arg when flag is true, otherwise calls RemoveMasterParticleAddonNodes on arg.
 // @fnv 0x0045c680
-// src: COMMUNITY 0x0045c680
+// src: XBOX_DEBUG_PDB 0x0045c680
 // pdb: TES::RangedNodeVisibilityChangedCB | TES.obj | debug, upstream name already matches, high
 // pdb params: apNode, abVisible
 void TES_RangedNodeVisibilityChangedCB(TESObjectREFR* apNode, bool abVisible)
@@ -731,14 +733,14 @@ int __thiscall NiCamera::ClassifyPoint(const NiPoint3* apPoint)
         return 0;
 }
 
-struct FUN_00451cd0_shell
+struct TESClimate_GetVolatilityIndex_Class_00451cd0
 {
     unsigned char TESClimate_GetVolatilityIndex();
 };
 
 // @fnv 0x00451cd0
 // src: XBOX_PDB 0x00451cd0
-unsigned char FUN_00451cd0_shell::TESClimate_GetVolatilityIndex()
+unsigned char TESClimate_GetVolatilityIndex_Class_00451cd0::TESClimate_GetVolatilityIndex()
 {
     return *(unsigned char*)((char*)this + 0x54);
 }
@@ -754,7 +756,7 @@ class QueuedReference;
 class TESLandTexture;
 class TESRegion;
 class TESWaterSystem;
-namespace fnv_00452490 {
+namespace fnv_CleanUpUnusedTextures {
 struct GridCellData;
 struct GridCell;
 struct GridDistantArray;
@@ -783,13 +785,14 @@ void __cdecl BSTexturePalette_PurgeUnusedTextures(void);
 void __cdecl BSTexturePalette_Unlock(void);
 
 // @fnv 0x00452490
+// src: XBOX_RETAIL_PDB 0x00452490
 // pdb: TES::CleanUpUnusedTextures | TES.obj | retail, call graph, high
 // pdb params: abWaitForCompletion
 // pdb locals: tempAutoEvent
-} // namespace fnv_00452490
+} // namespace fnv_CleanUpUnusedTextures
 void TES::SetTESActive(bool abWaitForCompletion)
 {
-    using namespace fnv_00452490;
+    using namespace fnv_CleanUpUnusedTextures;
     if (!Renderer::CanRender())
         return;
     LockSpinLock();
@@ -801,13 +804,14 @@ void TES::SetTESActive(bool abWaitForCompletion)
     BSTreeManager_ClearModelCache(1);
     BSTexturePalette_Unlock();
 }
-namespace fnv_00452490 {
+namespace fnv_CleanUpUnusedTextures {
 
-}  // namespace fnv_00452490
+}  // namespace fnv_CleanUpUnusedTextures
 
 
 // If cell is non-null, adds it to the interior buffer when it is interior, otherwise to the exterior buffer.
 // @fnv 0x00454b90
+// src: XBOX_DEBUG_PDB 0x00454b90
 // pdb: TES::AddToBuffer | TES.obj | debug, upstream name already matches, high
 // pdb params: apCell
 void TES::AddToBuffer(TESObjectCELL* apCell)
@@ -825,20 +829,20 @@ void TES::AddToBuffer(TESObjectCELL* apCell)
     }
 }
 
-struct FUN_00458f30_shell
+struct BSTempNode_View
 {
-    void SetVtableAndProcessState_00458f70();
+    void BSTempNode_Destruct();
     void* DestroyIfFlagged(unsigned int flags);
 };
 
 void _delete(void* obj, unsigned int size);
 
-// Calls FUN_00458f70, then deletes this with size 0xb0 when bit 0 of flags is set, and returns this.
+// Calls BSTempNode::~BSTempNode, then deletes this with size 0xb0 when bit 0 of flags is set, and returns this.
 // @fnv 0x00458f30
 // pdb: BSTempNode::`scalar deleting destructor' | TES.obj | retail, vtable slot, high
-void* FUN_00458f30_shell::DestroyIfFlagged(unsigned int flags)
+void* BSTempNode_View::DestroyIfFlagged(unsigned int flags)
 {
-    this->SetVtableAndProcessState_00458f70();
+    this->BSTempNode_Destruct();
     if (flags & 1)
         _delete(this, 0xb0);
     return this;
@@ -851,7 +855,7 @@ struct CellLoadFinalizer : TES
 };
 
 // @fnv 0x00459840
-// src: XBOX_PDB 0x00459840
+// src: XBOX_RETAIL_PDB 0x00459840
 // pdb: TES::Revert | TES.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void __thiscall CellLoadFinalizer::TES_Revert(unsigned int apLoadGameBuffer)
@@ -861,44 +865,45 @@ void __thiscall CellLoadFinalizer::TES_Revert(unsigned int apLoadGameBuffer)
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x4c) = 0x7fffffff;
 }
 
-struct FUN_0045a730_shell
+struct GetTESWaterFormList_Class
 {
     char* TESDataHandler_GetWaterForms();
 };
 // @fnv 0x0045a730
 // src: COMMUNITY 0x0045a730
-char* FUN_0045a730_shell::TESDataHandler_GetWaterForms()
+char* GetTESWaterFormList_Class::TESDataHandler_GetWaterForms()
 {
     return reinterpret_cast<char*>(this) + 0x130;
 }
 
 extern "C" void __cdecl _Deallocate(void*);
 
-struct FUN_0045ae20_shell
+struct DeleteParticleObjectCache_Class_0045ae20
 {
-    void FUN_0045ae50();
-    void* FUN_0045ae20(unsigned int flags);
+    void DestroyParticleObjectCache_Class();
+    void* DeleteParticleObjectCache_Class(unsigned int flags);
 };
 
-// Calls FUN_0045ae50, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls DestroyParticleObjectCache_Class, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x0045ae20
+// src: GUESS 0x0045ae20 (confidence: medium)
 // pdb: TES::ParticleObjectCache::`scalar deleting destructor' | TES.obj | debug, object-file run extension, low
-void* FUN_0045ae20_shell::FUN_0045ae20(unsigned int flags)
+void* DeleteParticleObjectCache_Class_0045ae20::DeleteParticleObjectCache_Class(unsigned int flags)
 {
-    FUN_0045ae50();
+    DestroyParticleObjectCache_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct FUN_00451250_shell
+struct SetFlag2_Class_00451250
 {
     unsigned char bFlags;
     void SetFlag2(bool value);
 };
 
 // @fnv 0x00451250
-void FUN_00451250_shell::SetFlag2(bool abSet)
+void SetFlag2_Class_00451250::SetFlag2(bool abSet)
 {
     abSet ? ((unsigned char*)this)[0x24] |= 2 : ((unsigned char*)this)[0x24] &= ~2;
 }
@@ -914,7 +919,7 @@ class QueuedReference;
 class TESLandTexture;
 class TESRegion;
 class TESWaterSystem;
-namespace fnv_00451530 {
+namespace fnv_TES_CellTestRunning {
 struct GridCellData;
 struct GridCell;
 struct GridDistantArray;
@@ -939,22 +944,22 @@ bool PendingCellState::TES_CellTestRunning()
 {
     return *(bool*)((char*)this + 0x51) || *(bool*)((char*)this + 0x52);
 }
-}  // namespace fnv_00451530
+}  // namespace fnv_TES_CellTestRunning
 
-struct FUN_00401280_shell
+struct ScalarDeletingDestructor_Class
 {
     void retn_empty_string();
 };
-struct FUN_00451cb0_shell
+struct GetCellName_Class
 {
     void TESObjectCELL_GetCellName();
 };
 // @fnv 0x00451cb0
-// src: COMMUNITY 0x00451cb0
+// src: XBOX_DEBUG_PDB 0x00451cb0
 // pdb: TESObjectCELL::GetCellName | TES.obj | debug, upstream name already matches, high
-void FUN_00451cb0_shell::TESObjectCELL_GetCellName()
+void GetCellName_Class::TESObjectCELL_GetCellName()
 {
-    ((FUN_00401280_shell*)this)->retn_empty_string();
+    ((ScalarDeletingDestructor_Class*)this)->retn_empty_string();
 }
 
 struct RefH
@@ -980,18 +985,17 @@ bool TES::IsRefUsable(TESObjectREFR* apRef)
     return !((RefH*)apRef)->IsDeleted() && !((RefH*)apRef)->GetDisabled();
 }
 
-extern int DAT_01000000;
 
-struct FUN_00452370_shell
+struct TESForm_GetDestructible_Class
 {
     bool TESForm_GetDestructible() const;
 };
 
 // @fnv 0x00452370
 // src: XBOX_PDB 0x00452370
-bool FUN_00452370_shell::TESForm_GetDestructible() const
+bool TESForm_GetDestructible_Class::TESForm_GetDestructible() const
 {
-    return (*(const unsigned int*)((const char*)this + 8) & (unsigned int)&DAT_01000000) ? true : false;
+    return (*(const unsigned int*)((const char*)this + 8) & 0x1000000u) ? true : false;
 }
 
 class BGSLoadGameBuffer;
@@ -1005,7 +1009,7 @@ class QueuedReference;
 class TESLandTexture;
 class TESRegion;
 class TESWaterSystem;
-namespace fnv_00453940 {
+namespace fnv_DetachGridCells {
 struct GridCellData;
 struct GridCell;
 struct GridDistantArray;
@@ -1026,9 +1030,9 @@ struct ExteriorCellReset : TES
 
 
 extern TESDataHandler* g_dataHandler;
-// If g_dataHandler is set, clears the grid cell array and calls FUN_00451570(0) and FUN_00451520(1).
+// If g_dataHandler is set, clears the grid cell array and calls SetProjectedShadowMaskTexture(0) and GridCellArray_SetRecreateCanopyShadowMaskTexture(1).
 // @fnv 0x00453940
-// src: XBOX_PDB 0x00453940
+// src: XBOX_RETAIL_PDB 0x00453940
 // pdb: TES::DetachGridCells | TES.obj | retail, upstream name already matches, high
 void ExteriorCellReset::TES_DetachGridCells()
 {
@@ -1038,21 +1042,21 @@ void ExteriorCellReset::TES_DetachGridCells()
     BSShaderManager_SetProjectedShadowMaskTexture(0);
     GridCellArray_SetRecreateCanopyShadowMaskTexture(1);
 }
-}  // namespace fnv_00453940
+}  // namespace fnv_DetachGridCells
 
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
     int* Int();
 };
-extern GlobalObject_0045cfe0 DAT_011c3c90;
-struct FUN_00453980_shell
+extern ConstructIntSetting_GlobalObject g_kGridCellCountSetting;
+struct GetGlobalInt_Class
 {
     int GetGlobalInt();
 };
 // @fnv 0x00453980
-int FUN_00453980_shell::GetGlobalInt()
+int GetGlobalInt_Class::GetGlobalInt()
 {
-    return *DAT_011c3c90.Int();
+    return *g_kGridCellCountSetting.Int();
 }
 
 struct BSSimpleListTESRaceSize
@@ -1060,52 +1064,53 @@ struct BSSimpleListTESRaceSize
     int GetSize();
 };
 
-struct FUN_00454400_shell
+struct GetReferenceCount_Class
 {
     int GetRaceListSize();
 };
 
 // @fnv 0x00454400
+// src: XBOX_DEBUG_PDB 0x00454400
 // pdb: TESObjectCELL::GetReferenceCount | TES.obj | debug, call graph, high
-int FUN_00454400_shell::GetRaceListSize()
+int GetReferenceCount_Class::GetRaceListSize()
 {
     return ((BSSimpleListTESRaceSize*)((char*)this + 0xac))->GetSize();
 }
 
 void __cdecl ClearAnimationCloneCount(void);
-struct FUN_004baba0_shell
+struct RunAnimations_Class_004baba0
 {
-    void RunAnimations_004baba0();
+    void RunAnimations();
 };
-struct FUN_00553820_shell
+struct RunAnimations_Class_00553820
 {
     void TESObjectCELL_RunAnimations();
 };
-struct CP_008c48d0
+struct TESObjectCELL_CP
 {
     void* GetPrevPath();
 };
-struct FUN_00455640_shell
+struct RunAnimations_Class
 {
     void* m0;
     void* m4;
     void* m8;
     void TES_RunAnimations();
 };
-// Calls FUN_00455680, then invokes FUN_00553820 on the previous path if one exists, otherwise calls FUN_004baba0 on m8.
+// Calls ClearAnimationCloneCount, then invokes RunAnimations on the previous path if one exists, otherwise calls RunAnimations on m8.
 // @fnv 0x00455640
-// src: COMMUNITY 0x00455640
+// src: XBOX_DEBUG_PDB 0x00455640
 // pdb: TES::RunAnimations | TES.obj | debug, upstream name already matches, high
-void FUN_00455640_shell::TES_RunAnimations()
+void RunAnimations_Class::TES_RunAnimations()
 {
     ClearAnimationCloneCount();
-    if (((CP_008c48d0*)this)->GetPrevPath())
+    if (((TESObjectCELL_CP*)this)->GetPrevPath())
     {
-        ((FUN_00553820_shell*)((CP_008c48d0*)this)->GetPrevPath())->TESObjectCELL_RunAnimations();
+        ((RunAnimations_Class_00553820*)((TESObjectCELL_CP*)this)->GetPrevPath())->TESObjectCELL_RunAnimations();
     }
     else
     {
-        ((FUN_004baba0_shell*)m8)->RunAnimations_004baba0();
+        ((RunAnimations_Class_004baba0*)m8)->RunAnimations();
     }
 }
 
@@ -1120,7 +1125,7 @@ class QueuedReference;
 class TESLandTexture;
 class TESRegion;
 class TESWaterSystem;
-namespace fnv_00455690 {
+namespace fnv_UpdateRefSounds {
 struct GridCellData;
 struct GridCell;
 struct GridDistantArray;
@@ -1139,38 +1144,38 @@ struct CellSoundUpdate : TES
     void TES_UpdateRefSounds();
 };
 
-struct CP_008c48d0
+struct TESObjectCELL_CP
 {
     int GetPrevPath();
 };
-struct S_005538e0
+struct TESObjectCELL_View
 {
     void TESObjectCELL_UpdateRefSounds();
 };
 struct CellGridSoundUpdate : GridCellArray
 {
-    void UpdateRefSounds_004bac20();
+    void UpdateRefSounds();
 };
 // @fnv 0x00455690
-// src: COMMUNITY 0x00455690
+// src: XBOX_DEBUG_PDB 0x00455690
 // pdb: TES::UpdateRefSounds | TES.obj | debug, upstream name already matches, high
 void CellSoundUpdate::TES_UpdateRefSounds()
 {
-    if (((CP_008c48d0*)this)->GetPrevPath())
-        ((S_005538e0*)((CP_008c48d0*)this)->GetPrevPath())->TESObjectCELL_UpdateRefSounds();
+    if (((TESObjectCELL_CP*)this)->GetPrevPath())
+        ((TESObjectCELL_View*)((TESObjectCELL_CP*)this)->GetPrevPath())->TESObjectCELL_UpdateRefSounds();
     else
-        ((CellGridSoundUpdate*)*(void**)((char*)this + 8))->UpdateRefSounds_004bac20();
+        ((CellGridSoundUpdate*)*(void**)((char*)this + 8))->UpdateRefSounds();
 }
-}  // namespace fnv_00455690
+}  // namespace fnv_UpdateRefSounds
 
 class bhkWorld;
-namespace fnv_00456be0 {
-struct FUN_00454380_shell
+namespace fnv_ToggleCollision {
+struct bhkWorld_SetEnabled_Class
 {
     void bhkWorld_SetEnabled(bool);
 };
 
-struct CP_008c48d0
+struct TESObjectCELL_CP
 {
     int GetPrevPath();
 };
@@ -1179,33 +1184,33 @@ extern unsigned char TES_QCollisionDisableFlag();
 extern void TES_SetCollisionDisableFlag(bool);
 extern void bhkRagdollController_SetRagdollAnim(bool);
 extern bhkWorld* __cdecl GetExteriorbhkWorld();
-struct FUN_00456be0_shell
+struct ToggleCollision_Class
 {
     void TES_ToggleCollision();
 };
 // @fnv 0x00456be0
-// src: XBOX_PDB 0x00456be0
+// src: XBOX_RETAIL_PDB 0x00456be0
 // pdb: TES::ToggleCollision | TES.obj | retail, upstream name already matches, high
 // pdb locals: pw, pcell, bcol
-void FUN_00456be0_shell::TES_ToggleCollision()
+void ToggleCollision_Class::TES_ToggleCollision()
 {
     bool bcol = !TES_QCollisionDisableFlag();
     TES_SetCollisionDisableFlag(bcol);
     bhkWorld* pw = 0;
-    TESObjectCELL* pcell = reinterpret_cast<TESObjectCELL*>(reinterpret_cast<CP_008c48d0*>(g_TES)->GetPrevPath());
+    TESObjectCELL* pcell = reinterpret_cast<TESObjectCELL*>(reinterpret_cast<TESObjectCELL_CP*>(g_TES)->GetPrevPath());
     if (pcell)
         pw = reinterpret_cast<bhkWorld*>(reinterpret_cast<ExtraDataList*>(pcell)->GetRoomId());
     else
         pw = GetExteriorbhkWorld();
     if (pw)
-        reinterpret_cast<FUN_00454380_shell*>(pw)->bhkWorld_SetEnabled(!bcol);
+        reinterpret_cast<bhkWorld_SetEnabled_Class*>(pw)->bhkWorld_SetEnabled(!bcol);
     bhkRagdollController_SetRagdollAnim(!bcol);
 }
-}  // namespace fnv_00456be0
+}  // namespace fnv_ToggleCollision
 
-namespace fnv_00456cb0 {
+namespace fnv_ShowLandBorders {
 extern void* g_dataHandler;
-struct CP_008c48d0
+struct TESObjectCELL_CP
 {
     int GetPrevPath();
 };
@@ -1215,16 +1220,17 @@ struct CellGridLandBorders : GridCellArray
 };
 
 // @fnv 0x00456cb0
+// src: XBOX_DEBUG_PDB 0x00456cb0
 // pdb: TES::ShowLandBorders | TES.obj | debug, object-file gap fill, medium
 // pdb params: abShow
-} // namespace fnv_00456cb0
+} // namespace fnv_ShowLandBorders
 void TES::SetShowLandBorders(bool abShow)
 {
-    using namespace fnv_00456cb0;
+    using namespace fnv_ShowLandBorders;
     if (*(bool*)((char*)this + 0x60) != abShow)
     {
         *(bool*)((char*)this + 0x60) = abShow;
-        if (!g_dataHandler || ((fnv_00456cb0::CP_008c48d0*)this)->GetPrevPath())
+        if (!g_dataHandler || ((fnv_ShowLandBorders::TESObjectCELL_CP*)this)->GetPrevPath())
             return;
         (*(CellGridLandBorders**)((char*)this + 8))->ShowLandBorders(abShow);
     }
@@ -1242,7 +1248,7 @@ class QueuedReference;
 class TESLandTexture;
 class TESRegion;
 class TESWaterSystem;
-namespace fnv_00457070 {
+namespace fnv_GetCurrentCell {
 struct GridCellData;
 struct GridCell;
 struct GridDistantArray;
@@ -1258,20 +1264,21 @@ struct blob12
 
 
 // @fnv 0x00457070
+// src: XBOX_DEBUG_PDB 0x00457070
 // pdb: TES::GetCurrentCell | TES.obj | debug, call graph, high
-} // namespace fnv_00457070
+} // namespace fnv_GetCurrentCell
 TESObjectCELL* TES::GetDetailedActorPathHandler()
 {
-    using namespace fnv_00457070;
+    using namespace fnv_GetCurrentCell;
     if (IsCellInterior())
         return IsCellInterior();
     if (*(int*)((char*)this + 0x24) == 0x7fffffff || *(int*)((char*)this + 0x28) == 0x7fffffff)
         return 0;
     return ((TESCoordinateLookup*)this)->FindCell(*(int*)((char*)this + 0x24), *(int*)((char*)this + 0x28));
 }
-namespace fnv_00457070 {
+namespace fnv_GetCurrentCell {
 
-}  // namespace fnv_00457070
+}  // namespace fnv_GetCurrentCell
 
 
 struct CellSceneAccess : public TESObjectCELL
@@ -1289,23 +1296,24 @@ NiAVObject* CellSceneAccess::TESObjectCELL_GetLandNode(unsigned int aiQuad)
     return node ? ((NiNode*)node)->GetAt(aiQuad) : 0;
 }
 
-struct FUN_00557090_shell
+struct IsRefListLocked_Class_00557090
 {
     void TESObjectCELL_IsRefListLocked();
 };
-struct FUN_005570b0_shell
+struct IsSet_Class
 {
     void __thiscall IsSet();
 };
 // @fnv 0x00557090
-// src: COMMUNITY 0x00557090
+// src: XBOX_DEBUG_PDB 0x00557090
 // pdb: TESObjectCELL::IsRefListLocked | TESObjectCELL.obj | debug, upstream name already matches, high
-void FUN_00557090_shell::TESObjectCELL_IsRefListLocked()
+void IsRefListLocked_Class_00557090::TESObjectCELL_IsRefListLocked()
 {
-    ((FUN_005570b0_shell*)((char*)this + 0x80))->IsSet();
+    ((IsSet_Class*)((char*)this + 0x80))->IsSet();
 }
 
 // @fnv 0x00c44e40
+// src: XBOX_RETAIL_PDB 0x00c44e40
 // pdb: BSTempNodeManager::UpdateDownwardPass | BSTempNodeManager.obj | retail, vtable slot, high
 // pdb params: UpdateData, uFlags
 void BSTempNode::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
@@ -1315,6 +1323,7 @@ void BSTempNode::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlag
 }
 
 // @fnv 0x00c44e70
+// src: XBOX_RETAIL_PDB 0x00c44e70
 // pdb: BSTempNodeManager::UpdateSelectedDownwardPass | BSTempNodeManager.obj | retail, vtable slot, high
 // pdb params: UpdateData, uFlags
 void BSTempNode::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
@@ -1324,6 +1333,7 @@ void BSTempNode::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned i
 }
 
 // @fnv 0x00c44ea0
+// src: XBOX_RETAIL_PDB 0x00c44ea0
 // pdb: BSTempNodeManager::UpdateRigidDownwardPass | BSTempNodeManager.obj | retail, vtable slot, high
 // pdb params: UpdateData, uFlags
 void BSTempNode::UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
@@ -1340,17 +1350,18 @@ bool TESObjectCELL::IsOutdoorCell()
 }
 
 
-namespace fnv_00451ea0 {
-extern int DAT_011e0e80;
+namespace fnv_PreCloneMove {
+extern int g_processLists_011e0e80_2;
 
 // @fnv 0x00451ea0
+// src: XBOX_DEBUG_PDB 0x00451ea0
 // pdb: TES::PreCloneMove | TES.obj | debug, call graph, high
 // pdb params: apRef
 // pdb locals: pactor
-} // namespace fnv_00451ea0
+} // namespace fnv_PreCloneMove
 void TES::DetachModel(TESObjectREFR* apRef)
 {
-    using namespace fnv_00451ea0;
+    using namespace fnv_PreCloneMove;
     Actor* pactor;
     if (apRef->IsActor())
     {
@@ -1358,13 +1369,13 @@ void TES::DetachModel(TESObjectREFR* apRef)
         if (pactor)
         {
             pactor->Unk_98();
-            ((ProcessLists*)&DAT_011e0e80)->RemoveActorFromTempChangeList(pactor);
+            ((ProcessLists*)&g_processLists_011e0e80_2)->RemoveActorFromTempChangeList(pactor);
         }
     }
 }
 
 
-struct FUN_00452390_shell
+struct TESObjectCELL_IncLoadedRefsWithVisibleDistantCount_Class
 {
     char _pad[0xaa];
     unsigned short _0xaa;
@@ -1374,47 +1385,48 @@ struct FUN_00452390_shell
 // Increments the unsigned short field at offset 0xaa of this object.
 // @fnv 0x00452390
 // src: XBOX_PDB 0x00452390
-void FUN_00452390_shell::TESObjectCELL_IncLoadedRefsWithVisibleDistantCount()
+void TESObjectCELL_IncLoadedRefsWithVisibleDistantCount_Class::TESObjectCELL_IncLoadedRefsWithVisibleDistantCount()
 {
     _0xaa++;
 }
 
-struct Holder4523e0
+struct TESObjectREFR_Holder
 {
     char _pad[0x64];
-    FUN_00452420_shell* pLoaded;
+    GetFlag_Class* pLoaded;
     bool TESObjectREFR_GetLoadedDataFlag(unsigned int aiFlag);
 };
 // Returns the loaded object's flag for aiFlag when pLoaded is set, otherwise false.
 // @fnv 0x004523e0
-// src: XBOX_PDB 0x004523e0
+// src: XBOX_DEBUG_PDB 0x004523e0
 // pdb: TESObjectREFR::GetLoadedDataFlag | TES.obj | debug, upstream name already matches, high
 // pdb params: aiFlag
-bool Holder4523e0::TESObjectREFR_GetLoadedDataFlag(unsigned int aiFlag)
+bool TESObjectREFR_Holder::TESObjectREFR_GetLoadedDataFlag(unsigned int aiFlag)
 {
     return pLoaded ? pLoaded->GetFlag(aiFlag) : false;
 }
 
-namespace fnv_00454bd0 {
+namespace fnv_IsInteriorBuffered {
 struct CellStand
 {
     int GetCellStandValue();
 };
-struct GlobalObject_0045cfe0 : CellStand
+struct ConstructIntSetting_GlobalObject : CellStand
 {
 };
-extern GlobalObject_0045cfe0 g_011c3e38;
+extern ConstructIntSetting_GlobalObject iInteriorBufferSize;
 
 // @fnv 0x00454bd0
+// src: XBOX_DEBUG_PDB 0x00454bd0
 // pdb: TES::IsInteriorBuffered | TES.obj | debug, call graph, medium
 // pdb params: apCell
 // pdb locals: n
-} // namespace fnv_00454bd0
+} // namespace fnv_IsInteriorBuffered
 bool TES::ContainsCell(TESObjectCELL* apCell)
 {
-    using namespace fnv_00454bd0;
+    using namespace fnv_IsInteriorBuffered;
     unsigned int n = 0;
-    for (; n < g_011c3e38.GetCellStandValue(); n++)
+    for (; n < iInteriorBufferSize.GetCellStandValue(); n++)
     {
         if ((*(TESObjectCELL***)((char*)this + 0x38))[n] == apCell)
             return true;
@@ -1423,7 +1435,7 @@ bool TES::ContainsCell(TESObjectCELL* apCell)
 }
 
 
-namespace fnv_00454e20 {
+namespace fnv_IsExteriorBuffered {
 struct CellStand
 {
     char _pad[60];
@@ -1431,24 +1443,25 @@ struct CellStand
     int GetCellStandValue();
     bool TES_IsExteriorBuffered(void*);
 };
-extern CellStand DAT_011c3c90;
+extern CellStand g_kGridCellCountSetting;
 // @fnv 0x00454e20
-// src: XBOX_PDB 0x00454e20
+// src: XBOX_DEBUG_PDB 0x00454e20
 // pdb: TES::IsExteriorBuffered | TES.obj | debug, upstream name already matches, high
 // pdb params: apCell
 // pdb locals: n
 bool CellStand::TES_IsExteriorBuffered(void* apCell)
 {
-    for (unsigned int i = 0; i < (unsigned int)DAT_011c3c90.GetCellStandValue(); ++i)
+    for (unsigned int i = 0; i < (unsigned int)g_kGridCellCountSetting.GetCellStandValue(); ++i)
     {
         if (_arr[i] == apCell)
             return true;
     }
     return false;
 }
-}  // namespace fnv_00454e20
+}  // namespace fnv_IsExteriorBuffered
 
 // @fnv 0x00458ef0
+// src: XBOX_DEBUG_PDB 0x00458ef0
 // pdb: BSTempNode::BSTempNode | TES.obj | debug, upstream name already matches, high
 // pdb params: afTime
 BSTempNode::BSTempNode(float afTime) : NiNode(0)
@@ -1456,7 +1469,7 @@ BSTempNode::BSTempNode(float afTime) : NiNode(0)
     fTime = afTime;
 }
 
-namespace fnv_00459000 {
+namespace fnv_GetDeadCount {
 struct LeveledActorEntry
 {
     TESActorBase* m_pActorBaseFormItem;
@@ -1464,48 +1477,50 @@ struct LeveledActorEntry
 };
 struct FakeList
 {
-    LeveledActorEntry** _ref_006815c0();
-    FakeList* _ref_00726070();
+    LeveledActorEntry** GetItem_ref_006815c0();
+    FakeList* BSstrcat_00726070_2();
 };
 
 // Searches the list for an entry whose TESActorBase pointer matches apObject and returns its short value, or 0 if not found.
 // @fnv 0x00459000
+// src: XBOX_DEBUG_PDB 0x00459000
 // pdb: TES::GetDeadCount | TES.obj | debug, call graph, medium
 // pdb params: apObject
 // pdb locals: plist, pdead
-} // namespace fnv_00459000
+} // namespace fnv_GetDeadCount
 short TES::FindActorBaseValue(TESActorBase* apObject)
 {
-    fnv_00459000::FakeList* pCurrentElementNext = (fnv_00459000::FakeList*)((char*)this + 0x9c);
-    while (pCurrentElementNext != 0 && *pCurrentElementNext->_ref_006815c0() != 0)
+    fnv_GetDeadCount::FakeList* pCurrentElementNext = (fnv_GetDeadCount::FakeList*)((char*)this + 0x9c);
+    while (pCurrentElementNext != 0 && *pCurrentElementNext->GetItem_ref_006815c0() != 0)
     {
-        fnv_00459000::LeveledActorEntry* pEntry = *pCurrentElementNext->_ref_006815c0();
+        fnv_GetDeadCount::LeveledActorEntry* pEntry = *pCurrentElementNext->GetItem_ref_006815c0();
         if ((void*)pEntry->m_pActorBaseFormItem == apObject)
             return pEntry->m_sLevel;
-        pCurrentElementNext = pCurrentElementNext->_ref_00726070();
+        pCurrentElementNext = pCurrentElementNext->BSstrcat_00726070_2();
     }
     return 0;
 }
 
 
-struct FUN_0045aee0_shell
+struct SetByteB5_Class
 {
-    char pad_0045aee0[0xb5];
-    char m_0045aee0_b5;  // at offset 0xb5
+    char SetByteB5_0045aee0[0xb5];
+    char m_SetByteB5_b5;  // at offset 0xb5
     void SetByteB5(char v);
 };
 
 // @fnv 0x0045aee0
-void FUN_0045aee0_shell::SetByteB5(char acValue)
+void SetByteB5_Class::SetByteB5(char acValue)
 {
-    m_0045aee0_b5 = acValue;
+    m_SetByteB5_b5 = acValue;
 }
 
-namespace fnv_00628da0 {
+namespace fnv_Clear {
 
 
 // Clears _pad_2, sets all six entries of arr to null, and calls RemoveAll on map.
 // @fnv 0x00628da0
+// src: XBOX_RETAIL_PDB 0x00628da0
 // pdb: LoadedAreaBound::Clear | LoadedAreaBound.obj | retail, call graph (shared callers), high
 // pdb locals: i
 struct LoadedAreaBoundReset : LoadedAreaBound
@@ -1521,14 +1536,14 @@ void LoadedAreaBoundReset::Reset()
     }
     ((NiTPointerMap<void*, void*>*)((char*)this + 0x24))->RemoveAll();
 }
-}  // namespace fnv_00628da0
+}  // namespace fnv_Clear
 
 
 struct CellOutdoorQuery : TESObjectCELL
 {
     bool IsOutdoorCell();
 };
-struct FUN_00452e50_class
+struct TES_SetUpdateGridString_Class
 {
     void TES_SetUpdateGridString();
 };
@@ -1537,7 +1552,7 @@ struct CellStand
     int GetCellStandValue();
 };
 extern TESDataHandler* g_dataHandler;
-extern GlobalObject_0045cfe0 g_011c63cc;
+extern ConstructIntSetting_GlobalObject uGridsToLoad;
 
 struct ExteriorBufferPromoter : TES
 {
@@ -1546,6 +1561,7 @@ struct ExteriorBufferPromoter : TES
 
 // Moves apCell to the front of the cell list, shifting entries, and unloads the displaced cell via g_dataHandler if one remains.
 // @fnv 0x00454e70
+// src: XBOX_DEBUG_PDB 0x00454e70
 // pdb: TES::AddToExteriorBuffer | TES.obj | debug, call graph, high
 // pdb params: apCell
 // pdb locals: pmoveCell, bvisible, n, ptempCell
@@ -1554,16 +1570,16 @@ void ExteriorBufferPromoter::MoveCellToFront(TESObjectCELL* apCell)
     TESObjectCELL* pmoveCell;
     UpdateExteriorCellBuffer();
     bool bvisible = ((CellOutdoorQuery*)apCell)->IsOutdoorCell() || ((SaveLoadStateQuery*)apCell)->TESObjectCELL_GetAttaching();
-    if (!(*(TESObjectCELL***)((char*)this + 0x3c))[*g_011c63cc.Int() * *g_011c63cc.Int() - 1])
+    if (!(*(TESObjectCELL***)((char*)this + 0x3c))[*uGridsToLoad.Int() * *uGridsToLoad.Int() - 1])
         bvisible = true;
     pmoveCell = apCell;
     unsigned int n;
     TESObjectCELL* ptempCell;
-    for (n = (!bvisible && (unsigned int)((CellStand*)&DAT_011c3c90)->GetCellStandValue() >
-                               (unsigned int)(*g_011c63cc.Int() * *g_011c63cc.Int()))
-                 ? *g_011c63cc.Int() * *g_011c63cc.Int()
+    for (n = (!bvisible && (unsigned int)((CellStand*)&g_kGridCellCountSetting)->GetCellStandValue() >
+                               (unsigned int)(*uGridsToLoad.Int() * *uGridsToLoad.Int()))
+                 ? *uGridsToLoad.Int() * *uGridsToLoad.Int()
                  : 0;
-         n < (unsigned int)((CellStand*)&DAT_011c3c90)->GetCellStandValue(); n++)
+         n < (unsigned int)((CellStand*)&g_kGridCellCountSetting)->GetCellStandValue(); n++)
     {
         ptempCell = (*(TESObjectCELL***)((char*)this + 0x3c))[n];
         (*(TESObjectCELL***)((char*)this + 0x3c))[n] = pmoveCell;
@@ -1574,7 +1590,7 @@ void ExteriorBufferPromoter::MoveCellToFront(TESObjectCELL* apCell)
     if (pmoveCell)
     {
         g_dataHandler->RemoveCell(pmoveCell);
-        ((FUN_00452e50_class*)this)->TES_SetUpdateGridString();
+        ((TES_SetUpdateGridString_Class*)this)->TES_SetUpdateGridString();
     }
 }
 
@@ -1607,7 +1623,7 @@ struct ExteriorGridAttachment : GridCellArray
 {
     void AttachToWorld(NiNode*, unsigned int, unsigned int);
 };
-struct S454b90
+struct TES_View
 {
     void AddCellToBuffer(TESObjectCELL*);
 };
@@ -1630,11 +1646,11 @@ struct CellWaterFlagUpdate : TESObjectCELL
 {
     void SetFlag2(bool);
 };
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* Bool();
 };
-extern GlobalObject_0045cf30 g_011c7adc;
+extern ConstructBoolSetting_GlobalObject bUseWater;
 struct CellFlagQuery : TESObjectCELL
 {
     unsigned char TESClimate_GetVolatilityIndex();
@@ -1648,7 +1664,7 @@ struct ExteriorGridLoader : TES
 };
 
 // @fnv 0x00451a50
-// src: COMMUNITY 0x00451a50
+// src: XBOX_RETAIL_PDB 0x00451a50
 // pdb: TES::LoadGridCell | TES.obj | retail, string-set bridge, high
 // pdb params: apCell
 // pdb locals: igridX, igridY
@@ -1670,7 +1686,7 @@ void ExteriorGridLoader::TES_LoadGridCell(int aiGridX, int aiGridY, int aiCellX,
     }
     if (((ExteriorGridOccupancy*)(*(void**)((char*)this + 0x8)))->IsOutdoorCell(aiGridX, aiGridY))
     {
-        ((S454b90*)this)->AddCellToBuffer(pcell);
+        ((TES_View*)this)->AddCellToBuffer(pcell);
         return;
     }
     _sprintf(pmessage, "Loading cell...%s (%i, %i) (%08X)", ((CellDisplayNameQuery*)pcell)->TESObjectCELL_GetCellName(),
@@ -1682,7 +1698,7 @@ void ExteriorGridLoader::TES_LoadGridCell(int aiGridX, int aiGridY, int aiCellX,
         ((LAND_x*)pLand)->TESObjectLAND_UpdateMesh(0, 0);
     ((LAND_x*)((TESObjectCELL*)pcell)->GetLandscape())->TESObjectLAND_GetMinMaxLandHeight((NiPoint2*)extents);
     ((CellWaterFlagUpdate*)pcell)->SetFlag2(TESObjectCELL_GetWaterHeight(pcell) > extents[0]);
-    if (*g_011c7adc.Bool() && ((TESObjectCELL*)pcell)->HasWater() && !((CellFlagQuery*)pcell)->TESClimate_GetVolatilityIndex())
+    if (*bUseWater.Bool() && ((TESObjectCELL*)pcell)->HasWater() && !((CellFlagQuery*)pcell)->TESClimate_GetVolatilityIndex())
         BGSAutoWater_GeneratePlaceableWaterForCell(pcell);
     ((LAND_x*)pLand)->TESObjectLAND_DrawLandBorder((*(bool*)((char*)this + 0x60)));
 }
@@ -1691,14 +1707,14 @@ void ExteriorGridLoader::TES_LoadGridCell(int aiGridX, int aiGridY, int aiCellX,
 // pdb: class Animation, size 0x13c (here 0x1), 33 members
 struct Animation
 {
-    float FUN_00453700();
+    float GetCoverOffset();
 };
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
 struct TaskQueueInterface
 {
     static TaskQueueInterface* __cdecl GetInstance();
 };
-struct FUN_0087aa90_shell
+struct QueueParallelTaskProcessing_Class
 {
     void TaskQueueInterface_QueueParallelTaskProcessing();
 };
@@ -1706,7 +1722,7 @@ struct DialogH
 {
     static bool __cdecl IsInDialog();
 };
-struct Twin_0084d030
+struct BSPerformanceTimer_Twin
 {
     float GetStoredFloatValue();
 };
@@ -1726,11 +1742,11 @@ Zt5Listener* FOCollisionListener_GetSingleton();
 void __cdecl BSWindModifier_SetWind(float, float);
 void __cdecl bhkWindListener_SetWind(float, float);
 void __fastcall ProcessLists_PostProcessProjectiles(char*);
-extern float DAT_011c3c08;
-extern GlobalObject_0045cfe0 g_011c3ea4;
-extern Setting g_011c5724;
-extern int DAT_011e0e80;
-extern Twin_0084d030 g_timeGlobal;
+extern float g_fB17A0CurrentTime;
+extern ConstructIntSetting_GlobalObject iNumHWThreads;
+extern Setting fAnimationMult;
+extern int g_processLists_011e0e80_2;
+extern BSPerformanceTimer_Twin g_timeGlobal;
 struct Zt5TES
 {
     void* pVtbl;
@@ -1768,15 +1784,15 @@ struct Zt5TES
     void TES_UpdateCellAnimations(float afTime);
 };
 
-// Advances the global time, updates wind and cell/grid state, runs queued tasks and the sky, then processes the listener and DAT_011e0e80.
+// Advances the global time, updates wind and cell/grid state, runs queued tasks and the sky, then processes the listener and g_processLists_011e0e80_2.
 // @fnv 0x00453550
-// src: XBOX_PDB 0x00453550
+// src: XBOX_RETAIL_PDB 0x00453550
 // pdb: TES::UpdateCellAnimations | TES.obj | retail, upstream name already matches, high
 // pdb params: afTime
 // pdb locals: pcell, fwindAngle, fwindSpeed, pqueueInterface
 void Zt5TES::TES_UpdateCellAnimations(float afTime)
 {
-    Zt5Cell* pcell = (Zt5Cell*)((CP_008c48d0*)this)->GetPrevPath();
+    Zt5Cell* pcell = (Zt5Cell*)((TESObjectCELL_CP*)this)->GetPrevPath();
     if (pcell)
     {
         BSWindModifier_SetWind(0, 0);
@@ -1785,34 +1801,34 @@ void Zt5TES::TES_UpdateCellAnimations(float afTime)
     else
     {
         float fwindSpeed = pWeatherSky->GetFieldCC();
-        float fwindAngle = ((Animation*)pWeatherSky)->FUN_00453700();
+        float fwindAngle = ((Animation*)pWeatherSky)->GetCoverOffset();
         BSWindModifier_SetWind(fwindSpeed, fwindAngle);
         bhkWindListener_SetWind(fwindSpeed, fwindAngle);
     }
-    DAT_011c3c08 += afTime;
+    g_fB17A0CurrentTime += afTime;
     TES_LockHavokUpdateMT(true);
     if (pcell)
-        pcell->TESObjectCELL_UpdateManagedNodes(DAT_011c3c08, false);
+        pcell->TESObjectCELL_UpdateManagedNodes(g_fB17A0CurrentTime, false);
     else
-        m_pGridCells->UpdateManagedNodes(DAT_011c3c08);
+        m_pGridCells->UpdateManagedNodes(g_fB17A0CurrentTime);
     TES_LockHavokUpdateMT(false);
-    if (*g_011c3ea4.Int() > 1)
+    if (*iNumHWThreads.Int() > 1)
     {
         TaskQueueInterface* pTaskQueue = TaskQueueInterface::GetInstance();
-        ((FUN_0087aa90_shell*)pTaskQueue)->TaskQueueInterface_QueueParallelTaskProcessing();
+        ((QueueParallelTaskProcessing_Class*)pTaskQueue)->TaskQueueInterface_QueueParallelTaskProcessing();
     }
     FOCollisionListener_GetSingleton()->ProcessRequests();
-    if (*g_011c3ea4.Int() == 1)
-        pWeatherSky->Update(DialogH::IsInDialog() ? g_timeGlobal.GetStoredFloatValue() * *g_011c5724.Float() : afTime);
-    if (*g_011c3ea4.Int() == 1)
+    if (*iNumHWThreads.Int() == 1)
+        pWeatherSky->Update(DialogH::IsInDialog() ? g_timeGlobal.GetStoredFloatValue() * *fAnimationMult.Float() : afTime);
+    if (*iNumHWThreads.Int() == 1)
         TES_UpdateCellMainThread();
-    ProcessLists_PostProcessProjectiles((char*)&DAT_011e0e80);
+    ProcessLists_PostProcessProjectiles((char*)&g_processLists_011e0e80_2);
 }
 
 
 // Calls the object's virtual method and maps its returned type code to 3, 2, or 1 depending on which case group it falls into.
 // @fnv 0x0045c6b0
-// src: XBOX_PDB 0x0045c6b0
+// src: XBOX_DEBUG_PDB 0x0045c6b0
 // pdb: TES::GetLODMult | TES.obj | debug, upstream name already matches, high
 // pdb params: apObj
 // pdb locals: eLODFadeMult
@@ -1848,18 +1864,18 @@ int TES_GetLODMult(TESForm* apObj)
     return iResult;
 }
 
-struct FUN_00453490_shell
+struct IsBuffered_Class
 {
     bool ContainsCell(TESObjectCELL*);
     bool TES_IsExteriorBuffered(TESObjectCELL*);
     bool TES_IsBuffered(TESObjectCELL* apCell);
 };
-// Returns false for a null cell, otherwise dispatches to ContainsCell for interior cells or FUN_00454e20 for exterior cells.
+// Returns false for a null cell, otherwise dispatches to ContainsCell for interior cells or IsExteriorBuffered for exterior cells.
 // @fnv 0x00453490
-// src: XBOX_PDB 0x00453490
+// src: XBOX_DEBUG_PDB 0x00453490
 // pdb: TES::IsBuffered | TES.obj | debug, upstream name already matches, high
 // pdb params: apCell
-bool FUN_00453490_shell::TES_IsBuffered(TESObjectCELL* apCell)
+bool IsBuffered_Class::TES_IsBuffered(TESObjectCELL* apCell)
 {
     return apCell ? ((bool)(unsigned char)(apCell->IsInterior() ? ContainsCell(apCell) : TES_IsExteriorBuffered(apCell))) : false;
 }
@@ -1871,7 +1887,7 @@ struct SkyModeAccess : Sky
 };
 struct CellSkyAccess : TESObjectCELL
 {
-    bool FUN_00454b10();
+    bool GetFakeExterior_00454b10();
 };
 struct CellAtmosphereUpdate : TES
 {
@@ -1879,6 +1895,7 @@ struct CellAtmosphereUpdate : TES
     void UpdateSkyModeForCell(TESObjectCELL*);
 };
 // @fnv 0x00455400
+// src: XBOX_DEBUG_PDB 0x00455400
 // pdb: TES::SetAtmosphere | TES.obj | debug, call graph, medium
 // pdb params: apCell
 void CellAtmosphereUpdate::UpdateSkyModeForCell(TESObjectCELL* apCell)
@@ -1889,7 +1906,7 @@ void CellAtmosphereUpdate::UpdateSkyModeForCell(TESObjectCELL* apCell)
     {
         if (((CellSkyAccess*)apCell)->IsInterior())
         {
-            if (((CellSkyAccess*)apCell)->FUN_00454b10())
+            if (((CellSkyAccess*)apCell)->GetFakeExterior_00454b10())
                 GetLogDate()->SetMode(2);
             else
                 GetLogDate()->SetMode(1);
@@ -1908,6 +1925,7 @@ struct ParticleCacheEntry : GO
 };
 // Initializes the object by assigning 0 to the base GO and setting mObject2 and mObject3 to 0.
 // @fnv 0x0045ab30
+// src: GUESS 0x0045ab30 (confidence: medium)
 // pdb: TES::ParticleObjectCache::ParticleObjectCache | TES.obj | debug, object-file run extension, low
 ParticleCacheEntry::ParticleCacheEntry() : GO(0)
 {
@@ -1917,9 +1935,9 @@ ParticleCacheEntry::ParticleCacheEntry() : GO(0)
 }
 
 
-struct FUN_00b5ddb0_self
+struct UpdateLightObjects_Class
 {
-    void FUN_00b5ddb0(bool, bool);
+    void UpdateLightObjects(bool, bool);
 };
 struct CellExt
 {
@@ -1931,27 +1949,28 @@ struct CellCollisionUpdate : TES
     void TES_UpdateGridLights();
 };
 // @fnv 0x00451cf0
-// src: COMMUNITY 0x00451cf0
+// src: XBOX_RETAIL_PDB 0x00451cf0
 // pdb: TES::UpdateGridLights | TES.obj | retail, upstream name already matches, high
 // pdb locals: x, y, pcell
 void CellCollisionUpdate::TES_UpdateGridLights()
 {
-    for (unsigned int x = 0; x < *g_011c63cc.Int(); x++)
+    for (unsigned int x = 0; x < *uGridsToLoad.Int(); x++)
     {
-        for (unsigned int y = 0; y < *g_011c63cc.Int(); y++)
+        for (unsigned int y = 0; y < *uGridsToLoad.Int(); y++)
         {
             CellExt* cell = (CellExt*)*(void**)(*(GridCellArray**)((char*)this + 0x8))->Get(x, y);
             if (cell && cell->IsOutdoorCell())
                 cell->TESObjectCELL_AttachLights(true);
         }
     }
-    ((FUN_00b5ddb0_self*)NiAdditionalGeometryData::GetShadowSceneNodeForIndex(0))->FUN_00b5ddb0(true, true);
+    ((UpdateLightObjects_Class*)NiAdditionalGeometryData::GetShadowSceneNodeForIndex(0))->UpdateLightObjects(true, true);
 }
 
 struct LLD_Cell;
 
 // Converts cell coordinates to grid indices, returns the grid cell if in range, otherwise falls back to the data handler lookup.
 // @fnv 0x00451900
+// src: XBOX_RETAIL_PDB 0x00451900
 // pdb: TES::GetGridCellCell | TES.obj | retail, call graph, medium
 // pdb params: aiCellX, aiCellY
 // pdb locals: pcell, igridX, igridY
@@ -1962,13 +1981,13 @@ TESObjectCELL* TESCoordinateLookup::FindCell(int aiCellX, int aiCellY)
     int igridY;
 
     igridX = aiCellX - (*reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(this) + 0x24) -
-                        (static_cast<unsigned int>(*g_011c63cc.Int()) >> 1));
+                        (static_cast<unsigned int>(*uGridsToLoad.Int()) >> 1));
     igridY = aiCellY - (*reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(this) + 0x28) -
-                        (static_cast<unsigned int>(*g_011c63cc.Int()) >> 1));
+                        (static_cast<unsigned int>(*uGridsToLoad.Int()) >> 1));
     pcell = 0;
 
-    if (static_cast<unsigned int>(igridX) < static_cast<unsigned int>(*g_011c63cc.Int()) &&
-        static_cast<unsigned int>(igridY) < static_cast<unsigned int>(*g_011c63cc.Int()) && igridX >= 0 && igridY >= 0)
+    if (static_cast<unsigned int>(igridX) < static_cast<unsigned int>(*uGridsToLoad.Int()) &&
+        static_cast<unsigned int>(igridY) < static_cast<unsigned int>(*uGridsToLoad.Int()) && igridX >= 0 && igridY >= 0)
     {
         pcell = *reinterpret_cast<TESObjectCELL**>(
             reinterpret_cast<GridCellArray*>(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this) + 0x08))
@@ -1985,7 +2004,7 @@ TESObjectCELL* TESCoordinateLookup::FindCell(int aiCellX, int aiCellY)
     return pcell;
 }
 
-namespace fnv_00452ed0 {
+namespace fnv_IsCellBuffering {
 struct GridCell
 {
     TESObjectCELL* pCell;
@@ -1997,11 +2016,11 @@ extern int g_TES;
 // @fnv 0x00452ed0
 // pdb: TES::AllCellsInGridLoaded | TES.obj | debug, object-file run extension, low
 // pdb locals: icellX, icellY, ix, iy, pgc, pcell
-} // namespace fnv_00452ed0
+} // namespace fnv_IsCellBuffering
 bool TES::IsCellBuffering()
 {
-    using namespace fnv_00452ed0;
-    using fnv_00452ed0::GridCell;
+    using namespace fnv_IsCellBuffering;
+    using fnv_IsCellBuffering::GridCell;
     int pgc;
     int ix;
     int icellY;
@@ -2013,13 +2032,13 @@ bool TES::IsCellBuffering()
         return false;
 
     pgc = *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x24) -
-          (static_cast<unsigned int>(*g_011c63cc.Int()) >> 1);
+          (static_cast<unsigned int>(*uGridsToLoad.Int()) >> 1);
     ix = *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x28) -
-         (static_cast<unsigned int>(*g_011c63cc.Int()) >> 1);
+         (static_cast<unsigned int>(*uGridsToLoad.Int()) >> 1);
 
-    for (icellY = 0; static_cast<unsigned int>(icellY) < static_cast<unsigned int>(*g_011c63cc.Int()); ++icellY)
+    for (icellY = 0; static_cast<unsigned int>(icellY) < static_cast<unsigned int>(*uGridsToLoad.Int()); ++icellY)
     {
-        for (iy = 0; iy < static_cast<unsigned int>(*g_011c63cc.Int()); ++iy)
+        for (iy = 0; iy < static_cast<unsigned int>(*uGridsToLoad.Int()); ++iy)
         {
             pcell = reinterpret_cast<GridCell*>((*reinterpret_cast<GridCellArray**>(reinterpret_cast<char*>(this) + 8))
                                                ->Get(static_cast<unsigned int>(icellY), iy));
@@ -2033,7 +2052,7 @@ bool TES::IsCellBuffering()
                         pgc + static_cast<unsigned int>(icellY), ix + static_cast<unsigned int>(iy));
                 }
 
-                if (!icellX || !reinterpret_cast<FUN_00453490_shell*>(this)->TES_IsExteriorBuffered(icellX))
+                if (!icellX || !reinterpret_cast<IsBuffered_Class*>(this)->TES_IsExteriorBuffered(icellX))
                     return false;
             }
         }
@@ -2041,14 +2060,15 @@ bool TES::IsCellBuffering()
 
     return true;
 }
-namespace fnv_00452ed0 {
+namespace fnv_IsCellBuffering {
 
-}  // namespace fnv_00452ed0
+}  // namespace fnv_IsCellBuffering
 
-void* __cdecl _FUN_00ec7230(void*, void*, unsigned int);
+void* __cdecl CopyMemoryBlock(void*, void*, unsigned int);
 
 
 // @fnv 0x00454fc0
+// src: XBOX_DEBUG_PDB 0x00454fc0
 // pdb: TES::SortExteriorBuffer | TES.obj | debug, call graph, high
 // pdb locals: iattachedCount, ilastNonQueuedPos, ihalfgrid, i, icellX, pcell, bqueuedArea, ideltaY, icellY, ideltaX
 void TES::UpdateExteriorCellBuffer()
@@ -2060,8 +2080,8 @@ void TES::UpdateExteriorCellBuffer()
     if ((*(int*)((char*)this + 0x24)) == (*(int*)((char*)this + 0x2c)) && (*(int*)((char*)this + 0x30)) == (*(int*)((char*)this + 0x30)))
         return;
 
-    iattachedCount = *g_011c63cc.Int() * *g_011c63cc.Int();
-    ihalfgrid = static_cast<unsigned int>(*g_011c63cc.Int()) >> 1;
+    iattachedCount = *uGridsToLoad.Int() * *uGridsToLoad.Int();
+    ihalfgrid = static_cast<unsigned int>(*uGridsToLoad.Int()) >> 1;
     ilastNonQueuedPos = 0;
 
     {
@@ -2073,7 +2093,7 @@ void TES::UpdateExteriorCellBuffer()
         int icellY;
         int ideltaX;
 
-        for (i = iattachedCount; i < *DAT_011c3c90.Int() - 1; ++i)
+        for (i = iattachedCount; i < *g_kGridCellCountSetting.Int() - 1; ++i)
         {
             pcell = (*(TESObjectCELL***)((char*)this + 0x3c))[i];
             if (!pcell)
@@ -2099,7 +2119,7 @@ void TES::UpdateExteriorCellBuffer()
 
             if (bqueuedArea && ilastNonQueuedPos != 0)
             {
-                _FUN_00ec7230(&(*(TESObjectCELL***)((char*)this + 0x3c))[ilastNonQueuedPos + 1], &(*(TESObjectCELL***)((char*)this + 0x3c))[ilastNonQueuedPos],
+                CopyMemoryBlock(&(*(TESObjectCELL***)((char*)this + 0x3c))[ilastNonQueuedPos + 1], &(*(TESObjectCELL***)((char*)this + 0x3c))[ilastNonQueuedPos],
                               (i - ilastNonQueuedPos) * 4);
                 (*(TESObjectCELL***)((char*)this + 0x3c))[ilastNonQueuedPos] = pcell;
                 i = ilastNonQueuedPos + 1;
@@ -2118,6 +2138,7 @@ struct TemporarySceneGraph : SceneGraph
     void AttachTemporaryNode(NiAVObject*, float);
 };
 // @fnv 0x00458e20
+// src: XBOX_RETAIL_PDB 0x00458e20
 // pdb: TES::AddTempDebugObject | TES.obj | retail, call graph, high
 // pdb params: apObject, afTime
 // pdb locals: pn
@@ -2135,34 +2156,35 @@ void* __cdecl operator new(unsigned int);
 
 struct G2
 {
-    int** _ref_006815c0();
-    void* _ref_00726070();
+    int** GetItem_ref_006815c0();
+    void* BSstrcat_00726070_2();
     void AddHead(int*);
 };
 
-struct FUN_00459060_item
+struct TES_item
 {
     unsigned int key;
     short value;
 };
 
-struct FUN_00459060_shell
+struct AddDeadCount_Class
 {
     void AddOrAccumulateItem(unsigned int key, short value);
 };
 
 // Walks the list at this+0x9c for an item with the given key, adds value to it if found, otherwise allocates a new item and adds it to the head.
 // @fnv 0x00459060
+// src: XBOX_DEBUG_PDB 0x00459060
 // pdb: TES::AddDeadCount | TES.obj | debug, object-file gap fill, medium
 // pdb params: apObject, ascount
 // pdb locals: plist, pdead
-void FUN_00459060_shell::AddOrAccumulateItem(unsigned int key, short sValue)
+void AddDeadCount_Class::AddOrAccumulateItem(unsigned int key, short sValue)
 {
     G2* node = reinterpret_cast<G2*>(reinterpret_cast<char*>(this) + 0x9c);
 
-    while (node && *node->_ref_006815c0())
+    while (node && *node->GetItem_ref_006815c0())
     {
-        FUN_00459060_item* item = reinterpret_cast<FUN_00459060_item*>(*node->_ref_006815c0());
+        TES_item* item = reinterpret_cast<TES_item*>(*node->GetItem_ref_006815c0());
 
         if (item->key == key)
         {
@@ -2170,17 +2192,17 @@ void FUN_00459060_shell::AddOrAccumulateItem(unsigned int key, short sValue)
             return;
         }
 
-        node = reinterpret_cast<G2*>(node->_ref_00726070());
+        node = reinterpret_cast<G2*>(node->BSstrcat_00726070_2());
     }
 
-    FUN_00459060_item* item = new FUN_00459060_item;
+    TES_item* item = new TES_item;
     item->key = key;
     item->value = sValue;
 
     reinterpret_cast<G2*>(reinterpret_cast<char*>(this) + 0x9c)->AddHead(reinterpret_cast<int*>(&item));
 }
 
-namespace fnv_00459d20 {
+namespace fnv_TestCell {
 // Exe 0x00459d20: unit-local Interface view; declarations and layout are preserved.
 struct TesInterfaceView
 {
@@ -2209,11 +2231,11 @@ struct LLD_PlayerCharacter
 
 struct SaveManager
 {
-    void FUN_00861f20(unsigned int);
+    void TestAllCells(unsigned int);
 };
 
 
-struct FUN_00459d20_shell
+struct TestCell_Class
 {
     void MoveToCell(TESObjectCELL*, unsigned int, unsigned int);
 };
@@ -2222,18 +2244,19 @@ unsigned int __cdecl gm_GetTickCount();
 void __fastcall ProcessLists_UpdateProcessLists(void*);
 void __fastcall ProcessLists_ChangeProcessLevelTempList(void*);
 
-extern IOManager* DAT_01202d98;
-extern Calendar DAT_011de7b8;
-extern SaveManager* DAT_011de45c;
+extern IOManager* reloadAudio_01202d98;
+extern Calendar g_calendar_011de7b8_2;
+extern SaveManager* g_TESSaveLoadGame_011de45c_2;
 extern LLD_PlayerCharacter* _g_thePlayer;
-extern float runtimeFloatSettingDefault175;
+extern float kFloat_120_01017e70;
 
 // Logs the target cell, moves the player into it, times the load, updates the calendar and handles save options.
 // @fnv 0x00459d20
+// src: XBOX_RETAIL_PDB 0x00459d20
 // pdb: TES::TestCell | TES.obj | retail, string-set bridge, high
 // pdb params: apCell, aiOptions, aiTestStartTime
 // pdb locals: itime, inumSeconds, icenterOnCellStartTime, icenterOnCellStopTime, inumMinutes, inumHours
-void FUN_00459d20_shell::MoveToCell(TESObjectCELL* apCell, unsigned int aiOptions, unsigned int aiTestStartTime)
+void TestCell_Class::MoveToCell(TESObjectCELL* apCell, unsigned int aiOptions, unsigned int aiTestStartTime)
 {
     unsigned int itime;
     unsigned int inumSeconds;
@@ -2261,7 +2284,7 @@ void FUN_00459d20_shell::MoveToCell(TESObjectCELL* apCell, unsigned int aiOption
 
         icenterOnCellStartTime = gm_GetTickCount();
         _g_thePlayer->PlayerCharacter_CenterOnCell(0, reinterpret_cast<LLD_Cell*>(apCell));
-        ((CellLoadIOManager*)DAT_01202d98)->WaitForCellLoad();
+        ((CellLoadIOManager*)reloadAudio_01202d98)->WaitForCellLoad();
         icenterOnCellStopTime = gm_GetTickCount();
 
         itime = gm_GetTickCount() - aiTestStartTime;
@@ -2285,42 +2308,42 @@ void FUN_00459d20_shell::MoveToCell(TESObjectCELL* apCell, unsigned int aiOption
                 (icenterOnCellStopTime - icenterOnCellStartTime) / 1000.0, inumHours, inumMinutes, inumSeconds);
         }
 
-        DAT_011de7b8.Update(runtimeFloatSettingDefault175);
-        ProcessLists_ChangeProcessLevelTempList(&DAT_011e0e80);
-        ProcessLists_UpdateProcessLists(&DAT_011e0e80);
-        ProcessLists_ChangeProcessLevelTempList(&DAT_011e0e80);
+        g_calendar_011de7b8_2.Update(kFloat_120_01017e70);
+        ProcessLists_ChangeProcessLevelTempList(&g_processLists_011e0e80_2);
+        ProcessLists_UpdateProcessLists(&g_processLists_011e0e80_2);
+        ProcessLists_ChangeProcessLevelTempList(&g_processLists_011e0e80_2);
 
         switch (aiOptions)
         {
         case 4:
         case 5:
-            DAT_011de45c->FUN_00861f20(aiOptions);
+            g_TESSaveLoadGame_011de45c_2->TestAllCells(aiOptions);
             break;
         }
     }
 }
-}  // namespace fnv_00459d20
+}  // namespace fnv_TestCell
 
 
-struct FUN_0045c780_shell
+struct InitSoundGrid_Class
 {
-    unsigned char unknown_0045c780[8];
+    unsigned char InitSoundGrid_0045c780[8];
     TESForm* sound;
 
     void InitSoundGrid();
     void TES_SetHideLandBlendPassForGridCell(unsigned int aiGridX, unsigned int aiGridY, unsigned char abFlag);
 };
 
-extern bool DAT_011c3c0c;
-extern const unsigned char DAT_01017830[5][5];
+extern bool reloadFlagA_011c3c0c;
+extern const unsigned char kSoundGridTable[5][5];
 
 // @fnv 0x0045c780
 // pdb: TES::PreloadPlaceableWaterNoiseTextures | TES.obj | retail, object-file run extension, low
 // pdb note: debug build links it to TES::HideUnneededLandPasses
 // pdb locals: tempMemContext, pwaterlist, pwater, spSourceTexture
-void FUN_0045c780_shell::InitSoundGrid()
+void InitSoundGrid_Class::InitSoundGrid()
 {
-    if (*g_011c63cc.Int() == 5)
+    if (*uGridsToLoad.Int() == 5)
     {
         unsigned int index1;
         for (index1 = 0; index1 < this->sound->GetFormID(); ++index1)
@@ -2329,14 +2352,14 @@ void FUN_0045c780_shell::InitSoundGrid()
             for (index2 = 0; index2 < this->sound->GetFormID(); ++index2)
             {
                 unsigned char value = 0;
-                if (DAT_011c3c0c)
+                if (reloadFlagA_011c3c0c)
                 {
                     if (index1 == 2 && index2 == 2)
                         value = 1;
                 }
                 else
                 {
-                    value = DAT_01017830[index1][index2];
+                    value = kSoundGridTable[index1][index2];
                 }
 
                 this->TES_SetHideLandBlendPassForGridCell(index1, index2, value);
@@ -2345,7 +2368,7 @@ void FUN_0045c780_shell::InitSoundGrid()
     }
 }
 
-struct FUN_0045c840_shell
+struct InitFromMatrix_Class
 {
     void* field_00;
     void* field_04;
@@ -2355,23 +2378,23 @@ struct FUN_0045c840_shell
     void InitFromMatrix();
 };
 
-extern unsigned char DAT_0101784c[];
-unsigned int __fastcall _ref_0084e3a0(void* object);
+extern unsigned char kMatrixInitGridTable[];
+unsigned int __fastcall GetFormID_0084e3a0(void* object);
 
 // @fnv 0x0045c840
 // pdb: TES::GetUnusedCachedParticleObject | TES.obj | retail, object-file run extension, low
 // pdb note: debug build links it to TES::HideFarLandNormalMaps
 // pdb params: apModel, arInstance
 // pdb locals: pcache, iresult, i
-void FUN_0045c840_shell::InitFromMatrix()
+void InitFromMatrix_Class::InitFromMatrix()
 {
-    if (*g_011c63cc.Int() == 5)
+    if (*uGridsToLoad.Int() == 5)
     {
-        for (unsigned int index1 = 0; index1 < _ref_0084e3a0(this->field_08); ++index1)
+        for (unsigned int index1 = 0; index1 < GetFormID_0084e3a0(this->field_08); ++index1)
         {
-            for (unsigned int index2 = 0; index2 < _ref_0084e3a0(this->field_08); ++index2)
+            for (unsigned int index2 = 0; index2 < GetFormID_0084e3a0(this->field_08); ++index2)
             {
-                unsigned char value = DAT_0101784c[index1 * 5 + index2];
+                unsigned char value = kMatrixInitGridTable[index1 * 5 + index2];
                 this->TES_SetSkipNormalMapsForGridCell(index1, index2, value);
             }
         }
@@ -2381,13 +2404,13 @@ void FUN_0045c840_shell::InitFromMatrix()
 
 struct LandscapeHeightQuery : TES
 {
-    TESObjectCELL* FUN_00451900(int, int);
+    TESObjectCELL* GetGridCellCell(int, int);
     bool GetLandHeightAt(const NiPoint3&, float&);
 };
 
 
 int _TruncateFloatToInt(float value);
-extern float DAT_01017824;
+extern float kFloat_m2048;
 extern int g_TES;
 
 
@@ -2410,9 +2433,9 @@ bool LandscapeHeightQuery::GetLandHeightAt(const NiPoint3& coord, float& height)
     icellX >>= 12;
     icellY >>= 12;
 
-    height = DAT_01017824;
+    height = kFloat_m2048;
 
-    TESObjectCELL* ptestcell = this->FUN_00451900(icellX, icellY);
+    TESObjectCELL* ptestcell = this->GetGridCellCell(icellX, icellY);
     if (ptestcell && ((TES*)g_TES)->IsCellBuffered(ptestcell, false))
         return ((TESObjectCELL*)ptestcell)->GetLandscape()->GetLandHeightAtPosition(coord, height);
 
@@ -2420,14 +2443,14 @@ bool LandscapeHeightQuery::GetLandHeightAt(const NiPoint3& coord, float& height)
 }
 
 
-// Writes four fixed-point bounds around m_24/m_28 expanded by half of g_011c63cc, offset by f.
+// Writes four fixed-point bounds around m_24/m_28 expanded by half of uGridsToLoad, offset by f.
 // @fnv 0x00451020
 void TES::GetLoadedAreaBounds(tagRECT* out, float f)
 {
-    int iMinX = (*(int*)((char*)this + 0x24)) - (int)((unsigned int)*g_011c63cc.Int() >> 1);
-    int cellY = (*(int*)((char*)this + 0x28)) - (int)((unsigned int)*g_011c63cc.Int() >> 1);
-    int iMaxX = (*(int*)((char*)this + 0x24)) + (int)((unsigned int)*g_011c63cc.Int() >> 1);
-    int top = (*(int*)((char*)this + 0x28)) + (int)((unsigned int)*g_011c63cc.Int() >> 1);
+    int iMinX = (*(int*)((char*)this + 0x24)) - (int)((unsigned int)*uGridsToLoad.Int() >> 1);
+    int cellY = (*(int*)((char*)this + 0x28)) - (int)((unsigned int)*uGridsToLoad.Int() >> 1);
+    int iMaxX = (*(int*)((char*)this + 0x24)) + (int)((unsigned int)*uGridsToLoad.Int() >> 1);
+    int top = (*(int*)((char*)this + 0x28)) + (int)((unsigned int)*uGridsToLoad.Int() >> 1);
 
     ((int*)out)[0] = (int)((float)(iMinX << 12) + f);
     ((int*)out)[3] = (int)((float)(cellY << 12) + f);
@@ -2440,6 +2463,7 @@ int __fastcall GetByteAtOffset38(void*);
 
 // Returns true if pObj is non-null and its state from GetByteAtOffset38 is 5 or 6, or is 2-4 when bFlag is zero.
 // @fnv 0x004511e0
+// src: XBOX_DEBUG_PDB 0x004511e0
 // pdb: TES::IsCellLoaded | TES.obj | debug, call graph, medium
 // pdb params: apCell, abIgnorebuffered
 bool TES::IsCellBuffered(TESObjectCELL* pObj, bool bFlag)
@@ -2486,7 +2510,7 @@ class ActorStateHandler
 
 // Detaches a flagged reference's scene node from its parent, then clears its 3D and active state.
 // @fnv 0x00451da0
-// src: XBOX_PDB 0x00451da0
+// src: XBOX_RETAIL_PDB 0x00451da0
 // pdb: TES::CleanTemp3D | TES.obj | retail, upstream name already matches, high
 // pdb params: apRef
 // pdb locals: pparent
@@ -2502,7 +2526,7 @@ void ActorStateHandler::TES_CleanTemp3D(ReferenceSceneStateAccess* apRef)
     }
 }
 
-extern "C" int __fastcall FUN_004503f0(void*);
+extern "C" int __fastcall GetCellStandValue(void*);
 extern "C" unsigned char __fastcall TESObjectCELL_GetAttached(void*);
 
 struct TESBuffer45130 : Zt5TES
@@ -2522,7 +2546,7 @@ void TESBuffer45130::TES_MoveToEndOfExteriorBuffer(TESObjectCELL* apCell)
         return;
 
     int index = 0;
-    int last = FUN_004503f0(&DAT_011c3c90) - 1;
+    int last = GetCellStandValue(&g_kGridCellCountSetting) - 1;
     for (; index < last; ++index)
     {
         if (apCell == ((TESObjectCELL**)m_ppCellBufferB)[index])
@@ -2589,14 +2613,14 @@ struct TES_ExteriorBuffer
 };
 
 // @fnv 0x00455200
-// src: XBOX_PDB 0x00455200
+// src: XBOX_RETAIL_PDB 0x00455200
 // pdb: TES::FreeExteriorBuffer | TES.obj | retail, upstream name already matches, high
 // pdb params: abBufferedonly, apWorldSpace
 // pdb locals: inumFreedCells, n
 unsigned int TES_ExteriorBuffer::TES_FreeExteriorBuffer(bool abBufferedonly, TESWorldSpace* apWorldSpace)
 {
     unsigned int ItemUpdateArray = 0;
-    for (unsigned int i = 0; i < ((BufferSizeSetting*)&DAT_011c3c90)->GetUInt(); i++)
+    for (unsigned int i = 0; i < ((BufferSizeSetting*)&g_kGridCellCountSetting)->GetUInt(); i++)
     {
         if (m_ppCellBufferB[i])
         {
@@ -2618,14 +2642,14 @@ unsigned int TES_ExteriorBuffer::TES_FreeExteriorBuffer(bool abBufferedonly, TES
     return ItemUpdateArray;
 }
 
-struct FUN_0043d4d0_cls
+struct Setting_Int_Class
 {
     unsigned int* Setting_Int();
 };
-extern FUN_0043d4d0_cls DAT_011c3e38;
-extern TESDataHandler* DAT_011c3f2c;
+extern Setting_Int_Class iInteriorBufferSize_011c3e38;
+extern TESDataHandler* g_dataHandler_011c3f2c_2;
 
-struct FUN_00455330_cls
+struct RemoveEntry_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -2647,29 +2671,29 @@ struct FUN_00455330_cls
 };
 
 // @fnv 0x00455330
-void FUN_00455330_cls::RemoveEntry(unsigned int value)
+void RemoveEntry_Class::RemoveEntry(unsigned int value)
 {
     unsigned int i;
-    for (i = 0; i < *DAT_011c3e38.Setting_Int(); i++)
+    for (i = 0; i < *iInteriorBufferSize_011c3e38.Setting_Int(); i++)
     {
         if (value == m_38[i])
         {
-            DAT_011c3f2c->RemoveCell(reinterpret_cast<TESObjectCELL*>(value));
+            g_dataHandler_011c3f2c_2->RemoveCell(reinterpret_cast<TESObjectCELL*>(value));
             m_38[i] = 0;
             break;
         }
     }
-    for (; i < *DAT_011c3e38.Setting_Int() - 1; i++)
+    for (; i < *iInteriorBufferSize_011c3e38.Setting_Int() - 1; i++)
     {
         m_38[i] = m_38[i + 1];
     }
-    m_38[*DAT_011c3e38.Setting_Int() - 1] = 0;
-    reinterpret_cast<FUN_00452e50_class*>(this)->TES_SetUpdateGridString();
+    m_38[*iInteriorBufferSize_011c3e38.Setting_Int() - 1] = 0;
+    reinterpret_cast<TES_SetUpdateGridString_Class*>(this)->TES_SetUpdateGridString();
 }
 
 struct LookupEntry
 {
-    unsigned int FUN_00726070();
+    unsigned int BSstrcat_00726070();
 };
 struct LookupResult
 {
@@ -2685,7 +2709,7 @@ struct LookupHandler
     bool TES_RemoveTextureImage(void* apfilename, unsigned int aiOtherRefs);
 };
 // @fnv 0x00456800
-// src: XBOX_RETAIL_PDB 0x00456800 (was COMMUNITY)
+// src: XBOX_RETAIL_PDB 0x00456800
 // pdb: TES::RemoveTextureImage | TES.obj | retail, object-file run extension, high
 // pdb params: apfilename, aiOtherRefs
 // pdb locals: sptexture
@@ -2695,7 +2719,7 @@ bool LookupHandler::TES_RemoveTextureImage(void* apfilename, unsigned int aiOthe
     FindTextureByPath(apfilename, &result);
     if (result.Modelloader_GetReferencedThis() != 0)
     {
-        if (result.Modelloader_GetReferencedThis()->FUN_00726070() <= aiOtherRefs + 2)
+        if (result.Modelloader_GetReferencedThis()->BSstrcat_00726070() <= aiOtherRefs + 2)
         {
             BSTexturePalette_RemoveTexture(result.Modelloader_GetReferencedThis());
             return true;
@@ -2704,29 +2728,29 @@ bool LookupHandler::TES_RemoveTextureImage(void* apfilename, unsigned int aiOthe
     return false;
 }
 
-struct FUN_004570d0_node;
+struct TESObjectCELL_node;
 
 struct InteriorCellQuery : TES
 {
-    FUN_004570d0_node* FUN_005f36f0();
+    TESObjectCELL_node* GetPrevPath_005f36f0();
 };
 
-struct FUN_004570d0_lst
+struct TES_PickWaterOnly_lst
 {
     unsigned int* Setting_Int();
 };
 
-struct FUN_004570d0_node
+struct TESObjectCELL_node
 {
     bool TESObjectCELL_PickWater(void* a1, int a2, int a3, float f);
 };
 
-extern InteriorCellQuery* DAT_011dea10;
-extern FUN_004570d0_lst DAT_011c63cc;
+extern InteriorCellQuery* g_TES_011dea10;
+extern TES_PickWaterOnly_lst uGridsToLoad_011c63cc;
 
 struct CellObjectQuery : TES
 {
-    FUN_004570d0_node** GetGridCell_00457050(unsigned int aix, unsigned int aiy);
+    TESObjectCELL_node** TES_GetGridCell(unsigned int aix, unsigned int aiy);
     bool TES_PickWaterOnly(void* a1, int a2, int a3, float f);
 };
 
@@ -2738,17 +2762,17 @@ bool CellObjectQuery::TES_PickWaterOnly(void* a1, int aiArg2, int aiArg3, float 
     bool result = false;
     if (a1 != 0)
     {
-        if (DAT_011dea10->FUN_005f36f0() != 0)
+        if (g_TES_011dea10->GetPrevPath_005f36f0() != 0)
         {
-            result = DAT_011dea10->FUN_005f36f0()->TESObjectCELL_PickWater(a1, aiArg2, aiArg3, afValue);
+            result = g_TES_011dea10->GetPrevPath_005f36f0()->TESObjectCELL_PickWater(a1, aiArg2, aiArg3, afValue);
         }
         else
         {
-            for (unsigned int i = 0; i < *DAT_011c63cc.Setting_Int(); i++)
+            for (unsigned int i = 0; i < *uGridsToLoad_011c63cc.Setting_Int(); i++)
             {
-                for (unsigned int j = 0; j < *DAT_011c63cc.Setting_Int(); j++)
+                for (unsigned int j = 0; j < *uGridsToLoad_011c63cc.Setting_Int(); j++)
                 {
-                    FUN_004570d0_node* n = *this->GetGridCell_00457050(i, j);
+                    TESObjectCELL_node* n = *this->TES_GetGridCell(i, j);
                     if (n != 0)
                     {
                         if (n->TESObjectCELL_PickWater(a1, aiArg2, aiArg3, afValue))
@@ -2763,23 +2787,23 @@ bool CellObjectQuery::TES_PickWaterOnly(void* a1, int aiArg2, int aiArg3, float 
     return result;
 }
 
-namespace fnv_00457620 {
+namespace fnv_GetLandGeometry {
 extern int __cdecl FloatToInt(float value);
 
 struct CellAvailabilityQuery : TES
 {
-    unsigned char FUN_004511e0(TESObjectCELL* cell, bool flag);
+    unsigned char IsCellLoaded(TESObjectCELL* cell, bool flag);
 };
-extern CellAvailabilityQuery* DAT_011dea10;
+extern CellAvailabilityQuery* g_TES_011dea10;
 
-struct FUN_00457620_nodeowner
+struct TESObjectLAND_nodeowner
 {
-    int GetGeometry_0053f0e0();
+    int GetGeometry();
 };
 
-struct FUN_00457620_cellhost
+struct TESObjectCELL_cellhost
 {
-    FUN_00457620_nodeowner* TESObjectCELL_GetLand(const float* pos);
+    TESObjectLAND_nodeowner* TESObjectCELL_GetLand(const float* pos);
 };
 
 struct TerrainMaterialQuery : TES
@@ -2788,7 +2812,7 @@ struct TerrainMaterialQuery : TES
 };
 
 // @fnv 0x00457620
-// src: XBOX_PDB 0x00457620
+// src: XBOX_RETAIL_PDB 0x00457620
 // pdb: TES::GetLandGeometry | TES.obj | retail, upstream name already matches, high
 // pdb params: acoord
 // pdb locals: icellX, icellY, ptestcell
@@ -2809,16 +2833,16 @@ int TerrainMaterialQuery::TES_GetLandGeometry(const float* acoord)
     TESObjectCELL* cell5 = ((TESCoordinateLookup*)this)->FindCell(cellX, cellY2);
     if (cell5 != 0)
     {
-        if (DAT_011dea10->FUN_004511e0(cell5, false))
+        if (g_TES_011dea10->IsCellLoaded(cell5, false))
         {
-            return ((FUN_00457620_cellhost*)cell5)->TESObjectCELL_GetLand(acoord)->GetGeometry_0053f0e0();
+            return ((TESObjectCELL_cellhost*)cell5)->TESObjectCELL_GetLand(acoord)->GetGeometry();
         }
     }
     return 0;
 }
-}  // namespace fnv_00457620
+}  // namespace fnv_GetLandGeometry
 
-namespace fnv_00457be0 {
+namespace fnv_InitModelsToLoad {
 struct CellProxy
 {
     bool TESObjectCELL_GetLoaded();
@@ -2826,14 +2850,14 @@ struct CellProxy
 };
 struct GridProxy
 {
-    bool FUN_004ba5a0(unsigned int, unsigned int);
-    CellProxy* FUN_004ba490(unsigned int, unsigned int);
+    bool GetAttached(unsigned int, unsigned int);
+    CellProxy* GridCellArray_Get(unsigned int, unsigned int);
 };
 struct WorldProxy
 {
     CellProxy* TESWorldSpace_LoadCell(int, int);
 };
-extern TESDataHandler* DAT_011c3f2c;
+extern TESDataHandler* g_dataHandler_011c3f2c_2;
 struct OwnerProxy
 {
     int unk00;
@@ -2871,13 +2895,13 @@ struct OwnerProxy
     int unk80;
     int unk84;
     WorldProxy* world;
-    WorldProxy* FUN_004fd3e0();
+    WorldProxy* GetHitSound_004fd3e0();
     void TES_ShowLoadingMenu(int, WorldProxy*, int);
     void TES_InitModelsToLoad(int);
 };
-// Scans a grid-sized area around x/y, skipping cells by mode, and sums cell values into a total that triggers FUN_00457d70 when nonzero.
+// Scans a grid-sized area around x/y, skipping cells by mode, and sums cell values into a total that triggers ShowLoadingMenu when nonzero.
 // @fnv 0x00457be0
-// src: XBOX_PDB 0x00457be0
+// src: XBOX_RETAIL_PDB 0x00457be0
 // pdb: TES::InitModelsToLoad | TES.obj | retail, upstream name already matches, high
 // pdb params: aeType
 // pdb locals: icellX, icellY, imodelsToLoad, x, y, pcell
@@ -2885,29 +2909,29 @@ void OwnerProxy::TES_InitModelsToLoad(int aeType)
 {
     unsigned int h, p;
     int a = 0;
-    int s = x - ((unsigned int)*g_011c63cc.Int() >> 1);
-    int i = y - ((unsigned int)*g_011c63cc.Int() >> 1);
-    for (h = 0; h < (unsigned int)*g_011c63cc.Int(); ++h)
+    int s = x - ((unsigned int)*uGridsToLoad.Int() >> 1);
+    int i = y - ((unsigned int)*uGridsToLoad.Int() >> 1);
+    for (h = 0; h < (unsigned int)*uGridsToLoad.Int(); ++h)
     {
-        for (p = 0; p < (unsigned int)*g_011c63cc.Int(); ++p)
+        for (p = 0; p < (unsigned int)*uGridsToLoad.Int(); ++p)
         {
             switch (aeType)
             {
             case 0:
-                if (grid->FUN_004ba5a0(h, p))
+                if (grid->GetAttached(h, p))
                     continue;
                 break;
             case 1:
-                if (grid->FUN_004ba490(h, p))
+                if (grid->GridCellArray_Get(h, p))
                     continue;
                 break;
             }
-            if (FUN_004fd3e0())
+            if (GetHitSound_004fd3e0())
             {
                 CellProxy* f = 0;
                 f = world->TESWorldSpace_LoadCell(s + h, i + p);
                 if (!f)
-                    f = (CellProxy*)DAT_011c3f2c->GetCellAtGridPosition(s + h, i + p, (TESWorldSpace*)FUN_004fd3e0(), true);
+                    f = (CellProxy*)g_dataHandler_011c3f2c_2->GetCellAtGridPosition(s + h, i + p, (TESWorldSpace*)GetHitSound_004fd3e0(), true);
                 if (f && !f->TESObjectCELL_GetLoaded())
                     a += f->GetRaceListSize();
             }
@@ -2916,32 +2940,32 @@ void OwnerProxy::TES_InitModelsToLoad(int aeType)
     if (a)
         TES_ShowLoadingMenu(1, world, 0);
 }
-}  // namespace fnv_00457be0
+}  // namespace fnv_InitModelsToLoad
 
-struct FUN_00458f90_shell
+struct ClearDeadCountList_Class
 {
     void TES_ClearDeadCountList();
 };
 struct G2List : G2
 {
-    void FUN_00470470();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 
-// Walks the list at this+0x9c, deleting each referenced object, then calls FUN_00470470 on the list.
+// Walks the list at this+0x9c, deleting each referenced object, then calls BSSimpleList_VATS_COMMAND_RemoveAll on the list.
 // @fnv 0x00458f90
-// src: XBOX_PDB 0x00458f90
+// src: XBOX_RETAIL_PDB 0x00458f90
 // pdb: TES::ClearDeadCountList | TES.obj | retail, upstream name already matches, high
 // pdb locals: plist, pdead
-void FUN_00458f90_shell::TES_ClearDeadCountList()
+void ClearDeadCountList_Class::TES_ClearDeadCountList()
 {
     G2* entry = (G2*)((char*)this + 0x9c);
-    while (entry != 0 && *entry->_ref_006815c0() != 0)
+    while (entry != 0 && *entry->GetItem_ref_006815c0() != 0)
     {
-        int* object = *entry->_ref_006815c0();
+        int* object = *entry->GetItem_ref_006815c0();
         delete object;
-        entry = (G2*)entry->_ref_00726070();
+        entry = (G2*)entry->BSstrcat_00726070_2();
     }
-    ((G2List*)((char*)this + 0x9c))->FUN_00470470();
+    ((G2List*)((char*)this + 0x9c))->BSSimpleList_VATS_COMMAND_RemoveAll();
 }
 
 struct SaveFormRecord
@@ -2953,15 +2977,15 @@ struct SaveFormRecord
 struct SaveState
 {
     bool TESSaveLoadGame_UseSaveGameBlocks();
-    unsigned char FUN_008df040();
-    SaveFormRecord* FUN_004fd3e0();
+    unsigned char Version();
+    SaveFormRecord* GetHitSound_004fd3e0();
 };
-extern SaveState* DAT_011de45c;
+extern SaveState* g_TESSaveLoadGame_011de45c_2;
 struct SaveLogSetting
 {
-    bool* FUN_00408d60();
+    bool* Bool_00408d60();
 };
-extern SaveLogSetting DAT_011de4e8;
+extern SaveLogSetting bDebugSaveBuffer_011de4e8;
 struct SaveForm
 {
     virtual void Reserved0();
@@ -3044,54 +3068,54 @@ struct SaveForm
 };
 SaveForm* LookupSaveForm(unsigned int);
 void ProgramFlow(const char*, ...);
-extern const char DAT_01017874[];
-extern const char DAT_01012cb0[];
-extern const char DAT_01012c78[];
+extern const char str_DFallout3PlatformsCommonCodeFallout[];
+extern const char str_GetSaveSizeForFormWithFlagsEndingAt[];
+extern const char str_GetSaveSizeEndingAtLineInFile[];
 struct SaveItemList
 {
-    unsigned int FUN_005ae380();
+    unsigned int srand_005ae380();
 };
 struct SaveSizeOwner
 {
-    SaveItemList* FUN_0050d100();
+    SaveItemList* GetLightData();
     unsigned short TES_GetSaveSize();
 };
 // @fnv 0x00459100
-// src: XBOX_PDB 0x00459100
+// src: XBOX_RETAIL_PDB 0x00459100
 // pdb: TES::GetSaveSize | TES.obj | retail, upstream name already matches, high
 // pdb locals: isize, itempStartSize, plist, pheader, pform
 unsigned short SaveSizeOwner::TES_GetSaveSize()
 {
     unsigned short size = 0;
     unsigned short originalSize = size;
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         size += 4;
         size += 2;
     }
-    SaveItemList* items3 = FUN_0050d100();
+    SaveItemList* items3 = GetLightData();
     size += 4;
-    size += items3->FUN_005ae380() * 6;
-    if (DAT_011de45c->FUN_008df040() >= 50)
+    size += items3->srand_005ae380() * 6;
+    if (g_TESSaveLoadGame_011de45c_2->Version() >= 50)
         size += 4;
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
-        SaveFormRecord* record6 = DAT_011de45c->FUN_004fd3e0();
+        SaveFormRecord* record6 = g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (record6)
         {
             SaveForm* form = LookupSaveForm(record6->formId);
-            ProgramFlow(DAT_01012cb0, size - originalSize, record6->formId, form->GetDebugName(),
-                         *reinterpret_cast<unsigned int*>(record6->flags), 6274, DAT_01017874);
+            ProgramFlow(str_GetSaveSizeForFormWithFlagsEndingAt, size - originalSize, record6->formId, form->GetDebugName(),
+                         *reinterpret_cast<unsigned int*>(record6->flags), 6274, str_DFallout3PlatformsCommonCodeFallout);
         }
         else
         {
-            ProgramFlow(DAT_01012c78, size - originalSize, 6274, DAT_01017874);
+            ProgramFlow(str_GetSaveSizeEndingAtLineInFile, size - originalSize, 6274, str_DFallout3PlatformsCommonCodeFallout);
         }
     }
     return size;
 }
 
-namespace fnv_00459750 {
+namespace fnv_FinishLoadGame {
 struct ArrHead
 {
     int count;
@@ -3100,62 +3124,63 @@ struct ArrAccessor
 {
     ArrHead* Setting_Int();
 };
-extern char DAT_011c3e38;
-extern unsigned int DAT_011dea10;
+extern char iInteriorBufferSize_011c3e38;
+extern unsigned int g_TES_011dea10;
 struct ItemX
 {
     void TESObjectCELL_UpdateSounds();
 };
 struct MgrX
 {
-    bool FUN_004511e0(ItemX* item, int flag);
+    bool IsCellLoaded(ItemX* item, int flag);
 };
 struct ResX
 {
-    void FUN_00628da0();
+    void Clear();
 };
 struct SubX
 {
     ResX* Modelloader_GetReferencedThis();
 };
 
-// Iterates m_38 and m_3C, calling FUN_0054ba00 on non-null entries accepted by FUN_004511e0, then calls FUN_00628da0 on the result of m_C0.FUN_00559450().
+// Iterates m_38 and m_3C, calling UpdateSounds on non-null entries accepted by IsCellLoaded, then calls Clear on the result of m_C0.ImageSpaceManager().
 // @fnv 0x00459750
-} // namespace fnv_00459750
+// src: XBOX_RETAIL_PDB 0x00459750
+} // namespace fnv_FinishLoadGame
 // src: XBOX_RETAIL_PDB 0x00459750
 // pdb: TES::FinishLoadGame | TES.obj | retail, call graph, high
 // pdb params: apLoadGameBuffer
 // pdb locals: i
 void TES::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    using namespace fnv_00459750;
-    for (int i = 0; i < reinterpret_cast<ArrAccessor*>(&fnv_00459750::DAT_011c3e38)->Setting_Int()->count; i++)
+    using namespace fnv_FinishLoadGame;
+    for (int i = 0; i < reinterpret_cast<ArrAccessor*>(&fnv_FinishLoadGame::iInteriorBufferSize_011c3e38)->Setting_Int()->count; i++)
     {
-        if ((*(fnv_00459750::ItemX***)((char*)this + 0x38))[i] != 0)
+        if ((*(fnv_FinishLoadGame::ItemX***)((char*)this + 0x38))[i] != 0)
         {
-            if (reinterpret_cast<MgrX*>(fnv_00459750::DAT_011dea10)->FUN_004511e0((*(fnv_00459750::ItemX***)((char*)this + 0x38))[i], 1))
+            if (reinterpret_cast<MgrX*>(fnv_FinishLoadGame::g_TES_011dea10)->IsCellLoaded((*(fnv_FinishLoadGame::ItemX***)((char*)this + 0x38))[i], 1))
             {
-                (*(fnv_00459750::ItemX***)((char*)this + 0x38))[i]->TESObjectCELL_UpdateSounds();
+                (*(fnv_FinishLoadGame::ItemX***)((char*)this + 0x38))[i]->TESObjectCELL_UpdateSounds();
             }
         }
     }
-    for (int j = 0; j < reinterpret_cast<ArrAccessor*>(&::DAT_011c3c90)->Setting_Int()->count; j++)
+    for (int j = 0; j < reinterpret_cast<ArrAccessor*>(&::g_kGridCellCountSetting)->Setting_Int()->count; j++)
     {
-        if ((*(fnv_00459750::ItemX***)((char*)this + 0x3c))[j] != 0)
+        if ((*(fnv_FinishLoadGame::ItemX***)((char*)this + 0x3c))[j] != 0)
         {
-            if (reinterpret_cast<MgrX*>(fnv_00459750::DAT_011dea10)->FUN_004511e0((*(fnv_00459750::ItemX***)((char*)this + 0x3c))[j], 1))
+            if (reinterpret_cast<MgrX*>(fnv_FinishLoadGame::g_TES_011dea10)->IsCellLoaded((*(fnv_FinishLoadGame::ItemX***)((char*)this + 0x3c))[j], 1))
             {
-                (*(fnv_00459750::ItemX***)((char*)this + 0x3c))[j]->TESObjectCELL_UpdateSounds();
+                (*(fnv_FinishLoadGame::ItemX***)((char*)this + 0x3c))[j]->TESObjectCELL_UpdateSounds();
             }
         }
     }
-    (*(fnv_00459750::SubX*)((char*)this + 0xc0)).Modelloader_GetReferencedThis()->FUN_00628da0();
+    (*(fnv_FinishLoadGame::SubX*)((char*)this + 0xc0)).Modelloader_GetReferencedThis()->Clear();
 }
-namespace fnv_00459750 {
+namespace fnv_FinishLoadGame {
 
-}  // namespace fnv_00459750
+}  // namespace fnv_FinishLoadGame
 
-namespace fnv_00459870 {
+namespace fnv_CreateFurnitureList {
 struct ArrHead
 {
     unsigned int count;
@@ -3164,61 +3189,62 @@ struct ArrAccessor
 {
     ArrHead* Setting_Int();
 };
-extern char DAT_011c63cc;
+extern char uGridsToLoad_011c63cc;
 struct ItemNode
 {
     void AddFurnitureToList(void* apFurnList);
 };
 struct Lookup
 {
-    ItemNode** FUN_004ba490(unsigned int aiX, unsigned int aiY);
+    ItemNode** GridCellArray_Get(unsigned int aiX, unsigned int aiY);
 };
 
-// If m_34 is set, calls FUN_0054ca00 on it with &m_94; otherwise iterates all index pairs via m_08->FUN_004ba490 and calls FUN_0054ca00 on each node.
+// If m_34 is set, calls AddFurnitureToList on it with &m_94; otherwise iterates all index pairs via m_08->GridCellArray_Get and calls AddFurnitureToList on each node.
 // @fnv 0x00459870
+// src: XBOX_RETAIL_PDB 0x00459870
 // pdb: TES::CreateFurnitureList | TES.obj | retail, call graph, high
 // pdb locals: x, y, pcell, pgridcell
-} // namespace fnv_00459870
+} // namespace fnv_CreateFurnitureList
 void TES::ProcessItemNodes()
 {
-    using namespace fnv_00459870;
-    if ((*(fnv_00459870::ItemNode**)((char*)this + 0x34)) != 0)
+    using namespace fnv_CreateFurnitureList;
+    if ((*(fnv_CreateFurnitureList::ItemNode**)((char*)this + 0x34)) != 0)
     {
-        (*(fnv_00459870::ItemNode**)((char*)this + 0x34))->AddFurnitureToList(&(*(int*)((char*)this + 0x94)));
+        (*(fnv_CreateFurnitureList::ItemNode**)((char*)this + 0x34))->AddFurnitureToList(&(*(int*)((char*)this + 0x94)));
     }
     else
     {
-        for (unsigned int i = 0; i < reinterpret_cast<ArrAccessor*>(&fnv_00459870::DAT_011c63cc)->Setting_Int()->count; i++)
+        for (unsigned int i = 0; i < reinterpret_cast<ArrAccessor*>(&fnv_CreateFurnitureList::uGridsToLoad_011c63cc)->Setting_Int()->count; i++)
         {
-            for (unsigned int j = 0; j < reinterpret_cast<ArrAccessor*>(&fnv_00459870::DAT_011c63cc)->Setting_Int()->count; j++)
+            for (unsigned int j = 0; j < reinterpret_cast<ArrAccessor*>(&fnv_CreateFurnitureList::uGridsToLoad_011c63cc)->Setting_Int()->count; j++)
             {
-                ItemNode** tmp = (*(fnv_00459870::Lookup**)((char*)this + 0x8))->FUN_004ba490(i, j);
+                ItemNode** tmp = (*(fnv_CreateFurnitureList::Lookup**)((char*)this + 0x8))->GridCellArray_Get(i, j);
                 ItemNode* val = *tmp;
                 val->AddFurnitureToList(&(*(int*)((char*)this + 0x94)));
             }
         }
     }
 }
-namespace fnv_00459870 {
+namespace fnv_CreateFurnitureList {
 
-}  // namespace fnv_00459870
+}  // namespace fnv_CreateFurnitureList
 
-struct FUN_00459920_reference
+struct TESObjectCELL_reference
 {
     bool TESObjectCELL_GetAttached();
     void QueueReferences(int abHighPriorityOnly);
 };
 struct ReferenceSoundGrid : GridCellArray
 {
-    FUN_00459920_reference** FUN_004ba490(unsigned int aiX, unsigned int aiY);
+    TESObjectCELL_reference** GridCellArray_Get(unsigned int aiX, unsigned int aiY);
 };
 struct ReferenceSoundReset : TES
 {
-    FUN_00459920_reference* FUN_005f36f0();
+    TESObjectCELL_reference* GetPrevPath_005f36f0();
     void TES_QueueReferencesForAttachedCells();
 };
 // @fnv 0x00459920
-// src: XBOX_PDB 0x00459920
+// src: XBOX_RETAIL_PDB 0x00459920
 // pdb: TES::QueueReferencesForAttachedCells | TES.obj | retail, upstream name already matches, high
 // pdb locals: x, y, pcell, pgridcell
 void ReferenceSoundReset::TES_QueueReferencesForAttachedCells()
@@ -3226,15 +3252,15 @@ void ReferenceSoundReset::TES_QueueReferencesForAttachedCells()
     if (!g_dataHandler)
         return;
 
-    if (FUN_005f36f0() && FUN_005f36f0()->TESObjectCELL_GetAttached())
-        FUN_005f36f0()->QueueReferences(0);
+    if (GetPrevPath_005f36f0() && GetPrevPath_005f36f0()->TESObjectCELL_GetAttached())
+        GetPrevPath_005f36f0()->QueueReferences(0);
 
-    for (unsigned int column = 0; column < static_cast<unsigned int>(*g_011c63cc.Int()); ++column)
+    for (unsigned int column = 0; column < static_cast<unsigned int>(*uGridsToLoad.Int()); ++column)
     {
-        for (unsigned int row = 0; row < static_cast<unsigned int>(*g_011c63cc.Int()); ++row)
+        for (unsigned int row = 0; row < static_cast<unsigned int>(*uGridsToLoad.Int()); ++row)
         {
-            FUN_00459920_reference* object;
-            FUN_00459920_reference** entry = (*(ReferenceSoundGrid**)((char*)this + 0x8))->FUN_004ba490(column, row);
+            TESObjectCELL_reference* object;
+            TESObjectCELL_reference** entry = (*(ReferenceSoundGrid**)((char*)this + 0x8))->GridCellArray_Get(column, row);
             object = *entry;
             if (object && object->TESObjectCELL_GetAttached())
                 object->QueueReferences(0);
@@ -3245,7 +3271,7 @@ void ReferenceSoundReset::TES_QueueReferencesForAttachedCells()
 
 unsigned int __fastcall DetailedActorPathHandler_GetCurrentNodeIndex(char* apName);
 
-extern GlobalObject_0045cf30 g_011c7b98;
+extern ConstructBoolSetting_GlobalObject bUsePerWorldSpaceWaterNoise;
 
 struct NiSourceTexture;
 
@@ -3268,7 +3294,7 @@ struct WaterTextureLoader
     void LoadWaterTextures();
 };
 
-// Iterates the water form list and, unless g_011c7b98.Bool() is set, creates and assigns a texture image for each form that has a texture.
+// Iterates the water form list and, unless bUsePerWorldSpaceWaterNoise.Bool() is set, creates and assigns a texture image for each form that has a texture.
 // @fnv 0x0045a600
 // pdb: TES::PreloadPlaceableWaterNoiseTextures | TES.obj | debug, object-file run extension, low
 // pdb locals: tempMemContext, pwaterlist, pwater, spSourceTexture
@@ -3276,7 +3302,7 @@ void WaterTextureLoader::LoadWaterTextures()
 {
     AutoMemContext kMemContext(29, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TES.cpp", 7207);
     DetailedActorPathHandler_GetCurrentNodeIndex((char*)this);
-    if (*g_011c7b98.Bool())
+    if (*bUsePerWorldSpaceWaterNoise.Bool())
         return;
     WaterFormNode* pNode = (WaterFormNode*)g_dataHandler->GetTESWaterFormList();
     while (pNode && !pNode->IsEmpty())
@@ -3363,6 +3389,7 @@ struct ModelCloneOwner
 };
 
 // @fnv 0x0045a9a0
+// src: XBOX_DEBUG_PDB 0x0045a9a0
 // pdb: TES::AddTemporaryParticleObjectToCache | TES.obj | debug, call graph, high
 // pdb params: apObject
 // pdb locals: pnew, pcache, i
@@ -3473,7 +3500,7 @@ struct NavMeshHolder
 
 extern "C" void __cdecl Warning_005b5e40(const char*);
 
-struct FUN_0045afb0_cls
+struct SetNavMeshInfoMap_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -3528,9 +3555,10 @@ struct FUN_0045afb0_cls
 };
 
 // @fnv 0x0045afb0
+// src: XBOX_RETAIL_PDB 0x0045afb0
 // pdb: TES::SetNavMeshInfoMap | TES.obj | retail, object-file run extension, high
 // pdb params: apNavMeshInfoMap
-void FUN_0045afb0_cls::SetNavMeshMaps(NavMeshHolder* apNavMeshInfoMap)
+void SetNavMeshInfoMap_Class::SetNavMeshMaps(NavMeshHolder* apNavMeshInfoMap)
 {
     if (m_pNavMeshMaps != 0)
     {
@@ -3545,7 +3573,7 @@ void FUN_0045afb0_cls::SetNavMeshMaps(NavMeshHolder* apNavMeshInfoMap)
     m_pNavMeshMaps = apNavMeshInfoMap;
 }
 
-namespace fnv_0045bc80 {
+namespace fnv_ResetAllMultiBoundNodes {
 struct Obj;
 struct BigV
 {
@@ -3669,18 +3697,18 @@ struct BigV
 };
 struct Obj
 {
-    Obj* FUN_00456fc0(int);
-    unsigned int FUN_0043b480();
-    Obj* FUN_0043b4a0(unsigned int);
-    Obj* FUN_006629f0();
+    Obj* GetChildNode(int);
+    unsigned int GetArrayCount();
+    Obj* NiNode_GetAt(unsigned int);
+    Obj* GetAnimationData();
     Obj* NiObjectNET_GetControllers();
     void ClearField();
-    Obj* FUN_00586170();
-    void FUN_006fd130();
-    Obj* FUN_004ba490(int, int);
+    Obj* GetWorldTerrainManager();
+    void ResetMultiBoundResults();
+    Obj* GridCellArray_Get(int, int);
     Obj* ShadowSceneNode_QPortalGraph();
-    Obj* FUN_00413f40();
-    Obj* FUN_00891170();
+    Obj* GetName_Class();
+    Obj* GetFilename();
     unsigned char NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
     Obj* Modelloader_GetReferencedThis();
     Obj* NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetNext(Obj**);
@@ -3689,23 +3717,23 @@ struct Obj
     Obj* SetFieldCC(int);
     Obj* TESCombatStyle_GetAdvancedData();
     Obj* Sky_GetSunLightSpecularColor();
-    Obj* ComputeValue_005a8080();
+    Obj* GetRankDataList_005a8080();
     int DereferenceIfNotNull(Obj*);
     Obj* AddEight(Obj*);
     int BGSSaveFormBuffer_GetForm();
-    Obj* FUN_006733e0();
+    Obj* GetParentQuest_006733e0();
     Obj* BSPortal_QSharedGeometryNode();
-    Obj* FUN_004f9bf0();
+    Obj* GetItemList();
     void InitFromArg(int);
     Obj* NiNode_GetAtChecked(int);
 };
 
 
 
-extern SettingT_GameSettingCollection_ DAT_011c63cc;
+extern SettingT_GameSettingCollection_ uGridsToLoad_011c63cc;
 
-extern char DAT_01202e74;
-Obj* __cdecl FUN_00450b80(int);
+extern char BSMultiBoundNode_ms_RTTI;
+Obj* __cdecl GetShadowSceneNodeForIndex_00450b80(int);
 unsigned int __fastcall DetailedActorPathHandler_GetCurrentNodeIndex(char*);
 bool __cdecl NiObject_IsExactKindOf(char*, Obj*);
 struct ThisC
@@ -3718,7 +3746,7 @@ struct ThisC
     void TES_ResetAllMultiBoundNodes(unsigned char abLandscape, unsigned char abRooms);
 };
 // @fnv 0x0045bc80
-// src: COMMUNITY 0x0045bc80
+// src: XBOX_RETAIL_PDB 0x0045bc80
 // pdb: TES::ResetAllMultiBoundNodes | TES.obj | retail, upstream name already matches, high
 // pdb params: abLandscape, abRooms
 // pdb locals: pavobj, pnode, i, pmbnode, pterrain, x, y, pobjcell, pgridcell, kiter, klist, poccluder, sptestroom, kocciter, kportaliter, pportal, pocc, pgroup, next, iter, waternext, wateriter, pwater, pref
@@ -3731,18 +3759,18 @@ void ThisC::TES_ResetAllMultiBoundNodes(unsigned char abLandscape, unsigned char
         Obj* head;
         if (!!m_34)
         {
-            list = m_34->FUN_00456fc0(7);
+            list = m_34->GetChildNode(7);
             if (list != 0)
             {
-                for (ii = 0; ii < list->FUN_0043b480(); ii++)
+                for (ii = 0; ii < list->GetArrayCount(); ii++)
                 {
-                    formPtr = list->FUN_0043b4a0(ii);
+                    formPtr = list->NiNode_GetAt(ii);
                     if (formPtr != 0)
                     {
                         head = formPtr;
                         if (((BigV*)head)->v65chk() == 0)
                         {
-                            head->FUN_006629f0()->NiObjectNET_GetControllers()->ClearField();
+                            head->GetAnimationData()->NiObjectNET_GetControllers()->ClearField();
                         }
                     }
                 }
@@ -3751,45 +3779,45 @@ void ThisC::TES_ResetAllMultiBoundNodes(unsigned char abLandscape, unsigned char
         else
         {
             Obj* ptr =
-                ((EffectSetting*)this)->GetHitSound() ? reinterpret_cast<Obj*>(((TESSound*)((EffectSetting*)this)->GetHitSound())->FUN_00586170()) : 0;
+                ((EffectSetting*)this)->GetHitSound() ? reinterpret_cast<Obj*>(((TESSound*)((EffectSetting*)this)->GetHitSound())->GetWorldTerrainManager()) : 0;
             if (ptr != 0)
-                ptr->FUN_006fd130();
+                ptr->ResetMultiBoundResults();
             unsigned int j;
-            for (j = 0; j < (unsigned int)*DAT_011c63cc.Setting_Int(); j++)
+            for (j = 0; j < (unsigned int)*uGridsToLoad_011c63cc.Setting_Int(); j++)
             {
                 unsigned int k;
-                for (k = 0; k < (unsigned int)*DAT_011c63cc.Setting_Int(); k++)
+                for (k = 0; k < (unsigned int)*uGridsToLoad_011c63cc.Setting_Int(); k++)
                 {
-                    Obj* e4 = m_08->FUN_004ba490(j, k);
+                    Obj* e4 = m_08->GridCellArray_Get(j, k);
                     Obj* discB = *(Obj**)e4;
                     if (discB != 0)
                     {
-                        Obj* c = discB->FUN_00456fc0(7);
+                        Obj* c = discB->GetChildNode(7);
                         if (c != 0)
                         {
                             unsigned int l;
-                            for (l = 0; l < c->FUN_0043b480(); l++)
+                            for (l = 0; l < c->GetArrayCount(); l++)
                             {
-                                Obj* e2 = c->FUN_0043b4a0(l);
+                                Obj* e2 = c->NiNode_GetAt(l);
                                 if (e2 != 0)
                                 {
                                     Obj* m = e2;
                                     ((BigV*)m)->v47bc();
-                                    m->FUN_006629f0()->NiObjectNET_GetControllers()->ClearField();
+                                    m->GetAnimationData()->NiObjectNET_GetControllers()->ClearField();
                                 }
                             }
                         }
                         if (abLandscape != 0)
                         {
-                            c = discB->FUN_00456fc0(2);
+                            c = discB->GetChildNode(2);
                             unsigned int nxtBase;
-                            for (nxtBase = 0; nxtBase < c->FUN_0043b480(); nxtBase++)
+                            for (nxtBase = 0; nxtBase < c->GetArrayCount(); nxtBase++)
                             {
-                                Obj* e3 = c->FUN_0043b4a0(nxtBase);
+                                Obj* e3 = c->NiNode_GetAt(nxtBase);
                                 if (e3 != 0)
                                 {
                                     Obj* h3 = e3;
-                                    h3->FUN_006629f0()->NiObjectNET_GetControllers()->ClearField();
+                                    h3->GetAnimationData()->NiObjectNET_GetControllers()->ClearField();
                                 }
                             }
                         }
@@ -3798,31 +3826,31 @@ void ThisC::TES_ResetAllMultiBoundNodes(unsigned char abLandscape, unsigned char
             }
         }
     }
-    Obj* it2 = FUN_00450b80(0)->NiNode_GetAtChecked(6);
+    Obj* it2 = GetShadowSceneNodeForIndex_00450b80(0)->NiNode_GetAtChecked(6);
     Obj* pList = it2 ? ((BigV*)it2)->v3ret() : 0;
     if (pList != 0)
     {
         unsigned int i2;
-        for (i2 = 0; i2 < pList->FUN_0043b480(); i2++)
+        for (i2 = 0; i2 < pList->GetArrayCount(); i2++)
         {
-            Obj* cell = pList->FUN_0043b4a0(i2);
+            Obj* cell = pList->NiNode_GetAt(i2);
             if (cell != 0)
             {
                 Obj* h4 = cell;
-                h4->FUN_006629f0()->NiObjectNET_GetControllers()->ClearField();
+                h4->GetAnimationData()->NiObjectNET_GetControllers()->ClearField();
             }
         }
     }
-    if (FUN_00450b80(0)->ShadowSceneNode_QPortalGraph() != 0)
+    if (GetShadowSceneNodeForIndex_00450b80(0)->ShadowSceneNode_QPortalGraph() != 0)
     {
-        Obj* z = FUN_00450b80(0)->ShadowSceneNode_QPortalGraph()->FUN_00413f40()->Modelloader_GetReferencedThis();
+        Obj* z = GetShadowSceneNodeForIndex_00450b80(0)->ShadowSceneNode_QPortalGraph()->GetName_Class()->Modelloader_GetReferencedThis();
         while (z != 0)
         {
-            Obj* next6c = *(Obj**)FUN_00450b80(0)->ShadowSceneNode_QPortalGraph()->FUN_00413f40()->NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetNext(&z);
+            Obj* next6c = *(Obj**)GetShadowSceneNodeForIndex_00450b80(0)->ShadowSceneNode_QPortalGraph()->GetName_Class()->NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetNext(&z);
             if (next6c != 0)
                 next6c->ClearField40();
         }
-        Obj* obj2 = FUN_00450b80(0)->ShadowSceneNode_QPortalGraph()->FUN_00891170();
+        Obj* obj2 = GetShadowSceneNodeForIndex_00450b80(0)->ShadowSceneNode_QPortalGraph()->GetFilename();
         if (obj2->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty() == 0)
         {
             if (abRooms != 0)
@@ -3843,9 +3871,9 @@ void ThisC::TES_ResetAllMultiBoundNodes(unsigned char abLandscape, unsigned char
                             if (nxt != 0)
                             {
                                 nxt->ClearField40();
-                                if (nxt->BSPortal_QSharedGeometryNode()->FUN_004f9bf0() != 0)
+                                if (nxt->BSPortal_QSharedGeometryNode()->GetItemList() != 0)
                                 {
-                                    nxt->BSPortal_QSharedGeometryNode()->FUN_004f9bf0()->InitFromArg(0);
+                                    nxt->BSPortal_QSharedGeometryNode()->GetItemList()->InitFromArg(0);
                                 }
                             }
                         }
@@ -3869,14 +3897,14 @@ void ThisC::TES_ResetAllMultiBoundNodes(unsigned char abLandscape, unsigned char
         if (((Obj*)DetailedActorPathHandler_GetCurrentNodeIndex((char*)this)) != 0)
         {
             node = 0;
-            base = ((Obj*)DetailedActorPathHandler_GetCurrentNodeIndex((char*)this))->ComputeValue_005a8080()->Modelloader_GetReferencedThis();
+            base = ((Obj*)DetailedActorPathHandler_GetCurrentNodeIndex((char*)this))->GetRankDataList_005a8080()->Modelloader_GetReferencedThis();
             ret = 0;
             while (0 != base)
             {
-                ret = ((Obj*)DetailedActorPathHandler_GetCurrentNodeIndex((char*)this))->ComputeValue_005a8080()->DereferenceIfNotNull(base);
+                ret = ((Obj*)DetailedActorPathHandler_GetCurrentNodeIndex((char*)this))->GetRankDataList_005a8080()->DereferenceIfNotNull(base);
                 if (base != 0)
                 {
-                    node = *(Obj**)((Obj*)DetailedActorPathHandler_GetCurrentNodeIndex((char*)this))->ComputeValue_005a8080()->AddEight(base);
+                    node = *(Obj**)((Obj*)DetailedActorPathHandler_GetCurrentNodeIndex((char*)this))->GetRankDataList_005a8080()->AddEight(base);
                     Obj* lst = ((Obj*)((char*)node + 0x24))->Modelloader_GetReferencedThis();
                     unsigned int nxtL = 0;
                     while (lst != 0)
@@ -3887,10 +3915,10 @@ void ThisC::TES_ResetAllMultiBoundNodes(unsigned char abLandscape, unsigned char
                             Obj* theItem = *(Obj**)((Obj*)((char*)node + 0x24))->AddEight(lst);
                             int pass = theItem->BGSSaveFormBuffer_GetForm();
                             Obj* vTmp = ((BigV*)theItem)->v116ret();
-                            if (NiObject_IsExactKindOf(&DAT_01202e74, vTmp->FUN_0043b4a0(0)))
+                            if (NiObject_IsExactKindOf(&BSMultiBoundNode_ms_RTTI, vTmp->NiNode_GetAt(0)))
                             {
-                                Obj* res = vTmp->FUN_0043b4a0(0);
-                                res->FUN_006629f0()->NiObjectNET_GetControllers()->ClearField();
+                                Obj* res = vTmp->NiNode_GetAt(0);
+                                res->GetAnimationData()->NiObjectNET_GetControllers()->ClearField();
                             }
                         }
                         lst = (Obj*)nxtL;
@@ -3898,7 +3926,7 @@ void ThisC::TES_ResetAllMultiBoundNodes(unsigned char abLandscape, unsigned char
                 }
                 base = (Obj*)ret;
             }
-            node = ((Obj*)DetailedActorPathHandler_GetCurrentNodeIndex((char*)this))->FUN_006733e0();
+            node = ((Obj*)DetailedActorPathHandler_GetCurrentNodeIndex((char*)this))->GetParentQuest_006733e0();
             if (node != 0)
             {
                 Obj* lst2 = ((Obj*)((char*)node + 0x24))->Modelloader_GetReferencedThis();
@@ -3911,10 +3939,10 @@ void ThisC::TES_ResetAllMultiBoundNodes(unsigned char abLandscape, unsigned char
                         Obj* itemB = *(Obj**)((Obj*)((char*)node + 0x24))->AddEight(lst2);
                         int has = itemB->BGSSaveFormBuffer_GetForm();
                         Obj* top = ((BigV*)itemB)->v116ret();
-                        if (NiObject_IsExactKindOf(&DAT_01202e74, top->FUN_0043b4a0(0)))
+                        if (NiObject_IsExactKindOf(&BSMultiBoundNode_ms_RTTI, top->NiNode_GetAt(0)))
                         {
-                            Obj* sub = top->FUN_0043b4a0(0);
-                            sub->FUN_006629f0()->NiObjectNET_GetControllers()->ClearField();
+                            Obj* sub = top->NiNode_GetAt(0);
+                            sub->GetAnimationData()->NiObjectNET_GetControllers()->ClearField();
                         }
                     }
                     lst2 = (Obj*)nxt2;
@@ -3923,18 +3951,18 @@ void ThisC::TES_ResetAllMultiBoundNodes(unsigned char abLandscape, unsigned char
         }
     }
 }
-}  // namespace fnv_0045bc80
+}  // namespace fnv_ResetAllMultiBoundNodes
 
-struct S_0045c8d0_Obj;
-struct S_0045c8d0_Tgt
+struct NiAVObject_View;
+struct BSShaderProperty_Tgt
 {
     void BSShaderProperty_SetFlag(unsigned int aiFlag, unsigned char abSetFlag);
 };
-struct S_0045c8d0_Obj
+struct NiAVObject_View
 {
-    S_0045c8d0_Tgt* FUN_00a59d30(int a);
+    BSShaderProperty_Tgt* NiAVObject_GetProperty(int a);
 };
-struct S_0045c8d0_Virt
+struct TES_Virt
 {
     virtual void v0();
     virtual void v1();
@@ -3942,58 +3970,58 @@ struct S_0045c8d0_Virt
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual S_0045c8d0_Obj* v6();
+    virtual NiAVObject_View* v6();
 };
-struct S_0045c8d0_Child
+struct NiNode_Child
 {
     int NiNode_GetAtChecked(int i);
-    S_0045c8d0_Virt* FUN_0043b4a0(int i);
+    TES_Virt* NiNode_GetAt(int i);
 };
-struct S_0045c8d0_Cell
+struct TESObjectCELL_Cell
 {
-    S_0045c8d0_Child* TESObjectCELL_GetLandNode(int aiQuad);
+    NiNode_Child* TESObjectCELL_GetLandNode(int aiQuad);
 };
-struct S_0045c8d0_R
+struct TES_R
 {
-    S_0045c8d0_Cell* unk0;
+    TESObjectCELL_Cell* unk0;
 };
-struct S_0045c8d0_A
+struct GridCellArray_A
 {
-    S_0045c8d0_R* FUN_004ba490(unsigned int aiX, unsigned int aiY);
+    TES_R* GridCellArray_Get(unsigned int aiX, unsigned int aiY);
 };
 int NiShadeProperty_GetType();
-struct S_0045c8d0
+struct SetHideLandBlendPassForGridCell_Class
 {
     int unk0;
     int unk4;
-    S_0045c8d0_A* unk8;
+    GridCellArray_A* unk8;
     void TES_SetHideLandBlendPassForGridCell(unsigned int aiGridX, unsigned int aiGridY, unsigned char abFlag);
 };
 // @fnv 0x0045c8d0
-// src: COMMUNITY 0x0045c8d0
+// src: XBOX_RETAIL_PDB 0x0045c8d0
 // pdb: TES::SetHideLandBlendPassForGridCell | TES.obj | retail, upstream name already matches, high
 // pdb params: aiGridX, aiGridY, abFlag
 // pdb locals: pgcell, i, pnode, pgeom, psp
-void S_0045c8d0::TES_SetHideLandBlendPassForGridCell(unsigned int aiGridX, unsigned int aiGridY, unsigned char abFlag)
+void SetHideLandBlendPassForGridCell_Class::TES_SetHideLandBlendPassForGridCell(unsigned int aiGridX, unsigned int aiGridY, unsigned char abFlag)
 {
-    S_0045c8d0_R* r7 = unk8->FUN_004ba490(aiGridX, aiGridY);
+    TES_R* r7 = unk8->GridCellArray_Get(aiGridX, aiGridY);
     if (r7 && r7->unk0)
     {
         for (int i = 0; i < 4; i++)
         {
-            S_0045c8d0_Child* child = r7->unk0->TESObjectCELL_GetLandNode(i);
-            S_0045c8d0_Obj* objVal = child->NiNode_GetAtChecked(0) ? child->FUN_0043b4a0(0)->v6() : 0;
+            NiNode_Child* child = r7->unk0->TESObjectCELL_GetLandNode(i);
+            NiAVObject_View* objVal = child->NiNode_GetAtChecked(0) ? child->NiNode_GetAt(0)->v6() : 0;
             if (objVal)
             {
-                S_0045c8d0_Tgt* t = objVal->FUN_00a59d30(NiShadeProperty_GetType());
+                BSShaderProperty_Tgt* t = objVal->NiAVObject_GetProperty(NiShadeProperty_GetType());
                 t->BSShaderProperty_SetFlag(0x2e, abFlag);
             }
         }
     }
 }
 
-namespace fnv_0045c9e0 {
-struct FUN_0043b4a0_Target
+namespace fnv_SetHideLandNormalMapForGridCell {
+struct NiNode_Target
 {
     virtual void v0();
     virtual void v1();
@@ -4001,28 +4029,28 @@ struct FUN_0043b4a0_Target
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual struct FUN_00a59d30_shell* FUN_Virtual0x18();
+    virtual struct GetProperty_Class* FUN_Virtual0x18();
 };
 
-struct FUN_0045bc00_shell
+struct GetAtChecked_Class
 {
     int NiNode_GetAtChecked(int);
-    FUN_0043b4a0_Target* FUN_0043b4a0(int);
+    NiNode_Target* NiNode_GetAt(int);
 };
 
 void* NiShadeProperty_GetType();
 
-struct FUN_00441130_shell
+struct BSShaderProperty
 {
     void BSShaderProperty_SetFlag(int, bool);
 };
 
-struct FUN_00a59d30_shell
+struct GetProperty_Class
 {
-    FUN_00441130_shell* FUN_00a59d30(void*);
+    BSShaderProperty* NiAVObject_GetProperty(void*);
 };
 
-struct FUN_0045c9e0_shell
+struct SetHideLandNormalMapForGridCell_Class
 {
     void* unk00;
     void* unk04;
@@ -4031,43 +4059,43 @@ struct FUN_0045c9e0_shell
 };
 
 // @fnv 0x0045c9e0
-// src: COMMUNITY 0x0045c9e0
+// src: XBOX_DEBUG_PDB 0x0045c9e0
 // pdb: TES::SetHideLandNormalMapForGridCell | TES.obj | debug, object-file gap fill, medium
 // pdb params: aiGridX, aiGridY, abFlag
 // pdb locals: pgcell, i, pnode, pgeom, psp
-void FUN_0045c9e0_shell::TES_SetSkipNormalMapsForGridCell(int x, int y, bool flag)
+void SetHideLandNormalMapForGridCell_Class::TES_SetSkipNormalMapsForGridCell(int x, int y, bool flag)
 {
     TESObjectCELL** cell = (TESObjectCELL**)cells->Get(x, y);
     if (cell && *cell)
     {
         int i;
-        FUN_00a59d30_shell* obj;
+        GetProperty_Class* obj;
         for (i = 0; i < 4; i++)
         {
             NiAVObject* node = ((CellSceneAccess*)*cell)->TESObjectCELL_GetLandNode(i);
-            obj = ((FUN_0045bc00_shell*)node)->NiNode_GetAtChecked(0)
-                      ? ((FUN_0045bc00_shell*)node)->FUN_0043b4a0(0)->FUN_Virtual0x18()
+            obj = ((GetAtChecked_Class*)node)->NiNode_GetAtChecked(0)
+                      ? ((GetAtChecked_Class*)node)->NiNode_GetAt(0)->FUN_Virtual0x18()
                       : 0;
             if (obj)
             {
-                FUN_00441130_shell* target = obj->FUN_00a59d30(NiShadeProperty_GetType());
+                BSShaderProperty* target = obj->NiAVObject_GetProperty(NiShadeProperty_GetType());
                 target->BSShaderProperty_SetFlag(0x34, !flag);
             }
         }
     }
 }
-}  // namespace fnv_0045c9e0
+}  // namespace fnv_SetHideLandNormalMapForGridCell
 
-struct FUN_0045cb90_inner
+struct TESObjectLAND_HasVertices_inner
 {
     unsigned int m_00;
     unsigned int m_04;
 };
 
-struct FUN_0045cb90_cls
+struct TESObjectLAND_HasVertices_Class
 {
     char unk00[0x28];
-    FUN_0045cb90_inner* m_28;
+    TESObjectLAND_HasVertices_inner* m_28;
 
     bool TESObjectLAND_HasVertices();
 };
@@ -4075,7 +4103,7 @@ struct FUN_0045cb90_cls
 // Returns true when m_28 is non-null and its m_04 field is non-zero.
 // @fnv 0x0045cb90
 // src: XBOX_PDB 0x0045cb90
-bool FUN_0045cb90_cls::TESObjectLAND_HasVertices()
+bool TESObjectLAND_HasVertices_Class::TESObjectLAND_HasVertices()
 {
     return (m_28 != 0 && m_28->m_04 != 0) ? true : false;
 }
@@ -4102,9 +4130,9 @@ struct LandscapeReset : TES
     void TES_ActivateAllSubmergedReferencesIslands();
 };
 
-// Calls FUN_00558c90 on the interior cell if set, otherwise on every non-null cell in the grid cell array.
+// Calls ActivateAllSubmergedReferencesIslands on the interior cell if set, otherwise on every non-null cell in the grid cell array.
 // @fnv 0x0045cda0
-// src: XBOX_PDB 0x0045cda0
+// src: XBOX_RETAIL_PDB 0x0045cda0
 // pdb: TES::ActivateAllSubmergedReferencesIslands | TES.obj | retail, upstream name already matches, high
 // pdb locals: x, y, pobjcell, pgridcell
 void LandscapeReset::TES_ActivateAllSubmergedReferencesIslands()
@@ -4115,9 +4143,9 @@ void LandscapeReset::TES_ActivateAllSubmergedReferencesIslands()
     }
     else
     {
-        for (unsigned int uiX = 0; uiX < (unsigned int)*g_011c63cc.Int(); uiX++)
+        for (unsigned int uiX = 0; uiX < (unsigned int)*uGridsToLoad.Int(); uiX++)
         {
-            for (unsigned int uiY = 0; uiY < (unsigned int)*g_011c63cc.Int(); uiY++)
+            for (unsigned int uiY = 0; uiY < (unsigned int)*uGridsToLoad.Int(); uiY++)
             {
                 B45CDA0GridCell* pkGridCell = (*(LandscapeCellGrid**)((char*)this + 0x8))->Get(uiX, uiY);
                 B45CDA0Cell* pkCell = pkGridCell->m_pkCell;
@@ -4138,12 +4166,12 @@ struct Grid4512
 };
 struct Terrain4512
 {
-    void UnloadAll_006fce00();
-    void Update_006fca90(void* aViewPosition);
+    void Reset();
+    void BGSTerrainManager_Update(void* aViewPosition);
 };
 struct World4512
 {
-    Terrain4512* FUN_00586170();
+    Terrain4512* GetWorldTerrainManager();
 };
 struct Player4512
 {
@@ -4279,27 +4307,27 @@ struct CellQueueIOManager : IOManager
 {
     void LoadQueuedPriority(int);
 };
-extern CellQueueIOManager* DAT_01202d98;
+extern CellQueueIOManager* reloadAudio_01202d98;
 
-extern NiPoint3 DAT_011a9478;
+extern NiPoint3 xg_11a9478_011a9478;
 void TESTerrainLODManager_UpdateGrass(blob12 position, blob12 direction, float scale);
-extern Setting originalRuntimeFloatSetting16;
+extern Setting fFadeToBlackFadeSeconds;
 struct FadeInterface
 {
-    void FUN_00700960(int, float, bool);
+    void CreateFader(int, float, bool);
 };
-extern FadeInterface* DAT_011d8804;
+extern FadeInterface* reloadFade_011d8804;
 struct Process4512
 {
     void ProcessLists_PlaceActorsinBedsOrChairs();
-    void FUN_00972bb0();
+    void AnimateDeadActors();
 };
 
 struct Node4512
 {
     void NiAVObject_Update(NiUpdateData&);
 };
-extern bool DAT_011c3ed0;
+extern bool g_bReloadingGridCells;
 struct TES4512
 {
     int unk00;
@@ -4337,9 +4365,9 @@ struct TES4512
     int unk80;
     int unk84;
     World4512* world;
-    TESObjectCELL* FUN_005f36f0();
+    TESObjectCELL* GetPrevPath_005f36f0();
     void TES_FreeExteriorBuffer(bool, TESWorldSpace*);
-    void FUN_00452490(bool);
+    void CleanUpUnusedTextures(bool);
     void TES_InitModelsToLoad(bool);
     void TES_GridArrayLoad();
     bool GetLandHeightAt(const NiPoint3&, float&);
@@ -4349,40 +4377,40 @@ struct TES4512
     void TES_ReloadGridCells(const NiPoint3* apPos, bool abFullreload);
 };
 // @fnv 0x004512c0
-// src: XBOX_PDB 0x004512c0
+// src: XBOX_RETAIL_PDB 0x004512c0
 // pdb: TES::ReloadGridCells | TES.obj | retail, upstream name already matches, high
 // pdb params: apPos, abFullreload
 // pdb locals: UpdateData, kGrassPos
 void TES4512::TES_ReloadGridCells(const NiPoint3* apPos, bool abFullreload)
 {
-    if (!DAT_011c3f2c || FUN_005f36f0())
+    if (!g_dataHandler_011c3f2c_2 || GetPrevPath_005f36f0())
         return;
-    if (DAT_011c3ed0)
+    if (g_bReloadingGridCells)
         return;
-    DAT_011c3ed0 = true;
+    g_bReloadingGridCells = true;
     if (abFullreload)
     {
         grid->Reset();
         GridCellArray_SetRecreateCanopyShadowMaskTexture(1);
         BSShaderManager_SetProjectedShadowMaskTexture(0);
-        world->FUN_00586170()->UnloadAll_006fce00();
-        world->FUN_00586170()->Update_006fca90(g_thePlayer->GetPosition(15));
+        world->GetWorldTerrainManager()->Reset();
+        world->GetWorldTerrainManager()->BGSTerrainManager_Update(g_thePlayer->GetPosition(15));
         grid->SetGridPosition(gridX, gridY);
         TES_FreeExteriorBuffer(false, 0);
-        FUN_00452490(false);
+        CleanUpUnusedTextures(false);
         TES_InitModelsToLoad(false);
         TES_GridArrayLoad();
-        DAT_01202d98->LoadQueuedPriority(4);
+        reloadAudio_01202d98->LoadQueuedPriority(4);
         NiPoint3 point(apPos->x, apPos->y, 0.0f);
         GetLandHeightAt(*apPos, point.z);
         TallGrassShaderProperty_SetUseBackgroundLoading(0);
-        TESTerrainLODManager_UpdateGrass(*(blob12*)&point, *(blob12*)&DAT_011a9478, 1.0f);
+        TESTerrainLODManager_UpdateGrass(*(blob12*)&point, *(blob12*)&xg_11a9478_011a9478, 1.0f);
         TallGrassShaderProperty_SetUseBackgroundLoading(1);
         if (!TES_CellTestRunning())
-            DAT_011d8804->FUN_00700960(1, *originalRuntimeFloatSetting16.Setting_Float_00403e20(), false);
+            reloadFade_011d8804->CreateFader(1, *fFadeToBlackFadeSeconds.Float_00403e20(), false);
         ProcessItemNodes();
-        ((Process4512*)&DAT_011e0e80)->ProcessLists_PlaceActorsinBedsOrChairs();
-        ((Process4512*)&DAT_011e0e80)->FUN_00972bb0();
+        ((Process4512*)&g_processLists_011e0e80_2)->ProcessLists_PlaceActorsinBedsOrChairs();
+        ((Process4512*)&g_processLists_011e0e80_2)->AnimateDeadActors();
     }
     else
     {
@@ -4393,9 +4421,9 @@ void TES4512::TES_ReloadGridCells(const NiPoint3* apPos, bool abFullreload)
     TES_RunScripts();
     NiUpdateData update(0.0f, false, false);
     root->NiAVObject_Update(update);
-    FUN_00452490(false);
-    DAT_011c3f2c->CloseAllTES();
-    DAT_011c3ed0 = false;
+    CleanUpUnusedTextures(false);
+    g_dataHandler_011c3f2c_2->CloseAllTES();
+    g_bReloadingGridCells = false;
 }
 
 struct WaterCellSearch : TES
@@ -4404,13 +4432,13 @@ struct WaterCellSearch : TES
 };
 
 // @fnv 0x004516d0
-// src: XBOX_PDB 0x004516d0
+// src: XBOX_RETAIL_PDB 0x004516d0
 // pdb: TES::FindFirstGridCellWithWater | TES.obj | retail, upstream name already matches, high
 // pdb locals: pwatergrid, imiddle, igridside, istepcount, istep, pcheck, ibottom, iright, itop, ileft, ix, iy
 TESObjectCELL** WaterCellSearch::TES_FindFirstGridCellWithWater()
 {
     TESObjectCELL** foundCell = 0;
-    unsigned int gridSize = *g_011c63cc.Int();
+    unsigned int gridSize = *uGridsToLoad.Int();
     unsigned int center = gridSize >> 1;
     unsigned int centerCoordinate = center;
     for (unsigned int radius = 0; radius < center; ++radius)
@@ -4473,16 +4501,16 @@ TESObjectCELL** WaterCellSearch::TES_FindFirstGridCellWithWater()
     return foundCell;
 }
 
-extern const double DAT_010179e0;
+extern const double g_dMaxDeathPushBackT8;
 
 struct AttachNode;
 struct AttachRoot
 {
-    void FUN_00b5eeb0(AttachNode*);
-    void FUN_00b5cbd0(AttachNode*);
-    void FUN_00b5d9f0(AttachNode*, int);
+    void AddObject(AttachNode*);
+    void AddShadowLight(AttachNode*);
+    void QueueObjectUpdate(AttachNode*, int);
 };
-AttachRoot* __cdecl FUN_00450b80(int);
+AttachRoot* __cdecl GetShadowSceneNodeForIndex_00450b80(int);
 struct AttachNode
 {
     struct NodeOwner* NiAVObject_GetParent();
@@ -4755,13 +4783,13 @@ struct AttachRef
     bool TESForm_GetDestructible();
     bool TESObjectREFR_QUnderwater();
     bool TESObjectREFR_GetLoadedDataFlag(int);
-    void FUN_00483710();
-    void* FUN_00430830();
+    void DoIdle_Class();
+    void* GetAngleOnReference_00430830();
     void TESObjectREFR_InitScript();
     void* BSFile_GetDevice();
-    double TESObjectREFR_GetScale_00567400();
-    void FUN_008c4640();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    double GetScale_00567400();
+    void UpdateActorPresentation_008c4640();
+    unsigned int GetFormID_0084e3a0_2();
 };
 struct AttachCell
 {
@@ -4776,8 +4804,8 @@ struct AttachContext
 {
     bool BGSSaveLoadGame_GetSaveGameLoading();
 };
-extern AttachContext* DAT_011ddf38;
-extern AttachRef* DAT_011dea3c;
+extern AttachContext* g_BGSSaveLoadGame_011ddf38;
+extern AttachRef* g_thePlayer_011dea3c_2;
 void __cdecl Script_InitActionList(AttachRef*, void*);
 void __cdecl Script_SetActionFlag(AttachRef*, void*, unsigned int);
 void __cdecl SetReferenceIDOnScenegraph(void*, unsigned int);
@@ -4786,12 +4814,12 @@ struct AttachmentHandler
 {
     void TES_CleanTemp3D(AttachRef*);
     bool IsRefUsable(AttachRef*);
-    void FUN_00451ea0(AttachRef*);
+    void PreCloneMove(AttachRef*);
     void TES_AttachModel(AttachRef*, AttachCell*, AttachRef*, bool);
 };
 // Attaches ref to cell: handles special cases, picks a node from other or ref, adds ref to the cell, and updates actor/tree state.
 // @fnv 0x00451ef0
-// src: XBOX_PDB 0x00451ef0
+// src: XBOX_RETAIL_PDB 0x00451ef0
 // pdb: TES::AttachModel | TES.obj | retail, upstream name already matches, high
 // pdb params: apRef, apCell, apQueuedReference, abMoved
 // pdb locals: type, pproj, pexplosion, pObj, pModel, battach, pwat, pactor, ptree, kbillboardsize
@@ -4812,11 +4840,11 @@ void AttachmentHandler::TES_AttachModel(AttachRef* apRef, AttachCell* apCell, At
         return;
     }
     TES_CleanTemp3D(apRef);
-    unsigned char type = apRef->BGSSaveFormBuffer_GetForm()->FUN_00401170();
+    unsigned char type = apRef->BGSSaveFormBuffer_GetForm()->GetFormType_00401170();
     if (IsRefUsable(apRef))
     {
         if (!abMoved)
-            FUN_00451ea0(apRef);
+            PreCloneMove(apRef);
         AttachNode* node = 0;
         if (apQueuedReference && apQueuedReference->VATS_GetVATSLight())
         {
@@ -4839,13 +4867,13 @@ void AttachmentHandler::TES_AttachModel(AttachRef* apRef, AttachCell* apCell, At
             else
             {
                 apCell->GetOrCreateWidget();
-                FUN_00450b80(0)->FUN_00b5eeb0(chosen);
+                GetShadowSceneNodeForIndex_00450b80(0)->AddObject(chosen);
                 if (apRef->IsActor())
-                    FUN_00450b80(0)->FUN_00b5cbd0(chosen);
+                    GetShadowSceneNodeForIndex_00450b80(0)->AddShadowLight(chosen);
                 if (apRef->TESObjectREFR_GetVisibleDistant())
                     apCell->TESObjectCELL_IncLoadedRefsWithVisibleDistantCount();
                 bool add = true;
-                if (apRef->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 35)
+                if (apRef->BGSSaveFormBuffer_GetForm()->GetFormType_00401170() == 35)
                 {
                     TESBoundObject* base = apRef->BGSSaveFormBuffer_GetForm();
                     if (reinterpret_cast<FormCollisionQuery*>(base)->BGSPlaceableWater_IsAutomaticWater())
@@ -4867,16 +4895,16 @@ void AttachmentHandler::TES_AttachModel(AttachRef* apRef, AttachCell* apCell, At
                 {
                     AttachRef* actor = apRef;
                     if (actor)
-                        actor->FUN_00483710();
+                        actor->DoIdle_Class();
                 }
                 if (type == 30)
-                    apRef->BGSSaveFormBuffer_GetForm()->Revert(reinterpret_cast<unsigned int>(apRef->FUN_00430830()));
+                    apRef->BGSSaveFormBuffer_GetForm()->Revert(reinterpret_cast<unsigned int>(apRef->GetAngleOnReference_00430830()));
                 else
-                    FUN_00450b80(0)->FUN_00b5d9f0(chosen, 0);
+                    GetShadowSceneNodeForIndex_00450b80(0)->QueueObjectUpdate(chosen, 0);
             }
         }
         apRef->TESObjectREFR_InitScript();
-        if (!DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
+        if (!g_BGSSaveLoadGame_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
         {
             Script_InitActionList(apRef, apRef->BSFile_GetDevice());
             Script_SetActionFlag(apRef, apRef->BSFile_GetDevice(), 4096);
@@ -4887,19 +4915,19 @@ void AttachmentHandler::TES_AttachModel(AttachRef* apRef, AttachCell* apCell, At
             if (tree && BSTreeManager_GetUseCanopyShadows())
             {
                 NiPoint2 treeDimensions = *tree->GetDimensions();
-                if (reinterpret_cast<const float*>(&treeDimensions)[0] > DAT_010179e0 &&
-                    reinterpret_cast<const float*>(&treeDimensions)[1] > DAT_010179e0)
+                if (reinterpret_cast<const float*>(&treeDimensions)[0] > g_dMaxDeathPushBackT8 &&
+                    reinterpret_cast<const float*>(&treeDimensions)[1] > g_dMaxDeathPushBackT8)
                 {
-                    apCell->TESObjectCELL_PlaceCanopyShadow(*(blob12*)apRef->GetPoint((unsigned int)(tree->GetTreeScale(1.0f) * apRef->TESObjectREFR_GetScale_00567400())));
+                    apCell->TESObjectCELL_PlaceCanopyShadow(*(blob12*)apRef->GetPoint((unsigned int)(tree->GetTreeScale(1.0f) * apRef->GetScale_00567400())));
                 }
             }
         }
         if (apRef->IsActor())
         {
             AttachRef* actor2 = apRef;
-            actor2->FUN_008c4640();
-            if (apRef != DAT_011dea3c)
-                SetReferenceIDOnScenegraph(actor2->TESObjectREFR_Get3D(), apRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+            actor2->UpdateActorPresentation_008c4640();
+            if (apRef != g_thePlayer_011dea3c_2)
+                SetReferenceIDOnScenegraph(actor2->TESObjectREFR_Get3D(), apRef->GetFormID_0084e3a0_2());
         }
     }
 }
@@ -4911,9 +4939,9 @@ struct Profile
     Profile(int, int, const char*, int);
     ~Profile();
 };
-extern const char DAT_01017874[];
+extern const char str_DFallout3PlatformsCommonCodeFallout[];
 
-extern Setting DAT_011c63cc;
+extern Setting uGridsToLoad_011c63cc;
 struct Update
 {
     float time;
@@ -4934,30 +4962,30 @@ struct Cell
 };
 struct Game
 {
-    void FUN_004534f0(bool);
-    bool FUN_0047c850();
+    void Revert_004534f0(bool);
+    bool GetCanBeAllRaces();
     void TESSaveLoadGame_StartLoadingSequence();
     bool TESSaveLoadGame_GetInitArrayExists();
     void TESSaveLoadGame_InitForms(int, int, int);
-    void FUN_0085f850(int);
+    void LoadQueuedData(int);
 };
-extern Game* DAT_011de45c;
+extern Game* g_TESSaveLoadGame_011de45c_2;
 struct Loader
 {
     void BGSSaveLoadGame_SetDeferInitForms(bool);
     bool BGSSaveLoadGame_GetSaveGameLoading();
     void InitForms(int);
 };
-extern Loader* DAT_011ddf38;
+extern Loader* g_BGSSaveLoadGame_011ddf38;
 struct Main
 {
     bool TES_IsBuffered(Cell*);
 };
-extern Main* DAT_011dea10;
+extern Main* g_TES_011dea10;
 struct World
 {
 };
-extern TESDataHandler* DAT_011c3f2c;
+extern TESDataHandler* g_dataHandler_011c3f2c_2;
 struct Queue
 {
     void bhkWorld_StartBatchingAdds();
@@ -4966,7 +4994,7 @@ struct Queue
 Queue* TESObjectCELL_ExteriorWorld();
 struct CellHandle
 {
-    void FUN_005ae3d0();
+    void AddHead_005ae3d0();
 };
 struct Grid
 {
@@ -4981,77 +5009,77 @@ struct Grid
     int unk20;
     int centerX, centerY;
     void TES_LoadGridCell(unsigned int, unsigned int, int, int);
-    World* FUN_004fd3e0();
+    World* GetHitSound_004fd3e0();
     void AddCellToBuffer(Cell*);
     CellHandle* NiAVObject_GetWorldTranslate(Cell**);
     void TES_GridArrayLoad();
 };
-bool FUN_00705e80();
+bool IsGamePaused_00705e80();
 void BSShaderManager_SetProjectedShadowMaskTexture(void*);
 void GridCellArray_SetRecreateCanopyShadowMaskTexture(unsigned char);
-extern const double DAT_01017a40;
+extern const double g_d100_01017a40;
 // @fnv 0x00452ff0
 // src: XBOX_RETAIL_PDB 0x00452ff0
 // pdb: TES::GridArrayLoad | TES.obj | retail, call graph, high
 // pdb locals: icellX, bdelayedlandload, tempMemContext, icellY, icellsLoaded, bshowLoadingBar, x, y, pcell, fpercent, brestore, brestore2, pRoot, UpdateData
 void Grid::TES_GridArrayLoad()
 {
-    Profile profile3(26, 1, DAT_01017874, 2262);
-    int originX = centerX - (*DAT_011c63cc.GetPtr() >> 1);
-    int originY = centerY - (*DAT_011c63cc.GetPtr() >> 1);
+    Profile profile3(26, 1, str_DFallout3PlatformsCommonCodeFallout, 2262);
+    int originX = centerX - (*uGridsToLoad_011c63cc.GetPtr() >> 1);
+    int originY = centerY - (*uGridsToLoad_011c63cc.GetPtr() >> 1);
     int count = 0;
     bool defer = false;
-    if (FUN_00705e80())
+    if (IsGamePaused_00705e80())
         defer = true;
-    bool loading4 = FUN_00705e80();
-    DAT_011de45c->FUN_004534f0(true);
-    DAT_011ddf38->BGSSaveLoadGame_SetDeferInitForms(true);
+    bool loading4 = IsGamePaused_00705e80();
+    g_TESSaveLoadGame_011de45c_2->Revert_004534f0(true);
+    g_BGSSaveLoadGame_011ddf38->BGSSaveLoadGame_SetDeferInitForms(true);
     if (TESObjectCELL_ExteriorWorld())
         TESObjectCELL_ExteriorWorld()->bhkWorld_StartBatchingAdds();
-    for (unsigned int x = 0; x < *DAT_011c63cc.GetPtr(); ++x)
+    for (unsigned int x = 0; x < *uGridsToLoad_011c63cc.GetPtr(); ++x)
     {
-        for (unsigned int y = 0; y < *DAT_011c63cc.GetPtr(); ++y)
+        for (unsigned int y = 0; y < *uGridsToLoad_011c63cc.GetPtr(); ++y)
         {
             TES_LoadGridCell(x, y, originX + x, originY + y);
-            Cell* cell = (Cell*)DAT_011c3f2c->GetCellAtGridPosition(originX + x, originY + y, (TESWorldSpace*)FUN_004fd3e0(), false);
-            if (DAT_011dea10->TES_IsBuffered(cell))
+            Cell* cell = (Cell*)g_dataHandler_011c3f2c_2->GetCellAtGridPosition(originX + x, originY + y, (TESWorldSpace*)GetHitSound_004fd3e0(), false);
+            if (g_TES_011dea10->TES_IsBuffered(cell))
                 AddCellToBuffer(cell);
-            if (loading4 || (DAT_011de45c->FUN_0047c850() && DAT_011de45c->FUN_0047c850()))
+            if (loading4 || (g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces() && g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces()))
             {
                 ++count;
                 float percent =
-                    (double)count / (*DAT_011c63cc.GetPtr() * *DAT_011c63cc.GetPtr()) * DAT_01017a40;
-                if (DAT_011de45c->FUN_0047c850() && DAT_011de45c->FUN_0047c850())
-                    DAT_011de45c->TESSaveLoadGame_StartLoadingSequence();
+                    (double)count / (*uGridsToLoad_011c63cc.GetPtr() * *uGridsToLoad_011c63cc.GetPtr()) * g_d100_01017a40;
+                if (g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces() && g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces())
+                    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_StartLoadingSequence();
             }
         }
     }
     if (TESObjectCELL_ExteriorWorld())
         TESObjectCELL_ExteriorWorld()->bhkWorld_StopBatchingAdds(0);
-    DAT_011de45c->FUN_004534f0(false);
-    if (DAT_011de45c->TESSaveLoadGame_GetInitArrayExists())
+    g_TESSaveLoadGame_011de45c_2->Revert_004534f0(false);
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_GetInitArrayExists())
     {
-        bool first = DAT_011de45c->FUN_0047c850();
-        bool second6 = DAT_011de45c->FUN_0047c850();
-        DAT_011de45c->FUN_004534f0(true);
-        DAT_011de45c->FUN_004534f0(true);
-        DAT_011de45c->TESSaveLoadGame_InitForms(0, 0, 0);
-        DAT_011de45c->FUN_0085f850(0);
-        DAT_011de45c->FUN_004534f0(second6);
-        DAT_011de45c->FUN_004534f0(first);
+        bool first = g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces();
+        bool second6 = g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces();
+        g_TESSaveLoadGame_011de45c_2->Revert_004534f0(true);
+        g_TESSaveLoadGame_011de45c_2->Revert_004534f0(true);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_InitForms(0, 0, 0);
+        g_TESSaveLoadGame_011de45c_2->LoadQueuedData(0);
+        g_TESSaveLoadGame_011de45c_2->Revert_004534f0(second6);
+        g_TESSaveLoadGame_011de45c_2->Revert_004534f0(first);
     }
-    DAT_011ddf38->BGSSaveLoadGame_SetDeferInitForms(false);
-    if (!DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
-        DAT_011ddf38->InitForms(0);
+    g_BGSSaveLoadGame_011ddf38->BGSSaveLoadGame_SetDeferInitForms(false);
+    if (!g_BGSSaveLoadGame_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
+        g_BGSSaveLoadGame_011ddf38->InitForms(0);
     if (TESObjectCELL_ExteriorWorld())
         TESObjectCELL_ExteriorWorld()->bhkWorld_StartBatchingAdds();
-    for (unsigned int x2 = 0; x2 < *DAT_011c63cc.GetPtr(); ++x2)
+    for (unsigned int x2 = 0; x2 < *uGridsToLoad_011c63cc.GetPtr(); ++x2)
     {
-        for (unsigned int y2 = 0; y2 < *DAT_011c63cc.GetPtr(); ++y2)
+        for (unsigned int y2 = 0; y2 < *uGridsToLoad_011c63cc.GetPtr(); ++y2)
         {
-            if (FUN_004fd3e0())
+            if (GetHitSound_004fd3e0())
             {
-                Cell* cell2 = (Cell*)DAT_011c3f2c->GetCellAtGridPosition(originX + x2, originY + y2, (TESWorldSpace*)FUN_004fd3e0(), false);
+                Cell* cell2 = (Cell*)g_dataHandler_011c3f2c_2->GetCellAtGridPosition(originX + x2, originY + y2, (TESWorldSpace*)GetHitSound_004fd3e0(), false);
                 if (cell2)
                 {
                     if (cell2->GetByteAtOffset38() == 5)
@@ -5066,7 +5094,7 @@ void Grid::TES_GridArrayLoad()
                             node->NiAVObject_Update(update);
                         }
                     }
-                    NiAVObject_GetWorldTranslate(&cell2)->FUN_005ae3d0();
+                    NiAVObject_GetWorldTranslate(&cell2)->AddHead_005ae3d0();
                 }
             }
         }
@@ -5078,19 +5106,19 @@ void Grid::TES_GridArrayLoad()
 }
 }
 
-struct S_004537c0_Sky : Sky
+struct Sky_Sky : Sky
 {
-    void Update_0063ac70(float f);
+    void Sky_Update(float f);
 };
-struct S_004537c0_Mgr
+struct TES_Mgr
 {
     void NiAVObject_Update(void* p);
 };
-struct S_004537c0_Tes : Zt5TES
+struct TES_Tes : Zt5TES
 {
-    S_004537c0_Mgr* NiAVObject_GetParent();
+    TES_Mgr* NiAVObject_GetParent();
 };
-struct S_004537c0_Fade
+struct ShadowSceneNode_Fade
 {
     float unk00;
     unsigned char unk04;
@@ -5101,71 +5129,71 @@ struct S_004537c0_Fade
     unsigned char unk09;
     unsigned char unk0A;
     unsigned char unk0B;
-    void FUN_0043d410(float f, unsigned char a, unsigned char b);
+    void UpdateObjectLighting_Class(float f, unsigned char a, unsigned char b);
 };
 bool Interface_InDialog();
 float Main_QFrameAnimTime();
 
-// Updates the sky with a time-based or fallback value, builds a fade from DAT_011c3c08, and passes it to the manager obtained via FUN_009611e0.
+// Updates the sky with a time-based or fallback value, builds a fade from g_fB17A0CurrentTime, and passes it to the manager obtained via NiAVObject_GetParent.
 // @fnv 0x004537c0
-// src: XBOX_PDB 0x004537c0
+// src: XBOX_RETAIL_PDB 0x004537c0
 // pdb: TES::UpdateCellMainThread | TES.obj | retail, upstream name already matches, high
 // pdb locals: UpdateData
 void Zt5TES::TES_UpdateCellMainThread()
 {
-    S_004537c0_Fade fadeData;
-    ((S_004537c0_Sky*)pWeatherSky)
-        ->Update_0063ac70(Interface_InDialog() ? g_timeGlobal.GetStoredFloatValue() * *g_011c5724.Float() : Main_QFrameAnimTime());
-    fadeData.FUN_0043d410(DAT_011c3c08, 0, 0);
-    ((S_004537c0_Tes*)this)->NiAVObject_GetParent()->NiAVObject_Update(&fadeData);
+    ShadowSceneNode_Fade fadeData;
+    ((Sky_Sky*)pWeatherSky)
+        ->Sky_Update(Interface_InDialog() ? g_timeGlobal.GetStoredFloatValue() * *fAnimationMult.Float() : Main_QFrameAnimTime());
+    fadeData.UpdateObjectLighting_Class(g_fB17A0CurrentTime, 0, 0);
+    ((TES_Tes*)this)->NiAVObject_GetParent()->NiAVObject_Update(&fadeData);
 }
 
 struct CellBufferPurge : TES
 {
     CellBufferPurge* NiAVObject_GetWorldTranslate();
-    TESObjectCELL* FUN_005f36f0();
+    TESObjectCELL* GetPrevPath_005f36f0();
     void TES_DetachGridCells();
     void TES_FreeExteriorBuffer(unsigned char, int);
     bool ContainsCell(TESObjectCELL*);
-    void FUN_00454d50(unsigned char);
-    void FUN_008d7dc0(int);
+    void FreeInteriorBuffer(unsigned char);
+    void SetDawnSound_008d7dc0(int);
     void TES_ClearAllCells(unsigned char, unsigned char);
 };
 
-struct FUN_004539a0_helperA
+struct BSSimpleList_VATS_COMMAND_helperA
 {
-    void FUN_00470470();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
-struct FUN_004539a0_helperB
+struct TutorialMenu_helperB
 {
-    void FUN_00483710();
+    void DoIdle_Class();
 };
 
 // @fnv 0x004539a0
-// src: XBOX_PDB 0x004539a0
+// src: XBOX_RETAIL_PDB 0x004539a0
 // pdb: TES::ClearAllCells | TES.obj | retail, upstream name already matches, high
 // pdb params: abBufferedonly, abDoNotSetInterior
 // pdb locals: tempAutoEvent
 void CellBufferPurge::TES_ClearAllCells(unsigned char abBufferedonly, unsigned char abDoNotSetInterior)
 {
-    ((FUN_004539a0_helperA*)NiAVObject_GetWorldTranslate())->FUN_00470470();
-    if (abBufferedonly == 0 || FUN_005f36f0() != 0)
+    ((BSSimpleList_VATS_COMMAND_helperA*)NiAVObject_GetWorldTranslate())->BSSimpleList_VATS_COMMAND_RemoveAll();
+    if (abBufferedonly == 0 || GetPrevPath_005f36f0() != 0)
     {
         TES_DetachGridCells();
     }
-    ((FUN_004539a0_helperB*)BSAudio_QInstance())->FUN_00483710();
+    ((TutorialMenu_helperB*)BSAudio_QInstance())->DoIdle_Class();
     TES_FreeExteriorBuffer(abBufferedonly, 0);
-    if (FUN_005f36f0() != 0 && abBufferedonly == 0)
+    if (GetPrevPath_005f36f0() != 0 && abBufferedonly == 0)
     {
-        if (!ContainsCell(FUN_005f36f0()))
+        if (!ContainsCell(GetPrevPath_005f36f0()))
         {
-            g_dataHandler->RemoveCell(FUN_005f36f0());
+            g_dataHandler->RemoveCell(GetPrevPath_005f36f0());
         }
     }
-    FUN_00454d50(abBufferedonly);
+    FreeInteriorBuffer(abBufferedonly);
     if (abBufferedonly == 0 && abDoNotSetInterior == 0)
     {
-        FUN_008d7dc0(0);
+        SetDawnSound_008d7dc0(0);
     }
     (*(unsigned char*)((char*)this + 0xb4)) = 1;
 }
@@ -5176,11 +5204,11 @@ struct BufferedCell : TESObjectCELL
 };
 struct BufferMap
 {
-    void UnloadAll_006fce00();
+    void Reset();
 };
 struct BufferWorld
 {
-    BufferMap* FUN_00586170();
+    BufferMap* GetWorldTerrainManager();
 };
 struct CellBufferManager
 {
@@ -5201,24 +5229,24 @@ struct CellBufferManager
     BufferedCell** interiorBuffer;
     BufferedCell** exteriorBuffer;
 
-    BufferedCell* FUN_005f36f0();
+    BufferedCell* GetPrevPath_005f36f0();
     void CompactQueuedCells();
-    bool FUN_004511e0(BufferedCell*, bool);
+    bool IsCellLoaded(BufferedCell*, bool);
     void TES_DetachGridCells();
-    BufferWorld* FUN_004fd3e0();
+    BufferWorld* GetHitSound_004fd3e0();
     bool TES_ClearOldestBufferedCell();
 };
 
 // @fnv 0x00453a80
-// src: XBOX_PDB 0x00453a80
+// src: XBOX_RETAIL_PDB 0x00453a80
 // pdb: TES::ClearOldestBufferedCell | TES.obj | retail, upstream name already matches, high
 // pdb locals: tempAutoEvent, poldcell, n, nmin
 bool CellBufferManager::TES_ClearOldestBufferedCell()
 {
     BufferedCell* cell = 0;
-    if (!FUN_005f36f0())
+    if (!GetPrevPath_005f36f0())
     {
-        for (int i = *DAT_011c3e38.Setting_Int() - 1; i >= 0; --i)
+        for (int i = *iInteriorBufferSize_011c3e38.Setting_Int() - 1; i >= 0; --i)
         {
             if (interiorBuffer[i])
             {
@@ -5231,11 +5259,11 @@ bool CellBufferManager::TES_ClearOldestBufferedCell()
         {
             CompactQueuedCells();
             unsigned int count = grid->GetFormID() * grid->GetFormID();
-            for (unsigned int i = *DAT_011c3c90.Int() - 1; i >= count; --i)
+            for (unsigned int i = *g_kGridCellCountSetting.Int() - 1; i >= count; --i)
             {
                 if (exteriorBuffer[i])
                 {
-                    if (!FUN_004511e0(exteriorBuffer[i], true) && !exteriorBuffer[i]->TESObjectCELL_IsRefListLocked())
+                    if (!IsCellLoaded(exteriorBuffer[i], true) && !exteriorBuffer[i]->TESObjectCELL_IsRefListLocked())
                     {
                         cell = exteriorBuffer[i];
                         exteriorBuffer[i] = 0;
@@ -5248,9 +5276,9 @@ bool CellBufferManager::TES_ClearOldestBufferedCell()
     else
     {
         unsigned int count = grid->GetFormID() * grid->GetFormID();
-        for (unsigned int i = *DAT_011c3c90.Int() - 1; i >= count; --i)
+        for (unsigned int i = *g_kGridCellCountSetting.Int() - 1; i >= count; --i)
         {
-            if (exteriorBuffer[i] && !FUN_004511e0(exteriorBuffer[i], true) && !exteriorBuffer[i]->TESObjectCELL_IsRefListLocked())
+            if (exteriorBuffer[i] && !IsCellLoaded(exteriorBuffer[i], true) && !exteriorBuffer[i]->TESObjectCELL_IsRefListLocked())
             {
                 cell = exteriorBuffer[i];
                 exteriorBuffer[i] = 0;
@@ -5259,9 +5287,9 @@ bool CellBufferManager::TES_ClearOldestBufferedCell()
         }
         if (!cell)
         {
-            for (int i = *DAT_011c3e38.Setting_Int() - 1; i >= 0; --i)
+            for (int i = *iInteriorBufferSize_011c3e38.Setting_Int() - 1; i >= 0; --i)
             {
-                if (interiorBuffer[i] && interiorBuffer[i] != FUN_005f36f0())
+                if (interiorBuffer[i] && interiorBuffer[i] != GetPrevPath_005f36f0())
                 {
                     cell = interiorBuffer[i];
                     interiorBuffer[i] = 0;
@@ -5273,7 +5301,7 @@ bool CellBufferManager::TES_ClearOldestBufferedCell()
         {
             for (unsigned int i = 0; i < count; ++i)
             {
-                if (exteriorBuffer[i] && !FUN_004511e0(exteriorBuffer[i], true) && !exteriorBuffer[i]->TESObjectCELL_IsRefListLocked())
+                if (exteriorBuffer[i] && !IsCellLoaded(exteriorBuffer[i], true) && !exteriorBuffer[i]->TESObjectCELL_IsRefListLocked())
                 {
                     cell = exteriorBuffer[i];
                     exteriorBuffer[i] = 0;
@@ -5286,8 +5314,8 @@ bool CellBufferManager::TES_ClearOldestBufferedCell()
     if (cell)
     {
         g_dataHandler->RemoveCell(cell);
-        if (!exteriorBuffer[0] && FUN_004fd3e0())
-            FUN_004fd3e0()->FUN_00586170()->UnloadAll_006fce00();
+        if (!exteriorBuffer[0] && GetHitSound_004fd3e0())
+            GetHitSound_004fd3e0()->GetWorldTerrainManager()->Reset();
         return true;
     }
     return false;
@@ -5308,23 +5336,23 @@ struct ReloadCell;
 struct ReloadScene;
 struct ReloadHandler
 {
-    void Update_006fca90(ReloadPoint*, int);
-    void FUN_006fcdb0(ReloadPoint*);
-    bool FUN_00454b70();
+    void BGSTerrainManager_Update(ReloadPoint*, int);
+    void UpdateMorphParameters(ReloadPoint*);
+    bool GetHasLOD_Class();
 };
 struct ReloadWorld
 {
-    ReloadHandler* FUN_00586170();
+    ReloadHandler* GetWorldTerrainManager();
 };
 struct ReloadGrid
 {
-    bool FUN_00447a00();
-    void FUN_00450f90(int);
+    bool ReturnBoolFlag();
+    void NiAVObject_SetAppCulled(int);
 };
 struct ReloadTexture
 {
     void* TESMain_GetThread();
-    void* FUN_00825c00();
+    void* GetSection_00825c00();
     void Sky_ActivateWeatherSounds(void*);
 };
 struct ReloadInterior;
@@ -5343,8 +5371,8 @@ struct ReloadScene
     void* GetPortalGraph_009d9f20();
     void TESObjectCELL_Detach(bool);
     void ChangeProcessLevel(bool);
-    bool FUN_00454b10();
-    ReloadInterior* FUN_00546c20();
+    bool GetFakeExterior_00454b10();
+    ReloadInterior* TESObjectCELL_GetEncounterZone();
     void* GetImpactSwap();
     void LoadAllTempData();
     int GetRaceListSize();
@@ -5358,17 +5386,17 @@ struct ReloadScene
 };
 struct ReloadName
 {
-    void* FUN_006733e0();
+    void* GetParentQuest_006733e0();
     const char* TESWorldSpace_GetWaterNoiseTextureName();
 };
 struct ReloadRoot
 {
     void bhkWorld_SetEnabled(int);
     void* ShadowSceneNode_QPortalGraph();
-    void FUN_00b5ddf0(int);
+    void SetPortalGraph(int);
     void RemoveAllLights();
     void ShadowSceneNode_ProcessQueuedLights();
-    void FUN_00b5cbd0(void*);
+    void AddShadowLight(void*);
     void SetProcessEnabled(bool);
     void bhkWorld_StartBatchingAdds();
     void bhkWorld_StopBatchingAdds(int);
@@ -5382,7 +5410,7 @@ void ReloadAttachManager(void*);
 void ReloadGlobalUpdate(int);
 struct ReloadPlayer
 {
-    void* PlayerCharacter_Get3D_00950bb0(int);
+    void* PlayerCharacter_Get3D(int);
 };
 struct ReloadMode
 {
@@ -5390,7 +5418,7 @@ struct ReloadMode
 };
 struct ReloadState
 {
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
 struct ReloadCells
 {
@@ -5412,17 +5440,17 @@ struct ReloadShader
 };
 struct ReloadSetting
 {
-    float* Setting_Float_00403e20(int);
+    float* Float_00403e20(int);
 };
 struct ReloadFade
 {
-    void FUN_00700960(bool, float, int);
+    void CreateFader(bool, float, int);
 };
 struct ReloadTerrain
 {
     void ClearMobileObjectData();
     void ProcessLists_PlaceActorsinBedsOrChairs();
-    void FUN_00972bb0();
+    void AnimateDeadActors();
 };
 struct ReloadZone
 {
@@ -5438,7 +5466,7 @@ struct ReloadNode
 struct TileReloadContext
 {
     void TES_ActivateAllSubmergedReferencesIslands();
-    void FUN_004568c0(const char*, ReloadNode&, int, int);
+    void TES_CreateTextureImage(const char*, ReloadNode&, int, int);
     ReloadZone* DetailedActorPathHandler_GetCurrentNodeIndex();
 };
 struct ReloadContext
@@ -5528,21 +5556,21 @@ struct ReloadManager
     void TES_DetachGridCells();
     ReloadScene* GetEntry(int);
     void RemoveEntry(ReloadScene*);
-    void FUN_008d7dc0(ReloadScene*);
+    void SetDawnSound_008d7dc0(ReloadScene*);
     void Pause(int, int);
     void UpdateSkyModeForCell(ReloadScene*);
     void TES_AddToInteriorBuffer(ReloadScene*);
     void AttachScene(ReloadScene*, ReloadPoint*);
-    ReloadWorld* FUN_004fd3e0();
-    ReloadScene* FUN_005f36f0();
+    ReloadWorld* GetHitSound_004fd3e0();
+    ReloadScene* GetPrevPath_005f36f0();
     bool ContainsCell(ReloadScene*);
-    void FUN_008d7dc0(int);
+    void SetDawnSound_008d7dc0(int);
     void Pause(int, ReloadPoint*);
     int TES_GetLandGeometry(ReloadPoint*);
-    void FUN_00452580(ReloadPoint*, bool);
-    ReloadCell* FUN_00451900(int, int);
+    void UpdateCurrentGridCell(ReloadPoint*, bool);
+    ReloadCell* GetGridCellCell(int, int);
     void TES_ShowLoadingMenu(int, ReloadCell*, int);
-    ReloadShader* FUN_0044ddc0();
+    ReloadShader* GetFlags_0044ddc0_2();
     void InitFromMatrix();
     void InitSoundGrid();
     void TES_ActivateAllSubmergedReferencesIslands();
@@ -5551,7 +5579,7 @@ struct ReloadManager
     void ProcessItemNodes();
     void TES_UpdateGridLights();
     void UpdateSkyModeForCell(int);
-    void FUN_00452490(int);
+    void CleanUpUnusedTextures(int);
     void TES_LeaveInterior(ReloadPoint*);
 };
 struct ReloadInterface
@@ -5570,7 +5598,7 @@ struct ReloadStreaming
 extern ReloadStreaming* reloadStreaming;
 struct ReloadBoolSetting
 {
-    bool* FUN_00408d60();
+    bool* Bool_00408d60();
 };
 extern ReloadBoolSetting reloadBoolSetting;
 struct ReloadRuntime
@@ -5587,7 +5615,7 @@ extern ReloadGridSetting reloadGridSetting;
 int ReloadRound(float);
 struct ReloadLoaded
 {
-    void FUN_00628da0();
+    void Clear();
 };
 struct ReloadPlayerCheck
 {
@@ -5712,6 +5740,7 @@ struct ReloadPlayerCheck
 extern ReloadPlayerCheck* reloadPlayerCheck;
 // Switches the active scene to destination at position, resetting interfaces, streaming, terrain and audio, then updates the menu and pathing.
 // @fnv 0x00453dc0
+// src: XBOX_RETAIL_PDB 0x00453dc0
 // pdb: TES::LoadInterior | TES.obj | retail, call graph, medium
 // pdb params: apNewInterior, apPos
 // pdb locals: wasInterior, pint, pzone, poldint, pw, pRoot, bloadingSaveGameOLD, bloadingSaveGame, UpdateData, paccum, tempMemContext, spSourceTexture
@@ -5722,36 +5751,36 @@ void ReloadManager::AttachScene(ReloadScene* destination, ReloadPoint* position)
     ReloadGetRoot()->bhkWorld_SetEnabled(0);
     ReloadGetRoot()->SetProcessEnabled(false);
     ReloadInterior* interiorData5;
-    ReloadScene* cellB = FUN_005f36f0();
+    ReloadScene* cellB = GetPrevPath_005f36f0();
     if (cellB == destination)
     {
-        FUN_00452580(position, false);
+        UpdateCurrentGridCell(position, false);
     }
     else
     {
         if (ReloadGetInterface())
             ReloadGetInterface()->BSShaderLightingProperty_ClearLights_Thunk();
-        if (*reloadBoolSetting.FUN_00408d60())
+        if (*reloadBoolSetting.Bool_00408d60())
         {
             if (!cellB)
             {
                 if (TES_FreeExteriorBuffer(1, 0))
-                    FUN_00452490(0);
+                    CleanUpUnusedTextures(0);
             }
             else
             {
                 TES_DetachGridCells();
                 if (TES_FreeExteriorBuffer(1, 0))
-                    FUN_00452490(0);
+                    CleanUpUnusedTextures(0);
             }
         }
         if (!reloadMode->BGSSaveLoadGame_GetSaveGameLoading() && !ReloadMenuActive(1007, 0) && !reloadRuntime->MoviePlayer_GetPlayingSequence())
             reloadStreaming->Main_Swap();
-        interiorData5 = destination->FUN_00546c20();
+        interiorData5 = destination->TESObjectCELL_GetEncounterZone();
         if (interiorData5)
             interiorData5->DetermineLevel();
         ReloadAttachManager(destination->GetImpactSwap());
-        ReloadGetMain(0)->FUN_00b5ddf0(0);
+        ReloadGetMain(0)->SetPortalGraph(0);
         ReloadGetMain(0)->ShadowSceneNode_ProcessQueuedLights();
         ReloadGetMain(0)->RemoveAllLights();
         bool hadCell = false;
@@ -5760,7 +5789,7 @@ void ReloadManager::AttachScene(ReloadScene* destination, ReloadPoint* position)
             hadCell = true;
             cellB->TESObjectCELL_Detach(true);
             ReloadInterfaceReset();
-            ReloadGetMain(0)->FUN_00b5cbd0(reloadPlayer->PlayerCharacter_Get3D_00950bb0(0));
+            ReloadGetMain(0)->AddShadowLight(reloadPlayer->PlayerCharacter_Get3D(0));
         }
         if (!ContainsCell(destination))
         {
@@ -5769,7 +5798,7 @@ void ReloadManager::AttachScene(ReloadScene* destination, ReloadPoint* position)
                 RemoveEntry(discard);
         }
         cellB = destination;
-        FUN_008d7dc0(destination);
+        SetDawnSound_008d7dc0(destination);
         BSShaderManager_SetInterior(1);
         if (cellB)
         {
@@ -5785,13 +5814,13 @@ void ReloadManager::AttachScene(ReloadScene* destination, ReloadPoint* position)
             bool modeA = false;
             bool _state = false;
             modeA = reloadMode->BGSSaveLoadGame_GetSaveGameLoading();
-            _state = reloadState->FUN_0047c850();
+            _state = reloadState->GetCanBeAllRaces();
             if (cellB->GetRaceListSize() && !cellB->TESObjectCELL_GetLoaded())
                 TES_ShowLoadingMenu(1, reinterpret_cast<ReloadCell*>(cellB), 0);
             cellB->UpdateCellScene(object);
             ReloadRoot* root = cellB->TESObjectCELL_GetbhkWorld();
             if (loadedNode.Modelloader_GetReferencedThis())
-                reinterpret_cast<ReloadLoaded*>(loadedNode.Modelloader_GetReferencedThis())->FUN_00628da0();
+                reinterpret_cast<ReloadLoaded*>(loadedNode.Modelloader_GetReferencedThis())->Clear();
             if (root)
                 root->bhkWorld_StartBatchingAdds();
             cellB->TESObjectCELL_AttachModels(true);
@@ -5804,15 +5833,15 @@ void ReloadManager::AttachScene(ReloadScene* destination, ReloadPoint* position)
                 root->bhkWorld_StopBatchingAdds(0);
             reloadMenu->TES_ActivateAllSubmergedReferencesIslands();
             if (!TES_CellTestRunning() && !modeA && reloadPlayerCheck->CheckState())
-                reloadFade->FUN_00700960(true, 0.0f, 0);
+                reloadFade->CreateFader(true, 0.0f, 0);
             if (!modeA)
             {
                 reloadTerrain.ClearMobileObjectData();
                 ProcessItemNodes();
                 reloadTerrain.ProcessLists_PlaceActorsinBedsOrChairs();
-                reloadTerrain.FUN_00972bb0();
+                reloadTerrain.AnimateDeadActors();
             }
-            FUN_00452490(0);
+            CleanUpUnusedTextures(0);
             reloadData->CloseAllTES();
             ReloadObject* cellObject7 = cellB->GetOrCreateWidget();
             cellObject7->UpdateProperties();
@@ -5834,13 +5863,13 @@ void ReloadManager::AttachScene(ReloadScene* destination, ReloadPoint* position)
         }
         if (TES_CellTestRunning())
             TES_ShowLoadingMenu(0, 0, 0);
-        FUN_00452490(0);
+        CleanUpUnusedTextures(0);
         ReloadDropResources(0);
         if (*cellB->TESObjectCELL_GetWaterNoiseTextureName())
         {
             ReloadContext context(29, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TES.cpp", 3188);
             ReloadNode node3(0);
-            reloadMenu->FUN_004568c0(cellB->TESObjectCELL_GetWaterNoiseTextureName(), node3, 1, 0);
+            reloadMenu->TES_CreateTextureImage(cellB->TESObjectCELL_GetWaterNoiseTextureName(), node3, 1, 0);
             reloadMenu->DetailedActorPathHandler_GetCurrentNodeIndex()->SetColorData(node3.Modelloader_GetReferencedThis());
         }
         else
@@ -5850,7 +5879,7 @@ void ReloadManager::AttachScene(ReloadScene* destination, ReloadPoint* position)
     }
 }
 
-namespace fnv_00454450 {
+namespace fnv_LeaveInterior {
 struct ReloadPoint
 {
     float x, y, z;
@@ -5866,23 +5895,23 @@ struct ReloadCell;
 struct ReloadScene;
 struct ReloadHandler
 {
-    void Update_006fca90(ReloadPoint*, int);
-    void FUN_006fcdb0(ReloadPoint*);
-    bool FUN_00454b70();
+    void BGSTerrainManager_Update(ReloadPoint*, int);
+    void UpdateMorphParameters(ReloadPoint*);
+    bool GetHasLOD_Class();
 };
 struct ReloadWorld
 {
-    ReloadHandler* FUN_00586170();
+    ReloadHandler* GetWorldTerrainManager();
 };
 struct ReloadGrid
 {
-    bool FUN_00447a00();
-    void FUN_00450f90(int);
+    bool ReturnBoolFlag();
+    void NiAVObject_SetAppCulled(int);
 };
 struct ReloadTexture
 {
     void* TESMain_GetThread();
-    void* FUN_00825c00();
+    void* GetSection_00825c00();
     void Sky_ActivateWeatherSounds(void*);
 };
 struct ReloadInterior
@@ -5894,20 +5923,20 @@ struct ReloadScene
     void* GetPortalGraph_009d9f20();
     void TESObjectCELL_Detach(bool);
     void ChangeProcessLevel(bool);
-    bool FUN_00454b10();
+    bool GetFakeExterior_00454b10();
 };
 struct ReloadName
 {
-    void* FUN_006733e0();
+    void* GetParentQuest_006733e0();
     const char* TESWorldSpace_GetWaterNoiseTextureName();
 };
 struct ReloadRoot
 {
     void bhkWorld_SetEnabled(int);
     void* ShadowSceneNode_QPortalGraph();
-    void FUN_00b5ddf0(int);
+    void SetPortalGraph(int);
     void RemoveAllLights();
-    void FUN_00b5cbd0(void*);
+    void AddShadowLight(void*);
     void SetProcessEnabled(bool);
     void bhkWorld_StartBatchingAdds();
     void bhkWorld_StopBatchingAdds(int);
@@ -5921,7 +5950,7 @@ void ReloadAttachManager(void*);
 void ReloadGlobalUpdate(int);
 struct ReloadPlayer
 {
-    void* PlayerCharacter_Get3D_00950bb0(int);
+    void* PlayerCharacter_Get3D(int);
 };
 struct ReloadMode
 {
@@ -5929,7 +5958,7 @@ struct ReloadMode
 };
 struct ReloadState
 {
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
 struct ReloadCells
 {
@@ -5949,17 +5978,17 @@ struct ReloadShader
 };
 struct ReloadSetting
 {
-    float* Setting_Float_00403e20(int);
+    float* Float_00403e20(int);
 };
 struct ReloadFade
 {
-    void FUN_00700960(bool, float);
+    void CreateFader(bool, float);
 };
 struct ReloadTerrain
 {
     void ClearMobileObjectData();
     void ProcessLists_PlaceActorsinBedsOrChairs();
-    void FUN_00972bb0();
+    void AnimateDeadActors();
 };
 struct ReloadZone
 {
@@ -5974,7 +6003,7 @@ struct ReloadNode
 };
 struct TileReloadContext
 {
-    void FUN_004568c0(const char*, ReloadNode&, int, int);
+    void TES_CreateTextureImage(const char*, ReloadNode&, int, int);
     ReloadZone* DetailedActorPathHandler_GetCurrentNodeIndex();
 };
 struct ReloadContext
@@ -6042,16 +6071,16 @@ struct ReloadManager
     unsigned unk80;
     unsigned unk84;
     ReloadName* name;
-    ReloadWorld* FUN_004fd3e0();
-    ReloadScene* FUN_005f36f0();
+    ReloadWorld* GetHitSound_004fd3e0();
+    ReloadScene* GetPrevPath_005f36f0();
     bool ContainsCell(ReloadScene*);
-    void FUN_008d7dc0(int);
+    void SetDawnSound_008d7dc0(int);
     void Pause(int, ReloadPoint*);
     int TES_GetLandGeometry(ReloadPoint*);
-    void FUN_00452580(ReloadPoint*, bool);
-    ReloadCell* FUN_00451900(int, int);
+    void UpdateCurrentGridCell(ReloadPoint*, bool);
+    ReloadCell* GetGridCellCell(int, int);
     void TES_ShowLoadingMenu(int, ReloadCell*, int);
-    ReloadShader* FUN_0044ddc0();
+    ReloadShader* GetFlags_0044ddc0_2();
     void InitFromMatrix();
     void InitSoundGrid();
     void TES_ActivateAllSubmergedReferencesIslands();
@@ -6060,38 +6089,38 @@ struct ReloadManager
     void ProcessItemNodes();
     void TES_UpdateGridLights();
     void UpdateSkyModeForCell(int);
-    void FUN_00452490(int);
+    void CleanUpUnusedTextures(int);
     void TES_LeaveInterior(ReloadPoint*);
 };
 // @fnv 0x00454450
-// src: XBOX_PDB 0x00454450
+// src: XBOX_RETAIL_PDB 0x00454450
 // pdb: TES::LeaveInterior | TES.obj | retail, upstream name already matches, high
 // pdb params: apPos
 // pdb locals: pcurrentCell, kGrassPos, pint, bloadingSaveGameOLD, pWorld, bloadingSaveGame, pLODroot, tempMemContext, spSourceTexture
 void ReloadManager::TES_LeaveInterior(ReloadPoint* apPos)
 {
-    ReloadWorld* world = FUN_004fd3e0();
+    ReloadWorld* world = GetHitSound_004fd3e0();
     if (world)
     {
-        world->FUN_00586170()->Update_006fca90(apPos, 15);
-        world->FUN_00586170()->FUN_006fcdb0(apPos);
+        world->GetWorldTerrainManager()->BGSTerrainManager_Update(apPos, 15);
+        world->GetWorldTerrainManager()->UpdateMorphParameters(apPos);
     }
     BSShaderManager_SetInterior(0);
     if (name)
-        ReloadAttachManager(name->FUN_006733e0());
+        ReloadAttachManager(name->GetParentQuest_006733e0());
     ReloadDisableRendering(0);
     ReloadGetRoot()->bhkWorld_SetEnabled(1);
-    ReloadScene* sceneTmp = FUN_005f36f0();
+    ReloadScene* sceneTmp = GetPrevPath_005f36f0();
     if (sceneTmp)
     {
         if (ReloadGetMain(0)->ShadowSceneNode_QPortalGraph() == sceneTmp->GetPortalGraph_009d9f20())
-            ReloadGetMain(0)->FUN_00b5ddf0(0);
+            ReloadGetMain(0)->SetPortalGraph(0);
         sceneTmp->TESObjectCELL_Detach(true);
         if (!ContainsCell(sceneTmp))
             reloadData->RemoveCell((TESObjectCELL*)sceneTmp);
         else
             sceneTmp->ChangeProcessLevel(true);
-        FUN_008d7dc0(0);
+        SetDawnSound_008d7dc0(0);
         if (!reloadMode->BGSSaveLoadGame_GetSaveGameLoading())
         {
             if (savedX != 0x7fffffff)
@@ -6121,13 +6150,13 @@ void ReloadManager::TES_LeaveInterior(ReloadPoint* apPos)
             }
         }
         ReloadGetMain(0)->RemoveAllLights();
-        ReloadGetMain(0)->FUN_00b5cbd0(reloadPlayer->PlayerCharacter_Get3D_00950bb0(0));
+        ReloadGetMain(0)->AddShadowLight(reloadPlayer->PlayerCharacter_Get3D(0));
     }
     if (interior)
     {
         ReloadGrid* grid6 = interior->NiAVObject_GetParent();
         if (grid6)
-            grid6->FUN_00450f90(0);
+            grid6->NiAVObject_SetAppCulled(0);
         ReloadGlobalUpdate(1);
     }
     ReloadGetRoot();
@@ -6135,16 +6164,16 @@ void ReloadManager::TES_LeaveInterior(ReloadPoint* apPos)
     bool mode = false;
     bool stateB = false;
     mode = reloadMode->BGSSaveLoadGame_GetSaveGameLoading();
-    stateB = reloadState->FUN_0047c850();
-    FUN_00452580(apPos, !stateB);
-    ReloadCell* cellA = FUN_00451900(gridX, gridY);
+    stateB = reloadState->GetCanBeAllRaces();
+    UpdateCurrentGridCell(apPos, !stateB);
+    ReloadCell* cellA = GetGridCellCell(gridX, gridY);
     if (reloadCells->ModelLoader_IsFileQueuedForCell(cellA))
         TES_ShowLoadingMenu(1, cellA, 0);
     if (ReloadGetRoot())
         ReloadGetRoot()->bhkWorld_StartBatchingAdds();
     if (!mode)
         reloadAudio->LoadQueuedPriority(4);
-    FUN_0044ddc0()->AttachAllLand3D();
+    GetFlags_0044ddc0_2()->AttachAllLand3D();
     InitFromMatrix();
     InitSoundGrid();
     if (ReloadGetRoot())
@@ -6156,18 +6185,18 @@ void ReloadManager::TES_LeaveInterior(ReloadPoint* apPos)
     ReloadMovePoint(position6, reloadRotation, 1.0f);
     TallGrassShaderProperty_SetUseBackgroundLoading(1);
     if (!TES_CellTestRunning() && !mode)
-        reloadFade->FUN_00700960(true, *reloadSetting.Setting_Float_00403e20(1));
+        reloadFade->CreateFader(true, *reloadSetting.Float_00403e20(1));
     if (!mode)
     {
         reloadTerrain.ClearMobileObjectData();
         ProcessItemNodes();
         reloadTerrain.ProcessLists_PlaceActorsinBedsOrChairs();
-        reloadTerrain.FUN_00972bb0();
+        reloadTerrain.AnimateDeadActors();
     }
-    if (sceneTmp && !sceneTmp->FUN_00454b10())
+    if (sceneTmp && !sceneTmp->GetFakeExterior_00454b10())
     {
         texture->Sky_ActivateWeatherSounds(texture->TESMain_GetThread());
-        texture->Sky_ActivateWeatherSounds(texture->FUN_00825c00());
+        texture->Sky_ActivateWeatherSounds(texture->GetSection_00825c00());
     }
     TES_UpdateGridLights();
     UpdateSkyModeForCell(0);
@@ -6175,12 +6204,12 @@ void ReloadManager::TES_LeaveInterior(ReloadPoint* apPos)
     ReloadDropResources(0);
     if (TES_CellTestRunning())
         TES_ShowLoadingMenu(0, 0, 0);
-    FUN_00452490(0);
+    CleanUpUnusedTextures(0);
     if (name && *name->TESWorldSpace_GetWaterNoiseTextureName())
     {
         ReloadContext context(29, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TES.cpp", 3434);
         ReloadNode node3(0);
-        reloadMenu->FUN_004568c0(name->TESWorldSpace_GetWaterNoiseTextureName(), node3, 1, 0);
+        reloadMenu->TES_CreateTextureImage(name->TESWorldSpace_GetWaterNoiseTextureName(), node3, 1, 0);
         reloadMenu->DetailedActorPathHandler_GetCurrentNodeIndex()->SetColorData(node3.Modelloader_GetReferencedThis());
     }
     else
@@ -6191,47 +6220,48 @@ void ReloadManager::TES_LeaveInterior(ReloadPoint* apPos)
     reloadHeight = ReloadHeight(0);
     reloadFlagA = false;
     reloadFlagB = reloadFlagA;
-    if (FUN_004fd3e0()->FUN_00586170()->FUN_00454b70())
+    if (GetHitSound_004fd3e0()->GetWorldTerrainManager()->GetHasLOD_Class())
         reloadHasWorld = true;
     else
         reloadHasWorld = false;
     if (!reloadMode->BGSSaveLoadGame_GetSaveGameLoading())
         ReloadPathingGet()->NavMeshObstacleManager_ForceUpdate();
 }
-}  // namespace fnv_00454450
+}  // namespace fnv_LeaveInterior
 
-namespace fnv_00454d50 {
-struct FUN_004503f0_obj
+namespace fnv_FreeInteriorBuffer {
+struct GetCellStandValue_Class
 {
-    unsigned int FUN_004503f0(void);
+    unsigned int GetCellStandValue(void);
 };
-struct FUN_00557090_obj
+struct IsRefListLocked_Class
 {
     bool TESObjectCELL_IsRefListLocked(void);
 };
-extern int DAT_011c3e38;
-extern TESDataHandler* DAT_011c3f2c;
+extern int iInteriorBufferSize_011c3e38;
+extern TESDataHandler* g_dataHandler_011c3f2c_2;
 
 
 // @fnv 0x00454d50
+// src: XBOX_RETAIL_PDB 0x00454d50
 // pdb: TES::FreeInteriorBuffer | TES.obj | retail, call graph (shared callers), high
 // pdb params: abBufferedonly
 // pdb locals: inumFreedCells, n
-} // namespace fnv_00454d50
+} // namespace fnv_FreeInteriorBuffer
 unsigned int TES::GetInteriorBufferCount(bool abBufferedonly)
 {
-    using namespace fnv_00454d50;
+    using namespace fnv_FreeInteriorBuffer;
     unsigned int count = 0;
     unsigned int i;
-    for (i = 0; i < ((FUN_004503f0_obj*)&fnv_00454d50::DAT_011c3e38)->FUN_004503f0(); i++)
+    for (i = 0; i < ((GetCellStandValue_Class*)&fnv_FreeInteriorBuffer::iInteriorBufferSize_011c3e38)->GetCellStandValue(); i++)
     {
         if ((*(TESObjectCELL***)((char*)this + 0x38))[i] != 0)
         {
             if (!(abBufferedonly && GetInteriorCell() != 0 && (*(TESObjectCELL***)((char*)this + 0x38))[i] == GetInteriorCell()))
             {
-                if (!((FUN_00557090_obj*)(*(TESObjectCELL***)((char*)this + 0x38))[i])->TESObjectCELL_IsRefListLocked())
+                if (!((IsRefListLocked_Class*)(*(TESObjectCELL***)((char*)this + 0x38))[i])->TESObjectCELL_IsRefListLocked())
                 {
-                    fnv_00454d50::DAT_011c3f2c->RemoveCell((*(TESObjectCELL***)((char*)this + 0x38))[i]);
+                    fnv_FreeInteriorBuffer::g_dataHandler_011c3f2c_2->RemoveCell((*(TESObjectCELL***)((char*)this + 0x38))[i]);
                     (*(TESObjectCELL***)((char*)this + 0x38))[i] = 0;
                     count++;
                 }
@@ -6240,72 +6270,72 @@ unsigned int TES::GetInteriorBufferCount(bool abBufferedonly)
     }
     return count;
 }
-namespace fnv_00454d50 {
+namespace fnv_FreeInteriorBuffer {
 
-}  // namespace fnv_00454d50
+}  // namespace fnv_FreeInteriorBuffer
 
-namespace fnv_00455490 {
-struct Q455490Quest
+namespace fnv_RunScripts {
+struct TESQuest_QQuest
 {
     bool GetEnabled();
     void RunScript();
 };
-struct Q455490List
+struct TES_QList
 {
-    Q455490Quest** Item();
-    Q455490List* Next();
+    TESQuest_QQuest** Item();
+    TES_QList* Next();
 };
-struct Q455490Cell
+struct TESObjectCELL_QCell
 {
     bool RunScripts(int, int);
 };
 struct QuestCellGrid : GridCellArray
 {
-    Q455490Cell** Get(unsigned int, unsigned int);
+    TESObjectCELL_QCell** Get(unsigned int, unsigned int);
 };
-struct Q455490Setting
+struct TES_QSetting
 {
     int* Int();
 };
-struct Q455490Lock
+struct BSSpinLock_QLock
 {
     void Lock(const char*);
     void Unlock();
 };
-struct Q455490Player
+struct TESObjectREFR_QPlayer
 {
     void TESObjectREFR_RunScript();
 };
-bool FUN_005ac740();
+bool IsConsolePlatform_Class();
 bool __fastcall TESObjectCELL_GetAttached(void*);
 
-extern bool g_455490_busy;
-extern Q455490Lock g_455490_lock;
-extern TESDataHandler* g_dataHandler455490;
-extern Q455490Setting g_011c63cc_455490;
-extern Q455490Player* g_thePlayer455490;
+extern bool RunScripts_busy;
+extern BSSpinLock_QLock RunScripts_lock;
+extern TESDataHandler* RunScripts_00455490_2;
+extern TES_QSetting uGridsToLoad_455490;
+extern TESObjectREFR_QPlayer* RunScripts_00455490;
 
 struct QuestCellUpdate : TES
 {
-    Q455490Cell* GetInteriorCell();
+    TESObjectCELL_QCell* GetInteriorCell();
     void TES_RunScripts();
 };
 
 // Under a lock, runs scripts of all enabled quests, updates the interior cell or scans the grid for a matching cell, then updates the player.
 // @fnv 0x00455490
-// src: XBOX_PDB 0x00455490
+// src: XBOX_RETAIL_PDB 0x00455490
 // pdb: TES::RunScripts | TES.obj | retail, upstream name already matches, high
 // pdb locals: pQuest, pQuestList, bquit, x, y, pGridCell
 void QuestCellUpdate::TES_RunScripts()
 {
-    if (g_455490_busy || !FUN_005ac740())
+    if (RunScripts_busy || !IsConsolePlatform_Class())
         return;
     {
-        g_455490_busy = true;
-        g_455490_lock.Lock(0);
-        Q455490List* pIter6;
-        Q455490Quest* kPQuest = 0;
-        pIter6 = (Q455490List*)g_dataHandler455490->GetQuestList();
+        RunScripts_busy = true;
+        RunScripts_lock.Lock(0);
+        TES_QList* pIter6;
+        TESQuest_QQuest* kPQuest = 0;
+        pIter6 = (TES_QList*)RunScripts_00455490_2->GetQuestList();
         while (pIter6)
         {
             kPQuest = *pIter6->Item();
@@ -6320,11 +6350,11 @@ void QuestCellUpdate::TES_RunScripts()
         else
         {
             bool bCellFound = false;
-            for (unsigned int uiX = 0; uiX < *g_011c63cc_455490.Int(); uiX++)
+            for (unsigned int uiX = 0; uiX < *uGridsToLoad_455490.Int(); uiX++)
             {
-                for (unsigned int uiY = 0; uiY < *g_011c63cc_455490.Int(); uiY++)
+                for (unsigned int uiY = 0; uiY < *uGridsToLoad_455490.Int(); uiY++)
                 {
-                    Q455490Cell* pCell = *(*(QuestCellGrid**)((char*)this + 0x8))->Get(uiX, uiY);
+                    TESObjectCELL_QCell* pCell = *(*(QuestCellGrid**)((char*)this + 0x8))->Get(uiX, uiY);
                     if (pCell && TESObjectCELL_GetAttached(pCell) && pCell->RunScripts(0, 0))
                     {
                         bCellFound = true;
@@ -6335,12 +6365,12 @@ void QuestCellUpdate::TES_RunScripts()
                     break;
             }
         }
-        g_thePlayer455490->TESObjectREFR_RunScript();
-        g_455490_lock.Unlock();
-        g_455490_busy = false;
+        RunScripts_00455490->TESObjectREFR_RunScript();
+        RunScripts_lock.Unlock();
+        RunScripts_busy = false;
     }
 }
-}  // namespace fnv_00455490
+}  // namespace fnv_RunScripts
 
 struct NiSourceTexture;
 struct NiTextureFormatPrefs
@@ -6371,6 +6401,7 @@ void TextureLoaded(NiSourceTexture* apTex, int apEntry);
 void ModelWarning(const char* apFormat, ...);
 
 // @fnv 0x004568c0
+// src: XBOX_RETAIL_PDB 0x004568c0
 // pdb: TES::CreateTextureImage | TES.obj | retail, string-set bridge, high
 // pdb params: apfilename, aspSourceTexture, abNoFileOK, abArchiveOnly
 // pdb locals: iflags, pimage
@@ -6398,38 +6429,38 @@ void TESTextureImageAccess::CreateTextureImage(const char* apfilename, NiPointer
         ModelWarning("MODELS: TES::CreateTextureImage unable to create image for \"%s\".\r\n", apfilename);
 }
 
-struct FUN_00450f90_obj
+struct SetAppCulled_Class
 {
-    void FUN_00450f90(bool abFlag);
+    void NiAVObject_SetAppCulled(bool abFlag);
 };
-FUN_00450f90_obj* __cdecl TESWaterSystem_GetWaterRoot();
+SetAppCulled_Class* __cdecl TESWaterSystem_GetWaterRoot();
 void __cdecl TESObjectCELL_SetNodeCulled(int aiType, bool abFlag);
 
-struct FUN_00456fc0_ref
+struct TESObjectCELL_ref
 {
-    FUN_00450f90_obj* FUN_00456fc0(int aiType);
+    SetAppCulled_Class* GetChildNode(int aiType);
     void TESObjectCELL_CullChildrenOfMultibounds(bool abCull, int aeAsProxyForNode);
 };
 
-struct FUN_00456d00_cnt
+struct TES_cnt
 {
     int* Setting_Int();
 };
 
 struct GridCellQuery : TES
 {
-    FUN_00456fc0_ref* FUN_005f36f0();
-    FUN_00456fc0_ref** GetGridCell_00457050(unsigned int aix, unsigned int aiy);
+    TESObjectCELL_ref* GetPrevPath_005f36f0();
+    TESObjectCELL_ref** TES_GetGridCell(unsigned int aix, unsigned int aiy);
 };
 
 struct CellDebugUpdate : TES
 {
-    FUN_00456fc0_ref* FUN_005f36f0();
+    TESObjectCELL_ref* GetPrevPath_005f36f0();
     void TES_ShowCellNode(int, bool, bool);
 };
 
 // @fnv 0x00456d00
-// src: XBOX_PDB 0x00456d00
+// src: XBOX_RETAIL_PDB 0x00456d00
 // pdb: TES::ShowCellNode | TES.obj | retail, upstream name already matches, high
 // pdb params: aiNode, abShow, abActiveCellsOnly
 // pdb locals: ibuffercount, icell, pcell, pnode, a, b, pgridcell
@@ -6438,16 +6469,16 @@ void CellDebugUpdate::TES_ShowCellNode(int aiNode, bool abShow, bool abActiveCel
     TESObjectCELL_SetNodeCulled(aiNode, !abShow);
     if (aiNode == 0xb)
     {
-        if (!((GridCellQuery*)DAT_011dea10)->FUN_005f36f0() ||
-            !((TESObjectCELL*)((GridCellQuery*)DAT_011dea10)->FUN_005f36f0())->HasWater())
-            TESWaterSystem_GetWaterRoot()->FUN_00450f90(!abShow);
+        if (!((GridCellQuery*)g_TES_011dea10)->GetPrevPath_005f36f0() ||
+            !((TESObjectCELL*)((GridCellQuery*)g_TES_011dea10)->GetPrevPath_005f36f0())->HasWater())
+            TESWaterSystem_GetWaterRoot()->NiAVObject_SetAppCulled(!abShow);
         return;
     }
 
-    int iCount = abActiveCellsOnly ? 0 : *((FUN_00456d00_cnt*)&DAT_011c3e38)->Setting_Int();
+    int iCount = abActiveCellsOnly ? 0 : *((TES_cnt*)&iInteriorBufferSize_011c3e38)->Setting_Int();
     for (int i = -1; i < iCount; i++)
     {
-        FUN_00456fc0_ref* pRef = i == -1 ? FUN_005f36f0() : (*(FUN_00456fc0_ref***)((char*)this + 0x38))[i];
+        TESObjectCELL_ref* pRef = i == -1 ? GetPrevPath_005f36f0() : (*(TESObjectCELL_ref***)((char*)this + 0x38))[i];
         if (pRef)
         {
             switch (aiNode)
@@ -6461,9 +6492,9 @@ void CellDebugUpdate::TES_ShowCellNode(int aiNode, bool abShow, bool abActiveCel
             case 6:
             case 7:
             case 8:
-                FUN_00450f90_obj* pNode = pRef->FUN_00456fc0(aiNode);
+                SetAppCulled_Class* pNode = pRef->GetChildNode(aiNode);
                 if (pNode)
-                    pNode->FUN_00450f90(!abShow);
+                    pNode->NiAVObject_SetAppCulled(!abShow);
                 pRef->TESObjectCELL_CullChildrenOfMultibounds(!abShow, aiNode);
                 break;
             }
@@ -6472,9 +6503,9 @@ void CellDebugUpdate::TES_ShowCellNode(int aiNode, bool abShow, bool abActiveCel
 
     if (!abActiveCellsOnly)
     {
-        for (int j = 0; j < *((FUN_00456d00_cnt*)&DAT_011c3c90)->Setting_Int(); j++)
+        for (int j = 0; j < *((TES_cnt*)&g_kGridCellCountSetting)->Setting_Int(); j++)
         {
-            FUN_00456fc0_ref* pOther = (*(FUN_00456fc0_ref***)((char*)this + 0x3c))[j];
+            TESObjectCELL_ref* pOther = (*(TESObjectCELL_ref***)((char*)this + 0x3c))[j];
             if (pOther)
             {
                 switch (aiNode)
@@ -6487,9 +6518,9 @@ void CellDebugUpdate::TES_ShowCellNode(int aiNode, bool abShow, bool abActiveCel
                 case 5:
                 case 7:
                 case 8:
-                    FUN_00450f90_obj* pNode2 = pOther->FUN_00456fc0(aiNode);
+                    SetAppCulled_Class* pNode2 = pOther->GetChildNode(aiNode);
                     if (pNode2)
-                        pNode2->FUN_00450f90(!abShow);
+                        pNode2->NiAVObject_SetAppCulled(!abShow);
                     break;
                 }
             }
@@ -6497,12 +6528,12 @@ void CellDebugUpdate::TES_ShowCellNode(int aiNode, bool abShow, bool abActiveCel
     }
     else
     {
-        for (unsigned int x = 0; x < *DAT_011c63cc.Setting_Int(); x++)
+        for (unsigned int x = 0; x < *uGridsToLoad_011c63cc.Setting_Int(); x++)
         {
-            for (unsigned int y = 0; y < *DAT_011c63cc.Setting_Int(); y++)
+            for (unsigned int y = 0; y < *uGridsToLoad_011c63cc.Setting_Int(); y++)
             {
-                FUN_00456fc0_ref** ppGrid = ((GridCellQuery*)DAT_011dea10)->GetGridCell_00457050(x, y);
-                FUN_00456fc0_ref* pGridRef = *ppGrid;
+                TESObjectCELL_ref** ppGrid = ((GridCellQuery*)g_TES_011dea10)->TES_GetGridCell(x, y);
+                TESObjectCELL_ref* pGridRef = *ppGrid;
                 if (pGridRef)
                 {
                     switch (aiNode)
@@ -6515,9 +6546,9 @@ void CellDebugUpdate::TES_ShowCellNode(int aiNode, bool abShow, bool abActiveCel
                     case 5:
                     case 7:
                     case 8:
-                        FUN_00450f90_obj* pNode3 = pGridRef->FUN_00456fc0(aiNode);
+                        SetAppCulled_Class* pNode3 = pGridRef->GetChildNode(aiNode);
                         if (pNode3)
-                            pNode3->FUN_00450f90(!abShow);
+                            pNode3->NiAVObject_SetAppCulled(!abShow);
                         break;
                     }
                 }
@@ -6528,20 +6559,20 @@ void CellDebugUpdate::TES_ShowCellNode(int aiNode, bool abShow, bool abActiveCel
 
 extern const NiPoint3 NiPoint3_ZERO;
 
-struct FUN_004571c0_obj
+struct NiPick_View
 {
     void SetFlag(void* p);
     void SetTransforms(const NiPoint3* a, const NiPoint3* b, int c);
 };
 
-struct FUN_004571c0_cell : FUN_004570d0_node
+struct TESObjectCELL_cell : TESObjectCELL_node
 {
-    bool PickWorldDistance(FUN_004571c0_obj* apPick, int aOrigin, int aDir, float afDistance, unsigned char acNodeFlags);
+    bool PickWorldDistance(NiPick_View* apPick, int aOrigin, int aDir, float afDistance, unsigned char acNodeFlags);
 };
 
 struct ObjectPlacementQuery : CellObjectQuery
 {
-    bool ApplyToObject(FUN_004571c0_obj* obj, int a2, int a3, float f, char b);
+    bool ApplyToObject(NiPick_View* obj, int a2, int a3, float f, char b);
 };
 
 // If obj and b are set, resets obj's flag and transforms, then applies the current cell or every grid cell to obj, returning whether any applied.
@@ -6549,24 +6580,24 @@ struct ObjectPlacementQuery : CellObjectQuery
 // pdb: TES::PickWorldDistance | TES.obj | debug, object-file run extension, low
 // pdb params: apPick, aOrigin, aDir, afDistance, acNodeFlags
 // pdb locals: bhitsomething, x, y, pcell
-bool ObjectPlacementQuery::ApplyToObject(FUN_004571c0_obj* pObject, int a2, int a3, float f, char b)
+bool ObjectPlacementQuery::ApplyToObject(NiPick_View* pObject, int a2, int a3, float f, char b)
 {
     bool result = false;
     if (pObject && b)
     {
         pObject->SetFlag(0);
         pObject->SetTransforms(&NiPoint3_ZERO, &NiPoint3_ZERO, 0);
-        if (DAT_011dea10->FUN_005f36f0())
+        if (g_TES_011dea10->GetPrevPath_005f36f0())
         {
-            result = ((FUN_004571c0_cell*)DAT_011dea10->FUN_005f36f0())->PickWorldDistance(pObject, a2, a3, f, b);
+            result = ((TESObjectCELL_cell*)g_TES_011dea10->GetPrevPath_005f36f0())->PickWorldDistance(pObject, a2, a3, f, b);
         }
         else
         {
-            for (unsigned int i = 0; i < *DAT_011c63cc.Setting_Int(); i++)
+            for (unsigned int i = 0; i < *uGridsToLoad_011c63cc.Setting_Int(); i++)
             {
-                for (unsigned int j = 0; j < *DAT_011c63cc.Setting_Int(); j++)
+                for (unsigned int j = 0; j < *uGridsToLoad_011c63cc.Setting_Int(); j++)
                 {
-                    FUN_004571c0_cell* cell = (FUN_004571c0_cell*)*GetGridCell_00457050(i, j);
+                    TESObjectCELL_cell* cell = (TESObjectCELL_cell*)*TES_GetGridCell(i, j);
                     if (cell)
                     {
                         if (cell->PickWorldDistance(pObject, a2, a3, f, b))
@@ -6579,15 +6610,15 @@ bool ObjectPlacementQuery::ApplyToObject(FUN_004571c0_obj* pObject, int a2, int 
     return result;
 }
 
-struct WS458200_Obj
+struct BGSEncounterZone_WS_Obj
 {
     void DetermineLevel();
 };
-struct WS458200_Quest;
+struct TES_WS_Quest;
 struct WorldTextureSource : TESWorldSpace
 {
-    WS458200_Obj* GetFieldD0();
-    WS458200_Quest* FUN_006733e0();
+    BGSEncounterZone_WS_Obj* GetFieldD0();
+    TES_WS_Quest* GetParentQuest_006733e0();
     const char* TESWorldSpace_GetWaterNoiseTextureName() const;
     bool IsFlag4C20Set();
 };
@@ -6600,26 +6631,26 @@ struct WorldTextureUpdate : TES
     CanopySky* GetSky();
     void CreateTextureImage(const char* apfilename, NiPointer<NiSourceTexture>& aspSourceTexture, bool abNoFileOK, bool abB);
 };
-extern WorldTextureUpdate* g_pWS458200TES;
-extern GlobalObject_0045cf30 g_011c3d40;
-void __cdecl FUN_0058eeb0(WS458200_Quest*);
-void __cdecl FUN_007043c0();
+extern WorldTextureUpdate* g_pWSSetWorldSpaceTES;
+extern ConstructBoolSetting_GlobalObject bPreemptivelyUnloadCells;
+void __cdecl ApplyImpactSwap(TES_WS_Quest*);
+void __cdecl IsWorldSpaceEnabled();
 void __cdecl Interface_SetRootMapSpace(WorldTextureSource*);
 void __cdecl BSShaderManager_SetUseNoiseMap(bool);
 
 struct WorldSpaceAssignment : TES
 {
-    void* FUN_005f36f0();
+    void* GetPrevPath_005f36f0();
     void TES_DetachGridCells();
     int TES_FreeExteriorBuffer(bool, WorldTextureSource*);
-    int FUN_00454d50(bool);
-    void FUN_00452490(bool);
-    void FUN_00450d80();
+    int FreeInteriorBuffer(bool);
+    void CleanUpUnusedTextures(bool);
+    void ResetCachedValues_00450d80();
     void TES_SetWorldSpace(WorldTextureSource*);
 };
 
 // @fnv 0x00458200
-// src: XBOX_PDB 0x00458200
+// src: XBOX_RETAIL_PDB 0x00458200
 // pdb: TES::SetWorldSpace | TES.obj | retail, upstream name already matches, high
 // pdb params: apWorldSpace
 // pdb locals: pzone, inumFreedCells, tempMemContext, spSourceTexture
@@ -6627,36 +6658,36 @@ void WorldSpaceAssignment::TES_SetWorldSpace(WorldTextureSource* apWorldSpace)
 {
     if (apWorldSpace && (*(WorldTextureSource**)((char*)this + 0x88)) != apWorldSpace)
     {
-        if (*g_011c3d40.Bool())
+        if (*bPreemptivelyUnloadCells.Bool())
         {
-            if (FUN_005f36f0())
+            if (GetPrevPath_005f36f0())
                 TES_DetachGridCells();
             int iCount = 0;
             iCount += TES_FreeExteriorBuffer(true, (*(WorldTextureSource**)((char*)this + 0x88)));
-            if (!FUN_005f36f0())
-                iCount += FUN_00454d50(true);
+            if (!GetPrevPath_005f36f0())
+                iCount += FreeInteriorBuffer(true);
             if (iCount)
-                FUN_00452490(false);
+                CleanUpUnusedTextures(false);
         }
         (*(WorldTextureSource**)((char*)this + 0x88)) = apWorldSpace;
-        WS458200_Obj* pObj = (*(WorldTextureSource**)((char*)this + 0x88))->GetFieldD0();
+        BGSEncounterZone_WS_Obj* pObj = (*(WorldTextureSource**)((char*)this + 0x88))->GetFieldD0();
         if (pObj)
             pObj->DetermineLevel();
-        FUN_0058eeb0((*(WorldTextureSource**)((char*)this + 0x88))->FUN_006733e0());
+        ApplyImpactSwap((*(WorldTextureSource**)((char*)this + 0x88))->GetParentQuest_006733e0());
         TES_DetachGridCells();
-        FUN_00450d80();
-        FUN_007043c0();
+        ResetCachedValues_00450d80();
+        IsWorldSpaceEnabled();
         Interface_SetRootMapSpace(apWorldSpace);
         if (*apWorldSpace->TESWorldSpace_GetWaterNoiseTextureName())
         {
-            AutoMemContext kMemContext(0x1d, true, DAT_01017874, 0x1751);
+            AutoMemContext kMemContext(0x1d, true, str_DFallout3PlatformsCommonCodeFallout, 0x1751);
             NiPointer<NiSourceTexture> spTexture(0);
-            g_pWS458200TES->CreateTextureImage(apWorldSpace->TESWorldSpace_GetWaterNoiseTextureName(), spTexture, true, true);
-            g_pWS458200TES->GetSky()->SetColorData(spTexture);
+            g_pWSSetWorldSpaceTES->CreateTextureImage(apWorldSpace->TESWorldSpace_GetWaterNoiseTextureName(), spTexture, true, true);
+            g_pWSSetWorldSpaceTES->GetSky()->SetColorData(spTexture);
         }
         else
         {
-            g_pWS458200TES->GetSky()->SetColorData(0);
+            g_pWSSetWorldSpaceTES->GetSky()->SetColorData(0);
         }
         BSShaderManager_SetUseNoiseMap(!apWorldSpace->IsFlag4C20Set());
     }
@@ -6756,6 +6787,7 @@ class Manager458
 
 // Resolves the given ref or the default ref, then calls PlaySound on it with the sound id and position, returning false if no ref exists.
 // @fnv 0x00458b70
+// src: XBOX_RETAIL_PDB 0x00458b70
 // pdb: TES::GetMapNameForLocation | TES.obj | retail, vtable slot, high
 // pdb params: aMapName, aWorldLoc, apWorldSpace
 // pdb locals: pworldspace
@@ -6769,7 +6801,7 @@ bool Manager458::PlaySoundOnRef(int aMapName, NiPoint3 aWorldLoc, Ref458* apWorl
 
 struct SaveWriter : SaveState
 {
-    unsigned char* FUN_00825c00();
+    unsigned char* GetSection_00825c00();
     void TESSaveLoadGame_SaveGameDataOLD(void*, unsigned int);
     void TESSaveLoadGame_SaveNumericID(void*, unsigned int);
 };
@@ -6780,8 +6812,8 @@ struct ValueReferencePair
 };
 struct SaveEntryNode
 {
-    ValueReferencePair** FUN_006815c0();
-    SaveEntryNode* FUN_00726070();
+    ValueReferencePair** GetItem_Class_006815c0();
+    SaveEntryNode* BSstrcat_00726070();
 };
 struct SaveBlockOwner : SaveSizeOwner
 {
@@ -6790,6 +6822,7 @@ struct SaveBlockOwner : SaveSizeOwner
 void FNV_Warning(const char*, ...);
 
 // @fnv 0x00459230
+// src: XBOX_RETAIL_PDB 0x00459230
 // pdb: TES::SaveGame | TES.obj | retail, object-file run extension, high
 // pdb locals: plist, icount, itempStartPosition, iblockSize, pblockSize, iblockHeader, pdeadCount, iactorBaseID, icurrentBufferPosition, pheader, pform, istartBufferPosition
 void SaveBlockOwner::WriteSaveBlock()
@@ -6799,65 +6832,65 @@ void SaveBlockOwner::WriteSaveBlock()
     unsigned short count = 0;            // Serialized 16-bit block length placeholder.
     unsigned char* initialPosition = 0;  // Location where the block length is backfilled.
     // Beginning of the range measured for diagnostic logging.
-    unsigned char* blockSizePosition = static_cast<SaveWriter*>(DAT_011de45c)->FUN_00825c00();
-    if (*DAT_011de4e8.FUN_00408d60())
-        blockSizePosition = static_cast<SaveWriter*>(DAT_011de45c)->FUN_00825c00();
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    unsigned char* blockSizePosition = static_cast<SaveWriter*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
+        blockSizePosition = static_cast<SaveWriter*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int blockType = 0x424c4f4b;
-        static_cast<SaveWriter*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&blockType, 4);
-        initialPosition = static_cast<SaveWriter*>(DAT_011de45c)->FUN_00825c00();
-        static_cast<SaveWriter*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&count, 2);
+        static_cast<SaveWriter*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&blockType, 4);
+        initialPosition = static_cast<SaveWriter*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        static_cast<SaveWriter*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&count, 2);
     }
-    node = reinterpret_cast<SaveEntryNode*>(FUN_0050d100());
+    node = reinterpret_cast<SaveEntryNode*>(GetLightData());
     // Number of entries written before the entry data.
-    unsigned int blockSize = reinterpret_cast<SaveItemList*>(node)->FUN_005ae380();
-    static_cast<SaveWriter*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&blockSize, 4);
+    unsigned int blockSize = reinterpret_cast<SaveItemList*>(node)->srand_005ae380();
+    static_cast<SaveWriter*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&blockSize, 4);
     while (node)
     {
-        ValueReferencePair* entry = *node->FUN_006815c0();
+        ValueReferencePair* entry = *node->GetItem_Class_006815c0();
         if (entry)
         {
             unsigned int formId = 0;
             if (entry->form)
                 formId = entry->form->GetFormID();
-            static_cast<SaveWriter*>(DAT_011de45c)->TESSaveLoadGame_SaveNumericID(&formId, 4);
-            static_cast<SaveWriter*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&entry->value, 2);
+            static_cast<SaveWriter*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveNumericID(&formId, 4);
+            static_cast<SaveWriter*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&entry->value, 2);
         }
-        node = node->FUN_00726070();
+        node = node->BSstrcat_00726070();
     }
-    if (DAT_011de45c->FUN_008df040() >= 50)
-        static_cast<SaveWriter*>(DAT_011de45c)->TESSaveLoadGame_SaveGameDataOLD(&DAT_011c3c08, 4);
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (g_TESSaveLoadGame_011de45c_2->Version() >= 50)
+        static_cast<SaveWriter*>(g_TESSaveLoadGame_011de45c_2)->TESSaveLoadGame_SaveGameDataOLD(&g_fB17A0CurrentTime, 4);
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
-        unsigned char* finalPosition = static_cast<SaveWriter*>(DAT_011de45c)->FUN_00825c00();
-        SaveFormRecord* record = DAT_011de45c->FUN_004fd3e0();
+        unsigned char* finalPosition = static_cast<SaveWriter*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
+        SaveFormRecord* record = g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (record)
         {
             SaveForm* form = LookupSaveForm(record->formId);
             ProgramFlow("SaveGame(): %-5i for form %08X %s with flags %08X ending at line %i in file %s",
                          finalPosition - blockSizePosition, record->formId, form->GetDebugName(),
-                         *reinterpret_cast<unsigned int*>(record->flags), 6369, DAT_01017874);
+                         *reinterpret_cast<unsigned int*>(record->flags), 6369, str_DFallout3PlatformsCommonCodeFallout);
         }
         else
         {
             ProgramFlow("SaveGame(): %-5i ending at line %i in file %s", finalPosition - blockSizePosition, 6369,
-                         DAT_01017874);
+                         str_DFallout3PlatformsCommonCodeFallout);
         }
     }
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned char* uiTimestamp;
-        unsigned char* endPosition = static_cast<SaveWriter*>(DAT_011de45c)->FUN_00825c00();
+        unsigned char* endPosition = static_cast<SaveWriter*>(g_TESSaveLoadGame_011de45c_2)->GetSection_00825c00();
         uiTimestamp = initialPosition;
         if (endPosition > uiTimestamp + 65535)
             FNV_Warning("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
-                        DAT_01017874, 6369);
+                        str_DFallout3PlatformsCommonCodeFallout, 6369);
         *reinterpret_cast<unsigned short*>(initialPosition) = static_cast<unsigned short>(endPosition - uiTimestamp);
     }
 }
 
-extern const char DAT_01017e24[];
+extern const char str_StartingWorldWithBoundsTo[];
 struct EmptyStructPlaceholder
 {
 };
@@ -6946,19 +6979,19 @@ struct TestWorld
     virtual const char* DebugName();
     int unk04, unk08, unk0c, unk10, unk14;
     TestWorldString name;
-    float FUN_004565f0();
+    float GetMinX();
     float GetUnka4();
-    float FUN_009b88a0();
+    float GetCurrentDetectionAmount();
     float LowProcess_GetPlayerDamageDealt();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    EmptyStructPlaceholder* FUN_005875a0(int, int);
+    unsigned int GetFormID_0084e3a0_2();
+    EmptyStructPlaceholder* GetCellFromCellCoord(int, int);
     EmptyStructPlaceholder* TESWorldSpace_LoadCell(int, int);
 };
 struct TestWorldList
 {
-    bool FUN_008256d0();
-    TestWorld** FUN_006815c0();
-    TestWorldList* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    TestWorld** GetItem_Class_006815c0();
+    TestWorldList* BSstrcat_00726070();
 };
 extern TESDataHandler* testDataHandler;
 struct TestStep
@@ -7001,7 +7034,7 @@ struct CellTest
 };
 // Marks the test running, iterates world cells within bounds and interior cells, invoking the per-cell test, then clears finished.
 // @fnv 0x00459ae0
-// src: XBOX_PDB 0x00459ae0
+// src: XBOX_RETAIL_PDB 0x00459ae0
 // pdb: TES::RunCellTest | TES.obj | retail, upstream name already matches, high
 // pdb params: aiOptions
 // pdb locals: plist, iinteriorCount, icellTestStartTime, pworld, iminX, iminY, imaxY, pworldSpaceName, imaxX, x, y, pcell, i
@@ -7013,25 +7046,25 @@ void CellTest::TES_RunCellTest(unsigned int aiOptions)
     Interface_EmergencyCloseAllMenusAndBreakStuff();
     int state3 = Cmd_GetSessionTime_Execute();
     TestWorldList* worlds5 = (TestWorldList*)testDataHandler->GetTESWorldSpaceList();
-    while (worlds5 && !worlds5->FUN_008256d0())
+    while (worlds5 && !worlds5->IsEmpty_Class_008256d0())
     {
-        TestWorld* world = *worlds5->FUN_006815c0();
+        TestWorld* world = *worlds5->GetItem_Class_006815c0();
         if (world)
         {
             TES_SetWorldSpace(world);
-            int minX = ((int)world->FUN_004565f0()) >> 12;
+            int minX = ((int)world->GetMinX()) >> 12;
             int minY5 = ((int)world->GetUnka4()) >> 12;
-            int maxX6 = ((int)world->FUN_009b88a0()) >> 12;
+            int maxX6 = ((int)world->GetCurrentDetectionAmount()) >> 12;
             int maxY6 = ((int)world->LowProcess_GetPlayerDamageDealt()) >> 12;
             const char* name3 = world->name.TESModel_GetModel();
             if (!name3 || !BSstrlen(name3))
                 name3 = world->DebugName();
-            ProgramFlow(DAT_01017e24, world->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), name3, minX, minY5, maxX6, maxY6);
+            ProgramFlow(str_StartingWorldWithBoundsTo, world->GetFormID_0084e3a0_2(), name3, minX, minY5, maxX6, maxY6);
             for (int x7 = minX; x7 < maxX6; x7 += *testStep.Setting_Int())
             {
                 for (int y4 = minY5; y4 < maxY6; y4 += *testStep.Setting_Int())
                 {
-                    EmptyStructPlaceholder* cellTmp = world->FUN_005875a0(x7, y4);
+                    EmptyStructPlaceholder* cellTmp = world->GetCellFromCellCoord(x7, y4);
                     if (!cellTmp)
                         cellTmp = world->TESWorldSpace_LoadCell(x7, y4);
                     if (cellTmp)
@@ -7039,7 +7072,7 @@ void CellTest::TES_RunCellTest(unsigned int aiOptions)
                 }
             }
         }
-        worlds5 = worlds5->FUN_00726070();
+        worlds5 = worlds5->BSstrcat_00726070();
     }
     testDataHandler->RefreshCellList();
     unsigned int count2 = testDataHandler->GetInteriorCellCount();
@@ -7061,7 +7094,7 @@ struct AddonQueuePointer
 struct AddonParticleNode : NiNode
 {
     void SetSound(unsigned int index);
-    void FUN_00705b10(int value);
+    void SetGamepadState(int value);
     void SetShortAtOffsetBC(unsigned short value);
 };
 struct AddonParticleManager
@@ -7082,14 +7115,14 @@ struct AddonOwner
 };
 // Queues a priority-5 file, then for each addon node loads its model, configures the particle node and registers it, or queues the model for loading.
 // @fnv 0x00459f10
-// src: COMMUNITY 0x00459f10
+// src: XBOX_RETAIL_PDB 0x00459f10
 // pdb: TES::PreloadAddonNodes | TES.obj | retail, upstream name already matches, high
 // pdb locals: iaddonNodeCount, tempMemContext, i, paddonNode, pav, pmasterPSys
 void AddonOwner::TES_PreloadAddonNodes()
 {
     if (queuedFile.Modelloader_GetReferencedThis())
         return;
-    AutoMemContext count(7, true, DAT_01017874, 7054);
+    AutoMemContext count(7, true, str_DFallout3PlatformsCommonCodeFallout, 7054);
     queuedFile.AssignTaskReference(new QueuedFile(5));
     unsigned int context = g_dataHandler->GetAddonNodeCount();
     for (unsigned int i = 0; i < context; ++i)
@@ -7097,14 +7130,14 @@ void AddonOwner::TES_PreloadAddonNodes()
         BGSAddonNode* addon = g_dataHandler->GetAddonNodeByIndex(i);
         if (addon)
         {
-            if (addon->FUN_00448bf0())
+            if (addon->Skip())
             {
                 NiNode* model = g_modelLoader->LoadFile((char*)addon->GetModelFilePath(), 0, true, false, false, false);
                 if (model)
                 {
                     AddonParticleNode* particle = static_cast<AddonParticleNode*>(model);
                     particle->SetSound(addon->GetGrass());
-                    particle->FUN_00705b10(addon->FUN_0059e300());
+                    particle->SetGamepadState(addon->GetScriptLocalData());
                     particle->SetShortAtOffsetBC(addon->GetShortAtOffset58());
                     Main_GetMasterParticleSystemManager()->BSParticleSystemManager_AddMasterParticleSystem(particle);
                 }
@@ -7119,7 +7152,7 @@ void AddonOwner::TES_PreloadAddonNodes()
     }
 }
 
-namespace fnv_0045a1e0 {
+namespace fnv_QueueLoadForAll {
 
 struct QueuePtr45
 {
@@ -7153,16 +7186,16 @@ struct Body45
 };
 struct List45
 {
-    bool FUN_008256d0();
-    Body45** FUN_006815c0();
-    List45* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    Body45** GetItem_Class_006815c0();
+    List45* BSstrcat_00726070();
 };
 struct Manager45
 {
-    void FUN_00525510(int, QueuedFile*, bool);
+    void QueueResourceLoad(int, QueuedFile*, bool);
 };
-extern TESDataHandler* DAT_011c3f2c;
-extern Manager45* DAT_011ca278;
+extern TESDataHandler* g_dataHandler_011c3f2c_2;
+extern Manager45* g_uiConditionFunctionState_011ca278;
 struct Target45
 {
     int unk00;
@@ -7221,83 +7254,84 @@ void Target45::QueueLoadForAll()
     AutoMemContext list(MEM_CONTEXT_MEM_CONTEXT_EFFECTS_OVERHEAD, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TES.cpp",
                         0x1bd0);
     queued.AssignTaskReference(new QueuedFile(5));
-    List45* memory = (List45*)DAT_011c3f2c->GetBGSBodyPartDataList();
-    while (memory && !memory->FUN_008256d0())
+    List45* memory = (List45*)g_dataHandler_011c3f2c_2->GetBGSBodyPartDataList();
+    while (memory && !memory->IsEmpty_Class_008256d0())
     {
-        Body45* body = *memory->FUN_006815c0();
-        memory = memory->FUN_00726070();
+        Body45* body = *memory->GetItem_Class_006815c0();
+        memory = memory->BSstrcat_00726070();
         if (body)
             body->component.Queue(5, queued.Modelloader_GetReferencedThis());
     }
-    if (DAT_011ca278)
-        DAT_011ca278->FUN_00525510(5, queued.Modelloader_GetReferencedThis(), false);
+    if (g_uiConditionFunctionState_011ca278)
+        g_uiConditionFunctionState_011ca278->QueueResourceLoad(5, queued.Modelloader_GetReferencedThis(), false);
 }
-}  // namespace fnv_0045a1e0
+}  // namespace fnv_QueueLoadForAll
 
 struct ModelSetting
 {
     char* String();
 };
-extern bool DAT_011c3f08;
+extern bool g_bModelSettingsPreloaded;
 extern ModelLoader* g_modelLoader;
 struct PreloadOwner : ModelCloneOwner
 {
     void PreloadModelSettings();
 };
-extern ModelSetting g_011ce0c0;
-extern ModelSetting g_011cfa28;
-extern ModelSetting g_011d12c0;
-extern ModelSetting g_011ce1a0;
-extern ModelSetting g_011cfa64;
-extern ModelSetting g_011cf3a4;
-extern ModelSetting g_011cf54c;
-extern ModelSetting g_011cebb0;
+extern ModelSetting sDismemberParticleDefault;
+extern ModelSetting sDismemberRobotParticleDefault;
+extern ModelSetting sSplashParticles;
+extern ModelSetting sBloodParticleMeleeDefault;
+extern ModelSetting sImpactParticleWoodDefault;
+extern ModelSetting sImpactParticleMetalDefault;
+extern ModelSetting sImpactParticleConcreteDefault;
+extern ModelSetting sBloodParticleDefault;
 // If not already done, marks the flag and loads each non-empty model setting string via g_modelLoader, passing the result to AddCloneEntry.
 // @fnv 0x0045a750
+// src: XBOX_RETAIL_PDB 0x0045a750
 // pdb: TES::SetupTemporaryParticleCache | TES.obj | retail, call graph, high
 // pdb locals: tempMemContext
 void PreloadOwner::PreloadModelSettings()
 {
-    if (DAT_011c3f08)
+    if (g_bModelSettingsPreloaded)
         return;
     AutoMemContext context(0x32, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TES.cpp", 0x1c66);
-    DAT_011c3f08 = true;
-    if (*g_011ce0c0.String())
-        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(g_011ce0c0.String(), 0, true, false, false, false));
-    if (*g_011cfa28.String())
-        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(g_011cfa28.String(), 0, true, false, false, false));
-    if (*g_011d12c0.String())
-        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(g_011d12c0.String(), 0, true, false, false, false));
-    if (*g_011ce1a0.String())
-        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(g_011ce1a0.String(), 0, true, false, false, false));
-    if (*g_011cfa64.String())
-        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(g_011cfa64.String(), 0, true, false, false, false));
-    if (*g_011cf3a4.String())
-        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(g_011cf3a4.String(), 0, true, false, false, false));
-    if (*g_011cf54c.String())
-        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(g_011cf54c.String(), 0, true, false, false, false));
-    if (*g_011cebb0.String())
-        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(g_011cebb0.String(), 0, true, false, false, false));
+    g_bModelSettingsPreloaded = true;
+    if (*sDismemberParticleDefault.String())
+        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(sDismemberParticleDefault.String(), 0, true, false, false, false));
+    if (*sDismemberRobotParticleDefault.String())
+        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(sDismemberRobotParticleDefault.String(), 0, true, false, false, false));
+    if (*sSplashParticles.String())
+        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(sSplashParticles.String(), 0, true, false, false, false));
+    if (*sBloodParticleMeleeDefault.String())
+        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(sBloodParticleMeleeDefault.String(), 0, true, false, false, false));
+    if (*sImpactParticleWoodDefault.String())
+        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(sImpactParticleWoodDefault.String(), 0, true, false, false, false));
+    if (*sImpactParticleMetalDefault.String())
+        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(sImpactParticleMetalDefault.String(), 0, true, false, false, false));
+    if (*sImpactParticleConcreteDefault.String())
+        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(sImpactParticleConcreteDefault.String(), 0, true, false, false, false));
+    if (*sBloodParticleDefault.String())
+        AddCloneEntry((NiObject*)g_modelLoader->LoadFile(sBloodParticleDefault.String(), 0, true, false, false, false));
 }
 
-struct FUN_0045ae20
+struct DeleteParticleObjectCache_Class
 {
-    ~FUN_0045ae20();
-    FUN_0045ae20* FUN_0044ddc0();
+    ~DeleteParticleObjectCache_Class();
+    DeleteParticleObjectCache_Class* GetFlags_0044ddc0_2();
 };
 struct InventoryMenuSetting
 {
-    const char* FUN_00403df0();
+    const char* String_00403df0();
 };
-extern FUN_0045a5e0_shell* DAT_011c3b3c;
-extern InventoryMenuSetting DAT_011cebb0;
-extern InventoryMenuSetting DAT_011d12c0;
-extern InventoryMenuSetting DAT_011ce1a0;
-extern InventoryMenuSetting DAT_011cf3a4;
-extern InventoryMenuSetting DAT_011cf54c;
-extern InventoryMenuSetting DAT_011cfa64;
-extern InventoryMenuSetting DAT_011ce0c0;
-extern InventoryMenuSetting DAT_011cfa28;
+extern ModelLoader_View* g_modelLoader_011c3b3c;
+extern InventoryMenuSetting sBloodParticleDefault_011cebb0;
+extern InventoryMenuSetting sSplashParticles_011d12c0;
+extern InventoryMenuSetting sBloodParticleMeleeDefault_011ce1a0;
+extern InventoryMenuSetting sImpactParticleMetalDefault_011cf3a4;
+extern InventoryMenuSetting sImpactParticleConcreteDefault_011cf54c;
+extern InventoryMenuSetting sImpactParticleWoodDefault_011cfa64;
+extern InventoryMenuSetting sDismemberParticleDefault_011ce0c0;
+extern InventoryMenuSetting sDismemberRobotParticleDefault_011cfa28;
 struct Target
 {
     unsigned int unk00;
@@ -7344,39 +7378,39 @@ struct Target
     unsigned int unka4;
     unsigned int unka8;
     unsigned int unkac;
-    FUN_0045ae20* head;
+    DeleteParticleObjectCache_Class* head;
     void TES_CleanupTemporaryParticleCache();
 };
 // @fnv 0x0045ac80
-// src: XBOX_PDB 0x0045ac80
+// src: XBOX_RETAIL_PDB 0x0045ac80
 // pdb: TES::CleanupTemporaryParticleCache | TES.obj | retail, upstream name already matches, high
 // pdb locals: pcache, pnext
 void Target::TES_CleanupTemporaryParticleCache()
 {
-    FUN_0045ae20* current = head;
+    DeleteParticleObjectCache_Class* current = head;
     while (current)
     {
-        FUN_0045ae20* next = current->FUN_0044ddc0();
+        DeleteParticleObjectCache_Class* next = current->GetFlags_0044ddc0_2();
         delete current;
         current = next;
     }
     head = 0;
-    if (*DAT_011cebb0.FUN_00403df0())
-        DAT_011c3b3c->ModelLoader_ReleaseFile((char*)DAT_011cebb0.FUN_00403df0());
-    if (*DAT_011d12c0.FUN_00403df0())
-        DAT_011c3b3c->ModelLoader_ReleaseFile((char*)DAT_011d12c0.FUN_00403df0());
-    if (*DAT_011ce1a0.FUN_00403df0())
-        DAT_011c3b3c->ModelLoader_ReleaseFile((char*)DAT_011ce1a0.FUN_00403df0());
-    if (*DAT_011cf3a4.FUN_00403df0())
-        DAT_011c3b3c->ModelLoader_ReleaseFile((char*)DAT_011cf3a4.FUN_00403df0());
-    if (*DAT_011cf54c.FUN_00403df0())
-        DAT_011c3b3c->ModelLoader_ReleaseFile((char*)DAT_011cf54c.FUN_00403df0());
-    if (*DAT_011cfa64.FUN_00403df0())
-        DAT_011c3b3c->ModelLoader_ReleaseFile((char*)DAT_011cfa64.FUN_00403df0());
-    if (*DAT_011ce0c0.FUN_00403df0())
-        DAT_011c3b3c->ModelLoader_ReleaseFile((char*)DAT_011ce0c0.FUN_00403df0());
-    if (*DAT_011cfa28.FUN_00403df0())
-        DAT_011c3b3c->ModelLoader_ReleaseFile((char*)DAT_011cfa28.FUN_00403df0());
+    if (*sBloodParticleDefault_011cebb0.String_00403df0())
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile((char*)sBloodParticleDefault_011cebb0.String_00403df0());
+    if (*sSplashParticles_011d12c0.String_00403df0())
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile((char*)sSplashParticles_011d12c0.String_00403df0());
+    if (*sBloodParticleMeleeDefault_011ce1a0.String_00403df0())
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile((char*)sBloodParticleMeleeDefault_011ce1a0.String_00403df0());
+    if (*sImpactParticleMetalDefault_011cf3a4.String_00403df0())
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile((char*)sImpactParticleMetalDefault_011cf3a4.String_00403df0());
+    if (*sImpactParticleConcreteDefault_011cf54c.String_00403df0())
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile((char*)sImpactParticleConcreteDefault_011cf54c.String_00403df0());
+    if (*sImpactParticleWoodDefault_011cfa64.String_00403df0())
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile((char*)sImpactParticleWoodDefault_011cfa64.String_00403df0());
+    if (*sDismemberParticleDefault_011ce0c0.String_00403df0())
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile((char*)sDismemberParticleDefault_011ce0c0.String_00403df0());
+    if (*sDismemberRobotParticleDefault_011cfa28.String_00403df0())
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile((char*)sDismemberRobotParticleDefault_011cfa28.String_00403df0());
 }
 
 
@@ -7439,7 +7473,7 @@ class Owner45A
 
 // Lazily creates m_pkNavMeshInfoMap when it is null, the data handler exists and is not loading, then returns it.
 // @fnv 0x0045af00
-// src: XBOX_PDB 0x0045af00
+// src: XBOX_RETAIL_PDB 0x0045af00
 // pdb: TES::GetNavMeshInfoMap | TES.obj | retail, upstream name already matches, high
 NavMeshInfoMap* Owner45A::TES_GetNavMeshInfoMap()
 {
@@ -7448,79 +7482,80 @@ NavMeshInfoMap* Owner45A::TES_GetNavMeshInfoMap()
     return m_pkNavMeshInfoMap;
 }
 
-extern float DAT_01015f5c;
+extern float g_fMaxFallDistance80F_01015f5c;
 struct CellView : public TESObjectCELL
 {
     bool GetWaterHeight(const NiPoint3* arPos, float* apfHeight);
-    int FUN_00544c30();
-    int FUN_00544c60();
+    int GetDataX();
+    int GetDataY();
 };
-bool __fastcall FUN_00425fd0(TESObjectCELL* apCell);
+bool __fastcall GetSeenData(TESObjectCELL* apCell);
 struct WorldWaterCellQuery : TESWorldSpace
 {
     CellView* GetCellFromWorldCoord(const NiPoint3* apPos);
-    float FUN_0045cd80();
-    CellView* FUN_005875a0(int aiX, int aiY);
+    float GetExplosionProximity_0045cd80();
+    CellView* GetCellFromCellCoord(int aiX, int aiY);
 };
 struct WorldCellCoordinateQuery : TES
 {
-    WorldWaterCellQuery* FUN_004fd3e0();
-    int FUN_0059bb30();
-    int FUN_0045cd60();
+    WorldWaterCellQuery* GetHitSound_004fd3e0();
+    int GetThreadID_0059bb30();
+    int GetNext_0045cd60();
 };
 struct CellWaterHeightQuery : TES
 {
-    CellView* FUN_005f36f0();
+    CellView* GetPrevPath_005f36f0();
     float GetCellHeightAtPosition(const NiPoint3*, CellView*);
 };
 // @fnv 0x0045cbc0
+// src: XBOX_DEBUG_PDB 0x0045cbc0
 // pdb: TES::GetWaterHeight | TES.obj | debug, call graph, medium
 // pdb params: arPos, apCell
 // pdb locals: fwaterHeight, cy, fbaseHeight, cx, fheight, x, y, pcell
 float CellWaterHeightQuery::GetCellHeightAtPosition(const NiPoint3* apPos, CellView* apCell)
 {
-    float fRate = DAT_01015f5c;
+    float fRate = g_fMaxFallDistance80F_01015f5c;
     if (apCell)
     {
         float fCellHeight;
         if (apCell->GetWaterHeight(apPos, &fCellHeight))
             return fCellHeight;
-        else if (FUN_00425fd0(apCell))
-            return DAT_01015f5c;
+        else if (GetSeenData(apCell))
+            return g_fMaxFallDistance80F_01015f5c;
         fRate = TESObjectCELL_GetWaterHeight(apCell);
     }
     else
     {
-        if (FUN_005f36f0())
+        if (GetPrevPath_005f36f0())
         {
             float fCurrentHeight;
-            FUN_005f36f0()->GetWaterHeight(apPos, &fCurrentHeight);
+            GetPrevPath_005f36f0()->GetWaterHeight(apPos, &fCurrentHeight);
             return fCurrentHeight;
         }
-        apCell = ((WorldCellCoordinateQuery*)g_TES)->FUN_004fd3e0()->GetCellFromWorldCoord(apPos);
+        apCell = ((WorldCellCoordinateQuery*)g_TES)->GetHitSound_004fd3e0()->GetCellFromWorldCoord(apPos);
         if (apCell)
             fRate = TESObjectCELL_GetWaterHeight(apCell);
         else
-            return ((WorldCellCoordinateQuery*)g_TES)->FUN_004fd3e0()->FUN_0045cd80();
+            return ((WorldCellCoordinateQuery*)g_TES)->GetHitSound_004fd3e0()->GetExplosionProximity_0045cd80();
     }
     int iWorldX;
     int iBaseY;
     if (apCell)
     {
-        iWorldX = apCell->FUN_00544c30();
-        iBaseY = apCell->FUN_00544c60();
+        iWorldX = apCell->GetDataX();
+        iBaseY = apCell->GetDataY();
     }
     else
     {
-        iWorldX = ((WorldCellCoordinateQuery*)g_TES)->FUN_0059bb30();
-        iBaseY = ((WorldCellCoordinateQuery*)g_TES)->FUN_0045cd60();
+        iWorldX = ((WorldCellCoordinateQuery*)g_TES)->GetThreadID_0059bb30();
+        iBaseY = ((WorldCellCoordinateQuery*)g_TES)->GetNext_0045cd60();
     }
     float fOtherHeight = 0.0f;
     for (int iX = iWorldX - 1; iX < iWorldX + 2; iX++)
     {
         for (int iY = iBaseY - 1; iY < iBaseY + 2; iY++)
         {
-            CellView* pCell = ((WorldCellCoordinateQuery*)g_TES)->FUN_004fd3e0()->FUN_005875a0(iX, iY);
+            CellView* pCell = ((WorldCellCoordinateQuery*)g_TES)->GetHitSound_004fd3e0()->GetCellFromCellCoord(iX, iY);
             if (pCell && pCell != apCell && pCell->GetWaterHeight(apPos, &fOtherHeight))
                 return fOtherHeight;
         }
@@ -7574,7 +7609,7 @@ class C6760Ref
 
 // Gets the parent cell's world, then registers this ref with its occlusion manager via AddPlanes, AddToLists and UpdateBounds.
 // @fnv 0x00576760
-// src: XBOX_PDB 0x00576760
+// src: XBOX_RETAIL_PDB 0x00576760
 // pdb: TESObjectREFR::CleanUpTraps | TESObjectREFR.obj | retail, upstream name already matches, high
 // pdb locals: pcell, pw, ptrapListener
 void C6760Ref::TESObjectREFR_CleanUpTraps()
@@ -7604,34 +7639,34 @@ struct Grid
     char pad[0x24];
     int m_24;
     int m_28;
-    void* FUN_005f36f0();
+    void* GetPrevPath_005f36f0();
     bool ContainsPoint(const Pt& pt);
 };
 }
-// Returns true if FUN_005f36f0 succeeds, otherwise checks whether the scaled point coordinates fall inside the grid cell range derived from m_24 and m_28.
+// Returns true if GetPrevPath_005f36f0 succeeds, otherwise checks whether the scaled point coordinates fall inside the grid cell range derived from m_24 and m_28.
 // @fnv 0x00451110
 bool n451::Grid::ContainsPoint(const Pt& aPoint)
 {
-    if (FUN_005f36f0())
+    if (GetPrevPath_005f36f0())
         return true;
     int iMinY = FloatToInt(aPoint.iMinY) >> 12;
     int nX = FloatToInt(aPoint.nX) >> 12;
-    int ix = m_24 - (*DAT_011c63cc.Setting_Int() >> 1);
-    int px = m_28 - (*DAT_011c63cc.Setting_Int() >> 1);
-    if (iMinY < ix || iMinY >= ix + (int)*DAT_011c63cc.Setting_Int() || nX < px ||
-        nX >= px + (int)*DAT_011c63cc.Setting_Int())
+    int ix = m_24 - (*uGridsToLoad_011c63cc.Setting_Int() >> 1);
+    int px = m_28 - (*uGridsToLoad_011c63cc.Setting_Int() >> 1);
+    if (iMinY < ix || iMinY >= ix + (int)*uGridsToLoad_011c63cc.Setting_Int() || nX < px ||
+        nX >= px + (int)*uGridsToLoad_011c63cc.Setting_Int())
         return false;
     return true;
 }
 
-struct FUN_005400e0_obj : FUN_0045cb90_cls
+struct TESObjectLAND_View : TESObjectLAND_HasVertices_Class
 {
     void TESObjectLAND_InitDistantTextureBlending();
 };
 
-struct FUN_00546fb0_cell : B45CDA0Cell
+struct GetLand_cell : B45CDA0Cell
 {
-    FUN_005400e0_obj* TESObjectCELL_GetLand();
+    TESObjectLAND_View* TESObjectCELL_GetLand();
 };
 
 struct LandscapeUpdate : LandscapeReset
@@ -7639,22 +7674,22 @@ struct LandscapeUpdate : LandscapeReset
     void TES_InitDistantTextureBlending();
 };
 
-// Iterates the grid cells, and for each cell with an entry object that passes FUN_0045cb90, calls FUN_005400e0 on it.
+// Iterates the grid cells, and for each cell with an entry object that passes TESObjectLAND_HasVertices, calls InitDistantTextureBlending on it.
 // @fnv 0x0045cac0
-// src: COMMUNITY 0x0045cac0
+// src: XBOX_RETAIL_PDB 0x0045cac0
 // pdb: TES::InitDistantTextureBlending | TES.obj | retail, upstream name already matches, high
 // pdb locals: pcell, x, y, pland
 void LandscapeUpdate::TES_InitDistantTextureBlending()
 {
-    FUN_00546fb0_cell* pCell = 0;
-    FUN_005400e0_obj* pEntryObj;
+    GetLand_cell* pCell = 0;
+    TESObjectLAND_View* pEntryObj;
     unsigned int i;
     unsigned int j;
-    for (i = 0; i < *DAT_011c63cc.Setting_Int(); i++)
+    for (i = 0; i < *uGridsToLoad_011c63cc.Setting_Int(); i++)
     {
-        for (j = 0; j < *DAT_011c63cc.Setting_Int(); j++)
+        for (j = 0; j < *uGridsToLoad_011c63cc.Setting_Int(); j++)
         {
-            pCell = static_cast<FUN_00546fb0_cell*>((*(LandscapeCellGrid**)((char*)this + 0x8))->Get(i, j)->m_pkCell);
+            pCell = static_cast<GetLand_cell*>((*(LandscapeCellGrid**)((char*)this + 0x8))->Get(i, j)->m_pkCell);
             pEntryObj = pCell ? pCell->TESObjectCELL_GetLand() : 0;
             if (pCell && pEntryObj && pEntryObj->TESObjectLAND_HasVertices())
                 pCell->TESObjectCELL_GetLand()->TESObjectLAND_InitDistantTextureBlending();
@@ -7672,18 +7707,18 @@ struct CellProbe
 };
 struct TESCellLookup
 {
-    bool FUN_004511e0(void* cell, unsigned char flag);
+    bool IsCellLoaded(void* cell, unsigned char flag);
 };
 
 struct SurfaceNormalQuery : TES
 {
-    TESObjectCELL* FUN_00451900(int, int);
+    TESObjectCELL* GetGridCellCell(int, int);
     bool TES_GetLandNormal(const NiPoint3*, NiPoint3*, int);
 };
 
 // Computes the cell coordinates from pos, sets normal to (0,0,1), and if the cell passes a lookup test returns the result of a probe hit test.
 // @fnv 0x004573f0
-// src: COMMUNITY 0x004573f0
+// src: XBOX_RETAIL_PDB 0x004573f0
 // pdb: TES::GetLandNormal | TES.obj | retail, upstream name already matches, high
 // pdb params: aCoord, aNormal, aFaceNormal
 // pdb locals: icellX, icellY, ptestcell
@@ -7699,8 +7734,8 @@ bool SurfaceNormalQuery::TES_GetLandNormal(const NiPoint3* aCoord, NiPoint3* aNo
     cellY2 >>= 12;
     *(blob12*)aNormal = *(const blob12*)&NiPoint3_ZERO;
     aNormal->z = 1.0f;
-    TESObjectCELL* cell5 = FUN_00451900(cellX, cellY2);
-    if (cell5 && ((TESCellLookup*)g_TES)->FUN_004511e0(cell5, 0))
+    TESObjectCELL* cell5 = GetGridCellCell(cellX, cellY2);
+    if (cell5 && ((TESCellLookup*)g_TES)->IsCellLoaded(cell5, 0))
         return ((CellProbe*)cell5)->TESObjectCELL_GetLand(aCoord, aNormal, aFaceNormal)->TESObjectLAND_GetLandNormal();
     return false;
 }
@@ -7732,7 +7767,7 @@ class xWorldC
 
 // Truncates pPos to cell coordinates, checks if the containing cell is loaded, and returns whether the cell's test at pPos passes.
 // @fnv 0x00457520
-// src: COMMUNITY 0x00457520
+// src: XBOX_RETAIL_PDB 0x00457520
 // pdb: TES::GetLandColor | TES.obj | retail, upstream name already matches, high
 // pdb params: acoord, acolor
 // pdb locals: icellX, icellY, ptestcell
@@ -7762,33 +7797,34 @@ template <> NiPointer<NiRefObject>::~NiPointer() FNV64_NIPOINTER_EXCEPTION_SPEC;
 template <> NiPointer<NiRefObject>& NiPointer<NiRefObject>::operator=(NiRefObject*) FNV64_NIPOINTER_EXCEPTION_SPEC;
 
 
-typedef NiPointer<NiRefObject> FUN_0045cec0;
+typedef NiPointer<NiRefObject> ImageSpaceManager_View;
 
-class FUN_00667120
+class Delete_Class
 {
   public:
-    ~FUN_00667120();
+    ~Delete_Class();
     int unk00;
 };
 
-class FUN_0045ae50 : public FUN_0045cec0
+class DestroyParticleObjectCache_Class : public ImageSpaceManager_View
 {
   public:
-    ~FUN_0045ae50();
-    FUN_00667120* m_pkArray;
+    ~DestroyParticleObjectCache_Class();
+    Delete_Class* m_pkArray;
 };
 
 // Destructor that resets the shared reference and deletes the m_pkArray array if it is not null.
 // @fnv 0x0045ae50
+// src: GUESS 0x0045ae50 (confidence: medium)
 // pdb: TES::ParticleObjectCache::~ParticleObjectCache | TES.obj | debug, object-file run extension, low
-FUN_0045ae50::~FUN_0045ae50()
+DestroyParticleObjectCache_Class::~DestroyParticleObjectCache_Class()
 {
     NiPointer<NiRefObject>::operator=(static_cast<NiRefObject*>(0));
     if (m_pkArray)
         delete[] m_pkArray;
 }
 
-namespace s450dd0 {
+namespace ShadowSceneNode_View {
 
 struct Cell
 {
@@ -7800,7 +7836,7 @@ struct Cell
 
 struct CellGrid
 {
-    Cell** FUN_004ba490(unsigned int aiX, unsigned int aiY);
+    Cell** GridCellArray_Get(unsigned int aiX, unsigned int aiY);
     void AttachToWorld(int iWorld, unsigned int uiX, unsigned int uiY);
 };
 
@@ -7813,7 +7849,7 @@ struct Scheduler
 {
     void bhkWorld_StartBatchingAdds();
     void bhkWorld_StartBatchingRemovals();
-    void FUN_00c68f00(int iArg);
+    void StopBatchingRemovals(int iArg);
     void bhkWorld_StopBatchingAdds(int abAllowPartial);
 };
 
@@ -7824,7 +7860,7 @@ struct Audio
 
 struct Camera
 {
-    void FUN_00450f90(bool bPause);
+    void NiAVObject_SetAppCulled(bool bPause);
 };
 
 struct Params
@@ -7837,9 +7873,9 @@ struct Params
 };
 
 
-extern int DAT_011c3f2c;
-extern GridSettings DAT_011c63cc;
-extern Audio DAT_011e0e80;
+extern int g_dataHandler_011c3f2c_2;
+extern GridSettings uGridsToLoad_011c63cc;
+extern Audio g_processLists_011e0e80_2;
 
 Scheduler* TESObjectCELL_ExteriorWorld();
 void BGSTerrainManager_EnableLODWaterProcessing(bool bEnable);
@@ -7862,7 +7898,7 @@ struct World
 // pdb locals: UpdateData, pLODroot, x, y, pcell, pgridcell
 void World::Pause(bool bPause, int iUnused)
 {
-    if (!DAT_011c3f2c)
+    if (!g_dataHandler_011c3f2c_2)
         return;
     if (TESObjectCELL_ExteriorWorld())
     {
@@ -7871,11 +7907,11 @@ void World::Pause(bool bPause, int iUnused)
         else
             TESObjectCELL_ExteriorWorld()->bhkWorld_StartBatchingAdds();
     }
-    for (unsigned int uiRow = 0; uiRow < *DAT_011c63cc.Setting_Int(); uiRow++)
+    for (unsigned int uiRow = 0; uiRow < *uGridsToLoad_011c63cc.Setting_Int(); uiRow++)
     {
-        for (unsigned int j = 0; j < *DAT_011c63cc.Setting_Int(); j++)
+        for (unsigned int j = 0; j < *uGridsToLoad_011c63cc.Setting_Int(); j++)
         {
-            Cell** ppCell = m_pkGrid->FUN_004ba490(uiRow, j);
+            Cell** ppCell = m_pkGrid->GridCellArray_Get(uiRow, j);
             Cell* pkCell = *ppCell;
             if (bPause)
             {
@@ -7895,16 +7931,16 @@ void World::Pause(bool bPause, int iUnused)
     if (TESObjectCELL_ExteriorWorld())
     {
         if (bPause)
-            TESObjectCELL_ExteriorWorld()->FUN_00c68f00(0);
+            TESObjectCELL_ExteriorWorld()->StopBatchingRemovals(0);
         else
             TESObjectCELL_ExteriorWorld()->bhkWorld_StopBatchingAdds(0);
     }
     if (!bPause)
-        DAT_011e0e80.ClearMobileObjectData();
+        g_processLists_011e0e80_2.ClearMobileObjectData();
     Camera* pkView = (Camera*)m_pkScene->GetCamera();
     if (pkView)
     {
-        pkView->FUN_00450f90(bPause);
+        pkView->NiAVObject_SetAppCulled(bPause);
         BGSTerrainManager_EnableLODWaterProcessing(!bPause);
     }
     Params kFade(0.0f, 0, 0);
@@ -7916,30 +7952,30 @@ void World::Pause(bool bPause, int iUnused)
 
 struct FnCls
 {
-    void* FUN_005f36f0();
-    TESObjectCELL* FUN_00451900(int cellX, int cellY);
+    void* GetPrevPath_005f36f0();
+    TESObjectCELL* GetGridCellCell(int cellX, int cellY);
     TESObjectCELL* TES_GetCellForPoint(float f1, float f2, int a3);
 };
 
-// Returns a non-null result from FUN_005f36f0; otherwise looks up a cell using shifted coordinates and checks it with FUN_004511e0.
+// Returns a non-null result from GetPrevPath_005f36f0; otherwise looks up a cell using shifted coordinates and checks it with IsCellLoaded.
 // @fnv 0x004519d0
-// src: XBOX_PDB 0x004519d0
+// src: XBOX_RETAIL_PDB 0x004519d0
 // pdb: TES::GetCellForPoint | TES.obj | retail, upstream name already matches, high
 // pdb params: aLocation
 // pdb locals: icellX, pcell, icellY
 TESObjectCELL* FnCls::TES_GetCellForPoint(float afX, float afY, int a3)
 {
-    if (FUN_005f36f0())
-        return (TESObjectCELL*)FUN_005f36f0();
+    if (GetPrevPath_005f36f0())
+        return (TESObjectCELL*)GetPrevPath_005f36f0();
     int cellX = ((int)afX) >> 12;
     int cellY8 = ((int)afY) >> 12;
-    TESObjectCELL* pCell = FUN_00451900(cellX, cellY8);
+    TESObjectCELL* pCell = GetGridCellCell(cellX, cellY8);
     if (pCell != 0 && ((TES*)g_TES)->IsCellBuffered(pCell, 1))
         return pCell;
     return 0;
 }
 
-bool __cdecl FUN_00705e80();
+bool __cdecl IsGamePaused_00705e80();
 bool __cdecl LoadingMenu_GetResetFlagged();
 void __cdecl UpdateIfEnabled(void*);
 void __cdecl Interface_CreateLoadingMenu(void*, bool);
@@ -7948,7 +7984,7 @@ void __cdecl LoadingMenu_SetScriptMode(int);
 void __cdecl Interface_CloseLoadingMenu();
 int __cdecl HUDMainMenu_GetMenuMode();
 void __cdecl HUDMainMenu_UpdateVisibilityState(int);
-extern unsigned int DAT_011c3efc;
+extern unsigned int g_uiLoadingMenuDeadlineTime;
 
 
 struct Tex457
@@ -7974,18 +8010,18 @@ struct Mgr457
     void BSFileCache_ResumeFileCaching();
     void BSFileCache_PauseFileCaching();
 };
-Mgr457* __cdecl FUN_00aff100();
+Mgr457* __cdecl BSFileCache_QInstance();
 
 struct Form457
 {
-    unsigned int FUN_00401170();
-    bool FUN_00425fd0();
-    Form457* FUN_0054ddd0();
-    Form457* FUN_008d6f30();
+    unsigned int GetFormType_00401170();
+    bool GetSeenData();
+    Form457* GetParentWorldSpace_0054ddd0();
+    Form457* GetParentCell_008d6f30_2();
     Form457* TESObjectREFR_GetWorldSpace();
 };
 
-struct S457d70
+struct ShowLoadingMenu_Class
 {
     int u00, u04, u08, u0c, u10, u14, u18, u1c;
     int u20, u24, u28, u2c, u30, u34, u38, u3c;
@@ -7996,17 +8032,17 @@ struct S457d70
     bool TES_ShowLoadingMenu(bool abFlag1, Form457* apForm, bool abFlag2);
 };
 
-// On the abFlag1 path, may pass apForm to FUN_00705e00 and call manager methods; otherwise updates DAT_011c3efc and may run cleanup calls.
+// On the abFlag1 path, may pass apForm to CreateLoadingMenu and call manager methods; otherwise updates g_uiLoadingMenuDeadlineTime and may run cleanup calls.
 // @fnv 0x00457d70
-// src: COMMUNITY 0x00457d70
+// src: XBOX_RETAIL_PDB 0x00457d70
 // pdb: TES::ShowLoadingMenu | TES.obj | retail, upstream name already matches, high
 // pdb params: abShow, apLocation
 // pdb locals: pcell, pList, pworld, pcontrols, pfile
-bool S457d70::TES_ShowLoadingMenu(bool abFlag1, Form457* apForm, bool abFlag2)
+bool ShowLoadingMenu_Class::TES_ShowLoadingMenu(bool abFlag1, Form457* apForm, bool abFlag2)
 {
     if (abFlag1)
     {
-        if (FUN_00705e80() && !LoadingMenu_GetResetFlagged())
+        if (IsGamePaused_00705e80() && !LoadingMenu_GetResetFlagged())
         {
             UpdateIfEnabled(apForm);
             return false;
@@ -8021,16 +8057,16 @@ bool S457d70::TES_ShowLoadingMenu(bool abFlag1, Form457* apForm, bool abFlag2)
         Form457* v4 = 0;
         if (apForm)
         {
-            switch (apForm->FUN_00401170())
+            switch (apForm->GetFormType_00401170())
             {
             case 0x41:
                 v4 = apForm;
                 break;
             case 0x39:
                 v8 = apForm;
-                if (v8 && !v8->FUN_00425fd0())
+                if (v8 && !v8->GetSeenData())
                 {
-                    v4 = v8->FUN_0054ddd0();
+                    v4 = v8->GetParentWorldSpace_0054ddd0();
                     apForm = v4;
                     v8 = 0;
                 }
@@ -8043,10 +8079,10 @@ bool S457d70::TES_ShowLoadingMenu(bool abFlag1, Form457* apForm, bool abFlag2)
             case 0x3f:
             case 0x40:
             case 0x69:
-                v8 = apForm->FUN_008d6f30();
-                if (v8 && !v8->FUN_00425fd0())
+                v8 = apForm->GetParentCell_008d6f30_2();
+                if (v8 && !v8->GetSeenData())
                 {
-                    v4 = v8->FUN_0054ddd0();
+                    v4 = v8->GetParentWorldSpace_0054ddd0();
                     v8 = 0;
                 }
                 else if (!v8)
@@ -8057,16 +8093,16 @@ bool S457d70::TES_ShowLoadingMenu(bool abFlag1, Form457* apForm, bool abFlag2)
             }
         }
         Interface_CreateLoadingMenu(apForm, abFlag2);
-        FUN_00aff100()->BSFileCache_ResumeFileCaching();
-        FUN_00aff100()->v30();
-        FUN_00aff100()->BSFileCache_PauseFileCaching();
+        BSFileCache_QInstance()->BSFileCache_ResumeFileCaching();
+        BSFileCache_QInstance()->v30();
+        BSFileCache_QInstance()->BSFileCache_PauseFileCaching();
         return true;
     }
     else
     {
         if (!LoadingMenu_IsInScriptMode() || (LoadingMenu_IsInScriptMode() && abFlag2))
         {
-            DAT_011c3efc = 0;
+            g_uiLoadingMenuDeadlineTime = 0;
             LoadingMenu_SetScriptMode(0);
             Interface_CloseLoadingMenu();
             if (HUDMainMenu_GetMenuMode() != 0x18)
@@ -8076,13 +8112,13 @@ bool S457d70::TES_ShowLoadingMenu(bool abFlag1, Form457* apForm, bool abFlag2)
         }
         else
         {
-            if (DAT_011c3efc == 0)
+            if (g_uiLoadingMenuDeadlineTime == 0)
             {
-                DAT_011c3efc = Cmd_GetSessionTime_Execute() + 0x1388;
+                g_uiLoadingMenuDeadlineTime = Cmd_GetSessionTime_Execute() + 0x1388;
             }
-            if (Cmd_GetSessionTime_Execute() > DAT_011c3efc)
+            if (Cmd_GetSessionTime_Execute() > g_uiLoadingMenuDeadlineTime)
             {
-                DAT_011c3efc = 0;
+                g_uiLoadingMenuDeadlineTime = 0;
                 LoadingMenu_SetScriptMode(0);
                 Interface_CloseLoadingMenu();
                 if (HUDMainMenu_GetMenuMode() != 0x18)
@@ -8362,7 +8398,7 @@ void __cdecl BatchFilePrint(const char*, const char*, ...);
 
 // Iterates through batch worlds and cells, moving the player to each and logging performance stats based on the specified mode.
 // @fnv 0x004556d0
-// src: XBOX_PDB 0x004556d0
+// src: XBOX_RETAIL_PDB 0x004556d0
 // pdb: TES::TestAllCells | TES.obj | retail, upstream name already matches, high
 // pdb params: aiControl
 // pdb locals: btestagain, pws, bstarted, pcell, bfinishedints, start, bloadCell, ptestworld, imaxY, imaxX, pregionList, pos, freedata, stop, time, ploc, ignored, z, bportaled, ultexmemory, pportalgraph, fTnumber, ptex, textMnum ...
@@ -8666,12 +8702,12 @@ void BatchTES::TES_TestAllCells(int aiControl)
 
 struct SpellNode
 {
-    SpellItem** FUN_006815c0();
-    SpellNode* FUN_00726070();
+    SpellItem** GetItem_Class_006815c0();
+    SpellNode* BSstrcat_00726070();
 };
 struct SpellList
 {
-    SpellNode* FUN_00717e50();
+    SpellNode* GetPosition_00717e50();
 };
 struct RaceView
 {
@@ -8691,11 +8727,11 @@ struct RaceView
 
 struct ItemEntry
 {
-    TESBoundObject* FUN_0044ddc0();
-    void* FUN_004459e0(bool);
+    TESBoundObject* GetFlags_0044ddc0_2();
+    void* ItemChange_View(bool);
 };
 
-TESForm* FUN_0058db10(int);
+TESForm* GetDefaultObject(int);
 // These two operations are absent from Actor.h; inherit its shared storage.
 struct ActorSpellView : public Actor
 {
@@ -8730,27 +8766,27 @@ void ActorSpellView::Actor_CastPermanentMagic(bool abWornEnchantmentsOnly)
     if (!abWornEnchantmentsOnly)
     {
         node = reinterpret_cast<SpellList*>(reinterpret_cast<char*>(GetActorBase()) +
-            (offsetof(TESActorBase, spellList) - offsetof(TESSpellList, spellList)))->FUN_00717e50();
+            (offsetof(TESActorBase, spellList) - offsetof(TESSpellList, spellList)))->GetPosition_00717e50();
         while (node)
         {
-            pSpell = *node->FUN_006815c0();
+            pSpell = *node->GetItem_Class_006815c0();
             if (pSpell)
             {
                 CastSpellOnCaster(pSpell, true);
                 CastSpellAtTarget(pSpell, this, true);
             }
-            node = node->FUN_00726070();
+            node = node->BSstrcat_00726070();
         }
-        node = GetRace() ? reinterpret_cast<RaceView*>(GetRace())->spells.FUN_00717e50() : 0;
+        node = GetRace() ? reinterpret_cast<RaceView*>(GetRace())->spells.GetPosition_00717e50() : 0;
         while (node)
         {
-            spell4 = *node->FUN_006815c0();
+            spell4 = *node->GetItem_Class_006815c0();
             if (spell4)
             {
                 CastSpellOnCaster(spell4, true);
                 CastSpellAtTarget(spell4, this, true);
             }
-            node = node->FUN_00726070();
+            node = node->BSstrcat_00726070();
         }
     }
     else
@@ -8762,27 +8798,27 @@ void ActorSpellView::Actor_CastPermanentMagic(bool abWornEnchantmentsOnly)
         for (clearIndexA = 0; clearIndexA < 20; ++clearIndexA)
         {
             pEntry7 = (ItemEntry*)_pChangeNode->GetInventoryEntryData(clearIndexA, false);
-            enchantable5 = pEntry7 ? dynamic_cast<TESEnchantableForm*>(pEntry7->FUN_0044ddc0()) : 0;
+            enchantable5 = pEntry7 ? dynamic_cast<TESEnchantableForm*>(pEntry7->GetFlags_0044ddc0_2()) : 0;
             enchantment4 = enchantable5 ? (SpellItem*)enchantable5->GetEnchantment() : 0;
             if (enchantment4)
             {
                 found5 = false;
                 for (previous9 = 0; previous9 < clearIndexA && !found5; ++previous9)
-                    found5 = seen8[previous9] && seen8[previous9] == pEntry7->FUN_0044ddc0();
+                    found5 = seen8[previous9] && seen8[previous9] == pEntry7->GetFlags_0044ddc0_2();
                 if (!found5 && HandleRef(pEntry7))
                 {
-                    CastMagicItemOnObject(enchantment4, pEntry7->FUN_0044ddc0(), true);
-                    seen8[clearIndexA] = pEntry7->FUN_0044ddc0();
+                    CastMagicItemOnObject(enchantment4, pEntry7->GetFlags_0044ddc0_2(), true);
+                    seen8[clearIndexA] = pEntry7->GetFlags_0044ddc0_2();
                 }
             }
             {
                 released7 = pEntry7;
                 releasedA = released7;
-                releasedA ? releasedA->FUN_004459e0(true) : 0;
+                releasedA ? releasedA->ItemChange_View(true) : 0;
             }
         }
     }
-    aDefaultForm5 = FUN_0058db10(19);
+    aDefaultForm5 = GetDefaultObject(19);
     if (aDefaultForm5)
     {
         defaultSpell2 = dynamic_cast<SpellItem*>(aDefaultForm5);
@@ -8791,30 +8827,30 @@ void ActorSpellView::Actor_CastPermanentMagic(bool abWornEnchantmentsOnly)
     }
 }
 
-namespace fnv_0045a370 {
+namespace fnv_PreloadDefaultModels {
 
 
-extern "C" SettingT_GameSettingCollection_ DAT_011d14c4;
+extern "C" SettingT_GameSettingCollection_ sRagdollDataDefault_011d14c4;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" SettingT_GameSettingCollection_ DAT_011cebb0 __asm__("_DAT_011cebb0");
+extern "C++" SettingT_GameSettingCollection_ sBloodParticleDefault_011cebb0 __asm__("_DAT_011cebb0");
 #else
-extern "C" SettingT_GameSettingCollection_ DAT_011cebb0;
+extern "C" SettingT_GameSettingCollection_ sBloodParticleDefault_011cebb0;
 #endif
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" SettingT_GameSettingCollection_ DAT_011d12c0 __asm__("_DAT_011d12c0");
+extern "C++" SettingT_GameSettingCollection_ sSplashParticles_011d12c0 __asm__("_DAT_011d12c0");
 #else
-extern "C" SettingT_GameSettingCollection_ DAT_011d12c0;
+extern "C" SettingT_GameSettingCollection_ sSplashParticles_011d12c0;
 #endif
-extern "C" SettingT_GameSettingCollection_ DAT_011d0ce4;
-extern "C" SettingT_GameSettingCollection_ DAT_011cfd40;
+extern "C" SettingT_GameSettingCollection_ sExplosionSplashParticles_011d0ce4;
+extern "C" SettingT_GameSettingCollection_ sBloodTextureDefault;
 struct QueueHelper
 {
-    void ModelLoader_QueueModel_00444040(const char*, int, int, int, bool, bool, bool);
+    void QueueModel(const char*, int, int, int, bool, bool, bool);
 };
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" QueueHelper* DAT_011c3b3c __asm__("_DAT_011c3b3c");
+extern "C++" QueueHelper* g_modelLoader_011c3b3c __asm__("_DAT_011c3b3c");
 #else
-extern "C" QueueHelper* DAT_011c3b3c;
+extern "C" QueueHelper* g_modelLoader_011c3b3c;
 #endif
 int __cdecl BSsprintf(char*, int, const char*, ...);
 struct TextureLoader
@@ -8862,41 +8898,41 @@ struct TextureLoader
     int unka0;
     int unka4;
     void* texture;
-    void FUN_004568c0(const char*, void**, bool, bool);
+    void TES_CreateTextureImage(const char*, void**, bool, bool);
     void TES_PreloadDefaultModels();
 };
 // Queues each nonempty setting string and loads a texture using a path built under Data\Textures.
 // @fnv 0x0045a370
-// src: COMMUNITY 0x0045a370
+// src: XBOX_RETAIL_PDB 0x0045a370
 // pdb: TES::PreloadDefaultModels | TES.obj | retail, upstream name already matches, high
 // pdb locals: texname, tempMemContext
 void TextureLoader::TES_PreloadDefaultModels()
 {
     AutoMemHelper context(7, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TES.cpp", 7152);
-    if (*DAT_011d14c4.String())
-        DAT_011c3b3c->ModelLoader_QueueModel_00444040(DAT_011d14c4.String(), 5, 0, 0, true, true, false);
-    if (*DAT_011cebb0.String())
-        DAT_011c3b3c->ModelLoader_QueueModel_00444040(DAT_011cebb0.String(), 5, 0, 0, true, true, false);
-    if (*DAT_011d12c0.String())
-        DAT_011c3b3c->ModelLoader_QueueModel_00444040(DAT_011d12c0.String(), 5, 0, 0, true, true, false);
-    if (*DAT_011d0ce4.String())
-        DAT_011c3b3c->ModelLoader_QueueModel_00444040(DAT_011d0ce4.String(), 5, 0, 0, true, true, false);
-    if (*DAT_011cfd40.String())
+    if (*sRagdollDataDefault_011d14c4.String())
+        g_modelLoader_011c3b3c->QueueModel(sRagdollDataDefault_011d14c4.String(), 5, 0, 0, true, true, false);
+    if (*sBloodParticleDefault_011cebb0.String())
+        g_modelLoader_011c3b3c->QueueModel(sBloodParticleDefault_011cebb0.String(), 5, 0, 0, true, true, false);
+    if (*sSplashParticles_011d12c0.String())
+        g_modelLoader_011c3b3c->QueueModel(sSplashParticles_011d12c0.String(), 5, 0, 0, true, true, false);
+    if (*sExplosionSplashParticles_011d0ce4.String())
+        g_modelLoader_011c3b3c->QueueModel(sExplosionSplashParticles_011d0ce4.String(), 5, 0, 0, true, true, false);
+    if (*sBloodTextureDefault.String())
     {
         char path[260];
-        BSsprintf(path, 260, "%s\\%s\\%s", "Data", "Textures", DAT_011cfd40.String());
-        FUN_004568c0(path, &texture, false, false);
+        BSsprintf(path, 260, "%s\\%s\\%s", "Data", "Textures", sBloodTextureDefault.String());
+        TES_CreateTextureImage(path, &texture, false, false);
     }
 }
-}  // namespace fnv_0045a370
+}  // namespace fnv_PreloadDefaultModels
 
-namespace fnv_00454c20 {
+namespace fnv_AddToInteriorBuffer {
 struct RecentLimit
 {
-    unsigned int FUN_004503f0();
+    unsigned int GetCellStandValue();
 };
-extern RecentLimit DAT_011c3e38;
-extern TESDataHandler* DAT_011c3f2c;
+extern RecentLimit iInteriorBufferSize_011c3e38;
+extern TESDataHandler* g_dataHandler_011c3f2c_2;
 struct RecentItems
 {
     int unk00;
@@ -8919,7 +8955,7 @@ struct RecentItems
 };
 // Moves item to the front of items, shifting entries down and releasing the last entry when it is non-null.
 // @fnv 0x00454c20
-// src: XBOX_PDB 0x00454c20
+// src: XBOX_RETAIL_PDB 0x00454c20
 // pdb: TES::AddToInteriorBuffer | TES.obj | retail, upstream name already matches, high
 // pdb params: apCell
 // pdb locals: isize, n
@@ -8928,7 +8964,7 @@ void RecentItems::TES_AddToInteriorBuffer(void* apCell)
     int last;
     if (ContainsCell(apCell))
     {
-        for (unsigned int index = 0; index < DAT_011c3e38.FUN_004503f0(); index++)
+        for (unsigned int index = 0; index < iInteriorBufferSize_011c3e38.GetCellStandValue(); index++)
         {
             if (items[index] == apCell)
             {
@@ -8944,12 +8980,12 @@ void RecentItems::TES_AddToInteriorBuffer(void* apCell)
     }
     else
     {
-        last = DAT_011c3e38.FUN_004503f0() - 1;
+        last = iInteriorBufferSize_011c3e38.GetCellStandValue() - 1;
         for (int slot = last; slot >= 0; slot--)
         {
             if (slot == last && items[slot])
             {
-                DAT_011c3f2c->RemoveCell((TESObjectCELL*)items[slot]);
+                g_dataHandler_011c3f2c_2->RemoveCell((TESObjectCELL*)items[slot]);
             }
             if (slot != 0)
             {
@@ -8963,40 +8999,40 @@ void RecentItems::TES_AddToInteriorBuffer(void* apCell)
         items[0] = apCell;
     }
 }
-}  // namespace fnv_00454c20
+}  // namespace fnv_AddToInteriorBuffer
 
-namespace fnv_0062f460 {
-struct FUN_0062e780_Class
+namespace fnv_RefreshExteriorWaterHeights {
+struct ConstructExteriorWaterGrid_Class
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     float maximum;
     int dimension;
     int originX, originY;
 };
-FUN_0062e780_Class* __cdecl TESWaterListener_GetExteriorListener();
+ConstructExteriorWaterGrid_Class* __cdecl TESWaterListener_GetExteriorListener();
 struct GridCell
 {
     TESObjectCELL* cell;
 };
 struct GridCalls
 {
-    GridCell* GetGridCell_00457050(int, int);
+    GridCell* TES_GetGridCell(int, int);
 };
 extern TES* g_TES;
-struct FUN_0062e710_shell
+struct SetWaterHeight_Class
 {
     void TESWaterListener_SetWaterHeight(float, int, int);
 };
-struct FUN_005471e0_shell
+struct GetWaterHeight_Class
 {
     float TESObjectCELL_GetWaterHeight();
 };
 struct CellCoords
 {
-    int FUN_00544c30();
-    int FUN_00544c60();
+    int GetDataX();
+    int GetDataY();
 };
-struct FUN_004036b0_Class
+struct TES_QPlaceableWaterCount_Class
 {
     unsigned int TES_QPlaceableWaterCount();
 };
@@ -9004,41 +9040,41 @@ struct bhkEntityListener_shell
 {
     void ModifierList_SetZeroValuesAllowed(bool);
 };
-extern const float DAT_01015f5c;
-extern double DAT_010241b0;
+extern const float g_fMaxFallDistance80F_01015f5c;
+extern double kDouble_m3p40282e38_010241b0;
 // @fnv 0x0062f460
-// src: XBOX_PDB 0x0062f460
+// src: XBOX_RETAIL_PDB 0x0062f460
 // pdb: TESWaterListener::RefreshExteriorWaterHeights | TESWaterListener.obj | retail, upstream name already matches, high
 // pdb locals: pcell, pwater, iarrayWidth, iarrayHeight, ix, iy, fheight
 void __cdecl TESWaterListener_RefreshExteriorWaterHeights()
 {
-    FUN_0062e780_Class* width = TESWaterListener_GetExteriorListener();
-    width->maximum = DAT_01015f5c;
+    ConstructExteriorWaterGrid_Class* width = TESWaterListener_GetExteriorListener();
+    width->maximum = g_fMaxFallDistance80F_01015f5c;
     int height = width->dimension;
     int first = width->dimension;
     for (int x = 0; x < height; x++)
     {
         for (int y = 0; y < first; y++)
         {
-            float value = DAT_01015f5c;
-            TESObjectCELL* cell = ((GridCalls*)g_TES)->GetGridCell_00457050(x, y)->cell;
+            float value = g_fMaxFallDistance80F_01015f5c;
+            TESObjectCELL* cell = ((GridCalls*)g_TES)->TES_GetGridCell(x, y)->cell;
             if (cell && ((TESObjectCELL*)cell)->HasWater())
-                value = ((FUN_005471e0_shell*)cell)->TESObjectCELL_GetWaterHeight();
-            ((FUN_0062e710_shell*)width)->TESWaterListener_SetWaterHeight(value, x, y);
+                value = ((GetWaterHeight_Class*)cell)->TESObjectCELL_GetWaterHeight();
+            ((SetWaterHeight_Class*)width)->TESWaterListener_SetWaterHeight(value, x, y);
             if (width->maximum < value)
                 width->maximum = value;
         }
     }
-    TESObjectCELL* data = ((GridCalls*)g_TES)->GetGridCell_00457050(0, 0)->cell;
+    TESObjectCELL* data = ((GridCalls*)g_TES)->TES_GetGridCell(0, 0)->cell;
     if (data)
     {
-        width->originX = ((CellCoords*)data)->FUN_00544c30();
-        width->originY = ((CellCoords*)data)->FUN_00544c60();
+        width->originX = ((CellCoords*)data)->GetDataX();
+        width->originY = ((CellCoords*)data)->GetDataY();
     }
-    if (!((FUN_004036b0_Class*)g_TES)->TES_QPlaceableWaterCount() && width->maximum == DAT_010241b0)
+    if (!((TES_QPlaceableWaterCount_Class*)g_TES)->TES_QPlaceableWaterCount() && width->maximum == kDouble_m3p40282e38_010241b0)
         ((bhkEntityListener_shell*)width)->ModifierList_SetZeroValuesAllowed(false);
 }
-}  // namespace fnv_0062f460
+}  // namespace fnv_RefreshExteriorWaterHeights
 
 struct FadeAttachedCell
 {
@@ -9055,7 +9091,7 @@ struct FadeAttachedTES
 };
 
 // @fnv 0x00459a00
-// src: XBOX_PDB 0x00459a00
+// src: XBOX_RETAIL_PDB 0x00459a00
 // pdb: TES::UpdateFadeNodesForAttachedCells | TES.obj | retail, upstream name already matches, high
 // pdb locals: x, y, pcell, pgridcell
 void FadeAttachedTES::TES_UpdateFadeNodesForAttachedCells()
@@ -9065,19 +9101,19 @@ void FadeAttachedTES::TES_UpdateFadeNodesForAttachedCells()
         return;
     }
 
-    if (reinterpret_cast<CP_008c48d0*>(this)->GetPrevPath() != 0)
+    if (reinterpret_cast<TESObjectCELL_CP*>(this)->GetPrevPath() != 0)
     {
-        if (reinterpret_cast<CellExt*>(reinterpret_cast<CP_008c48d0*>(this)->GetPrevPath())->IsOutdoorCell())
+        if (reinterpret_cast<CellExt*>(reinterpret_cast<TESObjectCELL_CP*>(this)->GetPrevPath())->IsOutdoorCell())
         {
-            reinterpret_cast<FadeAttachedCell*>(reinterpret_cast<CP_008c48d0*>(this)->GetPrevPath())->TESObjectCELL_UpdateFadeNodes();
+            reinterpret_cast<FadeAttachedCell*>(reinterpret_cast<TESObjectCELL_CP*>(this)->GetPrevPath())->TESObjectCELL_UpdateFadeNodes();
         }
     }
 
     unsigned int x = 0;
-    for (; x < *g_011c63cc.Int(); ++x)
+    for (; x < *uGridsToLoad.Int(); ++x)
     {
         unsigned int y = 0;
-        for (; y < *g_011c63cc.Int(); ++y)
+        for (; y < *uGridsToLoad.Int(); ++y)
         {
             void* pgridcell = (m_pGridCells->Get(x, y));
             TESObjectCELL* pcell = reinterpret_cast<TESObjectCELL*>(*reinterpret_cast<void**>(pgridcell));

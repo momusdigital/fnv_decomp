@@ -51,7 +51,7 @@ void __cdecl hkaSplineCompressedAnimation_readNURBSCurve(unsigned int* dataInOut
                           float* out);
 
 // @fnv 0x00e33f10
-// src: XBOX_PDB 0x00e33f10
+// src: XBOX_RETAIL_PDB 0x00e33f10
 // pdb: hkaSplineCompressedAnimation::sampleFloat | hkaSplineCompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: u, quantizedTime, mask, scalarQuantizationType, dataInOut, out
 // pdb locals: I, vout

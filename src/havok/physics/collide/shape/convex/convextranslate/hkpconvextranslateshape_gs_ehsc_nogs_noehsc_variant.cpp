@@ -8,13 +8,13 @@
 #include "../../../../../../../include/hkpConvexTranslateShape.h"
 #include "../../../../../../../include/hkpConvexShape.h"
 #include "../../../../../../../include/hkSphere.h"
-// FUN_00dd5e60 : the stub family - load a sub-object pointer out of `this`
+// hkpConvexTranslateShape_getNumCollisionSpheresImpl : the stub family - load a sub-object pointer out of `this`
 // and tail-jump to one of its virtuals.
 //   mov ecx,[ecx+0x18] / mov eax,[ecx] / mov edx,[eax+0x2c] / jmp edx
 // The target is in EDX, so the virtual takes NO stack argument.  MSVC puts the
 // first virtual at vptr+0 (the RTTI pointer is at [vftable-4]), so vtable
 // offset 0x2c needs twelve virtuals: eleven dummies and the real one.
-struct Sub_dd5e60
+struct hkpConvexTranslateShape_getNumCollisionSpheresImpl_Sub
 {
     virtual void v00();
     virtual void v04();
@@ -29,7 +29,7 @@ struct Sub_dd5e60
     virtual void v28();
     virtual void v2C();
 };
-struct Own_dd5e60
+struct hkpConvexTranslateShape_getNumCollisionSpheresImpl_Own
 {
     int unk00;
     int unk04;
@@ -37,18 +37,18 @@ struct Own_dd5e60
     int unk0C;
     int unk10;
     int unk14;
-    Sub_dd5e60* m_sub;  // at +0x18
+    hkpConvexTranslateShape_getNumCollisionSpheresImpl_Sub* m_sub;  // at +0x18
     void __thiscall hkpConvexTranslateShape_getNumCollisionSpheresImpl();
 };
-struct Sub_dd5e70
+struct hkpConvexTranslateShape_Sub
 {
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0C(const char* name, void* child, int flags);
 };
-extern int DAT_01268940;
-struct Own_dd5e70
+extern int hkpConvexShapeClass;
+struct hkpConvexTranslateShape_Own
 {
     int unk00;
     int unk04;
@@ -58,10 +58,10 @@ struct Own_dd5e70
     int unk14;
     void* m_sub;
 
-    void __thiscall hkReferencedObject_calcContentStatistics(Sub_dd5e70* collector, const int* cls);
-    void __thiscall AttachChildAndAttribute(Sub_dd5e70* collector, int cls);
+    void __thiscall hkReferencedObject_calcContentStatistics(hkpConvexTranslateShape_Sub* collector, const int* cls);
+    void __thiscall AttachChildAndAttribute(hkpConvexTranslateShape_Sub* collector, int cls);
 };
-struct FUN_00dd5ea0_class
+struct hkpConvexTranslateShape_getContainer_Class
 {
     int unk00;
     int unk04;
@@ -73,14 +73,14 @@ struct FUN_00dd5ea0_class
 };
 
 #include <xmmintrin.h>
-struct FUN_00dd5eb0_Sub
+struct getMaximumProjection_Sub
 {
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual float v0C(__m128* a);
 };
-struct FUN_00dd5eb0_cls
+struct hkpConvexTranslateShape_View
 {
     int unk00;
     int unk04;
@@ -88,16 +88,16 @@ struct FUN_00dd5eb0_cls
     int unk0C;
     int unk10;
     int unk14;
-    FUN_00dd5eb0_Sub* m_18;
+    getMaximumProjection_Sub* m_18;
     int unk1C;
     __m128 unk20;
     float hkpConvexTranslateShape_getMaximumProjection(__m128* direction);
 };
 // @fnv 0x00dd5eb0
-// src: HAVOK_SRC 0x00dd5eb0
+// src: XBOX_RETAIL_PDB 0x00dd5eb0
 // pdb: hkpConvexTranslateShape::getMaximumProjection | hkpConvexTranslateShape.obj | retail, upstream name already matches, high
 // pdb params: direction
-float FUN_00dd5eb0_cls::hkpConvexTranslateShape_getMaximumProjection(__m128* direction)
+float hkpConvexTranslateShape_View::hkpConvexTranslateShape_getMaximumProjection(__m128* direction)
 {
     float d = m_18->v0C(direction);
     __m128 m = _mm_mul_ps(*direction, unk20);
@@ -108,7 +108,7 @@ float FUN_00dd5eb0_cls::hkpConvexTranslateShape_getMaximumProjection(__m128* dir
     return d;
 }
 
-struct Sub_dd5f10
+struct getSupportingVertexImpl_Sub
 {
     virtual void v00();
     virtual void v04();
@@ -127,7 +127,7 @@ struct Sub_dd5f10
     virtual void v38(float* a, float* b);
 };
 
-struct Own_dd5f10
+struct getSupportingVertexImpl_Own
 {
     int unk00;
     int unk04;
@@ -135,19 +135,19 @@ struct Own_dd5f10
     int unk0C;
     int unk10;
     int unk14;
-    Sub_dd5f10* m_sub;
+    getSupportingVertexImpl_Sub* m_sub;
     int unk1C;
     __m128 m_trans;
     void __thiscall hkpConvexTranslateShape_getSupportingVertexImpl(float* direction, float* supportingVertexOut);
 };
 // @fnv 0x00dd5f10
-// src: HAVOK_SRC 0x00dd5f10
+// src: XBOX_RETAIL_PDB 0x00dd5f10
 // pdb: hkpConvexTranslateShape::getSupportingVertexImpl | hkpConvexTranslateShape.obj | retail, upstream name already matches, high
 // pdb params: direction, supportingVertexOut
 // pdb locals: assertBuf, ostr
-void __thiscall Own_dd5f10::hkpConvexTranslateShape_getSupportingVertexImpl(float* direction, float* supportingVertexOut)
+void __thiscall getSupportingVertexImpl_Own::hkpConvexTranslateShape_getSupportingVertexImpl(float* direction, float* supportingVertexOut)
 {
-    Sub_dd5f10* s = m_sub;
+    getSupportingVertexImpl_Sub* s = m_sub;
     s->v38(direction, supportingVertexOut);
     __m128* pb = (__m128*)supportingVertexOut;
     *pb = _mm_add_ps(m_trans, *pb);
@@ -162,6 +162,7 @@ class ConvexTranslateCollisionSpheresView : public hkpConvexTranslateShape
 };
 
 // @fnv 0x00dd6000
+// src: XBOX_RETAIL_PDB 0x00dd6000
 // pdb: hkpConvexTranslateShape::getCollisionSpheresImpl | hkpConvexTranslateShape.obj | retail, vtable slot, high
 // pdb params: sphereBuffer
 const hkSphere* ConvexTranslateCollisionSpheresView::GetCollisionSpheres(hkSphere* sphereBuffer) const
@@ -242,7 +243,7 @@ struct Dummy
 };
 
 // @fnv 0x00dd61b0
-// src: HAVOK_SRC 0x00dd61b0
+// src: XBOX_RETAIL_PDB 0x00dd61b0
 // pdb: hkpConvexTranslateShape::castRayWithCollectorImpl | hkpConvexTranslateShape.obj | retail, upstream name already matches, high
 // pdb params: input, cdBody, collector
 // pdb locals: t, subInput, thisTransform, childBody, assertBuf, ostr

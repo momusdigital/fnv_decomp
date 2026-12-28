@@ -6,16 +6,16 @@ struct Str6a70
 {
     Str6a70& operator=(const char*);
 };
-struct FUN_00759f20_shell
+struct AnimatingText_View
 {
-    FUN_00759f20_shell* AssignString(const char* s);
+    AnimatingText_View* AssignString(const char* s);
     void AnimatingText_ResetBuffer();
 };
-// Assigns the string s to this object, calls FUN_006ffda0, and returns this.
+// Assigns the string s to this object, calls ResetBuffer, and returns this.
 // @fnv 0x00759f20
 // pdb: AnimatingText::operator= | ComputersMenu.obj | debug, call graph, medium
 // pdb params: apString
-FUN_00759f20_shell* FUN_00759f20_shell::AssignString(const char* apString)
+AnimatingText_View* AnimatingText_View::AssignString(const char* apString)
 {
     *(Str6a70*)this = apString;
     AnimatingText_ResetBuffer();
@@ -26,12 +26,12 @@ struct TwTile
 {
     char pad00[8];
     float m_fAlpha;
-    void Tile_Value_SetFloat_00a0a270(float fValue, int iPropagate);
+    void Tile_Value_SetFloat(float fValue, int iPropagate);
     void SetString(const char* pcText, int iPropagate);
 };
 unsigned int __cdecl Cmd_GetSessionTime_Execute();
 int __cdecl BSstrlen(const char* pcStr);
-void __cdecl FUN_00401460(char* pcDest, const char* pcSrc, unsigned int uiCountZ);
+void __cdecl __memcpy_00401460(char* pcDest, const char* pcSrc, unsigned int uiCountZ);
 
 struct TwTypewriter
 {
@@ -51,13 +51,13 @@ struct TwTypewriter
     bool AnimatingText_GetFlashMode();
     const char* Modelloader_GetReferencedThis();
     unsigned int BSStringT_char_Length();
-    bool FUN_00700270(const char* apString);
+    bool IsNotEqual(const char* apString);
     void AnimatingText_Update();
 };
 
 // Advances the typewriter text and cursor blink when the interval elapses, copying characters into the buffer and marking the effect done at the end.
 // @fnv 0x006ffea0
-// src: XBOX_PDB 0x006ffea0
+// src: XBOX_RETAIL_PDB 0x006ffea0
 // pdb: AnimatingText::Update | AnimatingText.obj | retail, upstream name already matches, high
 // pdb locals: inumchars, istart
 void TwTypewriter::AnimatingText_Update()
@@ -65,10 +65,10 @@ void TwTypewriter::AnimatingText_Update()
     if (AnimatingText_GetDisplayMode() && Cmd_GetSessionTime_Execute() >= m_uiNextTime && !m_bDone)
     {
         if (m_pkCursor && !AnimatingText_GetFlashMode())
-            m_pkCursor->Tile_Value_SetFloat_00a0a270(1.0f, 1);
+            m_pkCursor->Tile_Value_SetFloat(1.0f, 1);
         if (m_pkCursor && m_pkText && !Modelloader_GetReferencedThis())
-            m_pkCursor->Tile_Value_SetFloat_00a0a270(0.0f, 1);
-        if (m_pkText && m_pString && FUN_00700270(m_pString))
+            m_pkCursor->Tile_Value_SetFloat(0.0f, 1);
+        if (m_pkText && m_pString && IsNotEqual(m_pString))
         {
             int iStartTmp = BSstrlen(m_pString);
             unsigned int uiCountZ = m_uiNextTime ? (Cmd_GetSessionTime_Execute() - m_uiNextTime) / m_uiInterval + 1 : 1;
@@ -77,7 +77,7 @@ void TwTypewriter::AnimatingText_Update()
                 uiCountZ = BSStringT_char_Length() - iStartTmp;
                 m_bDone = true;
             }
-            FUN_00401460(m_pString + iStartTmp, Modelloader_GetReferencedThis() + iStartTmp, uiCountZ);
+            __memcpy_00401460(m_pString + iStartTmp, Modelloader_GetReferencedThis() + iStartTmp, uiCountZ);
             m_pkText->SetString(m_pString, 1);
         }
         else
@@ -90,21 +90,21 @@ void TwTypewriter::AnimatingText_Update()
     {
         if (m_pkCursor->m_fAlpha == 1.0)
         {
-            m_pkCursor->Tile_Value_SetFloat_00a0a270(0.0f, 1);
+            m_pkCursor->Tile_Value_SetFloat(0.0f, 1);
             m_uiNextBlink = Cmd_GetSessionTime_Execute() + m_uiBlinkOff;
         }
         else
         {
-            m_pkCursor->Tile_Value_SetFloat_00a0a270(1.0f, 1);
+            m_pkCursor->Tile_Value_SetFloat(1.0f, 1);
             m_uiNextBlink = Cmd_GetSessionTime_Execute() + m_uiBlinkOn;
         }
     }
 }
 
-// FUN_00700110: thiscall, /Od /GS, guarded float-state updates on member m_0c.
+// ForceFinish: thiscall, /Od /GS, guarded float-state updates on member m_0c.
 struct ObjC
 {
-    void Tile_Value_SetFloat_00a0a270(float v, int flag);
+    void Tile_Value_SetFloat(float v, int flag);
 };
 struct ObjD
 {
@@ -112,9 +112,9 @@ struct ObjD
 };
 
 extern "C" int __cdecl BSstrlen(int v);
-extern "C" int __cdecl FUN_00401460(int a, int b, int c);
+extern "C" int __cdecl __memcpy_00401460(int a, int b, int c);
 
-struct FUN_00700110_cls
+struct AnimatingText
 {
     int unk00;
     int unk04;
@@ -136,9 +136,9 @@ struct FUN_00700110_cls
 };
 
 // @fnv 0x00700110
-// src: XBOX_PDB 0x00700110
+// src: XBOX_RETAIL_PDB 0x00700110
 // pdb: AnimatingText::ForceFinish | AnimatingText.obj | retail, upstream name already matches, high
-void FUN_00700110_cls::AnimatingText_ForceFinish()
+void AnimatingText::AnimatingText_ForceFinish()
 {
     if (AnimatingText_GetDisplayMode())
     {
@@ -148,16 +148,16 @@ void FUN_00700110_cls::AnimatingText_ForceFinish()
             {
                 if (!AnimatingText_GetFlashMode())
                 {
-                    m_0c->Tile_Value_SetFloat_00a0a270(1.0f, 1);
+                    m_0c->Tile_Value_SetFloat(1.0f, 1);
                 }
             }
             if (m_0c != 0 && m_08 != 0 && Modelloader_GetReferencedThis() == 0)
             {
-                m_0c->Tile_Value_SetFloat_00a0a270(0.0f, 1);
+                m_0c->Tile_Value_SetFloat(0.0f, 1);
             }
             if (m_08 != 0 && m_24 != 0)
             {
-                FUN_00401460(m_24, Modelloader_GetReferencedThis(), BSstrlen(Modelloader_GetReferencedThis()));
+                __memcpy_00401460(m_24, Modelloader_GetReferencedThis(), BSstrlen(Modelloader_GetReferencedThis()));
                 m_08->SetString(m_24, 1);
                 m_29 = 1;
             }

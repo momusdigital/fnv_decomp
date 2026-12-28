@@ -6,8 +6,8 @@
 #include "../../../../include/NiSearchPath.h"
 
 // @fnv 0x00aa2500
-// src: XBOX_PDB 0x00aa2500
-void NiSearchPath::Reset_00aa2500()
+// src: EXE 0x00aa2500
+void NiSearchPath::NiSearchPath_ScalarDeletingDestructor()
 {
     m_uiNextPath = 0;
 }
@@ -32,7 +32,7 @@ void NiSearchPath::SetPath(const char* pcFilePath)
 
 int _strcpy_s(char* dst, unsigned int size, const char* src);
 void _fnv_StandardizeFilePath(char* pcPath);
-extern char DAT_011f6120[];
+extern char g_acDefaultSearchDirectory[];
 struct FileNameComponents
 {
     char m_acFolderPath[256];
@@ -85,10 +85,10 @@ bool NiSearchPath::ResolveSearchPath(char* pcOutPath, unsigned int uiOutLen)
         kFullPath.SetPlatformSubDir("");
         break;
     case 4:
-        if (DAT_011f6120[0] == 0)
+        if (g_acDefaultSearchDirectory[0] == 0)
             return false;
         kFullPath.SetDrive("");
-        kFullPath.SetDir(DAT_011f6120);
+        kFullPath.SetDir(g_acDefaultSearchDirectory);
         break;
     default:
         return false;
@@ -105,5 +105,6 @@ inline void NiSearchPath::operator delete(void* p)
     g_memoryManager.Deallocate(p);
 }
 // @fnv 0x00aa2510
+// src: EXE 0x00aa2510
 NiSearchPath::~NiSearchPath()
 {}

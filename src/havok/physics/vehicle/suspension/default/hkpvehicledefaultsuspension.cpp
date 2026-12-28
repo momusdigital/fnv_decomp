@@ -4,24 +4,24 @@
 
 #include "../../../../../../include/hkArray.h"
 
-class FUN_00c86430_s
+class GetMassValue_Class
 {
   public:
-    float FUN_00c86430() const;
+    float GetMassValue_00c86430() const;
 };
 
 struct EntityE397
 {
     int unk00[0xe0 / 4];
-    FUN_00c86430_s m_pMotionState;
+    GetMassValue_Class m_pMotionState;
 
-    const FUN_00c86430_s* getMotion() const
+    const GetMassValue_Class* getMotion() const
     {
         return &m_pMotionState;
     }
     float GetMassValue() const
     {
-        return getMotion()->FUN_00c86430();
+        return getMotion()->GetMassValue_00c86430();
     }
 };
 
@@ -77,6 +77,7 @@ class SuspensionE397
 
 // Computes per-wheel suspension forces from spring and damping parameters, scaled by chassis mass, and writes them to pfSuspensionForceOut.
 // @fnv 0x00e397f0
+// src: XBOX_RETAIL_PDB 0x00e397f0
 // pdb: hkpVehicleDefaultSuspension::calcSuspension | hkpVehicleDefaultSuspension.obj | retail, vtable slot, high
 // pdb params: deltaTime, vehicle, cdInfo, suspensionForceOut
 void SuspensionE397::CalculateSuspensionForces(const void* deltaTime, const VehicleE397* vehicle,

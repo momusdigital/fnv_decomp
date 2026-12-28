@@ -12,17 +12,17 @@
 
 // src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpworldsnapshotviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpworldsnapshotviewer.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-extern int DAT_010d16f0;
-extern int DAT_010d1700;
-extern int DAT_010d1720;
-extern void __cdecl FUN_00ddcc60();
-struct FUN_00d62fe0_cls
+extern int hkpWorldSnapshotViewer_vtable;
+extern int hkpWorldSnapshotViewer_vtable_010d1700;
+extern int hkpWorldSnapshotViewer_vtable_010d1720;
+extern void __cdecl hkpWorldViewerBase_View();
+struct DestroyWorldSnapshotViewer_Class
 {
-    void __thiscall UpdateFields_00d62fe0();
+    void __thiscall DestroyWorldSnapshotViewer();
 };
-extern int DAT_01268fc0;
-extern int DAT_01268fc4;
-struct FUN_00d63210_class
+extern int g_iSnapshotViewerPCTag;
+extern int g_iSnapshotViewerNativeTag;
+struct GetValueByFlag_Class
 {
     int GetValueByFlag();
 };
@@ -31,28 +31,28 @@ struct ProfileRegistry
 {
     int hkProcessFactory_registerProcess(const char* viewerName, SnapshotFn creationFunction);
 };
-extern ProfileRegistry* DAT_01269cd0;
-extern int DAT_01268fc4;
-extern int DAT_01268fc0;
+extern ProfileRegistry* hkProcessFactory_registerProcess_01269cd0;
+extern int g_iSnapshotViewerNativeTag;
+extern int g_iSnapshotViewerPCTag;
 void __cdecl hkpWorldSnapshotViewer_createNative();
 void __cdecl hkpWorldSnapshotViewer_createPC();
 void __cdecl hkpWorldSnapshotViewer_registerViewer();
-struct FUN_00c7be20_cls;
-struct FUN_00c7be20_src
+struct CopySourceArray_Class;
+struct CopySourceArray_src
 {
     int unk00;
     int unk04;
     int* m_08;
     int m_0c;
 };
-struct FUN_00c7be20_arr
+struct CopySourceArray_arr
 {
     int* m_data;
     int m_uiItemCount;
     unsigned int m_capFlags;
 };
 void* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00c7be20_cls
+struct CopySourceArray_Class
 {
     int unk00;
     int unk04;
@@ -72,16 +72,16 @@ struct FUN_00c7be20_cls
     int unk3C;
     int unk40;
     int unk44;
-    FUN_00c7be20_src* m_48;
+    CopySourceArray_src* m_48;
 
-    void CopySourceArray(FUN_00c7be20_arr* out);
+    void CopySourceArray(CopySourceArray_arr* out);
 };
 struct SubObj
 {
     virtual void vfunc0();
     virtual void vfunc1(void* item);
 };
-struct FUN_00d62fa0_class
+struct hkpWorldSnapshotViewer_View
 {
     char pad[0x18];
     SubObj m_subObj;
@@ -89,14 +89,14 @@ struct FUN_00d62fa0_class
 
     void __thiscall ProcessContainerItems();
 };
-extern int DAT_010d1794;
-extern int DAT_010d1774;
-extern int DAT_010d1764;
+extern int hkpWorldMemoryViewer_vtable_010d1794;
+extern int hkpWorldMemoryViewer_vtable_010d1774;
+extern int hkpWorldMemoryViewer_vtable;
 struct SubObject
 {
     void Init(int vtblReg, int memSize);
 };
-struct FUN_00d63280_cls
+struct hkpWorldViewerBase
 {
     void* m_vtbl0;
     int unk04;
@@ -111,13 +111,13 @@ struct FUN_00d63280_cls
     SubObject m_sub28;
 
     void Setup(int contexts);
-    FUN_00d63280_cls* hkpWorldMemoryViewer_hkpWorldMemoryViewer(int vtlbReg, int contexts);
+    hkpWorldViewerBase* hkpWorldMemoryViewer_hkpWorldMemoryViewer(int vtlbReg, int contexts);
 };
 
 
 void* __cdecl hkMemoryRouter_getInstance() throw();
 
-struct FUN_00c7be20_arr;
+struct CopySourceArray_arr;
 
 inline hkMemoryAllocator& containerHeap()
 {
@@ -161,12 +161,12 @@ struct StructureLayoutRules
     unsigned char m_bEmptyBaseClassOptimization;
 };
 
-extern StructureLayoutRules DAT_010d6ae8;
-extern StructureLayoutRules DAT_011b7b88;
-extern int DAT_01268fc0;
-extern int DAT_01268fc4;
+extern StructureLayoutRules g_kPCLayoutRules;
+extern StructureLayoutRules g_kHostLayoutRules;
+extern int g_iSnapshotViewerPCTag;
+extern int g_iSnapshotViewerNativeTag;
 
-hkBool __cdecl hkpHavokSnapshot_save_00cc0d60(hkpWorld* world, hkArrayStreamWriter* writer, hkBool binary,
+hkBool __cdecl save_00cc0d60(hkpWorld* world, hkArrayStreamWriter* writer, hkBool binary,
                             const StructureLayoutRules* rules, int aiFlags);
 
 // pdb: class hkDisplaySerializeOStream, size 0x10 (here 0x1), bases: hkOArchive, 0 members
@@ -188,7 +188,7 @@ inline hkpWorld* hkpPhysicsContext::getWorld(int i) const
     return m_ppWorlds[i];
 }
 
-struct FUN_00d63040_cls
+struct hkpWorldSnapshotViewer
 {
     int unk00;
     int unk04;
@@ -204,11 +204,11 @@ struct FUN_00d63040_cls
 };
 
 // @fnv 0x00d63040
-// src: HAVOK_LIB 0x00d63040
+// src: XBOX_RETAIL_PDB 0x00d63040
 // pdb: hkpWorldSnapshotViewer::step | hkpWorldSnapshotViewer.obj | retail, upstream name already matches, high
 // pdb params: frameTimeInMs
 // pdb locals: sw, storage
-void FUN_00d63040_cls::hkpWorldSnapshotViewer_step(float frameTimeInMs)
+void hkpWorldSnapshotViewer::hkpWorldSnapshotViewer_step(float frameTimeInMs)
 {
     if (m_pDisplayStream)
     {
@@ -216,11 +216,11 @@ void FUN_00d63040_cls::hkpWorldSnapshotViewer_step(float frameTimeInMs)
         storage.reserve(100 * 1024);
         hkArrayStreamWriter sw(&storage, 1);
 
-        const StructureLayoutRules& rules = m_convertToPC.m_cBooleanValue ? DAT_010d6ae8 : DAT_011b7b88;
+        const StructureLayoutRules& rules = m_convertToPC.m_cBooleanValue ? g_kPCLayoutRules : g_kHostLayoutRules;
         for (int wi = 0; wi < m_iValueAtOffset0C->getNumWorlds(); ++wi)
         {
             storage.SetSizeAndGrow(0);
-            hkpHavokSnapshot_save_00cc0d60(m_iValueAtOffset0C->getWorld(wi), &sw, true, &rules, 0);
+            save_00cc0d60(m_iValueAtOffset0C->getWorld(wi), &sw, true, &rules, 0);
             int length = storage.GetLogicalSize();
             if (length >= 1)
             {
@@ -238,6 +238,6 @@ void FUN_00d63040_cls::hkpWorldSnapshotViewer_step(float frameTimeInMs)
 
     if (m_pProcessHandler)
     {
-        m_pProcessHandler->deleteProcess(m_convertToPC.m_cBooleanValue ? DAT_01268fc0 : DAT_01268fc4);
+        m_pProcessHandler->deleteProcess(m_convertToPC.m_cBooleanValue ? g_iSnapshotViewerPCTag : g_iSnapshotViewerNativeTag);
     }
 }

@@ -110,11 +110,11 @@ struct CodeData {
 struct AllocatorContext { int field00, field04, field08, field0c; void* allocator; };
 extern AllocatorContext* __cdecl hkMemoryRouter_getInstance();
 extern void __cdecl ResizeAudioStream(void*, void*, int);
-extern unsigned char DAT_01269cbc;
+extern unsigned char g_bMoppObbKeyCodeValid;
 extern void __cdecl ValidateHavokKeyCode(unsigned char*);
-struct ErrorText { char* data; int length; int capacity; void FUN_00cb1600(char*,int); void ProcessAndReturnValue_00cc01c0(const char*); void FUN_00cc00e0(); };
+struct ErrorText { char* data; int length; int capacity; void hkErrStream_View(char*,int); void Append(const char*); void hkOstream_View(); };
 struct ErrorReporter { virtual void ReportDiagnostic(); virtual void unused1(); virtual void unused2(); virtual int report(int,unsigned,const char*,const char*,int); };
-extern ErrorReporter* DAT_01268360;
+extern ErrorReporter* s_instance_01268360;
 struct VirtualMachine {
  union {int m00;HitArray* hits;};
  int unk04;int unk08;int unk0c;
@@ -139,7 +139,7 @@ struct VirtualMachine {
 };
 
 #ifndef _INCLUDED_MM2
-// Exe 0x00dd1bf0 FUN_00dd1bf0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00dd1bf0 queryObb: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -160,8 +160,8 @@ LocalM128 _mm_set_ps1(float);
 
 #endif
 
-extern "C" LocalM128 DAT_01017d10;
-extern "C" LocalM128 DAT_010c44d0;
+extern "C" LocalM128 absMask_01017d10;
+extern "C" LocalM128 negateMask_010c44d0;
 
 namespace ObbQueryDetail {
 struct LowScalar { LocalM128 low; __forceinline LowScalar(float v):low(_mm_load_ss(&v)) {} __forceinline LocalM128 broadcast() const { return _mm_shuffle_ps(low,low,0); } };
@@ -171,8 +171,8 @@ struct ObbVector {
     __forceinline void add(const ObbVector& b) { m_vComponents=_mm_add_ps(m_vComponents,b.m_vComponents); }
     __forceinline void setAdd(const ObbVector& a,const ObbVector& b) { m_vComponents=_mm_add_ps(a.m_vComponents,b.m_vComponents); }
     __forceinline void setSub(const ObbVector& a,const ObbVector& b) { m_vComponents=_mm_sub_ps(a.m_vComponents,b.m_vComponents); }
-    __forceinline void neg(const ObbVector& a) { m_vComponents=_mm_xor_ps(a.m_vComponents,DAT_010c44d0); }
-    __forceinline void abs() { m_vComponents=_mm_and_ps(m_vComponents,DAT_01017d10); }
+    __forceinline void neg(const ObbVector& a) { m_vComponents=_mm_xor_ps(a.m_vComponents,negateMask_010c44d0); }
+    __forceinline void abs() { m_vComponents=_mm_and_ps(m_vComponents,absMask_01017d10); }
     __forceinline void times(const ObbVector& b) { m_vComponents=_mm_mul_ps(m_vComponents,b.m_vComponents); }
     __forceinline void scaleBy(const LowScalar& f) { m_vComponents=_mm_mul_ps(f.broadcast(),m_vComponents); }
     template<int i> __forceinline void splat(const ObbVector& a) { m_vComponents=_mm_shuffle_ps(a.m_vComponents,a.m_vComponents,i); }
@@ -208,7 +208,7 @@ struct ObbMachine : GridCell {
 };
 
 // @fnv 0x00dd1bf0
-// src: XBOX_PDB 0x00dd1bf0
+// src: XBOX_RETAIL_PDB 0x00dd1bf0
 // pdb: hkpMoppObbVirtualMachine::queryObb | hkpMoppObbVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: code, BvToWorld, extent, radius, primitives_out
 // pdb locals: query

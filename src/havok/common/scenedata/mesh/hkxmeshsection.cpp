@@ -7,7 +7,7 @@
 #include "../../../../../include/hkArray.h"
 #include "../../../../../include/hkMemoryAllocator.h"
 
-extern int DAT_010e9b7c;
+extern int hkxMeshSection_vtable;
 struct IndexArray
 {
     void* m_data;
@@ -16,7 +16,7 @@ struct IndexArray
     IndexArray() : m_data(0), m_iElementCount(0), m_iCapacityState(0x80000000)
     {}
 };
-struct FUN_00e61720
+struct ConstructMeshSection_Class
 {
     void* m_vptr;
     unsigned short m_usMemSizeAndFlags;
@@ -25,17 +25,18 @@ struct FUN_00e61720
     IndexArray m_kIndexBuffers;
     void* m_iMaterialIndex;
     IndexArray m_kUserChannels;
-    FUN_00e61720(void* arg);
-    void UpdateState_00e61770(void* arg);
+    ConstructMeshSection_Class(void* arg);
+    void AssignMeshSection(void* arg);
 };
 // @fnv 0x00e61720
+// src: GUESS 0x00e61720 (confidence: high)
 // pdb: hkxMeshSection::hkxMeshSection | hkxMeshSection.obj | retail, object-file run extension, low
 // pdb params: other
-FUN_00e61720::FUN_00e61720(void* arg)
-    : m_vptr(&DAT_010e9b7c), m_sReferenceCount(1), m_pMeshVertexBuffer(0), m_kIndexBuffers(), m_iMaterialIndex(0),
+ConstructMeshSection_Class::ConstructMeshSection_Class(void* arg)
+    : m_vptr(&hkxMeshSection_vtable), m_sReferenceCount(1), m_pMeshVertexBuffer(0), m_kIndexBuffers(), m_iMaterialIndex(0),
       m_kUserChannels()
 {
-    UpdateState_00e61770(arg);
+    AssignMeshSection(arg);
 }
 
 inline void* operator new(unsigned int, void* p)
@@ -146,7 +147,7 @@ __forceinline hkArray<T, Allocator>& hkArray<T, Allocator>::operator=(const hkAr
 class hkxMeshSectionE6 : public hkReferencedObjectE6
 {
   public:
-    hkxMeshSectionE6& UpdateState_00e61770(const hkxMeshSectionE6& o);
+    hkxMeshSectionE6& AssignMeshSection(const hkxMeshSectionE6& o);
     hkRefPtrE6<hkReferencedObjectE6> m_pMeshVertexBuffer;
     hkArray<hkRefPtrE6<hkReferencedObjectE6> > m_kIndexBuffers;
     hkRefPtrE6<hkReferencedObjectE6> m_iMaterialIndex;
@@ -154,11 +155,11 @@ class hkxMeshSectionE6 : public hkReferencedObjectE6
 };
 
 // @fnv 0x00e61770
-// src: GUESS 0x00e61770 (confidence: low)
+// src: GUESS 0x00e61770 (confidence: high)
 // pdb: hkxMeshSection::operator= | hkxMeshSection.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkArrayBase<hkRefPtr<hkxIndexBuffer> >::copyFromArray
 // pdb params: __that
-hkxMeshSectionE6& hkxMeshSectionE6::UpdateState_00e61770(const hkxMeshSectionE6& o)
+hkxMeshSectionE6& hkxMeshSectionE6::AssignMeshSection(const hkxMeshSectionE6& o)
 {
     m_usMemSizeAndFlags = o.m_usMemSizeAndFlags;
     m_sReferenceCount = o.m_sReferenceCount;
@@ -258,7 +259,7 @@ struct Mesh_e614
 
 // Copies vertex position vectors from the mesh vertex buffer into the positions array, growing it as needed.
 // @fnv 0x00e61480
-// src: XBOX_PDB 0x00e61480
+// src: XBOX_RETAIL_PDB 0x00e61480
 // pdb: hkxMeshSection::collectVertexPositions | hkxMeshSection.obj | retail, upstream name already matches, high
 // pdb params: verticesInOut
 void Mesh_e614::hkxMeshSection_collectVertexPositions(hkArray<__m128>& verticesInOut)

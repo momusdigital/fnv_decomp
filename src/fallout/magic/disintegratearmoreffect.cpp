@@ -12,9 +12,9 @@ class InventoryItem
 {
 public:
     ~InventoryItem();
-    TESBoundObject* FUN_0044ddc0();
+    TESBoundObject* GetFlags_0044ddc0_2();
     int GetTargetFullName();
-    int FUN_004459e0(int);
+    int ItemChange_View(int);
 };
 
 // Destroys the effect, deletes this if flags has bit 0 set, and returns this.
@@ -32,6 +32,7 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 
 // Returns the save size: the base ActiveEffect size plus 4 when the save version is at least 0x37.
 // @fnv 0x0080d4f0
+// src: XBOX_RETAIL_PDB 0x0080d4f0
 // pdb: DisintegrateArmorEffect::GetSaveSize | DisintegrateArmorEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: isize
@@ -39,13 +40,14 @@ unsigned short DisintegrateArmorEffect::GetSaveSize(Actor* apActor)
 {
     unsigned short size = 0;
     size += ActiveEffect::GetSaveSize(apActor);
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x37)
+    if (g_TESSaveLoadGame->Version() >= 0x37)
         size += 4;
     return size;
 }
 
 // Copies this effect's source parameters and base effect data.
 // @fnv 0x0080d2a0
+// src: XBOX_RETAIL_PDB 0x0080d2a0
 // pdb: DisintegrateArmorEffect::Copy | DisintegrateArmorEffect.obj | retail, upstream name already matches, high
 // pdb locals: presult
 ActiveEffect* DisintegrateArmorEffect::Copy()
@@ -57,6 +59,7 @@ ActiveEffect* DisintegrateArmorEffect::Copy()
 
 // Destructor that deletes the owned inventory item if the pointer is non-null.
 // @fnv 0x0080d210
+// src: XBOX_DEBUG_PDB 0x0080d210
 // pdb: DisintegrateArmorEffect::~DisintegrateArmorEffect | DisintegrateArmorEffect.obj | debug, upstream name already matches, high
 DisintegrateArmorEffect::~DisintegrateArmorEffect()
 {
@@ -64,10 +67,11 @@ DisintegrateArmorEffect::~DisintegrateArmorEffect()
         delete pArmor;
 }
 
-extern char DAT_01183108[];
-extern char DAT_01183a34[];
+extern char RTTI_TESBoundObject[];
+extern char RTTI_TESObjectARMO[];
 
 // @fnv 0x0080d540
+// src: XBOX_RETAIL_PDB 0x0080d540
 // pdb: DisintegrateArmorEffect::SaveGame | DisintegrateArmorEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: earmorPosition, parmor, ibiped
@@ -78,17 +82,17 @@ void DisintegrateArmorEffect::SaveGame(Actor* apActor)
     int result;
 
     ActiveEffect::SaveGame(apActor);
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x37)
+    if (g_TESSaveLoadGame->Version() >= 0x37)
     {
         result = -1;
-        if (pArmor != 0 && pArmor->FUN_0044ddc0() != 0)
+        if (pArmor != 0 && pArmor->GetFlags_0044ddc0_2() != 0)
         {
-            obj = dynamic_cast<TESObjectARMO*>(pArmor->FUN_0044ddc0());
+            obj = dynamic_cast<TESObjectARMO*>(pArmor->GetFlags_0044ddc0_2());
             if (obj != 0)
             {
                 for (i2 = 0; i2 < 0x14; i2++)
                 {
-                    if (obj->TESBipedModelForm::FUN_00480af0(i2, false, false))
+                    if (obj->TESBipedModelForm::FillsBipedSlot(i2, false, false))
                     {
                         result = i2;
                         break;
@@ -100,7 +104,7 @@ void DisintegrateArmorEffect::SaveGame(Actor* apActor)
     }
 }
 
-namespace fnv_0080d610 {
+namespace fnv_LoadGame {
 struct Node;
 struct Hub;
 struct Effect;
@@ -122,23 +126,24 @@ struct Other
     void* Make(int one);
 };
 
-}  // namespace fnv_0080d610
+}  // namespace fnv_LoadGame
 
 // @fnv 0x0080d610
+// src: XBOX_RETAIL_PDB 0x0080d610
 // pdb: DisintegrateArmorEffect::LoadGame | DisintegrateArmorEffect.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: earmorPosition, pinventory
 void DisintegrateArmorEffect::LoadGame(Actor* apActor)
 {
-    using namespace fnv_0080d610;
+    using namespace fnv_LoadGame;
     ActiveEffect::LoadGame(apActor);
-    if (g_TESSaveLoadGame->FUN_008df040() >= 0x37)
+    if (g_TESSaveLoadGame->Version() >= 0x37)
     {
         int handle;
         g_TESSaveLoadGame->TESSaveLoadGame_LoadGameDataOLD(&handle, 4);
         if (handle != -1)
         {
-            Effect* fx = reinterpret_cast<fnv_0080d610::Node*>(apActor)->Resolve()->Find();
+            Effect* fx = reinterpret_cast<fnv_LoadGame::Node*>(apActor)->Resolve()->Find();
             if (fx != 0)
             {
                 pArmor = static_cast<InventoryItem*>(fx->Create(handle, 1));
@@ -403,11 +408,12 @@ struct Result
 };
 struct Node
 {
-    Result* FUN_00822b40();
+    Result* GetOwnerActor_00822b40();
 };
 bool CombatController_GetShowVerboseMessages();
 int Interface_PrintLine(const char* fmt, ...);
 // @fnv 0x0080d340
+// src: XBOX_RETAIL_PDB 0x0080d340
 // pdb: DisintegrateArmorEffect::Start | DisintegrateArmorEffect.obj | retail, string-set bridge, high
 // pdb locals: pactor
 void DisintegrateArmorEffect::Start()
@@ -415,7 +421,7 @@ void DisintegrateArmorEffect::Start()
     Result* p;
     InventoryItem* t;
     InventoryItem* u;
-    p = this->FUN_0059bb30() ? reinterpret_cast<::Node*>(this->FUN_0059bb30())->FUN_00822b40() : 0;
+    p = this->GetThreadID_0059bb30() ? reinterpret_cast<::Node*>(this->GetThreadID_0059bb30())->GetOwnerActor_00822b40() : 0;
     if (p == 0)
         return;
     {
@@ -430,7 +436,7 @@ void DisintegrateArmorEffect::Start()
             }
             t = this->pArmor;
             u = t;
-            (void)((u != 0) ? u->FUN_004459e0(1) : 0);
+            (void)((u != 0) ? u->ItemChange_View(1) : 0);
         }
     }
 }

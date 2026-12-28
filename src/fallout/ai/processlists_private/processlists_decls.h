@@ -13,14 +13,14 @@ class INISettingCollection;
 #include "../../../../include/SettingT.h"
 
 // Placeholder globals.
-extern int DAT_01202800;
-extern MobileObject* DAT_011e0e38;
+extern int g_bAD6F40DefaultEnabled;
+extern MobileObject* g_ref_011e0e38;
 
 // 0x00c68f00 canonical binding: ?SetWorldActive@bhkWorld@@QAEX_N@Z
 void ProcessPendingItems();
 
-extern float DAT_011e0e2c;
-extern double DAT_0108c160;
+extern float g_fProcessListsAdvanceTime;
+extern double kDouble_100000;
 extern "C" int FNV_IsNaN(double);
 extern "C" int FNV_Finite(double);
 // No checked include/Crime.h exists yet; keep its method declarations together.
@@ -45,7 +45,7 @@ void BGSDecalNode_RemoveAllDecals();
 void BGSDecalManager_RemoveAllDecals();
 class MagicShaderHitEffect;
 class NiAVObject;
-class GlobalObject_00a7b610;
-extern GlobalObject_00a7b610 g_011dc804;
+class NiObject_GlobalObject;
+extern NiObject_GlobalObject MagicShaderHitEffect_ms_RTTI;
 bool NiObject_IsKindOf(const NiRTTI*, NiAVObject*);
 #endif

@@ -38,7 +38,7 @@ struct TargetBlockCDF
 {
     void hkMatrix3_setMul(SourceBlockCDF* aTb, int bTc);
 };
-struct FUN_00cdf230_cls
+struct hkpRagdollConstraintData_setTarget_Class
 {
     int unk00;
     int unk04;
@@ -68,15 +68,15 @@ struct FUN_00cdf230_cls
     TargetBlockCDF m_kRoomNode;
     void hkpRagdollConstraintData_setTarget(int iArg);
 };
-struct FUN_00de8910_Class
+struct InvertMatrix4_Class
 {
     float unk00;
     float unk04;
     float unk08;
     float unk0c;
-    void UpdateState_00de8910(float s);
+    void InvertMatrix4(float s);
 };
-struct FUN_00de8da0_Class
+struct hkMatrix4_View
 {
     float unk00;
     float unk04;
@@ -85,13 +85,13 @@ struct FUN_00de8da0_Class
     void hkMatrix4_setMul(void* dst, const float* src);
 };
 // src: GUESS 0x00de8910 (confidence: low)
-__declspec(noinline) void FUN_00de8910_Class::UpdateState_00de8910(float s)
+__declspec(noinline) void InvertMatrix4_Class::InvertMatrix4(float s)
 {
     unk00 = s;
     unsigned u = (unsigned)(int)s;
     unk04 = (float)(int)(u / 10u);
 }
-struct S00de9270_cls
+struct hkMatrix4_MultiplyByAdjustedMatrix_Class
 {
     float unk00;
     float unk04;
@@ -110,12 +110,12 @@ extern "C"
     void _mm_store_ss(float*, __m128);
 }
 
-extern const __m128 DAT_010c7160;
+extern const __m128 kFloat_0;
 
-class S00de92d0_SimdReal
+class S_GeometryProcessing_SimdReal
 {
   public:
-    __forceinline S00de92d0_SimdReal(const __m128& x) : m_vValue(x)
+    __forceinline S_GeometryProcessing_SimdReal(const __m128& x) : m_vValue(x)
     {}
     __forceinline operator float() const
     {
@@ -132,17 +132,17 @@ class S00de92d0_SimdReal
     __m128 m_vValue;
 };
 
-__forceinline S00de92d0_SimdReal operator-(const S00de92d0_SimdReal& r)
+__forceinline S_GeometryProcessing_SimdReal operator-(const S_GeometryProcessing_SimdReal& r)
 {
-    return _mm_sub_ss(DAT_010c7160, r.getQuad());
+    return _mm_sub_ss(kFloat_0, r.getQuad());
 }
 
-class S00de92d0_Vector4
+class S_GeometryProcessing_Vector4
 {
   public:
-    __forceinline S00de92d0_Vector4()
+    __forceinline S_GeometryProcessing_Vector4()
     {}
-    __forceinline void operator=(const S00de92d0_Vector4& v)
+    __forceinline void operator=(const S_GeometryProcessing_Vector4& v)
     {
         m_vComponents = v.m_vComponents;
     }
@@ -150,15 +150,15 @@ class S00de92d0_Vector4
     {
         m_vComponents = _mm_setr_ps(a, b, c, d);
     }
-    __forceinline void setMul4(const S00de92d0_Vector4& a, const S00de92d0_Vector4& b)
+    __forceinline void setMul4(const S_GeometryProcessing_Vector4& a, const S_GeometryProcessing_Vector4& b)
     {
         m_vComponents = _mm_mul_ps(a.m_vComponents, b.m_vComponents);
     }
-    __forceinline void addMul4(const S00de92d0_Vector4& x, const S00de92d0_Vector4& y)
+    __forceinline void addMul4(const S_GeometryProcessing_Vector4& x, const S_GeometryProcessing_Vector4& y)
     {
         m_vComponents = _mm_add_ps(m_vComponents, _mm_mul_ps(x.m_vComponents, y.m_vComponents));
     }
-    __forceinline void setBroadcast(const S00de92d0_Vector4& v, int i)
+    __forceinline void setBroadcast(const S_GeometryProcessing_Vector4& v, int i)
     {
         if (i == 0)
         {
@@ -177,7 +177,7 @@ class S00de92d0_Vector4
             m_vComponents = _mm_shuffle_ps(v.m_vComponents, v.m_vComponents, 0xff);
         }
     }
-    __forceinline S00de92d0_SimdReal getSimdAt(int i) const
+    __forceinline S_GeometryProcessing_SimdReal getSimdAt(int i) const
     {
         switch (i)
         {
@@ -198,47 +198,47 @@ class S00de92d0_Vector4
     __m128 m_vComponents;
 };
 
-enum S00de92d0_Result
+enum S_GeometryProcessing_Result
 {
-    S00de92d0_SUCCESS = 0,
-    S00de92d0_FAILURE = 1
+    S_GeometryProcessing_SUCCESS = 0,
+    S_GeometryProcessing_FAILURE = 1
 };
 
 // local form of hkMatrix3: 0x00de92d0 needs inline construction/rows/vector operations; shared form gives 320 bytes vs exe 311.
-class S00de92d0_Matrix3
+class S_GeometryProcessing_Matrix3
 {
   public:
-    S00de92d0_Vector4 m_kColumn0;
-    S00de92d0_Vector4 m_kColumn1;
-    S00de92d0_Vector4 m_kColumn2;
+    S_GeometryProcessing_Vector4 m_kColumn0;
+    S_GeometryProcessing_Vector4 m_kColumn1;
+    S_GeometryProcessing_Vector4 m_kColumn2;
 
-    __forceinline S00de92d0_Matrix3()
+    __forceinline S_GeometryProcessing_Matrix3()
     {}
-    __forceinline S00de92d0_Vector4& getColumn(int x)
+    __forceinline S_GeometryProcessing_Vector4& getColumn(int x)
     {
         return (&m_kColumn0)[x];
     }
-    __forceinline const S00de92d0_Vector4& getColumn(int x) const
+    __forceinline const S_GeometryProcessing_Vector4& getColumn(int x) const
     {
         return (&m_kColumn0)[x];
     }
-    __forceinline void setRows(const S00de92d0_Vector4& r0, const S00de92d0_Vector4& r1, const S00de92d0_Vector4& r2)
+    __forceinline void setRows(const S_GeometryProcessing_Vector4& r0, const S_GeometryProcessing_Vector4& r1, const S_GeometryProcessing_Vector4& r2)
     {
         getColumn(0).set(r0(0), r1(0), r2(0));
         getColumn(1).set(r0(1), r1(1), r2(1));
         getColumn(2).set(r0(2), r1(2), r2(2));
     }
-    S00de92d0_Result invert_00cd4f10(float epsilon);
-    __forceinline void multiplyVector(const S00de92d0_Vector4& v, S00de92d0_Vector4& resultOut) const
+    S_GeometryProcessing_Result InvertMatrix(float epsilon);
+    __forceinline void multiplyVector(const S_GeometryProcessing_Vector4& v, S_GeometryProcessing_Vector4& resultOut) const
     {
-        S00de92d0_Vector4 xb;
+        S_GeometryProcessing_Vector4 xb;
         xb.setBroadcast(v, 0);
-        S00de92d0_Vector4 yb;
+        S_GeometryProcessing_Vector4 yb;
         yb.setBroadcast(v, 1);
-        S00de92d0_Vector4 zb;
+        S_GeometryProcessing_Vector4 zb;
         zb.setBroadcast(v, 2);
 
-        S00de92d0_Vector4 t0;
+        S_GeometryProcessing_Vector4 t0;
         t0.setMul4(xb, m_kColumn0);
         t0.addMul4(yb, m_kColumn1);
         t0.addMul4(zb, m_kColumn2);
@@ -247,23 +247,23 @@ class S00de92d0_Matrix3
     }
 };
 
-class S00de92d0_GeometryProcessing
+class S_GeometryProcessing_GeometryProcessing
 {
   public:
-    static bool __cdecl EvaluateValue_00de92d0(const S00de92d0_Vector4& p0, const S00de92d0_Vector4& p1,
-                                     const S00de92d0_Vector4& p2, S00de92d0_Vector4& intersection);
+    static bool __cdecl S_GeometryProcessing(const S_GeometryProcessing_Vector4& p0, const S_GeometryProcessing_Vector4& p1,
+                                     const S_GeometryProcessing_Vector4& p2, S_GeometryProcessing_Vector4& intersection);
 };
 
 // @fnv 0x00de92d0
 // src: GUESS 0x00de92d0 (confidence: low)
-bool __cdecl S00de92d0_GeometryProcessing::EvaluateValue_00de92d0(const S00de92d0_Vector4& p0, const S00de92d0_Vector4& p1,
-                                                        const S00de92d0_Vector4& p2, S00de92d0_Vector4& intersection)
+bool __cdecl S_GeometryProcessing_GeometryProcessing::S_GeometryProcessing(const S_GeometryProcessing_Vector4& p0, const S_GeometryProcessing_Vector4& p1,
+                                                        const S_GeometryProcessing_Vector4& p2, S_GeometryProcessing_Vector4& intersection)
 {
-    S00de92d0_Matrix3 m;
-    S00de92d0_Vector4 d;
+    S_GeometryProcessing_Matrix3 m;
+    S_GeometryProcessing_Vector4 d;
     d.set(-p0.getSimdAt(3), -p1.getSimdAt(3), -p2.getSimdAt(3), 0.0f);
     m.setRows(p0, p1, p2);
-    if (m.invert_00cd4f10(1.192092896e-07f) == S00de92d0_SUCCESS)
+    if (m.InvertMatrix(1.192092896e-07f) == S_GeometryProcessing_SUCCESS)
     {
         m.multiplyVector(d, intersection);
         return true;

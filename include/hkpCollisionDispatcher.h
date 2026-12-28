@@ -244,7 +244,7 @@ public:
     int registerAgent3(Agent3FunctionTable* f, int typeA, int typeB);
     void Destroy();
     hkpCollisionDispatcher* hkpCollisionDispatcher_hkpCollisionDispatcher(unsigned int creationFunction, unsigned int factory);
-    void Reset_cfb080();
+    void resetCreationFunctions();
     void hkpCollisionDispatcher_resetCreationFunctions();
     void hkpCollisionDispatcher_initCollisionQualityInfo(Src* source);
 

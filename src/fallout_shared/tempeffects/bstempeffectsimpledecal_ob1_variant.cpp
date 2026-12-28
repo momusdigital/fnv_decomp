@@ -36,14 +36,14 @@ struct Pt
         y = fY;
         z = fZ;
     }
-    float FUN_00457990() const
+    float Length_00457990() const
     {
         return NiSqrt(x * x + y * y + z * z);
     }
 // src: XBOX_PDB 0x004a0c10
     void Unitize_004a0c10()
     {
-        float fScaleMultiplier = FUN_00457990();
+        float fScaleMultiplier = Length_00457990();
         if (fScaleMultiplier > 1e-06)
         {
             float fRecip = 1.0f / fScaleMultiplier;
@@ -58,7 +58,7 @@ struct Pt
             z = 0.0f;
         }
     }
-    Pt FUN_004b3800(const Pt& pt) const
+    Pt NiPoint3_Cross(const Pt& pt) const
     {
         return Pt(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
     }
@@ -81,7 +81,7 @@ inline float NiAbs(float fValue)
 }
 
 // @fnv 0x00c4b600
-// src: XBOX_PDB 0x00c4b600
+// src: XBOX_RETAIL_PDB 0x00c4b600
 // pdb: BSUtilities::GetRotationZToVector | BSUtilities.obj | retail, upstream name already matches, high
 // pdb params: apVector
 // pdb locals: absT, R, S, krot, T
@@ -101,9 +101,9 @@ Mat3 __cdecl BSUtilities_GetRotationZToVector(Pt apVector)
         kRight2 = Pt(-kAt.y, kAt.x, 0.0f);
     kRight2.Unitize_004a0c10();
     Pt kUpVal;
-    kUpVal = kRight2.FUN_004b3800(kAt);
+    kUpVal = kRight2.NiPoint3_Cross(kAt);
     kUpVal.Unitize_004a0c10();
-    kRight2 = kUpVal.FUN_004b3800(kAt);
+    kRight2 = kUpVal.NiPoint3_Cross(kAt);
     kRight2.Unitize_004a0c10();
     Mat3 kMatX;
     kMatX.SetRow(0, kRight2);

@@ -9,14 +9,14 @@
 #include "../../../../../include/FinishingFlag.h"
 
 #include <xmmintrin.h>
-extern double DAT_01016408;
+extern double kDouble_0p01;
 
 struct Body_e45e
 {
     int unk[0x1a0 / 4];
     __m128 m_kInertiaAndMassInv;
     void hkpRigidBody_setMassInv(float mass);
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
     float getMassInv() const
     {
         float w;
@@ -34,7 +34,7 @@ struct World_e45e
     Body_e45e* hkpGravityGun_dropObject(int index);
 };
 // @fnv 0x00e45e60
-// src: XBOX_PDB 0x00e45e60
+// src: XBOX_RETAIL_PDB 0x00e45e60
 // pdb: hkpGravityGun::dropObject | hkpGravityGun.obj | retail, upstream name already matches, high
 // pdb params: index
 Body_e45e* World_e45e::hkpGravityGun_dropObject(int index)
@@ -48,7 +48,7 @@ Body_e45e* World_e45e::hkpGravityGun_dropObject(int index)
     const char* src = (const char*)&data[index + 1];
     for (int i = 0; i < n; i += 4)
         *(unsigned int*)(dst + i) = *(const unsigned int*)(src + i);
-    body->hkpRigidBody_setMassInv((float)(body->getMassInv() * DAT_01016408));
-    body->FUN_00c905b0();
+    body->hkpRigidBody_setMassInv((float)(body->getMassInv() * kDouble_0p01));
+    body->hkReferencedObject_removeReference();
     return body;
 }

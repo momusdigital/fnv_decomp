@@ -12,6 +12,7 @@ void IngredientItem::ResetFormData()
 }
 
 // @fnv 0x00409d40
+// src: XBOX_RETAIL_PDB 0x00409d40
 // pdb: IngredientItem::InitItem | IngredientItem.obj | retail, upstream name already matches, high
 void IngredientItem::InitItem()
 {
@@ -25,7 +26,7 @@ void IngredientItem::InitItem()
     MagicItemObject::InitItem();
 }
 
-struct FUN_00409a30_shell
+struct IngredientItem_GetFlag_Class
 {
     bool IngredientItem_GetFlag(unsigned int aFlag);
 };
@@ -34,7 +35,7 @@ struct FUN_00409a30_shell
 // @fnv 0x00409a30
 // src: COMMUNITY 0x00409a30
 // pdb: IngredientItem::IsAutoCalc | IngredientItem.obj | debug, object-file run extension, low
-bool FUN_00409a30_shell::IngredientItem_GetFlag(unsigned int aFlag)
+bool IngredientItem_GetFlag_Class::IngredientItem_GetFlag(unsigned int aFlag)
 {
     return (reinterpret_cast<unsigned char*>(this)[0xa0] & aFlag) != 0;
 }
@@ -44,30 +45,30 @@ struct BipedModelForm
     void __thiscall Endian(void);
 };
 
-struct FUN_0040a0f0_shell : BipedModelForm
+struct EndianAtOffset9C_Class : BipedModelForm
 {
     void __thiscall EndianAtOffset9C(void);
 };
 
 // @fnv 0x0040a0f0
-void __thiscall FUN_0040a0f0_shell::EndianAtOffset9C(void)
+void __thiscall EndianAtOffset9C_Class::EndianAtOffset9C(void)
 {
     ((BipedModelForm*)((char*)this + 0x9c))->Endian();
 }
 
-struct FUN_00409a10_shell : public FUN_00409a30_shell
+struct IsFood_Class : public IngredientItem_GetFlag_Class
 {
     void IngredientItem_IsFood();
 };
 // @fnv 0x00409a10
-// src: COMMUNITY 0x00409a10
+// src: XBOX_DEBUG_PDB 0x00409a10
 // pdb: IngredientItem::IsFood | IngredientItem.obj | debug, upstream name already matches, high
-void FUN_00409a10_shell::IngredientItem_IsFood()
+void IsFood_Class::IngredientItem_IsFood()
 {
-    ((FUN_00409a30_shell*)((char*)this - 0x3C))->IngredientItem_GetFlag(2);
+    ((IngredientItem_GetFlag_Class*)((char*)this - 0x3C))->IngredientItem_GetFlag(2);
 }
 
-struct FUN_00409a50_shell : FUN_00409a30_shell
+struct IngredientItem_EffectItemList_GetIngredientFlag1_Class : IngredientItem_GetFlag_Class
 {
     bool IngredientItem_EffectItemList_GetIngredientFlag1();
 };
@@ -76,64 +77,65 @@ struct FUN_00409a50_shell : FUN_00409a30_shell
 // src: COMMUNITY 0x00409a50
 // pdb: IngredientItem::SetAutoCalc | IngredientItem.obj | debug, object-file run extension, low
 // pdb params: abValue
-bool FUN_00409a50_shell::IngredientItem_EffectItemList_GetIngredientFlag1()
+bool IngredientItem_EffectItemList_GetIngredientFlag1_Class::IngredientItem_EffectItemList_GetIngredientFlag1()
 {
     return !IngredientItem_GetFlag(1);
 }
 
 void _Deallocate(void*);
-struct FUN_00409b10_shell
+struct TESForm_View
 {
-    void FUN_00409b40();
-    void* FUN_00409b10(unsigned int);
+    void DestroyIngredientItem_Class();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00409b40, then frees this with _Deallocate when flags has bit 1 set, and returns this.
+// Calls DestroyIngredientItem_Class, then frees this with _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x00409b10
-void* FUN_00409b10_shell::FUN_00409b10(unsigned int flags)
+// src: EXE 0x00409b10
+void* TESForm_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00409b40();
+    DestroyIngredientItem_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-struct S_00477f20
+struct BGSDestructibleObjectForm_View
 {
-    void __thiscall FUN_00477f20();
+    void __thiscall BGSDestructibleObjectForm_Save();
 };
-struct S_0048a520
+struct TESModelTextureSwap_View
 {
     void __thiscall ProcessAndFreeData(unsigned int, unsigned int, unsigned int);
 };
-struct S_0048cca0
+struct TESScriptableForm_View
 {
-    void __thiscall Save_0048cca0();
+    void __thiscall TESScriptableForm_Save();
 };
-struct FUN_00479350_shell
+struct Save_Class_00479350
 {
     void __thiscall BGSEquipType_Save();
 };
-struct FUN_00485e00_shell
+struct SaveData_Class
 {
     void __thiscall TESForm_SaveData();
 };
 
-struct FUN_00409c70_shell
+struct SaveMagicItemComponents_Class
 {
     void __thiscall IngredientItem_SaveMagicItemComponents();
 };
 
 // @fnv 0x00409c70
-// src: XBOX_PDB 0x00409c70
+// src: XBOX_RETAIL_PDB 0x00409c70
 // pdb: IngredientItem::SaveMagicItemComponents | IngredientItem.obj | retail, upstream name already matches, high
-void __thiscall FUN_00409c70_shell::IngredientItem_SaveMagicItemComponents()
+void __thiscall SaveMagicItemComponents_Class::IngredientItem_SaveMagicItemComponents()
 {
-    ((S_0048a520*)((char*)this + 0x1c))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    ((TESModelTextureSwap_View*)((char*)this + 0x1c))->ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
     ((TESIcon*)((char*)this + 0x3c))->Save(0x4e4f4349);
-    ((S_0048cca0*)((char*)this + 0x48))->Save_0048cca0();
-    ((S_00477f20*)((char*)this + 0x64))->FUN_00477f20();
-    ((FUN_00479350_shell*)((char*)this + 0x5c))->BGSEquipType_Save();
-    ((FUN_00485e00_shell*)((char*)this - 0x30))->TESForm_SaveData();
+    ((TESScriptableForm_View*)((char*)this + 0x48))->TESScriptableForm_Save();
+    ((BGSDestructibleObjectForm_View*)((char*)this + 0x64))->BGSDestructibleObjectForm_Save();
+    ((Save_Class_00479350*)((char*)this + 0x5c))->BGSEquipType_Save();
+    ((SaveData_Class*)((char*)this - 0x30))->TESForm_SaveData();
 }
 
 struct P0_004098
@@ -151,10 +153,10 @@ struct P3c_004098
     virtual void v0();
     char pad[0xc];
 };
-struct FUN_00402b40 : P0_004098, P30_004098, P3c_004098
+struct MagicItemObject_View : P0_004098, P30_004098, P3c_004098
 {
-    FUN_00402b40();
-    ~FUN_00402b40();
+    MagicItemObject_View();
+    ~MagicItemObject_View();
 };
 struct B2_4fe
 {
@@ -163,46 +165,47 @@ struct B2_4fe
     virtual void v0();
     char pad[0x1c];
 };
-struct FUN_0048cc50
+struct TESScriptableForm_Class
 {
-    FUN_0048cc50();
+    TESScriptableForm_Class();
     virtual void v0();
     char pad[0x8];
 };
-struct FUN_0048eac0
+struct TESWeightForm_View
 {
-    FUN_0048eac0();
-    ~FUN_0048eac0();
+    TESWeightForm_View();
+    ~TESWeightForm_View();
     virtual void v0();
     char pad[0x4];
 };
-struct FUN_00479320
+struct BGSEquipType_View
 {
-    FUN_00479320();
+    BGSEquipType_View();
     virtual void v0();
     char pad[0x4];
 };
-struct FUN_00475350
+struct BGSDestructibleObjectForm_Class
 {
-    FUN_00475350();
-    ~FUN_00475350();
+    BGSDestructibleObjectForm_Class();
+    ~BGSDestructibleObjectForm_Class();
     virtual void v0();
     char pad[0x4];
 };
-struct S_004f15a0
+struct SetFormType_Class
 {
-    void FUN_004f15a0(int);
+    void SetFormType_004f15a0(int);
 };
-struct FUN_004098f0 : FUN_00402b40, B2_4fe, TESIcon, FUN_0048cc50, FUN_0048eac0, FUN_00479320, FUN_00475350
+struct IngredientItem_View : MagicItemObject_View, B2_4fe, TESIcon, TESScriptableForm_Class, TESWeightForm_View, BGSEquipType_View, BGSDestructibleObjectForm_Class
 {
     IngredientItem::EffectIndexRecord data;
-    FUN_004098f0();
+    IngredientItem_View();
 };
 // @fnv 0x004098f0
+// src: XBOX_RETAIL_PDB 0x004098f0
 // pdb: IngredientItem::IngredientItem | IngredientItem.obj | retail, call graph, high
-FUN_004098f0::FUN_004098f0()
+IngredientItem_View::IngredientItem_View()
 {
-    ((S_004f15a0*)this)->FUN_004f15a0(0x1d);
+    ((SetFormType_Class*)this)->SetFormType_004f15a0(0x1d);
     ((IngredientItem*)(void*)this)->IngredientItem::ResetFormData();
 }
 
@@ -278,7 +281,7 @@ struct DtorBase94
     int unk04;
 };
 
-struct FUN_00409b40 : DtorBase00,
+struct DestroyIngredientItem_Class : DtorBase00,
                       DtorBase30,
                       DtorBase3c,
                       DtorBase4c,
@@ -288,35 +291,36 @@ struct FUN_00409b40 : DtorBase00,
                       DtorBase8c,
                       DtorBase94
 {
-    virtual ~FUN_00409b40();
+    virtual ~DestroyIngredientItem_Class();
     void Cleanup();
 };
 
 // @fnv 0x00409b40
-FUN_00409b40::~FUN_00409b40()
+// src: GUESS 0x00409b40 (confidence: medium)
+DestroyIngredientItem_Class::~DestroyIngredientItem_Class()
 {
     Cleanup();
 }
 
-struct S_00586150_obj
+struct CombatController_GetCombatState_Class
 {
     char unk00[0xa0];
     unsigned char m_a0;
     void* __thiscall CombatController_GetCombatState();
 };
 
-struct S_00810570_obj
+struct SetAssociatedActorValue_Class
 {
     void __thiscall SetAssociatedActorValue(void* arg);
 };
 
-void* __cdecl FUN_00ec43fb(unsigned int aFlag, unsigned int unk1, const char* unk2, const char* unk3,
+void* __cdecl FNV_DynamicCast_00ec43fb(unsigned int aFlag, unsigned int unk1, const char* unk2, const char* unk3,
                            unsigned int unk4);
 
-extern char DAT_011839dc[];
-extern char DAT_01183140[];
+extern char RTTI_IngredientItem[];
+extern char RTTI_MagicItem[];
 
-struct FUN_0040a040_cls
+struct CopyMagicItemData_Class
 {
     char unk00[0x70];
     unsigned char m_70;
@@ -325,19 +329,19 @@ struct FUN_0040a040_cls
 };
 
 // @fnv 0x0040a040
-// src: COMMUNITY 0x0040a040
+// src: XBOX_RETAIL_PDB 0x0040a040
 // pdb: IngredientItem::CopyMagicItemData | IngredientItem.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: palchemy
-void FUN_0040a040_cls::IngredientItem_CopyMagicItemData(unsigned int apCopy)
+void CopyMagicItemData_Class::IngredientItem_CopyMagicItemData(unsigned int apCopy)
 {
-    S_00586150_obj* obj = (S_00586150_obj*)FUN_00ec43fb(apCopy, 0, DAT_01183140, DAT_011839dc, 0);
+    CombatController_GetCombatState_Class* obj = (CombatController_GetCombatState_Class*)FNV_DynamicCast_00ec43fb(apCopy, 0, RTTI_MagicItem, RTTI_IngredientItem, 0);
     if (obj == 0)
     {
     }
     else
     {
-        ((S_00810570_obj*)((char*)this - 0x30))->SetAssociatedActorValue(obj->CombatController_GetCombatState());
+        ((SetAssociatedActorValue_Class*)((char*)this - 0x30))->SetAssociatedActorValue(obj->CombatController_GetCombatState());
         m_70 = obj->m_a0;
     }
 }
@@ -430,7 +434,7 @@ struct LCItem : LCForm, LCLoader, LCModel, TESIcon, LCScriptable, LCEquipType, L
 };
 
 // @fnv 0x00409da0
-// src: COMMUNITY 0x00409da0
+// src: XBOX_RETAIL_PDB 0x00409da0
 // pdb: IngredientItem::LoadMagicItemChunk | IngredientItem.obj | retail, upstream name already matches, high
 // pdb params: apFile, apChunkID
 // pdb locals: isize, pdata, tempint
@@ -520,7 +524,7 @@ class Obj409 : public PrimaryBase409, public StreamIface409
 };
 
 // @fnv 0x00409ce0
-// src: COMMUNITY 0x00409ce0
+// src: XBOX_DEBUG_PDB 0x00409ce0
 // pdb: IngredientItem::Endian | IngredientItem.obj | debug, upstream name already matches, high
 void Obj409::IngredientItem_Endian()
 {
@@ -544,14 +548,15 @@ struct BaseTwelve
     ~BaseTwelve();
     void RemoveAllEffects();
 };
-struct FUN_0040a140 : BaseZero, BaseTwelve
+struct MagicItem_View : BaseZero, BaseTwelve
 {
-    ~FUN_0040a140();
+    ~MagicItem_View();
 };
-// Destructor that calls BaseTwelve::FUN_00406340().
+// Destructor that calls BaseTwelve::RemoveAllEffects().
 // @fnv 0x0040a140
+// src: XBOX_RETAIL_PDB 0x0040a140
 // pdb: MagicItem::~MagicItem | MagicItem.obj | retail, call graph, high
-FUN_0040a140::~FUN_0040a140()
+MagicItem_View::~MagicItem_View()
 {
     BaseTwelve::RemoveAllEffects();
 }

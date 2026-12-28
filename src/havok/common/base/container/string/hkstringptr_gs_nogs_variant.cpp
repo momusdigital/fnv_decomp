@@ -10,11 +10,11 @@ int __cdecl hkString_strLen(const char* s);
 char* __cdecl AllocateWithHeader(void* alloc, int size);
 void __cdecl hkString_strCpy(char* dst, const char* src);
 char* __cdecl hkString_strDup(const char* s, void* alloc);
-extern void* g_01268358;
-struct FUN_00cb0a60
+extern void* g_pEmptyStringData;
+struct Init_Class_00cb0a60
 {
     void* unk00;
-    FUN_00cb0a60();
+    Init_Class_00cb0a60();
 };
 int __cdecl hkMemoryRouter_easyFree(int, int);
 int __cdecl CallSwappedArgs(unsigned int arg0, unsigned int arg1);
@@ -98,11 +98,11 @@ template <class T, int N> struct hkInplaceArrayq
 
 
 // @fnv 0x00cb0c70
-// src: HAVOK_LIB 0x00cb0c70
+// src: GUESS 0x00cb0c70 (confidence: high)
 // pdb: hkStringPtr::printf | hkStringPtr.obj | debug, object-file run extension, low
 // pdb params: fmt, buf
 // pdb locals: args
-void hkStringPtr::printf_00cb0c70(const char* fmt, ...)
+void hkStringPtr::PrintFormatted_00cb0c70(const char* fmt, ...)
 {
     hkInplaceArrayq<char, 255> buf;
     hk_va_list args = (hk_va_list)&fmt + sizeof(fmt);

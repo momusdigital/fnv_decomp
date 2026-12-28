@@ -9,7 +9,7 @@
 
 // Preserve the original SIMD representation; VC9's CRT byte lanes introduce /GS cookies.
 #define _INCLUDED_MM2
-// Exe 0x00de6550 FUN_00de6550: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00de6550 DrawPulleyConstraint: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -31,7 +31,7 @@ extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 #include "../../../../../../../../../include/hkpEntity.h"
 #include "../../../../../../../../../include/hkpPulleyConstraintData.h"
 
-extern double DAT_01011598;
+extern double kDouble_m0p5;
 
 inline hkVector4::hkVector4(float x, float y, float z, float w)
 {
@@ -114,12 +114,12 @@ struct ConstraintVisualizer
     void hkpConstraintDrawer_updateCommonParameters(hkpConstraintInstance* constraint, hkTransform& refLocalToWorld, hkTransform& attLocalToWorld);
     void hkpConstraintDrawer_drawPivots(int id, int tag);
     void hkpConstraintDrawer_drawBodyFrames(int id, int tag);
-    void ProcessEntries_00de6550(hkpConstraintInstance* constraint, hkDebugDisplayHandler* displayHandler, int id, int tag);
+    void DrawPulleyConstraint(hkpConstraintInstance* constraint, hkDebugDisplayHandler* displayHandler, int id, int tag);
 };
 
 // @fnv 0x00de6550
-// src: GUESS 0x00de6550 (confidence: low)
-void ConstraintVisualizer::ProcessEntries_00de6550(hkpConstraintInstance* constraint, hkDebugDisplayHandler* displayHandler, int id,
+// src: GUESS 0x00de6550 (confidence: high)
+void ConstraintVisualizer::DrawPulleyConstraint(hkpConstraintInstance* constraint, hkDebugDisplayHandler* displayHandler, int id,
                                    int tag)
 {
     hkpPulleyConstraintData* pulley = static_cast<hkpPulleyConstraintData*>(constraint->m_data);
@@ -128,8 +128,8 @@ void ConstraintVisualizer::ProcessEntries_00de6550(hkpConstraintInstance* constr
         hkTransform refLocalToWorld;
         hkTransform attLocalToWorld;
         hkpConstraintDrawer_updateCommonParameters(constraint, refLocalToWorld, attLocalToWorld);
-        m_vVectorAtOffset50.setTransformedPos_00c7f640(refLocalToWorld, pulley->m_kTranslationB);
-        m_vVectorAtOffset40.setTransformedPos_00c7f640(attLocalToWorld, pulley->m_kTranslationA);
+        m_vVectorAtOffset50.SetTransformedPoint_00c7f640(refLocalToWorld, pulley->m_kTranslationB);
+        m_vVectorAtOffset40.SetTransformedPoint_00c7f640(attLocalToWorld, pulley->m_kTranslationA);
     }
     hkpConstraintDrawer_drawPivots(id, tag);
     hkpConstraintDrawer_drawBodyFrames(id, tag);
@@ -142,7 +142,7 @@ void ConstraintVisualizer::ProcessEntries_00de6550(hkpConstraintInstance* constr
     offset.set(0.07f, 0.0f, 0.0f, 0.0f);
     offset.hkVector4_setRotatedDir(constraint->m_entities[1]->m_motion.m_kMotionState.m_transform.getRotation(), offset);
     hkVector4 start(0.0f, 0.0f, 0.0f, 0.0f);
-    start.setMul4_b(hkReal((numRopes - 1) * DAT_01011598), offset);
+    start.setMul4_b(hkReal((numRopes - 1) * kDouble_m0p5), offset);
     for (int i = 0; i < numRopes; i++)
     {
         hkVector4 delta(0.0f, 0.0f, 0.0f, 0.0f);

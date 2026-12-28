@@ -12,8 +12,8 @@ public:
     virtual void LinkObject(NiStream& stream);
     virtual void GetViewerStrings(NiViewerStringsArray* strings);
 
-    void LinkObject_00c60910(NiStream& stream);
-    void GetViewerStrings_00c60b20(ViewerStrings* pkStrings);
+    void BSPSysSimpleColorModifier_LinkObject(NiStream& stream);
+    void BSPSysSimpleColorModifier_GetViewerStrings(ViewerStrings* pkStrings);
 
     NiColorA kColor1; // src: XBOX_RETAIL_PDB +0x18 (old: color1)
     NiColorA kColor2; // src: XBOX_RETAIL_PDB +0x28 (old: color2)

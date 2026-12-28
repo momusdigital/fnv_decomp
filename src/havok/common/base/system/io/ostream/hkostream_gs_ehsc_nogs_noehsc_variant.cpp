@@ -17,7 +17,7 @@
 #include <stdarg.h>
 extern "C" void __cdecl hkString_vsnprintf(char* buffer, unsigned int size, const char* fmt, char* args);
 extern "C" int __cdecl hkString_strLen(int value);
-extern "C" const char str_010c9308[];
+extern "C" const char str_Null[];
 
 class hkWriter0080
 {
@@ -38,12 +38,12 @@ static __declspec(noinline) void writeString(hkWriter0080* sb, const char* s)
     }
     else
     {
-        sb->write(str_010c9308, 6);
+        sb->write(str_Null, 6);
     }
 }
 
 // @fnv 0x00cc0410
-// src: HAVOK_LIB 0x00cc0410
+// src: XBOX_RETAIL_PDB 0x00cc0410
 // pdb: hkOstream::printf | hkOStream.obj | retail, upstream name already matches, high
 // pdb params: fmt, buf
 // pdb locals: args

@@ -68,27 +68,28 @@ CombatGoal* CombatGoal::CreateCombatGoal(CombatGoal::COMBAT_GOAL aeCombatGoal)
     }
 }
 
-extern int DAT_0108d47c;
-struct FUN_00984ba0
+extern int CombatGoalKillTarget_vtable;
+struct CombatGoal_Class
 {
-    FUN_00984ba0(int);
-    ~FUN_00984ba0();
+    CombatGoal_Class(int);
+    ~CombatGoal_Class();
     virtual void vfn_0();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-struct FUN_00984b20 : public FUN_00984ba0
+struct CombatGoalKillTarget_View : public CombatGoal_Class
 {
-    FUN_00984b20(int a);
+    CombatGoalKillTarget_View(int a);
 };
-// Constructs the base with a, then calls FUN_0097ade0(3, 0) and FUN_00984390(0, 1).
+// Constructs the base with a, then calls AddExecutionCondition(3, 0) and AddPrecondition(0, 1).
 // @fnv 0x00984b20
+// src: XBOX_DEBUG_PDB 0x00984b20
 // pdb: CombatGoalKillTarget::CombatGoalKillTarget | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00984b20::FUN_00984b20(int aiValue) : FUN_00984ba0(aiValue)
+CombatGoalKillTarget_View::CombatGoalKillTarget_View(int aiValue) : CombatGoal_Class(aiValue)
 {
-    FUN_0097ade0(3, 0);
-    FUN_00984390(0, 1);
+    AddExecutionCondition(3, 0);
+    AddPrecondition(0, 1);
 }
 
 struct CGBase
@@ -96,276 +97,287 @@ struct CGBase
     CGBase(int);
     ~CGBase();
     virtual void vf();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-struct FUN_00984e60 : CGBase
+struct CombatGoalUseCombatItem_View : CGBase
 {
-    FUN_00984e60(int t);
+    CombatGoalUseCombatItem_View(int t);
 };
 // @fnv 0x00984e60
+// src: XBOX_DEBUG_PDB 0x00984e60
 // pdb: CombatGoalUseCombatItem::CombatGoalUseCombatItem | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00984e60::FUN_00984e60(int aiValue) : CGBase(aiValue)
+CombatGoalUseCombatItem_View::CombatGoalUseCombatItem_View(int aiValue) : CGBase(aiValue)
 {
-    FUN_0097ade0(0x16, 0xffff0017);
-    FUN_00984390(0x10, 0xffff0017);
+    AddExecutionCondition(0x16, 0xffff0017);
+    AddPrecondition(0x10, 0xffff0017);
 }
 
-namespace fnv_00984ee0 {
+namespace fnv_CombatGoalFlank {
 struct CGBase
 {
     CGBase(int);
     ~CGBase();
     virtual void vf();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
     void SetProcedureType(int);
 };
-struct FUN_00984ee0 : CGBase
+struct CombatGoalFlank_View : CGBase
 {
-    FUN_00984ee0(int t);
+    CombatGoalFlank_View(int t);
 };
 // @fnv 0x00984ee0
+// src: XBOX_DEBUG_PDB 0x00984ee0
 // pdb: CombatGoalFlank::CombatGoalFlank | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00984ee0::FUN_00984ee0(int t) : CGBase(t)
+CombatGoalFlank_View::CombatGoalFlank_View(int t) : CGBase(t)
 {
-    FUN_0097ade0(0x13, 1);
-    FUN_00984390(1, 4);
+    AddExecutionCondition(0x13, 1);
+    AddPrecondition(1, 4);
     SetProcedureType(1);
 }
-}  // namespace fnv_00984ee0
+}  // namespace fnv_CombatGoalFlank
 
-namespace fnv_00984f80 {
+namespace fnv_CombatGoalFallBack {
 struct CGBase
 {
     CGBase(int);
     ~CGBase();
     virtual void vf();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
     void SetProcedureType(int);
 };
-struct FUN_00984f80 : CGBase
+struct CombatGoalFallBack_View : CGBase
 {
-    FUN_00984f80(int t);
+    CombatGoalFallBack_View(int t);
 };
 // @fnv 0x00984f80
+// src: XBOX_DEBUG_PDB 0x00984f80
 // pdb: CombatGoalFallBack::CombatGoalFallBack | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00984f80::FUN_00984f80(int t) : CGBase(t)
+CombatGoalFallBack_View::CombatGoalFallBack_View(int t) : CGBase(t)
 {
-    FUN_0097ade0(0x13, 2);
-    FUN_00984390(1, 5);
+    AddExecutionCondition(0x13, 2);
+    AddPrecondition(1, 5);
     SetProcedureType(2);
 }
-}  // namespace fnv_00984f80
+}  // namespace fnv_CombatGoalFallBack
 
-namespace fnv_00985080 {
-extern int DAT_0108d47c;
-struct FUN_00984ba0
+namespace fnv_CombatGoalReachDestination {
+extern int CombatGoalKillTarget_vtable;
+struct CombatGoal_Class
 {
-    FUN_00984ba0(int);
-    ~FUN_00984ba0();
+    CombatGoal_Class(int);
+    ~CombatGoal_Class();
     virtual void vfn_0();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-struct FUN_00985080 : public FUN_00984ba0
+struct CombatGoalReachDestination_View : public CombatGoal_Class
 {
-    FUN_00985080(int a);
+    CombatGoalReachDestination_View(int a);
 };
-// Constructs the base with a, then calls FUN_0097ade0(2, 7) and FUN_00984390(1, 7).
+// Constructs the base with a, then calls AddExecutionCondition(2, 7) and AddPrecondition(1, 7).
 // @fnv 0x00985080
+// src: XBOX_DEBUG_PDB 0x00985080
 // pdb: CombatGoalReachDestination::CombatGoalReachDestination | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00985080::FUN_00985080(int aiValue) : FUN_00984ba0(aiValue)
+CombatGoalReachDestination_View::CombatGoalReachDestination_View(int aiValue) : CombatGoal_Class(aiValue)
 {
-    FUN_0097ade0(2, 7);
-    FUN_00984390(1, 7);
+    AddExecutionCondition(2, 7);
+    AddPrecondition(1, 7);
 }
-}  // namespace fnv_00985080
+}  // namespace fnv_CombatGoalReachDestination
 
-namespace fnv_00985180 {
-extern int DAT_0108d47c;
-struct FUN_00984ba0
+namespace fnv_CombatGoalGuard {
+extern int CombatGoalKillTarget_vtable;
+struct CombatGoal_Class
 {
-    FUN_00984ba0(int);
-    ~FUN_00984ba0();
+    CombatGoal_Class(int);
+    ~CombatGoal_Class();
     virtual void vfn_0();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-struct FUN_00985180 : public FUN_00984ba0
+struct CombatGoalGuard_View : public CombatGoal_Class
 {
-    FUN_00985180(int a);
+    CombatGoalGuard_View(int a);
 };
-// Constructs the object via FUN_00984ba0(a), then calls FUN_0097ade0(2, 8) and FUN_00984390(1, 8).
+// Constructs the object via CombatGoal_Class(a), then calls AddExecutionCondition(2, 8) and AddPrecondition(1, 8).
 // @fnv 0x00985180
+// src: XBOX_DEBUG_PDB 0x00985180
 // pdb: CombatGoalGuard::CombatGoalGuard | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00985180::FUN_00985180(int a) : FUN_00984ba0(a)
+CombatGoalGuard_View::CombatGoalGuard_View(int a) : CombatGoal_Class(a)
 {
-    FUN_0097ade0(2, 8);
-    FUN_00984390(1, 8);
+    AddExecutionCondition(2, 8);
+    AddPrecondition(1, 8);
 }
-}  // namespace fnv_00985180
+}  // namespace fnv_CombatGoalGuard
 
-namespace fnv_00985200 {
+namespace fnv_CombatGoalCluster {
 struct CGBase
 {
     CGBase(int);
     ~CGBase();
     virtual void vf();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-struct FUN_00985200 : CGBase
+struct CombatGoalCluster_View : CGBase
 {
-    FUN_00985200(int t);
+    CombatGoalCluster_View(int t);
 };
-// Constructs the base with t, then calls FUN_0097ade0(2, 9) and FUN_00984390(1, 9).
+// Constructs the base with t, then calls AddExecutionCondition(2, 9) and AddPrecondition(1, 9).
 // @fnv 0x00985200
+// src: XBOX_DEBUG_PDB 0x00985200
 // pdb: CombatGoalCluster::CombatGoalCluster | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00985200::FUN_00985200(int aiValue) : CGBase(aiValue)
+CombatGoalCluster_View::CombatGoalCluster_View(int aiValue) : CGBase(aiValue)
 {
-    FUN_0097ade0(2, 9);
-    FUN_00984390(1, 9);
+    AddExecutionCondition(2, 9);
+    AddPrecondition(1, 9);
 }
-}  // namespace fnv_00985200
+}  // namespace fnv_CombatGoalCluster
 
-namespace fnv_00985280 {
+namespace fnv_CombatGoalHideFromTarget {
 struct CGBase
 {
     CGBase(int);
     ~CGBase();
     virtual void vf();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-struct FUN_00985280 : CGBase
+struct CombatGoalHideFromTarget_View : CGBase
 {
-    FUN_00985280(int t);
+    CombatGoalHideFromTarget_View(int t);
 };
-// Constructs the object via CGBase(t), then calls FUN_0097ade0(3, 0) and FUN_00984390(0x11, 0x3c).
+// Constructs the object via CGBase(t), then calls AddExecutionCondition(3, 0) and AddPrecondition(0x11, 0x3c).
 // @fnv 0x00985280
+// src: XBOX_DEBUG_PDB 0x00985280
 // pdb: CombatGoalHideFromTarget::CombatGoalHideFromTarget | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00985280::FUN_00985280(int aiValue) : CGBase(aiValue)
+CombatGoalHideFromTarget_View::CombatGoalHideFromTarget_View(int aiValue) : CGBase(aiValue)
 {
-    FUN_0097ade0(3, 0);
-    FUN_00984390(0x11, 0x3c);
+    AddExecutionCondition(3, 0);
+    AddPrecondition(0x11, 0x3c);
 }
-}  // namespace fnv_00985280
+}  // namespace fnv_CombatGoalHideFromTarget
 
-namespace fnv_00985390 {
+namespace fnv_CombatGoalStayInCombatArea {
 struct CGBase
 {
     CGBase(int);
     ~CGBase();
     virtual void vf();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-struct FUN_00985390 : CGBase
+struct CombatGoalStayInCombatArea_View : CGBase
 {
-    FUN_00985390(int t);
+    CombatGoalStayInCombatArea_View(int t);
 };
-// Constructs the object via CGBase(t), then calls FUN_0097ade0(2, 0x10) and FUN_00984390(1, 0x10).
+// Constructs the object via CGBase(t), then calls AddExecutionCondition(2, 0x10) and AddPrecondition(1, 0x10).
 // @fnv 0x00985390
+// src: XBOX_DEBUG_PDB 0x00985390
 // pdb: CombatGoalStayInCombatArea::CombatGoalStayInCombatArea | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00985390::FUN_00985390(int t) : CGBase(t)
+CombatGoalStayInCombatArea_View::CombatGoalStayInCombatArea_View(int t) : CGBase(t)
 {
-    FUN_0097ade0(2, 0x10);
-    FUN_00984390(1, 0x10);
+    AddExecutionCondition(2, 0x10);
+    AddPrecondition(1, 0x10);
 }
-}  // namespace fnv_00985390
+}  // namespace fnv_CombatGoalStayInCombatArea
 
-namespace ol4_00985000 {
+namespace CombatGoal_ol4 {
 struct CGBase
 {
     CGBase(int);
     ~CGBase();
     virtual void vf();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
     void SetProcedureType(int);
 };
-struct FUN_00985000 : CGBase
+struct CombatGoalAmbush_View : CGBase
 {
-    FUN_00985000(int t);
+    CombatGoalAmbush_View(int t);
 };
 // @fnv 0x00985000
+// src: XBOX_DEBUG_PDB 0x00985000
 // pdb: CombatGoalAmbush::CombatGoalAmbush | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00985000::FUN_00985000(int t) : CGBase(t)
+CombatGoalAmbush_View::CombatGoalAmbush_View(int t) : CGBase(t)
 {
-    FUN_0097ade0(0x13, 3);
-    FUN_00984390(0x11, 0xf);
+    AddExecutionCondition(0x13, 3);
+    AddPrecondition(0x11, 0xf);
     SetProcedureType(3);
 }
 }
 
-namespace fnv_00985300 {
+namespace fnv_CombatGoalFlushTarget {
 class CGBase
 {
   public:
     CGBase(int);
     ~CGBase();
     virtual void v0();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-class FUN_00985300 : public CGBase
+class CombatGoalFlushTarget_View : public CGBase
 {
   public:
-    FUN_00985300(int aeType);
+    CombatGoalFlushTarget_View(int aeType);
 };
-// Constructs the object with CGBase(aeType), then calls FUN_0097ade0(3,0), FUN_0097ade0(9,0) and FUN_00984390(9,1).
+// Constructs the object with CGBase(aeType), then calls AddExecutionCondition(3,0), AddExecutionCondition(9,0) and AddPrecondition(9,1).
 // @fnv 0x00985300
+// src: XBOX_DEBUG_PDB 0x00985300
 // pdb: CombatGoalFlushTarget::CombatGoalFlushTarget | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00985300::FUN_00985300(int aeType) : CGBase(aeType)
+CombatGoalFlushTarget_View::CombatGoalFlushTarget_View(int aeType) : CGBase(aeType)
 {
-    FUN_0097ade0(3, 0);
-    FUN_0097ade0(9, 0);
-    FUN_00984390(9, 1);
+    AddExecutionCondition(3, 0);
+    AddExecutionCondition(9, 0);
+    AddPrecondition(9, 1);
 }
-}  // namespace fnv_00985300
+}  // namespace fnv_CombatGoalFlushTarget
 
-namespace fnv_00984c20 {
-extern int DAT_0108d488;
+namespace fnv_CombatGoalFindTarget {
+extern int CombatGoalFindTarget_vtable;
 class CGBase
 {
   public:
     void** m_ppVirtualMethodTable;
     CGBase(int);
     ~CGBase();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-class FUN_00984c20 : public CGBase
+class CombatGoalFindTarget_View : public CGBase
 {
   public:
-    FUN_00984c20(int aeType);
+    CombatGoalFindTarget_View(int aeType);
 };
 // @fnv 0x00984c20
+// src: XBOX_DEBUG_PDB 0x00984c20
 // pdb: CombatGoalFindTarget::CombatGoalFindTarget | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00984c20::FUN_00984c20(int aeType) : CGBase(aeType)
+CombatGoalFindTarget_View::CombatGoalFindTarget_View(int aeType) : CGBase(aeType)
 {
-    m_ppVirtualMethodTable = (void**)&DAT_0108d488;
-    FUN_0097ade0(0x12, 0x10);
-    FUN_0097ade0(3, 1);
-    FUN_00984390(3, 0);
+    m_ppVirtualMethodTable = (void**)&CombatGoalFindTarget_vtable;
+    AddExecutionCondition(0x12, 0x10);
+    AddExecutionCondition(3, 1);
+    AddPrecondition(3, 0);
 }
-}  // namespace fnv_00984c20
+}  // namespace fnv_CombatGoalFindTarget
 
-namespace fnv_00984cb0 {
-extern int DAT_0108d494;
+namespace fnv_CombatGoalAvoidThreats {
+extern int CombatGoalAvoidThreats_vtable;
 
 class CGBase
 {
@@ -373,28 +385,29 @@ class CGBase
     void** m_ppVirtualMethodTable;
     CGBase(int);
     ~CGBase();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-class FUN_00984cb0 : public CGBase
+class CombatGoalAvoidThreats_View : public CGBase
 {
   public:
-    FUN_00984cb0(int aeType);
+    CombatGoalAvoidThreats_View(int aeType);
 };
 // @fnv 0x00984cb0
+// src: XBOX_DEBUG_PDB 0x00984cb0
 // pdb: CombatGoalAvoidThreats::CombatGoalAvoidThreats | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00984cb0::FUN_00984cb0(int aeType) : CGBase(aeType)
+CombatGoalAvoidThreats_View::CombatGoalAvoidThreats_View(int aeType) : CGBase(aeType)
 {
-    m_ppVirtualMethodTable = (void**)&DAT_0108d494;
-    FUN_0097ade0(0xe, 1);
-    FUN_0097ade0(0xf, 0);
-    FUN_00984390(0xe, 0);
+    m_ppVirtualMethodTable = (void**)&CombatGoalAvoidThreats_vtable;
+    AddExecutionCondition(0xe, 1);
+    AddExecutionCondition(0xf, 0);
+    AddPrecondition(0xe, 0);
 }
-}  // namespace fnv_00984cb0
+}  // namespace fnv_CombatGoalAvoidThreats
 
-namespace fnv_00984d40 {
-extern int DAT_0108d4a0;
+namespace fnv_CombatGoalFlee {
+extern int CombatGoalFlee_vtable;
 
 class CGBase
 {
@@ -402,30 +415,31 @@ class CGBase
     void** m_ppVirtualMethodTable;
     CGBase(int);
     ~CGBase();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-class FUN_00984d40 : public CGBase
+class CombatGoalFlee_View : public CGBase
 {
   public:
-    FUN_00984d40(int aeType);
+    CombatGoalFlee_View(int aeType);
 };
 // @fnv 0x00984d40
+// src: XBOX_DEBUG_PDB 0x00984d40
 // pdb: CombatGoalFlee::CombatGoalFlee | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00984d40::FUN_00984d40(int aeType) : CGBase(aeType)
+CombatGoalFlee_View::CombatGoalFlee_View(int aeType) : CGBase(aeType)
 {
-    m_ppVirtualMethodTable = (void**)&DAT_0108d4a0;
-    FUN_0097ade0(0xf, 1);
-    FUN_0097ade0(1, 8);
-    FUN_0097ade0(1, 7);
-    FUN_00984390(0xf, 0);
+    m_ppVirtualMethodTable = (void**)&CombatGoalFlee_vtable;
+    AddExecutionCondition(0xf, 1);
+    AddExecutionCondition(1, 8);
+    AddExecutionCondition(1, 7);
+    AddPrecondition(0xf, 0);
 }
-}  // namespace fnv_00984d40
+}  // namespace fnv_CombatGoalFlee
 
-namespace fnv_00985100 {
-extern int DAT_0108d4f4;
-namespace ol4_00985000 {
+namespace fnv_CombatGoalAdvance {
+extern int CombatGoalAdvance_vtable;
+namespace CombatGoal_ol4 {
 class CGBase
 {
   public:
@@ -438,29 +452,31 @@ class CGBase
     void** m_ppVirtualMethodTable;
     CGBase(int);
     ~CGBase();
-    void FUN_0097ade0(int, int);
-    void FUN_00984390(int, int);
+    void AddExecutionCondition(int, int);
+    void AddPrecondition(int, int);
 };
-class FUN_00985100 : public CGBase
+class CombatGoalAdvance_View : public CGBase
 {
   public:
-    FUN_00985100(int aeType);
+    CombatGoalAdvance_View(int aeType);
 };
 // @fnv 0x00985100
+// src: XBOX_DEBUG_PDB 0x00985100
 // pdb: CombatGoalAdvance::CombatGoalAdvance | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00985100::FUN_00985100(int aeType) : CGBase(aeType)
+CombatGoalAdvance_View::CombatGoalAdvance_View(int aeType) : CGBase(aeType)
 {
-    m_ppVirtualMethodTable = (void**)&DAT_0108d4f4;
-    FUN_0097ade0(0x13, 4);
-    FUN_00984390(1, 6);
-    ((ol4_00985000::CGBase*)this)->SetProcedureType(4);
+    m_ppVirtualMethodTable = (void**)&CombatGoalAdvance_vtable;
+    AddExecutionCondition(0x13, 4);
+    AddPrecondition(1, 6);
+    ((CombatGoal_ol4::CGBase*)this)->SetProcedureType(4);
 }
-}  // namespace fnv_00985100
+}  // namespace fnv_CombatGoalAdvance
 
-extern CombatGoal* DAT_011f17a0[16];
+extern CombatGoal* g_apCombatGoals[16];
 
 // @fnv 0x00984a50
+// src: XBOX_DEBUG_PDB 0x00984a50
 // pdb: CombatGoal::InitGoals | CombatGoal.obj | debug, call graph, medium
 // pdb locals: i, pgoal
 void InitCombatGoalTable()
@@ -468,30 +484,31 @@ void InitCombatGoalTable()
     for (unsigned int i = 0; i < 0x10; ++i)
     {
         CombatGoal* pCombatGoal = CombatGoal::CreateCombatGoal((CombatGoal::COMBAT_GOAL)i);
-        DAT_011f17a0[i] = pCombatGoal;
+        g_apCombatGoals[i] = pCombatGoal;
     }
 }
 
-struct FUN_00984470_Class
+struct CombatWorldStateList
 {
     CombatGoal* GetCombatGoal(int index);
 };
 
 // @fnv 0x00984470
+// src: XBOX_DEBUG_PDB 0x00984470
 // pdb: CombatWorldStateList::GetNext | CombatAction.obj | debug, call graph (shared callers), medium
-CombatGoal* FUN_00984470_Class::GetCombatGoal(int index)
+CombatGoal* CombatWorldStateList::GetCombatGoal(int index)
 {
     return *reinterpret_cast<CombatGoal**>(reinterpret_cast<char*>(this) + 0x3fff8 + index * 4);
 }
 
-extern CombatGoal* DAT_011f17a0[16];
+extern CombatGoal* g_apCombatGoals[16];
 struct S
 {
     int DestroyIfFlagged(int);
 };
-// Iterates the 16 entries of DAT_011f17a0 and, for each non-null CombatGoal, calls DestroyIfFlagged with 1.
+// Iterates the 16 entries of g_apCombatGoals and, for each non-null CombatGoal, calls DestroyIfFlagged with 1.
 // @fnv 0x00984a90
-// src: GUESS 0x00984a90 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x00984a90
 // pdb: CombatGoal::DeleteGoals | CombatGoal.obj | debug, object-file gap fill, medium
 // pdb locals: i
 void CombatGoal_DestroyGlobalCombatGoals()
@@ -505,7 +522,7 @@ void CombatGoal_DestroyGlobalCombatGoals()
                 int iResult;
                 for (i = 0; i < 0x10; ++i)
                 {
-                    a = DAT_011f17a0[i];
+                    a = g_apCombatGoals[i];
                     pGoalCopy = a;
                     if (pGoalCopy)
                         iResult = ((S*)pGoalCopy)->DestroyIfFlagged(1);
@@ -517,24 +534,24 @@ void CombatGoal_DestroyGlobalCombatGoals()
     }
 }
 
-struct S_984af0
+struct DestroyIfFlagged_Class
 {
-    void FUN_00984290();
+    void CombatGoal_View();
     void* DestroyIfFlagged(unsigned int);
 };
 void _Deallocate(void*);
-// Calls FUN_00984290, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls CombatGoal_View, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x00984af0
 // pdb: CombatGoal::`scalar deleting destructor' | CombatGoal.obj | debug, object-file gap fill, medium
-void* S_984af0::DestroyIfFlagged(unsigned int flags)
+void* DestroyIfFlagged_Class::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00984290();
+    CombatGoal_View();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-namespace fnv_00984ba0 {
+namespace fnv_CombatGoal {
 struct CondS
 {
     int m_field0;
@@ -545,9 +562,9 @@ struct CondS
     {}
 };
 
-extern int DAT_0108d440;
+extern int CombatGoal_vtable;
 
-struct FUN_00984ba0
+struct CombatGoal_Class
 {
     int* m_vftable;
     CondS m_condition0;
@@ -555,39 +572,41 @@ struct FUN_00984ba0
     int m_uiFilterValue;
     int m_zero;
 
-    FUN_00984ba0(int value);
+    CombatGoal_Class(int value);
 };
 
 // @fnv 0x00984ba0
+// src: XBOX_DEBUG_PDB 0x00984ba0
 // pdb: CombatGoal::CombatGoal | CombatGoal.obj | debug, object-file gap fill, medium
 // pdb params: aeType
-FUN_00984ba0::FUN_00984ba0(int value) : m_vftable(&DAT_0108d440), m_condition0(), m_condition1(), m_uiFilterValue(value)
+CombatGoal_Class::CombatGoal_Class(int value) : m_vftable(&CombatGoal_vtable), m_condition0(), m_condition1(), m_uiFilterValue(value)
 {
     m_zero = 0;
 }
-}  // namespace fnv_00984ba0
+}  // namespace fnv_CombatGoal
 
 struct CombatGoalStub_b4510
 {
     CombatGoalStub_b4510(int eType);
     virtual ~CombatGoalStub_b4510();
     virtual void vfn_0();
-    void FUN_0097ade0(int a1, int a2);
-    void FUN_00984390(int a1, int a2);
+    void AddExecutionCondition(int a1, int a2);
+    void AddPrecondition(int a1, int a2);
 };
 
-struct FUN_00984dd0 : CombatGoalStub_b4510
+struct CombatGoalActivateCombatItem_View : CombatGoalStub_b4510
 {
-    FUN_00984dd0(int eType);
-    virtual ~FUN_00984dd0();
+    CombatGoalActivateCombatItem_View(int eType);
+    virtual ~CombatGoalActivateCombatItem_View();
 };
 
 // @fnv 0x00984dd0
+// src: XBOX_DEBUG_PDB 0x00984dd0
 // pdb: CombatGoalActivateCombatItem::CombatGoalActivateCombatItem | CombatGoal.obj | debug, call graph, medium
 // pdb params: aeType
-FUN_00984dd0::FUN_00984dd0(int eType) : CombatGoalStub_b4510(eType)
+CombatGoalActivateCombatItem_View::CombatGoalActivateCombatItem_View(int eType) : CombatGoalStub_b4510(eType)
 {
-    FUN_0097ade0(0x16, 0xffff0016);
-    FUN_0097ade0(0xf, 0);
-    FUN_00984390(0xd, 0xffff0016);
+    AddExecutionCondition(0x16, 0xffff0016);
+    AddExecutionCondition(0xf, 0);
+    AddPrecondition(0xd, 0xffff0016);
 }

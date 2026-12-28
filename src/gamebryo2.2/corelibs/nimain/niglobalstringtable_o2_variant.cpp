@@ -12,18 +12,18 @@ struct P03MM
     void* Allocate(unsigned int);
 };
 extern P03MM g_memoryManager;
-NiGlobalStringTable* __fastcall FUN_00a5b530(NiGlobalStringTable* allocatedTable);
+NiGlobalStringTable* __fastcall ConstructNiGlobalStringTable_Class(NiGlobalStringTable* allocatedTable);
 
 // @fnv 0x00a5b630
-// src: COMMUNITY 0x00a5b630
+// src: XBOX_RETAIL_PDB 0x00a5b630
 // pdb: NiGlobalStringTable::_SDMInit | NiGlobalStringTable.obj | retail, upstream name already matches, high
 void NiGlobalStringTable__SDMInit()
 {
     NiGlobalStringTable* allocatedTable = static_cast<NiGlobalStringTable*>(g_memoryManager.Allocate(0x2100));
     if (allocatedTable)
     {
-        DAT_011f42c0 = FUN_00a5b530(allocatedTable);
+        ms_pStringTable = ConstructNiGlobalStringTable_Class(allocatedTable);
         return;
     }
-    DAT_011f42c0 = 0;
+    ms_pStringTable = 0;
 }

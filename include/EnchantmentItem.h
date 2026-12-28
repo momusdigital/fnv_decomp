@@ -12,8 +12,8 @@ public:
     bool IsValidObject(TESForm* form);
     unsigned int GetEnchantmentType();
     void ResetFormData();
-    bool FUN_004094f0(TESForm* owner);
-    int FUN_005f36f0();
+    bool IsValidObject_004094f0(TESForm* owner);
+    int GetPrevPath_005f36f0();
 
     union
     {

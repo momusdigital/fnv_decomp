@@ -49,17 +49,17 @@ struct BaseStr
 // pdb: class ParticleShaderProperty, size 0x14c (here 0x1), bases: BSShaderProperty, 41 members
 struct ParticleShaderProperty : BaseStr
 {
-    void GetViewerStrings_00ba7f20(NiTPrimitiveArray<char*>*);
+    void GetViewerStrings(NiTPrimitiveArray<char*>*);
 };
-char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_00a7d330(const char*);
 // @fnv 0x00ba7f20
 // src: XBOX_PDB 0x00ba7f20
 // pdb: ParticleShaderProperty::GetViewerStrings | ParticleShaderProperty.obj | retail, object-file run extension, low
 // pdb params: apStrings
-void ParticleShaderProperty::GetViewerStrings_00ba7f20(NiTPrimitiveArray<char*>* apStrings)
+void ParticleShaderProperty::GetViewerStrings(NiTPrimitiveArray<char*>* apStrings)
 {
     WriteToSettingArray(apStrings);
-    char* str = _FUN_00a7d330((const char*)ParticleShaderProperty_ms_RTTI);
+    char* str = NiGetViewerString_00a7d330((const char*)ParticleShaderProperty_ms_RTTI);
     unsigned int size = *(unsigned short*)((char*)apStrings + 0xA);
     if (size >= *(unsigned short*)((char*)apStrings + 8))
         apStrings->SetSize(size + *(unsigned short*)((char*)apStrings + 0xE));
@@ -67,9 +67,9 @@ void ParticleShaderProperty::GetViewerStrings_00ba7f20(NiTPrimitiveArray<char*>*
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-extern int DAT_0101fbcc;
-extern int DAT_01016ca4;
-extern int DAT_01200424;
+extern int _NiTArray_V_NiPointer_VNiAVObject_vtable;
+extern int QueuedActor_vtable;
+extern int g_iParticleShaderPropertyCount;
 char** __cdecl NiTObjectArray_NiPointer_NiTexture_NiTObjectArray_NiPointer_NiTexture(unsigned int);
 int __cdecl ParticleShaderProperty_GetInstanceIndex();
 void* _fnv_zlib_memset(void*, int, unsigned int);
@@ -118,14 +118,14 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(T* pObject)
     }
     return *this;
 }
-struct GlobalObject_004aff00
+struct NiTObjectArray_NiPointer_NiAVObject_GlobalObject
 {
     const void* vt;
     char** m_pBase;
     unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-    GlobalObject_004aff00(unsigned int uiMaxSize, unsigned int uiGrowBy)
+    NiTObjectArray_NiPointer_NiAVObject_GlobalObject(unsigned int uiMaxSize, unsigned int uiGrowBy)
     {
-        vt = &DAT_0101fbcc;
+        vt = &_NiTArray_V_NiPointer_VNiAVObject_vtable;
         m_usMaxSize = (unsigned short)uiMaxSize;
         m_usGrowBy = (unsigned short)uiGrowBy;
         m_usSize = 0;
@@ -135,14 +135,14 @@ struct GlobalObject_004aff00
         else
             m_pBase = 0;
     }
-    ~GlobalObject_004aff00();
+    ~NiTObjectArray_NiPointer_NiAVObject_GlobalObject();
     void RemoveAll();
 };
-struct PrimArray : GlobalObject_004aff00
+struct PrimArray : NiTObjectArray_NiPointer_NiAVObject_GlobalObject
 {
-    PrimArray(unsigned int uiMaxSize, unsigned int uiGrowBy) : GlobalObject_004aff00(uiMaxSize, uiGrowBy)
+    PrimArray(unsigned int uiMaxSize, unsigned int uiGrowBy) : NiTObjectArray_NiPointer_NiAVObject_GlobalObject(uiMaxSize, uiGrowBy)
     {
-        vt = &DAT_01016ca4;
+        vt = &QueuedActor_vtable;
     }
 };
 struct BoundDataBlock
@@ -153,14 +153,14 @@ struct BoundDataBlock
         return g_memoryManager.Allocate(size);
     }
 };
-struct FUN_00ba8e50
+struct ctorBase_Class
 {
-    FUN_00ba8e50();
-    ~FUN_00ba8e50();
+    ctorBase_Class();
+    ~ctorBase_Class();
     virtual void vf0();
     char pad[0x5c];
 };
-struct FUN_00ba7f70 : FUN_00ba8e50
+struct ParticleShaderProperty_View : ctorBase_Class
 {
     BoundDataBlock* pParticles;                // 0x60
     int m_iParticleDataValue;                  // 0x64
@@ -195,13 +195,14 @@ struct FUN_00ba7f70 : FUN_00ba8e50
     float m_fParticleParameter13;              // 0x138
     NiPoint3 m_vecParticlePosition;            // 0x13c
     float fUnk148;                             // 0x148
-    FUN_00ba7f70();
+    ParticleShaderProperty_View();
 };
 // Initialises particle system fields to defaults, clears kArray, allocates pParticles for the shader's particle count and zeroes it.
 // @fnv 0x00ba7f70
+// src: XBOX_RETAIL_PDB 0x00ba7f70
 // pdb: ParticleShaderProperty::ParticleShaderProperty | ParticleShaderProperty.obj | retail, call graph, high
 // pdb locals: iparticleCount
-FUN_00ba7f70::FUN_00ba7f70() : spRetainedObject(0), kArray(10, 10)
+ParticleShaderProperty_View::ParticleShaderProperty_View() : spRetainedObject(0), kArray(10, 10)
 {
     spRetainedObject = 0;
     iParticleCount = 0;
@@ -235,7 +236,7 @@ FUN_00ba7f70::FUN_00ba7f70() : spRetainedObject(0), kArray(10, 10)
     unsigned int iparticleCount = ParticleShader::GetShaderParticleCount();
     pParticles = new BoundDataBlock[iparticleCount];
     _fnv_zlib_memset(pParticles, 0, iparticleCount * sizeof(BoundDataBlock));
-    ++DAT_01200424;
+    ++g_iParticleShaderPropertyCount;
     *(int*)((char*)this + 0x58) = 0x18;
     *(int*)((char*)this + 0x1c) = 0x11;
 }
@@ -346,9 +347,9 @@ void ParticleEmitter::AdvanceParticleTimes(float fTime)
     fScaleTime = fTime;
 }
 
-extern int DAT_011f6238;
-extern int DAT_01200420;
-unsigned int __cdecl FUN_00ba52d0();
+extern int g_memoryManager_011f6238_2;
+extern int g_pParticleShaderPropertyIndexTable;
+unsigned int __cdecl GetNumParticles();
 
 struct FloatQuad
 {
@@ -356,7 +357,7 @@ struct FloatQuad
 
     static void* operator new[](unsigned int uiSize)
     {
-        return reinterpret_cast<MemoryManager*>(&DAT_011f6238)->Game_DoHeapAlloc(uiSize);
+        return reinterpret_cast<MemoryManager*>(&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(uiSize);
     }
 };
 
@@ -366,11 +367,11 @@ struct FloatQuad
 // pdb locals: iparticleCount, i
 int __cdecl ParticleShaderProperty_GetInstanceIndex()
 {
-    char** ppTable = reinterpret_cast<char**>(&DAT_01200420);
+    char** ppTable = reinterpret_cast<char**>(&g_pParticleShaderPropertyIndexTable);
     if (*ppTable != 0)
         return (int)*ppTable;
 
-    unsigned int uiQuadCount = FUN_00ba52d0();
+    unsigned int uiQuadCount = GetNumParticles();
     char* pBase = (char*)new FloatQuad[uiQuadCount * 4];
     unsigned int i = 0;
     *ppTable = pBase;
@@ -452,23 +453,23 @@ ShaderArrayHolder* ShaderArrayOwner::ParticleShaderProperty_GetRenderPasses(int 
     return m_pHolder;
 }
 
-struct FUN_00aa5140
+struct BSRandom
 {
-    FUN_00aa5140();
-    int FUN_00aa5230(int);
-    static FUN_00aa5140& Get()
+    BSRandom();
+    int UnsignedInt(int);
+    static BSRandom& Get()
     {
-        static FUN_00aa5140 generator;
+        static BSRandom generator;
         return generator;
     }
 };
 inline float RandomRange(const float& high, const float& low)
 {
-    unsigned int random = FUN_00aa5140::Get().FUN_00aa5230(-1);
+    unsigned int random = BSRandom::Get().UnsignedInt(-1);
     float result = low + (high - low) * random * 2.3283064365386963e-10;
     return result;
 }
-struct ParticleInitializer : FUN_00ba7f70
+struct ParticleInitializer : ParticleShaderProperty_View
 {
     void InitParticles(float time);
 };
@@ -479,7 +480,7 @@ struct ParticleInitializer : FUN_00ba7f70
 // pdb locals: iparticleLimit, flifeVarRatio, fnormalSpeedRatio, i, ftextureIndexX, ftextureCoordX, ftextureIndexY, ftextureCoordY
 void ParticleInitializer::InitParticles(float time)
 {
-    unsigned int count = FUN_00ba52d0();
+    unsigned int count = GetNumParticles();
     float lifeVariation = m_fParticleParameter6 / m_fParticleParameter5;
     float speedVariation = m_fParticleParameter8 / m_fParticleParameter7;
     fScaleTime = time;
@@ -502,9 +503,9 @@ void ParticleInitializer::InitParticles(float time)
         reinterpret_cast<Particle*>(pParticles)[i].unk24 = rotationSpeed;
         reinterpret_cast<Particle*>(pParticles)[i].unk28 = RandomRange(1.0f + speedVariation, 1.0f - speedVariation);
         int boundX = (int)m_fParticleParameter12;
-        float textureX = (float)FUN_00aa5140::Get().FUN_00aa5230(boundX);
+        float textureX = (float)BSRandom::Get().UnsignedInt(boundX);
         int boundY = (int)m_fParticleParameter13;
-        float textureY = (float)FUN_00aa5140::Get().FUN_00aa5230(boundY);
+        float textureY = (float)BSRandom::Get().UnsignedInt(boundY);
         float v = textureY / m_fParticleParameter13;
         float u = textureX / m_fParticleParameter12;
         float texture = v * 100.0 + u;
@@ -544,14 +545,14 @@ inline void CopyPoint(NiPoint3& dst, const NiPoint3& src)
 {
     dst = src;
 }
-extern NiPoint3 DAT_011f426c;
-extern double DAT_01029790;
-extern double DAT_01012070;
-unsigned int __cdecl FUN_00ecadb8();
+extern NiPoint3 ZERO_011f426c;
+extern double g_C273D0RandMax_01029790;
+extern double g_maxLen_01012070;
+unsigned int __cdecl GetRandomNumber_00ecadb8();
 
 inline float RandSigned()
 {
-    volatile float r = (float)((double)(int)FUN_00ecadb8() * 2.0 / DAT_01029790 - DAT_01012070);
+    volatile float r = (float)((double)(int)GetRandomNumber_00ecadb8() * 2.0 / g_C273D0RandMax_01029790 - g_maxLen_01012070);
     return r;
 }
 
@@ -717,7 +718,7 @@ struct PickShape
     int unk28;
     int unk2C;
     PickMesh* m_pMesh;
-    bool FUN_00a67360(int);
+    bool LockPackedVertexData(int);
     void NiGeometryData_GetVerticesIterator(void*);
     void NiGeometryData_GetNormalsIterator(void*);
     void NiGeometryData_UnlockPackedVertexData();
@@ -725,8 +726,8 @@ struct PickShape
 
 struct PickMover
 {
-    NiPoint3* FUN_004b4500(NiPoint3*, const NiPoint3*);
-    __declspec(noalias) NiPoint3* ComputeValue_00524c40(NiPoint3*, const NiPoint3*);
+    NiPoint3* Transform_004b4500(NiPoint3*, const NiPoint3*);
+    __declspec(noalias) NiPoint3* position_00524c40(NiPoint3*, const NiPoint3*);
 };
 
 struct PickElem
@@ -802,15 +803,15 @@ struct EmitterPick : ParticleEmitter
 // pdb locals: vertexPosition, vertexNormal, pgeometry, pskin, pobject, uirandom, pbone2, iboneCount, fblend, pbone, randNormal, ivertexCount, pdata, normalIterator, vertexIterator, inormalStride, pvertexsrc, pnormalsrc, ivertexStride, vvertexData, vnormalData
 void EmitterPick::ParticleShaderProperty_GenerateFromGeometry(int aiIndex)
 {
-    NiPoint3 a = DAT_011f426c;
-    NiPoint3 b = DAT_011f426c;
+    NiPoint3 a = ZERO_011f426c;
+    NiPoint3 b = ZERO_011f426c;
     PickElem* e = 0;
     PickWorkspace scratch;
     if (m_usElementCount > 0)
     {
         for (;;)
         {
-            unsigned int r = FUN_00ecadb8();
+            unsigned int r = GetRandomNumber_00ecadb8();
             e = m_ppArr[r % m_usElementCount];
             if (e == 0)
                 continue;
@@ -822,9 +823,9 @@ void EmitterPick::ParticleShaderProperty_GenerateFromGeometry(int aiIndex)
         if (s != 0)
         {
             unsigned int n = s->m_pCtx->m_uiCount;
-            PickObj* pObj = s->m_ppObjs[FUN_00ecadb8() % n];
+            PickObj* pObj = s->m_ppObjs[GetRandomNumber_00ecadb8() % n];
             PickObj* pAltObj = pObj->m_pAlt;
-            float t = (float)((int)FUN_00ecadb8() / 32767.0);
+            float t = (float)((int)GetRandomNumber_00ecadb8() / 32767.0);
             float fLerpS = 1.0f - t;
             a = AddPoint(scratch.work.point(), MulPoint(scratch.left, pObj->m_pos8c, t),
                          MulPoint(scratch.other.point(), pAltObj->m_pos8c, fLerpS));
@@ -834,13 +835,13 @@ void EmitterPick::ParticleShaderProperty_GenerateFromGeometry(int aiIndex)
             scratch.work.vector[1] = 0.0f;
             scratch.work.vector[2] = dz;
             NiPoint3* __restrict r = reinterpret_cast<PickMover*>(&e->unk68_mover)
-                                           ->FUN_004b4500(&scratch.other.point(), NormalizePoint(scratch.work.point()));
+                                           ->Transform_004b4500(&scratch.other.point(), NormalizePoint(scratch.work.point()));
             b = *r;
             goto L_0353;
         }
         PickShape* pShape = e->m_pB8;
         unsigned short cnt = pShape->m_usElementCount;
-        unsigned int uiRemainder = FUN_00ecadb8() % cnt;
+        unsigned int uiRemainder = GetRandomNumber_00ecadb8() % cnt;
         pShape = e->m_pB8;
         if (pShape == 0)
             goto L_0353;
@@ -856,7 +857,7 @@ void EmitterPick::ParticleShaderProperty_GenerateFromGeometry(int aiIndex)
                 scratch.other.view.base = 0;
                 scratch.other.view.stride = 0;
                 scratch.other.view.flag = 0;
-                if (pShape->FUN_00a67360(1) != 0)
+                if (pShape->LockPackedVertexData(1) != 0)
                 {
                     pShape->NiGeometryData_GetVerticesIterator(&scratch.work.view);
                     pShape->NiGeometryData_GetNormalsIterator(&scratch.other.view);
@@ -871,21 +872,21 @@ void EmitterPick::ParticleShaderProperty_GenerateFromGeometry(int aiIndex)
             }
             else
             {
-                NiPoint3* pVecA = pShape->m_pVecA != 0 ? pShape->m_pVecA + uiRemainder : (NiPoint3*)&DAT_011f426c;
+                NiPoint3* pVecA = pShape->m_pVecA != 0 ? pShape->m_pVecA + uiRemainder : (NiPoint3*)&ZERO_011f426c;
                 NiPoint3* pVecBBase = pShape->m_pVecB;
                 a = *pVecA;
-                NiPoint3* __restrict pVecB = pVecBBase != 0 ? pVecBBase + uiRemainder : (NiPoint3*)&DAT_011f426c;
+                NiPoint3* __restrict pVecB = pVecBBase != 0 ? pVecBBase + uiRemainder : (NiPoint3*)&ZERO_011f426c;
                 b = *pVecB;
             }
             if (reinterpret_cast<unsigned char&>(unk6C) != 0)
             {
                 PickMover* pMover = reinterpret_cast<PickMover*>(&e->unk68_mover);
                 {
-                    NiPoint3* __restrict r = pMover->ComputeValue_00524c40(&scratch.work.point(), &a);
+                    NiPoint3* __restrict r = pMover->position_00524c40(&scratch.work.point(), &a);
                     a = *r;
                 }
                 {
-                    NiPoint3* __restrict r = pMover->FUN_004b4500(&scratch.work.point(), &b);
+                    NiPoint3* __restrict r = pMover->Transform_004b4500(&scratch.work.point(), &b);
                     b = *r;
                 }
             }
@@ -893,8 +894,8 @@ void EmitterPick::ParticleShaderProperty_GenerateFromGeometry(int aiIndex)
     }
     else
     {
-        a = DAT_011f426c;
-        b = DAT_011f426c;
+        a = ZERO_011f426c;
+        b = ZERO_011f426c;
     }
 L_0353:
     int byteOffset = aiIndex * sizeof(Particle);
@@ -945,7 +946,7 @@ struct ParticleSceneNode
     int unk88;
     NiPoint3 worldPosition;
 };
-struct ParticleUpdater : FUN_00ba7f70
+struct ParticleUpdater : ParticleShaderProperty_View
 {
     void ParticleShaderProperty_GenerateFromGeometry(int);
     void ParticleShaderProperty_GenerateFromCollisionBones(int);
@@ -954,7 +955,7 @@ struct ParticleUpdater : FUN_00ba7f70
 };
 // Ages and emits particles, optionally compensating for parent node movement.
 // @fnv 0x00ba7b60
-// src: XBOX_PDB 0x00ba7b60
+// src: XBOX_RETAIL_PDB 0x00ba7b60
 // pdb: ParticleShaderProperty::UpdateParticles | ParticleShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: afTime, abNeedsOffset, abGenerateNew
 // pdb locals: iparticleLimit, fdelta, imaxParticles, offset, fgenerate, imaxGenerate, pparent, i, fage
@@ -963,7 +964,7 @@ void ParticleUpdater::ParticleShaderProperty_UpdateParticles(float afTime, bool 
     float delta = afTime - fScaleTime;
     delta = (float)fabs(delta);
     float amount = delta;
-    int count = FUN_00ba52d0();
+    int count = GetNumParticles();
     int maximum = (int)(count * m_fParticleParameter4);
     int limit = count;
     if (count >= maximum)
@@ -1047,10 +1048,10 @@ inline float RandomUnit()
     return (float)(rand() / 32767.0);
 }
 
-struct M_004b4500
+struct NiMatrix3_M
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    NiPoint3 __declspec(noalias) FUN_004b4500(const NiPoint3*);
+    NiPoint3 __declspec(noalias) Transform_004b4500(const NiPoint3*);
 };
 struct EmitterNode
 {
@@ -1058,7 +1059,7 @@ struct EmitterNode
     EmitterNode* parent;
     int unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64;
-    M_004b4500 rotation;
+    NiMatrix3_M rotation;
     NiPoint3 position;
     int unk98, unk9c, unka0, unka4;
     unsigned short count;
@@ -1072,7 +1073,7 @@ struct ParticleSpawner : ParticleEmitter
 };
 // Selects a random emitter when available and writes position, direction, and time fields to the indexed particle.
 // @fnv 0x00ba7860
-// src: XBOX_PDB 0x00ba7860
+// src: XBOX_RETAIL_PDB 0x00ba7860
 // pdb: ParticleShaderProperty::GenerateFromCollisionBones | ParticleShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: aiIndex
 // pdb locals: vertexPosition, vertexNormal, pbone2, pbone, pobject, uirandom, fblend
@@ -1095,7 +1096,7 @@ void ParticleSpawner::ParticleShaderProperty_GenerateFromCollisionBones(unsigned
             float z = RandomSigned();
             direction = NiPoint3(RandomLast(), 0.0f, z);
             direction.Unitize_004a0c10();
-            direction = node->rotation.FUN_004b4500(&direction);
+            direction = node->rotation.Transform_004b4500(&direction);
         }
         else
         {
@@ -1108,7 +1109,7 @@ void ParticleSpawner::ParticleShaderProperty_GenerateFromCollisionBones(unsigned
     }
     else
     {
-        direction = position = *(const NiPoint3*)&DAT_011f426c;
+        direction = position = *(const NiPoint3*)&ZERO_011f426c;
     }
     Particle* const& particles = pParticles;
     particles[aiIndex].m_fFirstFloatValue = position.x;
@@ -1122,8 +1123,8 @@ void ParticleSpawner::ParticleShaderProperty_GenerateFromCollisionBones(unsigned
 
 struct Transform71
 {
-    NiPoint3* ComputeValue_00524c40(NiPoint3*, const NiPoint3*);
-    NiPoint3* FUN_004b4500(NiPoint3*, const NiPoint3*);
+    NiPoint3* position_00524c40(NiPoint3*, const NiPoint3*);
+    NiPoint3* Transform_004b4500(NiPoint3*, const NiPoint3*);
 };
 struct Object71
 {
@@ -1255,7 +1256,7 @@ inline float RandomSigned71()
 }
 // Computes a particle position and direction from the first object in kArray, transforms them if enabled, and writes them into pParticles at the given index.
 // @fnv 0x00ba71d0
-// src: COMMUNITY 0x00ba71d0
+// src: XBOX_RETAIL_PDB 0x00ba71d0
 // pdb: ParticleShaderProperty::GenerateFromRay | ParticleShaderProperty.obj | retail, upstream name already matches, high
 // pdb params: aiIndex
 // pdb locals: vertexPosition, vertexNormal, pbone
@@ -1275,9 +1276,9 @@ void Target71::ParticleShaderProperty_GenerateFromRay(unsigned int aiIndex)
             if (m_bParticleEnabled)
             {
                 NiPoint3 result;
-                const NiPoint3* __restrict p = object->transform.ComputeValue_00524c40(&result, &position);
+                const NiPoint3* __restrict p = object->transform.position_00524c40(&result, &position);
                 position = *p;
-                const NiPoint3* __restrict q = object->transform.FUN_004b4500(&result, &direction);
+                const NiPoint3* __restrict q = object->transform.Transform_004b4500(&result, &direction);
                 direction = *q;
             }
         }
@@ -1296,8 +1297,8 @@ void Target71::ParticleShaderProperty_GenerateFromRay(unsigned int aiIndex)
     pParticles[aiIndex].dz = direction.z;
 }
 
-extern int DAT_010b8250;
-void __fastcall FUN_00baa0e0(void*);
+extern int ParticleShaderProperty_vtable;
+void __fastcall BSShaderProperty_View(void*);
 extern MemoryManager g_dealloc;
 void operator delete[](void* p)
 {
@@ -1308,9 +1309,9 @@ template <class T> NiPointer<T>::~NiPointer()
     if (m_pObject != 0)
         m_pObject->DecRefCount();
 }
-GlobalObject_004aff00::~GlobalObject_004aff00()
+NiTObjectArray_NiPointer_NiAVObject_GlobalObject::~NiTObjectArray_NiPointer_NiAVObject_GlobalObject()
 {
-    vt = &DAT_0101fbcc;
+    vt = &_NiTArray_V_NiPointer_VNiAVObject_vtable;
     delete[] reinterpret_cast<NiPointer<NiNode>*>(m_pBase);
 }
 struct BaseParticle
@@ -1320,10 +1321,10 @@ struct BaseParticle
         unk44, unk48, unk4C, unk50, unk54, unk58, unk5C;
     ~BaseParticle()
     {
-        FUN_00baa0e0(this);
+        BSShaderProperty_View(this);
     }
 };
-struct FUN_00ba7df0 : FUN_00ba8e50
+struct DestroyParticleShaderProperty_Class : ctorBase_Class
 {
     BoundDataBlock* pParticles;
     int m_iParticleDataValue;
@@ -1358,13 +1359,14 @@ struct FUN_00ba7df0 : FUN_00ba8e50
     float m_fParticleParameter13;
     NiPoint3 m_vecParticlePosition;
     float fUnk148;
-    ~FUN_00ba7df0();
+    ~DestroyParticleShaderProperty_Class();
 };
 
 // Releases the retained object, removes array entries, deletes the particle array, and deallocates a global pointer when a global counter reaches zero.
 // @fnv 0x00ba7df0
+// src: GUESS 0x00ba7df0 (confidence: medium)
 // pdb: ParticleShaderProperty::~ParticleShaderProperty | ParticleShaderProperty.obj | retail, object-file run extension, low
-FUN_00ba7df0::~FUN_00ba7df0()
+DestroyParticleShaderProperty_Class::~DestroyParticleShaderProperty_Class()
 {
 
     if (spRetainedObject.m_pObject)
@@ -1374,9 +1376,9 @@ FUN_00ba7df0::~FUN_00ba7df0()
     }
     kArray.RemoveAll();
     delete[] pParticles;
-    if (--DAT_01200424 == 0)
+    if (--g_iParticleShaderPropertyCount == 0)
     {
-        g_dealloc.Deallocate(reinterpret_cast<void*>(DAT_01200420));
-        DAT_01200420 = 0;
+        g_dealloc.Deallocate(reinterpret_cast<void*>(g_pParticleShaderPropertyIndexTable));
+        g_pParticleShaderPropertyIndexTable = 0;
     }
 }

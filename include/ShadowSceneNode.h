@@ -23,7 +23,7 @@ struct ShadowList
     void RemoveAll();
 };
 
-template <class T> class ShadowSceneList : public NiTPointerList<NiPointer<T> >
+template <class T> class ShadowSceneList : public NiTPointerListBase<NiTPointerAllocator<unsigned int>, NiPointer<T> >
 {
   public:
     ShadowSceneList();
@@ -37,7 +37,7 @@ class BSCompoundFrustum
   public:
     BSCompoundFrustum();
     ~BSCompoundFrustum();
-    void FUN_00c47770();
+    void BSCompoundFrustum_Class();
 
     unsigned char bPrethreaded[164]; // src: XBOX_RETAIL_PDB +0x0 (old: unk00)
 };
@@ -95,10 +95,10 @@ class ShadowSceneNode : public NiNode
     ShadowSceneLight* GetShadowSceneLight(NiLight* light, bool flag);
     void SetCreatureType(unsigned char type);
     unsigned char ShadowSceneNode_GetDisableLightUpdate();
-    void RemoveObject_00b5b1c0(NiAVObject* object);
-    void RemoveObject_00b5b1c0(SceneObject* object);
-    void FUN_00b5ca70(NiNode* node, float radius);
-    void FUN_00b5ca70(NiNodeW7* node, float radius);
+    void ShadowSceneNode_RemoveObject(NiAVObject* object);
+    void ShadowSceneNode_RemoveObject(SceneObject* object);
+    void AddAllLightsFromNode_Recurse(NiNode* node, float radius);
+    void AddAllLightsFromNode_Recurse(NiNodeW7* node, float radius);
     void RemoveAllLights();
     void ShadowSceneNode_RemoveLight(NiNode* node);
 };

@@ -14,6 +14,7 @@ const char kGarbageCollectorRemoveLabel[] = "GarbageCollector::Remove(TESObjectR
 
 // Locks the garbage collector, removes the reference from both garbage lists if present, then unlocks it.
 // @fnv 0x00868270
+// src: XBOX_RETAIL_PDB 0x00868270
 // pdb: GarbageCollector::Remove | GarbageCollector.obj | retail, string-set bridge, high
 // pdb params: apRef
 // pdb locals: icount, tempAutoEvent, i
@@ -49,13 +50,14 @@ void GarbageCollector::QueryCurrentThread(bool)
 
 const char kGarbageCollectorClearTempEffectsLabel[] = "GarbageCollector::ClearTempEffects()";
 // @fnv 0x00868d10
+// src: XBOX_RETAIL_PDB 0x00868d10
 // pdb: GarbageCollector::ClearTempEffects | GarbageCollector.obj | retail, string-set bridge, high
 void GarbageCollector::ClearTempEffects()
 {
-    if (g_011de828.GetSize() && g_modelLoader->FUN_00868250())
+    if (g_kGarbageTempEffects.GetSize() && g_modelLoader->Lock_00868250())
     {
         LockGarbageCollector(kGarbageCollectorClearTempEffectsLabel, true);
-        g_011de828.RemoveAll();
+        g_kGarbageTempEffects.RemoveAll();
         g_modelLoader->ModelLoader_UnlockModelMap();
         UnlockGarbageCollector(true);
     }
@@ -63,6 +65,7 @@ void GarbageCollector::ClearTempEffects()
 
 const char kGarbageCollectorUpdateLabel[] = "GarbageCollector::Update()";
 // @fnv 0x00868850
+// src: XBOX_RETAIL_PDB 0x00868850
 // pdb: GarbageCollector::Update | GarbageCollector.obj | retail, string-set bridge, high
 // pdb locals: ifreemult, inumObjects, iremovecount, panim, pbiped, iexpensiveCount, pref
 void GarbageCollector::Update()
@@ -79,67 +82,67 @@ void GarbageCollector::Update()
     budget.multiplier = 1;
     if (MemoryLevelManager_GetSingleton()->MemoryLevelManager_WasLastCheckedMemLevelCloseToLow())
         budget.multiplier = 2;
-    if (g_011de808.GetSize())
+    if (g_kGarbageDeleteQueueA.GetSize())
     {
-        if (g_modelLoader->FUN_00868250())
+        if (g_modelLoader->Lock_00868250())
         {
-            budget.size = g_011de808.GetSize();
+            budget.size = g_kGarbageDeleteQueueA.GetSize();
             budget.remaining = budget.multiplier * 10;
             while (budget.size && budget.remaining)
             {
                 --budget.size;
                 --budget.remaining;
-                GarbageCollectorDeleteA* object = g_011de808.GetAt(budget.size);
-                g_011de808.RemoveAt(budget.size);
+                GarbageCollectorDeleteA* object = g_kGarbageDeleteQueueA.GetAt(budget.size);
+                g_kGarbageDeleteQueueA.RemoveAt(budget.size);
                 delete object;
             }
             g_modelLoader->ModelLoader_UnlockModelMap();
         }
     }
-    else if (g_011de910.GetSize())
+    else if (g_kGarbageDeleteQueueB.GetSize())
     {
-        if (g_modelLoader->FUN_00868250())
+        if (g_modelLoader->Lock_00868250())
         {
-            budget.size = g_011de910.GetSize();
+            budget.size = g_kGarbageDeleteQueueB.GetSize();
             budget.remaining = budget.multiplier * 10;
             while (budget.size && budget.remaining)
             {
                 --budget.size;
                 --budget.remaining;
-                GarbageCollectorDeleteB* object = g_011de910.GetAt(budget.size);
-                g_011de910.RemoveAt(budget.size);
+                GarbageCollectorDeleteB* object = g_kGarbageDeleteQueueB.GetAt(budget.size);
+                g_kGarbageDeleteQueueB.RemoveAt(budget.size);
                 delete object;
             }
             g_modelLoader->ModelLoader_UnlockModelMap();
         }
     }
-    else if (g_011de838.GetSize())
+    else if (g_kPendingGarbageObjectsB.GetSize())
     {
-        ForEachNavMesh(&g_011de838, &g_011de910);
-        g_011de838.RemoveAll();
+        ForEachNavMesh(&g_kPendingGarbageObjectsB, &g_kGarbageDeleteQueueB);
+        g_kPendingGarbageObjectsB.RemoveAll();
     }
-    else if (g_011de888.GetSize())
+    else if (g_kGarbageAVObjects.GetSize())
     {
-        budget.size = g_011de888.GetSize();
+        budget.size = g_kGarbageAVObjects.GetSize();
         budget.remaining = budget.multiplier * 10;
         while (budget.size && budget.remaining)
         {
             --budget.size;
             --budget.remaining;
-            NiPointer<NiAVObject> object = g_011de888.RemoveAt(budget.size);
+            NiPointer<NiAVObject> object = g_kGarbageAVObjects.RemoveAt(budget.size);
             // The shared NiPointer lacks inequality; GO exposes the same pointer comparison.
             if (reinterpret_cast<const GO&>(object) != 0)
                 object.m_pObject->RemoveGarbageMark();
         }
     }
-    else if (g_011de848.GetSize())
+    else if (g_kPendingGarbageAVObjects.GetSize())
     {
-        j_CopyArrays_V_NiTObjectArray_V_NiPointer_VNiAVObject_GarbageCollector_KAXPBV_NiTObjectArray_V_NiPointer_VNiAVObject_PAV1_Z(&g_011de848, &g_011de888);
-        g_011de848.RemoveAll();
+        j_CopyArrays_V_NiTObjectArray_V_NiPointer_VNiAVObject_GarbageCollector_KAXPBV_NiTObjectArray_V_NiPointer_VNiAVObject_PAV1_Z(&g_kPendingGarbageAVObjects, &g_kGarbageAVObjects);
+        g_kPendingGarbageAVObjects.RemoveAll();
     }
     else if (ms_kReferencesQueuedForRemoval.GetSize())
     {
-        if (g_modelLoader->FUN_00868250())
+        if (g_modelLoader->Lock_00868250())
         {
             budget.size = ms_kReferencesQueuedForRemoval.GetSize();
             budget.remaining = budget.multiplier * 20;
@@ -161,22 +164,22 @@ void GarbageCollector::Update()
         ForEachNavMesh(&ObjectGarbageB, &ms_kReferencesQueuedForRemoval);
         ObjectGarbageB.RemoveAll();
     }
-    else if (g_011de924.GetSize())
+    else if (g_kGarbageNavMeshes.GetSize())
     {
-        budget.size = g_011de924.GetSize();
+        budget.size = g_kGarbageNavMeshes.GetSize();
         budget.remaining = budget.multiplier * 5;
         while (budget.size && budget.remaining)
         {
             --budget.size;
             --budget.remaining;
-            g_011de924.GetAt(0u)->NiRefObject::DecRefCount();
-            g_011de924.Remove(0, true);
+            g_kGarbageNavMeshes.GetAt(0u)->NiRefObject::DecRefCount();
+            g_kGarbageNavMeshes.Remove(0, true);
         }
     }
-    else if (g_011de898.GetSize())
+    else if (g_kPendingGarbageNavMeshes.GetSize())
     {
-        CopyNonNullElements(&g_011de898, &g_011de924);
-        g_011de898.Clear(true);
+        CopyNonNullElements(&g_kPendingGarbageNavMeshes, &g_kGarbageNavMeshes);
+        g_kPendingGarbageNavMeshes.Clear(true);
     }
     UnlockGarbageCollector(true);
 }
@@ -192,6 +195,7 @@ struct TwoPointerRecord
 extern __declspec(thread) bool DAT_tlsFlag;
 
 // @fnv 0x00868790
+// src: XBOX_RETAIL_PDB 0x00868790
 // pdb: GarbageCollector::Add | GarbageCollector.obj | retail, string-set bridge, high
 // pdb params: apRef
 // pdb locals: tempAutoEvent, i, pactor, pworld
@@ -202,12 +206,12 @@ void __cdecl AddNavMeshToGarbageCollector(NavMeshPtr& aspNavMesh)
     if (DAT_tlsFlag)
     {
         NavMesh* mesh = aspNavMesh.AnimatingText_GetFullText();
-        g_011de924.Add(mesh);
+        g_kGarbageNavMeshes.Add(mesh);
     }
     else
     {
         NavMesh* mesh = aspNavMesh.AnimatingText_GetFullText();
-        g_011de898.Add(mesh);
+        g_kPendingGarbageNavMeshes.Add(mesh);
     }
 }
 
@@ -215,18 +219,18 @@ bool __cdecl GarbageCollector_TryEnterCrit();
 bool __cdecl HasFlags(int);
 bool __cdecl BSSpinLockGlobalTryLock();
 void __cdecl BSTexturePalette_Unlock();
-void Object_ProcessEntries_00869560(void*, void*);
-extern NiTObjectArray<NiPointer<BSTempEffect> > g_011de858;
-extern bool DAT_011de958;
+void AppendValidTempEffects(void*, void*);
+extern NiTObjectArray<NiPointer<BSTempEffect> > g_kPendingGarbageTempEffects;
+extern bool g_bGarbageClearAllActive;
 extern __declspec(thread) bool bCollecting;
 
 // @fnv 0x00868d70
-// src: EXE 0x00868d70
+// src: XBOX_RETAIL_PDB 0x00868d70
 // pdb: GarbageCollector::ClearAll | GarbageCollector.obj | retail, string-set bridge, high
 // pdb locals: icount, bwascollecting, tempAutoEvent, i, panim, pbiped, pref
 void GarbageCollector_ClearAll(bool abTryLock)
 {
-    if (DAT_011de958)
+    if (g_bGarbageClearAllActive)
         return;
     bool bLocked = true;
     if (abTryLock)
@@ -235,46 +239,46 @@ void GarbageCollector_ClearAll(bool abTryLock)
         LockGarbageCollector("GarbageCollector::ClearAll()", true);
     if (bLocked)
     {
-        DAT_011de958 = true;
+        g_bGarbageClearAllActive = true;
         bool bWasCollecting = bCollecting;
         bCollecting = false;
         if (!HasFlags(0x10) && BSSpinLockGlobalTryLock())
         {
-            g_011de828.RemoveAll();
+            g_kGarbageTempEffects.RemoveAll();
             BSTexturePalette_Unlock();
         }
-        if (!HasFlags(8) && g_modelLoader->FUN_00868250())
+        if (!HasFlags(8) && g_modelLoader->Lock_00868250())
         {
-            unsigned int icount = g_011de808.GetSize();
+            unsigned int icount = g_kGarbageDeleteQueueA.GetSize();
             for (unsigned int i = 0; i < icount; i++)
             {
-                GarbageCollectorDeleteA* pobject = g_011de808.GetAt(i);
+                GarbageCollectorDeleteA* pobject = g_kGarbageDeleteQueueA.GetAt(i);
                 delete pobject;
             }
-            g_011de808.RemoveAll();
+            g_kGarbageDeleteQueueA.RemoveAll();
             g_modelLoader->ModelLoader_UnlockModelMap();
         }
-        if (!HasFlags(4) && g_modelLoader->FUN_00868250())
+        if (!HasFlags(4) && g_modelLoader->Lock_00868250())
         {
-            unsigned int icount = g_011de910.GetSize();
+            unsigned int icount = g_kGarbageDeleteQueueB.GetSize();
             for (unsigned int i = 0; i < icount; i++)
             {
-                GarbageCollectorDeleteB* pobject = g_011de910.GetAt(i);
+                GarbageCollectorDeleteB* pobject = g_kGarbageDeleteQueueB.GetAt(i);
                 delete pobject;
             }
-            g_011de910.RemoveAll();
+            g_kGarbageDeleteQueueB.RemoveAll();
             g_modelLoader->ModelLoader_UnlockModelMap();
         }
         if (!HasFlags(2))
         {
-            for (unsigned int i = 0; i < g_011de888.GetSize(); i++)
+            for (unsigned int i = 0; i < g_kGarbageAVObjects.GetSize(); i++)
             {
-                if ((NiAVObject*)(const NiPointer<NiAVObject>&)g_011de888.GetAt(i))
-                    g_011de888.GetAt(i).m_pObject->RemoveGarbageMark();
+                if ((NiAVObject*)(const NiPointer<NiAVObject>&)g_kGarbageAVObjects.GetAt(i))
+                    g_kGarbageAVObjects.GetAt(i).m_pObject->RemoveGarbageMark();
             }
-            g_011de888.RemoveAll();
+            g_kGarbageAVObjects.RemoveAll();
         }
-        if (!HasFlags(1) && g_modelLoader->FUN_00868250())
+        if (!HasFlags(1) && g_modelLoader->Lock_00868250())
         {
             while (GarbageCollector::ms_kReferencesQueuedForRemoval.GetSize())
             {
@@ -286,25 +290,25 @@ void GarbageCollector_ClearAll(bool abTryLock)
         }
         if (!HasFlags(0x20))
         {
-            for (unsigned int i = 0; i < g_011de924.GetSize(); i++)
-                g_011de924.GetAt(i)->NiRefObject::DecRefCount();
-            g_011de924.Clear(true);
+            for (unsigned int i = 0; i < g_kGarbageNavMeshes.GetSize(); i++)
+                g_kGarbageNavMeshes.GetAt(i)->NiRefObject::DecRefCount();
+            g_kGarbageNavMeshes.Clear(true);
         }
         bCollecting = bWasCollecting;
         if (bCollecting)
         {
             ForEachNavMesh(&GarbageCollector::ObjectGarbageB, &GarbageCollector::ms_kReferencesQueuedForRemoval);
             GarbageCollector::ObjectGarbageB.RemoveAll();
-            j_CopyArrays_V_NiTObjectArray_V_NiPointer_VNiAVObject_GarbageCollector_KAXPBV_NiTObjectArray_V_NiPointer_VNiAVObject_PAV1_Z(&g_011de848, &g_011de888);
-            g_011de848.RemoveAll();
-            ForEachNavMesh(&g_011de838, &g_011de910);
-            g_011de838.RemoveAll();
-            Object_ProcessEntries_00869560(&g_011de858, &g_011de828);
-            g_011de858.RemoveAll();
-            CopyNonNullElements(&g_011de898, &g_011de924);
-            g_011de898.Clear(true);
+            j_CopyArrays_V_NiTObjectArray_V_NiPointer_VNiAVObject_GarbageCollector_KAXPBV_NiTObjectArray_V_NiPointer_VNiAVObject_PAV1_Z(&g_kPendingGarbageAVObjects, &g_kGarbageAVObjects);
+            g_kPendingGarbageAVObjects.RemoveAll();
+            ForEachNavMesh(&g_kPendingGarbageObjectsB, &g_kGarbageDeleteQueueB);
+            g_kPendingGarbageObjectsB.RemoveAll();
+            AppendValidTempEffects(&g_kPendingGarbageTempEffects, &g_kGarbageTempEffects);
+            g_kPendingGarbageTempEffects.RemoveAll();
+            CopyNonNullElements(&g_kPendingGarbageNavMeshes, &g_kGarbageNavMeshes);
+            g_kPendingGarbageNavMeshes.Clear(true);
         }
-        DAT_011de958 = false;
+        g_bGarbageClearAllActive = false;
         UnlockGarbageCollector(true);
     }
 }
@@ -312,53 +316,53 @@ void GarbageCollector_ClearAll(bool abTryLock)
 #include "../../../include/RecursiveSpinLock.h"
 
 // The garbage collector's lock (a 32-byte aligned global).
-extern RecursiveSpinLock g_011de8e0;
+extern RecursiveSpinLock g_kGarbageCollectorLock;
 
 // @fnv 0x00867f50
 // pdb: Calendar::StaticGetHour | calendar.obj | debug, object-file run extension, low
 void __cdecl LockGlobalObject(const char* apLabel)
 {
-    g_011de8e0.Lock(apLabel);
+    g_kGarbageCollectorLock.Lock(apLabel);
 }
 
 // @fnv 0x00867f70
 // src: COMMUNITY 0x00867f70
 bool __cdecl GarbageCollector_TryEnterCrit()
 {
-    return g_011de8e0.TryLock();
+    return g_kGarbageCollectorLock.TryLock();
 }
 
 // @fnv 0x00867f80
 // src: COMMUNITY 0x00867f80
 void GarbageCollector_LeaveCrit()
 {
-    g_011de8e0.Unlock();
+    g_kGarbageCollectorLock.Unlock();
 }
 
-struct FUN_00868210_shell
+struct ClearBitsAndUnlockGC_Class
 {
     int m_00;
     unsigned char m_04;
     void ClearBitsAndUnlockGC();
 };
 
-extern int DAT_011de804;
+extern int g_uiGarbageCollectorFlags;
 
-// If m_04 is zero, clears the bits of m_00 in DAT_011de804, then unlocks the garbage collector.
+// If m_04 is zero, clears the bits of m_00 in g_uiGarbageCollectorFlags, then unlocks the garbage collector.
 // @fnv 0x00868210
 // pdb: bhkCollisionFilter::isCollisionEnabled | bhkCollisionFilter.obj | retail, object-file run extension, low
 // pdb params: arColA, arColB
 // pdb locals: bres, ia, ib
-void FUN_00868210_shell::ClearBitsAndUnlockGC()
+void ClearBitsAndUnlockGC_Class::ClearBitsAndUnlockGC()
 {
     if (m_04 == 0)
     {
-        DAT_011de804 = ~m_00 & DAT_011de804;
+        g_uiGarbageCollectorFlags = ~m_00 & g_uiGarbageCollectorFlags;
     }
     UnlockGarbageCollector(false);
 }
 
-void __cdecl Garbagecollector_ForwardCall_00868770(int* a, int b);
+void __cdecl SetRefCountWord(int* a, int b);
 
 // NiAVObject.h lacks the collector mark operation (0x00868740).
 // Keep just its member-call adapter; the refcount field comes from the shared class.
@@ -370,25 +374,26 @@ struct GarbageMarkAdapter
 // @fnv 0x00868740
 void GarbageMarkAdapter::MarkForCollection()
 {
-    Garbagecollector_ForwardCall_00868770(reinterpret_cast<int*>(&reinterpret_cast<NiAVObject*>(this)->m_uiRefCount),
+    SetRefCountWord(reinterpret_cast<int*>(&reinterpret_cast<NiAVObject*>(this)->m_uiRefCount),
         reinterpret_cast<NiAVObject*>(this)->m_uiRefCount | 0x40000000);
 }
 
-struct FUN_008681c0_shell
+struct bhkCollisionFilter
 {
     int m_00;
     unsigned char m_04;
-    FUN_008681c0_shell* __thiscall InitFlags(int, const char*);
+    bhkCollisionFilter* __thiscall InitFlags(int, const char*);
 };
-// Stores a in m_00, locks the garbage collector with b, sets m_04 from the overlap of DAT_011de804 and a, then ORs a into DAT_011de804.
+// Stores a in m_00, locks the garbage collector with b, sets m_04 from the overlap of g_uiGarbageCollectorFlags and a, then ORs a into g_uiGarbageCollectorFlags.
 // @fnv 0x008681c0
+// src: XBOX_RETAIL_PDB 0x008681c0
 // pdb: bhkCollisionFilter::InitFlags | bhkCollisionFilter.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
-FUN_008681c0_shell* __thiscall FUN_008681c0_shell::InitFlags(int aiFlags, const char* apName)
+bhkCollisionFilter* __thiscall bhkCollisionFilter::InitFlags(int aiFlags, const char* apName)
 {
     m_00 = aiFlags;
     LockGarbageCollector(apName, 0);
-    m_04 = (DAT_011de804 & aiFlags) != 0;
-    DAT_011de804 |= aiFlags;
+    m_04 = (g_uiGarbageCollectorFlags & aiFlags) != 0;
+    g_uiGarbageCollectorFlags |= aiFlags;
     return this;
 }
 
@@ -396,10 +401,11 @@ FUN_008681c0_shell* __thiscall FUN_008681c0_shell::InitFlags(int aiFlags, const 
 // @fnv 0x00868ce0
 void __thiscall NiAVObject::RemoveGarbageMark()
 {
-    Garbagecollector_ForwardCall_00868770(reinterpret_cast<int*>(&m_uiRefCount), m_uiRefCount & 0xBFFFFFFF);
+    SetRefCountWord(reinterpret_cast<int*>(&m_uiRefCount), m_uiRefCount & 0xBFFFFFFF);
 }
 
 // @fnv 0x008693c0
+// src: GUESS 0x008693c0 (confidence: high)
 template <class T, class TAlloc>
 unsigned int NiTArray<T, TAlloc>::Add(const T& element)
 {
@@ -444,10 +450,10 @@ struct ChildGarbageCleanupAdapter
     void ClearChildGarbage();
 };
 // @fnv 0x00572160
-// src: XBOX_PDB 0x00572160
+// src: XBOX_DEBUG_PDB 0x00572160
 // pdb: NiNode::DetachAllChildren | TESObjectREFR.obj | debug, call graph, high
 // pdb locals: icount, i, pchild
-void NiNode::DetachAllChildren_00572160()
+void NiNode::NiNode_DetachAllChildren()
 {
     unsigned int i;
     unsigned int count = m_kChildren.GetSize();
@@ -460,17 +466,17 @@ void NiNode::DetachAllChildren_00572160()
     m_kChildren.RemoveAll();
 }
 
-extern void(__stdcall* DAT_00fdf0e4)(void*, void*);
+extern void(__stdcall* g_pfnInterlockedExchange)(void*, void*);
 // @fnv 0x00868770
 // src: GUESS 0x00868770 (confidence: low)
-void __cdecl Garbagecollector_ForwardCall_00868770(int* a, int b)
+void __cdecl SetRefCountWord(int* a, int b)
 {
-    DAT_00fdf0e4(a, (void*)b);
+    g_pfnInterlockedExchange(a, (void*)b);
 }
 
 // Adds a temporary-effect pointer to the active or deferred garbage queue.
 // @fnv 0x00868490
-// src: EXE 0x00868490
+// src: XBOX_RETAIL_PDB 0x00868490
 // pdb: GarbageCollector::Add | GarbageCollector.obj | retail, string-set bridge, high
 // pdb params: apRef
 // pdb locals: tempAutoEvent, i, pactor, pworld
@@ -480,51 +486,51 @@ void __cdecl GarbageCollector_Add(int apEffect)
     if (DAT_tlsFlag)
     {
         GO p(apEffect);
-        g_011de828.Add(reinterpret_cast<const NiPointer<BSTempEffect>&>(p));
+        g_kGarbageTempEffects.Add(reinterpret_cast<const NiPointer<BSTempEffect>&>(p));
     }
     else
     {
         GO p(apEffect);
-        g_011de858.Add(reinterpret_cast<const NiPointer<BSTempEffect>&>(p));
+        g_kPendingGarbageTempEffects.Add(reinterpret_cast<const NiPointer<BSTempEffect>&>(p));
     }
 }
 
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 // @fnv 0x00868560
-// src: EXE 0x00868560
+// src: XBOX_RETAIL_PDB 0x00868560
 // pdb: GarbageCollector::Add | GarbageCollector.obj | retail, string-set bridge, high
 // pdb params: apRef
 // pdb locals: tempAutoEvent, i, pactor, pworld
-void __cdecl GarbageCollector_Add_00868560(GarbageCollectorDeleteB* apBiped)
+void __cdecl Add_00868560(GarbageCollectorDeleteB* apBiped)
 {
     TwoPointerRecord autoEvent(4, "GarbageCollector::Add(BipedAnim)");
 
     if (!DAT_tlsFlag || (g_BGSSaveLoadGame != 0 && g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading()))
     {
-        if (g_modelLoader->FUN_00868250())
+        if (g_modelLoader->Lock_00868250())
         {
             delete apBiped;
             g_modelLoader->ModelLoader_UnlockModelMap();
         }
         else
         {
-            g_011de838.Add(apBiped);
+            g_kPendingGarbageObjectsB.Add(apBiped);
         }
     }
     else
     {
-        g_011de910.Add(apBiped);
+        g_kGarbageDeleteQueueB.Add(apBiped);
     }
 }
 
 // Marks a non-null object for collection and queues its smart pointer.
 // @fnv 0x00868660
-// src: EXE 0x00868660
+// src: XBOX_RETAIL_PDB 0x00868660
 // pdb: GarbageCollector::Add | GarbageCollector.obj | retail, string-set bridge, high
 // pdb params: apRef
 // pdb locals: tempAutoEvent, i, pactor, pworld
-void GarbageCollector_Add_00868660(NiAVObject* apActor3D)
+void Add_00868660(NiAVObject* apActor3D)
 {
     TwoPointerRecord autoEvent(2, "GarbageCollector::Add(NiAVObject)");
 
@@ -536,12 +542,12 @@ void GarbageCollector_Add_00868660(NiAVObject* apActor3D)
     if (bCollecting)
     {
         GO object(reinterpret_cast<int>(apActor3D));
-        g_011de888.Add(reinterpret_cast<const NiPointer<NiAVObject>&>(object));
+        g_kGarbageAVObjects.Add(reinterpret_cast<const NiPointer<NiAVObject>&>(object));
     }
     else
     {
         GO object(reinterpret_cast<int>(apActor3D));
-        g_011de848.Add(reinterpret_cast<const NiPointer<NiAVObject>&>(object));
+        g_kPendingGarbageAVObjects.Add(reinterpret_cast<const NiPointer<NiAVObject>&>(object));
     }
 }
 
@@ -553,16 +559,17 @@ struct ControllerRemovalAdapter
 struct AnimationObject
 {
     void FreeAllIdles();
-    NiControllerManager* GetControllerManager_00496940();
-    NiAVObject* FUN_005585e0();
+    NiControllerManager* GetControllerManager();
+    NiAVObject* GetMapName();
 };
 struct AnimationLoader
 {
     void ModelLoader_CancelReplacementKFList(AnimationObject*);
 };
-extern int DAT_011f36bc;
-extern int g_011f36e4;
+extern int resetControllerRTTI_011f36bc;
+extern int resetOtherRTTI;
 // @fnv 0x00868330
+// src: XBOX_RETAIL_PDB 0x00868330
 // pdb: GarbageCollector::Add | GarbageCollector.obj | retail, string-set bridge, high
 // pdb params: apRef
 // pdb locals: tempAutoEvent, i, pactor, pworld
@@ -570,15 +577,15 @@ void AddAnimationToGarbageCollector(AnimationObject* apAnim)
 {
     TwoPointerRecord event(8, "GarbageCollector::Add(Animation)");
     apAnim->FreeAllIdles();
-    if (apAnim->GetControllerManager_00496940())
-        apAnim->GetControllerManager_00496940()->FUN_0048fef0(0.0f);
-    NiAVObject* pRoot = apAnim->FUN_005585e0();
+    if (apAnim->GetControllerManager())
+        apAnim->GetControllerManager()->DeactivateAll(0.0f);
+    NiAVObject* pRoot = apAnim->GetMapName();
     if (pRoot)
     {
-        NiTimeController* controller = pRoot->GetController(reinterpret_cast<const NiRTTI*>(&DAT_011f36bc));
+        NiTimeController* controller = pRoot->GetController(reinterpret_cast<const NiRTTI*>(&resetControllerRTTI_011f36bc));
         if (controller)
             reinterpret_cast<ControllerRemovalAdapter*>(pRoot)->RemoveController(controller);
-        controller = pRoot->GetController(reinterpret_cast<const NiRTTI*>(&g_011f36e4));
+        controller = pRoot->GetController(reinterpret_cast<const NiRTTI*>(&resetOtherRTTI));
         if (controller)
             reinterpret_cast<ControllerRemovalAdapter*>(pRoot)->RemoveController(controller);
     }
@@ -589,6 +596,6 @@ void AddAnimationToGarbageCollector(AnimationObject* apAnim)
     }
     else
     {
-        g_011de808.Add(reinterpret_cast<GarbageCollectorDeleteA*&>(apAnim));
+        g_kGarbageDeleteQueueA.Add(reinterpret_cast<GarbageCollectorDeleteA*&>(apAnim));
     }
 }

@@ -41,188 +41,188 @@ void FalloutAudio::UpdateRegionSounds()
     float fStartHour;
     float soundEndHour;
     BSSimpleList<RegionSound*>* sounds = g_thePlayer->GetRegionSounds();
-    bool isSubmerged = TESLandTexture::GetSoundSystem()->IsListenerUnderwater_00ad7c50();
+    bool isSubmerged = TESLandTexture::GetSoundSystem()->BSAudio_IsListenerUnderwater();
     BGSAcousticSpace* acousticSpace = !g_thePlayer                ? 0
                                       : !g_thePlayer->GetTarget() ? 0
                                                                   : g_thePlayer->GetTarget()->GetAcousticSpace();
-    if (DAT_011dcfb4 && !DAT_011dcfb4->GetByteAtOffset48() && acousticSpace && acousticSpace->GetByteAtOffset48())
+    if (g_pCurrentAcousticSpace && !g_pCurrentAcousticSpace->GetByteAtOffset48() && acousticSpace && acousticSpace->GetByteAtOffset48())
     {
         SetAcousticSpace(acousticSpace);
-        DAT_011dcfb1 = false;
-        DAT_011dcfb8 = 0;
+        g_bRegionSoundsChanged = false;
+        g_pPendingAcousticSpace = 0;
     }
-    if (DAT_011dcfb1)
+    if (g_bRegionSoundsChanged)
     {
-        if (DAT_011dcfb8 == DAT_011dcfb4)
+        if (g_pPendingAcousticSpace == g_pCurrentAcousticSpace)
         {
-            DAT_011dcfb8 = 0;
-            DAT_011dcfb1 = false;
+            g_pPendingAcousticSpace = 0;
+            g_bRegionSoundsChanged = false;
         }
         else
-            SetAcousticSpace(DAT_011dcfb8);
+            SetAcousticSpace(g_pPendingAcousticSpace);
     }
-    if (!DAT_011dcfa8)
+    if (!g_pNoActivationSound)
     {
-        DAT_011dcfa8 = g_dataHandler->GetSound("UIActivateNothing");
-        if (DAT_011dcfa8)
-            TESLandTexture::GetSoundSystem()->Precache(DAT_011dcfa8->TESSound_GetFilename(), 0x121, DAT_011dcfa8);
+        g_pNoActivationSound = g_dataHandler->GetSound("UIActivateNothing");
+        if (g_pNoActivationSound)
+            TESLandTexture::GetSoundSystem()->Precache(g_pNoActivationSound->TESSound_GetFilename(), 0x121, g_pNoActivationSound);
     }
-    if (!DAT_011dcfb4 && g_thePlayer && g_thePlayer->GetTarget() &&
-        g_thePlayer->GetTarget()->GetAcousticSpace() != DAT_011dcfb4)
+    if (!g_pCurrentAcousticSpace && g_thePlayer && g_thePlayer->GetTarget() &&
+        g_thePlayer->GetTarget()->GetAcousticSpace() != g_pCurrentAcousticSpace)
         SetAcousticSpace(g_thePlayer->GetTarget()->GetAcousticSpace());
     else if (!g_thePlayer || (!g_thePlayer->GetTarget() && !g_thePlayer->IsRegionSoundsEnabled()))
         ClearAcousticSpace(0);
-    if (DAT_011dcfb4 && reinterpret_cast<BGSImpactData*>(DAT_011dcfb4)->GetDecalTextureSet())
+    if (g_pCurrentAcousticSpace && reinterpret_cast<BGSImpactData*>(g_pCurrentAcousticSpace)->GetDecalTextureSet())
     {
         RegionSoundSource source;
-        source.region = reinterpret_cast<NiAVObject*>(reinterpret_cast<BGSImpactData*>(DAT_011dcfb4)->GetDecalTextureSet());
+        source.region = reinterpret_cast<NiAVObject*>(reinterpret_cast<BGSImpactData*>(g_pCurrentAcousticSpace)->GetDecalTextureSet());
         source.data = reinterpret_cast<RegionDataList*>(source.region->GetParent())->Find(7);
         if (source.data)
             sounds = source.data->GetOffsetC();
     }
-    if (DAT_011dcfb4)
-        TESLandTexture::GetSoundSystem()->SetEnvironment(DAT_011dcfb4->GetField4C());
+    if (g_pCurrentAcousticSpace)
+        TESLandTexture::GetSoundSystem()->SetEnvironment(g_pCurrentAcousticSpace->GetField4C());
     else
         TESLandTexture::GetSoundSystem()->SetEnvironment(0);
-    if (isSubmerged && g_thePlayer->GetTarget() && !DAT_011dd0a0.IsPlaying())
+    if (isSubmerged && g_thePlayer->GetTarget() && !g_kUnderwaterSoundHandle.IsPlaying())
     {
-        DAT_011dd0a0 = TESLandTexture::GetSoundSystem()->GetSoundHandleByEditorID("AMBUnderwaterLP", 0x2101);
-        DAT_011dd0a0.SetAssumeSuccess(1);
-        DAT_011dd0a0.Play(false);
+        g_kUnderwaterSoundHandle = TESLandTexture::GetSoundSystem()->GetSoundHandleByEditorID("AMBUnderwaterLP", 0x2101);
+        g_kUnderwaterSoundHandle.SetAssumeSuccess(1);
+        g_kUnderwaterSoundHandle.Play(false);
     }
-    else if ((!isSubmerged || !g_thePlayer->GetTarget()) && DAT_011dd0a0.IsPlaying())
-        DAT_011dd0a0.FadeOutAndRelease(300);
+    else if ((!isSubmerged || !g_thePlayer->GetTarget()) && g_kUnderwaterSoundHandle.IsPlaying())
+        g_kUnderwaterSoundHandle.FadeOutAndRelease(300);
     ImpactMixer_InitFootsteps();
     InitializeSlots();
-    if (DAT_011dcfa6)
+    if (g_bRegionSoundsUpdateFlag)
         return;
     Sky* pWeatherSky = g_TES->GetLogDate();
     float time = pWeatherSky ? pWeatherSky->GetFieldEC() : 0.0f;
     TESLandTexture::GetSoundSystem()->SetConditions(time, 0);
-    if (std::abs(TESLandTexture::GetSoundSystem()->GetCurrentTimeMilliseconds() - DAT_011dcfc0) > 1000)
+    if (std::abs(TESLandTexture::GetSoundSystem()->GetCurrentTimeMilliseconds() - g_iLastRegionSoundTimeMs) > 1000)
     {
         if (g_thePlayer)
             g_thePlayer->ResetRegionSoundTimer();
         if (!Interface::GetSelectedTargetIndex(Interface::MenuLoading))
             g_TES->TES_UpdateRefSounds();
-        float fade = DAT_011dd044.Float()->f;
-        if (DAT_011dd0d8.IsPlaying())
-            fade = DAT_011dd094.Float()->f;
-        if (DAT_011dcfb4 && g_thePlayer)
+        float fade = fASFadeStartTime.Float()->f;
+        if (g_kAcousticSpaceSoundHandle.IsPlaying())
+            fade = fASFadeInTime.Float()->f;
+        if (g_pCurrentAcousticSpace && g_thePlayer)
         {
-            if (DAT_011dcfb4->GetByteAtOffset48())
+            if (g_pCurrentAcousticSpace->GetByteAtOffset48())
             {
-                bool changed = DAT_011dcfb1;
-                if (!DAT_011dd0d8.IsValid())
+                bool changed = g_bRegionSoundsChanged;
+                if (!g_kAcousticSpaceSoundHandle.IsValid())
                     changed = true;
                 if (changed)
                 {
-                    if (DAT_011dcfb1)
+                    if (g_bRegionSoundsChanged)
                     {
-                        DAT_011dcfb8 = 0;
-                        DAT_011dcfb1 = false;
+                        g_pPendingAcousticSpace = 0;
+                        g_bRegionSoundsChanged = false;
                     }
-                    if (DAT_011dd0d8.IsPlaying())
+                    if (g_kAcousticSpaceSoundHandle.IsPlaying())
                     {
-                        DAT_011dd0d8.FadeOutAndRelease((unsigned int)(DAT_011dd050.Float()->f * 500.0));
-                        DAT_011dd0d8.Clear();
+                        g_kAcousticSpaceSoundHandle.FadeOutAndRelease((unsigned int)(fASFadeOutTime.Float()->f * 500.0));
+                        g_kAcousticSpaceSoundHandle.Clear();
                     }
-                    DAT_011dcfb0 = false;
-                    TESSound* sound = reinterpret_cast<TESSound*>(reinterpret_cast<LowProcess*>(DAT_011dcfb4)->BaseProcess::GetCurrentBoundObject());
+                    g_bRegionSoundFlagA = false;
+                    TESSound* sound = reinterpret_cast<TESSound*>(reinterpret_cast<LowProcess*>(g_pCurrentAcousticSpace)->BaseProcess::GetCurrentBoundObject());
                     if (sound)
                     {
-                        DAT_011dd0d8 = TESLandTexture::GetSoundSystem()->GetSoundHandleByFilePath(sound->TESSound_GetFilename(),
+                        g_kAcousticSpaceSoundHandle = TESLandTexture::GetSoundSystem()->GetSoundHandleByFilePath(sound->TESSound_GetFilename(),
                                                                                                   0x11011, sound);
-                        DAT_011dd0d8.FadeInPlay((unsigned int)(fade * 1000.0));
+                        g_kAcousticSpaceSoundHandle.FadeInPlay((unsigned int)(fade * 1000.0));
                     }
                 }
             }
             else
             {
-                bool changed = DAT_011dcfb1;
+                bool changed = g_bRegionSoundsChanged;
                 if (!changed)
                 {
-                    switch (DAT_011dcfac)
+                    switch (g_uiRegionSoundState)
                     {
                     case 0:
-                        if (time > DAT_011f6dcc.Float()->f)
+                        if (time > fDayTime.Float()->f)
                             changed = true;
                         break;
                     case 1:
-                        if (time > DAT_011f6dd8.Float()->f)
+                        if (time > fDuskTime.Float()->f)
                             changed = true;
                         break;
                     case 2:
-                        if (time > DAT_011f6de4.Float()->f)
+                        if (time > fNightTime.Float()->f)
                             changed = true;
                         break;
                     case 3:
-                        if (time > DAT_011f6dc0.Float()->f && time < DAT_011f6de4.Float()->f)
+                        if (time > fDawnTime.Float()->f && time < fNightTime.Float()->f)
                             changed = true;
                         break;
                     }
                 }
                 if (changed)
                 {
-                    if (DAT_011dcfb1)
+                    if (g_bRegionSoundsChanged)
                     {
-                        DAT_011dcfb8 = 0;
-                        DAT_011dcfb1 = false;
+                        g_pPendingAcousticSpace = 0;
+                        g_bRegionSoundsChanged = false;
                     }
                     else
                     {
-                        DAT_011dd0d8.FadeOutAndRelease((unsigned int)(DAT_011dd050.Float()->f * 1000.0));
-                        DAT_011dd0d8.Clear();
+                        g_kAcousticSpaceSoundHandle.FadeOutAndRelease((unsigned int)(fASFadeOutTime.Float()->f * 1000.0));
+                        g_kAcousticSpaceSoundHandle.Clear();
                     }
-                    DAT_011dcfb0 = false;
+                    g_bRegionSoundFlagA = false;
                     TESSound* sound;
-                    if (time > DAT_011f6dc0.Float()->f)
+                    if (time > fDawnTime.Float()->f)
                     {
-                        if (time > DAT_011f6dcc.Float()->f)
+                        if (time > fDayTime.Float()->f)
                         {
-                            if (time > DAT_011f6dd8.Float()->f)
+                            if (time > fDuskTime.Float()->f)
                             {
-                                if (time > DAT_011f6de4.Float()->f)
+                                if (time > fNightTime.Float()->f)
                                 {
-                                    sound = reinterpret_cast<TESSound*>(reinterpret_cast<LowProcess*>(DAT_011dcfb4)->LowProcess::GetTarget());
-                                    DAT_011dcfac = 3;
+                                    sound = reinterpret_cast<TESSound*>(reinterpret_cast<LowProcess*>(g_pCurrentAcousticSpace)->LowProcess::GetTarget());
+                                    g_uiRegionSoundState = 3;
                                 }
                                 else
                                 {
-                                    sound = reinterpret_cast<TESSound*>(reinterpret_cast<TESTopicInfo*>(DAT_011dcfb4)->GetSpeaker());
-                                    DAT_011dcfac = 2;
+                                    sound = reinterpret_cast<TESSound*>(reinterpret_cast<TESTopicInfo*>(g_pCurrentAcousticSpace)->GetSpeaker());
+                                    g_uiRegionSoundState = 2;
                                 }
                             }
                             else
                             {
-                                sound = reinterpret_cast<TESSound*>(reinterpret_cast<TESTopicInfo*>(DAT_011dcfb4)->GetConversationData());
-                                DAT_011dcfac = 1;
+                                sound = reinterpret_cast<TESSound*>(reinterpret_cast<TESTopicInfo*>(g_pCurrentAcousticSpace)->GetConversationData());
+                                g_uiRegionSoundState = 1;
                             }
                         }
                         else
                         {
-                            sound = reinterpret_cast<TESSound*>(reinterpret_cast<LowProcess*>(DAT_011dcfb4)->BaseProcess::GetCurrentBoundObject());
-                            DAT_011dcfac = 0;
+                            sound = reinterpret_cast<TESSound*>(reinterpret_cast<LowProcess*>(g_pCurrentAcousticSpace)->BaseProcess::GetCurrentBoundObject());
+                            g_uiRegionSoundState = 0;
                         }
                     }
                     else
                     {
-                        sound = reinterpret_cast<TESSound*>(reinterpret_cast<LowProcess*>(DAT_011dcfb4)->LowProcess::GetTarget());
-                        DAT_011dcfac = 3;
+                        sound = reinterpret_cast<TESSound*>(reinterpret_cast<LowProcess*>(g_pCurrentAcousticSpace)->LowProcess::GetTarget());
+                        g_uiRegionSoundState = 3;
                     }
                     if (sound)
                     {
-                        DAT_011dd0d8 = TESLandTexture::GetSoundSystem()->GetSoundHandleByFilePath(sound->TESSound_GetFilename(),
+                        g_kAcousticSpaceSoundHandle = TESLandTexture::GetSoundSystem()->GetSoundHandleByFilePath(sound->TESSound_GetFilename(),
                                                                                                   0x11011, sound);
-                        DAT_011dd0d8.FadeInPlay((unsigned int)(fade * 1000.0));
+                        g_kAcousticSpaceSoundHandle.FadeInPlay((unsigned int)(fade * 1000.0));
                     }
                 }
             }
         }
         else
         {
-            DAT_011dd0d8.FadeOutAndRelease(1000);
-            DAT_011dd0d8.Clear();
+            g_kAcousticSpaceSoundHandle.FadeOutAndRelease(1000);
+            g_kAcousticSpaceSoundHandle.Clear();
         }
         if (!sounds->IsEmpty() && !Interface::GetSelectedTargetIndex(Interface::MenuLoading))
         {
@@ -249,7 +249,7 @@ void FalloutAudio::UpdateRegionSounds()
                     continue;
                 }
                 fStartHour = pActiveSound->GetHighByteOfField4E() * 0.09375;
-                soundEndHour = pActiveSound->GetEndTime_0082d700() * 0.09375;
+                soundEndHour = pActiveSound->GetEndTime() * 0.09375;
                 looping = TESSound::GetPlaybackFlags(pActiveSound->CopyBig().iFlags) != 0;
                 if (pWeatherSky)
                 {
@@ -266,26 +266,26 @@ void FalloutAudio::UpdateRegionSounds()
                             isSoundAllowed = false;
                     }
                 }
-                soundFound = DAT_011dd014.GetAt(pActiveSound->Deallocate(), existingHandle);
+                soundFound = g_kRegionLoopSoundMap.GetAt(pActiveSound->Deallocate(), existingHandle);
                 if (looping && !soundFound && isSoundAllowed)
                 {
                     loopSoundHandle = new BSSoundHandle;
                     *loopSoundHandle = TESLandTexture::GetSoundSystem()->GetSoundHandleByFilePath(
                         pActiveSound->TESSound_GetFilename(), 0x11011, pActiveSound);
                     loopSoundHandle->SetAssumeSuccess(1);
-                    DAT_011dd014.SetAt(pActiveSound->Deallocate(), loopSoundHandle);
-                    loopSoundHandle->FadeInPlay((unsigned int)(DAT_011dd06c.Float()->f * 1000.0));
+                    g_kRegionLoopSoundMap.SetAt(pActiveSound->Deallocate(), loopSoundHandle);
+                    loopSoundHandle->FadeInPlay((unsigned int)(fRegionLoopFadeInTime.Float()->f * 1000.0));
                 }
                 else if (looping && soundFound)
                 {
                     if (existingHandle->IsPlaying() && !isSoundAllowed)
                     {
-                        existingHandle->FadeOutAndRelease((unsigned int)(DAT_011dcfe4.Float()->f * 1000.0));
-                        DAT_011dd014.RemoveAt(pActiveSound->Deallocate());
+                        existingHandle->FadeOutAndRelease((unsigned int)(fRegionLoopFadeOutTime.Float()->f * 1000.0));
+                        g_kRegionLoopSoundMap.RemoveAt(pActiveSound->Deallocate());
                         delete existingHandle;
                     }
                     else if (existingHandle->IsValid() && !existingHandle->IsPlaying() && isSoundAllowed)
-                        existingHandle->FadeInPlay((unsigned int)(DAT_011dd06c.Float()->f * 1000.0));
+                        existingHandle->FadeInPlay((unsigned int)(fRegionLoopFadeInTime.Float()->f * 1000.0));
                 }
                 else if (!looping && isSoundAllowed)
                 {
@@ -300,7 +300,7 @@ void FalloutAudio::UpdateRegionSounds()
                                 pActiveSound->TESSound_GetFilename(), 0x11102, pActiveSound);
                         location = *static_cast<const TESObjectREFR*>(g_thePlayer)->GetPos();
                         if (pCurrentListener)
-                            location = pCurrentListener->GetPosition_00aeaad0();
+                            location = pCurrentListener->GetListenerPosition();
                         RegionSoundOffset offset;
                         offset.x = DialogueRandom() % 650 + 100;
                         offset.y = DialogueRandom() % 650 + 100;
@@ -320,11 +320,11 @@ void FalloutAudio::UpdateRegionSounds()
             }
             unsigned int key = 0;
             bool bKeepSound = false;
-            void* soundIterator = DAT_011dd014.GetFirstPos();
+            void* soundIterator = g_kRegionLoopSoundMap.GetFirstPos();
             pRegionCursor = sounds;
             while (soundIterator)
             {
-                DAT_011dd014.GetNext(soundIterator, key, existingHandle);
+                g_kRegionLoopSoundMap.GetNext(soundIterator, key, existingHandle);
                 while (pRegionCursor && !pRegionCursor->IsEmpty())
                 {
                     soundEntry = pRegionCursor->GetItem();
@@ -338,28 +338,28 @@ void FalloutAudio::UpdateRegionSounds()
                 }
                 if (!bKeepSound)
                 {
-                    DAT_011dd014.RemoveAt(key);
-                    soundIterator = DAT_011dd014.GetFirstPos();
-                    existingHandle->FadeOutAndRelease((unsigned int)(DAT_011dcfe4.Float()->f * 1000.0));
+                    g_kRegionLoopSoundMap.RemoveAt(key);
+                    soundIterator = g_kRegionLoopSoundMap.GetFirstPos();
+                    existingHandle->FadeOutAndRelease((unsigned int)(fRegionLoopFadeOutTime.Float()->f * 1000.0));
                     delete existingHandle;
                     existingHandle = 0;
                 }
             }
         }
-        DAT_011dcfc0 = TESLandTexture::GetSoundSystem()->GetCurrentTimeMilliseconds();
+        g_iLastRegionSoundTimeMs = TESLandTexture::GetSoundSystem()->GetCurrentTimeMilliseconds();
     }
-    else if (sounds->IsEmpty() && !DAT_011dd014.IsEmpty())
+    else if (sounds->IsEmpty() && !g_kRegionLoopSoundMap.IsEmpty())
     {
         void* pos;
         {
             bool cleared = false;
-            pos = DAT_011dd014.GetFirstPos();
+            pos = g_kRegionLoopSoundMap.GetFirstPos();
             while (pos)
             {
                 unsigned int key;
-                DAT_011dd014.GetNext(pos, key, existingHandle);
-                DAT_011dd014.RemoveAt(key);
-                pos = DAT_011dd014.GetFirstPos();
+                g_kRegionLoopSoundMap.GetNext(pos, key, existingHandle);
+                g_kRegionLoopSoundMap.RemoveAt(key);
+                pos = g_kRegionLoopSoundMap.GetFirstPos();
                 existingHandle->FadeOutAndRelease(300);
                 delete existingHandle;
                 existingHandle = 0;
@@ -370,6 +370,7 @@ void FalloutAudio::UpdateRegionSounds()
 
 // Switches the sky mode, unloading textures and stopping sounds when leaving full/exterior mode, then updates HDR values.
 // @fnv 0x0063a3f0
+// src: XBOX_RETAIL_PDB 0x0063a3f0
 // pdb: Sky::SetMode | Sky.obj | retail, upstream name already matches, high
 // pdb params: aeNewMode
 void Sky::SetMode(Sky::SKY_MODE aeNewMode)
@@ -380,18 +381,18 @@ void Sky::SetMode(Sky::SKY_MODE aeNewMode)
         if (pClouds)
             pClouds->ForceTransTextureUpdate();
         if (static_cast<NiAVObject*>(spRoot))
-            static_cast<NiAVObject*>(spRoot)->FUN_00450f90(false);
+            static_cast<NiAVObject*>(spRoot)->NiAVObject_SetAppCulled(false);
         if (pSun)
-            static_cast<const SkyObject*>(pSun)->GetRoot()->FUN_00450f90(false);
+            static_cast<const SkyObject*>(pSun)->GetRoot()->NiAVObject_SetAppCulled(false);
     }
     else if ((eMode == Sky::SM_FULL || eMode == Sky::SM_FAKEEXTERIOR || eMode == Sky::SM_COUNT) &&
              (aeNewMode == Sky::SM_NONE || aeNewMode == Sky::SM_INTERIOR))
     {
         UnloadAllTextures();
         if (static_cast<NiAVObject*>(spRoot))
-            static_cast<NiAVObject*>(spRoot)->FUN_00450f90(true);
+            static_cast<NiAVObject*>(spRoot)->NiAVObject_SetAppCulled(true);
         if (pSun)
-            static_cast<const SkyObject*>(pSun)->GetRoot()->FUN_00450f90(true);
+            static_cast<const SkyObject*>(pSun)->GetRoot()->NiAVObject_SetAppCulled(true);
         while (!pSkySoundList->IsEmpty())
         {
             if (pSkySoundList->GetItem()->IsPlaying())
@@ -400,7 +401,7 @@ void Sky::SetMode(Sky::SKY_MODE aeNewMode)
             delete pSkySoundList->GetItem();
             pSkySoundList->RemoveHead();
         }
-        DAT_011ccb74 = false;
+        g_ucWeatherSoundOddsScale = false;
         eMode = aeNewMode;
         if (pPrecip)
             pPrecip->Update(0.0f);
@@ -426,7 +427,7 @@ bool FalloutAudio::ResolveSoundName(const char* apFormName, char* apFilename, un
     }
     else
     {
-        if (g_dataHandler && !g_dataHandler->FUN_004516b0() && g_dataHandler->GetFirstSceneObject())
+        if (g_dataHandler && !g_dataHandler->GetSaveLoad_004516b0() && g_dataHandler->GetFirstSceneObject())
             Warning("Audio: Could not find TESSound corresponding to form name \"%s\"", apFormName);
         return false;
     }
@@ -461,7 +462,7 @@ bool FalloutAudio::SoundDistanceTest(TESSound* apSound, NiPoint3 aLoc, float aMo
     if (!apSound || !m_pAudioListener)
         return false;
     {
-        NiPoint3 kListenerPosition = m_pAudioListener->GetPosition_00aeaad0();
+        NiPoint3 kListenerPosition = m_pAudioListener->GetListenerPosition();
         float fDistance = apSound->GetField45() * 100.0 * aMod;
         if (std::abs(aLoc.x - kListenerPosition.x) > fDistance ||
             std::abs(aLoc.y - kListenerPosition.y) > fDistance ||
@@ -477,36 +478,38 @@ bool FalloutAudio::SoundDistanceTest(TESSound* apSound, NiPoint3 aLoc, float aMo
 // pdb params: apSpace
 void FalloutAudio::ClearAcousticSpace(BGSAcousticSpace* apSpace)
 {
-    if (DAT_011dcfa7 || (apSpace && apSpace != DAT_011dcfb4) || !DAT_011dcfb4)
+    if (g_bAcousticSpaceLocked || (apSpace && apSpace != g_pCurrentAcousticSpace) || !g_pCurrentAcousticSpace)
         return;
-    DAT_011dd0d8.FadeOutAndRelease((unsigned int)(DAT_011dd050.Float()->f * 1000.0));
-    DAT_011dd0d8.Clear();
-    DAT_011dcfb4 = 0;
-    DAT_011dcfb1 = true;
+    g_kAcousticSpaceSoundHandle.FadeOutAndRelease((unsigned int)(fASFadeOutTime.Float()->f * 1000.0));
+    g_kAcousticSpaceSoundHandle.Clear();
+    g_pCurrentAcousticSpace = 0;
+    g_bRegionSoundsChanged = true;
     TESLandTexture::GetSoundSystem()->SetEnvironment(0);
 }
 
 // @fnv 0x0082ec60
+// src: XBOX_RETAIL_PDB 0x0082ec60
 // pdb: FalloutAudio::LoadGame | FalloutAudio.obj | retail, object-file run extension, high
 // pdb params: apLoadGameBuffer
 void FalloutAudio::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    DAT_011dcfa8 = dynamic_cast<TESSound*>(TESForm::GetFormByID(apLoadGameBuffer->ReadFormIdentifier()));
+    g_pNoActivationSound = dynamic_cast<TESSound*>(TESForm::GetFormByID(apLoadGameBuffer->ReadFormIdentifier()));
 }
 
 // @fnv 0x0082eae0
+// src: XBOX_RETAIL_PDB 0x0082eae0
 // pdb: FalloutAudio::SetAcousticSpace | FalloutAudio.obj | retail, call graph (shared callers), high
 // pdb params: apSpace
 void FalloutAudio::SetAcousticSpace(BGSAcousticSpace* apSpace)
 {
-    if (DAT_011dcfb4 == apSpace)
+    if (g_pCurrentAcousticSpace == apSpace)
         return;
-    DAT_011dd0d8.FadeOutAndRelease((unsigned int)(DAT_011dd050.Float()->f * 1000.0));
-    DAT_011dd0d8.Clear();
+    g_kAcousticSpaceSoundHandle.FadeOutAndRelease((unsigned int)(fASFadeOutTime.Float()->f * 1000.0));
+    g_kAcousticSpaceSoundHandle.Clear();
     if (apSpace)
         TESLandTexture::GetSoundSystem()->SetEnvironment(apSpace->GetField4C());
-    DAT_011dcfb4 = apSpace;
-    DAT_011dcfb1 = true;
+    g_pCurrentAcousticSpace = apSpace;
+    g_bRegionSoundsChanged = true;
 }
 // @fnv 0x0082ea80
 void PlayerCharacter::ResetRegionSoundTimer()
@@ -524,7 +527,7 @@ BSSimpleList<RegionSound*>* PlayerCharacter::GetRegionSounds()
     return &regionSounds;
 }
 
-extern TESSound* DAT_011dcfa8;
+extern TESSound* g_pNoActivationSound;
 extern TESDataHandler* g_dataHandler;
 
 // Returns the cached TESSound named "UIActivateNothing", looking it up via g_dataHandler if not yet set.
@@ -533,18 +536,18 @@ extern TESDataHandler* g_dataHandler;
 // pdb: FalloutAudio::GetNoActivationSound | FalloutAudio.obj | retail, object-file run extension, high
 TESSound* __cdecl FalloutAudio_GetNoActivationSound()
 {
-    if (DAT_011dcfa8 == 0)
-        DAT_011dcfa8 = g_dataHandler->GetSound("UIActivateNothing");
-    return DAT_011dcfa8;
+    if (g_pNoActivationSound == 0)
+        g_pNoActivationSound = g_dataHandler->GetSound("UIActivateNothing");
+    return g_pNoActivationSound;
 }
 
 // @fnv 0x0082ec40
-// src: COMMUNITY 0x0082ec40
+// src: XBOX_DEBUG_PDB 0x0082ec40
 // pdb: FalloutAudio::SaveGame | FalloutAudio.obj | debug, object-file gap fill, medium
 // pdb params: apSaveGameBuffer
 void TESAudio_SaveGame(BGSSaveFormBuffer* buffer)
 {
-    buffer->SerializeFormData(DAT_011dcfa8, 0);
+    buffer->SerializeFormData(g_pNoActivationSound, 0);
 }
 
 // @fnv 0x0082ed80
@@ -556,7 +559,7 @@ void __cdecl FalloutAudio_MysteriousStrangerAppears()
     BSSoundHandle hndle =
         TESLandTexture::GetSoundSystem()->GetSoundHandleByEditorID("MUSMysteriousStrangerA01", 0x210101);
     hndle.Play(false);
-    TESLandTexture::GetSoundSystem()->FUN_00ad7fa0("MUSMysteriousStrangerA02", 0x20200101);
+    TESLandTexture::GetSoundSystem()->BSAudio_Precache("MUSMysteriousStrangerA02", 0x20200101);
 }
 
 // @fnv 0x0082ee10

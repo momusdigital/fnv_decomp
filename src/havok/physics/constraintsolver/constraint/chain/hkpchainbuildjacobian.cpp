@@ -8,7 +8,7 @@
 
 // Preserve the original SIMD type and its aliasing behavior for this unit.
 #define _INCLUDED_MM2
-// Exe 0x00dd0ad0 _FUN_00dd0ad0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00dd0ad0 hkBallSocketChainBuildJacobian: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -189,7 +189,7 @@ __forceinline void hkMatrix3::setZero()
 }
 
 void __cdecl hkMatrix3_MultiplyMatrixColumns(hkMatrix3* thisMatrix, const hkMatrix3& aTb, const hkMatrix3& bTc);
-void __cdecl Object_ForwardCall_00cd55a0(hkMatrix3& thisMatrix);
+void __cdecl ForwardInvertWithThreshold(hkMatrix3& thisMatrix);
 
 __forceinline void hkMatrix3::_setMul(const hkMatrix3& aTb, const hkMatrix3& bTc)
 {
@@ -461,7 +461,7 @@ __forceinline void buildConstraintMatrixLuDecompositionForBallAndSocketChain(
             hkReal& e = triple[row].m_diagInv(k, k);
             e = hkMath_max2<hkReal>(e, 1.192092896e-07F);
         }
-        Object_ForwardCall_00cd55a0(triple[row].m_diagInv);
+        ForwardInvertWithThreshold(triple[row].m_diagInv);
         triple[row].m_upper._setMul(triple[row].m_diagInv, nonDiag);
         prevNonDiag = nonDiag;
         prevUpper = triple[row].m_upper;
@@ -470,7 +470,7 @@ __forceinline void buildConstraintMatrixLuDecompositionForBallAndSocketChain(
 
 // Initializes a BallSocketChainSchema, builds LU-decomposed constraint matrices, and advances the schema pointer past the schema block.
 // @fnv 0x00dd0ad0
-// src: XBOX_PDB 0x00dd0ad0
+// src: XBOX_RETAIL_PDB 0x00dd0ad0
 // pdb: hkBallSocketChainBuildJacobian | hkpChainBuildJacobian.obj | retail, upstream name already matches, high
 // pdb params: numConstraints, tau, damping, cfm, accumulators, accumBase, jacobiansEnd, in, out
 // pdb locals: j, triplesSize, triples, assertBuf, ostr

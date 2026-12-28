@@ -97,7 +97,7 @@ struct GridCell {
 };
 
 // @fnv 0x00dd1da0
-// src: HAVOK_LIB 0x00dd1da0
+// src: XBOX_RETAIL_PDB 0x00dd1da0
 // pdb: hkpMoppObbVirtualMachine::queryAabb | hkpMoppObbVirtualMachine.obj | retail, upstream name already matches, high
 // pdb params: code, aabb, primitives_out
 // pdb locals: query
@@ -152,11 +152,11 @@ struct CodeData {
 struct AllocatorContext { int field00, field04, field08, field0c; void* allocator; };
 extern AllocatorContext* __cdecl hkMemoryRouter_getInstance();
 extern void __cdecl ResizeAudioStream(void*, void*, int);
-extern unsigned char DAT_01269cbc;
+extern unsigned char g_bMoppObbKeyCodeValid;
 extern void __cdecl ValidateHavokKeyCode(unsigned char*);
-struct ErrorText { char* data; int length; int capacity; void FUN_00cb1600(char*,int); void ProcessAndReturnValue_00cc01c0(const char*); void FUN_00cc00e0(); };
+struct ErrorText { char* data; int length; int capacity; void hkErrStream_View(char*,int); void Append(const char*); void hkOstream_View(); };
 struct ErrorReporter { virtual void ReportDiagnostic(); virtual void unused1(); virtual void unused2(); virtual int report(int,unsigned,const char*,const char*,int); };
-extern ErrorReporter* DAT_01268360;
+extern ErrorReporter* s_instance_01268360;
 struct VirtualMachine {
  union {int m00;HitArray* hits;};
  int unk04;int unk08;int unk0c;
@@ -188,9 +188,9 @@ struct VirtualMachine {
 void VirtualMachine::hkpMoppObbVirtualMachine_queryAabbOnTree(const QueryState* query,unsigned char* __restrict PC,int chunkOffset) {
     int by;(void)by;
     QueryState localQueryState;
-    if (!DAT_01269cbc) {
-        ValidateHavokKeyCode(&DAT_01269cbc);
-        if (!DAT_01269cbc) return;
+    if (!g_bMoppObbKeyCodeValid) {
+        ValidateHavokKeyCode(&g_bMoppObbKeyCodeValid);
+        if (!g_bMoppObbKeyCodeValid) return;
     }
     for (;;) {
         unsigned op=*PC;
@@ -295,10 +295,10 @@ void VirtualMachine::hkpMoppObbVirtualMachine_queryAabbOnTree(const QueryState* 
             term=op-0x30;goto emit;
         default:
         badCommand:
-            {unsigned int errorBuffer[128];ErrorText errorText;errorText.FUN_00cb1600(reinterpret_cast<char*>(errorBuffer),512);
-            errorText.ProcessAndReturnValue_00cc01c0("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
-            if(DAT_01268360->report(3,0x1298fedd,reinterpret_cast<char*>(errorBuffer),".\\Collide\\Mopp\\Machine\\hkpMoppObbVirtualMachine.cpp",459)) __debugbreak();
-            errorText.FUN_00cc00e0();}break;
+            {unsigned int errorBuffer[128];ErrorText errorText;errorText.hkErrStream_View(reinterpret_cast<char*>(errorBuffer),512);
+            errorText.Append("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
+            if(s_instance_01268360->report(3,0x1298fedd,reinterpret_cast<char*>(errorBuffer),".\\Collide\\Mopp\\Machine\\hkpMoppObbVirtualMachine.cpp",459)) __debugbreak();
+            errorText.hkOstream_View();}break;
         emit:
             {unsigned key=query->primitiveOffset+term; unsigned value=((((unsigned)(chunkOffset>>9))<<8)&primitiveMask)|key;
             AddHit(value);return;}

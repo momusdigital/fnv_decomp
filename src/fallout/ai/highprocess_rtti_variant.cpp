@@ -13,19 +13,19 @@ namespace PackagePathing {
 struct List;
 struct Cell
 {
-    bool FUN_00425fd0();
+    bool GetSeenData();
 };
 struct Package
 {
     virtual void PackageTypeAnchor();
-    int FUN_0041ca90();
+    int GetPackType_Class();
     void SpectatorPackage_CopyThreatInfoList(List*);
     bool SpectatorPackage_IsComplete();
     NiPoint3 SpectatorPackage_GetEventCenter();
     void SpectatorPackage_Update(Actor*);
     void SpectatorPackage_LookAtCombatants(Actor*, int);
     void SpectatorPackage_MakeCombatComment(Actor*, int);
-    unsigned int FUN_004fb070();
+    unsigned int bhkWorld_UnMarkForRead();
     void SetWaterForm(unsigned int);
     float BGSProjectile_GetMuzzleFlashDuration();
     int SpectatorPackage_CreateAvoidNodeArray();
@@ -36,7 +36,7 @@ struct List
     unsigned int unk0, unk4, unk8, unkc;
     List();
     ~List();
-    int FUN_0044ddc0();
+    int GetFlags_0044ddc0_2();
     void** BSSimpleArray_NiAVObject_1024_GetAt(int);
 };
 struct Process
@@ -152,28 +152,28 @@ struct Request
     void SetCantOpenDoors(bool);
     void SetPathingLocation(const Location&);
     void PathingRequestHide_SetMinHideDistance(float);
-    void FUN_006d3b00(float);
-    void FUN_006d61e0(int);
+    void SetCenterRadius_006d3b00(float);
+    void PathingRequest_SetAvoidNodeArray(int);
 };
 
 struct System
 {
     bool Actor_CheckAttackDisarm(Actor*, int);
 };
-extern System* DAT_011f1958;
-extern Setting DAT_011cd814, DAT_011cddb8, DAT_011cd990, DAT_011cdfe4;
+extern System* BGSSaveLoadGlobalDataWorldspacePtr_011f1958_2;
+extern Setting fAIInteriorSpectatorDistance, fAIInteriorSpectatorDetection, fAIExteriorSpectatorDistance, fAIExteriorSpectatorDetection;
 struct Timer
 {
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
 };
-extern Timer DAT_011f6394;
-extern float DAT_01012054, DAT_0101e6ec;
-extern double DAT_0102e430, DAT_010240c0;
+extern Timer g_timeGlobal_011f6394_2;
+extern float kFloat_m1_01012054, kFloat_64_0101e6ec;
+extern double kDouble_128, lengthThreshold;
 
 }
 
 // @fnv 0x008db810
-// src: XBOX_PDB 0x008db810
+// src: XBOX_RETAIL_PDB 0x008db810
 // pdb: HighProcess::ProcessObserveCombat | HighProcess.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: imove, pcell, pspecPack, fendDist, fdistance, eventCenter, newPoint, bWithinSpectatorDist, pbasepack, fdistFromEventCenter, threats, isize, pflee, i, itime, pavoidNodeArray, location, goalPoint, hideRequest, fdistancedest
@@ -186,21 +186,21 @@ void Actor::HighProcess_ProcessObserveCombat(Actor* apActor)
     PackagePathing::Package* current =
         reinterpret_cast<CurrentPackageCall>((*reinterpret_cast<void***>(this))[0x27c / 4])(this);
     PackagePathing::Package* package = 0;
-    if (current && current->FUN_0041ca90() == 24)
+    if (current && current->GetPackType_Class() == 24)
         package = current;
     if (!package)
         return;
-    if (DAT_011f1958->Actor_CheckAttackDisarm(apActor, 0) || apActor->GetActorValue(static_cast<ActorValue::Index>(1)) <= 0)
+    if (BGSSaveLoadGlobalDataWorldspacePtr_011f1958_2->Actor_CheckAttackDisarm(apActor, 0) || apActor->GetActorValue(static_cast<ActorValue::Index>(1)) <= 0)
     {
         List targetsSlot0;
         package->SpectatorPackage_CopyThreatInfoList(&targetsSlot0);
-        int count = targetsSlot0.FUN_0044ddc0();
+        int count = targetsSlot0.GetFlags_0044ddc0_2();
         if (count > 0)
         {
             apActor->Actor_EndInterruptPackage(0);
             reinterpret_cast<StartCall>((*reinterpret_cast<void***>(apActor))[0x410 / 4])(
-                apActor, *targetsSlot0.BSSimpleArray_NiAVObject_1024_GetAt(0), 1, 1, 1, 0, 0, DAT_01012054, DAT_01012054);
-            ::FleePackage* following = dynamic_cast< ::FleePackage*>(reinterpret_cast<TESPackage*>(apActor->FUN_009344a0()));
+                apActor, *targetsSlot0.BSSimpleArray_NiAVObject_1024_GetAt(0), 1, 1, 1, 0, 0, kFloat_m1_01012054, kFloat_m1_01012054);
+            ::FleePackage* following = dynamic_cast< ::FleePackage*>(reinterpret_cast<TESPackage*>(apActor->MobileObject_GetCurrentPackage()));
             if (following)
             {
                 for (int index = 0; index < count; index++)
@@ -220,41 +220,41 @@ void Actor::HighProcess_ProcessObserveCombat(Actor* apActor)
     int flagsSlot15 = 513;
     NiPoint3 pointSlot13 = package->SpectatorPackage_GetEventCenter();
     float distanceSlot14 = apActor->GetLightLevelAtPoint(pointSlot13);
-    Cell* cell = reinterpret_cast<Cell*>(apActor->FUN_008d6f30());
+    Cell* cell = reinterpret_cast<Cell*>(apActor->GetParentCell_008d6f30_2());
     bool nearSlot19 = false;
-    if (cell && cell->FUN_00425fd0())
+    if (cell && cell->GetSeenData())
     {
-        nearDistanceSlot10 = *DAT_011cd814.Setting_Float_00403e20();
-        farDistanceSlot35 = *DAT_011cddb8.Setting_Float_00403e20();
+        nearDistanceSlot10 = *fAIInteriorSpectatorDistance.Float_00403e20();
+        farDistanceSlot35 = *fAIInteriorSpectatorDetection.Float_00403e20();
         if (distanceSlot14 < nearDistanceSlot10)
             nearSlot19 = true;
     }
     else
     {
-        nearDistanceSlot10 = *DAT_011cd990.Setting_Float_00403e20();
-        farDistanceSlot35 = *DAT_011cdfe4.Setting_Float_00403e20();
+        nearDistanceSlot10 = *fAIExteriorSpectatorDistance.Float_00403e20();
+        farDistanceSlot35 = *fAIExteriorSpectatorDetection.Float_00403e20();
         if (distanceSlot14 < farDistanceSlot35)
             nearSlot19 = true;
     }
     package->SpectatorPackage_Update(apActor);
-    if (apActor->FUN_008b3bb0())
+    if (apActor->Actor_IsPathingComplete())
     {
         package->SpectatorPackage_LookAtCombatants(apActor, 1);
         package->SpectatorPackage_MakeCombatComment(apActor, 1);
-        unsigned int time = DAT_011f6394.FUN_00825c00();
-        if (time > package->FUN_004fb070() + 1500)
+        unsigned int time = g_timeGlobal_011f6394_2.GetSection_00825c00();
+        if (time > package->bhkWorld_UnMarkForRead() + 1500)
         {
             package->SetWaterForm(time);
             NiPoint3 oldSlot17Slot17 = *reinterpret_cast<const NiPoint3*>(static_cast<const Actor*>(apActor)->GetPos());
             PackagePathing::Request requestSlot13;
             requestSlot13.PathingRequest_SetOrigin(apActor);
             if (apActor->IsCreature())
-                requestSlot13.SetCantOpenDoors(reinterpret_cast<PackagePathing::Base*>(apActor->FUN_004181e0())->race.Flag());
+                requestSlot13.SetCantOpenDoors(reinterpret_cast<PackagePathing::Base*>(apActor->Actor_GetActorBase())->race.Flag());
             requestSlot13.SetPathingLocation(Location(package->SpectatorPackage_GetEventCenter(), apActor));
-            requestSlot13.PathingRequestHide_SetMinHideDistance(package->BGSProjectile_GetMuzzleFlashDuration() + DAT_0102e430);
-            requestSlot13.FUN_006d3b00(DAT_0101e6ec);
+            requestSlot13.PathingRequestHide_SetMinHideDistance(package->BGSProjectile_GetMuzzleFlashDuration() + kDouble_128);
+            requestSlot13.SetCenterRadius_006d3b00(kFloat_64_0101e6ec);
             int mode = package->SpectatorPackage_CreateAvoidNodeArray();
-            requestSlot13.FUN_006d61e0(mode);
+            requestSlot13.PathingRequest_SetAvoidNodeArray(mode);
             if (!apActor->Actor_SetPathfindingFlee(reinterpret_cast<PathingRequest*>(&requestSlot13)))
                 return;
             if (apActor->GetBlocked())
@@ -264,7 +264,7 @@ void Actor::HighProcess_ProcessObserveCombat(Actor* apActor)
             if (reinterpret_cast<PackagePathing::Process*>(apActor->pActorMover)->GetPathCoordinate(&targetSlot6Slot10))
             {
                 float targetDistanceSlot1 = apActor->GetLightLevelAtPoint(targetSlot6Slot10);
-                if (targetDistanceSlot1 <= DAT_010240c0)
+                if (targetDistanceSlot1 <= lengthThreshold)
                     flagsSlot15 = 257;
                 // 0x008dbcfc: slot 0xD4 on the process (this), BaseProcess::SetActorDetectionState; this unit names the process class Actor
                 reinterpret_cast< ::BaseProcess*>(this)->SetActorDetectionState(apActor, flagsSlot15, 1);

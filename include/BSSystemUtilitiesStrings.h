@@ -13,5 +13,5 @@ public:
     void SetStringAt(unsigned int index, const char* str);
     void CallVTableMethod();
     void* DestroyIfFlagged(unsigned int flags);
-    void SetVirtualTable_00af35c0();
+    void BSSystemUtilitiesStrings_Destruct();
 };

@@ -97,7 +97,7 @@ struct hkBoolRet
 
 struct ClassInfo
 {
-    const char* FUN_00d46d40() const;
+    const char* getName_00d46d40() const;
     hkBoolRet GetLastNodeFlag() const;
 };
 
@@ -170,7 +170,7 @@ struct StructureLayoutRules
     unsigned char m_bReusePaddingOptimization;
     unsigned char m_bEmptyBaseClassOptimization;
 };
-extern const StructureLayoutRules g_hostLayoutRules_e4afe0;
+extern const StructureLayoutRules CreateObjectE02;
 
 struct StructLayout
 {
@@ -258,7 +258,7 @@ struct CopyRecord
 
 // @fnv 0x00e4afe0
 // src: GUESS 0x00e4afe0 (confidence: low)
-void* Object_ProcessEntries_00e4afe0(const void* dataIn, const ClassInfo& klassIn, PtrMap* previousCopies,
+void* CreateObjectE02_00e4afe0(const void* dataIn, const ClassInfo& klassIn, PtrMap* previousCopies,
                    VtableClassReg* vtableClassRegistry, LoadedObjectReg* loadedObjectRegistry, int flags)
 {
     hkArray<char> buffer;
@@ -273,7 +273,7 @@ void* Object_ProcessEntries_00e4afe0(const void* dataIn, const ClassInfo& klassI
     }
     PtrMap doneObjects;
     hkArray<CopyRecord> records;
-    ObjCopier copier(g_hostLayoutRules_e4afe0, g_hostLayoutRules_e4afe0, flags);
+    ObjCopier copier(CreateObjectE02, CreateObjectE02, flags);
 
     for (int todoIndex = 0; todoIndex < todo.getSize(); ++todoIndex)
     {
@@ -285,7 +285,7 @@ void* Object_ProcessEntries_00e4afe0(const void* dataIn, const ClassInfo& klassI
             pClassInfo = vtableClassRegistry->GetClassFromVirtualInstance(obj);
 
         int offset = buffer.getSize();
-        const char* name = pClassInfo->FUN_00d46d40();
+        const char* name = pClassInfo->getName_00d46d40();
         pushBackConstruct(records, CopyRecord(offset, obj, name));
 
         copier.hkObjectCopier_copyObject(obj, *pClassInfo, dataOut.GetStreamWriter(), *pClassInfo, reloc);

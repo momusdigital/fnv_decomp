@@ -2,7 +2,7 @@
 #include "../include/StartMenu.h"
 #include "startmenu_decls.h"
 
-extern StartMenu::OptionManager* DAT_011daac4;
+extern StartMenu::OptionManager* g_pStartMenuOptionManager;
 
 // @fnv 0x007cb4d0
 int StartMenu::GetClass()
@@ -17,6 +17,7 @@ TileMenu* StartMenu::GetMenuTitle()
 }
 
 // @fnv 0x007ce8f0
+// src: XBOX_DEBUG_PDB 0x007ce8f0
 // pdb: StartMenu::WaitingForControlRemapButtonPress | StartMenu.obj | debug, call graph, high
 bool StartMenu::IsStartMenuActive()
 {
@@ -25,10 +26,11 @@ bool StartMenu::IsStartMenuActive()
 }
 
 // @fnv 0x007cb710
+// src: XBOX_DEBUG_PDB 0x007cb710
 // pdb: StartMenu::IdleTimer::Instance | StartMenu.obj | debug, call graph, high
 StartMenu::OptionManager* StartMenu::OptionManager::Instance()
 {
-    if (!DAT_011daac4)
-        DAT_011daac4 = new OptionManager;
-    return DAT_011daac4;
+    if (!g_pStartMenuOptionManager)
+        g_pStartMenuOptionManager = new OptionManager;
+    return g_pStartMenuOptionManager;
 }

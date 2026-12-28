@@ -11,6 +11,7 @@
 #include "../../../../include/NiStream.h"
 
 // @fnv 0x00c31340
+// src: XBOX_RETAIL_PDB 0x00c31340
 // pdb: NiPSysModifierCtlr::ProcessClone | NiPSysModifierCtlr.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkClone, pkDest, bSuccess
@@ -30,6 +31,7 @@ void NiPSysModifierCtlr::ProcessClone(CloningProcess& kCloning)
 // These routines are absent from the shared class declarations. The unused EDX
 // parameter preserves their thiscall stack arguments without another class copy.
 // @fnv 0x00c31500
+// src: XBOX_RETAIL_PDB 0x00c31500
 // pdb: NiPSysModifierCtlr::SetTarget | NiPSysModifierCtlr.obj | retail, vtable slot, high
 // pdb params: pkTarget
 void __fastcall SetModifierTarget(NiPSysModifierCtlr* controller, void*, NiObjectNET* pkTarget)
@@ -41,6 +43,7 @@ void __fastcall SetModifierTarget(NiPSysModifierCtlr* controller, void*, NiObjec
 }
 
 // @fnv 0x00a57130
+// src: XBOX_RETAIL_PDB 0x00a57130
 void __fastcall SaveModifierController(NiPSysModifierCtlr* controller, void*, NiStream& kStream)
 {
     controller->NiSingleInterpController::SaveBinary(kStream);
@@ -48,6 +51,7 @@ void __fastcall SaveModifierController(NiPSysModifierCtlr* controller, void*, Ni
 }
 
 // @fnv 0x00c313a0
+// src: XBOX_DEBUG_PDB 0x00c313a0
 // pdb: NiPSysModifierCtlr::IsEqual | NiPSysModifierCtlr.obj | debug, call graph (shared callers), medium
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -71,23 +75,23 @@ unsigned char __fastcall IsModifierControllerEquivalent(NiPSysModifierCtlr* cont
     return controller->m_kModifierName.m_kHandle == other->m_kModifierName.m_kHandle;
 }
 
-extern int DAT_010c08ac;
-extern int DAT_0109b220;
-extern int(__stdcall* DAT_00fdf1c4)(void* apMemory);
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+extern int NiPSysModifierCtlr_vtable;
+extern int ms_pcEmptyString_0109b220_2;
+extern int(__stdcall* LocalDecrement_00fdf1c4)(void* apMemory);
+void __cdecl _delete_00aa1460(void* apMemory, unsigned int auiSize);
 
 void __fastcall DestroyTimeController(NiTimeController* controller);
 
-// Frees the name buffer and modifier reference, calls FUN_00a6d290, and optionally deallocates the object when acFlags bit 0 is set.
+// Frees the name buffer and modifier reference, calls NiTimeController_Class, and optionally deallocates the object when acFlags bit 0 is set.
 // @fnv 0x00c314a0
 // pdb: NiPSysModifierCtlr::`scalar deleting destructor' | NiPSysModifierCtlr.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiPSysModifierCtlr::~NiPSysModifierCtlr
 NiPSysModifierCtlr* __fastcall DestroyModifierController(NiPSysModifierCtlr* controller, void*, unsigned char acFlags)
 {
-    int(__stdcall * pfnFree)(void*) = DAT_00fdf1c4;
-    *(volatile int*)controller = (int)&DAT_010c08ac;
+    int(__stdcall * pfnFree)(void*) = LocalDecrement_00fdf1c4;
+    *(volatile int*)controller = (int)&NiPSysModifierCtlr_vtable;
     char* pName = *(char* volatile*)&controller->m_kModifierName.m_kHandle;
-    if (pName != (char*)DAT_0109b220)
+    if (pName != (char*)ms_pcEmptyString_0109b220_2)
     {
         pfnFree(pName - 8);
     }
@@ -102,24 +106,25 @@ NiPSysModifierCtlr* __fastcall DestroyModifierController(NiPSysModifierCtlr* con
     DestroyTimeController(controller);
     if (acFlags & 1)
     {
-        FUN_00aa1460(controller, 0x40);
+        _delete_00aa1460(controller, 0x40);
     }
     return controller;
 }
 
-namespace fnv_00c31530 {
-extern NiRTTI DAT_012024e0;
-extern void* DAT_0109b220;
+namespace fnv_InterpTargetIsCorrectType {
+extern NiRTTI g_SceneNodeTypeRTTI;
+extern void* ms_pcEmptyString_0109b220_2;
 
 struct NiParticleSystemRuntime
 {
     virtual void DeleteThis();
     virtual void LoadBinary();
     virtual const NiRTTI* GetRTTI();
-    void* FUN_00c1b0f0(const void* pkName);
+    void* GetModifier_00c1b0f0(const void* pkName);
 };
 
 // @fnv 0x00c31530
+// src: XBOX_RETAIL_PDB 0x00c31530
 // pdb: NiPSysModifierCtlr::InterpTargetIsCorrectType | NiPSysModifierCtlr.obj | retail, call graph (shared callers), high
 // pdb params: pkTarget
 bool __fastcall IsTargetParticleSystem(NiPSysModifierCtlr* controller, void*, NiParticleSystemRuntime* pkTarget)
@@ -129,11 +134,11 @@ bool __fastcall IsTargetParticleSystem(NiPSysModifierCtlr* controller, void*, Ni
         const NiRTTI* pkRTTI = pkTarget->GetRTTI();
         while (pkRTTI != 0)
         {
-            if (pkRTTI == &DAT_012024e0)
+            if (pkRTTI == &g_SceneNodeTypeRTTI)
             {
-                if (controller->m_kModifierName.m_kHandle != DAT_0109b220 && controller->m_pkTarget != 0)
+                if (controller->m_kModifierName.m_kHandle != ms_pcEmptyString_0109b220_2 && controller->m_pkTarget != 0)
                 {
-                    if (pkTarget->FUN_00c1b0f0(&controller->m_kModifierName))
+                    if (pkTarget->GetModifier_00c1b0f0(&controller->m_kModifierName))
                     {
                         return true;
                     }
@@ -145,9 +150,10 @@ bool __fastcall IsTargetParticleSystem(NiPSysModifierCtlr* controller, void*, Ni
     }
     return false;
 }
-}  // namespace fnv_00c31530
+}  // namespace fnv_InterpTargetIsCorrectType
 
 // @fnv 0x00c31590
+// src: XBOX_RETAIL_PDB 0x00c31590
 // pdb: NiPSysModifierCtlr::PostLinkObject | NiPSysModifierCtlr.obj | retail, vtable slot, high
 // pdb params: kStream
 void NiPSysModifierCtlr::LinkObject(NiStream& kStream)
@@ -157,7 +163,7 @@ void NiPSysModifierCtlr::LinkObject(NiStream& kStream)
         reinterpret_cast<NiParticleSystem*>(this)->FindModifier();
 }
 
-struct FUN_00c315b0_arr
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -165,50 +171,52 @@ struct FUN_00c315b0_arr
     unsigned short m_iArrayLength;
     unsigned short unk0C;
     unsigned short m_iGrowBy;
-    void FUN_0096ad30(unsigned int newSize);
-    void FUN_0096ae90(unsigned int index, void*& item);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int newSize);
+    void SetAt_0096ae90(unsigned int index, void*& item);
 };
 
-extern void __stdcall FUN_00a390a0(FUN_00c315b0_arr* arr);
+extern void __stdcall NiSingleInterpController_GetViewerStrings(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr* arr);
 extern void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
 extern void* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, void* pcValue);
-extern void* DAT_012027c8;
+extern void* NiPSysModifierCtlr_ms_RTTI;
 
 // @fnv 0x00c315b0
+// src: XBOX_RETAIL_PDB 0x00c315b0
 // pdb: NiPSysModifierCtlr::GetViewerStrings | NiPSysModifierCtlr.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void __fastcall AppendModifierInfo(NiPSysModifierCtlr* controller, void*, void* arg)
 {
-    FUN_00c315b0_arr* arr = (FUN_00c315b0_arr*)arg;
-    FUN_00a390a0(arr);
-    void* v1 = NiViewerStrings_NiGetViewerString_Title(DAT_012027c8);
+    NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr* arr = (NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr*)arg;
+    NiSingleInterpController_GetViewerStrings(arr);
+    void* v1 = NiViewerStrings_NiGetViewerString_Title(NiPSysModifierCtlr_ms_RTTI);
     unsigned int count = arr->m_iArrayLength;
     if (count >= arr->m_iCap)
     {
         arg = v1;
-        arr->FUN_0096ad30(count + arr->m_iGrowBy);
+        arr->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(count + arr->m_iGrowBy);
     }
     else
     {
         arg = v1;
     }
-    arr->FUN_0096ae90(count, arg);
+    arr->SetAt_0096ae90(count, arg);
     void* pModifierName = controller->m_kModifierName.m_kHandle;
     void* pNameString = NiGetViewerString_00a7d5e0("Modifier Name", pModifierName);
     count = arr->m_iArrayLength;
     if (count >= arr->m_iCap)
     {
         arg = pNameString;
-        arr->FUN_0096ad30(count + arr->m_iGrowBy);
+        arr->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(count + arr->m_iGrowBy);
     }
     else
     {
         arg = pNameString;
     }
-    arr->FUN_0096ae90(count, arg);
+    arr->SetAt_0096ae90(count, arg);
 }
 
 // @fnv 0x00a57780
+// src: XBOX_RETAIL_PDB 0x00a57780
 bool __fastcall RegisterModifierController(NiPSysModifierCtlr* controller, void*, NiStream& stream)
 {
     return controller->NiSingleInterpController::RegisterStreamables(stream);

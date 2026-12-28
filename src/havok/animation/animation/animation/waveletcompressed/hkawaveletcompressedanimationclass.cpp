@@ -41,6 +41,7 @@ struct DFB610Animation
 
 // Reports an assertion that samplePartialPose is not implemented for this animation type, then releases the error stream.
 // @fnv 0x00dfb610
+// src: XBOX_RETAIL_PDB 0x00dfb610
 // pdb: hkaAnimation::samplePartialTracks | hkaWaveletCompressedAnimationClass.obj | retail, string-set bridge, high
 // pdb params: time, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut, cache
 // pdb locals: assertBuf, ostr
@@ -65,7 +66,7 @@ struct HkError
     virtual int Message(int aiKind, unsigned int auiId, const char* apText, const char* apFile, int aiLine);
 };
 
-extern HkError* g_01268360;
+extern HkError* s_instance;
 
 struct HkStringBuf
 {
@@ -77,8 +78,9 @@ struct HkStringBuf
     void Release();
 };
 
-// Builds a fixed message about getDataChunks being unimplemented, reports it via g_01268360->Message and breaks if it returns nonzero.
+// Builds a fixed message about getDataChunks being unimplemented, reports it via s_instance->Message and breaks if it returns nonzero.
 // @fnv 0x00dfb670
+// src: XBOX_RETAIL_PDB 0x00dfb670
 // pdb: hkaAnimation::getDataChunks | hkaWaveletCompressedAnimationClass.obj | retail, string-set bridge, high
 // pdb params: frame, delta, dataChunks, numDataChunks
 // pdb locals: assertBuf, ostr
@@ -87,34 +89,34 @@ void __stdcall ReportGetDataChunksNotImplemented(int frame, int delta, int dataC
     unsigned int auBuffer[128];
     HkStringBuf buf((char*)auBuffer, sizeof(auBuffer));
     buf.Append("getDataChunks not implemented for this type of animation");
-    if (g_01268360->Message(
+    if (s_instance->Message(
             3, 0x54e32124, (char*)auBuffer,
             "d:\\Projects\\fallout\\code\\Havok\\Source\\Animation/Animation/Animation/hkaAnimation.inl", 0x25))
         __debugbreak();
     buf.Release();
 }
 
-struct S_00dfb720_Allocator
+struct hkaAnimation_Allocator
 {
-    virtual ~S_00dfb720_Allocator();
+    virtual ~hkaAnimation_Allocator();
     virtual void* AllocateMemoryBlock(int numBytes);
     virtual void ReleaseBlock(void* p, int numBytes);
     virtual void* AllocateBufferWithSize(int& reqNumBytesInOut);
     virtual void ReturnMemory(void* p, int numBytes);
 };
-struct S_00dfb720_Router
+struct hkaAnimation_Router
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    S_00dfb720_Allocator* m_pStreamAllocator;
-    S_00dfb720_Allocator& heap()
+    hkaAnimation_Allocator* m_pStreamAllocator;
+    hkaAnimation_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
-S_00dfb720_Router* hkMemoryRouter_getInstance();
+hkaAnimation_Router* hkMemoryRouter_getInstance();
 template <class T> __forceinline void destruct(T* t, int n)
 {
     for (int i = 0; i < n; ++i)
@@ -122,7 +124,7 @@ template <class T> __forceinline void destruct(T* t, int n)
 }
 template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
 {
-        { S_00dfb720_Allocator& alloc = hkMemoryRouter_getInstance()->heap();
+        { hkaAnimation_Allocator& alloc = hkMemoryRouter_getInstance()->heap();
         destruct(m_data, m_iElementCount);
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
@@ -132,31 +134,31 @@ template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
      }
     
 }
-struct S_00dfb720_Elem
+struct hkaAnimation_Elem
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    ~S_00dfb720_Elem() throw();
+    ~hkaAnimation_Elem() throw();
 };
-struct S_00dfb720_Ref
+struct hkReferencedObject_Ref
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
-template <class T> struct S_00dfb720_RefPtr
+template <class T> struct hkaAnimation_RefPtr
 {
     T* m_pRetainedObject;
-    __forceinline ~S_00dfb720_RefPtr() throw()
+    __forceinline ~hkaAnimation_RefPtr() throw()
     {
         if (m_pRetainedObject)
-            m_pRetainedObject->FUN_00c905b0();
+            m_pRetainedObject->hkReferencedObject_removeReference();
         m_pRetainedObject = 0;
     }
 };
-struct S_00dfb720_Base
+struct hkBaseObject_Base
 {
-    virtual ~S_00dfb720_Base() throw()
+    virtual ~hkBaseObject_Base() throw()
     {}
     int unk04;
     int unk08;
@@ -164,19 +166,20 @@ struct S_00dfb720_Base
     int unk10;
     int unk14;
 };
-struct __declspec(novtable) FUN_00dfb720 : S_00dfb720_Base
+struct __declspec(novtable) hkaAnimation : hkBaseObject_Base
 {
-    S_00dfb720_RefPtr<S_00dfb720_Ref> m_ref;
-    hkArray<S_00dfb720_Elem> m_ppData;
-    virtual ~FUN_00dfb720() throw();
+    hkaAnimation_RefPtr<hkReferencedObject_Ref> m_ref;
+    hkArray<hkaAnimation_Elem> m_ppData;
+    virtual ~hkaAnimation() throw();
 };
-// Destructor of FUN_00dfb720; the body is empty, member destructors run implicitly.
+// Destructor of hkaAnimation; the body is empty, member destructors run implicitly.
 // @fnv 0x00dfb720
+// src: XBOX_RETAIL_PDB 0x00dfb720
 // pdb: hkaAnimation::~hkaAnimation | hkaWaveletCompressedAnimationClass.obj | retail, call graph (shared callers), high
-FUN_00dfb720::~FUN_00dfb720() throw()
+hkaAnimation::~hkaAnimation() throw()
 {}
 
-namespace fnv_00dfb7e0 {
+namespace fnv_ClearAndNotify {
 struct Callback
 {
     virtual void V0();
@@ -221,7 +224,7 @@ struct Container
     int unk58;
     int unk5c;
     int unk60;
-    void FUN_00dfb720();
+    void hkaAnimation();
 };
 struct Record : Container
 {
@@ -230,7 +233,7 @@ struct Record : Container
     int state6c;
     Record* ClearAndNotify(unsigned int flags);
 };
-// Releases data64 through the manager callback, resets state6c and unk68, calls FUN_00dfb720, and notifies the callback when flags bit 0 is set.
+// Releases data64 through the manager callback, resets state6c and unk68, calls hkaAnimation, and notifies the callback when flags bit 0 is set.
 // @fnv 0x00dfb7e0
 // pdb: hkaWaveletCompressedAnimation::`scalar deleting destructor' | hkaWaveletCompressedAnimationClass.obj | retail, vtable slot, high
 Record* Record::ClearAndNotify(unsigned int flags)
@@ -243,7 +246,7 @@ Record* Record::ClearAndNotify(unsigned int flags)
         callback->Release(data64, size & 0x3fffffff);
     data64 = 0;
     state6c = 0x80000000;
-    FUN_00dfb720();
+    hkaAnimation();
     if (flags & 1)
     {
         manager = hkMemoryRouter_getInstance();
@@ -251,7 +254,7 @@ Record* Record::ClearAndNotify(unsigned int flags)
     }
     return this;
 }
-}  // namespace fnv_00dfb7e0
+}  // namespace fnv_ClearAndNotify
 
 struct VirtualFloat
 {
@@ -288,7 +291,7 @@ struct Sub
     virtual void V10(float afA, float afB, int aiC, int aiD);
 };
 
-struct FUN_00dfb6f0_cls
+struct ForwardToSub_Class
 {
     int unk00;
     int unk04;
@@ -303,12 +306,12 @@ struct FUN_00dfb6f0_cls
 
 // Forwards the four arguments to the virtual V10 method of m_pSub.
 // @fnv 0x00dfb6f0
-void FUN_00dfb6f0_cls::ForwardToSub(float afA, float afB, int aiC, int aiD)
+void ForwardToSub_Class::ForwardToSub(float afA, float afB, int aiC, int aiD)
 {
     m_pSub->V10(afA, afB, aiC, aiD);
 }
 
-namespace fnv_00dfb7b0 {
+namespace fnv_ScalarDeletingDestructor {
 struct Allocator
 {
     virtual void unknown00() = 0;
@@ -320,15 +323,16 @@ struct Owner
 {
     unsigned int unk00;
     unsigned short size4, unk06;
-    void FUN_00dfb720();
-    Owner* FUN_00dfb7b0(unsigned int flags);
+    void hkaAnimation();
+    Owner* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00dfb720, and if flags has bit 0 set, releases this object via the BSAudio allocator using size4 bytes, then returns this.
+// Calls hkaAnimation, and if flags has bit 0 set, releases this object via the BSAudio allocator using size4 bytes, then returns this.
 // @fnv 0x00dfb7b0
+// src: EXE 0x00dfb7b0
 // pdb: hkaAnimation::`scalar deleting destructor' | hkaWaveletCompressedAnimationClass.obj | retail, vtable slot, high
-Owner* Owner::FUN_00dfb7b0(unsigned int flags)
+Owner* Owner::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00dfb720();
+    hkaAnimation();
     if (flags & 1u)
     {
         BSAudio* audio = hkMemoryRouter_getInstance();
@@ -337,4 +341,4 @@ Owner* Owner::FUN_00dfb7b0(unsigned int flags)
     }
     return this;
 }
-}  // namespace fnv_00dfb7b0
+}  // namespace fnv_ScalarDeletingDestructor

@@ -10,14 +10,14 @@ typedef unsigned int hkUint32;
 
 extern "C" void __cdecl hkpConstraintData_getConstraintInfoUtil(void* p, unsigned int x, unsigned int infoOut);
 
-struct FUN_00d4f130_StandIn
+struct hkpRagdollLimitsData_getConstraintInfo_Class
 {
     void hkpRagdollLimitsData_getConstraintInfo(unsigned int a);
 };
 
 // @fnv 0x00d4f130
 // src: HAVOK_LIB 0x00d4f130
-void FUN_00d4f130_StandIn::hkpRagdollLimitsData_getConstraintInfo(unsigned int auiValue)
+void hkpRagdollLimitsData_getConstraintInfo_Class::hkpRagdollLimitsData_getConstraintInfo(unsigned int auiValue)
 {
     hkpConstraintData_getConstraintInfoUtil((char*)this + 0x10, 0xac, auiValue);
 }
@@ -49,14 +49,14 @@ int hkpRagdollLimitsData_ReturnConstant_0x13()
     return 0x13;
 }
 
-extern float DAT_01017d00;
-extern double DAT_01024108;
-extern double DAT_0101ff40;
+extern float kFloat_0p001_01017d00;
+extern double kDouble_m100;
+extern double kDouble_3p14159;
 
 #include "../../../../../../../include/hkRotation.h"
 
 
-struct FUN_00d4f170_Rotations
+struct hkpRagdollLimitsData_Rotations
 {
     hkUint16 unk10;
     hkUint16 unk12;
@@ -67,10 +67,10 @@ struct FUN_00d4f170_Rotations
     hkRotation m_kRotationB;
 };
 
-struct S00d4f170_StandIn : public hkpConstraintData
+struct hkpRagdollLimitsData : public hkpConstraintData
 {
     int unk0C;
-    FUN_00d4f170_Rotations m_kLocalRotations;
+    hkpRagdollLimitsData_Rotations m_kLocalRotations;
     hkpTwistLimitConstraintAtom m_kTwistLimit;
     hkpConeLimitConstraintAtom m_kConeLimit;
     hkpConeLimitConstraintAtom m_kPlaneLimit;
@@ -79,21 +79,21 @@ struct S00d4f170_StandIn : public hkpConstraintData
 };
 // Sets *result to whether both rotations pass IsOrthonormal and the cone, plane and twist limit angles satisfy the checked comparisons; returns result.
 // @fnv 0x00d4f170
-// src: HAVOK_LIB 0x00d4f170
+// src: XBOX_RETAIL_PDB 0x00d4f170
 // pdb: hkpRagdollLimitsData::isValid | hkpRagdollLimitsData.obj | retail, upstream name already matches, high
-char* __thiscall S00d4f170_StandIn::hkpRagdollLimitsData_isValid(char* result)
+char* __thiscall hkpRagdollLimitsData::hkpRagdollLimitsData_isValid(char* result)
 {
     char* __restrict out = result;
     char* p;
 
     *out = 1;
-    p = m_kLocalRotations.m_kRotationA.IsOrthonormal(reinterpret_cast<char*>(&result), DAT_01017d00);
+    p = m_kLocalRotations.m_kRotationA.IsOrthonormal(reinterpret_cast<char*>(&result), kFloat_0p001_01017d00);
     *out = (*p != 0);
     *out = (*out != 0) &&
-           (*(p = m_kLocalRotations.m_kRotationB.IsOrthonormal(reinterpret_cast<char*>(&result), DAT_01017d00)) != 0);
-    *out = (*out != 0) && (m_kConeLimit.m_minAngle == DAT_01024108);
+           (*(p = m_kLocalRotations.m_kRotationB.IsOrthonormal(reinterpret_cast<char*>(&result), kFloat_0p001_01017d00)) != 0);
+    *out = (*out != 0) && (m_kConeLimit.m_minAngle == kDouble_m100);
     *out = (*out != 0) && (m_kConeLimit.m_maxAngle >= 0.0f);
-    *out = (*out != 0) && (m_kConeLimit.m_maxAngle < DAT_0101ff40);
+    *out = (*out != 0) && (m_kConeLimit.m_maxAngle < kDouble_3p14159);
     *out = (*out != 0) && (m_kPlaneLimit.m_minAngle <= m_kPlaneLimit.m_maxAngle);
     *out = (*out != 0) && (m_kTwistLimit.m_minAngle <= m_kTwistLimit.m_maxAngle);
     return out;

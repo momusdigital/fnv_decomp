@@ -121,17 +121,17 @@ class SForm
     virtual void vf148();
     virtual void vf14C();
     virtual void vf150();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    unsigned char FUN_0041ca90();
+    unsigned int GetFormID_0084e3a0_2();
+    unsigned char GetPackType_Class();
     void WriteScriptLocals();
-    SForm* FUN_0054ddd0();
+    SForm* GetParentWorldSpace_0054ddd0();
     void Save();
     unsigned char InterfaceManager_GetMenuMode();
     void SaveTopic();
 };
 struct Obj34
 {
-    int FUN_0040a1e0();
+    int GetMagicItemFormID();
 };
 struct Obj44
 {
@@ -142,13 +142,13 @@ struct ListItem
     SForm* form;
     char flag;
 };
-// Exe 0x004235e0 SaveShell::FUN_004235e0: opaque package-list accessor view.
+// Exe 0x004235e0 SaveShell::SaveGame: opaque package-list accessor view.
 
 struct FormNode
 {
-    bool FUN_008256d0();
-    SForm** FUN_006815c0();
-    FormNode* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    SForm** GetItem_Class_006815c0();
+    FormNode* BSstrcat_00726070();
 };
 struct LockSaveData
 {
@@ -159,7 +159,7 @@ struct LockSaveData
 struct GenericExtra : public ::BSExtraData
 {
     unsigned char TESRegionData_GetOverride();
-    GenericExtra* FUN_0044ddc0();
+    GenericExtra* GetFlags_0044ddc0_2();
     union
     {
         short s;
@@ -184,16 +184,16 @@ struct FormIDEntry
 
 struct SSaveGame
 {
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
     bool TESSaveLoadGame_UseSaveGameBlocks();
     void TESSaveLoadGame_SaveGameDataOLD(void* apData, int aiSize);
     void TESSaveLoadGame_SaveNumericID(void* apFormID, int aiSize);
-    unsigned char FUN_008df040();
-    FormIDEntry* FUN_004fd3e0();
+    unsigned char Version();
+    FormIDEntry* GetHitSound_004fd3e0();
 };
 struct DebugFlag
 {
-    bool* FUN_00408d60();
+    bool* Bool_00408d60();
 };
 struct SaveLock
 {
@@ -202,13 +202,13 @@ struct SaveLock
 };
 struct PackageMgr
 {
-    bool FUN_00469860(unsigned int id);
+    bool FormIDExists_00469860(unsigned int id);
 };
 
-extern SSaveGame* DAT_011de45c;
-extern DebugFlag DAT_011de4e8;
-extern SaveLock DAT_011c3920;
-extern PackageMgr* DAT_011c3f2c;
+extern SSaveGame* g_TESSaveLoadGame_011de45c_2;
+extern DebugFlag bDebugSaveBuffer_011de4e8;
+extern SaveLock g_kExtraDataListLock_011c3920;
+extern PackageMgr* g_dataHandler_011c3f2c_2;
 void __cdecl ProgramFlow(const char* fmt, ...);
 void __cdecl Warning_005b5e40(const char* fmt, ...);
 SForm* __cdecl TESForm_GetFormByNumericID(unsigned int id);
@@ -224,7 +224,7 @@ struct SaveShell : public ExtraDataList
 namespace extra_save {
 
 // @fnv 0x004235e0
-// src: COMMUNITY 0x004235e0
+// src: XBOX_RETAIL_PDB 0x004235e0
 // pdb: ExtraDataList::SaveGame | ExtraDataList.obj | retail, unique string literal, high
 // pdb params: aiFlags, apRef
 // pdb locals: icount, itempStartPosition, iblockSize, pcount, work, pblockSize, iblockHeader, cextratype, ptempBuffer, inum, fhealth, cuses, cWeaponModsActive, ftimeleft, fcharge, ikeyID, plock, fscale, iownerID, iglobalID, irank, iscriptID, pscriptlocals, pleveleditem ...
@@ -240,122 +240,122 @@ void SaveShell::ExtraDataList_SaveGameTES(unsigned int aiFlags, SForm* apRef)
 
     zero = 0;
     blkA4 = 0;
-    kPosB = DAT_011de45c->FUN_00825c00();
-    if (*DAT_011de4e8.FUN_00408d60())
+    kPosB = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
-        kPosB = DAT_011de45c->FUN_00825c00();
+        kPosB = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
     }
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         tagA2 = 0x424c4f4b;
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&tagA2, 4);
-        blkA4 = DAT_011de45c->FUN_00825c00();
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&zero, 2);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&tagA2, 4);
+        blkA4 = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&zero, 2);
     }
-    DAT_011c3920.BSSpinLock_Lock(0);
+    g_kExtraDataListLock_011c3920.BSSpinLock_Lock(0);
     count9 = 0;
-    cnt = DAT_011de45c->FUN_00825c00();
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&count9, 2);
+    cnt = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&count9, 2);
     extra = (GenericExtra*)pHead;
     while (extra)
     {
         unsigned char type = extra->TESRegionData_GetOverride();
-        unsigned int before = DAT_011de45c->FUN_00825c00();
+        unsigned int before = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
         switch (extra->TESRegionData_GetOverride())
         {
         case 36:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 short v = extra->d.s;
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&v, 2);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&v, 2);
             }
             break;
         case 37:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 float v = extra->d.f;
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&v, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&v, 4);
             }
             break;
         case 38:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 char v = extra->d.c;
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&v, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&v, 1);
             }
             break;
         case 141:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 char v = extra->d.c;
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&v, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&v, 1);
             }
             break;
         case 39:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 float v = extra->d.f;
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&v, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&v, 4);
             }
             break;
         case 40:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 float v = extra->d.f;
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&v, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&v, 4);
             }
             break;
         case 42:
             if (aiFlags & 0x1000)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 LockSaveData* p = extra->d.p;
                 unsigned int iD = 0;
                 if (p->key)
                 {
-                    iD = p->key->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                    iD = p->key->GetFormID_0084e3a0_2();
                 }
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(p, 1);
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&iD, 4);
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&p->flags, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(p, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&iD, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&p->flags, 1);
             }
             break;
         case 48:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 float v = extra->d.f;
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&v, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&v, 4);
             }
             break;
         case 33:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
-                unsigned int id = extra->d.form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&id, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                unsigned int id = extra->d.form->GetFormID_0084e3a0_2();
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&id, 4);
             }
             break;
         case 34:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
-                unsigned int id = extra->d.form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&id, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                unsigned int id = extra->d.form->GetFormID_0084e3a0_2();
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&id, 4);
             }
             break;
         case 35:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 int v = extra->d.i;
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&v, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&v, 4);
             }
             break;
         case 22:
@@ -364,49 +364,49 @@ void SaveShell::ExtraDataList_SaveGameTES(unsigned int aiFlags, SForm* apRef)
         case 71:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
             }
             break;
         case 31:
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
             break;
         case 13:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
-                unsigned int id = extra->d.form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                unsigned int id = extra->d.form->GetFormID_0084e3a0_2();
                 SForm* kObj = extra->d10.form;
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&id, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&id, 4);
                 kObj->WriteScriptLocals();
             }
             break;
         case 47:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ::ExtraLeveledItem* x = dynamic_cast< ::ExtraLeveledItem*>((::BSExtraData*)extra);
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&x->iIndex, 4);
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&x->m_bIsLeveledItem, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&x->iIndex, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&x->m_bIsLeveledItem, 1);
             }
             break;
         case 25: {
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
             ExtraPackage* x = dynamic_cast< ::ExtraPackage*>((::BSExtraData*)extra);
-            unsigned int id = x->package->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            unsigned int id = x->package->GetFormID_0084e3a0_2();
             unsigned int iD8 = 0;
             if (x->form14)
             {
-                iD8 = x->form14->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                iD8 = x->form14->GetFormID_0084e3a0_2();
             }
-            DAT_011de45c->TESSaveLoadGame_SaveNumericID(&id, 4);
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&x->unk10, 4);
-            DAT_011de45c->TESSaveLoadGame_SaveNumericID(&iD8, 4);
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&x->bActionComplete, 1);
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&x->bActivated, 1);
-            if (DAT_011de45c->FUN_008df040() >= 0x40 && DAT_011c3f2c->FUN_00469860(id))
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&id, 4);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&x->unk10, 4);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&iD8, 4);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&x->bActionComplete, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&x->bActivated, 1);
+            if (g_TESSaveLoadGame_011de45c_2->Version() >= 0x40 && g_dataHandler_011c3f2c_2->FormIDExists_00469860(id))
             {
-                unsigned char b = x->package->FUN_0041ca90();
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&b, 1);
+                unsigned char b = x->package->GetPackType_Class();
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&b, 1);
                 ((SForm*)x->package)->vf150();
             }
             break;
@@ -414,15 +414,15 @@ void SaveShell::ExtraDataList_SaveGameTES(unsigned int aiFlags, SForm* apRef)
         case 26:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ExtraTresPassPackage* x =
                     dynamic_cast< ::ExtraTresPassPackage*>((::BSExtraData*)extra);
                 unsigned int id = 0;
                 if (x->package)
                 {
-                    id = ((SForm*)x->package)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                    id = ((SForm*)x->package)->GetFormID_0084e3a0_2();
                 }
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&id, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&id, 4);
                 if (x->package)
                 {
                     ((SForm*)x->package)->vf150();
@@ -432,23 +432,23 @@ void SaveShell::ExtraDataList_SaveGameTES(unsigned int aiFlags, SForm* apRef)
         case 28:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ::ExtraReferencePointer* x = dynamic_cast< ::ExtraReferencePointer*>((::BSExtraData*)extra);
-                unsigned int id = x->pRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&id, 4);
+                unsigned int id = x->pRef->GetFormID_0084e3a0_2();
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&id, 4);
             }
             break;
         case 46:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
             }
             break;
         case 27: {
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
             short n = 0;
-            unsigned int pos2 = DAT_011de45c->FUN_00825c00();
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&n, 2);
+            unsigned int pos2 = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&n, 2);
             ExtraRunOncePacks* x = dynamic_cast< ::ExtraRunOncePacks*>((::BSExtraData*)extra);
             ExtraSavePackageListView* kIter = x->list;
             while (kIter && !kIter->IsEmpty())
@@ -456,9 +456,9 @@ void SaveShell::ExtraDataList_SaveGameTES(unsigned int aiFlags, SForm* apRef)
                 ListItem* item = kIter->GetItem();
                 if (item)
                 {
-                    unsigned int id = item->form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                    DAT_011de45c->TESSaveLoadGame_SaveNumericID(&id, 4);
-                    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&item->flag, 1);
+                    unsigned int id = item->form->GetFormID_0084e3a0_2();
+                    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&id, 4);
+                    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&item->flag, 1);
                     n++;
                 }
                 kIter = kIter->GetNext();
@@ -467,40 +467,40 @@ void SaveShell::ExtraDataList_SaveGameTES(unsigned int aiFlags, SForm* apRef)
             break;
         }
         case 24: {
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
             ::ExtraPackageStartLocation* x = dynamic_cast< ::ExtraPackageStartLocation*>((::BSExtraData*)extra);
             unsigned int iD = 0;
             if (x->loc)
             {
-                iD = x->loc->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                iD = x->loc->GetFormID_0084e3a0_2();
             }
             else
             {
                 Warning_005b5e40("SAVELOAD: Saving package start location on %08X %s, but the location is NULL.",
-                             apRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), apRef->vf130());
+                             apRef->GetFormID_0084e3a0_2(), apRef->vf130());
             }
-            DAT_011de45c->TESSaveLoadGame_SaveNumericID(&iD, 4);
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(x->pos, 0xc);
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&x->unk1C, 4);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&iD, 4);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(x->pos, 0xc);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&x->unk1C, 4);
             break;
         }
         case 29: {
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
             ::ExtraFollower* x = dynamic_cast< ::ExtraFollower*>((::BSExtraData*)extra);
             short n = 0;
-            unsigned int pos2 = DAT_011de45c->FUN_00825c00();
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&n, 2);
+            unsigned int pos2 = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&n, 2);
             FormNode* kIter = (FormNode*)x->list;
-            while (kIter && !kIter->FUN_008256d0())
+            while (kIter && !kIter->IsEmpty_Class_008256d0())
             {
-                SForm* f = *kIter->FUN_006815c0();
+                SForm* f = *kIter->GetItem_Class_006815c0();
                 if (f)
                 {
-                    unsigned int id = f->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                    DAT_011de45c->TESSaveLoadGame_SaveNumericID(&id, 4);
+                    unsigned int id = f->GetFormID_0084e3a0_2();
+                    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&id, 4);
                     n++;
                 }
-                kIter = kIter->FUN_00726070();
+                kIter = kIter->BSstrcat_00726070();
             }
             *(short*)pos2 = n;
             break;
@@ -508,46 +508,46 @@ void SaveShell::ExtraDataList_SaveGameTES(unsigned int aiFlags, SForm* apRef)
         case 50:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ::NonActorMagicCaster* X = dynamic_cast< ::NonActorMagicCaster*>((::BSExtraData*)extra);
                 int a = 0;
                 if (X->GetSelectedMagicItem())
                 {
-                    a = ((Obj34*)X->GetSelectedMagicItem())->FUN_0040a1e0();
+                    a = ((Obj34*)X->GetSelectedMagicItem())->GetMagicItemFormID();
                 }
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&a, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&a, 4);
                 int b = 0;
                 if (X->GetCurrentMagicTarget())
                 {
                     b = ((Obj44*)X->GetCurrentMagicTarget())->RefreshItem();
                 }
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&b, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&b, 4);
                 unsigned int c = 0;
                 if (X->GetCasterReference())
                 {
-                    c = X->GetCasterReference()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                    c = X->GetCasterReference()->GetFormID_0084e3a0_2();
                 }
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&c, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&c, 4);
             }
             break;
         case 51:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ::NonActorMagicTarget* x = dynamic_cast< ::NonActorMagicTarget*>((::BSExtraData*)extra);
                 unsigned int iD = 0;
                 if (x->GetMagicTargetReference())
                 {
-                    iD = x->GetMagicTargetReference()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                    iD = x->GetMagicTargetReference()->GetFormID_0084e3a0_2();
                 }
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&iD, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&iD, 4);
                 ActiveEffect_SaveActiveEffectList(x->GetActiveEffectList(), 0);
             }
             break;
         case 43:
             if (aiFlags & 0x20000)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ::ExtraTeleport* x = dynamic_cast< ::ExtraTeleport*>((::BSExtraData*)extra);
                 ((SForm*)x->data)->Save();
             }
@@ -555,125 +555,125 @@ void SaveShell::ExtraDataList_SaveGameTES(unsigned int aiFlags, SForm* apRef)
         case 63:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ::ExtraPoison* x = dynamic_cast< ::ExtraPoison*>((::BSExtraData*)extra);
-                unsigned int iD = ((SForm*)x->poison)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&iD, 4);
+                unsigned int iD = ((SForm*)x->poison)->GetFormID_0084e3a0_2();
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&iD, 4);
             }
             break;
         case 65:
             if (aiFlags & 0x10000000)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ::ExtraLastFinishedSequence* x = dynamic_cast< ::ExtraLastFinishedSequence*>((::BSExtraData*)extra);
                 unsigned char len = BSstrlen(x->name);
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&len, 1);
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(x->name, len);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&len, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(x->name, len);
             }
             break;
         case 44:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ::ExtraMapMarker* x = dynamic_cast< ::ExtraMapMarker*>((::BSExtraData*)extra);
                 unsigned char b = ((SForm*)x->data)->InterfaceManager_GetMenuMode();
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&b, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&b, 1);
             }
             break;
         case 144:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ::ExtraAudioMarker* x = dynamic_cast< ::ExtraAudioMarker*>((::BSExtraData*)extra);
             }
             break;
         case 145:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ::ExtraAudioBuoyMarker* x = dynamic_cast< ::ExtraAudioBuoyMarker*>((::BSExtraData*)extra);
             }
             break;
         case 12:
             if (apRef && apRef->vf100())
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 ExtraPersistentCell* x =
                     dynamic_cast< ::ExtraPersistentCell*>((::BSExtraData*)extra);
                 unsigned int iD = 0;
                 if (x->cell)
                 {
-                    iD = ((SForm*)x->cell)->FUN_0054ddd0()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                    iD = ((SForm*)x->cell)->GetParentWorldSpace_0054ddd0()->GetFormID_0084e3a0_2();
                 }
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&iD, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&iD, 4);
             }
             break;
             break;
         case 57: {
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
             ::ExtraItemDropper* x = dynamic_cast< ::ExtraItemDropper*>((::BSExtraData*)extra);
             unsigned int id = 0;
             if (x->pDropper)
             {
-                id = x->pDropper->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                id = x->pDropper->GetFormID_0084e3a0_2();
             }
-            DAT_011de45c->TESSaveLoadGame_SaveNumericID(&id, 4);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&id, 4);
             break;
             break;
         }
         case 70: {
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
             ExtraHeadingTarget* x = dynamic_cast< ::ExtraHeadingTarget*>((::BSExtraData*)extra);
             unsigned int id = 0;
             if (x->pheadingtarget)
             {
-                id = x->pheadingtarget->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                id = x->pheadingtarget->GetFormID_0084e3a0_2();
             }
-            DAT_011de45c->TESSaveLoadGame_SaveNumericID(&id, 4);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&id, 4);
             break;
         }
         case 73:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
-                unsigned int id = extra->d.form->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                DAT_011de45c->TESSaveLoadGame_SaveNumericID(&id, 4);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                unsigned int id = extra->d.form->GetFormID_0084e3a0_2();
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveNumericID(&id, 4);
             }
             break;
         case 74:
             if (aiFlags & 0)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 char v = extra->d.c;
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&v, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&v, 1);
             }
             break;
         case 77: {
             ::ExtraInfoGeneralTopic* x = dynamic_cast< ::ExtraInfoGeneralTopic*>((::BSExtraData*)extra);
             if (x->topic)
             {
-                DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+                g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
                 x->topic->SaveTopic();
             }
             break;
         }
         case 78: {
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&type, 1);
             ::ExtraHasNoRumors* x = dynamic_cast< ::ExtraHasNoRumors*>((::BSExtraData*)extra);
-            DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&x->bNoRumors, 1);
+            g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&x->bNoRumors, 1);
         }
         }
-        if (before != DAT_011de45c->FUN_00825c00())
+        if (before != g_TESSaveLoadGame_011de45c_2->GetSection_00825c00())
         {
             count9++;
         }
-        extra = extra->FUN_0044ddc0();
+        extra = extra->GetFlags_0044ddc0_2();
     }
     *(short*)cnt = count9;
-    if (*DAT_011de4e8.FUN_00408d60())
+    if (*bDebugSaveBuffer_011de4e8.Bool_00408d60())
     {
-        unsigned int endPos = DAT_011de45c->FUN_00825c00();
-        FormIDEntry* hdr = DAT_011de45c->FUN_004fd3e0();
+        unsigned int endPos = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        FormIDEntry* hdr = g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (hdr)
         {
             SForm* f = TESForm_GetFormByNumericID(hdr->formID);
@@ -687,9 +687,9 @@ void SaveShell::ExtraDataList_SaveGameTES(unsigned int aiFlags, SForm* apRef)
                          "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ExtraDataList.cpp");
         }
     }
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        unsigned int _end = DAT_011de45c->FUN_00825c00();
+        unsigned int _end = g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
         unsigned int blk = blkA4;
         if (_end > blk + 0xffff)
         {
@@ -698,7 +698,7 @@ void SaveShell::ExtraDataList_SaveGameTES(unsigned int aiFlags, SForm* apRef)
         }
         *(short*)blkA4 = (short)(_end - blk);
     }
-    DAT_011c3920.BSSpinLock_Unlock();
+    g_kExtraDataListLock_011c3920.BSSpinLock_Unlock();
 }
 
 }
@@ -802,13 +802,13 @@ class G
     virtual void g84();
     virtual void g85();
     virtual void v86();
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
     void ComputePackageFlags(G*);
-    bool FUN_008256d0();
-    G** FUN_006815c0();
-    void FUN_0063f7b0();
-    void FUN_00726c60(G**);
-    G* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    G** GetItem_Class_006815c0();
+    void RemoveHead();
+    void SetItem(G**);
+    G* BSstrcat_00726070();
     void RemoveMatchingItem(R* const&);
     H* BSFile_GetDevice(O*);
     void DoorTeleportData_InitLoadGame();
@@ -947,7 +947,7 @@ class O
     virtual void o62();
     virtual void o63();
     virtual bool v64();
-    R* FUN_004181e0();
+    R* Actor_GetActorBase();
 };
 class E
 {
@@ -964,37 +964,37 @@ class E
 class CasterReferenceSetter : public NonActorMagicCaster
 {
   public:
-    void FUN_0050f9c0(TESObjectREFR*);
+    void SetSpeakerIdle(TESObjectREFR*);
 };
 class TargetReferenceSetter : public NonActorMagicTarget
 {
   public:
-    void FUN_0050f9a0(TESObjectREFR*);
+    void SetSpell_0050f9a0(TESObjectREFR*);
 };
 class LMgr
 {
   public:
-    bool FUN_00469860(int);
+    bool FormIDExists_00469860(int);
 };
 class GameQ
 {
   public:
-    unsigned char FUN_008df040();
+    unsigned char Version();
 };
-extern LMgr* DAT_011c3f2c;
-extern GameQ* DAT_011de45c;
-extern char DAT_01183028;
-extern char DAT_01183254;
-extern char DAT_011841cc;
-extern char DAT_011830cc;
-extern char DAT_011846d4;
-extern char DAT_01183b2c;
-extern char DAT_01184638;
-extern char DAT_0118444c;
-void* FUN_00ec43fb(void*, int, void*, void*, int);
+extern LMgr* g_dataHandler_011c3f2c_2;
+extern GameQ* g_TESSaveLoadGame_011de45c_2;
+extern char FNV_RTTI_TESForm;
+extern char RTTI_TESScriptableForm;
+extern char _FNV_RTTI_TESObjectREFR;
+extern char RTTI_AlchemyItem;
+extern char RTTI_Actor;
+extern char RTTI_BSExtraData;
+extern char RTTI_NonActorMagicCaster;
+extern char RTTI_NonActorMagicTarget;
+void* FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
 TESForm* TESForm_GetFormByNumericID(G*);
 int GetMagicItemByNumericID(G*);
-int FUN_00825550(G*);
+int GetMagicTargetByNumericID(G*);
 void ActiveEffect_InitLoadGameActiveEffectList(int, int);
 class ListQ
 {
@@ -1008,9 +1008,9 @@ class ThisQ
 {
   public:
     E* BaseExtraList_GetExtraData(int);
-    void BaseExtraList_RemoveExtra_00410140(int);
+    void BaseExtraList_RemoveExtra(int);
     void ExtraDataList_RemoveReferencePointer();
-    void FUN_00419d10(G*);
+    void SetPoison_Class(G*);
     ListQ* ExtraDataList_GetFollowerExtra();
     G* ExtraDataList_GetTeleport();
     G* ExtraDataList_GetDroppedItemList();
@@ -1021,7 +1021,7 @@ class ThisQ
     void ExtraDataList_InitLoadGame(unsigned int a1, int a2, O* a3, void* a4);
 };
 // @fnv 0x00426020
-// src: XBOX_PDB 0x00426020
+// src: XBOX_DEBUG_PDB 0x00426020
 // pdb: ExtraDataList::InitLoadGame | ExtraDataList.obj | debug, object-file gap fill, medium
 // pdb params: aiFlags, aiOldFlags, apRef, apBaseObject
 // pdb locals: ptarget, bisActor, pscriptExtra, pscriptableForm, iscriptID, pactorBase, pactor, prefptr, irefID, ppoisonExtra, ipoisonID, ppoison, pfollow, pextraPackage, itargetID, ptrespass, plist, iactorID, pnonactorCaster, pnonactorTarget, icasterObjectID, idesiredTargetID, icurrentSpellID, pteleport ...
@@ -1037,22 +1037,22 @@ void ThisQ::ExtraDataList_InitLoadGame(unsigned int a1, int a2, O* a3, void* a4)
             E* e = BaseExtraList_GetExtraData(0xd);
             if (e && a4)
             {
-                G* c = (G*)FUN_00ec43fb(a4, 0, &DAT_01183028, &DAT_01183254, 0);
+                G* c = (G*)FNV_DynamicCast_00ec43fb(a4, 0, &FNV_RTTI_TESForm, &RTTI_TESScriptableForm, 0);
                 if (b)
                 {
                     R* t;
                     O* r = a3;
-                    t = r->FUN_004181e0();
+                    t = r->Actor_GetActorBase();
                     if (t)
                         c = t ? (G*)&t->script : 0;
                 }
                 int id = 0;
                 if (e->m0c)
-                    id = e->m0c->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                    id = e->m0c->GetFormID_0084e3a0_2();
                 if (c)
                 {
-                    if (!c->FUN_00726070() || c->FUN_00726070()->GetHavokWorldObjectCountInSceneGraph_0084e3a0() != id)
-                        BaseExtraList_RemoveExtra_00410140(0xd);
+                    if (!c->BSstrcat_00726070() || c->BSstrcat_00726070()->GetFormID_0084e3a0_2() != id)
+                        BaseExtraList_RemoveExtra(0xd);
                 }
             }
         }
@@ -1075,7 +1075,7 @@ void ThisQ::ExtraDataList_InitLoadGame(unsigned int a1, int a2, O* a3, void* a4)
                 G* f3 = e3->m0c;
                 G* c3 = (G*)dynamic_cast<AlchemyItem*>(TESForm_GetFormByNumericID(f3));
                 if (c3)
-                    FUN_00419d10(c3);
+                    SetPoison_Class(c3);
             }
         }
         if (b)
@@ -1083,7 +1083,7 @@ void ThisQ::ExtraDataList_InitLoadGame(unsigned int a1, int a2, O* a3, void* a4)
             E* e4 = BaseExtraList_GetExtraData(0x19);
             if (e4)
             {
-                if (DAT_011c3f2c->FUN_00469860(e4->m0c->GetHavokWorldObjectCountInSceneGraph_0084e3a0()))
+                if (g_dataHandler_011c3f2c_2->FormIDExists_00469860(e4->m0c->GetFormID_0084e3a0_2()))
                     e4->m0c->v86();
                 if (e4->m14)
                 {
@@ -1102,19 +1102,19 @@ void ThisQ::ExtraDataList_InitLoadGame(unsigned int a1, int a2, O* a3, void* a4)
             if (l)
             {
                 G* n = l->m0c;
-                while (n && !n->FUN_008256d0())
+                while (n && !n->IsEmpty_Class_008256d0())
                 {
                     G* c6;
                     G* f6 = 0;
-                    c6 = *n->FUN_006815c0();
+                    c6 = *n->GetItem_Class_006815c0();
                     if (c6)
                         f6 = (G*)dynamic_cast<Actor*>(TESForm_GetFormByNumericID(c6));
                     if (!f6)
-                        n->FUN_0063f7b0();
+                        n->RemoveHead();
                     else
                     {
-                        n->FUN_00726c60(&f6);
-                        n = n->FUN_00726070();
+                        n->SetItem(&f6);
+                        n = n->BSstrcat_00726070();
                     }
                 }
             }
@@ -1132,16 +1132,16 @@ void ThisQ::ExtraDataList_InitLoadGame(unsigned int a1, int a2, O* a3, void* a4)
                     if (v5c)
                         x->SetSelectedMagicItem((MagicItem*)GetMagicItemByNumericID(v5c));
                     if (v60)
-                        x->SetMagicTarget((MagicTarget*)FUN_00825550(v60));
+                        x->SetMagicTarget((MagicTarget*)GetMagicTargetByNumericID(v60));
                     if (v58)
-                        ((CasterReferenceSetter*)x)->FUN_0050f9c0(dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(v58)));
+                        ((CasterReferenceSetter*)x)->SetSpeakerIdle(dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(v58)));
                 }
                 NonActorMagicTarget* y = dynamic_cast<NonActorMagicTarget*>((BSExtraData*)BaseExtraList_GetExtraData(0x33));
                 if (y)
                 {
                     G* v64 = (G*)y->GetMagicTargetReference();
                     if (v64)
-                        ((TargetReferenceSetter*)y)->FUN_0050f9a0(dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(v64)));
+                        ((TargetReferenceSetter*)y)->SetSpell_0050f9a0(dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(v64)));
                     ActiveEffect_InitLoadGameActiveEffectList((int)y->GetActiveEffectList(), 0);
                 }
             }
@@ -1151,13 +1151,13 @@ void ThisQ::ExtraDataList_InitLoadGame(unsigned int a1, int a2, O* a3, void* a4)
                 h->DoorTeleportData_InitLoadGame();
             }
         }
-        if (DAT_011de45c->FUN_008df040() < 0x46)
+        if (g_TESSaveLoadGame_011de45c_2->Version() < 0x46)
         {
             G* n7 = ExtraDataList_GetDroppedItemList();
             G* prev = 0;
-            while (n7 && !n7->FUN_008256d0())
+            while (n7 && !n7->IsEmpty_Class_008256d0())
             {
-                G* f7 = *n7->FUN_006815c0();
+                G* f7 = *n7->GetItem_Class_006815c0();
                 G* c7 = f7;
                 if (c7)
                     f7 = (G*)dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(c7));
@@ -1165,26 +1165,26 @@ void ThisQ::ExtraDataList_InitLoadGame(unsigned int a1, int a2, O* a3, void* a4)
                 {
                     if (!prev)
                     {
-                        n7->FUN_0063f7b0();
-                        if (n7->FUN_008256d0())
+                        n7->RemoveHead();
+                        if (n7->IsEmpty_Class_008256d0())
                             n7 = 0;
                     }
                     else
                     {
                         prev->RemoveMatchingItem((R*)c7);
-                        n7 = prev->FUN_00726070();
+                        n7 = prev->BSstrcat_00726070();
                     }
                 }
                 else
                 {
-                    n7->FUN_00726c60(&f7);
+                    n7->SetItem(&f7);
                     f7->BSFile_GetDevice(a3)->ExtraDataList_SetItemDropper();
                     prev = n7;
-                    n7 = n7->FUN_00726070();
+                    n7 = n7->BSstrcat_00726070();
                 }
             }
         }
-        if (DAT_011de45c->FUN_008df040() >= 0x46)
+        if (g_TESSaveLoadGame_011de45c_2->Version() >= 0x46)
         {
             G* f8 = ExtraDataList_GetItemDropper();
             if (f8)

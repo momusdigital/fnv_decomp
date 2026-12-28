@@ -27,7 +27,7 @@ public:
     unsigned int m_pRayCursor;
 
     void Realloc(unsigned int);
-    void ProcessEntries_00a56e60(unsigned int ItemUpdateArray);
+    void GrowUpdateTaskPool(unsigned int ItemUpdateArray);
     unsigned int Find(Item* item);
     int Find(unsigned int value);
     void Add(Item* item);
@@ -40,35 +40,35 @@ public:
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern "C" void __cdecl _NiFreeAlias(void*);
-extern int DAT_0109a2a4;
+extern int _NiTArray_PAV_NiTPrimitiveSet_PAVNiNode_vtable;
 
-struct FUN_00a543f0_shell
+struct DestroyPrimitiveSetArray_Class
 {
     void* m_kPointA;
     void* m_ptr;
-    void ReleaseStorage_00a543f0();
+    void DestroyPrimitiveSetArray();
 };
 
 // @fnv 0x00a543f0
-// src: GUESS 0x00a543f0 (confidence: low)
-void FUN_00a543f0_shell::ReleaseStorage_00a543f0()
+// src: GUESS 0x00a543f0 (confidence: medium)
+void DestroyPrimitiveSetArray_Class::DestroyPrimitiveSetArray()
 {
     void* p = m_ptr;
-    m_kPointA = &DAT_0109a2a4;
+    m_kPointA = &_NiTArray_PAV_NiTPrimitiveSet_PAVNiNode_vtable;
     _NiFreeAlias(p);
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
 };
 
-extern GlobalObjectO2_00a7b610 g_011f405c;
+extern ConstructRtti_GlobalObjectO2 g_pcA55320ClassName_011f405c;
 
 // @fnv 0x00a55120
 // src: COMMUNITY 0x00a55120
-GlobalObjectO2_00a7b610* __cdecl NiBoneLODController_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiBoneLODController_GetRTTI()
 {
-    return &g_011f405c;
+    return &g_pcA55320ClassName_011f405c;
 }
 
 extern MemoryManager g_memoryManager;
@@ -122,10 +122,10 @@ void NiStreamLinkIDSet_nibonelodcontroller::Add(Item* item)
     set->m_pRayCursor++;
 }
 
-namespace fnv_00a54410 {
-extern int DAT_0109a2ac;
+namespace fnv_FreeAndMaybeDeallocate {
+extern int NiTArray_PAV_NiTPrimitiveSet_PAVSkinInfo_NiBoneLODController_vtable;
 extern MemoryManager g_memoryManager;
-struct FUN_00a54410_shell
+struct FreeAndMaybeDeallocate_Class
 {
     void* m_kPointA;
     void* m_ptr;
@@ -135,49 +135,50 @@ struct FUN_00a54410_shell
 // pdb: NiBoneLODController::PostLinkObject | NiBoneLODController.obj | retail, object-file run extension, low
 // pdb params: kStream
 // pdb locals: iLOD
-void* FUN_00a54410_shell::FreeAndMaybeDeallocate(unsigned int flags)
+void* FreeAndMaybeDeallocate_Class::FreeAndMaybeDeallocate(unsigned int flags)
 {
     void* tmp = m_ptr;
-    m_kPointA = (void*)&DAT_0109a2ac;
+    m_kPointA = (void*)&NiTArray_PAV_NiTPrimitiveSet_PAVSkinInfo_NiBoneLODController_vtable;
     _NiFreeAlias(tmp);
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
-}  // namespace fnv_00a54410
+}  // namespace fnv_FreeAndMaybeDeallocate
 
 // @fnv 0x00a552c0
-// src: XBOX_PDB 0x00a552c0
-NiBoneLODController* NiBoneLODController::CreateClone_00a552c0(CloningProcess& kCloning)
+// src: XBOX_RETAIL_PDB 0x00a552c0
+NiBoneLODController* NiBoneLODController::CreateClone(CloningProcess& kCloning)
 {
     NiBoneLODController* pkObject = static_cast<NiBoneLODController*>(BSFadeNode::operator new(0x68));
     if (pkObject)
-        pkObject = pkObject->FUN_00a550b0();
+        pkObject = pkObject->NiBoneLODController_Construct();
     else
         pkObject = 0;
-    FUN_00a6cfe0(pkObject, &kCloning);
+    CopyTimeController(pkObject, &kCloning);
     pkObject->m_iLOD = m_iLOD;
     pkObject->m_uiNumLODs = m_uiNumLODs;
     return pkObject;
 }
 
-extern int DAT_0109a2ac;
-extern int DAT_0109a2d4;
+extern int NiTArray_PAV_NiTPrimitiveSet_PAVSkinInfo_NiBoneLODController_vtable;
+extern int NiBoneLODController_vtable;
 
 void _delete(void*, unsigned int);
 
 // @fnv 0x00a553f0
+// src: EXE 0x00a553f0
 // pdb: NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator | NiBlendQuaternionInterpolator.obj | debug, object-file run extension, low
-void* NiBoneLODController::FUN_00a553f0(unsigned int flags)
+void* NiBoneLODController::ScalarDeletingDestructor(unsigned int flags)
 {
-    *(void**)this = (void*)&DAT_0109a2d4;
+    *(void**)this = (void*)&NiBoneLODController_vtable;
     ClearEntries();
     _NiFreeAlias(*(void**)((char*)this + 0x5c));
     void* p1 = *(void**)((char*)this + 0x50);
-    *(void**)((char*)this + 0x4c) = (void*)&DAT_0109a2ac;
+    *(void**)((char*)this + 0x4c) = (void*)&NiTArray_PAV_NiTPrimitiveSet_PAVSkinInfo_NiBoneLODController_vtable;
     _NiFreeAlias(p1);
     void* p2 = *(void**)((char*)this + 0x40);
-    *(void**)((char*)this + 0x3c) = (void*)&DAT_0109a2a4;
+    *(void**)((char*)this + 0x3c) = (void*)&_NiTArray_PAV_NiTPrimitiveSet_PAVNiNode_vtable;
     _NiFreeAlias(p2);
     reinterpret_cast<NiTimeController*>(this)->NiTimeController::~NiTimeController();
     if (flags & 1)
@@ -185,20 +186,20 @@ void* NiBoneLODController::FUN_00a553f0(unsigned int flags)
     return this;
 }
 
-// Calls NiObject::LinkObject, saves m_iLOD, sets m_iLOD to -1, then passes the saved value to FUN_00a541f0.
+// Calls NiObject::LinkObject, saves m_iLOD, sets m_iLOD to -1, then passes the saved value to SetLOD_00a541f0.
 // @fnv 0x00a54340
-// src: GAMEBRYO_LIB 0x00a54340
-void NiBoneLODController::PostLinkObject_00a54340(NiStream& kStream)
+// src: EXE 0x00a54340
+void NiBoneLODController::NiObject_ScalarDeletingDestructor(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
     int iLOD = m_iLOD;
     m_iLOD = -1;
-    FUN_00a541f0(iLOD);
+    SetLOD_00a541f0(iLOD);
 }
 
-extern NiRTTI DAT_011f4428;
+extern NiRTTI xNodeRTTI;
 
-// Checks whether m_target's RTTI chain contains DAT_011f4428, returning false if m_target or its RTTI is null.
+// Checks whether m_target's RTTI chain contains xNodeRTTI, returning false if m_target or its RTTI is null.
 // @fnv 0x00a55130
 bool NiBoneLODController::IsTargetOfType() const
 {
@@ -210,20 +211,20 @@ bool NiBoneLODController::IsTargetOfType() const
         return false;
     do
     {
-        if (pkRTTI == &DAT_011f4428)
+        if (pkRTTI == &xNodeRTTI)
             return true;
         pkRTTI = pkRTTI->m_pkBaseRTTI;
     } while (pkRTTI);
     return false;
 }
 
-extern int DAT_011a90c4;
+extern int g_iDefaultBoneLOD;
 
-// Clamps the global LOD value to the controller's LOD count and, if it differs from the current LOD, applies it via FUN_00a541f0.
+// Clamps the global LOD value to the controller's LOD count and, if it differs from the current LOD, applies it via SetLOD_00a541f0.
 // @fnv 0x00a55160
 void NiBoneLODController::UpdateLOD(NiUpdateData& UpdateData)
 {
-    int iNewLOD = DAT_011a90c4;
+    int iNewLOD = g_iDefaultBoneLOD;
     if (iNewLOD == -1)
         return;
     if (iNewLOD == m_iLOD)
@@ -232,7 +233,7 @@ void NiBoneLODController::UpdateLOD(NiUpdateData& UpdateData)
         iNewLOD = m_uiNumLODs - 1;
     if (iNewLOD == m_iLOD)
         return;
-    FUN_00a541f0(iNewLOD);
+    SetLOD_00a541f0(iNewLOD);
 }
 
 // @fnv 0x00a55300
@@ -240,7 +241,7 @@ NiBoneLODController* CreateBoneLODController()
 {
     NiBoneLODController* p = (NiBoneLODController*)BSFadeNode::operator new(0x68);
     if (p)
-        return p->FUN_00a550b0();
+        return p->NiBoneLODController_Construct();
     return 0;
 }
 
@@ -262,7 +263,7 @@ class GeometrySkinInstancePair
 
 // Calls the base RegisterStreamables, then registers the skin instance of every skin info in each LOD skin info set, returning false if the base call fails.
 // @fnv 0x00a53d00
-// src: XBOX_PDB 0x00a53d00
+// src: XBOX_RETAIL_PDB 0x00a53d00
 bool NiBoneLODController::RegisterStreamables_00a53d00(NiStream& kStream)
 {
     if (!NiTimeController::RegisterStreamables(kStream))
@@ -434,8 +435,8 @@ struct MemoryAllocator
 {
     void MemoryManager_Deallocate(void* apMem);
 };
-extern MemoryAllocator g_011f6238;
-extern "C" void __cdecl _NiFree_00aa10f0(void* object);
+extern MemoryAllocator g_memoryManager_011f6238;
+extern "C" void __cdecl NiFree_00aa10f0(void* object);
 extern "C" long __declspec(dllimport) __stdcall InterlockedDecrement(volatile long* addend);
 
 struct FirstEntry
@@ -464,8 +465,8 @@ void NiBoneLODController::ClearEntries()
         FirstEntry* entry = reinterpret_cast<FirstEntry**>(m_kBoneArray.m_pBase)[i];
         if (entry)
         {
-            _NiFree_00aa10f0(entry->allocation);
-            g_011f6238.MemoryManager_Deallocate(entry);
+            NiFree_00aa10f0(entry->allocation);
+            g_memoryManager_011f6238.MemoryManager_Deallocate(entry);
         }
     }
     for (unsigned short i = 0; i < m_kBoneArray.m_usSize; ++i)
@@ -486,11 +487,11 @@ void NiBoneLODController::ClearEntries()
                     NiRefObject* reference = object->reference;
                     if (reference && InterlockedDecrement(reinterpret_cast<volatile long*>(&reference->m_uiRefCount)) == 0)
                         reference->DeleteThis();
-                    g_011f6238.MemoryManager_Deallocate(object);
+                    g_memoryManager_011f6238.MemoryManager_Deallocate(object);
                 }
             }
-            _NiFree_00aa10f0(group->objects);
-            g_011f6238.MemoryManager_Deallocate(group);
+            NiFree_00aa10f0(group->objects);
+            g_memoryManager_011f6238.MemoryManager_Deallocate(group);
         }
     }
     for (unsigned short i = 0; i < m_kSkinArray.m_usSize; ++i)
@@ -570,8 +571,8 @@ class NiTimeControllerEqualityMethods : public NiTimeController
 
 // Compares LOD, LOD counts, node/skin/shape sets and their elements against pkObject after BaseIsEqual, returning false on any mismatch.
 // @fnv 0x00a53ea0
-// src: XBOX_PDB 0x00a53ea0
-bool NiBoneLODController::IsEqual_00a53ea0(NiObject* pkObject)
+// src: XBOX_RETAIL_PDB 0x00a53ea0
+bool NiBoneLODController::NiObject_IsEqual(NiObject* pkObject)
 {
     if (!reinterpret_cast<NiTimeControllerEqualityMethods*>(this)->BaseIsEqual(pkObject))
         return false;
@@ -636,8 +637,8 @@ bool NiBoneLODController::IsEqual_00a53ea0(NiObject* pkObject)
     return true;
 }
 
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
-void __cdecl _NiFree_00aa10f0(void*);
+void* __cdecl NiMalloc_00aa1070(unsigned int);
+void __cdecl NiFree_00aa10f0(void*);
 
 inline unsigned int NiBinaryStream::Read(void* data, unsigned int size)
 {
@@ -655,7 +656,7 @@ struct LODPool
 {
     void* Game_DoHeapAlloc(unsigned int);
 };
-extern LODPool DAT_011f6238;
+extern LODPool g_memoryManager_011f6238_2;
 template <class T> struct LinkGroup
 {
     T* data;
@@ -663,7 +664,7 @@ template <class T> struct LinkGroup
     unsigned int count;
     static void* operator new(unsigned int size)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(size);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
     }
     LinkGroup() : data(0), capacity(0), count(0)
     {}
@@ -674,13 +675,13 @@ template <class T> struct LinkGroup
             T* replacement;
             if (size > 0)
             {
-                replacement = (T*)_NiMalloc_00aa1070(size * sizeof(T));
+                replacement = (T*)NiMalloc_00aa1070(size * sizeof(T));
                 for (unsigned int i = 0; i < count; i++)
                     replacement[i] = data[i];
             }
             else
                 replacement = 0;
-            _NiFree_00aa10f0(data);
+            NiFree_00aa10f0(data);
             data = replacement;
             capacity = size;
         }
@@ -699,7 +700,7 @@ struct LinkSkinInfo
     void* skin;
     static void* operator new(unsigned int size)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(size);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
     }
     LinkSkinInfo() : skin(0)
     {}
@@ -709,11 +710,11 @@ template <class T> struct LinkGroupArray
     void* vtable;
     LinkGroup<T>** data;
     unsigned short capacity, size, used, growBy;
-    void FUN_00a90180(unsigned int);
+    void SetSize_00a90180(unsigned int);
     __forceinline void SetAt(unsigned int index, LinkGroup<T>* const& group)
     {
         if (index >= capacity)
-            FUN_00a90180(index + growBy);
+            SetSize_00a90180(index + growBy);
         if (index >= size)
         {
             size = (unsigned short)(index + 1);
@@ -742,7 +743,7 @@ template <class T> struct LinkGroupArray
 void NiBoneLODController::ReadFromStream(NiStream* stream)
 {
     unsigned int i;
-    FUN_00a6d5e0(stream);
+    NiTimeController_LoadBinary(stream);
     ReadLOD32(*stream, &m_iLOD);
     ReadLOD32(*stream, &m_uiNumLODs);
     unsigned int nodeCount = 0;
@@ -813,11 +814,11 @@ template <class T> inline void SaveStream(NiStream& kStream, const T& value)
 }
 // Serializes the LOD level, node groups, skin groups, and default nodes of a bone LOD entry to the stream.
 // @fnv 0x00a549d0
-// src: XBOX_PDB 0x00a549d0
+// src: XBOX_RETAIL_PDB 0x00a549d0
 // pdb: NiBoneLODController::SaveBinary | NiBoneLODController.obj | retail, object-file run extension, low
 // pdb params: kStream
 // pdb locals: ui, pkSet, uj, pkBone, pkInfo, pkGeom
-void NiBoneLODController::SaveBinary_00a549d0(NiStream& stream)
+void NiBoneLODController::NiObject_SaveBinary(NiStream& stream)
 {
     reinterpret_cast<NiTimeControllerStreamMethods*>(this)->NiTimeControllerStreamMethods::SaveBinary(stream);
     NiTPrimitiveArray<BoneSet*>& nodes = m_kBoneArray;
@@ -886,7 +887,7 @@ __declspec(nothrow) inline NiTArray<T, TAlloc>::NiTArray(unsigned int size, unsi
     m_usSize = 0;
     m_usESize = 0;
     if (m_usMaxSize > 0)
-        m_pBase = (T*)_NiMalloc_00aa1070(m_usMaxSize * sizeof(T));
+        m_pBase = (T*)NiMalloc_00aa1070(m_usMaxSize * sizeof(T));
     else
         m_pBase = 0;
 }
@@ -905,7 +906,7 @@ template <class T, class TAlloc> __declspec(nothrow) inline NiTSet<T, TAlloc>::N
 template <class T> __declspec(nothrow) inline NiTPrimitiveSet<T>::NiTPrimitiveSet(unsigned int size)
     : NiTSet<T, NiTMallocInterface<T> >(size) {}
 
-extern int DAT_0109a2c8;
+extern int NiTPrimitiveArray_PAV_NiTPrimitiveSet_PAVSkinInfo_NiBoneLODController_vtable;
 
 template <>
 __declspec(nothrow) inline NiTPrimitiveArray<NiBoneLODController::SkinInfoSet*>::NiTPrimitiveArray(unsigned int size, unsigned int grow)
@@ -915,13 +916,14 @@ __declspec(nothrow) inline NiTPrimitiveArray<NiBoneLODController::SkinInfoSet*>:
     m_usSize = 0;
     m_usESize = 0;
     if (m_usMaxSize > 0)
-        m_pBase = (NiBoneLODController::SkinInfoSet**)_NiMalloc_00aa1070(m_usMaxSize * sizeof(NiBoneLODController::SkinInfoSet*));
+        m_pBase = (NiBoneLODController::SkinInfoSet**)NiMalloc_00aa1070(m_usMaxSize * sizeof(NiBoneLODController::SkinInfoSet*));
     else
         m_pBase = 0;
-    *reinterpret_cast<void**>(this) = &DAT_0109a2c8;
+    *reinterpret_cast<void**>(this) = &NiTPrimitiveArray_PAV_NiTPrimitiveSet_PAVSkinInfo_NiBoneLODController_vtable;
 }
 
 // @fnv 0x00a550b0
+// src: XBOX_RETAIL_PDB 0x00a550b0
 // pdb: NiBoneLODController::NiBoneLODController | NiBoneLODController.obj | retail, upstream name already matches, high
 NiBoneLODController::NiBoneLODController() : m_iLOD(-1), m_uiNumLODs(0)
 {
@@ -941,12 +943,12 @@ struct A54440Heap : MemoryAllocator
 {
     void* Game_DoHeapAlloc(unsigned int bytes);
 };
-void* __cdecl _NiMalloc_00aa1070(unsigned int);
+void* __cdecl NiMalloc_00aa1070(unsigned int);
 struct A54440PointerGroup
 {
     static void* operator new(unsigned int bytes)
     {
-        return ((A54440Heap*)&g_011f6238)->Game_DoHeapAlloc(bytes);
+        return ((A54440Heap*)&g_memoryManager_011f6238)->Game_DoHeapAlloc(bytes);
     }
     A54440PointerGroup() : elements(0), capacity(0), count(0)
     {}
@@ -983,13 +985,13 @@ struct A54440GrowGroup
                 void** newData;
                 if (newCapacity > 0)
                 {
-                    newData = (void**)_NiMalloc_00aa1070(newCapacity * 4);
+                    newData = (void**)NiMalloc_00aa1070(newCapacity * 4);
                     for (unsigned int j = 0; j < count; j++)
                         newData[j] = elements[j];
                 }
                 else
                     newData = 0;
-                _NiFree_00aa10f0(elements);
+                NiFree_00aa10f0(elements);
                 elements = newData;
                 capacity = newCapacity;
             }
@@ -1001,7 +1003,7 @@ struct A54440LinkGroup
 {
     static void* operator new(unsigned int bytes)
     {
-        return ((A54440Heap*)&g_011f6238)->Game_DoHeapAlloc(bytes);
+        return ((A54440Heap*)&g_memoryManager_011f6238)->Game_DoHeapAlloc(bytes);
     }
     A54440LinkGroup() : entries(0), capacity(0), count(0)
     {}
@@ -1017,13 +1019,13 @@ struct A54440LinkGroup
                 A54440Link** newData;
                 if (newCapacity > 0)
                 {
-                    newData = (A54440Link**)_NiMalloc_00aa1070(newCapacity * 4);
+                    newData = (A54440Link**)NiMalloc_00aa1070(newCapacity * 4);
                     for (unsigned int j = 0; j < count; j++)
                         newData[j] = entries[j];
                 }
                 else
                     newData = 0;
-                _NiFree_00aa10f0(entries);
+                NiFree_00aa10f0(entries);
                 entries = newData;
                 capacity = newCapacity;
             }
@@ -1042,18 +1044,18 @@ struct A54440Array
     unsigned short count;
     unsigned short elementSize;
     unsigned short growBy;
-    void FUN_00a90180(unsigned int);
-    void FUN_00ba3aa0(unsigned int, void* const*);
+    void SetSize_00a90180(unsigned int);
+    void SetAt(unsigned int, void* const*);
     void SetCloneGroup(unsigned int index, void* const& ptr)
     {
         if (index >= capacity)
-            FUN_00a90180(index + growBy);
-        FUN_00ba3aa0(index, &ptr);
+            SetSize_00a90180(index + growBy);
+        SetAt(index, &ptr);
     }
     __forceinline void SetAtGrow(unsigned int index, void* value)
     {
         if (index >= capacity)
-            FUN_00a90180(index + growBy);
+            SetSize_00a90180(index + growBy);
         if (index >= count)
         {
             count = (unsigned short)(index + 1);
@@ -1092,7 +1094,7 @@ struct A54440SourceLink
 {
     static void* operator new(unsigned int bytes)
     {
-        return ((A54440Heap*)&g_011f6238)->Game_DoHeapAlloc(bytes);
+        return ((A54440Heap*)&g_memoryManager_011f6238)->Game_DoHeapAlloc(bytes);
     }
     A54440SourceLink() : ref(0)
     {}
@@ -1133,7 +1135,7 @@ static __forceinline bool A54440Lookup(CloneMap* hash, void* key, void*& replace
     return false;
 }
 
-__declspec(noinline) void A54440Array::FUN_00ba3aa0(unsigned int index, void* const* pvalue)
+__declspec(noinline) void A54440Array::SetAt(unsigned int index, void* const* pvalue)
 {
     void* value = *pvalue;
     if (index >= count)
@@ -1183,7 +1185,7 @@ struct A54440CloneWork
 void NiBoneLODController::CloneFrom(CloningProcess* process)
 {
     unsigned int i;
-    FUN_00a6d0c0(process);
+    NiTimeController_ProcessClone(process);
     A54440Remap* remap = reinterpret_cast<A54440Remap*>(process);
     A54440Array& groups = reinterpret_cast<A54440Array&>(m_kBoneArray);
     A54440Array& links = reinterpret_cast<A54440Array&>(m_kSkinArray);
@@ -1269,7 +1271,7 @@ void NiBoneLODController::CloneFrom(CloningProcess* process)
     }
     int lod = work.clone->m_iLOD;
     work.clone->m_iLOD = -1;
-    work.clone->FUN_00a541f0(lod);
+    work.clone->SetLOD_00a541f0(lod);
 }
 
 inline void NiRefObject::IncRefCount()
@@ -1300,8 +1302,8 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(T* p)
 
 // Calls the base LinkObject, then loads objects into bone sets, skin pair fields, and shape groups.
 // @fnv 0x00a53d70
-// src: GAMEBRYO_LIB 0x00a53d70
-void NiBoneLODController::LinkObject_00a53d70(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x00a53d70
+void NiBoneLODController::NiObject_LinkObject(NiStream& kStream)
 {
     NiTimeController::LinkObject(kStream);
 

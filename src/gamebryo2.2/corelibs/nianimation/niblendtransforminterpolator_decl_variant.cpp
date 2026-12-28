@@ -6,31 +6,31 @@
 #include "../../../../include/NiQuatTransform.h"
 #include "../../../../include/NiObjectNET.h"
 class NiRTTI;
-struct FUN_00a40a40_shell : public NiBlendTransformInterpolator
+struct NiBlendTransformInterpolator_GetRTTI_Class : public NiBlendTransformInterpolator
 {
     void* NiBlendTransformInterpolator_GetRTTI();
 };
-extern "C" const NiRTTI* g_011f3e64;
-struct FUN_00a40a20_shell : public NiBlendTransformInterpolator
+extern "C" const NiRTTI* g_kBlendTransformInterpolatorRTTI;
+struct IsEqual_Class : public NiBlendTransformInterpolator
 {
     bool NiBlendTransformInterpolator_IsEqual(NiObject*);
 };
-struct FUN_00a36fd0_tgt
+struct NiBlendInterpolator_tgt
 {
     char NiBlendInterpolator_IsEqual(NiObject*);
 };
-class FUN_00a40980_base
+class NiBlendTransformInterpolator_base
 {
   public:
-    virtual ~FUN_00a40980_base();
-    FUN_00a40980_base(int a, float b, int c);
+    virtual ~NiBlendTransformInterpolator_base();
+    NiBlendTransformInterpolator_base(int a, float b, int c);
     int m_i04;
 };
-class FUN_00a40980 : public FUN_00a40980_base
+class NiBlendTransformInterpolator_View : public NiBlendTransformInterpolator_base
 {
   public:
-    FUN_00a40980(int a, float b, int c);
-    virtual ~FUN_00a40980();
+    NiBlendTransformInterpolator_View(int a, float b, int c);
+    virtual ~NiBlendTransformInterpolator_View();
 };
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
 struct NiBlendObject_b9169
@@ -51,20 +51,20 @@ struct NiUpdateOwner_b9169
 {
     void NiBlendInterpolator_CopyMembers(NiBlendObject_b9169* pkDest, int kCloning);
 };
-struct FUN_00a40a50_cls : NiUpdateOwner_b9169
+struct CreateBlendObject_Class : NiUpdateOwner_b9169
 {
     NiBlendObject_b9169* CreateBlendObject(int a1);
 };
-extern unsigned int DAT_011a8400;
-extern unsigned int DAT_011a8404;
-extern unsigned int DAT_011a8408;
-extern unsigned int DAT_011f3704;
-extern unsigned int DAT_011f3708;
-extern unsigned int DAT_011f370c;
-extern unsigned int DAT_011f3710;
-extern float DAT_01096b8c;
+extern unsigned int g_kDefaultTranslate;
+extern unsigned int g_fInvalidTranslateY;
+extern unsigned int g_fInvalidTranslateZ;
+extern unsigned int g_kDefaultRotate;
+extern unsigned int g_fInvalidRotateX;
+extern unsigned int g_fInvalidRotateY;
+extern unsigned int g_fInvalidRotateZ;
+extern float kInvalidTransformValue_01096b8c;
 void __stdcall NiBlendInterpolator_LoadBinary(void* kStream);
-class FUN_00a40ab0_obj
+class LoadBinary_Class
 {
   public:
     unsigned int unk00;
@@ -134,9 +134,9 @@ class QuatBlockArg
     unsigned int m_14;
     unsigned int m_18;
     unsigned int m_1C;
-    void Apply(FUN_00a40ab0_obj* kStream);
+    void Apply(LoadBinary_Class* kStream);
 };
-void __stdcall NiBlendTransformInterpolator_LoadBinary(FUN_00a40ab0_obj* kStream);
+void __stdcall NiBlendTransformInterpolator_LoadBinary(LoadBinary_Class* kStream);
 template <class T> class AGPrimArray
 {
   public:
@@ -162,14 +162,14 @@ template <class T> class AGPrimArray
     }
 };
 typedef AGPrimArray<const char*> AGViewerStrings;
-extern "C" const char* DAT_011f3e64;
+extern "C" const char* g_kBlendTransformInterpolatorRTTI_011f3e64;
 void __stdcall NiBlendInterpolator_GetViewerStrings(AGViewerStrings* pkStrings);
 const char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcText);
 void __stdcall NiBlendTransformInterpolator_GetViewerStrings(AGViewerStrings* pkStrings);
 
-extern const float DAT_01015f5c;
-extern const float DAT_0109696c;
-extern const double DAT_010241b0;
+extern const float g_fMaxFallDistance80F_01015f5c;
+extern const float INVALID_TIME_0109696c;
+extern const double kDouble_m3p40282e38_010241b0;
 // The rotation part of NiQuatTransform (qx..qw) copied as plain words, as the POD assignment does.
 struct QuatWords
 {
@@ -180,7 +180,7 @@ __forceinline void Invalidate850(NiQuatTransform& value)
     value.m_fScale = value.qy = value.m_kTranslate = -3.402823466e+38F;
 }
 // @fnv 0x00a40b30
-// src: XBOX_PDB 0x00a40b30
+// src: XBOX_RETAIL_PDB 0x00a40b30
 // pdb: NiBlendTransformInterpolator::StoreSingleValue | NiBlendTransformInterpolator.obj | retail, upstream name already matches, high
 // pdb params: fTime, pkInterpTarget, kValue
 // pdb locals: rot
@@ -188,14 +188,14 @@ bool NiBlendTransformInterpolator::StoreSingleValue(float fTime, NiObjectNET* pk
 {
     if (m_uFlags & 1)
         fTime = m_fSingleTime;
-    if (fTime == DAT_0109696c)
+    if (fTime == INVALID_TIME_0109696c)
     {
         Invalidate850(kValue);
         return false;
     }
     if (m_pkSingleInterpolator->UpdateTransform(fTime, pkInterpTarget, kValue))
     {
-        if (kValue.qy != DAT_010241b0)
+        if (kValue.qy != kDouble_m3p40282e38_010241b0)
         {
             NiQuaternion rotation = *reinterpret_cast<NiQuaternion*>(&kValue.m_kRotate);
             rotation.Normalize();

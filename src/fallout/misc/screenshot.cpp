@@ -5,58 +5,58 @@
 #include <d3d9.h>
 #include <wingdi.h>
 
-struct S_00878f60_AutoMem
+struct ScreenShot_AutoMem
 {
     int unk00;
-    S_00878f60_AutoMem(int memContext, bool overridable, const char* file, int aiLine);
-    ~S_00878f60_AutoMem();
+    ScreenShot_AutoMem(int memContext, bool overridable, const char* file, int aiLine);
+    ~ScreenShot_AutoMem();
 };
 
-struct S_00878f60_FixedString
+struct ScreenShot_FixedString
 {
     const char* m_kHandle;
-    S_00878f60_FixedString(const char* s);
-    ~S_00878f60_FixedString();
+    ScreenShot_FixedString(const char* s);
+    ~ScreenShot_FixedString();
 };
 
-struct S_00878f60_FormatPrefs
+struct ScreenShot_FormatPrefs
 {
     int m_ePreferredPixelLayout;
     int m_eAlphaFormat;
     int m_eMipFlag;
-    S_00878f60_FormatPrefs();
+    ScreenShot_FormatPrefs();
 };
 
-struct S_00878f60_PixelFormat
+struct ScreenShot_PixelFormat
 {
     int unk00;
 };
 
-struct S_00878f60_TexData;
+struct ScreenShot_TexData;
 
-struct S_00878f60_RendererData
+struct ScreenShot_RendererData
 {
-    S_00878f60_TexData* FUN_0059bb30();
+    ScreenShot_TexData* GetThreadID_0059bb30();
 };
 
-struct S_00878f60_Texture
+struct BSRenderedTexture_Texture
 {
-    S_00878f60_RendererData* BSRenderedTexture_GetTexture(int i);
+    ScreenShot_RendererData* BSRenderedTexture_GetTexture(int i);
 };
 
-struct S_00878f60_TexPtr
+struct ScreenShot_TexPtr
 {
-    S_00878f60_Texture* m_pObject;
-    S_00878f60_TexPtr(S_00878f60_Texture* p);
-    ~S_00878f60_TexPtr();
-    operator S_00878f60_Texture*() const;
-    S_00878f60_Texture* operator->() const;
-    S_00878f60_TexPtr& operator=(S_00878f60_Texture* p);
+    BSRenderedTexture_Texture* m_pObject;
+    ScreenShot_TexPtr(BSRenderedTexture_Texture* p);
+    ~ScreenShot_TexPtr();
+    operator BSRenderedTexture_Texture*() const;
+    BSRenderedTexture_Texture* operator->() const;
+    ScreenShot_TexPtr& operator=(BSRenderedTexture_Texture* p);
 };
 
-struct S_00878f60_RenderedTexture;
+struct ScreenShot_RenderedTexture;
 
-struct S_00878f60_MTRender
+struct MTRenderingSystem_MTRender
 {
     void MTRenderingSystem_StartThreads();
     void MTRenderingSystem_SetThreadStage(int aiThreadIndex, int aiStage);
@@ -64,39 +64,39 @@ struct S_00878f60_MTRender
     void MTRenderingSystem_WaitForThreads();
 };
 
-struct S_00878f60_ImageSpaceManager
+struct ScreenShot_ImageSpaceManager
 {
-    static S_00878f60_ImageSpaceManager* BSShaderManager_GetImageSpaceManager();
+    static ScreenShot_ImageSpaceManager* BSShaderManager_GetImageSpaceManager();
     void ImageSpaceManager_SetCustomViewPort(float a, float b, float c, float d);
     void ImageSpaceManager_ResetViewport();
 };
 
-struct S_00878f60_Player
+struct PlayerCharacter_Player
 {
     void PlayerCharacter_UpdateCamera(bool a, bool b);
     void PlayerCharacter_UpdateFlyCamera(float afDelta, int abFreezeTime);
 };
 
-struct S_00878f60_Mgr
+struct Main_Mgr
 {
-    void Main_DrawWorld(S_00878f60_Texture* apDestination, int abRenderedMenuMode, int abSkipFirstPerson);
+    void Main_DrawWorld(BSRenderedTexture_Texture* apDestination, int abRenderedMenuMode, int abSkipFirstPerson);
     bool TESRegionData_GetPriority();
 };
 
-S_00878f60_Texture* BSRenderedTexture_Create(const S_00878f60_FixedString& aName, unsigned int aiWidth, unsigned int aiHeight,
-                                 S_00878f60_FormatPrefs* arPrefs, int aeMultiSamplePreference, int abDepthBuffer, int apSharedDepthBuffer, int apAliasTex, int uiAliasOffset);
-S_00878f60_MTRender* FUN_004ea970();
+BSRenderedTexture_Texture* BSRenderedTexture_Create(const ScreenShot_FixedString& aName, unsigned int aiWidth, unsigned int aiHeight,
+                                 ScreenShot_FormatPrefs* arPrefs, int aeMultiSamplePreference, int abDepthBuffer, int apSharedDepthBuffer, int apAliasTex, int uiAliasOffset);
+MTRenderingSystem_MTRender* GetSingleton_004ea970();
 int Renderer_GetScreenHeight();
 int Renderer_GetScreenWidth();
 void Warning_005b5e40(const char* fmt, ...);
 unsigned int BSstrlen(const char* s);
 int BSSystemFile_DeleteFileA(const char* path);
 
-extern S_00878f60_Player* DAT_011dea3c;
-extern S_00878f60_Mgr* DAT_011dea0c;
-extern S_00878f60_PixelFormat DAT_011aa2e8;
+extern PlayerCharacter_Player* g_thePlayer_011dea3c_2;
+extern Main_Mgr* g_osGlobals_011dea0c;
+extern ScreenShot_PixelFormat kScreenshotPixelFormat_011aa2e8;
 
-struct S_00878f60_Cam
+struct ScreenShot_Cam
 {
     int unk00;
     int unk04;
@@ -117,12 +117,12 @@ struct S_00878f60_Cam
     int unk40;
 };
 
-struct S_00878f60_RendererObj
+struct ScreenShot_RendererObj
 {
-    S_00878f60_Cam* FUN_00878f20();
+    ScreenShot_Cam* DeallocateSound();
 };
 
-struct S_00878f60_Renderer
+struct D3DDevice_Renderer
 {
     virtual void vf00();
     virtual void vf04();
@@ -177,11 +177,11 @@ struct S_00878f60_Renderer
     virtual void vfC8();
     virtual void vfCC();
     virtual void vfD0();
-    virtual S_00878f60_RendererObj* vfD4();
+    virtual ScreenShot_RendererObj* vfD4();
     IDirect3DDevice9* NiXenonRenderer_GetD3DDevice();
 };
 
-struct S_00878f60_TexData
+struct ScreenShot_TexData
 {
     virtual void vf00();
     virtual void vf04();
@@ -224,12 +224,12 @@ struct S_00878f60_TexData
     virtual void vf98();
     virtual IDirect3DTexture9* vf9C();
     virtual void vfA0();
-    virtual S_00878f60_TexData* vfA4();
+    virtual ScreenShot_TexData* vfA4();
 };
 
-struct S_00878f60_File
+struct NiBinaryStream_File
 {
-    virtual ~S_00878f60_File();
+    virtual ~NiBinaryStream_File();
     virtual void vf04();
     virtual void vf08();
     virtual void vf0C();
@@ -323,11 +323,11 @@ struct S_00878f60_File
     int unk14C;
     int unk150;
     int unk154;
-    S_00878f60_File(const char* name, int mode, unsigned int bufSize, bool b);
+    NiBinaryStream_File(const char* name, int mode, unsigned int bufSize, bool b);
     void NiBinaryStream_Write(const void* data, unsigned int size);
 };
 
-struct S_00878f60_PixelData
+struct NiPixelData_PixelData
 {
     int unk00;
     int unk04;
@@ -358,35 +358,35 @@ struct S_00878f60_PixelData
     int unk68;
     int unk6C;
     int unk70;
-    S_00878f60_PixelData(unsigned int uiWidth, unsigned int uiHeight, const S_00878f60_PixelFormat& kFormat, unsigned int uiMipmapLevels,
+    NiPixelData_PixelData(unsigned int uiWidth, unsigned int uiHeight, const ScreenShot_PixelFormat& kFormat, unsigned int uiMipmapLevels,
                          unsigned int uiFaces);
     static void* operator new(unsigned int size);
-    static void operator delete(void* p);
+    static void operator delete(void* memory, unsigned int size);
     unsigned char* NiPixelData_GetPixels(int mip, int face);
     int DetailedActorPathHandler_GetCurrentNodeIndex();
 };
 
-S_00878f60_Renderer* Renderer_GetNIRenderer();
+D3DDevice_Renderer* Renderer_GetNIRenderer();
 
 // Captures the current render target to a pixel buffer, optionally writes a BMP file, and returns the pixel data.
 // @fnv 0x00878f60
-// src: XBOX_PDB 0x00878f60
+// src: XBOX_RETAIL_PDB 0x00878f60
 // pdb: ScreenShot::TakeSaveGameScreenShot | ScreenShot.obj | retail, upstream name already matches, high
 // pdb params: aiWidth, aiHeight, apScreenshotFileName
 // pdb locals: inewHeight, kprefs, sptexture, puntiledTexture, destinationSurfaceDesc, kPixFmt, pDXRenderer, pdataOut, pLocalSurf, destinationLockRect, ipitch, prenderedTextureCopy, offset, tempMemContext, d3dTextureSurfaceDesc, textureData, ptextureBufferData, ppixelData, dxPixelFormat, ptiledSurface, lockRect, sourceSurfaceDesc, sourceLockRect, pdataIn ...
-S_00878f60_PixelData* ScreenShot_TakeSaveGameScreenShot(int* aiWidth, int* aiHeight, const char* apScreenshotFileName)
+NiPixelData_PixelData* ScreenShot_TakeSaveGameScreenShot(int* aiWidth, int* aiHeight, const char* apScreenshotFileName)
 {
-    S_00878f60_AutoMem theMemContext(0x11, true,
+    ScreenShot_AutoMem theMemContext(0x11, true,
                                      "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Misc\\ScreenShot.cpp", 0x139);
-    S_00878f60_Renderer* r = Renderer_GetNIRenderer();
-    FUN_004ea970()->MTRenderingSystem_StartThreads();
+    D3DDevice_Renderer* r = Renderer_GetNIRenderer();
+    GetSingleton_004ea970()->MTRenderingSystem_StartThreads();
     IDirect3DDevice9* pDevice = r->NiXenonRenderer_GetD3DDevice();
-    S_00878f60_Cam frustum = *r->vfD4()->FUN_00878f20();
-    S_00878f60_FormatPrefs prefs2;
+    ScreenShot_Cam frustum = *r->vfD4()->DeallocateSound();
+    ScreenShot_FormatPrefs prefs2;
     prefs2.m_eMipFlag = 0;
     prefs2.m_eAlphaFormat = 0;
-    S_00878f60_TexPtr eTex(
-        BSRenderedTexture_Create(S_00878f60_FixedString("Screenshot RT"), *aiWidth, *aiHeight, &prefs2, 0, 1, 0, 0, 0));
+    ScreenShot_TexPtr eTex(
+        BSRenderedTexture_Create(ScreenShot_FixedString("Screenshot RT"), *aiWidth, *aiHeight, &prefs2, 0, 1, 0, 0, 0));
     if (!eTex)
     {
         Warning_005b5e40("DEFAULT: (ScreenShot) Unable to create render texture.");
@@ -395,17 +395,17 @@ S_00878f60_PixelData* ScreenShot_TakeSaveGameScreenShot(int* aiWidth, int* aiHei
 
     float aspect = (double)Renderer_GetScreenHeight() / Renderer_GetScreenWidth();
     int outHeight = (int)(*aiHeight * aspect);
-    DAT_011dea3c->PlayerCharacter_UpdateCamera(false, false);
-    S_00878f60_ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_SetCustomViewPort(0.0f, 1.0f, 1.0f, 1.0f - aspect);
-    DAT_011dea0c->Main_DrawWorld(eTex, 0, 0);
-    S_00878f60_ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_ResetViewport();
-    if (DAT_011dea0c->TESRegionData_GetPriority())
-        DAT_011dea3c->PlayerCharacter_UpdateFlyCamera(0.0f, 1);
-    FUN_004ea970()->MTRenderingSystem_SetThreadStage(0, 0x17);
-    FUN_004ea970()->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
-    FUN_004ea970()->MTRenderingSystem_WaitForThreads();
+    g_thePlayer_011dea3c_2->PlayerCharacter_UpdateCamera(false, false);
+    ScreenShot_ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_SetCustomViewPort(0.0f, 1.0f, 1.0f, 1.0f - aspect);
+    g_osGlobals_011dea0c->Main_DrawWorld(eTex, 0, 0);
+    ScreenShot_ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_ResetViewport();
+    if (g_osGlobals_011dea0c->TESRegionData_GetPriority())
+        g_thePlayer_011dea3c_2->PlayerCharacter_UpdateFlyCamera(0.0f, 1);
+    GetSingleton_004ea970()->MTRenderingSystem_SetThreadStage(0, 0x17);
+    GetSingleton_004ea970()->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
+    GetSingleton_004ea970()->MTRenderingSystem_WaitForThreads();
 
-    S_00878f60_TexData* localTexData = eTex->BSRenderedTexture_GetTexture(0)->FUN_0059bb30();
+    ScreenShot_TexData* localTexData = eTex->BSRenderedTexture_GetTexture(0)->GetThreadID_0059bb30();
     localTexData = localTexData->vfA4();
     IDirect3DTexture9* d3dTexture = localTexData->vf9C();
     D3DSURFACE_DESC d3dDesc;
@@ -422,9 +422,9 @@ S_00878f60_PixelData* ScreenShot_TakeSaveGameScreenShot(int* aiWidth, int* aiHei
     rtSurface->Release();
     D3DLOCKED_RECT locked;
     destSurface->LockRect(&locked, 0, D3DLOCK_NOSYSLOCK);
-    const S_00878f60_PixelFormat* pFormat = &DAT_011aa2e8;
+    const ScreenShot_PixelFormat* pFormat = &kScreenshotPixelFormat_011aa2e8;
     *aiHeight = outHeight;
-    S_00878f60_PixelData* thePixelData = new S_00878f60_PixelData(*aiWidth, *aiHeight, *pFormat, 1, 1);
+    NiPixelData_PixelData* thePixelData = new NiPixelData_PixelData(*aiWidth, *aiHeight, *pFormat, 1, 1);
     unsigned char* in = (unsigned char*)locked.pBits;
     unsigned char* dst_ = thePixelData->NiPixelData_GetPixels(0, 0);
     int jVal = 0;
@@ -444,7 +444,7 @@ S_00878f60_PixelData* ScreenShot_TakeSaveGameScreenShot(int* aiWidth, int* aiHei
     if (apScreenshotFileName && BSstrlen(apScreenshotFileName))
     {
         BSSystemFile_DeleteFileA(apScreenshotFileName);
-        S_00878f60_File* file = new S_00878f60_File(apScreenshotFileName, 1, 0x4000, false);
+        NiBinaryStream_File* file = new NiBinaryStream_File(apScreenshotFileName, 1, 0x4000, false);
         if (file->vf20(0, 0))
         {
             unsigned int width = *aiWidth;

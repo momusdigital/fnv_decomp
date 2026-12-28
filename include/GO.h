@@ -38,12 +38,12 @@ public:
     bool IsNotEqual(unsigned int value);
     int GetObjectFlags();
 
-    void* FUN_00418f10(unsigned int flags);
+    void* DeleteAfterDestroyingFields_Class(unsigned int flags);
     void DestroyFields();
-    void FUN_0044aed0(void* value);
+    void AssignRefCountedPointer_0044aed0(void* value);
     void LockFreeMap_MarkedPointer_SetMark(bool flag);
     void* SetTaggedPointer(bool flag, void* value);
-    GO* FUN_008228f0(unsigned int flags);
+    GO* DeleteObject_008228f0(unsigned int flags);
 
     static void* operator new[](std::size_t size);
 };

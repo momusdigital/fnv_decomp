@@ -18,7 +18,7 @@ struct TimedAnimationKey : FloatKeyPrefixView
 bool __cdecl AreRecordsEqual(const FloatKeyPrefixView&, const FloatKeyPrefixView&);
 // Returns false if AreRecordsEqual rejects the keys, otherwise compares the two float fields of the keys for equality.
 // @fnv 0x00a26f30
-// src: GAMEBRYO_LIB 0x00a26f30
+// src: XBOX_RETAIL_PDB 0x00a26f30
 // pdb: NiBezFloatKey::Equal | NiBezFloatKey.obj | retail, upstream name already matches, high
 // pdb params: key0, key1
 // pdb locals: bez0, bez1
@@ -56,7 +56,7 @@ inline NiBinaryStream* NiStream::GetBinaryStream()
 }
 // Reads 4 bytes from the stream's input into pValue and advances the input position by the bytes read.
 // @fnv 0x00a26df0
-// src: XBOX_PDB 0x00a26df0
+// src: XBOX_RETAIL_PDB 0x00a26df0
 // pdb: NiStreamLoadBinary<unsigned int> | NiXenonPersistentSrcTextureRendererData.obj | retail, call graph, medium
 // pdb params: binstream, value
 void NiStreamLoadBinary_float(NiStream* pkStream, void* pValue)
@@ -64,12 +64,12 @@ void NiStreamLoadBinary_float(NiStream* pkStream, void* pValue)
     pkStream->GetBinaryStream()->Read(pValue);
 }
 
-struct Base_00a26eb0
+struct NiAnimationKey_Base
 {
     int _0;
     void NiAnimationKey_LoadBinary(NiStream&);
 };
-struct Holder_00a26eb0 : Base_00a26eb0
+struct LoadBaseAndMemberValue_Holder : NiAnimationKey_Base
 {
     float m;
     void LoadBaseAndMemberValue(NiStream&);
@@ -80,9 +80,9 @@ struct Holder_00a26eb0 : Base_00a26eb0
 // pdb: NiFloatKey::LoadBinary | NiFloatKey.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to NiFloatKey::CreateFromStream
 // pdb params: stream
-void Holder_00a26eb0::LoadBaseAndMemberValue(NiStream& stream)
+void LoadBaseAndMemberValue_Holder::LoadBaseAndMemberValue(NiStream& stream)
 {
-    Base_00a26eb0::NiAnimationKey_LoadBinary(stream);
+    NiAnimationKey_Base::NiAnimationKey_LoadBinary(stream);
     stream.GetBinaryStream()->Read(static_cast<void*>(&m));
 }
 
@@ -134,6 +134,7 @@ extern BA26E20Func g_apfnA26E20IsPosed[];
 
 // Registers the float-key operations in the global function tables and key-size table, returning 1 on first registration and 0 if already registered.
 // @fnv 0x00a26e20
+// src: XBOX_RETAIL_PDB 0x00a26e20
 // pdb: NiFloatKey::RegisterLoader | NiFloatKey.obj | retail, object-file run extension, low
 // pdb note: debug build links it to NiFloatKey::GenInterpDefault
 int __cdecl RegisterFloatKeyOps()
@@ -223,7 +224,7 @@ float NiFloatKey::GetValueAtTime(float fTime, NiFloatKey* pkKeys, KeyType eType,
 }
 
 typedef void(__cdecl* FloatKeyInterpolation)(float, const NiFloatKey*, const NiFloatKey*, float*);
-extern FloatKeyInterpolation DAT_011f3c90[];
+extern FloatKeyInterpolation g_apfnA26E20Insert_011f3c90[];
 
 static inline const NiFloatKey& FloatKeyAt(const NiFloatKey* keys, unsigned int i, unsigned char keySize)
 {
@@ -264,7 +265,7 @@ float NiFloatKey::InterpolatePosition(float time, NiFloatKey* keys, KeyType type
     if (next < count)
     {
         float t = (time - lastTime) / (nextTime - lastTime);
-        DAT_011f3c90[type](t, &FloatKeyAt(keys, last, keySize), &FloatKeyAt(keys, next, keySize), &result);
+        g_apfnA26E20Insert_011f3c90[type](t, &FloatKeyAt(keys, last, keySize), &FloatKeyAt(keys, next, keySize), &result);
     }
     else
         result = FloatKeyAt(keys, last, keySize).m_fValue;

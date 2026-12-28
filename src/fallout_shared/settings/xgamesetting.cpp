@@ -7,6 +7,7 @@
 
 // Reads a DATA chunk from the current TESFile and stores its payload into the setting according to the setting's type.
 // @fnv 0x004f8860
+// src: XBOX_RETAIL_PDB 0x004f8860
 // pdb: GameSettingCollection::ReadSetting | XGameSetting.obj | retail, vtable slot, high
 // pdb params: arSetting
 // pdb locals: bres, pfile, pmessage
@@ -40,6 +41,7 @@ bool GameSettingCollection::ReadSetting(Setting& arSetting)
 
 // Reads a setting from the file by key, returning whether a matching setting was found and read, then closes the file.
 // @fnv 0x004f89c0
+// src: XBOX_RETAIL_PDB 0x004f89c0
 // pdb: GameSettingCollection::ReadSetting | XGameSetting.obj | retail, vtable slot, high
 // pdb params: arSetting
 // pdb locals: bres, pfile, pmessage
@@ -81,44 +83,45 @@ bool GameSettingCollection::Open(bool)
 void __cdecl _Deallocate(void*);
 // Retained: the shared setting-collection headers do not declare the destruction
 // helpers at 0x00404b40/0x00404b70 needed to compile this matching body.
-struct S00404b40
+struct GameSettingCollection_View
 {
-    void FUN_00404b70();
+    void GameSettingCollection_Class();
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_00404b70, frees this with _Deallocate when flags has bit 1 set, and returns this.
+// Calls GameSettingCollection_Class, frees this with _Deallocate when flags has bit 1 set, and returns this.
 // @fnv 0x00404b40
 // pdb: GameSettingCollection::`scalar deleting destructor' | EffectItem.obj | debug, vtable slot, medium
-void* S00404b40::DestroyIfFlagged(unsigned int flags)
+void* GameSettingCollection_View::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00404b70();
+    GameSettingCollection_Class();
     if (flags & 1)
         _Deallocate(this);
     return this;
 }
 
-char* _FUN_00a7d330(char const*);
+char* NiGetViewerString_00a7d330(char const*);
 char* __cdecl NiGetViewerString_00a7d510(char const*, unsigned int);
 // Retained: SettingCollectionMap and GameSettingCollection do not yet declare
 // the viewer-string helpers at 0x00404fd0 and 0x004f8800, respectively.
-struct Base00404fd0
+struct SettingCollectionMap_Setting_Base
 {
-    unsigned int GetViewerStrings_00404fd0(NiTPrimitiveArray<unsigned int>*);
+    unsigned int GetViewerStrings(NiTPrimitiveArray<unsigned int>*);
 };
-struct Holder004f8800 : Base00404fd0
+struct GameSettingCollection_Holder : SettingCollectionMap_Setting_Base
 {
     unsigned int AddGameSettingsStrings(NiTPrimitiveArray<unsigned int>*);
 };
-// Adds "GameSettings" and "Total GameSettings" strings to apStrings and returns the count from FUN_00404fd0.
+// Adds "GameSettings" and "Total GameSettings" strings to apStrings and returns the count from GetViewerStrings.
 // @fnv 0x004f8800
+// src: XBOX_RETAIL_PDB 0x004f8800
 // pdb: GameSettingCollection::GetViewerStrings | XGameSetting.obj | retail, string-set bridge, high
 // pdb params: apStringsA
 // pdb locals: I
-unsigned int Holder004f8800::AddGameSettingsStrings(NiTPrimitiveArray<unsigned int>* apStringsA)
+unsigned int GameSettingCollection_Holder::AddGameSettingsStrings(NiTPrimitiveArray<unsigned int>* apStringsA)
 {
     unsigned int I;
-    apStringsA->AddFirstEmpty((unsigned int)_FUN_00a7d330("GameSettings"));
-    I = GetViewerStrings_00404fd0(apStringsA);
+    apStringsA->AddFirstEmpty((unsigned int)NiGetViewerString_00a7d330("GameSettings"));
+    I = GetViewerStrings(apStringsA);
     apStringsA->AddFirstEmpty((unsigned int)NiGetViewerString_00a7d510("Total GameSettings", I));
     return I;
 }
@@ -131,6 +134,7 @@ struct Pad12
 };
 // Appends element to the array, growing it by m_usGrowBy if full, and returns the index it was stored at.
 // @fnv 0x00c4c8d0
+// src: XBOX_DEBUG_PDB 0x00c4c8d0
 // pdb: NiTArray<BSAttachPointPair *,NiTMallocInterface<BSAttachPointPair *> >::Add | BSAttachPoints.obj | debug, call graph, medium
 // pdb params: element
 unsigned int StrArr::Add(char*& element)
@@ -139,16 +143,16 @@ unsigned int StrArr::Add(char*& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_00c4c920(uiIndex + m_usGrowBy);
+            SetSize_00c4c920(uiIndex + m_usGrowBy);
         SetAt(uiIndex, element);
         return uiIndex;
     }
 }
 
-char* __cdecl FUN_00ec7750(const char* key, const char* name);
+char* __cdecl strstr_00ec7750(const char* key, const char* name);
 
 // @fnv 0x00c4bd20
-// src: COMMUNITY 0x00c4bd20
+// src: XBOX_DEBUG_PDB 0x00c4bd20
 // pdb: BSUtilities::GetSequenceFileName | BSUtilities.obj | debug, upstream name already matches, high
 // pdb params: apSequence
 // pdb locals: pfname, pname
@@ -160,7 +164,7 @@ int __cdecl BSUtilities_GetSequenceFileName(Setting* apSequence)
     const char* p = n;
     if (p)
     {
-        dst = FUN_00ec7750(p, "_:");
+        dst = strstr_00ec7750(p, "_:");
         if (dst)
         {
             dst += 2;

@@ -10,19 +10,19 @@
 // to their real unit once identified.
 // src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct S_d2f5a0_Obj {
+struct invalidateTim_Class {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(int a);
 };
-struct S_d2f5a0_Entry {
+struct hkpBvTreeAgent_Entry {
     int unk0; int unk4;
-    S_d2f5a0_Obj* m_obj;
+    invalidateTim_Class* m_obj;
 };
-typedef hkArrayBase<S_d2f5a0_Entry> S_d2f5a0_Array;
-struct S_d2f5a0 {
+typedef hkArrayBase<hkpBvTreeAgent_Entry> invalidateTim_Array;
+struct hkpBvTreeAgent_View {
     int unk0; int unk4; int unk8;
-    S_d2f5a0_Array m_aiIndexedValues;
+    invalidateTim_Array m_aiIndexedValues;
     void hkpBvTreeAgent_invalidateTim(int input);
 };
 struct TargetObject {
@@ -51,7 +51,7 @@ struct Allocator {
     virtual void* allocate(int size);
 };
 struct Global { int unk00; int unk04; int unk08; int unk0c; Allocator* allocator; };
-struct Built { int field00; short field04; int field08; void __thiscall FUN_00d2f980(int); };
+struct Built { int field00; short field04; int field08; void __thiscall S__Array_Class(int); };
 extern "C" Global* __cdecl hkMemoryRouter_getInstance();
 void __cdecl hkpBvTreeAgent_createShapeBvAgent(int bodyA, int bodyB, int input, int mgr);
 void __cdecl hkpBvTreeAgent_staticLinearCast(void* apFirst, void* apSecond, void* apThird,
@@ -118,22 +118,22 @@ public:
     virtual ~D2FA00ShapeAgent();
 };
 D2FA00Agent* __cdecl hkpBvTreeAgent_createBvTreeShapeAgent(const void* bodyA, const void* bodyB, const void* input, void* mgr);
-extern char str_010ce9a4[];
-extern char str_010ce9ac[];
+extern char str_Agent[];
+extern char str_AgentPtrs[];
 extern "C" void* __cdecl hkStatisticsCollector_getAllocatedSize(void* p, int size);
-struct S_00d2f8f0_Elem {
+struct hkpBvTreeAgent_Elem {
     int unk00;
     int unk04;
     int unk08;
 };
-struct S_00d2f8f0_Array {
-    S_00d2f8f0_Elem* m_pEntries;
+struct calcContentStatistics_Array {
+    hkpBvTreeAgent_Elem* m_pEntries;
     int m_iArrayLength;
 
-    S_00d2f8f0_Elem* begin() const { return m_pEntries; }
-    S_00d2f8f0_Elem* end() const { return m_pEntries + m_iArrayLength; }
+    hkpBvTreeAgent_Elem* begin() const { return m_pEntries; }
+    hkpBvTreeAgent_Elem* end() const { return m_pEntries + m_iArrayLength; }
 };
-struct S_00d2f8f0_ArgVtbl {
+struct hkpBvTreeAgent_ArgVtbl {
     void* unk00;
     void* unk04;
     void* unk08;
@@ -141,21 +141,21 @@ struct S_00d2f8f0_ArgVtbl {
     void* unk10;
     void (__thiscall *unk14)(void*, int, char*, void*, int, void*);
 };
-struct S_00d2f8f0_Arg {
-    S_00d2f8f0_ArgVtbl* m_pVtbl;
+struct hkpBvTreeAgent_Arg {
+    hkpBvTreeAgent_ArgVtbl* m_pVtbl;
     int unk04;
     int unk08;
     int unk0c;
     char m_bFlag10;
 };
-struct S_00d2f8f0 {
+struct hkpBvTreeAgent {
     int unk00;
     int unk04;
     int unk08;
-    S_00d2f8f0_Array m_aiIndexedValues;
+    calcContentStatistics_Array m_aiIndexedValues;
     int m_iFlags;
 
-    void WriteToStream(S_00d2f8f0_Arg* collector, int cls);
+    void WriteToStream(hkpBvTreeAgent_Arg* collector, int cls);
 };
 class ListenerD2F5 {
 public:
@@ -499,7 +499,7 @@ template<class T> __forceinline void SolFreeStack(T* p) {SolRouter::GetMonitorSt
 extern void __cdecl hkArrayUtil__reserve(SolHeap&,void*,int,int);
 extern void __cdecl hkMemUtil_memMove(void*,const void*,int);
 extern void __cdecl hkSetOutOfMemoryState(int);
-extern char DAT_011b4284,DAT_01268ad4;
+extern char g_bSharedByteFlag,g_bBvTreeAgentOptionEnabled;
 struct SolSortState {};
 extern void __cdecl QuickSortRange(unsigned*,int,int,SolSortState);
 struct SolPlace;
@@ -790,7 +790,7 @@ class VCompD3
 		__m128 m_uiMask;
 };
 
-extern const __declspec(align(16)) UInt32D3 DAT_010c44d0[4];
+extern const __declspec(align(16)) UInt32D3 negateMask_010c44d0[4];
 
 class Mat3D3;
 class RotD3;
@@ -876,7 +876,7 @@ inline void Vec4D3::setCross( const Vec4D3& a, const Vec4D3& b )
 	m_vComponents = _mm_sub_ps( c0, c1 );
 }
 inline VCompD3 Vec4D3::compareLessThanEqual4( const Vec4D3& a ) const { VCompD3 m; m.m_uiMask = _mm_cmple_ps( m_vComponents, a.m_vComponents ); return m; }
-inline void Vec4D3::setNeg4( const Vec4D3& v ) { m_vComponents = _mm_xor_ps( v.m_vComponents, *(const __m128*)&DAT_010c44d0 ); }
+inline void Vec4D3::setNeg4( const Vec4D3& v ) { m_vComponents = _mm_xor_ps( v.m_vComponents, *(const __m128*)&negateMask_010c44d0 ); }
 inline void Vec4D3::setMin4( const Vec4D3& a, const Vec4D3& b ) { m_vComponents = _mm_min_ps( a.getQuad(), b.getQuad() ); }
 inline void Vec4D3::setMax4( const Vec4D3& a, const Vec4D3& b ) { m_vComponents = _mm_max_ps( a.getQuad(), b.getQuad() ); }
 inline void Vec4D3::rotInvDir( const RotD3& r, const Vec4D3& b )
@@ -1375,12 +1375,12 @@ struct TlsSlotD3
 	unsigned long m_slotID;
 };
 
-extern TlsSlotD3<MonitorD3*> DAT_0126835c;
+extern TlsSlotD3<MonitorD3*> g_pMonitorStream_0126835c;
 
 class MonitorD3
 {
 	public:
-		static MonitorD3& GetMonitorStream() { return *DAT_0126835c.getData(); }
+		static MonitorD3& GetMonitorStream() { return *g_pMonitorStream_0126835c.getData(); }
 		__forceinline char* __cdecl GetStreamEnd() { return m_kRayEnd.val(); }
 		__forceinline char* __cdecl getCapacityMinus16() { return m_pCurrentCommand.val(); }
 		__forceinline BoolD3 __cdecl memoryAvailable() { return GetStreamEnd() < getCapacityMinus16(); }
@@ -2020,7 +2020,7 @@ inline void BvTreeAgentD3::prepareCollisionPartnersProcess( const hkpCdBody& bod
 			const MotionStateD3* msB = reinterpret_cast<const MotionStateD3*>(bodyB.GetMotionState());
 			SweptUtilD3::calcTimInfo( *msA, *msB, input.m_pStepInfo.m_deltaTime, linearTimInfo );
 		}
-		AabbD3* cachedAabb = ( reinterpret_cast<const BoolD3&>(DAT_011b4284) ) ? &m_kBoundingBox : 0;
+		AabbD3* cachedAabb = ( reinterpret_cast<const BoolD3&>(g_bSharedByteFlag) ) ? &m_kBoundingBox : 0;
 		prepareSuccessfull = BuildCollisionHitList( bodyA, bodyB, bTa, linearTimInfo, input, cachedAabb, hitList );
 	}
 
@@ -2035,7 +2035,7 @@ inline void BvTreeAgentD3::prepareCollisionPartnersProcess( const hkpCdBody& bod
 		DispatchHelperD3 helper( bodyB );
 		helper.m_shapeContainerB = shapeContainer;
 
-		if ( reinterpret_cast<const BoolD3&>(DAT_01268ad4) )
+		if ( reinterpret_cast<const BoolD3&>(g_bBvTreeAgentOptionEnabled) )
 		{
 			DispatchUtilD3<KeyD3, EntryInfoD3, DispatchHelperD3>::fastUpdate( m_kEntries, hitList, bodyA, bodyB, input, m_pContactManager, constraintOwner, helper );
 		}
@@ -2048,7 +2048,7 @@ inline void BvTreeAgentD3::prepareCollisionPartnersProcess( const hkpCdBody& bod
 }
 
 // @fnv 0x00d302d0
-// src: HAVOK_SRC 0x00d302d0
+// src: XBOX_RETAIL_PDB 0x00d302d0
 // pdb: hkpBvTreeAgent::processCollision | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, result
 // pdb locals: modifiedBodyB, shapeBuffer, assertBuf, ostr

@@ -13,7 +13,7 @@ public:
     virtual void vf36();
     virtual bool vf37();
 
-    bool Clear_006824e0();
+    bool IsTaskFinished();
 
     int m_eStatus;
 };

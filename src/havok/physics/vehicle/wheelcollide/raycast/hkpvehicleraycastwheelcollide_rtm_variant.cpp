@@ -7,7 +7,7 @@
 // Preserve the unit's original SIMD value type: the SDK union's additional
 // integer lanes change VC9 RTM alias analysis and instruction scheduling.
 #define _INCLUDED_MM2
-// Exe 0x00e42190 FUN_00e42190: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e42190 getCollisionOutputFromCastResult: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -128,7 +128,7 @@ __forceinline void PointVelocity(const MotionData& motion, const hkVector4& poin
     out.add4(motion.linearVelocity);
 }
 // @fnv 0x00e42190
-// src: HAVOK_SRC 0x00e42190
+// src: XBOX_RETAIL_PDB 0x00e42190
 // pdb: hkpVehicleRayCastWheelCollide::getCollisionOutputFromCastResult | hkpVehicleRayCastWheelCollide.obj | retail, upstream name already matches, high
 // pdb params: vehicle, wheelInfoNum, rayCastOutput, cdInfo
 // pdb locals: hitDistance, assertBuf, ostr, groundVelocityAtContactPoint, chassis_velocity_at_contactPoint

@@ -8,7 +8,7 @@ class ExtraCombatStyle : public BSExtraData
 {
 public:
     bool Compare(BSExtraData* apCompare) override;
-    bool Compare_00437300(BSExtraData* apCompare);
+    bool ExtraCombatStyle_Compare(BSExtraData* apCompare);
 
     TESCombatStyle* m_pCombatStyle;
 };

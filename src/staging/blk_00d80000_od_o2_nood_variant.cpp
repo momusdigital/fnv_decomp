@@ -103,14 +103,14 @@ struct ObjD85 : BaseD85
     int unk124;
     int unk128;
     int unk12c;
-    ObjD85& ProcessAndReturnValue_00d85ba0(const ObjD85& o);
+    ObjD85& CopyRagdollAtoms(const ObjD85& o);
 };
 
 // @fnv 0x00d85ba0
-// src: GUESS 0x00d85ba0 (confidence: low)
+// src: GUESS 0x00d85ba0 (confidence: medium)
 // pdb: hkpRagdollConstraintData::Atoms::operator= | hkpConstraintDataCloningUtil.obj | retail, call graph, medium
 // pdb params: __that
-ObjD85& ObjD85::ProcessAndReturnValue_00d85ba0(const ObjD85& o)
+ObjD85& ObjD85::CopyRagdollAtoms(const ObjD85& o)
 {
     Assign(o);
     unk90 = o.unk90;
@@ -157,12 +157,12 @@ struct __declspec(align(16)) StandinClass
     __m128 value60;
     __m128 value70;
     __m128 value80;
-    StandinClass& ComputeValue_00d85300(const StandinClass* source);
+    StandinClass& Assign(const StandinClass* source);
 };
 
 // @fnv 0x00d85300
 // src: GUESS 0x00d85300 (confidence: low)
-StandinClass& StandinClass::ComputeValue_00d85300(const StandinClass* source)
+StandinClass& StandinClass::Assign(const StandinClass* source)
 {
     unk00 = source->unk00;
     value10 = source->value10;
@@ -196,7 +196,7 @@ __forceinline int hkpSimpleContactConstraintAtom::getContactPointPropertiesStrid
     return m_contactPointPropertiesStriding;
 }
 
-namespace fnv_00d925b0 {
+namespace fnv_copyContents {
 typedef unsigned int hkUint32;
 
 struct __declspec(align(16)) hkpSimpleContactConstraintDataInfo
@@ -246,7 +246,7 @@ void hkpSimpleContactConstraintAtomUtil_copyContents(hkpSimpleContactConstraintA
         srcProps = (const UInt32Value*)((const char*)srcProps + striding);
     }
 }
-}  // namespace fnv_00d925b0
+}  // namespace fnv_copyContents
 
 inline void hkTransform::setIdentity()
 {
@@ -294,11 +294,11 @@ struct ShapeWithTransforms : ShapeStub
 };
 
 // @fnv 0x00d84ee0
-// src: GUESS 0x00d84ee0 (confidence: low)
+// src: GUESS 0x00d84ee0 (confidence: medium)
 // pdb: hkpConstraintPivotsUtil::getPivotTransform | hkpConstraintPivotsUtil.obj | retail, object-file run extension, low
 // pdb params: data, index, pivot
 // pdb locals: assertBuf, ostr
-void hkTransform_ProcessEntries_00d84ee0(ShapeStub* shape, int key, hkTransform* out)
+void GetShapePivotTransform(ShapeStub* shape, int key, hkTransform* out)
 {
     for (;;)
     {

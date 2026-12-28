@@ -37,6 +37,7 @@ void* NavMeshSearchFlee::DestroyIfFlagged(unsigned int flags)
 
 // Initializes the vtable pointer and clears the fields at offsets 0x20a4 and 0x20a8.
 // @fnv 0x006ab410
+// src: XBOX_RETAIL_PDB 0x006ab410
 // pdb: NavMeshSearchMaxCost::NavMeshSearchMaxCost | NavMeshSearchMaxCost.obj | retail, upstream name already matches, high
 NavMeshSearchMaxCost::NavMeshSearchMaxCost()
 {
@@ -50,17 +51,18 @@ template <class N, class L> class AStarNode
   public:
     unsigned int unk0, unk4;
     N kNode;
-    const N& FUN_00413f40() const;
+    const N& GetName_Class() const;
 };
 extern double _gModifierZero;
 
 // @fnv 0x006a9a70
+// src: XBOX_RETAIL_PDB 0x006a9a70
 // pdb: NavMeshSearchFlee::IsGoalNode | NavMeshSearchFlee.obj | retail, vtable slot, high
 // pdb params: apNode
 // pdb locals: pdest, fscore, nodeCenter, fsqrLength, spmeshPtr, sgoalTri, thisNode, destinationVec, originDestinationVec
 bool NavMeshSearchFlee::IsNodeValid(const AStarNode<NavMeshTriangleReference, NavMeshTriangleEdgeReference>* apNode)
 {
-    PathingLocation* pdest = pCurrentRequest->NiAVObject_GetRotate_006a9540();
+    PathingLocation* pdest = pCurrentRequest->NiAVObject_GetLocalTransform();
     float fscore;
     if (bFavorGoingTowardsGoal)
     {
@@ -68,7 +70,7 @@ bool NavMeshSearchFlee::IsNodeValid(const AStarNode<NavMeshTriangleReference, Na
         unsigned short sgoalTri;
         if (pdest->FindNavMeshTriangle(spmeshPtr, sgoalTri))
         {
-            const NavMeshTriangleReference* thisNode = &apNode->FUN_00413f40();
+            const NavMeshTriangleReference* thisNode = &apNode->GetName_Class();
             if ((unsigned int)thisNode->m_pLocationNavMesh == static_cast<unsigned int>(spmeshPtr) &&
                 thisNode->m_usTriangleIdentifier == sgoalTri)
                 return true;
@@ -77,15 +79,15 @@ bool NavMeshSearchFlee::IsNodeValid(const AStarNode<NavMeshTriangleReference, Na
     if (apNode == GetFieldAt2050())
         return false;
     NiPoint3 nodeCenter = apNode->kNode.FastNavMeshTriLocation_GetLocation();
-    float fsqrLength = (pCurrentRequest->GetOrigin()->FUN_005c3420() - nodeCenter).GetSquaredXYLength();
+    float fsqrLength = (pCurrentRequest->GetOrigin()->GetLocation_005c3420() - nodeCenter).GetSquaredXYLength();
     if (fsqrLength < static_cast<const PathingRequest*>(pCurrentRequest)->GetFloatAtOffsetB0() *
                         static_cast<const PathingRequest*>(pCurrentRequest)->GetFloatAtOffsetB0())
         return false;
     if (bFavorGoingTowardsGoal)
     {
         NiPoint3 destinationVec = GoalLocation - nodeCenter;
-        NiPoint3 originDestinationVec = pCurrentRequest->GetOrigin()->FUN_005c3420() - GoalLocation;
-        if (originDestinationVec.FUN_004a7290() < destinationVec.FUN_004a7290())
+        NiPoint3 originDestinationVec = pCurrentRequest->GetOrigin()->GetLocation_005c3420() - GoalLocation;
+        if (originDestinationVec.BSMultiBound_QShape() < destinationVec.BSMultiBound_QShape())
             return false;
     }
     fscore = 0.0f;
@@ -138,6 +140,7 @@ void NavMeshSearchFlee::SetNodeFleeCost(AStarNode<NavMeshTriangleReference, NavM
 // the class vtable pointer into the object and then runs the base class
 // destructor on the same object.
 // @fnv 0x006a92c0
+// src: XBOX_DEBUG_PDB 0x006a92c0
 // pdb: NavMeshSearchFlee::~NavMeshSearchFlee | NavMeshSearchFlee.obj | debug, upstream name already matches, high
 NavMeshSearchFlee::~NavMeshSearchFlee()
 {}
@@ -168,20 +171,20 @@ bool NavMeshSearchFlee::BuildNodePath(PathingRequest* apRequest, const FleeStart
 {
     pCurrentRequest = apRequest;
     reinterpret_cast<FleeStartNode&>(StartNode) = *aStartNode;
-    NiPoint3 a = apRequest->GetOrigin()->FUN_005c3420();
+    NiPoint3 a = apRequest->GetOrigin()->GetLocation_005c3420();
     reinterpret_cast<NiPoint3&>(AvoidNodeCenter) = NiPoint3_ZERO;
     fDistanceUpperBound = static_cast<const PathingRequest*>(apRequest)->GetFloatAtOffsetB0();
     if (static_cast<const PathingRequest*>(pCurrentRequest)->GetString())
         static_cast<FleeAvoidNodes*>(static_cast<const PathingRequest*>(pCurrentRequest)->GetString())->PathingAvoidNodeArray_ComputeCenter(a, AvoidNodeCenter);
     AStarNode<NavMeshTriangleReference, NavMeshTriangleEdgeReference>* p =
-        FUN_006a7c90(GetKeyForNode_006a94f0(aStartNode->m_pLocationNavMesh, aStartNode->m_usTriangleIdentifier), aStartNode, 0.0f);
+        AddStartNode(GetKeyForNode(aStartNode->m_pLocationNavMesh, aStartNode->m_usTriangleIdentifier), aStartNode, 0.0f);
     SetNodeFleeCost(p, aStartNode->m_pLocationNavMesh, aStartNode->m_usTriangleIdentifier);
-    if (!apRequest->NiAVObject_GetRotate_006a9540()->PathingLocation_QUnused())
+    if (!apRequest->NiAVObject_GetLocalTransform()->PathingLocation_QUnused())
     {
         bFavorGoingTowardsGoal = true;
-        GoalLocation = pCurrentRequest->NiAVObject_GetRotate_006a9540()->FUN_005c3420();
+        GoalLocation = pCurrentRequest->NiAVObject_GetLocalTransform()->GetLocation_005c3420();
     }
-    bool h = FUN_006a7d60(apReturnNodeArray, apReturnLinkArray, pCurrentRequest->GetByteAtOffset9B());
+    bool h = AStarSearch_NavMeshSearchNode_NavMeshSearchLink_Search(apReturnNodeArray, apReturnLinkArray, pCurrentRequest->GetByteAtOffset9B());
     if (!h && !apReturnNodeArray->NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
     {
         const NavMeshTriangleReference* f = apReturnNodeArray->GetLastElement();
@@ -189,7 +192,7 @@ bool NavMeshSearchFlee::BuildNodePath(PathingRequest* apRequest, const FleeStart
         float s = static_cast<const PathingRequest*>(pCurrentRequest)->GetFloatAtOffsetB0() * 0.5;
         s = BSMIN(s, 256.0f);
         NiPoint3 i = a - eb;
-        if (i.FUN_004a7290() > s * s)
+        if (i.BSMultiBound_QShape() > s * s)
             h = true;
     }
     return h;
@@ -204,7 +207,7 @@ struct Threshold
     float* Float();
 };
 extern Threshold g_threshold;
-float __cdecl BSMAX_00404010(float, float);
+float __cdecl PrjMax_00404010(float, float);
 // pdb: structure EdgeExtraInfo, size 0xc (here 0x4), 2 members
 struct EdgeExtraInfo
 {
@@ -212,7 +215,7 @@ struct EdgeExtraInfo
 };
 struct DoorBase
 {
-    bool FUN_00518000();
+    bool IsTeleportDoor();
 };
 struct Door
 {
@@ -240,9 +243,10 @@ struct NodeGeometry
 };
 struct NodeArray
 {
-    void FUN_007cb2e0(Node*&);
+    void AddUninitialized(Node*&);
 };
 // @fnv 0x006a9620
+// src: XBOX_RETAIL_PDB 0x006a9620
 // pdb: NavMeshSearchFlee::GetNodeConnections | NavMeshSearchFlee.obj | retail, vtable slot, high
 // pdb params: apNode, apRetNodes
 // pdb locals: pavoidNodes, aNodeCenter, avoidDir, pmutableNode, i, potherMesh, iotherEdge, usotherTri, fdoorMultiplier, pextra, toOtherNode, fcost, pnode, nodeCenter, doorID, pdoor, doorLock, bmustPick, lockData, ftowardThreat, unitToOtherNode, fdistToGoal
@@ -273,13 +277,13 @@ bool NavMeshSearchFlee::ExpandNode(Node* apNode, NodeArray* apRetNodes)
             if (next && next->type == 1)
                 continue;
             float delta = 1.0f;
-            if (edgeData->FUN_005582f0(triangle)->FUN_00691140(0x1000))
+            if (edgeData->NavMesh_GetTriangle(triangle)->GetFlag_00691140(0x1000))
             {
-                if (pCurrentRequest->FUN_0073cb80())
+                if (pCurrentRequest->ReadState98())
                     continue;
                 else
                 {
-                    unsigned int door = *edgeData->FUN_00699af0(triangle);
+                    unsigned int door = *edgeData->GetClosedDoorInfo_00699af0(triangle);
                     Door* id = TESForm_GetFormByNumericID(door);
                     if (id)
                     {
@@ -288,17 +292,17 @@ bool NavMeshSearchFlee::ExpandNode(Node* apNode, NodeArray* apRetNodes)
                         bool actor;
                         if (!result.CanUnlockDoor(lock, reinterpret_cast<TESObjectREFR*>(id), actor))
                             continue;
-                        if (id->BGSSaveFormBuffer_GetForm()->FUN_00518000())
+                        if (id->BGSSaveFormBuffer_GetForm()->IsTeleportDoor())
                             delta = 100.0f;
                     }
                 }
             }
             if (static_cast<const PathingRequest*>(pCurrentRequest)->GetFloatAtOffset68() > *g_threshold.Float() &&
-                edgeData->FUN_005582f0(triangle)->FUN_00691140(0x10))
+                edgeData->NavMesh_GetTriangle(triangle)->GetFlag_00691140(0x10))
                 continue;
             Node* neighbour;
             // Adjacent triangle centre and displacement from the current node.
-            NiPoint3 multiplier = edgeData->FUN_00558220(triangle);
+            NiPoint3 multiplier = edgeData->GetCenter(triangle);
             NiPoint3 cost = reinterpret_cast<const NiPoint3&>(multiplier) - direction;
             // Accumulated path cost.
             float extra = static_cast<const NiPoint3&>(cost).Length() * delta + apNode->cost;
@@ -307,7 +311,7 @@ bool NavMeshSearchFlee::ExpandNode(Node* apNode, NodeArray* apRetNodes)
                 extra += static_cast<const PathingRequest*>(pCurrentRequest)->GetString()->GetAvoidanceAtPoint(multiplier);
                 NiPoint3 penalty = cost;
                 penalty.Unitize();
-                float travel = BSMAX_00404010(0.0f, penalty.Dot(reinterpret_cast<NiPoint3&>(position)));
+                float travel = PrjMax_00404010(0.0f, penalty.Dot(reinterpret_cast<NiPoint3&>(position)));
                 extra += travel * g_positionWeight;
             }
             if (bFavorGoingTowardsGoal)
@@ -316,7 +320,7 @@ bool NavMeshSearchFlee::ExpandNode(Node* apNode, NodeArray* apRetNodes)
                                   reinterpret_cast<const NiPoint3&>(GoalLocation)).Length();
                 extra += distance * 10.0;
             }
-            switch (FUN_006a7e00(GetKeyForNode_006a94f0(), edgeData, triangle, extra, &neighbour))
+            switch (GetOrCreateAStarNode(GetKeyForNode(), edgeData, triangle, extra, &neighbour))
             {
             case 0:
                 SetNodeFleeCost(reinterpret_cast<SearchNode*>(neighbour), edgeData, triangle);
@@ -324,7 +328,7 @@ bool NavMeshSearchFlee::ExpandNode(Node* apNode, NodeArray* apRetNodes)
                 neighbour->parentMesh = apNode->edgeData;
                 neighbour->parentTriangle = apNode->triangle;
                 neighbour->parentEdge = edge;
-                apRetNodes->FUN_007cb2e0(neighbour);
+                apRetNodes->AddUninitialized(neighbour);
                 break;
             }
         }

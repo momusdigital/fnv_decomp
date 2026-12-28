@@ -4,12 +4,12 @@
 
 #include "tesfurniture_tesfurniture.h"
 
-// Adjustor (this-adjusting) thunk for FUN_00509a00: "sub ecx, 0x3c; jmp Destroy".
+// Adjustor (this-adjusting) thunk for ForwardFurnitureModelSlot4: "sub ecx, 0x3c; jmp Destroy".
 // PrimaryBase is a vtable pointer plus 14 int members (4 + 56 = 0x3c), so the secondary
 // base sub-object is moved back by 0x3c before tail-jumping to the final overrider.
 struct PrimaryBase
 {
-    virtual void AdjustThisAndForward_00509a00();
+    virtual void ForwardFurnitureModelSlot4();
     int unk04;
     int unk08;
     int unk0C;
@@ -28,7 +28,7 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void AdjustThisAndForward_00509a00();
+    virtual void ForwardFurnitureModelSlot4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
@@ -36,7 +36,7 @@ struct Derived : PrimaryBase, SecondaryBase
     Derived();
 // @fnv 0x00509a00
 // src: GUESS 0x00509a00 (confidence: low)
-    virtual void AdjustThisAndForward_00509a00();
+    virtual void ForwardFurnitureModelSlot4();
 };
 
 Derived::Derived()

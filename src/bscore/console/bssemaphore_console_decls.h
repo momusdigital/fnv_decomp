@@ -3,5 +3,5 @@
 #define BSSEMAPHORE_CONSOLE_DECLS_H
 
 typedef void*(__stdcall* BSSemaphoreCreateProc)(void*, int, int, const char*);
-extern "C" BSSemaphoreCreateProc DAT_00fdf0b4;
+extern "C" BSSemaphoreCreateProc g_pfnCreateSemaphoreA;
 #endif

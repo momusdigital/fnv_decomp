@@ -14,6 +14,7 @@ int __stdcall NiBoolInterpolator_ReturnConstant_5(unsigned short usChannel)
 }
 
 // @fnv 0x00a53080
+// src: XBOX_RETAIL_PDB 0x00a53080
 unsigned int NiBoolInterpolator::GetColorKeyCount(unsigned short usChannel) const
 {
     NiBoolData* p = m_spBoolData.m_pObject;
@@ -23,6 +24,7 @@ unsigned int NiBoolInterpolator::GetColorKeyCount(unsigned short usChannel) cons
 }
 
 // @fnv 0x00a53090
+// src: XBOX_RETAIL_PDB 0x00a53090
 NiAnimationKey* NiBoolInterpolator::GetChannelKeys(unsigned short usChannel) const
 {
     NiBoolData* p = m_spBoolData.m_pObject;
@@ -35,10 +37,10 @@ NiAnimationKey* NiBoolInterpolator::GetChannelKeys(unsigned short usChannel) con
 void __cdecl BSPackedAdditionalGeometryData_RegisterStreamables();
 void __cdecl bhkCharacterProxy_IsEqual();
 void __cdecl NiKeyBasedInterpolator_LinkObject();
-void __cdecl FUN_00a3cbf0();
+void __cdecl NiKeyBasedInterpolator_GetViewerStrings();
 
 // @fnv 0x00a3c5b0
-// src: XBOX_PDB 0x00a3c5b0
+// src: XBOX_RETAIL_PDB 0x00a3c5b0
 bool __thiscall NiBoolInterpolator::RegisterStreamables_00a3c5b0(NiStream* kStream)
 {
     if (!reinterpret_cast<bool (__thiscall*)(NiKeyBasedInterpolator*, NiStream*)>(&BSPackedAdditionalGeometryData_RegisterStreamables)(this, kStream))
@@ -99,9 +101,10 @@ void NiBoolInterpolator::SetPoseValue(bool bPoseValue)
     m_bBoolValue = bPoseValue;
 }
 
-void __cdecl FUN_00a537a0(float m_fStartTime, float m_fMaximumDistance);
+void __cdecl GuaranteeBoolKeys(float m_fStartTime, float m_fMaximumDistance);
 
 // @fnv 0x00a531f0
+// src: XBOX_RETAIL_PDB 0x00a531f0
 // pdb: NiBoolInterpolator::RegisterStreamables | NiBoolInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void NiBoolInterpolator::SetActiveTimeRange(float afArg1, float afArg2)
@@ -110,11 +113,11 @@ void NiBoolInterpolator::SetActiveTimeRange(float afArg1, float afArg2)
     {
         // The shared class does not yet declare the range-key operation.
         typedef void (__thiscall* AddBooleanKeyFunction)(NiBoolData*, float, float);
-        reinterpret_cast<AddBooleanKeyFunction>(&FUN_00a537a0)(m_spBoolData.m_pObject, afArg1, afArg2);
+        reinterpret_cast<AddBooleanKeyFunction>(&GuaranteeBoolKeys)(m_spBoolData.m_pObject, afArg1, afArg2);
     }
 }
 
-extern unsigned char DAT_0109a914;
+extern unsigned char kInvalidBoolValue;
 
 // The shared class inherits IsPoseValue without declaring this override.
 // @fnv 0x00a530a0
@@ -123,11 +126,11 @@ unsigned char __fastcall IsBoolPoseValue(const NiBoolInterpolator* self, int, in
     if (self->m_spBoolData.m_pObject != 0)
         return 0;
 
-    return reinterpret_cast<const volatile unsigned char&>(self->m_bBoolValue) != DAT_0109a914;
+    return reinterpret_cast<const volatile unsigned char&>(self->m_bBoolValue) != kInvalidBoolValue;
 }
 
-struct S_00a53680_Stream;
-struct S_00a53680_Obj
+struct NiBoolInterpolator_Stream;
+struct NiBoolInterpolator_View
 {
     virtual void vf00();
     virtual void vf01();
@@ -143,7 +146,7 @@ struct S_00a53680_Obj
     virtual void vf11();
     virtual void vf12(int v);
 };
-struct S_00a53680_Stream : S_00a53680_Obj
+struct NiBoolInterpolator_Stream : NiBoolInterpolator_View
 {
     int unk04;
     int unk08;
@@ -294,7 +297,7 @@ struct S_00a53680_Stream : S_00a53680_Obj
     int unk24C;
     NiBinaryStream* unk250;
 };
-__forceinline void S_00a53680_Save(NiBinaryStream* o, void* v, unsigned n, unsigned elem)
+__forceinline void SaveBinary_Save(NiBinaryStream* o, void* v, unsigned n, unsigned elem)
 {
     unsigned sz = elem;
     // NiBinaryStream currently exposes its callbacks only through declarations.
@@ -303,17 +306,18 @@ __forceinline void S_00a53680_Save(NiBinaryStream* o, void* v, unsigned n, unsig
         o, v, n, &sz, 1);
 }
 // @fnv 0x00a53680
+// src: XBOX_RETAIL_PDB 0x00a53680
 // pdb: NiBoolInterpolator::SaveBinary | NiBoolInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiBoolInterpolator::SaveBinary(NiStream& stream)
 {
     reinterpret_cast<void (__thiscall*)(NiKeyBasedInterpolator*, NiStream*)>(&NiKeyBasedInterpolator_LinkObject)(this, &stream);
-    S_00a53680_Stream* kStream = reinterpret_cast<S_00a53680_Stream*>(&stream);
-    S_00a53680_Save(kStream->unk250, &m_bBoolValue, 1, 1);
+    NiBoolInterpolator_Stream* kStream = reinterpret_cast<NiBoolInterpolator_Stream*>(&stream);
+    SaveBinary_Save(kStream->unk250, &m_bBoolValue, 1, 1);
     kStream->vf12(reinterpret_cast<int>(m_spBoolData.m_pObject));
 }
 
-struct FUN_00a536d0_arr
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr
 {
     int unk00;
     int unk04;
@@ -321,52 +325,54 @@ struct FUN_00a536d0_arr
     unsigned short m_usElementCount;
     unsigned short boolValue;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int newSize);
-    void FUN_0096ae90(unsigned int index, void* item);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int newSize);
+    void SetAt_0096ae90(unsigned int index, void* item);
 };
 
 void* NiViewerStrings_NiGetViewerString_Title(int value);
 void* NiGetViewerString_00a7d410(const char* pcPrefix, unsigned int ucValue);
 void* NiGetViewerString_00a7d5a0(const char* pcPrefix, void* pvValue);
-extern int DAT_011f404c;
+extern int g_kBoolInterpolatorRTTI;
 
 // @fnv 0x00a536d0
+// src: XBOX_RETAIL_PDB 0x00a536d0
 // pdb: NiBoolInterpolator::GetViewerStrings | NiBoolInterpolator.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiBoolInterpolator::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
-    FUN_00a536d0_arr* pArr = reinterpret_cast<FUN_00a536d0_arr*>(pkStrings);
+    NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr* pArr = reinterpret_cast<NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_arr*>(pkStrings);
     void* v;
     unsigned int idx;
 
-    reinterpret_cast<void (__thiscall*)(NiKeyBasedInterpolator*, NiViewerStringsArray*)>(&FUN_00a3cbf0)(this, pkStrings);
-    v = NiViewerStrings_NiGetViewerString_Title(DAT_011f404c);
+    reinterpret_cast<void (__thiscall*)(NiKeyBasedInterpolator*, NiViewerStringsArray*)>(&NiKeyBasedInterpolator_GetViewerStrings)(this, pkStrings);
+    v = NiViewerStrings_NiGetViewerString_Title(g_kBoolInterpolatorRTTI);
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(idx + pArr->m_usGrowBy);
     }
-    pArr->FUN_0096ae90(idx, &v);
+    pArr->SetAt_0096ae90(idx, &v);
 
     v = NiGetViewerString_00a7d410("m_bBoolValue", m_bBoolValue);
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(idx + pArr->m_usGrowBy);
     }
-    pArr->FUN_0096ae90(idx, &v);
+    pArr->SetAt_0096ae90(idx, &v);
 
     void* pBoolData = m_spBoolData.m_pObject;
     v = NiGetViewerString_00a7d5a0("m_spBoolData", pBoolData);
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->FUN_0096ad30(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(idx + pArr->m_usGrowBy);
     }
-    pArr->FUN_0096ae90(idx, &v);
+    pArr->SetAt_0096ae90(idx, &v);
 }
 
 // @fnv 0x00a53220
+// src: XBOX_RETAIL_PDB 0x00a53220
 // pdb: NiBoolInterpolator::IsEqual | NiBoolInterpolator.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -390,6 +396,7 @@ bool NiBoolInterpolator::IsEqual(NiObject* pkObject) const
 }
 
 // @fnv 0x00a532d0
+// src: XBOX_RETAIL_PDB 0x00a532d0
 // pdb: NiBoolInterpolator::NiBoolInterpolator | NiBoolInterpolator.obj | retail, call graph, medium
 // pdb params: pkBoolData
 NiBoolInterpolator::NiBoolInterpolator(bool bFlag) throw() : m_bBoolValue(bFlag)
@@ -397,10 +404,11 @@ NiBoolInterpolator::NiBoolInterpolator(bool bFlag) throw() : m_bBoolValue(bFlag)
     m_uiLastIdx = 0;
 }
 
-extern unsigned char DAT_0109a914;
+extern unsigned char kInvalidBoolValue;
 int __cdecl NiBoolKey_GenInterp(float fValue, BooleanKey* pkKeys, unsigned int eType, unsigned int uiArg3,
                                   void* pArg4, unsigned char ucSize);
 // @fnv 0x00a533c0
+// src: XBOX_RETAIL_PDB 0x00a533c0
 // pdb: NiBoolInterpolator::Update | NiBoolInterpolator.obj | retail, object-file gap fill, high
 // pdb params: fTime, pkInterpTarget, bValue
 // pdb locals: uiNumKeys, pkKeys, ucSize, eType, bInterpValue
@@ -410,7 +418,7 @@ bool NiBoolInterpolator::UpdateBool(float fTime, NiObjectNET* pkInterpTarget, bo
     unsigned char& boolValue = reinterpret_cast<unsigned char&>(m_bBoolValue);
     if (m_fLastTime == fTime)
     {
-        if (boolValue == DAT_0109a914)
+        if (boolValue == kInvalidBoolValue)
         {
             *pucOut = 0;
             return false;
@@ -432,7 +440,7 @@ bool NiBoolInterpolator::UpdateBool(float fTime, NiObjectNET* pkInterpTarget, bo
         }
     }
 
-    if (boolValue == DAT_0109a914)
+    if (boolValue == kInvalidBoolValue)
     {
         *pucOut = 0;
         return false;
@@ -445,7 +453,7 @@ bool NiBoolInterpolator::UpdateBool(float fTime, NiObjectNET* pkInterpTarget, bo
 void __cdecl NiCollisionObject_CopyMembers();
 
 // @fnv 0x00aa0ab0
-// src: XBOX_PDB 0x00aa0ab0
+// src: XBOX_DEBUG_PDB 0x00aa0ab0
 // pdb: NiKeyBasedInterpolator::CopyMembers | NiKeyBasedInterpolator.obj | debug, upstream name already matches, high
 // pdb params: pkDest, kCloning
 void __cdecl NiKeyBasedInterpolator_CopyMembers()
@@ -454,15 +462,16 @@ void __cdecl NiKeyBasedInterpolator_CopyMembers()
 }
 
 namespace ni535 {
-extern bool DAT_0109a914;
+extern bool kInvalidBoolValue;
 }
 
-inline NiBoolInterpolator::NiBoolInterpolator() throw() : m_bBoolValue(ni535::DAT_0109a914)
+inline NiBoolInterpolator::NiBoolInterpolator() throw() : m_bBoolValue(ni535::kInvalidBoolValue)
 {
     m_uiLastIdx = 0;
 }
 
 // @fnv 0x00a53590
+// src: XBOX_RETAIL_PDB 0x00a53590
 // pdb: NiBoolInterpolator::CreateClone | NiBoolInterpolator.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -483,6 +492,7 @@ template <class T> inline void NiBinaryStream::Read(T& value)
 }
 
 // @fnv 0x00a53600
+// src: XBOX_RETAIL_PDB 0x00a53600
 // pdb: NiBoolInterpolator::LoadBinary | NiBoolInterpolator.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiBoolInterpolator::LoadBinary(NiStream& kStream)
@@ -492,7 +502,7 @@ void NiBoolInterpolator::LoadBinary(NiStream& kStream)
     m_spBoolData = static_cast<NiBoolData*>(kStream.DeserializeObject());
 }
 
-extern unsigned char DAT_0109a914;
+extern unsigned char kInvalidBoolValue;
 
 struct BKey
 {
@@ -506,6 +516,7 @@ struct BKey
 
 // Resolves the boolean data into m_bBoolValue, clearing m_spBoolData when keys are absent or all values are constant.
 // @fnv 0x00a530c0
+// src: XBOX_RETAIL_PDB 0x00a530c0
 // pdb: NiBoolInterpolator::Collapse | NiBoolInterpolator.obj | retail, upstream name already matches, high
 // pdb locals: uiNumKeys, pkKeys, ucSize, eType, bValue, bCollapse, ui
 void NiBoolInterpolator::Collapse()
@@ -522,7 +533,7 @@ void NiBoolInterpolator::Collapse()
         if (uiNumKeys == 0)
         {
             m_spBoolData = 0;
-            reinterpret_cast<unsigned char&>(m_bBoolValue) = DAT_0109a914;
+            reinterpret_cast<unsigned char&>(m_bBoolValue) = kInvalidBoolValue;
         }
         else
         {

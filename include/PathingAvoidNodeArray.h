@@ -20,11 +20,11 @@ public:
     // then these three.
     virtual PathingAvoidNode* AllocateBuffer(unsigned int);
     virtual void FreeBuffer(void*);
-    virtual void* __thiscall Reallocate_Thunk_006e3c40(void*, unsigned int);
+    virtual void* __thiscall BSSimpleArray_PathingAvoidNode_1024_Reallocate(void*, unsigned int);
 
 
-    void FUN_006e3960();
-    void FUN_006e39d0();
+    void ConstructAvoidNodeArray_Class();
+    void BSSimpleArrayRefCounted_PathingAvoidNode_1024_View();
     PathingAvoidNode* BSSimpleArray_PathingAvoidNode_1024_GetAt(unsigned int);
     void BSSimpleArray_PathingAvoidNode_1024_SetSize(unsigned int, bool);
     unsigned int AppendNode(const AvoidanceEntry&);

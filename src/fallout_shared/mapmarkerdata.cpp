@@ -65,6 +65,7 @@ struct TESFileOffsetChunk : public TESFile
 };
 
 // @fnv 0x00438ca0
+// src: XBOX_RETAIL_PDB 0x00438ca0
 // pdb: MapMarkerData::Load | MapMarkerData.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: uRewind, itempint
@@ -182,7 +183,7 @@ class MapMarkerCompare : public MapMarkerData
 
 // Returns true if any of LocationName, cFlags, sType, or pReputationData differs from the other MapMarkerData.
 // @fnv 0x00438e40
-// src: XBOX_PDB 0x00438e40
+// src: XBOX_RETAIL_PDB 0x00438e40
 // pdb: MapMarkerData::Compare | MapMarkerData.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 bool MapMarkerCompare::MapMarkerData_Compare(MapMarkerData* other)
@@ -204,7 +205,7 @@ struct StringHolder
     const char* MapMarkerData_GetLocationName();
 };
 // @fnv 0x00438eb0
-// src: XBOX_PDB 0x00438eb0
+// src: XBOX_DEBUG_PDB 0x00438eb0
 // pdb: MapMarkerData::GetLocationName | MapMarkerData.obj | debug, upstream name already matches, high
 const char* StringHolder::MapMarkerData_GetLocationName()
 {

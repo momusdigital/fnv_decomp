@@ -4,6 +4,7 @@
 
 // Runs the BGSPerkEntry constructor (0x005e9530), then sets the derived vtable and clears the function data, conditions, condition count and function.
 // @fnv 0x005e9f60
+// src: XBOX_DEBUG_PDB 0x005e9f60
 // pdb: BGSEntryPointPerkEntry::BGSEntryPointPerkEntry | BGSPerk.obj | debug, upstream name already matches, high
 BGSEntryPointPerkEntry::BGSEntryPointPerkEntry()
 {
@@ -27,7 +28,7 @@ struct ReadWriteLock
     unsigned int m_uiWriterThreadId;
 };
 typedef char _sizecheck_BSReadWriteLock[sizeof(ReadWriteLock) == 8 ? 1 : -1];
-struct FUN_00aa62e0_shell : public ReadWriteLock
+struct BSReadWriteLock_View : public ReadWriteLock
 {
     void BSReadWriteLock_UnlockWrite();
 };
@@ -36,10 +37,10 @@ __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* D
                                                                 long Comperand);
 
 // @fnv 0x00aa62e0
-// src: XBOX_PDB 0x00aa62e0
+// src: XBOX_DEBUG_PDB 0x00aa62e0
 // pdb: BSReadWriteLock::UnlockWrite | BSReadWriteLock.obj | debug, upstream name already matches, high
 // pdb locals: uicurrentThread
-void FUN_00aa62e0_shell::BSReadWriteLock_UnlockWrite()
+void BSReadWriteLock_View::BSReadWriteLock_UnlockWrite()
 {
     m_uiLockState -= 1;
     if (m_uiLockState == 0x80000000)
@@ -50,11 +51,12 @@ void FUN_00aa62e0_shell::BSReadWriteLock_UnlockWrite()
     }
 }
 
-namespace fnv_00aa6060 {
+namespace fnv_LockForWrite {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 // @fnv 0x00aa6060
+// src: XBOX_RETAIL_PDB 0x00aa6060
 // pdb: BSReadWriteLock::LockForWrite | BSReadWriteLock.obj | retail, call graph, high
 // pdb locals: uicurrentThread, uimarkedLock, uiunmarkedLock
 void __fastcall AcquireLock(ReadWriteLock* lock)
@@ -80,26 +82,26 @@ void __fastcall AcquireLock(ReadWriteLock* lock)
         Sleep(0);
     lock->m_uiWriterThreadId = uiz;
 }
-}  // namespace fnv_00aa6060
+}  // namespace fnv_LockForWrite
 
-namespace fnv_00aa6120 {
+namespace fnv_TryLockForRead {
 extern "C"
 {
     __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
     __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
     __declspec(dllimport) void __stdcall Sleep(unsigned long);
 }
-struct Lock00aa6120
+struct BSReadWriteLock_Lock
 {
     unsigned int state;
     unsigned long owner;
     bool BSReadWriteLock_TryLockForRead();
 };
 // @fnv 0x00aa6120
-// src: COMMUNITY 0x00aa6120
+// src: XBOX_RETAIL_PDB 0x00aa6120
 // pdb: BSReadWriteLock::TryLockForRead | BSReadWriteLock.obj | retail, upstream name already matches, high
 // pdb locals: uicurrentThread, blocked, uioldLockCount
-bool Lock00aa6120::BSReadWriteLock_TryLockForRead()
+bool BSReadWriteLock_Lock::BSReadWriteLock_TryLockForRead()
 {
     bool bLocked = false;
     unsigned long dwThreadId = GetCurrentThreadId();
@@ -122,16 +124,16 @@ bool Lock00aa6120::BSReadWriteLock_TryLockForRead()
     }
     return bLocked;
 }
-}  // namespace fnv_00aa6120
+}  // namespace fnv_TryLockForRead
 
-namespace fnv_00aa61b0 {
+namespace fnv_TryLockForWrite {
 extern "C"
 {
     __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
     __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
     __declspec(dllimport) void __stdcall Sleep(unsigned long);
 }
-struct Lock00aa61b0
+struct TryLockForWrite_Lock
 {
     unsigned int state;
     unsigned long owner;
@@ -139,10 +141,10 @@ struct Lock00aa61b0
 };
 // Tries to acquire the lock: re-enters if already owned by this thread, otherwise atomically sets state and records the owner thread id.
 // @fnv 0x00aa61b0
-// src: COMMUNITY 0x00aa61b0
+// src: XBOX_DEBUG_PDB 0x00aa61b0
 // pdb: BSReadWriteLock::TryLockForWrite | BSReadWriteLock.obj | debug, upstream name already matches, high
 // pdb locals: uicurrentThread, blocked
-bool Lock00aa61b0::BSReadWriteLock_TryLockForWrite()
+bool TryLockForWrite_Lock::BSReadWriteLock_TryLockForWrite()
 {
     bool bLocked = false;
     unsigned long dwThreadId = GetCurrentThreadId();
@@ -161,16 +163,16 @@ bool Lock00aa61b0::BSReadWriteLock_TryLockForWrite()
     }
     return bLocked;
 }
-}  // namespace fnv_00aa61b0
+}  // namespace fnv_TryLockForWrite
 
-namespace fnv_00aa6220 {
+namespace fnv_TryLockForWriteAndReserve {
 extern "C"
 {
     __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
     __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
     __declspec(dllimport) void __stdcall Sleep(unsigned long);
 }
-struct Lock00aa6220
+struct TryLockForWriteAndReserve_Lock
 {
     unsigned int state;
     unsigned long owner;
@@ -178,10 +180,10 @@ struct Lock00aa6220
 };
 // Tries to acquire the lock: re-enters if already owned by this thread, otherwise claims the state word via InterlockedCompareExchange and records the owner.
 // @fnv 0x00aa6220
-// src: COMMUNITY 0x00aa6220
+// src: XBOX_RETAIL_PDB 0x00aa6220
 // pdb: BSReadWriteLock::TryLockForWriteAndReserve | BSReadWriteLock.obj | retail, upstream name already matches, high
 // pdb locals: uicurrentThread, blocked, uilockCopy, uinewLock
-bool Lock00aa6220::BSReadWriteLock_TryLockForWriteAndReserve()
+bool TryLockForWriteAndReserve_Lock::BSReadWriteLock_TryLockForWriteAndReserve()
 {
     bool bLocked = false;
     unsigned long dwThreadId = GetCurrentThreadId();
@@ -212,18 +214,18 @@ bool Lock00aa6220::BSReadWriteLock_TryLockForWriteAndReserve()
     }
     return bLocked;
 }
-}  // namespace fnv_00aa6220
+}  // namespace fnv_TryLockForWriteAndReserve
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct Lock00aa62c0
+struct UnlockRead_Lock
 {
     long count;
     void BSReadWriteLock_UnlockRead();
 };
 // @fnv 0x00aa62c0
-// src: XBOX_PDB 0x00aa62c0
+// src: XBOX_DEBUG_PDB 0x00aa62c0
 // pdb: BSReadWriteLock::UnlockRead | BSReadWriteLock.obj | debug, upstream name already matches, high
-void Lock00aa62c0::BSReadWriteLock_UnlockRead()
+void UnlockRead_Lock::BSReadWriteLock_UnlockRead()
 {
     InterlockedDecrement(&count);
 }

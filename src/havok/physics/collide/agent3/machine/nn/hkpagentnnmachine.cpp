@@ -3,7 +3,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // Keep the unit's original intrinsic declarations; the SDK SIMD union changes /GS classification.
-// Exe 0x00cfe8a0 FUN_00cfe8a0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00cfe8a0 hkAgentNnMachine_CreateAgent: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -184,16 +184,16 @@ char* CFE820Allocate(hkpAgentNnTrack* pool)
     return a < b ? a : b;
 }
 
-// FUN_00cfeba0 - pick a per-shape handler out of a table and run it.
+// hkAgentNnMachine_UpdateShapeCollectionFilter - pick a per-shape handler out of a table and run it.
 //
 // The shape object carries a type byte and an index byte.  Depending on the
 // type the function either jumps straight to a per-index callback or first
-// evaluates two transform chains (FUN_00cfe1d0) and then re-dispatches with a
+// evaluates two transform chains (hkAgentMachine_processTransformedShapes) and then re-dispatches with a
 // masked type byte.
 
-typedef void(__cdecl* FUN_00cfeba0_Fn)(void*, void*, void*, void*, void*, void*, void*);
+typedef void(__cdecl* hkAgentNnMachine_UpdateShapeCollectionFilter_Fn)(void*, void*, void*, void*, void*, void*, void*);
 
-struct FUN_00cfeba0_Obj
+struct hkAgentNnMachine_UpdateShapeCollectionFilter_Class
 {
     unsigned char m_type;         // +0x00 shape type
     unsigned char m_uiEdgeIndex;  // +0x01 handler index
@@ -211,7 +211,7 @@ struct FUN_00cfeba0_Obj
     int unk30;  // +0x30
 };
 
-struct FUN_00cfeba0_Result
+struct hkAgentNnMachine_UpdateShapeCollectionFilter_Result
 {
     void* unk00;
     int unk04;
@@ -219,7 +219,7 @@ struct FUN_00cfeba0_Result
     void* unk0c;
 };
 
-struct __declspec(align(16)) FUN_00cfeba0_Node
+struct __declspec(align(16)) hkAgentNnMachine_UpdateShapeCollectionFilter_Node
 {
     int unk00;
     int unk04;
@@ -270,16 +270,16 @@ struct __declspec(align(16)) FUN_00cfeba0_Node
 void* __cdecl hkAgentMachine_processTransformedShapes(void* cdBody, void* newCdBodies, void* newMotionStates, unsigned int numSlots, void* cdBodyHasTransformFlag);
 
 // @fnv 0x00cfeba0
-// src: HAVOK_LIB 0x00cfeba0
+// src: XBOX_RETAIL_PDB 0x00cfeba0
 // pdb: hkAgentNnMachine_UpdateShapeCollectionFilter | hkpAgentNnMachine.obj | retail, call graph, high
 // pdb params: entry, input, constraintOwner
 // pdb locals: modBodyB, modMotionB, modBodyA, modMotionA, dummyCdBodyHasTransformFlag, assertBuf, ostr
-void __cdecl _hkAgentNnMachine_UpdateShapeCollectionFilter(FUN_00cfeba0_Obj* entry, void** input, void* constraintOwner)
+void __cdecl _hkAgentNnMachine_UpdateShapeCollectionFilter(hkAgentNnMachine_UpdateShapeCollectionFilter_Class* entry, void** input, void* constraintOwner)
 {
     unsigned char flag;
     void* p = 0;
-    FUN_00cfeba0_Result results[8];
-    FUN_00cfeba0_Node elems[8];
+    hkAgentNnMachine_UpdateShapeCollectionFilter_Result results[8];
+    hkAgentNnMachine_UpdateShapeCollectionFilter_Node elems[8];
     int type = entry->m_type;
     void* h1 = entry->m_p10;
     void* h2 = entry->m_p14;
@@ -307,7 +307,7 @@ void __cdecl _hkAgentNnMachine_UpdateShapeCollectionFilter(FUN_00cfeba0_Obj* ent
         }
 
         {
-            FUN_00cfeba0_Fn fn = *(FUN_00cfeba0_Fn*)((char*)(*input) + 0x16c8 + entry->m_uiEdgeIndex * 80);
+            hkAgentNnMachine_UpdateShapeCollectionFilter_Fn fn = *(hkAgentNnMachine_UpdateShapeCollectionFilter_Fn*)((char*)(*input) + 0x16c8 + entry->m_uiEdgeIndex * 80);
             if (fn)
             {
                 fn(entry, p, h1, h2, input, (void*)entry->unk08, constraintOwner);
@@ -317,7 +317,7 @@ void __cdecl _hkAgentNnMachine_UpdateShapeCollectionFilter(FUN_00cfeba0_Obj* ent
     }
 }
 
-namespace fnv_00cfeca0 {
+namespace fnv_hkAgentNnMachine_CopyAndRelinkAgentEntry {
 extern "C" void _ReadWriteBarrier();
 struct Record
 {
@@ -444,7 +444,7 @@ Record* hkAgentNnMachine_CopyAndRelinkAgentEntry(State* destTrack, const Record*
     tableB[indexB].record = record;
     return record;
 }
-}  // namespace fnv_00cfeca0
+}  // namespace fnv_hkAgentNnMachine_CopyAndRelinkAgentEntry
 
 struct ItemStack
 {
@@ -456,7 +456,7 @@ struct ItemStack
 void __cdecl hkAgentNnMachine_DestroyAgent(ItemStack* s, int value, int dispatcher, int b);
 
 // @fnv 0x00cfed90
-// src: HAVOK_LIB 0x00cfed90
+// src: XBOX_RETAIL_PDB 0x00cfed90
 // pdb: hkAgentNnMachine_DestroyTrack | hkpAgentNnMachine.obj | retail, upstream name already matches, high
 // pdb params: track, dispatcher, constraintOwner
 void __cdecl hkAgentNnMachine_DestroyTrack(ItemStack* track, int dispatcher, int constraintOwner)
@@ -472,9 +472,9 @@ void __cdecl hkAgentNnMachine_DestroyTrack(ItemStack* track, int dispatcher, int
     }
 }
 
-extern const float DAT_01012054;
+extern const float kFloat_m1_01012054;
 
-struct FUN_00cfdc90_Obj
+struct DispatchSlotCallback_Class
 {
     unsigned char type;
     unsigned char slot;
@@ -493,14 +493,14 @@ struct FUN_00cfdc90_Obj
     int unk30;
 };
 
-typedef void(__cdecl* FUN_00cfdc90_Fn)(FUN_00cfdc90_Obj* self, void* p, float a, float b, void* ctx);
+typedef void(__cdecl* DispatchSlotCallback_Fn)(DispatchSlotCallback_Class* self, void* p, float a, float b, void* ctx);
 
 // Looks up a per-slot callback from ctx and invokes it with obj, a payload pointer, x and y; for types 4 and 12 it also updates obj->unk18 from x/y.
 // @fnv 0x00cfdc90
 // pdb: hkAgentNnMachine_WarpTimeInAgent | hkpAgentNnMachine.obj | debug, object-file run extension, low
 // pdb params: entry, oldTime, newTime, input
 // pdb locals: assertBuf, ostr
-void __cdecl DispatchSlotCallback(FUN_00cfdc90_Obj* obj, float x, float y, void* ctx)
+void __cdecl DispatchSlotCallback(DispatchSlotCallback_Class* obj, float x, float y, void* ctx)
 {
     switch (obj->type - 2)
     {
@@ -508,7 +508,7 @@ void __cdecl DispatchSlotCallback(FUN_00cfdc90_Obj* obj, float x, float y, void*
     case 4:
     case 8:
     case 12: {
-        FUN_00cfdc90_Fn fn = *(FUN_00cfdc90_Fn*)(*(char**)ctx + obj->slot * 80 + 0x16d4);
+        DispatchSlotCallback_Fn fn = *(DispatchSlotCallback_Fn*)(*(char**)ctx + obj->slot * 80 + 0x16d4);
         if (fn != 0)
         {
             fn(obj, &obj->unk20, x, y, ctx);
@@ -525,9 +525,9 @@ void __cdecl DispatchSlotCallback(FUN_00cfdc90_Obj* obj, float x, float y, void*
         }
         else
         {
-            obj->unk18 = DAT_01012054;
+            obj->unk18 = kFloat_m1_01012054;
         }
-        FUN_00cfdc90_Fn fn = *(FUN_00cfdc90_Fn*)(*(char**)ctx + obj->slot * 80 + 0x16d4);
+        DispatchSlotCallback_Fn fn = *(DispatchSlotCallback_Fn*)(*(char**)ctx + obj->slot * 80 + 0x16d4);
         if (fn != 0)
         {
             fn(obj, p, x, y, ctx);
@@ -583,7 +583,7 @@ template <> __forceinline void hkArrayBase<hkpLinkedCollidable::CollisionKeyEntr
 void __cdecl _hkAgentNnMachine_InternalDeallocateEntry(void* track, hkpAgentNnEntry* entry);
 
 // @fnv 0x00cfea30
-// src: XBOX_PDB 0x00cfea30
+// src: XBOX_RETAIL_PDB 0x00cfea30
 // pdb: hkAgentNnMachine_DestroyAgent | hkpAgentNnMachine.obj | retail, upstream name already matches, high
 // pdb params: track, entry, dispatcher, constraintOwner
 // pdb locals: assertBuf, ostr
@@ -668,7 +668,7 @@ void __cdecl hkAgentNnMachine_CopyAndRelinkAgentEntry(hkpAgentNnTrack* destTrack
 
 // Clones records from the end of appendee into track while track's last sector is not full, then inserts appendee's remaining sectors into track's sector array.
 // @fnv 0x00cff290
-// src: HAVOK_LIB 0x00cff290
+// src: XBOX_RETAIL_PDB 0x00cff290
 // pdb: hkAgentNnMachine_AppendTrack | hkpAgentNnMachine.obj | retail, call graph, high
 // pdb params: track, appendee
 void __cdecl _hkAgentNnMachine_AppendTrack(hkpAgentNnTrack* track, hkpAgentNnTrack* appendee)
@@ -705,7 +705,7 @@ void __cdecl _hkAgentNnMachine_AppendTrack(hkpAgentNnTrack* track, hkpAgentNnTra
 }
 
 extern "C" void _ReadWriteBarrier(void);
-struct S_cfe020_Entry
+struct hkAgentNnMachine_InternalDeallocateEntry_Entry
 {
     int unk00;
     union
@@ -747,7 +747,7 @@ struct S_cfe020_Entry
     int unk74;
     int unk78;
     volatile int unk7c;
-    __forceinline S_cfe020_Entry& operator=(const S_cfe020_Entry& o)
+    __forceinline hkAgentNnMachine_InternalDeallocateEntry_Entry& operator=(const hkAgentNnMachine_InternalDeallocateEntry_Entry& o)
     {
         unk00 = o.unk00;
         unk04 = o.unk04;
@@ -787,15 +787,15 @@ struct S_cfe020_Entry
 
 void __cdecl hkArrayUtil__reduce(hkMemoryAllocator* mem, void* arr, int sizeElem, void* inplaceMem, int n);
 
-// Pops an S_cfe020_Entry from the pool's stack, copies it to dest, updates the owner slot pointers, and releases the block when the pool empties.
+// Pops an hkAgentNnMachine_InternalDeallocateEntry_Entry from the pool's stack, copies it to dest, updates the owner slot pointers, and releases the block when the pool empties.
 // @fnv 0x00cfe020
-// src: HAVOK_LIB 0x00cfe020
+// src: XBOX_RETAIL_PDB 0x00cfe020
 // pdb: hkAgentNnMachine_InternalDeallocateEntry | hkpAgentNnMachine.obj | retail, call graph, high
 // pdb params: track, entry
 // pdb locals: assertBuf, ostr
-void _hkAgentNnMachine_InternalDeallocateEntry(hkpAgentNnTrack* track, S_cfe020_Entry* entry)
+void _hkAgentNnMachine_InternalDeallocateEntry(hkpAgentNnTrack* track, hkAgentNnMachine_InternalDeallocateEntry_Entry* entry)
 {
-    S_cfe020_Entry* src = (S_cfe020_Entry*)((char*)track->m_sectors.back() + track->m_bytesUsedInLastSector - 0x80);
+    hkAgentNnMachine_InternalDeallocateEntry_Entry* src = (hkAgentNnMachine_InternalDeallocateEntry_Entry*)((char*)track->m_sectors.back() + track->m_bytesUsedInLastSector - 0x80);
     if (entry != src)
     {
         *entry = *src;
@@ -922,7 +922,7 @@ struct CollisionAgentEntry
 };
 // Allocates a CollisionAgentEntry from pool, links nodeA/nodeB, builds NnAgentInputLocalForm, and calls the quality-level create function to initialize the agent.
 // @fnv 0x00cfe8a0
-// src: XBOX_PDB 0x00cfe8a0
+// src: XBOX_RETAIL_PDB 0x00cfe8a0
 // pdb: hkAgentNnMachine_CreateAgent | hkpAgentNnMachine.obj | retail, upstream name already matches, high
 // pdb params: track, collA, firstNonTransformBodyA, collB, firstNonTransformBodyB, cdBodyHasTransformFlag, agentType, input, mgr
 // pdb locals: in3, assertBuf, ostr
@@ -1073,7 +1073,7 @@ void __cdecl hkSweptTransformUtil_lerp2(const SweptPose&, float, Transform&);
 
 // Computes swept transforms for both bodies, copies shapes and keys into temp bodies, and sets out fields from in and temp.
 // @fnv 0x00cfde10
-// src: HAVOK_LIB 0x00cfde10
+// src: XBOX_RETAIL_PDB 0x00cfde10
 // pdb: hkAgentNnMachine_initInputAtTime | hkpAgentNnMachine.obj | retail, upstream name already matches, high
 // pdb params: in, temp, out
 static __declspec(noinline) void hkAgentNnMachine_initInputAtTime(PairInput& out, PairInput& in, PairTemporary& temp)

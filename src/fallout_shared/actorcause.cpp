@@ -10,22 +10,22 @@ void ActorCause::ClearActorCauseList(BGSLoadGameBuffer* buffer)
 
 // @fnv 0x0047d3d0
 // src: COMMUNITY 0x0047d3d0
-unsigned short ActorCause::GetRefCount_0047d3d0()
+unsigned short ActorCause::GetCount_0047d3d0()
 {
     return *(unsigned short*)((char*)this + 0x18);
 }
 
 void __fastcall ActorCause_DecRefCount(ActorCause*);
-struct Holder0042f780
+struct AssignRetainedObject_Holder
 {
     ActorCause* m_pObject;
-    Holder0042f780* AssignRetainedObject(ActorCause* pObject);
+    AssignRetainedObject_Holder* AssignRetainedObject(ActorCause* pObject);
 };
 // @fnv 0x0042f780
 // src: GUESS 0x0042f780 (confidence: medium)
 // pdb: NiPointer<ActorCause>::operator= | ExtraDataList.obj | debug, call graph, high
 // pdb params: pObject
-Holder0042f780* Holder0042f780::AssignRetainedObject(ActorCause* pObject)
+AssignRetainedObject_Holder* AssignRetainedObject_Holder::AssignRetainedObject(ActorCause* pObject)
 {
     if (m_pObject != pObject)
     {
@@ -121,20 +121,20 @@ struct VirtObjPlaceholder
     virtual int v61(CauseRef* apRef);
 };
 
-extern Pair12 DAT_011f426c;
-extern unsigned int DAT_011d60cc;
-extern BSSimpleList<ActorCause*> DAT_011d6124;
+extern Pair12 ZERO_011f426c;
+extern unsigned int g_iE6D0Header;
+extern BSSimpleList<ActorCause*> g_kB66E810List_011d6124;
 
 // @fnv 0x0066e010
-// src: GUESS 0x0066e010 (confidence: low)
+// src: GUESS 0x0066e010 (confidence: medium)
 // pdb: ActorCause::~ActorCause | ActorCause.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ActorCause::ActorCause
 // pdb locals: bremove
-ActorCause* ActorCause::UpdateState_0066e010(Actor* apCauseRef)
+ActorCause* ActorCause::InitializeForActor(Actor* apCauseRef)
 {
     ((Pair12*)&kOrigin)->Reset();
     pActor = apCauseRef;
-    Pair12* src2 = (pActor != 0) ? ((CauseRef*)pActor)->GetBase() : &DAT_011f426c;
+    Pair12* src2 = (pActor != 0) ? ((CauseRef*)pActor)->GetBase() : &ZERO_011f426c;
     kOrigin = *(NiPoint3*)src2;
     pWitnesses = 0;
     VirtObjPlaceholder* v = (pActor != 0) ? ((CauseRef*)apCauseRef)->GetVirt() : 0;
@@ -143,10 +143,10 @@ ActorCause* ActorCause::UpdateState_0066e010(Actor* apCauseRef)
         pWitnesses = (BSSimpleList<DetectionViewData*>*)v->v61((CauseRef*)pActor);
     }
     iRefCount = 0;
-    m_14 = DAT_011d60cc;
-    DAT_011d60cc = DAT_011d60cc + 1;
+    m_14 = g_iE6D0Header;
+    g_iE6D0Header = g_iE6D0Header + 1;
     ActorCause* self = this;
-    DAT_011d6124.AddHead(self);
+    g_kB66E810List_011d6124.AddHead(self);
     return this;
 }
 
@@ -164,6 +164,7 @@ extern B66E810Node g_kB66E810List;
 
 // Walks g_kB66E810List, updating items with a positive count and deleting/removing items whose count is zero or that are null.
 // @fnv 0x0066e810
+// src: XBOX_RETAIL_PDB 0x0066e810
 // pdb: ActorCause::InitLoadActorCausesList | ActorCause.obj | retail, call graph, medium
 // pdb params: apLoadGameBuffer
 // pdb locals: plist, plastList, pactorCause, bremove

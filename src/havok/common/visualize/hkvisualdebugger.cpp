@@ -25,6 +25,7 @@ template <class T> inline T& routerHeap(hkMemoryRouter& router)
 
 // Deletes every client that has no socket, which are the capture-file clients.
 // @fnv 0x00cd12b0
+// src: XBOX_RETAIL_PDB 0x00cd12b0
 // pdb: hkVisualDebugger::endCapture | hkVisualDebugger.obj | retail, upstream name already matches, high
 void hkVisualDebugger::endCapture()
 {
@@ -50,7 +51,7 @@ struct VisualDebuggerFactoryObject
 };
 // Allocates and constructs a VisualDebuggerFactoryObject object and returns it as a BSFadeNode pointer.
 // @fnv 0x00ccf890
-// src: EXE 0x00ccf890
+// src: XBOX_RETAIL_PDB 0x00ccf890
 // pdb: bhkConvexListShape::CreateObject | bhkConvexListShape.obj | retail, upstream name already matches, high
 BSFadeNode* bhkConvexListShape_CreateObject()
 {
@@ -58,8 +59,9 @@ BSFadeNode* bhkConvexListShape_CreateObject()
 }
 
 // @fnv 0x00cd1e40
+// src: EXE 0x00cd1e40
 // pdb: hkVisualDebugger::`scalar deleting destructor' | hkVisualDebugger.obj | retail, vtable slot, high
-hkVisualDebugger* hkVisualDebugger::FUN_00cd1e40(unsigned int flags)
+hkVisualDebugger* hkVisualDebugger::ScalarDeletingDestructor(unsigned int flags)
 {
     this->hkVisualDebugger::~hkVisualDebugger();
 
@@ -72,7 +74,7 @@ hkVisualDebugger* hkVisualDebugger::FUN_00cd1e40(unsigned int flags)
     return this;
 }
 
-extern hkError* DAT_01268360;
+extern hkError* s_instance_01268360;
 
 // The shared socket header omits listen; the original call uses vtable +0x20.
 inline int listenDebuggerSocket(hkSocket* socket, int port)
@@ -80,42 +82,43 @@ inline int listenDebuggerSocket(hkSocket* socket, int port)
     typedef int (__thiscall* Listen)(hkSocket*, int);
     return (*reinterpret_cast<Listen**>(socket))[8](socket, port);
 }
-extern hkSocket*(__cdecl* DAT_011b3df0)();
+extern hkSocket*(__cdecl* g_pfnCreateSocket)();
 
-// Creates the debugger's socket server if absent, listens on iListenPort, and reports the outcome via DAT_01268360->message.
+// Creates the debugger's socket server if absent, listens on iListenPort, and reports the outcome via s_instance_01268360->message.
 // @fnv 0x00cd0d00
+// src: XBOX_RETAIL_PDB 0x00cd0d00
 // pdb: hkVisualDebugger::serve | hkVisualDebugger.obj | retail, string-set bridge, high
 // pdb params: listenPort
 // pdb locals: reportBuf, ostr
 void hkVisualDebugger::serve(int listenPort)
 {
-    DAT_01268360->beginSection(0x1293ade8, "Serving");
+    s_instance_01268360->beginSection(0x1293ade8, "Serving");
     if (!m_server)
     {
-        m_server = DAT_011b3df0();
+        m_server = g_pfnCreateSocket();
         if (m_server)
         {
             listenDebuggerSocket(m_server, listenPort);
             unsigned int auiReportBuf[0x80];
             unsigned int streamStorage[sizeof(hkOstream) / sizeof(unsigned int)];
             hkOstream& kReportStream = *reinterpret_cast<hkOstream*>(streamStorage);
-            kReportStream.FUN_00cb1600(auiReportBuf, sizeof(auiReportBuf));
-            kReportStream.ProcessAndReturnValue_00cc01c0("Server created and will poll for new client(s) on port ")
+            kReportStream.hkErrStream_View(auiReportBuf, sizeof(auiReportBuf));
+            kReportStream.Append("Server created and will poll for new client(s) on port ")
                 .WriteInt(listenPort)
-                .ProcessAndReturnValue_00cc01c0(" every frame");
-            DAT_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 103);
-            kReportStream.FUN_00cc00e0();
+                .Append(" every frame");
+            s_instance_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 103);
+            kReportStream.hkOstream_View();
         }
         else
         {
             unsigned int auiReportBuf[0x80];
             unsigned int streamStorage[sizeof(hkOstream) / sizeof(unsigned int)];
             hkOstream& kReportStream = *reinterpret_cast<hkOstream*>(streamStorage);
-            kReportStream.FUN_00cb1600(auiReportBuf, sizeof(auiReportBuf));
-            kReportStream.ProcessAndReturnValue_00cc01c0(
+            kReportStream.hkErrStream_View(auiReportBuf, sizeof(auiReportBuf));
+            kReportStream.Append(
                 "Server could not be created, please check that you platform supports sockets with the hkBase library");
-            DAT_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 107);
-            kReportStream.FUN_00cc00e0();
+            s_instance_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 107);
+            kReportStream.hkOstream_View();
         }
     }
     else
@@ -123,13 +126,13 @@ void hkVisualDebugger::serve(int listenPort)
         unsigned int auiReportBuf[0x80];
         unsigned int streamStorage[sizeof(hkOstream) / sizeof(unsigned int)];
         hkOstream& kReportStream = *reinterpret_cast<hkOstream*>(streamStorage);
-        kReportStream.FUN_00cb1600(auiReportBuf, sizeof(auiReportBuf));
-        kReportStream.ProcessAndReturnValue_00cc01c0(
+        kReportStream.hkErrStream_View(auiReportBuf, sizeof(auiReportBuf));
+        kReportStream.Append(
             "Server has already been created, only one server allowed per visual debugger instance");
-        DAT_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 112);
-        kReportStream.FUN_00cc00e0();
+        s_instance_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 112);
+        kReportStream.hkOstream_View();
     }
-    DAT_01268360->endSection();
+    s_instance_01268360->endSection();
 }
 
 class hkStateCD0E
@@ -194,6 +197,7 @@ class hkOwnerCD0E
 };
 
 // @fnv 0x00cd0e00
+// src: XBOX_RETAIL_PDB 0x00cd0e00
 // pdb: hkVisualDebugger::writeStep | hkVisualDebugger.obj | retail, call graph, high
 // pdb params: i, t
 void hkOwnerCD0E::ActivateEntry(int i, float t)
@@ -228,6 +232,7 @@ template <class T> inline void removeAtCD11(hkVisualDebugger::Array<T>& a, int i
 
 // Finds callback in the callback array and, if present, removes it and the matching user handle.
 // @fnv 0x00cd1140
+// src: XBOX_DEBUG_PDB 0x00cd1140
 // pdb: hkVisualDebugger::removeTrackedObjectCallback | hkVisualDebugger.obj | debug, upstream name already matches, high
 // pdb params: callback
 void hkVisualDebugger::removeTrackedObjectCallback(hkVisualDebuggerTrackedObjectCallback callback)
@@ -240,18 +245,19 @@ void hkVisualDebugger::removeTrackedObjectCallback(hkVisualDebuggerTrackedObject
     }
 }
 
-namespace fnv_00cd11a0 {
+namespace fnv_shutdown {
 
-extern hkError* DAT_01268360;
+extern hkError* s_instance_01268360;
 
-}  // namespace fnv_00cd11a0
+}  // namespace fnv_shutdown
 
 // @fnv 0x00cd11a0
+// src: XBOX_RETAIL_PDB 0x00cd11a0
 // pdb: hkVisualDebugger::shutdown | hkVisualDebugger.obj | retail, string-set bridge, high
 // pdb locals: reportBuf, ostr
 void hkVisualDebugger::shutdown() throw()
 {
-    fnv_00cd11a0::DAT_01268360->beginSection(0x1293adef, "Shuting down Visual Debugger..");
+    fnv_shutdown::s_instance_01268360->beginSection(0x1293adef, "Shuting down Visual Debugger..");
     for (int i = m_clients.m_size - 1; i >= 0; --i)
     {
         writeStep(i, 0.0f);
@@ -259,10 +265,10 @@ void hkVisualDebugger::shutdown() throw()
         unsigned int auiReportBuf[0x80];
         unsigned int streamStorage[sizeof(hkOstream) / sizeof(unsigned int)];
         hkOstream& kReportStream = *reinterpret_cast<hkOstream*>(streamStorage);
-        kReportStream.FUN_00cb1600(auiReportBuf, sizeof(auiReportBuf));
-        kReportStream.ProcessAndReturnValue_00cc01c0("Client deleted.");
-        fnv_00cd11a0::DAT_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 81);
-        kReportStream.FUN_00cc00e0();
+        kReportStream.hkErrStream_View(auiReportBuf, sizeof(auiReportBuf));
+        kReportStream.Append("Client deleted.");
+        fnv_shutdown::s_instance_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 81);
+        kReportStream.hkOstream_View();
     }
     if (m_server)
     {
@@ -271,17 +277,18 @@ void hkVisualDebugger::shutdown() throw()
         unsigned int auiReportBuf[0x80];
         unsigned int streamStorage[sizeof(hkOstream) / sizeof(unsigned int)];
         hkOstream& kReportStream = *reinterpret_cast<hkOstream*>(streamStorage);
-        kReportStream.FUN_00cb1600(auiReportBuf, sizeof(auiReportBuf));
-        kReportStream.ProcessAndReturnValue_00cc01c0("Server deleted.");
-        fnv_00cd11a0::DAT_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 88);
-        kReportStream.FUN_00cc00e0();
+        kReportStream.hkErrStream_View(auiReportBuf, sizeof(auiReportBuf));
+        kReportStream.Append("Server deleted.");
+        fnv_shutdown::s_instance_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 88);
+        kReportStream.hkOstream_View();
     }
-    fnv_00cd11a0::DAT_01268360->endSection();
+    fnv_shutdown::s_instance_01268360->endSection();
 }
 
 void __cdecl ResizeAudioStream(void*, void*, int);
 
 // @fnv 0x00cd12e0
+// src: XBOX_RETAIL_PDB 0x00cd12e0
 // pdb: hkVisualDebugger::addDefaultProcess | hkVisualDebugger.obj | retail, upstream name already matches, high
 // pdb params: viewerName
 __declspec(noinline) void hkVisualDebugger::addDefaultProcess(const char* viewerName) throw()
@@ -295,13 +302,13 @@ __declspec(noinline) void hkVisualDebugger::addDefaultProcess(const char* viewer
     hkStringPtr* item = array->m_data + array->m_size;
     if (item != 0)
     {
-        item->FUN_00cb0a60();
+        item->Init_Class_00cb0a60();
     }
     item = array->m_data + array->m_size++;
     *item = viewerName;
 }
 
-namespace fnv_00cd1330 {
+namespace fnv_addTrackedObject {
 void ResizeAudioStream(void*, void*, int);
 
 template <typename T> inline T& allocatePairCD13(hkVisualDebugger::Array<T>& a)
@@ -309,18 +316,19 @@ template <typename T> inline T& allocatePairCD13(hkVisualDebugger::Array<T>& a)
     void* heap = hkMemoryRouter::getInstance().m_heap;
     if (a.m_size == (a.m_capacityAndFlags & 0x3FFFFFFF))
     {
-        fnv_00cd1330::ResizeAudioStream(heap, &a, sizeof(T));
+        fnv_addTrackedObject::ResizeAudioStream(heap, &a, sizeof(T));
     }
     return a.m_data[a.m_size++];
 }
-}  // namespace fnv_00cd1330
+}  // namespace fnv_addTrackedObject
 
 // @fnv 0x00cd1330
+// src: XBOX_RETAIL_PDB 0x00cd1330
 // pdb: hkVisualDebugger::addTrackedObject | hkVisualDebugger.obj | retail, upstream name already matches, high
 // pdb params: obj, klass, group, tagId
 void hkVisualDebugger::addTrackedObject(void* obj, const hkClass* klass, const char* group, unsigned long tagId)
 {
-    hkVisualDebuggerTrackedObject& e = fnv_00cd1330::allocatePairCD13(m_trackedObjects);
+    hkVisualDebuggerTrackedObject& e = fnv_addTrackedObject::allocatePairCD13(m_trackedObjects);
     e.m_ptr = obj;
     e.m_class = klass;
     e.m_tag = tagId;
@@ -331,7 +339,7 @@ void hkVisualDebugger::addTrackedObject(void* obj, const hkClass* klass, const c
     }
 }
 
-template <int SIZE> __forceinline void memCpyOneAlignedXcd13c0(void* dst, const void* src)
+template <int SIZE> __forceinline void addTrackedObjectCallback_00cd13c0(void* dst, const void* src)
 {
     const unsigned int* s = (const unsigned int*)src;
     unsigned int* d = (unsigned int*)dst;
@@ -344,23 +352,24 @@ template <int SIZE> __forceinline void memCpyOneAlignedXcd13c0(void* dst, const 
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
-template <class T> __forceinline void addBackXcd13c0(hkVisualDebugger::Array<T>& a, const T& e)
+template <class T> __forceinline void hkVisualDebugger_addTrackedObjectCallback(hkVisualDebugger::Array<T>& a, const T& e)
 {
     hkMemoryRouter& router = hkMemoryRouter::getInstance();
     if (a.m_size == a.getCapacity())
         ResizeAudioStream(router.m_heap, &a, sizeof(T));
-    memCpyOneAlignedXcd13c0<sizeof(T)>(a.m_data + a.m_size, &e);
+    addTrackedObjectCallback_00cd13c0<sizeof(T)>(a.m_data + a.m_size, &e);
     a.m_size++;
 }
 
 // Appends the callback and its user handle to the two parallel callback arrays.
 // @fnv 0x00cd13c0
+// src: XBOX_RETAIL_PDB 0x00cd13c0
 // pdb: hkVisualDebugger::addTrackedObjectCallback | hkVisualDebugger.obj | retail, upstream name already matches, high
 // pdb params: callback, userHandle
 void hkVisualDebugger::addTrackedObjectCallback(hkVisualDebuggerTrackedObjectCallback callback, void* userHandle)
 {
-    addBackXcd13c0(m_trackCallbacks, callback);
-    addBackXcd13c0(m_trackCallbackHandles, userHandle);
+    hkVisualDebugger_addTrackedObjectCallback(m_trackCallbacks, callback);
+    hkVisualDebugger_addTrackedObjectCallback(m_trackCallbackHandles, userHandle);
 }
 
 struct ItemCD17
@@ -384,7 +393,7 @@ class SinkCD17
     void Search(hkMemoryAllocator& kAlloc, int iValue, int iA, int iB);
 };
 
-class FUN_00cd1710_C
+class hkVisualDebugger_View
 {
   public:
     int unk00;
@@ -399,10 +408,10 @@ class FUN_00cd1710_C
 
 // For each entry with inventory data, calls pkSink->Search using m_i04, m_i38, and m_i3C.
 // @fnv 0x00cd1710
-// src: HAVOK_LIB 0x00cd1710
+// src: XBOX_RETAIL_PDB 0x00cd1710
 // pdb: hkVisualDebugger::getCurrentProcesses | hkVisualDebugger.obj | retail, upstream name already matches, high
 // pdb params: process
-void FUN_00cd1710_C::hkVisualDebugger_getCurrentProcesses(SinkCD17* process)
+void hkVisualDebugger_View::hkVisualDebugger_getCurrentProcesses(SinkCD17* process)
 {
     int iEntryIndex = m_iNumEntries;
     for (int i = 0; i < iEntryIndex; i++)
@@ -492,6 +501,7 @@ class hkProcessContextVdb
 
 // Destroys the visual debugger server by shutting it down, detaching process contexts, clearing default viewers, and releasing the class registry.
 // @fnv 0x00cd1970
+// src: XBOX_RETAIL_PDB 0x00cd1970
 // pdb: hkVisualDebugger::~hkVisualDebugger | hkVisualDebugger.obj | retail, upstream name already matches, high
 hkVisualDebugger::~hkVisualDebugger() throw()
 {
@@ -556,6 +566,7 @@ inline const char* hkStringPtr::cString() const
 
 // Opens a file writer for pcCaptureFilename, adds it as a client, selects default viewers, and logs the capture status via g_pkErrorCD1.
 // @fnv 0x00cd1b20
+// src: XBOX_RETAIL_PDB 0x00cd1b20
 // pdb: hkVisualDebugger::capture | hkVisualDebugger.obj | retail, string-set bridge, high
 // pdb params: captureFilename
 // pdb locals: viewerNames, reportBuf, ostr
@@ -636,6 +647,7 @@ struct Owner_cd0e
 
 // Releases both nonnull references in the indexed pair, then removes that array entry.
 // @fnv 0x00cd0e60
+// src: XBOX_RETAIL_PDB 0x00cd0e60
 // pdb: hkVisualDebugger::deleteClient | hkVisualDebugger.obj | retail, call graph, high
 // pdb params: i
 void Owner_cd0e::RemovePair(int i)
@@ -663,6 +675,7 @@ template <class T> inline void removeAt836(hkVisualDebugger::Array<T>& a, int in
 
 // Removes obj from the tracked objects and tells each tracked-object callback it was removed.
 // @fnv 0x00cd10a0
+// src: XBOX_RETAIL_PDB 0x00cd10a0
 // pdb: hkVisualDebugger::removeTrackedObject | hkVisualDebugger.obj | retail, upstream name already matches, high
 // pdb params: obj
 void hkVisualDebugger::removeTrackedObject(void* obj)
@@ -735,7 +748,7 @@ struct Process_cd14
         p->m_usMemSizeAndFlags = (unsigned short)nbytes;
         return p;
     }
-    Process_cd14* FUN_00d60f30(void* contexts, void* inStream, void* outStream) throw();
+    Process_cd14* hkServerProcessHandler_View(void* contexts, void* inStream, void* outStream) throw();
     void hkServerProcessHandler_registerAllAvailableProcesss() throw();
 };
 
@@ -759,6 +772,7 @@ struct Server_cd14
 
 // Allocates a new entry in m_entries, initializes its process with owner and parameters, enables matching viewer types, and activates the entry.
 // @fnv 0x00cd1440
+// src: XBOX_RETAIL_PDB 0x00cd1440
 // pdb: hkVisualDebugger::createClient | hkVisualDebugger.obj | retail, call graph, high
 // pdb params: socket, reader, writer
 void Server_cd14::AddEntry(const char* socket, void* reader, void* writer)
@@ -768,7 +782,7 @@ void Server_cd14::AddEntry(const char* socket, void* reader, void* writer)
     Entry_cd14& e = allocateDebuggerEntry(m_entries);
     e.m_name = socket;
     e.m_process = ((Process_cd14*)Process_cd14::operator new(sizeof(Process_cd14)))
-                      ->FUN_00d60f30(&m_pOwnerObject, reader, writer);
+                      ->hkServerProcessHandler_View(&m_pOwnerObject, reader, writer);
     e.m_process->hkServerProcessHandler_registerAllAvailableProcesss();
     for (int i = 0; i < m_numTypes; i++)
     {
@@ -780,8 +794,8 @@ void Server_cd14::AddEntry(const char* socket, void* reader, void* writer)
     ActivateEntry(m_entries.m_iElementCount - 1, 0.0f);
 }
 
-extern const char DAT_010cafd8[];
-extern const char DAT_010cae1c[];
+extern const char str_ANewNetworkClientHasBeenReceivedHost[];
+extern const char str_HkVisualDebuggerCpp[];
 
 // The shared socket header omits accept; polling calls vtable +0x28.
 inline char* acceptDebuggerClient(hkSocket*& socket)
@@ -792,6 +806,7 @@ inline char* acceptDebuggerClient(hkSocket*& socket)
 
 // Stops the timer, reports a message and client data when available, then restarts the timer if frame timing is enabled.
 // @fnv 0x00cd1520
+// src: XBOX_RETAIL_PDB 0x00cd1520
 // pdb: hkVisualDebugger::pollForNewClients | hkVisualDebugger.obj | retail, string-set bridge, high
 // pdb locals: reportBuf, ostr
 void hkVisualDebugger::pollForNewClients()
@@ -812,10 +827,10 @@ void hkVisualDebugger::pollForNewClients()
             int szBuffer[0x80];
             unsigned int streamStorage[sizeof(hkOstream) / sizeof(unsigned int)];
             hkOstream& ostr = *reinterpret_cast<hkOstream*>(streamStorage);
-            ostr.FUN_00cb1600(szBuffer, sizeof(szBuffer));
-            ostr.ProcessAndReturnValue_00cc01c0(DAT_010cafd8);
-            DAT_01268360->message(0, -1, (char*)szBuffer, DAT_010cae1c, 0xe8);
-            ostr.FUN_00cc00e0();
+            ostr.hkErrStream_View(szBuffer, sizeof(szBuffer));
+            ostr.Append(str_ANewNetworkClientHasBeenReceivedHost);
+            s_instance_01268360->message(0, -1, (char*)szBuffer, str_HkVisualDebuggerCpp, 0xe8);
+            ostr.hkOstream_View();
             createClient(reinterpret_cast<hkSocket*>(client), reinterpret_cast<hkStreamReader*>(client + 8),
                          reinterpret_cast<hkStreamWriter*>(client + 0x14));
         }
@@ -832,6 +847,7 @@ extern hkError* g_pkErrorC17;
 void __cdecl hkVisualDebuggerInitFactoryC17() throw();
 
 // @fnv 0x00cd1780
+// src: XBOX_RETAIL_PDB 0x00cd1780
 // pdb: hkVisualDebugger::hkVisualDebugger | hkVisualDebugger.obj | retail, string-set bridge, high
 // pdb params: contexts, reg
 // pdb locals: reportBuf, ostr
@@ -859,20 +875,20 @@ hkVisualDebugger::hkVisualDebugger(const Array<hkProcessContext*>& contexts, con
     g_pkErrorC17->endSection();
 }
 
-namespace fnv_00cd1610 {
+namespace fnv_removeDefaultProcess {
 struct DefaultProcessSlot
 {
     unsigned int taggedPtr;
-    void Object_UpdateFields_00cb0c00();
+    void release_00cb0c00();
 };
 extern "C" int __cdecl hkString_strCmp(unsigned int taggedObject, unsigned int wanted);
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" hkError* DAT_01268360 __asm__("_DAT_01268360");
+extern "C++" hkError* s_instance_01268360 __asm__("_DAT_01268360");
 #else
-extern "C" hkError* DAT_01268360;
+extern "C" hkError* s_instance_01268360;
 #endif
-struct FUN_00cd1610_cls
+struct removeDefaultProcess_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -898,20 +914,20 @@ struct FUN_00cd1610_cls
     int m_uiItemCount;
     void hkVisualDebugger_removeDefaultProcess(unsigned int processName);
 };
-// Removes the process slot matching wanted from m_processes, or logs an error via DAT_01268360 if it is not found.
+// Removes the process slot matching wanted from m_processes, or logs an error via s_instance_01268360 if it is not found.
 // @fnv 0x00cd1610
-// src: HAVOK_LIB 0x00cd1610
+// src: XBOX_RETAIL_PDB 0x00cd1610
 // pdb: hkVisualDebugger::removeDefaultProcess | hkVisualDebugger.obj | retail, string-set bridge, high
 // pdb params: processName
 // pdb locals: reportBuf, ostr
-void FUN_00cd1610_cls::hkVisualDebugger_removeDefaultProcess(unsigned int processName)
+void removeDefaultProcess_Class::hkVisualDebugger_removeDefaultProcess(unsigned int processName)
 {
     for (int i = 0; i < m_uiItemCount; ++i)
     {
         unsigned int current = m_processes[i].taggedPtr;
         if (hkString_strCmp(current & ~1u, processName) == 0)
         {
-            m_processes[i].Object_UpdateFields_00cb0c00();
+            m_processes[i].release_00cb0c00();
             --m_uiItemCount;
             if (m_uiItemCount != i)
             {
@@ -921,16 +937,16 @@ void FUN_00cd1610_cls::hkVisualDebugger_removeDefaultProcess(unsigned int proces
             return;
         }
     }
-    DAT_01268360->beginSection(0x76565454, "removeDefaultProcess");
+    s_instance_01268360->beginSection(0x76565454, "removeDefaultProcess");
     unsigned int reportStorage[sizeof(hkOstream) / sizeof(unsigned int) + 128];
     hkOstream& message = *reinterpret_cast<hkOstream*>(reportStorage);
     char* reportBuffer = reinterpret_cast<char*>(reportStorage + sizeof(hkOstream) / sizeof(unsigned int));
-    message.FUN_00cb1600(reportBuffer, 512);
-    message.ProcessAndReturnValue_00cc01c0("The default Process'")
-        .ProcessAndReturnValue_00cc01c0((const char*)processName)
-        .ProcessAndReturnValue_00cc01c0("', cannot not be removed from the default process list as it cannot be found!");
-    DAT_01268360->message(0, -1, reportBuffer, ".\\hkVisualDebugger.cpp", 318);
-    message.FUN_00cc00e0();
-    DAT_01268360->endSection();
+    message.hkErrStream_View(reportBuffer, 512);
+    message.Append("The default Process'")
+        .Append((const char*)processName)
+        .Append("', cannot not be removed from the default process list as it cannot be found!");
+    s_instance_01268360->message(0, -1, reportBuffer, ".\\hkVisualDebugger.cpp", 318);
+    message.hkOstream_View();
+    s_instance_01268360->endSection();
 }
-}  // namespace fnv_00cd1610
+}  // namespace fnv_removeDefaultProcess

@@ -18,6 +18,6 @@ struct FaderSurfaceParameters
 
 bool is_bEyeFinity();
 
-extern NiTexture::TextureFormatPreferences DAT_011a9598;
+extern NiTexture::TextureFormatPreferences g_kTexturePrefs;
 
 #endif

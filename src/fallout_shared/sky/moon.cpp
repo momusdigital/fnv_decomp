@@ -73,7 +73,7 @@ class TaskQueueInterface
 };
 
 // @fnv 0x00635fe0
-// src: XBOX_PDB 0x00635fe0
+// src: XBOX_DEBUG_PDB 0x00635fe0
 // pdb: NiAVObject::SetDisplayObject | Moon.obj | debug, upstream name already matches, high
 // pdb params: bDisplay
 void TaskQueueInterface::NiAVObject_SetDisplayObject(bool bDisplay)
@@ -89,7 +89,7 @@ class Flag512Receiver
 };
 
 // @fnv 0x00636000
-// src: COMMUNITY 0x00636000
+// src: XBOX_DEBUG_PDB 0x00636000
 // pdb: NiAlphaProperty::SetNoSorter | TESObjectCELL.obj | debug, upstream name already matches, high
 // pdb params: bNoSort
 void Flag512Receiver::NiAlphaProperty_SetNoSorter(bool bNoSort)
@@ -103,27 +103,27 @@ struct Calendar
     unsigned int GetDaysPassed(void);
 };
 extern Calendar g_calendar;
-extern unsigned int DAT_011cca80;
-void* __fastcall _ref_0084e3a0(const Sky*);
+extern unsigned int g_uiCurrentMoonPhase;
+void* __fastcall GetFormID_0084e3a0(const Sky*);
 unsigned int __fastcall TESClimate_GetMoonPhaseDays(void*);
 
 // @fnv 0x006368f0
 bool __cdecl Moon::IsMoonVisible(const Sky* apSky)
 {
-    if (_ref_0084e3a0(apSky) && TESClimate_GetMoonPhaseDays(_ref_0084e3a0(apSky)))
+    if (GetFormID_0084e3a0(apSky) && TESClimate_GetMoonPhaseDays(GetFormID_0084e3a0(apSky)))
     {
-        unsigned int eNewPhase = (g_calendar.GetDaysPassed() % (TESClimate_GetMoonPhaseDays(_ref_0084e3a0(apSky)) * 8)) /
-                                 TESClimate_GetMoonPhaseDays(_ref_0084e3a0(apSky));
-        if (eNewPhase != DAT_011cca80)
+        unsigned int eNewPhase = (g_calendar.GetDaysPassed() % (TESClimate_GetMoonPhaseDays(GetFormID_0084e3a0(apSky)) * 8)) /
+                                 TESClimate_GetMoonPhaseDays(GetFormID_0084e3a0(apSky));
+        if (eNewPhase != g_uiCurrentMoonPhase)
         {
-            DAT_011cca80 = eNewPhase;
+            g_uiCurrentMoonPhase = eNewPhase;
             return true;
         }
     }
     return false;
 }
 
-struct FUN_00636980_Helper
+struct TESClimate_GetMoonPhaseDays_Helper
 {
     char pad[0x55];
     unsigned char f55;
@@ -132,7 +132,7 @@ struct FUN_00636980_Helper
 
 // @fnv 0x00636980
 // src: COMMUNITY 0x00636980
-unsigned char FUN_00636980_Helper::TESClimate_GetMoonPhaseDays()
+unsigned char TESClimate_GetMoonPhaseDays_Helper::TESClimate_GetMoonPhaseDays()
 {
     return f55 & ~0xc0;
 }
@@ -143,7 +143,7 @@ struct NiAVObjectFlagQuery
 };
 
 // @fnv 0x006366b0
-// src: XBOX_PDB 0x006366b0
+// src: XBOX_DEBUG_PDB 0x006366b0
 // pdb: NiAVObject::GetDisplayObject | Moon.obj | debug, upstream name already matches, high
 bool NiAVObject::GetDisplayObject()
 {
@@ -152,6 +152,7 @@ bool NiAVObject::GetDisplayObject()
 
 // Clears the four NiPointer members, detaches the node from its parent if it has one, then clears the node pointer.
 // @fnv 0x00634ce0
+// src: XBOX_RETAIL_PDB 0x00634ce0
 // pdb: Moon::~Moon | Moon.obj | retail, upstream name already matches, high
 Moon::~Moon()
 {
@@ -171,6 +172,7 @@ Moon::~Moon()
 
 // Builds the moon texture paths from name and phase suffixes, stores fade/speed/z-offset/size parameters, and initialises position and node pointers.
 // @fnv 0x00634a70
+// src: XBOX_RETAIL_PDB 0x00634a70
 // pdb: Moon::Moon | Moon.obj | retail, upstream name already matches, high
 // pdb params: apMoonName, afAngleFadeStart, afAngleFadeEnd, afAngleShadowEarlyFade, afSpeed, afZOffset, aiSize
 // pdb locals: pFormat, tempMemContext
@@ -208,11 +210,11 @@ struct TESSaveLoadGame;
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 extern double _gModifierZero;
-extern double _DAT_010231b0;
-extern double DAT_01012638;
-extern double DAT_0103c348;
-extern const double DAT_01023128;
-extern float DAT_010249d8;
+extern double kDouble_3p40282e38;
+extern double kDouble_60;
+extern double kDouble_360;
+extern const double kDouble_0p0174533;
+extern float kFloat_90_010249d8;
 
 float __cdecl BSMIN(float, float);
 float __fastcall GetFieldEC(const char*);
@@ -220,7 +222,7 @@ float __fastcall GetFieldEC(const char*);
 struct Mtx
 {
     float m0, m1, m2, m3, m4, m5, m6, m7, m8;
-    void _ref_006815c0();
+    void GetItem_ref_006815c0();
     Mtx operator*(const Mtx&) const;
 };
 
@@ -244,7 +246,7 @@ struct SkyView
     int Sky_GetMode();
 };
 
-struct Twin_0084d030
+struct BSPerformanceTimer_Twin
 {
     float GetStoredFloatValue();
 };
@@ -255,20 +257,21 @@ struct TESFaction_RankDataView
     unsigned char* GetRankDataList();
 };
 
-struct FUN_00524ac0_shell
+struct MakeXRotation_Class
 {
-    void FUN_00524ac0(float);
+    void NiMatrix3_MakeXRotation(float);
 };
 
-struct FUN_004a0c90_shell
+struct NiMatrix3_View
 {
-    void FUN_004a0c90(float);
+    void NiMatrix3_MakeZRotation(float);
 };
 
 } // namespace MoonUpdateDetail
 
 // Updates moon position and visibility, sets texture and culling state on moon nodes, and applies rotation matrices when the sky view is active.
 // @fnv 0x00636020
+// src: XBOX_RETAIL_PDB 0x00636020
 // pdb: Moon::Update | Moon.obj | retail, upstream name already matches, high
 // pdb params: apSky, afSecondsPassed
 // pdb locals: fTimePassed, tempMemContext, fvisShadow, fvisMoon, fvisStars, spTex, ptex, pprop, matrixMoonZ, matrixMoonX, pshadeProperty
@@ -277,10 +280,10 @@ void Moon::Update(::Sky* apSky, float afSecondsPassed)
     using MoonUpdateDetail::Flt;
     using MoonUpdateDetail::PropHelper;
     using MoonUpdateDetail::SkyView;
-    using MoonUpdateDetail::Twin_0084d030;
+    using MoonUpdateDetail::BSPerformanceTimer_Twin;
     using MoonUpdateDetail::TESFaction_RankDataView;
-    using MoonUpdateDetail::FUN_00524ac0_shell;
-    using MoonUpdateDetail::FUN_004a0c90_shell;
+    using MoonUpdateDetail::MakeXRotation_Class;
+    using MoonUpdateDetail::NiMatrix3_View;
     float fTimePassed;
     float fvisShadow;
     float fvisMoon;
@@ -290,29 +293,29 @@ void Moon::Update(::Sky* apSky, float afSecondsPassed)
 
     ::SkyObject::Update(apSky, afSecondsPassed);
 
-    if (fLastPosUpdate == _DAT_010231b0)
+    if (fLastPosUpdate == kDouble_3p40282e38)
     {
         fLastPosUpdate = 0;
-        fPos = DAT_010249d8;
+        fPos = kFloat_90_010249d8;
     }
     if (((TESSaveLoadGame*)::g_TESSaveLoadGame)->GetLoading())
     {
         fLastPosUpdate = -((double)(g_calendar.GetDaysPassed() - 1) * 24.0);
-        fPos = DAT_010249d8;
+        fPos = kFloat_90_010249d8;
     }
     fTimePassed = GetFieldEC((const char*)apSky) - fLastPosUpdate;
     if (fTimePassed < _gModifierZero)
         fTimePassed = fTimePassed + 24.0;
-    fPos = fSpeed * DAT_01012638 * fTimePassed + fPos;
+    fPos = fSpeed * kDouble_60 * fTimePassed + fPos;
     while (fPos < _gModifierZero)
-        fPos = fPos + DAT_0103c348;
-    while (fPos >= DAT_0103c348)
-        fPos = fPos - DAT_0103c348;
+        fPos = fPos + kDouble_360;
+    while (fPos >= kDouble_360)
+        fPos = fPos - kDouble_360;
     fLastPosUpdate = GetFieldEC((const char*)apSky);
 
     fvisMoon = GetMoonVisibility();
     fvisShadow = GetMoonShadowVisibility();
-    fvisStars = ((Twin_0084d030*)((BSThread*)apSky)->GetThreadID())->GetStoredFloatValue();
+    fvisStars = ((BSPerformanceTimer_Twin*)((BSThread*)apSky)->GetThreadID())->GetStoredFloatValue();
     fvisShadow = BSMIN(fvisShadow, fvisStars);
 
     if (eUpdateMoonTexture == US_INITIALIZE ||
@@ -322,7 +325,7 @@ void Moon::Update(::Sky* apSky, float afSecondsPassed)
             (SkyShaderProperty*)((PropHelper*)((const Flt*)&spMoonMesh)->operator unsigned int())->GetProperty(3);
         ::NiPointer< ::NiTexture> spTex(0);
         BSShaderManager::GetTexture(
-            (const char*)((const Flt*)&strTextures[DAT_011cca80])->operator unsigned int(), true, spTex, true,
+            (const char*)((const Flt*)&strTextures[g_uiCurrentMoonPhase])->operator unsigned int(), true, spTex, true,
             false);
         ::NiTexture* ptex = (::NiTexture*)((const Flt*)&spTex)->operator unsigned int();
         if (ptex)
@@ -340,10 +343,10 @@ void Moon::Update(::Sky* apSky, float afSecondsPassed)
         }
         Mtx matrixMoonZ;
         Mtx matrixMoonX;
-        matrixMoonX._ref_006815c0();
-        matrixMoonZ._ref_006815c0();
-        ((FUN_00524ac0_shell*)&matrixMoonX)->FUN_00524ac0(-fPos * DAT_01023128);
-        ((FUN_004a0c90_shell*)&matrixMoonZ)->FUN_004a0c90(fZOffset * DAT_01023128);
+        matrixMoonX.GetItem_ref_006815c0();
+        matrixMoonZ.GetItem_ref_006815c0();
+        ((MakeXRotation_Class*)&matrixMoonX)->NiMatrix3_MakeXRotation(-fPos * kDouble_0p0174533);
+        ((NiMatrix3_View*)&matrixMoonZ)->NiMatrix3_MakeZRotation(fZOffset * kDouble_0p0174533);
         ((NiAVObject*)((const Flt*)&spRoot)->operator unsigned int())->SetLocalRotation(matrixMoonX * matrixMoonZ);
         if (fvisMoon <= _gModifierZero && fvisShadow <= _gModifierZero)
         {

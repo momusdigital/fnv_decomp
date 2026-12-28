@@ -77,7 +77,7 @@ public:
 };
 
 namespace N {
-// Exe 0x00d1e920 FUN_00d1e920: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d1e920 applyForce: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -106,7 +106,7 @@ extern "C"
 #endif
 }
 
-struct FUN_00d1e670_StandIn
+struct setMass_Class
 {
     virtual void f0() = 0;
     virtual void f1() = 0;
@@ -114,10 +114,10 @@ struct FUN_00d1e670_StandIn
     virtual void f3() = 0;
     virtual void f4(float) = 0;
 
-    void FUN_00d1e670(float);
+    void setMass(float);
 };
 extern "C" __m128 _mm_setzero_ps(void);
-struct Cls_00d1e7b0
+struct WriteDiagonal_Class
 {
     int unk00;
     int unk04;
@@ -173,12 +173,12 @@ struct Cls_00d1e7b0
     void WriteDiagonal(float* pOut);
 };
 extern "C" __m128 _mm_max_ps(__m128, __m128);
-extern __m128 DAT_010c7200;
+extern __m128 g_vInvMassMinimum;
 // hkMatrix3 (0x00cd5880 = hkMatrix3 change of basis by the motion rotation) over this unit's V4.
 struct BoxInertiaMatrix
 {
     V4 c0, c1, c2;
-    void FUN_00cd5880(const void* rot);
+    void SetFromRotation(const void* rot);
     float& operator()(int r, int c)
     {
         return (&c0)[c].q.m128_f32[r];
@@ -232,11 +232,11 @@ struct BoxMotion
     int unkB8;
     int unkBC;
     V4 m_kInertiaAndMassInv;
-    void FUN_00d1e8c0(BoxInertiaMatrix& out);
+    void getInertiaWorld(BoxInertiaMatrix& out);
     void GetInverseScaleMatrix(BoxInertiaMatrix& out)
     {
         V4 inv;
-        inv.q = _mm_max_ps(m_kInertiaAndMassInv.q, DAT_010c7200);
+        inv.q = _mm_max_ps(m_kInertiaAndMassInv.q, g_vInvMassMinimum);
         out.setDiagonal(1.0f / inv(0), 1.0f / inv(1), 1.0f / inv(2));
     }
 };
@@ -303,7 +303,7 @@ struct hkpMotionB
     hkVec4Q_hkpboxmotion_rtm_variant m_kTranslationalVelocity;  // 0xd0
     hkVec4Q_hkpboxmotion_rtm_variant m_kAngularVelocity;        // 0xe0
 
-    void FUN_00d1e9f0(const hkVec4Q_hkpboxmotion_rtm_variant& imp, const hkVec4Q_hkpboxmotion_rtm_variant& p);
+    void applyPointImpulse(const hkVec4Q_hkpboxmotion_rtm_variant& imp, const hkVec4Q_hkpboxmotion_rtm_variant& p);
 };
 extern "C" __m128 _mm_unpacklo_ps(__m128, __m128);
 extern "C" __m128 _mm_unpackhi_ps(__m128, __m128);
@@ -319,37 +319,37 @@ struct Mat
 };
 struct Motion
 {
-    void FUN_00d1eaf0(const NiPoint3& impulse);
+    void ApplyAngularImpulseToBodies_00d1eaf0(const NiPoint3& impulse);
 };
 extern "C" __m128 _mm_setr_ps(float, float, float, float);
 inline void* operator new(unsigned int, void* p)
 {
     return p;
 }
-extern const char DAT_010c6dc4[];
-extern const float DAT_01012068;
-struct FUN_00c86530_Obj
+extern const char hkpBoxMotion_vtable[];
+extern const float kFloat_1;
+struct hkpMotion_View
 {
-    virtual ~FUN_00c86530_Obj();
-    FUN_00c86530_Obj(int a1, int a2, int a3);
+    virtual ~hkpMotion_View();
+    hkpMotion_View(int a1, int a2, int a3);
 };
-struct S00d1e690_cls : hkpMotion
+struct InitializeBoxMotion_Class : hkpMotion
 {
-    S00d1e690_cls* FUN_00d1e690(int a1, int a2);
+    InitializeBoxMotion_Class* InitializeBoxMotion(int a1, int a2);
 };
 extern "C" __m128 _mm_setr_ps(float, float, float, float);
-struct S00d1e750_cls : hkpMotion
+struct hkpBoxMotion_View : hkpMotion
 {
-    const hkMatrix3& FUN_00d1e750(const hkMatrix3& inertia);
+    const hkMatrix3& hkpBoxMotion_setInertiaLocal(const hkMatrix3& inertia);
 };
 extern "C" void _ReadWriteBarrier(void);
 extern "C" __m128 _mm_load_ps1(const float* p);
 extern "C" void _mm_store_ps(float* p, __m128 a);
-extern const float DAT_0104da4c;
+extern const float LC_EPS;
 extern "C" __m128 _mm_load_ss(const float* p);
 extern "C" void _mm_store_ps(float* p, __m128 a);
 
-class FUN_00d1e970_cls
+class applyForce_Class
 {
   public:
     virtual void v00();
@@ -373,12 +373,12 @@ class FUN_00d1e970_cls
     virtual void v18();
     virtual void v19();
     virtual void v20(hkVector4& out, int arg3);
-    void hkpBoxMotion_applyForce_00d1e970(float s, const hkVector4& v, int arg3);
+    void applyForce(float s, const hkVector4& v, int arg3);
 };
 
 // @fnv 0x00d1e970
-// src: HAVOK_SRC 0x00d1e970
-void FUN_00d1e970_cls::hkpBoxMotion_applyForce_00d1e970(float s, const hkVector4& v, int arg3)
+// src: XBOX_RETAIL_PDB 0x00d1e970
+void applyForce_Class::applyForce(float s, const hkVector4& v, int arg3)
 {
     __declspec(align(16)) hkVector4 t;
     N::LocalM128 x = N::_mm_load_ss(&s);
@@ -390,7 +390,7 @@ void FUN_00d1e970_cls::hkpBoxMotion_applyForce_00d1e970(float s, const hkVector4
 
 extern "C" __m128 _mm_load_ss(const float*);
 
-struct FUN_00d1e9b0_cls
+struct applyTorque_Class
 {
     virtual void v00();
     virtual void v01();
@@ -418,11 +418,11 @@ struct FUN_00d1e9b0_cls
 };
 
 // @fnv 0x00d1e9b0
-// src: HAVOK_SRC 0x00d1e9b0
+// src: XBOX_RETAIL_PDB 0x00d1e9b0
 // pdb: hkpBoxMotion::applyTorque | hkpBoxMotion.obj | retail, upstream name already matches, high
 // pdb params: deltaTime, torque
 // pdb locals: impulse
-void FUN_00d1e9b0_cls::hkpBoxMotion_applyTorque(float deltaTime, float* torque)
+void applyTorque_Class::hkpBoxMotion_applyTorque(float deltaTime, float* torque)
 {
     __declspec(align(16)) float out[4];
     float* pOut = out;
@@ -440,7 +440,7 @@ class BoxMotionCandidate : public hkpBoxMotion
     void hkpBoxMotion_applyForce(float amount, const hkVector4* direction);
 };
 // @fnv 0x00d1e920
-// src: HAVOK_SRC 0x00d1e920
+// src: XBOX_RETAIL_PDB 0x00d1e920
 // pdb: hkpBoxMotion::applyForce | hkpBoxMotion.obj | retail, upstream name already matches, high
 // pdb params: deltaTime, force, p
 // pdb locals: impulse

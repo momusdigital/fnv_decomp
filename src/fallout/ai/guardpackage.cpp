@@ -13,6 +13,7 @@ double std::abs(float value)
 }
 // Reads eState, a second dword, iWarningCount and a trailing value from the load buffer.
 // @fnv 0x009f28b0
+// src: XBOX_RETAIL_PDB 0x009f28b0
 // pdb: GuardActorPackageData::LoadGame | GuardPackage.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void GuardActorPackageData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -24,6 +25,7 @@ void GuardActorPackageData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 // Resolves the stored form reference to an Actor and, if found, calls the reference helper with true.
 // @fnv 0x009f2900
+// src: XBOX_RETAIL_PDB 0x009f2900
 // pdb: GuardActorPackageData::InitLoadGame | GuardPackage.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 void GuardActorPackageData::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -36,6 +38,7 @@ void GuardActorPackageData::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // Saves the guard state, warning timer, warning count and warning target.
 // @fnv 0x009f2850
+// src: XBOX_RETAIL_PDB 0x009f2850
 // pdb: GuardActorPackageData::SaveGame | GuardPackage.obj | retail, upstream name already matches, high
 // pdb params: apSaveGameBuffer
 void GuardActorPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
@@ -59,6 +62,7 @@ void* GuardActorPackageData::DestroyIfFlagged(unsigned int flags)
 }
 
 // @fnv 0x009f2830
+// src: XBOX_DEBUG_PDB 0x009f2830
 // pdb: GuardActorPackageData::~GuardActorPackageData | GuardPackage.obj | debug, upstream name already matches, high
 GuardActorPackageData::~GuardActorPackageData()
 {

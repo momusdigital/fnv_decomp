@@ -5,7 +5,7 @@
 #include "../../include/ImageSpaceManager.h"
 #include "../../include/NiRenderer.h"
 #include "../../include/NiDX9Renderer.h"
-extern int(__stdcall* DAT_00fdf1c0)(void*);
+extern int(__stdcall* g_pfnInterlockedIncrement)(void*);
 __declspec(dllimport) int __stdcall InterlockedDecrement(long*);
 struct RefObject
 {
@@ -14,7 +14,7 @@ struct RefObject
     long refs;
     void AcquireReference()
     {
-        DAT_00fdf1c0(&refs);
+        g_pfnInterlockedIncrement(&refs);
     }
 };
 template <class T> struct Ptr
@@ -23,7 +23,7 @@ template <class T> struct Ptr
     Ptr(T* p = 0) : value(p)
     {
         if (value)
-            DAT_00fdf1c0(&value->refs);
+            g_pfnInterlockedIncrement(&value->refs);
     }
     ~Ptr()
     {
@@ -48,7 +48,7 @@ template <class T> struct Ptr
                 old->Destroy();
             value = p.value;
             if (value)
-                DAT_00fdf1c0(&value->refs);
+                g_pfnInterlockedIncrement(&value->refs);
         }
         return *this;
     }
@@ -64,7 +64,7 @@ template <class T> struct Ptr
             }
             value = p;
             if (p)
-                DAT_00fdf1c0(&p->refs);
+                g_pfnInterlockedIncrement(&p->refs);
         }
         return *this;
     }
@@ -102,7 +102,7 @@ struct TextureRef
     long refs;
     void AcquireReference()
     {
-        DAT_00fdf1c0(&refs);
+        g_pfnInterlockedIncrement(&refs);
     }
     void Destroy()
     {
@@ -123,7 +123,7 @@ struct RenderTexture : TextureRef
     int unk028;
     int unk02c;
     Ptr<Cube> cube;
-    void* FUN_00b6b260();
+    void* GetGroup();
 };
 struct Color
 {
@@ -367,7 +367,7 @@ struct UpdateData
     bool flag3;
     bool flag4;
 };
-struct FUN_00a69400
+struct NiCullingProcess_View
 {
     void* vtbl;
     int unk004;
@@ -386,10 +386,10 @@ struct FUN_00a69400
     };
     Plane planes[6];
     unsigned activePlanes;
-    FUN_00a69400(void*);
+    NiCullingProcess_View(void*);
     void NiCullingProcess_SetFrustum(void*);
 };
-extern "C" void* DAT_0101e2ec;
+extern "C" void* BSCullingProcess_vtable;
 struct CleanupRef
 {
     struct Methods
@@ -401,7 +401,7 @@ struct CleanupRef
     long refs;
     void AcquireReference()
     {
-        DAT_00fdf1c0(&refs);
+        g_pfnInterlockedIncrement(&refs);
     }
     void Destroy()
     {
@@ -410,7 +410,7 @@ struct CleanupRef
     }
 };
 
-struct S00bd7bb0_Cull : FUN_00a69400
+struct BSCullingProcess_Cull : NiCullingProcess_View
 {
     int unk090;
     int unk094;
@@ -425,18 +425,18 @@ struct S00bd7bb0_Cull : FUN_00a69400
     int unk0b8;
     int unk0bc, unk0c0;
     CleanupRef* ref;
-    S00bd7bb0_Cull(void* p) : FUN_00a69400(p)
+    BSCullingProcess_Cull(void* p) : NiCullingProcess_View(p)
     {
-        vtbl = &DAT_0101e2ec;
+        vtbl = &BSCullingProcess_vtable;
         unk090 = 0;
         unk0bc = 0;
         unk0c0 = 0;
         ref = 0;
     }
-    void FUN_004a0f60();
-    ~S00bd7bb0_Cull()
+    void BSCullingProcess_Destruct();
+    ~BSCullingProcess_Cull()
     {
-        FUN_004a0f60();
+        BSCullingProcess_Destruct();
     }
     void ClearRef()
     {
@@ -448,7 +448,7 @@ struct S00bd7bb0_Cull : FUN_00a69400
                 old->Destroy();
             ref = p;
             if (ref)
-                DAT_00fdf1c0(&ref->refs);
+                g_pfnInterlockedIncrement(&ref->refs);
         }
     }
     void BSCullingProcess_SetAccumulator(Scene*);
@@ -466,7 +466,7 @@ struct RenderStateFields
     void* buckets;
     unsigned count;
 };
-struct GlobalObjectO2_00b8a9e0
+struct ImageSpaceShaderParam_GlobalObjectO2
 {
     void* table;
     TextureArrayFields borrowedTypes, borrowedFilters;
@@ -482,28 +482,28 @@ struct GlobalObjectO2_00b8a9e0
     bool useTexOffset[3];
     TextureArrayFields inputTextures, inputFilterModes;
     RenderStateFields renderStates;
-    GlobalObjectO2_00b8a9e0();
-    ~GlobalObjectO2_00b8a9e0();
-    void FUN_00b8ab10(int, int);
-    void FUN_00b8a760(int, float, float, float, float);
+    ImageSpaceShaderParam_GlobalObjectO2();
+    ~ImageSpaceShaderParam_GlobalObjectO2();
+    void InitConstantMap(int, int);
+    void SetFloat4At(int, float, float, float, float);
 };
-inline void S00bd7bb0_SetRow(GlobalObjectO2_00b8a9e0& p, int row, float x, const float& y)
+inline void ClickCubeMapWithMask_SetRow(ImageSpaceShaderParam_GlobalObjectO2& p, int row, float x, const float& y)
 {
-    p.FUN_00b8a760(row, x, y, 0.0f, 0.0f);
+    p.SetFloat4At(row, x, y, 0.0f, 0.0f);
 }
-extern NiRenderer* DAT_011f9508;
-extern int DAT_011a9bd0, DAT_011a9bd4, DAT_011a9bd8, DAT_011a9bdc;
-extern unsigned DAT_011f91b8;
-extern void* DAT_011f9520;
-extern ImageSpaceManager* DAT_011f91ac;
-extern int DAT_011ff9f0;
+extern NiRenderer* g_pkRenderer_011f9508;
+extern int g_kDefaultColor_011a9bd0, g_fDefaultColorGreen, g_fDefaultColorBlue, g_fDefaultColorAlpha;
+extern unsigned g_uiShaderRenderMode;
+extern void* g_spWindowEnvironmentMap01;
+extern ImageSpaceManager* g_pSh651Holder_011f91ac;
+extern int g_iRenderStateLockCount_2;
 void BSRenderedTexture_StartOffscreen(unsigned, void*);
-void BSShaderUtil_AccumulateScene(void*, void*, S00bd7bb0_Cull*);
-void FUN_00b6c0d0(void*, Scene*, int);
+void BSShaderUtil_AccumulateScene(void*, void*, BSCullingProcess_Cull*);
+void RenderScene(void*, Scene*, int);
 void BSShaderLightingProperty_SetLight(unsigned, Water*, float);
-void FUN_00b97fa0(int, int);
+void SetAlphaBlendEnable(int, int);
 void BSRenderState_SetAlphaBlendFunc(int, int, int);
-void FUN_00b6b790();
+void StopOffscreen();
 inline float Sin(float x)
 {
     return (float)sin(x);
@@ -601,7 +601,7 @@ struct Camera
 };
 // For each selected face, selects the cube face, may update and cull the scene, then calls the image-space manager for supported faces.
 // @fnv 0x00bd7bb0
-// src: COMMUNITY 0x00bd7bb0
+// src: XBOX_RETAIL_PDB 0x00bd7bb0
 // pdb: BSCubeMapCamera::ClickCubeMapWithMask | BSCubeMapCamera.obj | retail, upstream name already matches, high
 // pdb params: aiFace
 // pdb locals: uslightCull, koldcol, i, pmasktex, param, pmanager, iflag, prenderer, pcm, UpdateData, bdec, tmp
@@ -609,17 +609,17 @@ void Camera::BSCubeMapCamera_ClickCubeMapWithMask(int aiFace)
 {
     UpdateData updateData;
     Color savedColor;
-    *(int*)&savedColor.channels[0] = DAT_011a9bd0;
-    *(int*)&savedColor.channels[1] = DAT_011a9bd4;
-    *(int*)&savedColor.channels[2] = DAT_011a9bd8;
-    *(int*)&savedColor.channels[3] = DAT_011a9bdc;
+    *(int*)&savedColor.channels[0] = g_kDefaultColor_011a9bd0;
+    *(int*)&savedColor.channels[1] = g_fDefaultColorGreen;
+    *(int*)&savedColor.channels[2] = g_fDefaultColorBlue;
+    *(int*)&savedColor.channels[3] = g_fDefaultColorAlpha;
     unsigned short mask = 0;
-    static_cast<NiDX9Renderer*>(DAT_011f9508)->GetBackgroundColor(reinterpret_cast<NiVector4*>(&savedColor));
+    static_cast<NiDX9Renderer*>(g_pkRenderer_011f9508)->GetBackgroundColor(reinterpret_cast<NiVector4*>(&savedColor));
     if (scene->mode == Scene::special)
     {
         mask = water->mask;
         Color c(4096.0f, 4096.0f, 4096.0f, 1.0f);
-        static_cast<NiDX9Renderer*>(DAT_011f9508)->SetBackgroundColor(reinterpret_cast<NiVector4*>(&c));
+        static_cast<NiDX9Renderer*>(g_pkRenderer_011f9508)->SetBackgroundColor(reinterpret_cast<NiVector4*>(&c));
     }
     for (int face = 0; face < 6; ++face)
     {
@@ -628,7 +628,7 @@ void Camera::BSCubeMapCamera_ClickCubeMapWithMask(int aiFace)
         BSCubeMapCamera_SetupTransformation(face);
         Cube* cube = target ? target->cube : (const Ptr<Cube>&)Ptr<Cube>();
         cube->Select(face);
-        BSRenderedTexture_StartOffscreen(7, target->FUN_00b6b260());
+        BSRenderedTexture_StartOffscreen(7, target->GetGroup());
         unsigned bit = 0;
         switch (face)
         {
@@ -660,7 +660,7 @@ void Camera::BSCubeMapCamera_ClickCubeMapWithMask(int aiFace)
             updateData.flag3 = false;
             updateData.flag4 = false;
             NiAVObject_Update(updateData);
-            if (DAT_011f91b8 != 7)
+            if (g_uiShaderRenderMode != 7)
             {
                 if (sceneData)
                 {
@@ -672,12 +672,12 @@ void Camera::BSCubeMapCamera_ClickCubeMapWithMask(int aiFace)
                     }
                     scene->UpdateScene(this);
                     scene->flag = true;
-                    S00bd7bb0_Cull cull(0);
+                    BSCullingProcess_Cull cull(0);
                     cull.camera = this;
                     cull.NiCullingProcess_SetFrustum(&unk0dc);
                     cull.BSCullingProcess_SetAccumulator(scene);
                     BSShaderUtil_AccumulateScene(this, sceneData, &cull);
-                    FUN_00b6c0d0(this, scene, 0);
+                    RenderScene(this, scene, 0);
                     cull.ClearRef();
                     if (held)
                     {
@@ -694,36 +694,36 @@ void Camera::BSCubeMapCamera_ClickCubeMapWithMask(int aiFace)
                 BSCubeMapCamera_RenderGeomForLight(water);
             }
         }
-        FUN_00b97fa0(1, 1);
+        SetAlphaBlendEnable(1, 1);
         BSRenderState_SetAlphaBlendFunc(6, 7, 0);
-        void* destination = DAT_011f9520;
-        GlobalObjectO2_00b8a9e0 imageSpaceParams;
-        ImageSpaceManager* manager = DAT_011f91ac;
-        NiRenderer* renderer = DAT_011f9508;
-        imageSpaceParams.FUN_00b8ab10(2, 0);
+        void* destination = g_spWindowEnvironmentMap01;
+        ImageSpaceShaderParam_GlobalObjectO2 imageSpaceParams;
+        ImageSpaceManager* manager = g_pSh651Holder_011f91ac;
+        NiRenderer* renderer = g_pkRenderer_011f9508;
+        imageSpaceParams.InitConstantMap(2, 0);
         switch (face)
         {
         case 1: {
-            imageSpaceParams.FUN_00b8a760(0, Cos(1.5707963267948966), Sin(1.5707963267948966), 0.0f, 0.0f);
-            imageSpaceParams.FUN_00b8a760(1, -Sin(1.5707963267948966), Cos(1.5707963267948966), 0.0f, 0.0f);
+            imageSpaceParams.SetFloat4At(0, Cos(1.5707963267948966), Sin(1.5707963267948966), 0.0f, 0.0f);
+            imageSpaceParams.SetFloat4At(1, -Sin(1.5707963267948966), Cos(1.5707963267948966), 0.0f, 0.0f);
             manager->ImageSpaceManager_RenderEffect_2(47, renderer, destination, target, &imageSpaceParams, 0);
             break;
         }
         case 0: {
-            imageSpaceParams.FUN_00b8a760(0, Cos(4.7123889923095703), Sin(4.7123889923095703), 0.0f, 0.0f);
-            imageSpaceParams.FUN_00b8a760(1, -Sin(4.7123889923095703), Cos(4.7123889923095703), 0.0f, 0.0f);
+            imageSpaceParams.SetFloat4At(0, Cos(4.7123889923095703), Sin(4.7123889923095703), 0.0f, 0.0f);
+            imageSpaceParams.SetFloat4At(1, -Sin(4.7123889923095703), Cos(4.7123889923095703), 0.0f, 0.0f);
             manager->ImageSpaceManager_RenderEffect_2(47, renderer, destination, target, &imageSpaceParams, 0);
             break;
         }
         case 3: {
-            imageSpaceParams.FUN_00b8a760(0, Cos(3.1415927410125732), Sin(3.1415927410125732), 0.0f, 0.0f);
-            imageSpaceParams.FUN_00b8a760(1, -Sin(3.1415927410125732), Cos(3.1415927410125732), 0.0f, 0.0f);
+            imageSpaceParams.SetFloat4At(0, Cos(3.1415927410125732), Sin(3.1415927410125732), 0.0f, 0.0f);
+            imageSpaceParams.SetFloat4At(1, -Sin(3.1415927410125732), Cos(3.1415927410125732), 0.0f, 0.0f);
             manager->ImageSpaceManager_RenderEffect_2(47, renderer, destination, target, &imageSpaceParams, 0);
             break;
         }
         case 2: {
-            imageSpaceParams.FUN_00b8a760(0, Cos(0.0), Sin(0.0), 0.0f, 0.0f);
-            imageSpaceParams.FUN_00b8a760(1, -Sin(0.0), Cos(0.0), 0.0f, 0.0f);
+            imageSpaceParams.SetFloat4At(0, Cos(0.0), Sin(0.0), 0.0f, 0.0f);
+            imageSpaceParams.SetFloat4At(1, -Sin(0.0), Cos(0.0), 0.0f, 0.0f);
             manager->ImageSpaceManager_RenderEffect_2(47, renderer, destination, target, &imageSpaceParams, 0);
             break;
         }
@@ -731,9 +731,9 @@ void Camera::BSCubeMapCamera_ClickCubeMapWithMask(int aiFace)
             manager->ImageSpaceManager_RenderEffect_2(47, renderer, destination, target, &imageSpaceParams, 0);
             break;
         }
-        --DAT_011ff9f0;
-        FUN_00b97fa0(0, 0);
-        FUN_00b6b790();
+        --g_iRenderStateLockCount_2;
+        SetAlphaBlendEnable(0, 0);
+        StopOffscreen();
     }
-    static_cast<NiDX9Renderer*>(DAT_011f9508)->SetBackgroundColor(reinterpret_cast<NiVector4*>(&savedColor));
+    static_cast<NiDX9Renderer*>(g_pkRenderer_011f9508)->SetBackgroundColor(reinterpret_cast<NiVector4*>(&savedColor));
 }

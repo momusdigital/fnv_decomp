@@ -75,6 +75,7 @@ template <class T> inline void NiStreamLoadBinary(NiStream& kStream, T& kValue)
 }
 
 // @fnv 0x00a438d0
+// src: XBOX_RETAIL_PDB 0x00a438d0
 // pdb: BSTreadTransfInterpolator::LoadBinary | BSTreadTransfInterpolator.obj | retail, upstream name already matches, high
 // pdb params: arStream
 // pdb locals: ui

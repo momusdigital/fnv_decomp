@@ -24,48 +24,49 @@ struct HkpStandIn
 {
     virtual void v0() = 0;
 
-    void ForwardCall_00e490d0();
-    HkpStandIn* FUN_00e01010(int flags);
+    void InvokePieceMeshShapeDestructor();
+    HkpStandIn* ScalarDeletingDestructor(int flags);
 
     unsigned short value;
 };
 HkpRouter* _D1A0E0GetMemoryRouter();
-struct FUN_00e49100_t
+struct GetNextKey_Class
 {
     int GetNextKey(int key);
 };
-struct FUN_00e49290_Target
+struct hkpConvexPieceMeshShape_Target
 {
 // @fnv 0x00e49290
+// src: XBOX_DEBUG_PDB 0x00e49290
 // pdb: hkpConvexPieceMeshShape::getCollisionFilterInfo | hkpConvexPieceMeshShape.obj | debug, upstream name already matches, high
 // pdb params: key
-    virtual int FUN_00e49290_f0(int)
+    virtual int getCollisionFilterInfo_f0(int)
     {
         return 0;
     }
-    virtual int FUN_00e49290_f1(int)
+    virtual int getCollisionFilterInfo_f1(int)
     {
         return 0;
     }
-    virtual int FUN_00e49290_f2(int)
+    virtual int getCollisionFilterInfo_f2(int)
     {
         return 0;
     }
-    virtual int FUN_00e49290_f3(int)
+    virtual int getCollisionFilterInfo_f3(int)
     {
         return 0;
     }
-    virtual int FUN_00e49290_f4(int)
+    virtual int getCollisionFilterInfo_f4(int)
     {
         return 0;
     }
 };
-struct FUN_00e49290_Owner
+struct hkpConvexPieceMeshShape_Owner
 {
     unsigned char pad[0x10];
-    FUN_00e49290_Target target;
+    hkpConvexPieceMeshShape_Target target;
 };
-struct FUN_00e49290_Data
+struct hkpConvexPieceMeshShape_Data
 {
     unsigned char pad0[8];
     int* p8;
@@ -75,16 +76,16 @@ struct FUN_00e49290_Data
     unsigned char pad2[4];
     int* p20;
 };
-struct FUN_00e49290_Class
+struct hkpConvexPieceMeshShape_View
 {
     unsigned char pad[8];
-    FUN_00e49290_Data* data;
-    FUN_00e49290_Owner* owner;
+    hkpConvexPieceMeshShape_Data* data;
+    hkpConvexPieceMeshShape_Owner* owner;
 
     int hkpConvexPieceMeshShape_getCollisionFilterInfo(unsigned int key);
 };
 // src: HAVOK_LIB 0x00e49290
-int FUN_00e49290_Class::hkpConvexPieceMeshShape_getCollisionFilterInfo(unsigned int key)
+int hkpConvexPieceMeshShape_View::hkpConvexPieceMeshShape_getCollisionFilterInfo(unsigned int key)
 {
     int result;
 
@@ -98,12 +99,12 @@ int FUN_00e49290_Class::hkpConvexPieceMeshShape_getCollisionFilterInfo(unsigned 
         result = this->data->p20[key - this->data->count];
     }
 
-    return this->owner->target.FUN_00e49290_f4(result);
+    return this->owner->target.getCollisionFilterInfo_f4(result);
 }
 int hkpConvexPieceMeshShape_ReturnZero();
 struct Ref
 {
-    void FUN_00c905b0() throw();
+    void hkReferencedObject_removeReference() throw();
 };
 struct P
 {
@@ -122,7 +123,7 @@ struct Ptr
     Ref* p;
     ~Ptr()
     {
-        p->FUN_00c905b0();
+        p->hkReferencedObject_removeReference();
     }
 };
 struct D : P, S
@@ -131,7 +132,7 @@ struct D : P, S
     Ptr m1c;
     __forceinline ~D()
     {}
-    void ForwardCall_00e490d0();
+    void InvokePieceMeshShapeDestructor();
 };
 #include <xmmintrin.h>
 inline void* __cdecl operator new(unsigned int, void* pvWhere) throw()
@@ -192,10 +193,10 @@ struct FaceTableE49
     int* m_piTriangleKeys;
 };
 
-class FUN_00e607c0
+class ConstructConvexPieceShape_Class
 {
   public:
-    FUN_00e607c0(float fRadius);
+    ConstructConvexPieceShape_Class(float fRadius);
 
     int unk00;
     int unk04;
@@ -228,7 +229,7 @@ class PieceAgentE49
     MeshShapeE49* m_pkMesh;
     float m_fBoundRadius;
 
-    FUN_00e607c0* ProcessEntries_00e49120(unsigned int key, void* buffer);
+    ConstructConvexPieceShape_Class* getChildShape(unsigned int key, void* buffer);
 };
 
 class PieceSourceE49 : public PieceBaseE49, public PieceAgentE49
@@ -244,13 +245,13 @@ class PieceSourceE49 : public PieceBaseE49, public PieceAgentE49
 };
 
 // @fnv 0x00e49120
-// src: GUESS 0x00e49120 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00e49120
 // pdb: hkpConvexPieceMeshShape::getChildShape | hkpConvexPieceMeshShape.obj | retail, vtable slot, high
 // pdb params: key, buffer
 // pdb locals: assertBuf, ostr, buffer2, i
-FUN_00e607c0* PieceAgentE49::ProcessEntries_00e49120(unsigned int key, void* buffer)
+ConstructConvexPieceShape_Class* PieceAgentE49::getChildShape(unsigned int key, void* buffer)
 {
-    FUN_00e607c0* pkPieces = new (buffer) FUN_00e607c0(m_fBoundRadius);
+    ConstructConvexPieceShape_Class* pkPieces = new (buffer) ConstructConvexPieceShape_Class(m_fBoundRadius);
     pkPieces->m_pkMesh = m_pkMesh;
 
     ShapeBufferE49 kBuffer;
@@ -349,7 +350,7 @@ struct xCollection : xShapeBase, xContainer
 };
 
 // @fnv 0x00e492d0
-// src: XBOX_PDB 0x00e492d0
+// src: XBOX_RETAIL_PDB 0x00e492d0
 // pdb: hkpConvexPieceMeshShape::getAabbImpl | hkpConvexPieceMeshShape.obj | retail, vtable slot, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: buffer, childAabb, assertBuf, ostr

@@ -7,18 +7,18 @@
 // src/gamebryo2.2/corelibs/niparticle/nipsysfieldmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysfieldmodifier.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern char const* const g_01202688_arg1;
+extern char const* const g_kNiPSysFieldModifierRTTI_arg1;
 
 // @fnv 0x00c320f0
 // src: COMMUNITY 0x00c320f0
 char const* const* __cdecl NiPSysFieldModifier_GetRTTI()
 {
-    return &g_01202688_arg1;
+    return &g_kNiPSysFieldModifierRTTI_arg1;
 }
 
 extern "C" void __cdecl operator delete(void*, unsigned int);
 
-// Calls FUN_00c31750, then deletes this with size 48 if flags has bit 0 set, and returns this.
+// Calls DestroyPSysModifier, then deletes this with size 48 if flags has bit 0 set, and returns this.
 // @fnv 0x00c32100
 NiPSysFieldModifier* __thiscall NiPSysFieldModifier::Destroy(unsigned int flags)
 {
@@ -29,6 +29,7 @@ NiPSysFieldModifier* __thiscall NiPSysFieldModifier::Destroy(unsigned int flags)
 }
 
 // @fnv 0x00c32060
+// src: XBOX_RETAIL_PDB 0x00c32060
 // pdb: NiPSysFieldModifier::IsEqual | NiPSysFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -84,6 +85,7 @@ inline NiBinaryStream* NiStream::GetBinaryStream()
 
 // Calls the base loader, then reads m_fInfluence, m_fFieldAttenuation, a byte flag into m_bEnableMaxDistance, and m_fDistanceLimit from the stream, and sets m_fFieldStrength to m_fDistanceLimit squared.
 // @fnv 0x00c32120
+// src: XBOX_RETAIL_PDB 0x00c32120
 // pdb: NiPSysFieldModifier::LoadBinary | NiPSysFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: kBool
@@ -127,14 +129,15 @@ inline void SerializeValue(NiStream& kStream, const unsigned char& ucValue)
     kStream.GetBinaryStream()->BinaryWrite(&ucValue, sizeof(unsigned char), sizeof(unsigned char));
 }
 
-// Calls FUN_00c31950, then writes the link ID and the float, float, bool and float fields to the stream.
+// Calls NiPSysModifier_SaveBinary, then writes the link ID and the float, float, bool and float fields to the stream.
 // @fnv 0x00c321f0
+// src: XBOX_RETAIL_PDB 0x00c321f0
 // pdb: NiPSysFieldModifier::SaveBinary | NiPSysFieldModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: kBool
 void NiPSysFieldModifier::SaveBinary(NiStream& kStream)
 {
-    FUN_00c31950(kStream);
+    NiPSysModifier_SaveBinary(kStream);
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_pkFieldObj));
     SerializeValue(kStream, m_fMagnitude);
     SerializeValue(kStream, m_fAttenuation);
@@ -143,7 +146,7 @@ void NiPSysFieldModifier::SaveBinary(NiStream& kStream)
     SerializeValue(kStream, m_fMaxDistance);
 }
 
-struct S_00c322b0_Arr
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr
 {
     int unk00;
     int unk04;
@@ -151,40 +154,41 @@ struct S_00c322b0_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int);
+    void SetAt_0096ae90(unsigned int, char*&);
 };
 // The shared NiPSysModifier declaration has no viewer-string override yet.
 // Retain only the base call declaration; all field storage uses the shared class.
 struct FieldModifierViewerBase
 {
-    void GetViewerStrings(S_00c322b0_Arr* a);
+    void GetViewerStrings(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* a);
 };
-extern const char* DAT_012027e0;
+extern const char* NiPSysFieldModifier_ms_RTTI;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* s);
 char* __cdecl NiGetViewerString(const char* pcPrefix, ...);
 char* __cdecl NiGetViewerString_00a7d550(const char* name, float value);
 char* __cdecl NiGetViewerString_00a7d5e0(const char* pcPrefix, const char* pcValue);
-__forceinline void S_00c322b0_Add(S_00c322b0_Arr* a, char* s)
+__forceinline void GetViewerStrings_Add(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->FUN_0096ad30(i + a->growBy);
-    a->FUN_0096ae90(i, s);
+        a->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(i + a->growBy);
+    a->SetAt_0096ae90(i, s);
 }
 // @fnv 0x00c322b0
+// src: XBOX_RETAIL_PDB 0x00c322b0
 // pdb: NiPSysFieldModifier::GetViewerStrings | NiPSysFieldModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: pcFieldObj
 // A free fastcall helper preserves the thiscall register and stack arguments
 // until the shared class declares its viewer-string override.
-void __fastcall GetFieldModifierViewerStrings(NiPSysFieldModifier* self, void*, S_00c322b0_Arr* a)
+void __fastcall GetFieldModifierViewerStrings(NiPSysFieldModifier* self, void*, NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_Arr* a)
 {
     reinterpret_cast<FieldModifierViewerBase*>(self)->GetViewerStrings(a);
-    S_00c322b0_Add(a, NiViewerStrings_NiGetViewerString_Title(DAT_012027e0));
-    S_00c322b0_Add(a, NiGetViewerString_00a7d5e0("Field Object", self->m_pkFieldObj ? self->m_pkFieldObj->m_kName.m_kHandle : "None"));
-    S_00c322b0_Add(a, NiGetViewerString_00a7d550("Magnitude", self->m_fMagnitude));
-    S_00c322b0_Add(a, NiGetViewerString_00a7d550("Attenuation", self->m_fAttenuation));
-    S_00c322b0_Add(a, NiGetViewerString("Use Max Distance", self->m_bUseMaxDistance));
-    S_00c322b0_Add(a, NiGetViewerString_00a7d550("Max Distance", self->m_fMaxDistance));
+    GetViewerStrings_Add(a, NiViewerStrings_NiGetViewerString_Title(NiPSysFieldModifier_ms_RTTI));
+    GetViewerStrings_Add(a, NiGetViewerString_00a7d5e0("Field Object", self->m_pkFieldObj ? self->m_pkFieldObj->m_kName.m_kHandle : "None"));
+    GetViewerStrings_Add(a, NiGetViewerString_00a7d550("Magnitude", self->m_fMagnitude));
+    GetViewerStrings_Add(a, NiGetViewerString_00a7d550("Attenuation", self->m_fAttenuation));
+    GetViewerStrings_Add(a, NiGetViewerString("Use Max Distance", self->m_bUseMaxDistance));
+    GetViewerStrings_Add(a, NiGetViewerString_00a7d550("Max Distance", self->m_fMaxDistance));
 }

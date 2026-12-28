@@ -8,7 +8,7 @@
 #include "../../../../../include/hkMemoryAllocator.h"
 
 
-struct FUN_00e04eb0_class
+struct hkObjectResource_View
 {
     char _pad[0x10];
     hkReferencedObject* m_p;
@@ -16,10 +16,10 @@ struct FUN_00e04eb0_class
 };
 
 // @fnv 0x00e04eb0
-// src: XBOX_PDB 0x00e04eb0
+// src: XBOX_RETAIL_PDB 0x00e04eb0
 // pdb: hkObjectResource::setClassNameRegistry | hkObjectResource.obj | retail, upstream name already matches, high
 // pdb params: classReg
-void FUN_00e04eb0_class::hkObjectResource_setClassNameRegistry(hkReferencedObject* classReg)
+void hkObjectResource_View::hkObjectResource_setClassNameRegistry(hkReferencedObject* classReg)
 {
     if (classReg)
         classReg->addReference();
@@ -28,8 +28,8 @@ void FUN_00e04eb0_class::hkObjectResource_setClassNameRegistry(hkReferencedObjec
     m_p = classReg;
 }
 
-namespace fnv_00e04ee0 {
-struct FUN_00e04ee0_class
+namespace fnv_setTypeInfoRegistry {
+struct setTypeInfoRegistry_Class
 {
     void __thiscall hkObjectResource_setTypeInfoRegistry(hkReferencedObject* typeReg);
     char _pad[0x14];
@@ -37,10 +37,10 @@ struct FUN_00e04ee0_class
 };
 
 // @fnv 0x00e04ee0
-// src: XBOX_PDB 0x00e04ee0
+// src: XBOX_RETAIL_PDB 0x00e04ee0
 // pdb: hkObjectResource::setTypeInfoRegistry | hkObjectResource.obj | retail, upstream name already matches, high
 // pdb params: typeReg
-void __thiscall FUN_00e04ee0_class::hkObjectResource_setTypeInfoRegistry(hkReferencedObject* typeReg)
+void __thiscall setTypeInfoRegistry_Class::hkObjectResource_setTypeInfoRegistry(hkReferencedObject* typeReg)
 {
     if (typeReg)
         typeReg->addReference();
@@ -48,14 +48,14 @@ void __thiscall FUN_00e04ee0_class::hkObjectResource_setTypeInfoRegistry(hkRefer
         m_p->removeReference();
     m_p = typeReg;
 }
-}  // namespace fnv_00e04ee0
+}  // namespace fnv_setTypeInfoRegistry
 
 struct D481D0Class
 {
     const char* getName() const;
 };
 
-struct FUN_00e04ea0_class
+struct hkObjectResource_getContentsTypeName_Class
 {
     char _pad[0xc];
     D481D0Class* p;
@@ -64,19 +64,19 @@ struct FUN_00e04ea0_class
 
 // @fnv 0x00e04ea0
 // src: HAVOK_SRC 0x00e04ea0
-const char* FUN_00e04ea0_class::hkObjectResource_getContentsTypeName()
+const char* hkObjectResource_getContentsTypeName_Class::hkObjectResource_getContentsTypeName()
 {
     return p->getName();
 }
 
-struct FUN_00e05090_class
+struct NiXenonRenderer_View
 {
-    virtual FUN_00e05090_class* FUN_00e05090(int flags);
+    virtual NiXenonRenderer_View* ScalarDeletingDestructor(int flags);
     unsigned short m_resourceId;
     void ReleaseResource();
 };
 
-FUN_00e05090_class* FUN_00e05090_class::FUN_00e05090(int flags)
+NiXenonRenderer_View* NiXenonRenderer_View::ScalarDeletingDestructor(int flags)
 {
     ReleaseResource();
 
@@ -91,26 +91,26 @@ FUN_00e05090_class* FUN_00e05090_class::FUN_00e05090(int flags)
 
 int __cdecl hkString_strCmp(int, int);
 
-class FUN_00d46d40_s
+class hkClass_View
 {
   public:
-    const char* FUN_00d46d40();
-    FUN_00d46d40_s* FUN_00d46d50();
+    const char* getName_00d46d40();
+    hkClass_View* CellMopp_GetParent();
 
-    hkBool hkClass_isSuperClass(FUN_00d46d40_s* k);
+    hkBool hkClass_isSuperClass(hkClass_View* k);
 };
 
 // @fnv 0x00d46d80
-// src: HAVOK_LIB 0x00d46d80
+// src: XBOX_RETAIL_PDB 0x00d46d80
 // pdb: hkClass::isSuperClass | hkClass.obj | retail, upstream name already matches, high
 // pdb params: k
-hkBool FUN_00d46d40_s::hkClass_isSuperClass(FUN_00d46d40_s* k)
+hkBool hkClass_View::hkClass_isSuperClass(hkClass_View* k)
 {
     while (k)
     {
-        if (hkString_strCmp((int)k->FUN_00d46d40(), (int)FUN_00d46d40()) == 0)
+        if (hkString_strCmp((int)k->getName_00d46d40(), (int)getName_00d46d40()) == 0)
             return true;
-        k = k->FUN_00d46d50();
+        k = k->CellMopp_GetParent();
     }
     return false;
 }
@@ -127,7 +127,7 @@ int __cdecl Hkobjectresource_ReturnZero()
 void __stdcall nullsub_90(int a, int b)
 {}
 
-struct FUN_00e04e70_class
+struct hkObjectResource
 {
     virtual void vf0();
     virtual void vf1();
@@ -143,10 +143,10 @@ struct FUN_00e04e70_class
 };
 // Calls vf6 with the two arguments, clears value08 and value0c, and returns the result of vf6.
 // @fnv 0x00e04e70
-// src: HAVOK_SRC 0x00e04e70
+// src: XBOX_RETAIL_PDB 0x00e04e70
 // pdb: hkObjectResource::stealContentsPointer | hkObjectResource.obj | retail, upstream name already matches, high
 // pdb params: typeName, typeRegistry
-int FUN_00e04e70_class::hkObjectResource_stealContentsPointer(void* typeName, void* typeRegistry)
+int hkObjectResource::hkObjectResource_stealContentsPointer(void* typeName, void* typeRegistry)
 {
     int result = vf6(typeName, typeRegistry);
     value08 = 0;
@@ -154,7 +154,7 @@ int FUN_00e04e70_class::hkObjectResource_stealContentsPointer(void* typeName, vo
     return result;
 }
 
-struct FUN_00e04f10_Manager
+struct Initialize_Manager
 {
     virtual void slot00();
     virtual void slot04();
@@ -162,113 +162,114 @@ struct FUN_00e04f10_Manager
     virtual hkReferencedObject* GetSecond();
     virtual hkReferencedObject* GetFirst();
 };
-extern "C" FUN_00e04f10_Manager* DAT_01268b08;
-extern "C" void* DAT_010ea4dc[];
-struct FUN_00e04f10_Values
+extern "C" Initialize_Manager* g_pkBuiltinTypeRegistryN;
+extern "C" void* hkObjectResource_vtable[];
+struct Initialize_Values
 {
     int first, second;
 };
-class FUN_00e04f10_Class
+class Initialize_Class
 {
   public:
     void** vtable;
     unsigned short unk04, refCount;
-    FUN_00e04f10_Values values;
+    Initialize_Values values;
     hkReferencedObject* first;
     hkReferencedObject* second;
-    FUN_00e04f10_Class* Initialize(const FUN_00e04f10_Values* init);
+    Initialize_Class* Initialize(const Initialize_Values* init);
 };
 // @fnv 0x00e04f10
 // pdb: NiXenonRenderer::GetMultiSampleType | NiXenonRenderer.obj | debug, object-file run extension, low
 // pdb params: uiMode
-FUN_00e04f10_Class* FUN_00e04f10_Class::Initialize(const FUN_00e04f10_Values* pInitValues)
+Initialize_Class* Initialize_Class::Initialize(const Initialize_Values* pInitValues)
 {
     refCount = 1;
-    vtable = DAT_010ea4dc;
+    vtable = hkObjectResource_vtable;
     values = *pInitValues;
-    hkReferencedObject* resource = DAT_01268b08->GetFirst();
+    hkReferencedObject* resource = g_pkBuiltinTypeRegistryN->GetFirst();
     if (resource)
         resource->addReference();
     first = resource;
-    resource = DAT_01268b08->GetSecond();
+    resource = g_pkBuiltinTypeRegistryN->GetSecond();
     if (resource)
         resource->addReference();
     second = resource;
     return this;
 }
 
-namespace fnv_00e04f80 {
-struct Resource_00e04f80
+namespace fnv_ReleaseResource {
+struct NiXenonRenderer_Resource
 {
-    const char* FUN_00d46d40();
-    unsigned int FUN_00d470d0();
+    const char* getName_00d46d40();
+    unsigned int GetObjectSize();
 };
 
-struct ListenerVTable_00e04f80;
-struct Listener_00e04f80
+struct NiXenonRenderer_ListenerVTable;
+struct NiXenonRenderer_Listener
 {
-    ListenerVTable_00e04f80* methods;
+    NiXenonRenderer_ListenerVTable* methods;
 };
-typedef void (Listener_00e04f80::*ResourceCallback_00e04f80)(hkReferencedObject*, const char*);
-struct ListenerVTable_00e04f80
+typedef void (NiXenonRenderer_Listener::*NiXenonRenderer_ReleaseResource)(hkReferencedObject*, const char*);
+struct NiXenonRenderer_ListenerVTable
 {
-    ResourceCallback_00e04f80 vfunc00;
-    ResourceCallback_00e04f80 vfunc04;
-    ResourceCallback_00e04f80 vfunc08;
-    ResourceCallback_00e04f80 vfunc0c;
-    ResourceCallback_00e04f80 vfunc10;
-    ResourceCallback_00e04f80 onResourceRemoved;
-};
-
-struct Registry_00e04f80
-{
-    char* hkClass_isSuperClass(char* k, Resource_00e04f80* resource);
+    NiXenonRenderer_ReleaseResource vfunc00;
+    NiXenonRenderer_ReleaseResource vfunc04;
+    NiXenonRenderer_ReleaseResource vfunc08;
+    NiXenonRenderer_ReleaseResource vfunc0c;
+    NiXenonRenderer_ReleaseResource vfunc10;
+    NiXenonRenderer_ReleaseResource onResourceRemoved;
 };
 
-extern Registry_00e04f80 DAT_01268748;
-extern char DAT_010ea4dc;
-extern char DAT_0102e388;
+struct hkClass_Registry
+{
+    char* hkClass_isSuperClass(char* k, NiXenonRenderer_Resource* resource);
+};
 
-struct FUN_00e04f80_class
+extern hkClass_Registry g_kDefaultStatisticsObject;
+extern char hkObjectResource_vtable;
+extern char hkBaseObject_vtable;
+
+struct NiXenonRenderer
 {
     void* vtable;
     unsigned short resourceId;
     unsigned short unk06;
     hkReferencedObject* owner;
-    Resource_00e04f80* resource;
+    NiXenonRenderer_Resource* resource;
     hkReferencedObject* context;
-    Listener_00e04f80* listener;
+    NiXenonRenderer_Listener* listener;
 
     void ReleaseResource();
 };
 
 // @fnv 0x00e04f80
+// src: XBOX_RETAIL_PDB 0x00e04f80
 // pdb: NiXenonRenderer::ReleaseResource | NiXenonRenderer.obj | retail, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: pkResource
 // pdb locals: icurThreadID, pkDevice, iownerThreadID, pkTask
-void FUN_00e04f80_class::ReleaseResource()
+void NiXenonRenderer::ReleaseResource()
 {
-    Resource_00e04f80* oldResource = resource;
-    vtable = &DAT_010ea4dc;
+    NiXenonRenderer_Resource* oldResource = resource;
+    vtable = &hkObjectResource_vtable;
     if (oldResource)
     {
         char status;
-        if (*DAT_01268748.hkClass_isSuperClass(&status, oldResource))
+        if (*g_kDefaultStatisticsObject.hkClass_isSuperClass(&status, oldResource))
         {
             owner->removeReference();
         }
         else
         {
-            Listener_00e04f80* handler = listener;
+            NiXenonRenderer_Listener* handler = listener;
             if (handler)
             {
-                ListenerVTable_00e04f80* methods = handler->methods;
-                ResourceCallback_00e04f80* callbackSlot = &methods->onResourceRemoved;
-                const char* name = resource->FUN_00d46d40();
+                NiXenonRenderer_ListenerVTable* methods = handler->methods;
+                NiXenonRenderer_ReleaseResource* callbackSlot = &methods->onResourceRemoved;
+                const char* name = resource->getName_00d46d40();
                 (handler->**callbackSlot)(owner, name);
             }
 
-            unsigned int uiResourceId = resource->FUN_00d470d0();
+            unsigned int uiResourceId = resource->GetObjectSize();
             hkReferencedObject* savedOwner = owner;
             hkMemoryRouter& router = hkMemoryRouter::getInstance();
             reinterpret_cast<hkMemoryAllocator*>(router.m_heap)->blockFree(savedOwner, uiResourceId);
@@ -277,21 +278,21 @@ void FUN_00e04f80_class::ReleaseResource()
 
     if (listener)
         ((hkReferencedObject*)listener)->removeReference();
-    ((volatile FUN_00e04f80_class*)this)->listener = 0;
+    ((volatile NiXenonRenderer*)this)->listener = 0;
 
-    hkReferencedObject* pRemainingContext = ((volatile FUN_00e04f80_class*)this)->context;
+    hkReferencedObject* pRemainingContext = ((volatile NiXenonRenderer*)this)->context;
     if (pRemainingContext)
         pRemainingContext->removeReference();
-    ((volatile FUN_00e04f80_class*)this)->context = 0;
-    ((volatile FUN_00e04f80_class*)this)->vtable = &DAT_0102e388;
+    ((volatile NiXenonRenderer*)this)->context = 0;
+    ((volatile NiXenonRenderer*)this)->vtable = &hkBaseObject_vtable;
 }
-}  // namespace fnv_00e04f80
+}  // namespace fnv_ReleaseResource
 
-namespace fnv_00e05030 {
-struct FUN_00d46d40_s
+namespace fnv_getContentsPointer {
+struct hkClass_View
 {
-    const char* FUN_00d46d40();
-    hkBool hkClass_isSuperClass(FUN_00d46d40_s* k);
+    const char* getName_00d46d40();
+    hkBool hkClass_isSuperClass(hkClass_View* k);
 };
 
 struct Registry
@@ -300,7 +301,7 @@ struct Registry
     virtual void unk1();
     virtual void unk2();
     virtual void unk3();
-    virtual FUN_00d46d40_s* GetClassByName(const char* name);
+    virtual hkClass_View* GetClassByName(const char* name);
 };
 
 struct MyClass
@@ -316,6 +317,7 @@ struct MyClass
 
 // Looks up two registry nodes by the object's name and the given name, compares them, and returns unk08 if they match or name is null, otherwise 0.
 // @fnv 0x00e05030
+// src: XBOX_RETAIL_PDB 0x00e05030
 // pdb: hkObjectResource::getContentsPointer | hkObjectResource.obj | retail, vtable slot, high
 // pdb params: typeName, typeRegistry
 // pdb locals: assertBuf, ostr
@@ -325,8 +327,8 @@ void* MyClass::LookupByName(const char* typeName, hkBool typeRegistry)
     {
         Registry* reg = unk10;
         const char* n = unk0C->getName();
-        FUN_00d46d40_s* node1 = reg->GetClassByName(n);
-        FUN_00d46d40_s* node2 = reg->GetClassByName(typeName);
+        hkClass_View* node1 = reg->GetClassByName(n);
+        hkClass_View* node2 = reg->GetClassByName(typeName);
         typeRegistry = node2->hkClass_isSuperClass(node1);
         if (typeRegistry.m_cBooleanValue)
             return unk08;
@@ -334,4 +336,4 @@ void* MyClass::LookupByName(const char* typeName, hkBool typeRegistry)
     }
     return unk08;
 }
-}  // namespace fnv_00e05030
+}  // namespace fnv_getContentsPointer

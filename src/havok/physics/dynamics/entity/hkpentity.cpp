@@ -95,7 +95,7 @@ inline hkpMotion::hkpMotion(FinishingFlag flag) : hkReferencedObject(flag)
 }
 
 // @fnv 0x00c9c380
-// src: HAVOK_LIB 0x00c9c380
+// src: XBOX_DEBUG_PDB 0x00c9c380
 // pdb: hkpRigidBody::getCollisionFilterInfo | bhkCharacterController.obj | debug, call graph, medium
 __declspec(noinline) int hkpEntity::getNumConstraints() throw()
 {
@@ -119,16 +119,16 @@ int hkpEntity::GetEntryAt(int index) throw()
     }
 }
 
-struct FUN_00c9c1a0_Value
+struct FindValueByKey_Value
 {
     int m_00;
     int m_04;
     int m_08;
 };
 
-struct FUN_00c9c1a0_Item
+struct FindValueByKey_Item
 {
-    FUN_00c9c1a0_Value* m_00;
+    FindValueByKey_Value* m_00;
     int m_04;
 };
 
@@ -140,7 +140,7 @@ int __fastcall findCollisionEntryValue(hkpEntity* self, int, int value)
     if (self->m_kCollidable.m_collisionEntries.m_iElementCount > 0)
     {
         int key = value + 0x10;
-        FUN_00c9c1a0_Item* item = reinterpret_cast<FUN_00c9c1a0_Item*>(self->m_kCollidable.m_collisionEntries.m_data);
+        FindValueByKey_Item* item = reinterpret_cast<FindValueByKey_Item*>(self->m_kCollidable.m_collisionEntries.m_data);
         do
         {
             if (item->m_04 == key)
@@ -152,36 +152,36 @@ int __fastcall findCollisionEntryValue(hkpEntity* self, int, int value)
     return 0;
 }
 
-struct FUN_00c9d490_Allocator
+struct deleteEntity_Allocator
 {
     virtual void m_00() = 0;
     virtual void m_04() = 0;
     virtual void m_08(void* object, unsigned short type) = 0;
 };
 
-struct FUN_00c9d490_Router
+struct deleteEntity_Router
 {
     void* m_00;
     void* m_04;
     void* m_08;
     void* m_0c;
-    FUN_00c9d490_Allocator* m_10;
+    deleteEntity_Allocator* m_10;
 };
 
-extern FUN_00c9d490_Router* __cdecl _D1A0E0GetMemoryRouter();
+extern deleteEntity_Router* __cdecl _D1A0E0GetMemoryRouter();
 
-namespace fnv_00c9cf60 { void __fastcall destroyEntity(hkpEntity* self); }
+namespace fnv_destroyEntity { void __fastcall destroyEntity(hkpEntity* self); }
 
 // @fnv 0x00c9d490
 // pdb: hkpEntity::`scalar deleting destructor' | hkpEntity.obj | retail, vtable slot, high
 void* __fastcall deleteEntity(hkpEntity* self, int, int flags)
 {
-    fnv_00c9cf60::destroyEntity(self);
+    fnv_destroyEntity::destroyEntity(self);
 
     if (flags & 1)
     {
-        FUN_00c9d490_Router* router = _D1A0E0GetMemoryRouter();
-        FUN_00c9d490_Allocator* allocator = router->m_10;
+        deleteEntity_Router* router = _D1A0E0GetMemoryRouter();
+        deleteEntity_Allocator* allocator = router->m_10;
         allocator->m_08(self, self->m_memSizeAndFlags);
     }
 
@@ -208,7 +208,7 @@ char* __fastcall getConstraintSlaves(hkpEntity* self)
 
 void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(int collisionInput, int* entityBatch, int numEntities);
 
-// If m_08 and m_10 are set, calls FUN_00d1a330 with m_08->m_78, a pointer to this, and 1.
+// If m_08 and m_10 are set, calls entityBatchRecalcAabb with m_08->m_78, a pointer to this, and 1.
 // @fnv 0x00c9bfa0
 void __fastcall synchronizeEntity(hkpEntity* self)
 {
@@ -244,7 +244,7 @@ void __fastcall activateEntity(hkpEntity* self, int)
         static_cast<hkpWorld*>(self->m_world)->hkpWorld_queueOperation(&kOp);
         return;
     }
-    self->activate_00c9c1d0();
+    self->Update_00c9c1d0();
 }
 
 struct WorldOp
@@ -272,6 +272,7 @@ void __fastcall deactivateEntity(hkpEntity* self)
 
 // Returns the entry at index from the inline array when index is below m_b0, otherwise from the m_b4 array offset by m_b0.
 // @fnv 0x00c9c390
+// src: XBOX_DEBUG_PDB 0x00c9c390
 // pdb: __restgprlr | crtgpr.obj | debug, call graph, medium
 int __fastcall getEntityConstraint(hkpEntity* self, int, int index)
 {
@@ -280,30 +281,31 @@ int __fastcall getEntityConstraint(hkpEntity* self, int, int index)
     return reinterpret_cast<int*>(self->m_constraintsSlave.m_data)[index - self->m_constraintsMaster.m_iElementCount];
 }
 
-class GlobalObjectO2_00d472a0;
-extern GlobalObjectO2_00d472a0 g_012688c8;
-extern GlobalObjectO2_00d472a0 g_01268808;
+class hkClass_GlobalObjectO2;
+extern hkClass_GlobalObjectO2 g_kEntitiesClass;
+extern hkClass_GlobalObjectO2 hkpWorldObjectClass;
 
-void __cdecl hkStatisticsCollectorUtil_addClassContents(const void* obj, const GlobalObjectO2_00d472a0* cls,
+void __cdecl hkStatisticsCollectorUtil_addClassContents(const void* obj, const hkClass_GlobalObjectO2* cls,
                                    hkStreamWriter* collector);
 
 // Declaration-only extension: the shared statistics interface lacks this hkStreamWriter overload.
 class hkpEntityStats : public hkpEntity
 {
   public:
-    void WriteToStream(hkStreamWriter* collector, const GlobalObjectO2_00d472a0* cls) const;
+    void WriteToStream(hkStreamWriter* collector, const hkClass_GlobalObjectO2* cls) const;
     void CollectStats(hkStreamWriter* collector, const hkClass* cls) const;
 };
 
 // Reports the entity's constraint, collision, listener and motion data to the writer, including flagged arrays when its serialization mode requests them.
 // @fnv 0x00c9c400
+// src: XBOX_RETAIL_PDB 0x00c9c400
 // pdb: hkpEntity::calcContentStatistics | hkpEntity.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void hkpEntityStats::CollectStats(hkStreamWriter* collector, const hkClass* cls) const
 {
     collector->WriteArray(3, "constraintsSlave", m_constraintsSlave.m_data, m_constraintsSlave.m_iElementCount * 4,
                               reinterpret_cast<void*>((m_constraintsSlave.m_iCapacityState & 0x3fffffff) * 4));
-    hkStatisticsCollectorUtil_addClassContents(this, &g_012688c8, collector);
+    hkStatisticsCollectorUtil_addClassContents(this, &g_kEntitiesClass, collector);
     if ((m_contactListeners.m_iCapacityState & 0x8000) == 0 || reinterpret_cast<const char*>(collector)[0x10])
     {
         collector->WriteArray(3, "CollisionListnr", m_contactListeners.m_data, m_contactListeners.m_iElementCount * 4,
@@ -327,7 +329,7 @@ void hkpEntityStats::CollectStats(hkStreamWriter* collector, const hkClass* cls)
         }
     }
     collector->WriteField("SavedMotion", m_motion.m_savedMotion, 0);
-    WriteToStream(collector, &g_01268808);
+    WriteToStream(collector, &hkpWorldObjectClass);
 }
 
 void __cdecl hkSmallArrayUtil__reserveMore(void* array, int sizeElem);
@@ -412,8 +414,8 @@ void __fastcall hkpEntity_sortConstraintsSlavesDeterministically(hkpEntity* self
     }
 }
 
-extern const int DAT_010c6c64;
-extern const int DAT_010c6f7c;
+extern const int getVtablehkpMaxSizeMotion;
+extern const int hkpEntity_vtable;
 
 // The shared material has a finishing constructor; build the ordinary defaults through its copy interface.
 inline hkpMaterial makeDefaultMaterial()
@@ -449,12 +451,12 @@ class __declspec(novtable) EntityShapeConstructionBase : public hkpWorldObject
   public:
     EntityShapeConstructionBase(const hkpShape* pkShape) throw() : hkpWorldObject(pkShape, hkpWorldObject::BROAD_PHASE_ENTITY)
     {
-        *(const int**)this = &DAT_010c6f7c;
+        *(const int**)this = &hkpEntity_vtable;
     }
 };
 
 // hkpEntity has no shared shape constructor; retain only this constructor layout until one is approved.
-class __declspec(novtable) FUN_00c9cce0 : public EntityShapeConstructionBase
+class __declspec(novtable) hkpEntity_View : public EntityShapeConstructionBase
 {
   public:
     hkpMaterial m_iMaterialIndex;
@@ -479,14 +481,15 @@ class __declspec(novtable) FUN_00c9cce0 : public EntityShapeConstructionBase
     EmptyLocalFrameReference m_pLocalFrame;
     hkpEntityExtendedListeners* m_pExtendedListeners;
 
-    FUN_00c9cce0(const hkpShape* shape) throw();
+    hkpEntity_View(const hkpShape* shape) throw();
 };
 
 // Constructs an hkpEntity from a shape, initialising its material, motion, arrays and listener pointers to defaults.
 // @fnv 0x00c9cce0
+// src: XBOX_RETAIL_PDB 0x00c9cce0
 // pdb: hkpEntity::hkpEntity | hkpEntity.obj | retail, call graph, high
 // pdb params: shape
-FUN_00c9cce0::FUN_00c9cce0(const hkpShape* shape) throw()
+hkpEntity_View::hkpEntity_View(const hkpShape* shape) throw()
     : EntityShapeConstructionBase(shape), m_iMaterialIndex(makeDefaultMaterial())
 {
     m_usStorageIndex = 0xffff;
@@ -514,37 +517,37 @@ template <typename T> inline void initializeEntityArray(hkArray<T>& array)
     array.m_iCapacityState = 0x80000000;
 }
 
-extern int DAT_010c59f4;
-extern int DAT_010c6bec;
+extern int hkpMotion_vtable;
+extern int getVtablehkpKeyframedRigidMotion;
 
 // @fnv 0x00c9d100
 hkpKeyframedRigidMotion* __fastcall finishKeyframedMotion(hkpKeyframedRigidMotion* self, int, int enabled)
 {
-    *reinterpret_cast<int* volatile*>(self) = &DAT_010c59f4;
+    *reinterpret_cast<int* volatile*>(self) = &hkpMotion_vtable;
     if (enabled != 0)
     {
         *reinterpret_cast<volatile float*>(&enabled) = 1.0f;
         self->m_gravityFactor.m_value = static_cast<short>(enabled >> 16);
     }
-    *reinterpret_cast<int* volatile*>(self) = &DAT_010c6bec;
+    *reinterpret_cast<int* volatile*>(self) = &getVtablehkpKeyframedRigidMotion;
     return self;
 }
 
-struct FnvCpu_FUN_00c9d160_CpuAllocator
+struct deleteMotion_FnvCpu_FUN_CpuAllocator
 {
     virtual void slot00();
     virtual void slot04();
     virtual void Invoke(void* block, unsigned int size);
 };
-struct FnvCpu_FUN_00c9d160_CpuAllocatorHolder
+struct deleteMotion_FnvCpu_FUN_CpuAllocatorHolder
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FnvCpu_FUN_00c9d160_CpuAllocator* allocator;
+    deleteMotion_FnvCpu_FUN_CpuAllocator* allocator;
 };
-FnvCpu_FUN_00c9d160_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
+deleteMotion_FnvCpu_FUN_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
 // @fnv 0x00c9d160
 // pdb: hkpKeyframedRigidMotion::`scalar deleting destructor' | hkpEntity.obj | retail, vtable slot, high
 // pdb params: this
@@ -553,24 +556,24 @@ hkpMotion* __fastcall deleteMotion(hkpMotion* self, int, unsigned int flags)
     self->hkpMotion::~hkpMotion();
     if (flags & 1)
     {
-        FnvCpu_FUN_00c9d160_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
+        deleteMotion_FnvCpu_FUN_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
         holder->allocator->Invoke(self, self->m_memSizeAndFlags);
     }
     return self;
 }
 
-extern int DAT_010c59f4;
-extern int DAT_010c6d54;
+extern int hkpMotion_vtable;
+extern int getVtablehkpSphereMotion;
 // @fnv 0x00c9d190
 hkpSphereMotion* __fastcall finishSphereMotion(hkpSphereMotion* self, int, int flag)
 {
-    *reinterpret_cast<int* volatile*>(self) = &DAT_010c59f4;
+    *reinterpret_cast<int* volatile*>(self) = &hkpMotion_vtable;
     if (flag)
     {
         float one = 1.0f;
         self->m_gravityFactor.m_value = static_cast<short>(*reinterpret_cast<int*>(&one) >> 16);
     }
-    *reinterpret_cast<int* volatile*>(self) = &DAT_010c6d54;
+    *reinterpret_cast<int* volatile*>(self) = &getVtablehkpSphereMotion;
     return self;
 }
 
@@ -578,14 +581,14 @@ hkpSphereMotion* __fastcall finishSphereMotion(hkpSphereMotion* self, int, int f
 // @fnv 0x00c9d1c0
 hkpBoxMotion* __fastcall finishBoxMotion(hkpBoxMotion* self, int, int flag)
 {
-    extern const int DAT_010c6dc4;
-    *reinterpret_cast<const int**>(self) = &DAT_010c59f4;
+    extern const int hkpBoxMotion_vtable;
+    *reinterpret_cast<const int**>(self) = &hkpMotion_vtable;
     if (flag)
     {
         *reinterpret_cast<float*>(&flag) = 1.0f;
         self->m_gravityFactor.m_value = static_cast<short>(flag >> 16);
     }
-    *reinterpret_cast<const int* volatile*>(self) = &DAT_010c6dc4;
+    *reinterpret_cast<const int* volatile*>(self) = &hkpBoxMotion_vtable;
     return self;
 }
 
@@ -610,45 +613,46 @@ void __fastcall destroyExtendedListeners(hkpEntityExtendedListeners* listeners)
     releaseListenerArray(listeners->m_activationListeners);
 }
 
-namespace fnv_00c9d460 {
-struct FnvCpu_FUN_00c9d460_CpuAllocator
+namespace fnv_ScalarDeletingDestructor {
+struct hkBaseObject_FnvCpu_FUN_CpuAllocator
 {
     virtual void slot00();
     virtual void slot04();
     virtual void Invoke(void* block, unsigned int size);
 };
-struct FnvCpu_FUN_00c9d460_CpuAllocatorHolder
+struct hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    FnvCpu_FUN_00c9d460_CpuAllocator* allocator;
+    hkBaseObject_FnvCpu_FUN_CpuAllocator* allocator;
 };
-FnvCpu_FUN_00c9d460_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
-struct FnvCpu_FUN_00c9d460_CpuObject
+hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder* __cdecl hkMemoryRouter_getInstance();
+struct hkpWorldObject_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00c9d3b0();
-    FnvCpu_FUN_00c9d460_CpuObject* FUN_00c9d460(unsigned int flags);
+    void hkpWorldObject_Destruct();
+    hkpWorldObject_FnvCpu_FUN_CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00c9d460
+// src: EXE 0x00c9d460
 // pdb: hkpWorldObject::`scalar deleting destructor' | hkpEntity.obj | retail, vtable slot, high
-FnvCpu_FUN_00c9d460_CpuObject* FnvCpu_FUN_00c9d460_CpuObject::FUN_00c9d460(unsigned int flags)
+hkpWorldObject_FnvCpu_FUN_CpuObject* hkpWorldObject_FnvCpu_FUN_CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00c9d3b0();
+    hkpWorldObject_Destruct();
     if (flags & 1)
     {
-        FnvCpu_FUN_00c9d460_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
+        hkBaseObject_FnvCpu_FUN_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
         holder->allocator->Invoke(this, size);
     }
     return this;
 }
-}  // namespace fnv_00c9d460
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00d1f780 {
-class FUN_00d08130
+namespace fnv_hkpSimpleShapePhantom {
+class hkpPhantom_View
 {
   public:
     virtual void v00();
@@ -739,26 +743,27 @@ class FUN_00d08130
     int unk154;
     int unk158;
     int unk15C;
-    ~FUN_00d08130() throw();
+    ~hkpPhantom_View() throw();
 };
 
-class FUN_00d1f780 : public FUN_00d08130
+class hkpSimpleShapePhantom_Class : public hkpPhantom_View
 {
   public:
-    virtual ~FUN_00d1f780() throw();
+    virtual ~hkpSimpleShapePhantom_Class() throw();
 
     hkArray<void*> m_ppData;
 };
 
 // Destructor that releases the array member by freeing its heap buffer and resetting it.
 // @fnv 0x00d1f780
+// src: XBOX_RETAIL_PDB 0x00d1f780
 // pdb: hkpSimpleShapePhantom::~hkpSimpleShapePhantom | hkpSimpleShapePhantom.obj | retail, object-file gap fill, high
-FUN_00d1f780::~FUN_00d1f780() throw()
+hkpSimpleShapePhantom_Class::~hkpSimpleShapePhantom_Class() throw()
 {
 }
-}  // namespace fnv_00d1f780
+}  // namespace fnv_hkpSimpleShapePhantom
 
-struct S00c92a80_Obj
+struct hkpWorld_View
 {
     virtual void v0();
     virtual void v4();
@@ -770,13 +775,13 @@ struct S00c92a80_Obj
     virtual void v1c(int a, int b, void* c, void* d, int n);
 };
 
-struct __declspec(align(16)) S00c92a80_Range
+struct __declspec(align(16)) hkpWorld_Range
 {
     float lo;
     float hi;
     float range;
     float inv;
-    S00c92a80_Range(float b, float a)
+    hkpWorld_Range(float b, float a)
     {
         lo = a;
         hi = b;
@@ -785,25 +790,25 @@ struct __declspec(align(16)) S00c92a80_Range
     }
 };
 
-struct S00c92a80_cls
+struct findInitialContactPoints_Class
 {
     int unk00;
     int unk04;
-    S00c92a80_Obj* obj;
+    hkpWorld_View* obj;
     void hkpWorld_findInitialContactPoints(int entities, int numEntities);
 };
 
-// Reads a float from obj, builds a S00c92a80_Range, and calls obj->v1c with a0, a1, this, the range, and 1.
+// Reads a float from obj, builds a hkpWorld_Range, and calls obj->v1c with a0, a1, this, the range, and 1.
 // @fnv 0x00c92a80
-// src: HAVOK_LIB 0x00c92a80
+// src: XBOX_RETAIL_PDB 0x00c92a80
 // pdb: hkpWorld::findInitialContactPoints | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: entities, numEntities
 // pdb locals: stepInfo
-void S00c92a80_cls::hkpWorld_findInitialContactPoints(int entities, int numEntities)
+void findInitialContactPoints_Class::hkpWorld_findInitialContactPoints(int entities, int numEntities)
 {
     float b = *(float*)((char*)obj + 0x18);
     float a = *(float*)((char*)obj + 0x18);
-    S00c92a80_Range r(b, a);
+    hkpWorld_Range r(b, a);
     obj->v1c(entities, numEntities, this, &r, 1);
 }
 
@@ -827,10 +832,10 @@ void c9bfd0_caller(hkpEntity* self)
 
 // Writes a 2-bit value extracted from byte 0x26 of m_cc into out, or 0 if m_cc is null.
 // @fnv 0x00c9bff0
-// src: HAVOK_LIB 0x00c9bff0
+// src: XBOX_RETAIL_PDB 0x00c9bff0
 // pdb: bhkRigidBody::IsActive | TESObjectREFR.obj | retail, call graph, medium
 // pdb locals: pb
-unsigned char* hkpEntity::isActive_00c9bff0(unsigned char* out)
+unsigned char* hkpEntity::bhkRigidBody_IsActive(unsigned char* out)
 {
     if (m_simulationIsland == 0)
     {
@@ -851,10 +856,10 @@ class hkBoundingVolumeC9C0
     int m_data;
 
     void FreeStorage();
-    void FUN_00d01ae0(int iNumChildren);
+    void allocate(int iNumChildren);
     void Reset(int iNumChildren)
     {
-        FUN_00d01ae0(iNumChildren);
+        allocate(iNumChildren);
         m_dirty = 1;
         m_pChildShapeAabbs = 0;
     }
@@ -862,6 +867,7 @@ class hkBoundingVolumeC9C0
 
 // Frees the current bounding volume storage, then resets it from pkShape's container when the shape flags indicate a container shape.
 // @fnv 0x00c9c040
+// src: XBOX_DEBUG_PDB 0x00c9c040
 // pdb: hkpEntity::setCachedShapeData | hkpEntity.obj | debug, call graph, medium
 // pdb params: world, shape
 void __fastcall updateEntityBoundingVolume(hkpEntity* self, int, const hkpWorld* pkWorld, const hkpShape* pkShape)
@@ -909,6 +915,7 @@ void hkpEntity::RemoveEntityListener(void* value)
 
 // Sets the entry at the index found by indexOf to 0 in m_entries.
 // @fnv 0x00c9c140
+// src: XBOX_DEBUG_PDB 0x00c9c140
 // pdb: hkpEntity::removeContactListener | hkpEntity.obj | debug, call graph, medium
 // pdb params: cl
 // pdb locals: assertBuf, ostr
@@ -924,7 +931,7 @@ void __cdecl hkpWorldOperationUtil_markIslandActive(hkpWorld* world, hkpSimulati
 
 // @fnv 0x00c9c1d0
 // src: HAVOK_LIB 0x00c9c1d0
-void hkpEntity::activate_00c9c1d0()
+void hkpEntity::Update_00c9c1d0()
 {
     hkBool active(char(0));
     if (m_simulationIsland)
@@ -943,11 +950,11 @@ void hkpEntity::activate_00c9c1d0()
 
 // Ensures m_pExtendedListeners is allocated, then nulls the entry for pvListener in m_pExtendedListeners->m_entityListeners.
 // @fnv 0x00c9c670
-// src: HAVOK_LIB 0x00c9c670
+// src: XBOX_DEBUG_PDB 0x00c9c670
 // pdb: hkpEntity::removeEntityListener | hkpEntity.obj | debug, call graph, medium
 // pdb params: el
 // pdb locals: assertBuf, ostr
-void hkpEntity::removeEntityListener_00c9c670(void* pvListener)
+void hkpEntity::hkpEntity_removeEntityListener(void* pvListener)
 {
     if (!m_extendedListeners)
         m_extendedListeners = new hkpEntityExtendedListeners;
@@ -972,9 +979,9 @@ void __fastcall hkpEntity_getAllConstraints(hkpEntity* self, int, hkArray<hkpCon
         constraints[k++] = self->m_constraintsSlave.m_data[i];
 }
 
-extern int DAT_010c59f4;
-extern const int DAT_010c6c64;
-extern const int DAT_010c6f7c;
+extern int hkpMotion_vtable;
+extern const int getVtablehkpMaxSizeMotion;
+extern const int hkpEntity_vtable;
 inline void setHalfC9CE(hkHalf& kHalf, const float& f)
 {
     int t = ((const int*)&f)[0];
@@ -986,20 +993,20 @@ class SphereMotionFinish : public hkpSphereMotion
   public:
     explicit SphereMotionFinish(int flag) throw();
 };
-class FUN_00c9d100
+class finishKeyframedMotion_Class
 {
   public:
-    FUN_00c9d100(int flag) throw();
+    finishKeyframedMotion_Class(int flag) throw();
 };
-class FUN_00c9d130
+class finishFixedMotion_Class
 {
   public:
-    FUN_00c9d130(int flag) throw();
+    finishFixedMotion_Class(int flag) throw();
 };
-class FUN_00c9d220
+class ConstructEmbeddedMotion_Class
 {
   public:
-    FUN_00c9d220(int flag) throw();
+    ConstructEmbeddedMotion_Class(int flag) throw();
 };
 
 // The approved world-object constructor still names an incomplete, unit-specific flag type.
@@ -1008,10 +1015,10 @@ hkpWorldObject* __fastcall hkpWorldObject_ctor(hkpWorldObject* self, int, Finish
 
 inline void finishMaxSizeMotion(hkpMaxSizeMotion& motion, int flag)
 {
-    *reinterpret_cast<int**>(&motion) = &DAT_010c59f4;
+    *reinterpret_cast<int**>(&motion) = &hkpMotion_vtable;
     if (flag)
         setHalfC9CE(motion.m_gravityFactor, 1.0f);
-    *reinterpret_cast<const int**>(&motion) = &DAT_010c6c64;
+    *reinterpret_cast<const int**>(&motion) = &getVtablehkpMaxSizeMotion;
 }
 
 // Constructs the base and m_pMotionState from flag, then if flag is set re-constructs m_pMotionState as the motion class matching its m_type.
@@ -1022,7 +1029,7 @@ inline void finishMaxSizeMotion(hkpMaxSizeMotion& motion, int flag)
 hkpEntity* __fastcall hkpEntity_ctor(hkpEntity* self, int unused, int flag)
 {
     hkpWorldObject_ctor(self, unused, FinishingFlag(*(volatile int*)&flag));
-    *reinterpret_cast<const int**>(self) = &DAT_010c6f7c;
+    *reinterpret_cast<const int**>(self) = &hkpEntity_vtable;
     initializeEntitySmallArray(self->m_constraintsMaster);
     initializeEntityArray(self->m_constraintsSlave);
     initializeEntityArray(self->m_constraintRuntime);
@@ -1040,16 +1047,16 @@ hkpEntity* __fastcall hkpEntity_ctor(hkpEntity* self, int unused, int flag)
             ::new (&self->m_motion) hkpBoxMotion(FinishingFlag(flag));
             break;
         case hkpMotion::MOTION_KEYFRAMED:
-            ::new (&self->m_motion) FUN_00c9d100(flag);
+            ::new (&self->m_motion) finishKeyframedMotion_Class(flag);
             break;
         case hkpMotion::MOTION_FIXED:
-            ::new (&self->m_motion) FUN_00c9d130(flag);
+            ::new (&self->m_motion) finishFixedMotion_Class(flag);
             break;
         case hkpMotion::MOTION_THIN_BOX_INERTIA:
             ::new (&self->m_motion) hkpThinBoxMotion(FinishingFlag(flag));
             break;
         case hkpMotion::MOTION_CHARACTER:
-            ::new (&self->m_motion) FUN_00c9d220(flag);
+            ::new (&self->m_motion) ConstructEmbeddedMotion_Class(flag);
             break;
         }
     }
@@ -1059,18 +1066,18 @@ hkpEntity* __fastcall hkpEntity_ctor(hkpEntity* self, int unused, int flag)
 // @fnv 0x00c9d130
 hkpMotion* __fastcall finishFixedMotion(hkpMotion* self, int, int flag)
 {
-    extern const int DAT_010c6cdc;
-    *reinterpret_cast<const int**>(self) = &DAT_010c59f4;
+    extern const int getVtablehkpFixedRigidMotion;
+    *reinterpret_cast<const int**>(self) = &hkpMotion_vtable;
     if (flag)
     {
         *reinterpret_cast<float*>(&flag) = 1.0f;
         self->m_gravityFactor.m_value = static_cast<short>(flag >> 16);
     }
-    *reinterpret_cast<const int* volatile*>(self) = &DAT_010c6cdc;
+    *reinterpret_cast<const int* volatile*>(self) = &getVtablehkpFixedRigidMotion;
     return self;
 }
 
-namespace fnv_00c9d220 {
+namespace fnv_ConstructEmbeddedMotion {
 struct MotionCtorBase : public hkpMotion
 {
     virtual ~MotionCtorBase();
@@ -1084,16 +1091,17 @@ struct MotionCtorBase : public hkpMotion
         }
     }
 };
-struct FUN_00c9d220 : public MotionCtorBase
+struct ConstructEmbeddedMotion_Class : public MotionCtorBase
 {
-    virtual ~FUN_00c9d220();
-    FUN_00c9d220(int flag);
+    virtual ~ConstructEmbeddedMotion_Class();
+    ConstructEmbeddedMotion_Class(int flag);
 };
 // Constructs a motion object by delegating to MotionCtorBase with the given flag.
 // @fnv 0x00c9d220
-FUN_00c9d220::FUN_00c9d220(int flag) : MotionCtorBase(flag)
+// src: GUESS 0x00c9d220 (confidence: medium)
+ConstructEmbeddedMotion_Class::ConstructEmbeddedMotion_Class(int flag) : MotionCtorBase(flag)
 {}
-}  // namespace fnv_00c9d220
+}  // namespace fnv_ConstructEmbeddedMotion
 
 // 0x00c9d250 sorts constraint UIDs (+0x34); partners are entities (+0x14/+0x18), not agent entries.
 struct hkEntryLessD250
@@ -1163,7 +1171,7 @@ begin:
     }
 }
 
-struct FUN_00c9c700_Allocator
+struct hkpEntity_Allocator
 {
     virtual void slot00();
     virtual void* slot04(int size);
@@ -1179,8 +1187,8 @@ void __fastcall hkpEntity_addEntityActivationListener(hkpEntity* self, int, hkpE
 {
     if (self->m_extendedListeners == 0)
     {
-        FnvCpu_FUN_00c9d160_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
-        FUN_00c9c700_Allocator* allocator = (FUN_00c9c700_Allocator*)holder->allocator;
+        deleteMotion_FnvCpu_FUN_CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
+        hkpEntity_Allocator* allocator = (hkpEntity_Allocator*)holder->allocator;
         hkpEntityExtendedListeners* array = (hkpEntityExtendedListeners*)allocator->slot04(0x10);
 
         if (array != 0)
@@ -1230,7 +1238,7 @@ void __fastcall hkpEntity_addEntityActivationListener(hkpEntity* self, int, hkpE
     ++array->m_activationListeners.m_size;
 }
 
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 void __cdecl PropagateStateToChildren(hkpWorld* world, hkpSimulationIsland* currentIsland);
 void __cdecl hkpWorldOperationUtil_markIslandInactive(hkpWorld* world, hkpSimulationIsland* island);
 // If the island is active: runs PropagateStateToChildren when split-check or sparse is set, sets each entity's reference position w to FLT_MAX, then calls AddItemToContainer.
@@ -1275,18 +1283,18 @@ void __fastcall deactivateEntityImmediately(hkpEntity* self)
 // @fnv 0x00c9d1f0
 hkpThinBoxMotion* __fastcall finishThinBoxMotion(hkpThinBoxMotion* self, int, int flag)
 {
-    extern const int DAT_010c6e34;
-    *reinterpret_cast<const int**>(self) = &DAT_010c59f4;
+    extern const int getVtablehkpThinBoxMotion;
+    *reinterpret_cast<const int**>(self) = &hkpMotion_vtable;
     if (flag)
     {
         *reinterpret_cast<float*>(&flag) = 1.0f;
         self->m_gravityFactor.m_value = static_cast<short>(flag >> 16);
     }
-    *reinterpret_cast<const int* volatile*>(self) = &DAT_010c6e34;
+    *reinterpret_cast<const int* volatile*>(self) = &getVtablehkpThinBoxMotion;
     return self;
 }
 
-namespace fnv_00c9c8f0 {
+namespace fnv_deallocateInternalArrays {
 struct FnvMem
 {
     virtual void f00() = 0;
@@ -1369,8 +1377,9 @@ __forceinline void freeExtendedListeners(hkpEntityExtendedListeners* listeners)
     mem->freeArray(listeners, 16);
 }
 
-// Deletes p98 after FUN_00c9c140, then frees storage of p60, master, slave, runtime, contact, actions and extended when each is empty.
+// Deletes p98 after removeContactListener, then frees storage of p60, master, slave, runtime, contact, actions and extended when each is empty.
 // @fnv 0x00c9c8f0
+// src: XBOX_RETAIL_PDB 0x00c9c8f0
 // pdb: hkpEntity::deallocateInternalArrays | hkpEntity.obj | retail, vtable slot, high
 // pdb locals: assertBuf, ostr
 void __fastcall rebuildEntity(hkpEntity* self)
@@ -1440,9 +1449,9 @@ void __fastcall rebuildEntity(hkpEntity* self)
     if (self->m_actions.m_iElementCount == 0)
         clearSmallArray(self->m_actions, 4);
 }
-}  // namespace fnv_00c9c8f0
+}  // namespace fnv_deallocateInternalArrays
 
-namespace fnv_00c9cf60 {
+namespace fnv_destroyEntity {
 // hkSmallArray has no shared destructor yet; release the shared serialized storage explicitly.
 template <typename Array> inline void releaseEntitySmallArray(Array& array, int elementSize)
 {
@@ -1461,14 +1470,14 @@ struct LimitUtilC9CF : public hkReferencedObject, public hkpContactListener
 
 void __cdecl hkpEntityCallbackUtil_fireEntityDeleted(void* entity);
 
-// Destructor: if m_pEntityUserData is set, passes it to FUN_00c9c140 and deletes it; calls DeleteCallbacks(this); deletes m_pExtendedListeners if set.
+// Destructor: if m_pEntityUserData is set, passes it to removeContactListener and deletes it; calls DeleteCallbacks(this); deletes m_pExtendedListeners if set.
 // @fnv 0x00c9cf60
 // pdb: hkpEntity::~hkpEntity | hkpEntity.obj | retail, object-file run extension, low
 // pdb locals: assertBuf, ostr
 void __fastcall destroyEntity(hkpEntity* self)
 {
-    extern const int DAT_010c6f7c;
-    *reinterpret_cast<const int**>(self) = &DAT_010c6f7c;
+    extern const int hkpEntity_vtable;
+    *reinterpret_cast<const int**>(self) = &hkpEntity_vtable;
     LimitUtilC9CF* pkUtil = static_cast<LimitUtilC9CF*>(self->m_limitContactImpulseUtil);
     if (pkUtil)
     {
@@ -1496,16 +1505,17 @@ void __fastcall destroyEntity(hkpEntity* self)
     releaseEntitySmallArray(self->m_constraintsMaster, 0x30);
     self->hkpWorldObject::~hkpWorldObject();
 }
-}  // namespace fnv_00c9cf60
+}  // namespace fnv_destroyEntity
 
 // Keep the original destruction sequence explicit: properties, name, collision entries, then the base object.
 // @fnv 0x00c9d3b0
+// src: XBOX_RETAIL_PDB 0x00c9d3b0
 // pdb: hkpWorldObject::~hkpWorldObject | hkpEntity.obj | retail, call graph (shared callers), high
 // pdb locals: assertBuf, ostr
 void __fastcall destroyWorldObject(hkpWorldObject* self, int)
 {
-    extern const int DAT_010c6f64;
-    *reinterpret_cast<const int**>(self) = &DAT_010c6f64;
+    extern const int worldObjectVtable;
+    *reinterpret_cast<const int**>(self) = &worldObjectVtable;
     if (self->m_kCollidable.m_pCollisionShape)
         const_cast<hkpShape*>(self->m_kCollidable.m_pCollisionShape)->removeReference();
     if (self->m_aiData)

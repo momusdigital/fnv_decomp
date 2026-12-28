@@ -18,9 +18,10 @@ struct LocationDescriptor
     unsigned int u0, u4, u8;
     LocationDescriptor();
     ~LocationDescriptor();
-    void FUN_0067f4d0(LocationDescriptor* other, bool a);
+    void PackageLocation_Copy(LocationDescriptor* other, bool a);
 };
 // @fnv 0x0067c860
+// src: XBOX_RETAIL_PDB 0x0067c860
 // pdb: TESUseItemPackageData::Copy | PackageDataUseItem.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -37,7 +38,7 @@ void TESUseItemPackageData::vf01(TESPackageData* apCopy)
         if (copy->pSearchLocation)
         {
             pSearchLocation = new LocationDescriptor;
-            pSearchLocation->FUN_0067f4d0(copy->pSearchLocation, false);
+            pSearchLocation->PackageLocation_Copy(copy->pSearchLocation, false);
         }
     }
 }

@@ -32,7 +32,7 @@ void SpellItem::SetValue(int value)
 // @fnv 0x0040e670
 bool MagicItem::GetNoAbsorbOrReflect()
 {
-    return ((SpellItem*)((char*)this - 0x18))->FUN_0040e210(0x40);
+    return ((SpellItem*)((char*)this - 0x18))->ContainsAnyFlag_0040e210(0x40);
 }
 
 struct Base5a
@@ -40,17 +40,18 @@ struct Base5a
     virtual ~Base5a();
     char _pad[20];
 };
-struct FUN_00409210
+struct DestroyMagicItemForm_Class
 {
     Base5a _a;
     IngredientItem _b;
-    ~FUN_00409210();
+    ~DestroyMagicItemForm_Class();
 };
 // Destructor for the object holding a Base5a and an IngredientItem; the body is empty.
 // @fnv 0x00409210
+// src: GUESS 0x00409210 (confidence: medium)
 // pdb: MagicItemForm::`scalar deleting destructor' | EnchantmentItem.obj | retail, object-file run extension, low
 // pdb note: debug build links it to MagicItemForm::~MagicItemForm
-FUN_00409210::~FUN_00409210()
+DestroyMagicItemForm_Class::~DestroyMagicItemForm_Class()
 {}
 
 // Returns true when the object at this-0x18 reports false for the argument 1.
@@ -64,11 +65,12 @@ bool MagicItem::IsAutoCalculated()
 // @fnv 0x0040e650
 bool MagicItem::IgnoreResistance()
 {
-    return ((SpellItem*)((char*)this - 0x18))->FUN_0040e210(0x20);
+    return ((SpellItem*)((char*)this - 0x18))->ContainsAnyFlag_0040e210(0x20);
 }
 
 // Sets the form type to 0x14 and resets the spell data.
 // @fnv 0x0040e160
+// src: XBOX_RETAIL_PDB 0x0040e160
 // pdb: SpellItem::SpellItem | SpellItem.obj | retail, upstream name already matches, high
 SpellItem::SpellItem()
 {
@@ -115,7 +117,7 @@ class E600TopicInfo : public E600Info, public E600SoundSource
 
 // Returns the speaker sound if flag 1 is set, otherwise picks a sound from the value at index 0.
 // @fnv 0x0040e600
-// src: COMMUNITY 0x0040e600
+// src: XBOX_RETAIL_PDB 0x0040e600
 // pdb: SpellItem::GetLevel | SpellItem.obj | retail, upstream name already matches, high
 E600Sound* E600TopicInfo::SpellItem_GetLevel()
 {
@@ -126,6 +128,7 @@ E600Sound* E600TopicInfo::SpellItem_GetLevel()
 }
 
 // @fnv 0x0040e2c0
+// src: XBOX_RETAIL_PDB 0x0040e2c0
 // pdb: SpellItem::~SpellItem | SpellItem.obj | retail, upstream name already matches, high
 SpellItem::~SpellItem()
 {
@@ -156,7 +159,7 @@ struct MagicBase
 // Returns true if the other spell is absent or differs in type, cost, level or flags.
 // RTTI returns the containing spell; this points to its secondary interface at offset 0x18.
 // @fnv 0x0040e3c0
-// src: COMMUNITY 0x0040e3c0
+// src: XBOX_RETAIL_PDB 0x0040e3c0
 // pdb: SpellItem::CompareMagicItemData | SpellItem.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pspell
@@ -213,7 +216,7 @@ struct ObjE360 : PadE360, IfaceE360
     virtual void EnchantmentItem_Endian();
 };
 // @fnv 0x0040e360
-// src: COMMUNITY 0x0040e360
+// src: XBOX_DEBUG_PDB 0x0040e360
 // pdb: EnchantmentItem::Endian | EnchantmentItem.obj | debug, upstream name already matches, high
 void ObjE360::EnchantmentItem_Endian()
 {
@@ -235,32 +238,32 @@ struct MagicEffectKind
     virtual int GetType();
 };
 float __cdecl MagicFormulas_AdjustMagicSpellCost(float cost, int value, int adjustment);
-struct FUN_0040e520_shell
+struct EffectItemList_View
 {
     int EffectItemList_GetAssociatedSkill();
     float GetTotalCost(Actor* apActor);
     float SpellItem_GetCost(Actor* apActor);
 };
 // @fnv 0x0040e520
-// src: COMMUNITY 0x0040e520
+// src: XBOX_RETAIL_PDB 0x0040e520
 // pdb: SpellItem::GetCost | SpellItem.obj | retail, upstream name already matches, high
 // pdb params: apActor
 // pdb locals: fcost, puseActor
-float FUN_0040e520_shell::SpellItem_GetCost(Actor* apActor)
+float EffectItemList_View::SpellItem_GetCost(Actor* apActor)
 {
     float cost = 0.0f;
     Actor* effectiveCaster = (((MagicEffectKind*)((char*)this - 12))->GetType() == 2 ||
                               ((MagicEffectKind*)((char*)this - 12))->GetType() == 3)
                                  ? 0
                                  : apActor;
-    if (((SpellItem*)((char*)this - 36))->FUN_0040e210(1))
+    if (((SpellItem*)((char*)this - 36))->ContainsAnyFlag_0040e210(1))
     {
         cost = (float)((SpellItem*)((char*)this - 36))->GetField38();
         if (effectiveCaster)
         {
             cost =
-                MagicFormulas_AdjustMagicSpellCost(cost, ((ActorValues*)((char*)effectiveCaster + 0xa4))->FUN_0066ef20(EffectItemList_GetAssociatedSkill()),
-                                    ((ActorValues*)((char*)effectiveCaster + 0xa4))->FUN_0066ef20(11));
+                MagicFormulas_AdjustMagicSpellCost(cost, ((ActorValues*)((char*)effectiveCaster + 0xa4))->ActorValueOwner_GetClampedActorValue(EffectItemList_GetAssociatedSkill()),
+                                    ((ActorValues*)((char*)effectiveCaster + 0xa4))->ActorValueOwner_GetClampedActorValue(11));
         }
     }
     else
@@ -270,12 +273,12 @@ float FUN_0040e520_shell::SpellItem_GetCost(Actor* apActor)
     return cost;
 }
 
-extern char DAT_01183060;
-extern char DAT_01183140;
+extern char RTTI_SpellItem;
+extern char RTTI_MagicItem;
 extern "C" void* __cdecl _FNV_DynamicCast(void*, int, void*, void*, int);
 struct SpeakerSink40E
 {
-    void FUN_00409480(TESActorBase* value);
+    void SetSpeaker(TESActorBase* value);
 };
 
 struct CopyPart40E
@@ -295,22 +298,22 @@ struct CopyPart40E
 };
 struct CopyOwner40E : TESForm, CopyPart40E
 {
-    void FUN_008d7dc0(int value);
+    void SetDawnSound_008d7dc0(int value);
     virtual void SpellItem_CopyMagicItemData(MagicItem* apCopy);
 };
 // Passes source values to setters, assigns the value returned by GetSpeaker, and copies the source flags.
 // @fnv 0x0040e470
-// src: COMMUNITY 0x0040e470
+// src: XBOX_RETAIL_PDB 0x0040e470
 // pdb: SpellItem::CopyMagicItemData | SpellItem.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pspell
 void CopyOwner40E::SpellItem_CopyMagicItemData(MagicItem* apCopy)
 {
-    SpellItem* source = static_cast<SpellItem*>(_FNV_DynamicCast(apCopy, 0, &DAT_01183140, &DAT_01183060, 0));
+    SpellItem* source = static_cast<SpellItem*>(_FNV_DynamicCast(apCopy, 0, &RTTI_MagicItem, &RTTI_SpellItem, 0));
     if (source == 0)
         return;
-    FUN_008d7dc0(reinterpret_cast<MagicBase*>(reinterpret_cast<char*>(source) + 0x18)->s6());
+    SetDawnSound_008d7dc0(reinterpret_cast<MagicBase*>(reinterpret_cast<char*>(source) + 0x18)->s6());
     reinterpret_cast<SpellItem*>(this)->SetValue(source->GetField38());
-    reinterpret_cast<SpeakerSink40E*>(this)->FUN_00409480(reinterpret_cast<TESTopicInfo*>(source)->GetSpeaker());
+    reinterpret_cast<SpeakerSink40E*>(this)->SetSpeaker(reinterpret_cast<TESTopicInfo*>(source)->GetSpeaker());
     flags = source->flags;
 }

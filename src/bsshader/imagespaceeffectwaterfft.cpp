@@ -22,7 +22,7 @@ struct ImageSpaceTextureSet
 };
 
 // @fnv 0x00ba1250
-// src: COMMUNITY 0x00ba1250
+// src: XBOX_RETAIL_PDB 0x00ba1250
 // pdb: ImageSpaceEffectWaterFFT::FreeUpTextureMemory | ImageSpaceEffectWaterFFT.obj | retail, upstream name already matches, high
 void ImageSpaceTextureSet::ImageSpaceEffectWaterFFT_FreeUpTextureMemory()
 {
@@ -83,12 +83,12 @@ struct ShaderParamArray
     __declspec(noalias) void SetAt(unsigned int idx, ImageSpaceEffectParam* const& val);
 };
 
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* g_pkRenderer_011f9508;
 
-extern const float DAT_011add48[16];
-extern float DAT_012023e0;
-extern float DAT_01013d84;
-extern float DAT_01013974;
+extern const float g_afHdrParamTable64[16];
+extern float g_fShaderRangeDivisor;
+extern float kFloat_500_01013d84;
+extern float kFloat_1000_01013974;
 
 struct TextureArray
 {
@@ -133,12 +133,12 @@ struct ImageSpaceEffect
 void ImageSpaceEffect::SetupShaderPasses(EffectSource* apSource, int unused)
 {
     SetTextureArraySize(4);
-    float width = DAT_011f9508->GetDefaultRT()->Unk_23(0);
-    float height = reinterpret_cast<unsigned int>(DAT_011f9508->GetDefaultRT()->vf36(0));
+    float width = g_pkRenderer_011f9508->GetDefaultRT()->Unk_23(0);
+    float height = reinterpret_cast<unsigned int>(g_pkRenderer_011f9508->GetDefaultRT()->vf36(0));
     {
         ImageSpaceShaderParam* param = new ImageSpaceShaderParam;
         param->SetSizeEx(0, 0x18);
-        param->SetFloats(3, DAT_011add48, 0x40);
+        param->SetFloats(3, g_afHdrParamTable64, 0x40);
         param->SetReferenceVector(2, 1.0f / width, 1.0f / height, 0.0f, 0.0f);
         param->bFlag55 = false;
         SetTexture(0, apSource->textures.GetAt(65), param, 2);
@@ -151,7 +151,7 @@ void ImageSpaceEffect::SetupShaderPasses(EffectSource* apSource, int unused)
     {
         ImageSpaceShaderParam* param = new ImageSpaceShaderParam;
         param->SetSizeEx(0, 3);
-        param->SetReferenceVector(0, 1.0f, DAT_01013974, DAT_01013d84, DAT_012023e0);
+        param->SetReferenceVector(0, 1.0f, kFloat_1000_01013974, kFloat_500_01013d84, g_fShaderRangeDivisor);
         param->bFlag56 = false;
         params.SetAt(2, param);
         SetPass7(2, 1, 2, 4, 0, 1, 0);
@@ -160,7 +160,7 @@ void ImageSpaceEffect::SetupShaderPasses(EffectSource* apSource, int unused)
     {
         ImageSpaceShaderParam* param = new ImageSpaceShaderParam;
         param->SetSizeEx(0, 4);
-        param->SetReferenceVector(0, 1.0f, DAT_01013974, DAT_01013d84, DAT_012023e0);
+        param->SetReferenceVector(0, 1.0f, kFloat_1000_01013974, kFloat_500_01013d84, g_fShaderRangeDivisor);
         param->bFlag56 = false;
         params.SetAt(3, param);
         SetPass9(3, 1, 2, 4, 5, 0, 1, 0, 0);

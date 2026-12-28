@@ -131,10 +131,10 @@ typedef const hkSimdReal&hkSimdRealParameter;
 class hkQsTransform;
 
 
-// The shared RotationLocal_00d62780 changes instruction scheduling in FUN_00d62780.
+// The shared hkpWeldingViewer_RotationLocal changes instruction scheduling in postSimulationCallback.
 // Keep this local definition until the callback matches with the shared type.
 // local form of hkRotation: 0x00d62780 needs the original intrinsic scheduling and hkMatrix3 base.
-class __declspec(align(16)) RotationLocal_00d62780:public hkMatrix3
+class __declspec(align(16)) hkpWeldingViewer_RotationLocal:public hkMatrix3
 {
 public:
 __forceinline void*__cdecl operator new(hk_size_t nbytes){;void*obj=hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));;return obj;}
@@ -155,8 +155,8 @@ m_vComponents=_mm_sub_ps(v0.m_vComponents,v1.m_vComponents);
 }
 __forceinline void hkVector4::setNeg3(const hkVector4&v)
 {
-extern const hkQuadReal DAT_010c4c00;
-m_vComponents=_mm_xor_ps(v.m_vComponents,DAT_010c4c00);
+extern const hkQuadReal negateMask_010c4c00;
+m_vComponents=_mm_xor_ps(v.m_vComponents,negateMask_010c4c00);
 }
 __forceinline void hkVector4::mul4(hkSimdRealParameter s)
 {
@@ -179,16 +179,16 @@ _mm_shuffle_ps(v1.m_vComponents,v1.m_vComponents,(((3)<<6)|((0)<<4)|((2)<<2)|((1
 m_vComponents=_mm_sub_ps(cross0,cross1);}
 __forceinline void hkVector4::setInterpolate4(const hkVector4&v0,const hkVector4&v1,hkSimdRealParameter _t)
 {
-extern const hkQuadReal DAT_010ec7f0;
+extern const hkQuadReal ones_010ec7f0;
 hkQuadReal t=_t.broadcast();
-hkQuadReal s=_mm_sub_ps(DAT_010ec7f0,t);
+hkQuadReal s=_mm_sub_ps(ones_010ec7f0,t);
 m_vComponents=_mm_add_ps(
 _mm_mul_ps(s,v0.m_vComponents),
 _mm_mul_ps(t,v1.m_vComponents));}
-__forceinline void interpolateBroadcast(hkVector4& out,const hkVector4& a,const hkVector4& b,hkQuadReal t) { extern const hkQuadReal DAT_010ec7f0;  hkQuadReal s=_mm_sub_ps(DAT_010ec7f0,t); t=_mm_mul_ps(t,b.m_vComponents); out.m_vComponents=_mm_add_ps(_mm_mul_ps(s,a.m_vComponents),t); }
+__forceinline void interpolateBroadcast(hkVector4& out,const hkVector4& a,const hkVector4& b,hkQuadReal t) { extern const hkQuadReal ones_010ec7f0;  hkQuadReal s=_mm_sub_ps(ones_010ec7f0,t); t=_mm_mul_ps(t,b.m_vComponents); out.m_vComponents=_mm_add_ps(_mm_mul_ps(s,a.m_vComponents),t); }
 __forceinline void setTransformedPos(hkVector4& out,const hkTransform&t,const hkVector4&b)
 {
-const RotationLocal_00d62780&r=reinterpret_cast<const RotationLocal_00d62780&>(t.getRotation());
+const hkpWeldingViewer_RotationLocal&r=reinterpret_cast<const hkpWeldingViewer_RotationLocal&>(t.getRotation());
 hkQuadReal b0=_mm_shuffle_ps(b.m_vComponents,b.m_vComponents,(((0)<<6)|((0)<<4)|((0)<<2)|((0))));
 hkQuadReal r0=_mm_mul_ps(r.getColumn(0).m_vComponents,b0);
 hkQuadReal b1=_mm_shuffle_ps(b.m_vComponents,b.m_vComponents,(((1)<<6)|((1)<<4)|((1)<<2)|((1))));
@@ -298,7 +298,7 @@ static void __cdecl RegisterViewer(void);
 static inline const char*__cdecl getName(void){return "WeldingViewer";}
 virtual int GetOperationType(void){return m_ucOperationType;}
 // The recipe retains the original recovered symbol for the callback entry.
-virtual void ProcessEntries_00d62780(hkpWorld*world);
+virtual void hkpWeldingViewer_postSimulationCallback(hkpWorld*world);
 protected:
 hkpWeldingViewer(const hkArray<hkProcessContext*>&contexts);
 virtual ~hkpWeldingViewer() throw();
@@ -382,17 +382,17 @@ static void __cdecl calcAntiClockwiseTriangleNormal(const hkVector4&vertex0,cons
 public:
 static hkResult __cdecl calcWeldingInfoForTriangle(hkpShapeKey shapeKey,const hkpBvTreeShape*bvTreeShape,WindingConsistency testConsistency,hkUint16&info);};
 
-extern const float DAT_010d1648;
-extern const double DAT_010d1640;
+extern const float kFloat_0p48;
+extern const double kDouble_m0p98;
 // The annotated entry receives the post-simulation listener subobject at
 // +0x28. Recover the shared hkProcess subobject at +0x08; unk10 is the
 // display-handler pointer used by this callback.
 // @fnv 0x00d62780
-// src: GUESS 0x00d62780 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00d62780
 // pdb: hkpWeldingViewer::postSimulationCallback | hkpWeldingViewer.obj | retail, vtable slot, high
 // pdb params: world
 // pdb locals: system, i, key, buffer, triangleCenter, triangleNormal, vertices, p1, edgeCenter, p0, ep0, ep1
-void hkpWeldingViewer::ProcessEntries_00d62780(hkpWorld*world)
+void hkpWeldingViewer::hkpWeldingViewer_postSimulationCallback(hkpWorld*world)
 {
 {hkMonitorStream&mStream=hkMonitorStream::getInstance();if(mStream.memoryAvailable()){hkMonitorStream::TimerCommand*h=reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());h->m_commandAndMonitor="T" "t" "hkpActiveContactPointViewer::postSimulationCallback";h->setTime();mStream.setEnd((char*)(h+1));}};ScopedTimer timeblock18;
 world->lock();
@@ -440,14 +440,14 @@ edge.setSub4(vertices[edgeIndex1],vertices[edgeIndex0]);
 edge.normalize3();
 int edgeCode=hkpMeshWeldingUtility::calcSingleEdgeBitcode(weldingInfo,k);
 hkVector4 edgeCenter;
-interpolateBroadcast(edgeCenter,vertices[edgeIndex0],vertices[edgeIndex1],_mm_set_ps1(DAT_010d1648));
+interpolateBroadcast(edgeCenter,vertices[edgeIndex0],vertices[edgeIndex1],_mm_set_ps1(kFloat_0p48));
 hkVector4 snapVector0;
 calcSnapVectorOneSided(triangleNormal,edge,edgeCode,triangle->getWeldingType(),snapVector0);
 if(triangle->getWeldingType()==hkpWeldingUtility::WELDING_TYPE_CLOCKWISE)
 {
 triangleNormal.setNeg3(triangleNormal);
 }
-if(snapVector0.dot3(triangleNormal)<DAT_010d1640)
+if(snapVector0.dot3(triangleNormal)<kDouble_m0p98)
 {
 continue;
 }

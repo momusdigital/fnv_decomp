@@ -17,7 +17,7 @@ struct WorldSpaceCloneMethods : TESWorldSpace
     TESWorldSpace* TESWorldSpace_CreateDuplicateForm(bool abCreateEditorID, TESFile* apCopyMap);
 };
 // @fnv 0x00584e60
-// src: XBOX_PDB 0x00584e60
+// src: XBOX_RETAIL_PDB 0x00584e60
 // pdb: TESWorldSpace::CreateDuplicateForm | TESWorldSpace.obj | retail, upstream name already matches, high
 // pdb params: abCreateEditorID, apCopyMap
 // pdb locals: pdupworld, pcell, it, key, pdupcell

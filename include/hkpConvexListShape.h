@@ -19,7 +19,7 @@ public:
     void setShapesAndRadius(hkpConvexShape** shapeArray, int numShapes) throw();
     void setUseCachedAabb(bool useCachedAabb) throw();
     void hkReferencedObject_calcContentStatistics(hkStatisticsCollector* collector, int* cls);
-    void calcContentStatistics_00d5e480(hkStatisticsCollector* collector, int cls);
+    void hkpConvexListShape_calcContentStatistics(hkStatisticsCollector* collector, int cls);
 
     union
     {

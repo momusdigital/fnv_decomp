@@ -6,6 +6,6 @@
 #include "../../include/MemoryManager.h"
 
 extern MemoryManager g_memoryManager;
-int __cdecl FUN_00ecbf05(const char* path, int mode);
+int __cdecl CheckFileAccess(const char* path, int mode);
 
 #endif

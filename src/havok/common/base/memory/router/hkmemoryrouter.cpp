@@ -2,15 +2,15 @@
 // src/havok/common/base/memory/router/hkmemoryrouter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/router/hkmemoryrouter.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00c85690_Allocator
+struct hkMemoryRouter_Allocator
 {
     virtual void unk00();
     virtual void* Allocate(unsigned int size);
 };
 
-struct FUN_00c85690_Header
+struct hkMemoryRouter_Header
 {
-    FUN_00c85690_Allocator* allocator;
+    hkMemoryRouter_Allocator* allocator;
     unsigned int size;
     int unk08;
     int unk0C;
@@ -18,11 +18,12 @@ struct FUN_00c85690_Header
 
 // Allocates size plus a header from allocator, stores size and allocator in the header, and returns the pointer past the header.
 // @fnv 0x00c85690
+// src: XBOX_RETAIL_PDB 0x00c85690
 // pdb: hkMemoryRouter::easyAlloc | hkMemoryRouter.obj | retail, call graph (shared callers), medium
 // pdb params: b, nbytes
-void* __cdecl AllocateWithHeader(FUN_00c85690_Allocator* allocator, unsigned int size)
+void* __cdecl AllocateWithHeader(hkMemoryRouter_Allocator* allocator, unsigned int size)
 {
-    FUN_00c85690_Header* header = (FUN_00c85690_Header*)allocator->Allocate(size + sizeof(FUN_00c85690_Header));
+    hkMemoryRouter_Header* header = (hkMemoryRouter_Header*)allocator->Allocate(size + sizeof(hkMemoryRouter_Header));
     header->size = size;
     header->allocator = allocator;
     return header + 1;
@@ -144,15 +145,15 @@ TargetClass* TargetClass::Clear()
 }
 
 #include <windows.h>
-extern DWORD g_01268108;
+extern DWORD g_dwTlsIndex_01268108;
 
 // @fnv 0x00c85730
 void __cdecl SetThreadLocalValue(void* apValue)
 {
-    TlsSetValue(g_01268108, apValue);
+    TlsSetValue(g_dwTlsIndex_01268108, apValue);
 }
 
-namespace fnv_00c85760 {
+namespace fnv_hkMemoryRouter_getInstancePtr {
 // Global TLS slot index used by the thread-local accessor.
 extern DWORD g_dwTlsIndex;
 
@@ -162,4 +163,4 @@ void* hkMemoryRouter_getInstancePtr()
 {
     return TlsGetValue(g_dwTlsIndex);
 }
-}  // namespace fnv_00c85760
+}  // namespace fnv_hkMemoryRouter_getInstancePtr

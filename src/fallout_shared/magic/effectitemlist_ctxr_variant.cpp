@@ -10,36 +10,36 @@ ActorPathHandler::PATH_HANDLER_RESULT CallNoPathUpdate(ActorPathHandler* pHandle
     return pHandler->CompleteNoPathUpdate(fSeconds);
 }
 
-extern "C" char DAT_011837c4, DAT_01183028, DAT_010120d8, DAT_010125c0, DAT_01012578, DAT_01012520, DAT_011c33d4;
+extern "C" char RTTI_EffectSetting, FNV_RTTI_TESForm, str_Unknown, str_MASTERFILEUnableToLoadEffectItemIn, str_MASTERFILEUnableToFindEffectSetting, str_MASTERFILETryingToLoadConditionData, g_pLoadingEffectItem;
 struct File
 {
     int TESFile_GetTESChunk();
     void ReadChunkInt(unsigned*);
-    void FUN_004726f0();
+    void TESFile_NextChunk();
 };
 struct Item
 {
     char data[36];
     Item(EffectSetting*);
     ~Item();
-    bool FUN_00404120(File*, const char*);
-    bool FUN_00404710();
+    bool Load(File*, const char*);
+    bool IsHostile();
 };
 void* __cdecl operator new(unsigned);
 void __cdecl operator delete(void*);
 void __cdecl ResolveFormID(unsigned*, File*);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned);
-void* __cdecl FUN_00ec43fb(void*, int, void*, void*, int);
+void* __cdecl FNV_DynamicCast_00ec43fb(void*, int, void*, void*, int);
 void __cdecl Warning_005b5e40(const char*, ...);
 struct List
 {
     int pad[3];
     int count;
-    void FUN_00405d20(Item*);
+    void AddEffect(Item*);
     void EffectItemList_Load(File*, const char*);
 };
 // @fnv 0x00405760
-// src: XBOX_PDB 0x00405760
+// src: XBOX_RETAIL_PDB 0x00405760
 // pdb: EffectItemList::Load | EffectItemList.obj | retail, upstream name already matches, high
 // pdb params: apFile, apSpellName
 // pdb locals: peffectSetting, ieffectID, peffect, i
@@ -58,31 +58,31 @@ void List::EffectItemList_Load(File* apFile, const char* apSpellName)
         if (effect)
         {
             actorValue = new Item(effect);
-            apFile->FUN_004726f0();
+            apFile->TESFile_NextChunk();
             if (effect->HasFlag2() && effect->GetAssociatedActorValue() == 0x36)
                 item = 0;
-            if (actorValue->FUN_00404120(apFile, apSpellName))
-                FUN_00405d20(actorValue);
+            if (actorValue->Load(apFile, apSpellName))
+                AddEffect(actorValue);
             else
             {
-                Warning_005b5e40(&DAT_010125c0, static_cast<const char*>(effect->GetEffectName()), apSpellName == 0 ? &DAT_010120d8 : apSpellName);
+                Warning_005b5e40(&str_MASTERFILEUnableToLoadEffectItemIn, static_cast<const char*>(effect->GetEffectName()), apSpellName == 0 ? &str_Unknown : apSpellName);
                 delete actorValue;
                 actorValue = 0;
             }
-            *(Item**)&DAT_011c33d4 = actorValue;
+            *(Item**)&g_pLoadingEffectItem = actorValue;
         }
         else
-            Warning_005b5e40(&DAT_01012578, id, apSpellName == 0 ? &DAT_010120d8 : apSpellName);
+            Warning_005b5e40(&str_MASTERFILEUnableToFindEffectSetting, id, apSpellName == 0 ? &str_Unknown : apSpellName);
         break;
     case 0x41445443:
-        if (*(Item**)&DAT_011c33d4)
+        if (*(Item**)&g_pLoadingEffectItem)
         {
-            (*(Item**)&DAT_011c33d4)->FUN_00404120(apFile, apSpellName);
-            if ((*(Item**)&DAT_011c33d4)->FUN_00404710())
+            (*(Item**)&g_pLoadingEffectItem)->Load(apFile, apSpellName);
+            if ((*(Item**)&g_pLoadingEffectItem)->IsHostile())
                 count++;
         }
         else
-            Warning_005b5e40(&DAT_01012520, apSpellName == 0 ? &DAT_010120d8 : apSpellName);
+            Warning_005b5e40(&str_MASTERFILETryingToLoadConditionData, apSpellName == 0 ? &str_Unknown : apSpellName);
         break;
     }
 }

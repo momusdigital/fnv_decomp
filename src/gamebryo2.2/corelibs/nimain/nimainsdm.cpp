@@ -10,8 +10,9 @@ struct MM
     void __thiscall _DeallocateAlias(void*);
 };
 extern MM g_memoryManager;
-extern void* DAT_011c5f54;
+extern void* g_pParsedNodeFreeList;
 // @fnv 0x00a8a200
+// src: XBOX_RETAIL_PDB 0x00a8a200
 // pdb: NiTAbstractPoolAllocator<unsigned int>::_SDMShutdown | NiMainSDM.obj | retail, object-file gap fill, high
 // pdb locals: pkCurr, pkNext
 template <class T> struct PoolAllocatorBase
@@ -25,7 +26,7 @@ template <class T> struct PoolAllocatorBase
 // src: XBOX_RETAIL_PDB 0x00a8a200 (was COMMUNITY)
 void NiTAbstractPoolAllocator_unsigned_int__SDMShutdown()
 {
-    void* p = DAT_011c5f54;
+    void* p = g_pParsedNodeFreeList;
     if (p)
     {
         do
@@ -35,26 +36,26 @@ void NiTAbstractPoolAllocator_unsigned_int__SDMShutdown()
             p = n;
         } while (p);
     }
-    DAT_011c5f54 = 0;
+    g_pParsedNodeFreeList = 0;
     PoolAllocatorBase<unsigned int>::ms_pFreeList = 0;
 }
 
-namespace fnv_00a8a240 {
+namespace fnv_SDMShutdown {
 struct MM
 {
     void _DeallocateAlias(void*);
 };
 extern MM g_memoryManager;
-extern void* DAT_011f6034;
-extern void* DAT_011f6038;
-// Walks the linked list starting at DAT_011f6034, deallocating each node, then clears DAT_011f6038 and DAT_011f6034.
+extern void* g_pkPoolBlockListHead;
+extern void* g_pkPoolFreeListHead;
+// Walks the linked list starting at g_pkPoolBlockListHead, deallocating each node, then clears g_pkPoolFreeListHead and g_pkPoolBlockListHead.
 // @fnv 0x00a8a240
 // src: XBOX_RETAIL_PDB 0x00a8a240
 // pdb: NiTAbstractPoolAllocatorSingleThread<unsigned int>::_SDMShutdown | NiMainSDM.obj | retail, object-file gap fill, high
 // pdb locals: pkCurr, pkNext
 void NiTAbstractPoolAllocatorSingleThread_unsigned_int__SDMShutdown()
 {
-    void* pCurrent = DAT_011f6034;
+    void* pCurrent = g_pkPoolBlockListHead;
     if (pCurrent)
     {
         do
@@ -64,18 +65,18 @@ void NiTAbstractPoolAllocatorSingleThread_unsigned_int__SDMShutdown()
             pCurrent = next;
         } while (pCurrent);
     }
-    *(void* volatile*)&DAT_011f6038 = 0;
-    *(void* volatile*)&DAT_011f6034 = 0;
+    *(void* volatile*)&g_pkPoolFreeListHead = 0;
+    *(void* volatile*)&g_pkPoolBlockListHead = 0;
 }
-}  // namespace fnv_00a8a240
+}  // namespace fnv_SDMShutdown
 
 
-struct FUN_00a8f730
+struct Release_Class
 {
     static void Release();
 };
 
-struct FUN_00a928b0_shell
+struct NiTextureEffect_View
 {
     static void NiTextureEffect__SDMShutdown();
 };
@@ -100,166 +101,166 @@ void __cdecl NiFogProperty__SDMShutdown();
 void __cdecl NiMetricsLayer__SDMShutdown();
 void __cdecl DestroyPairArrays();
 
-extern char DAT_011f5b80;
+extern char g_bNiMainSDMInitialized;
 
-extern char const* const g_011f4408_arg0;
-extern char const* const g_011f4428_arg0;
-extern char const* const g_011f4430_arg0;
-extern char const* const g_011f444c_arg0;
-extern char const* const g_011f49a4_arg0;
-extern char const* const g_011f4a04_arg0;
-extern char const* const g_011f4a0c_arg0;
-extern char const* const g_011f4a18_arg0;
-extern char const* const g_011f4a20_arg0;
-extern char const* const g_011f4a30_arg0;
-extern char const* const g_011f4a38_arg0;
-extern char const* const g_011f4a40_arg0;
-extern char const* const g_011f4a48_arg0;
-extern char const* const g_011f4a5c_arg0;
-extern char const* const g_011f4a68_arg0;
-extern char const* const g_011f4a70_arg0;
-extern char const* const g_011f4a80_arg0;
-extern char const* const g_011f4a88_arg0;
-extern char const* const g_011f4a90_arg0;
-extern char const* const g_011f4a98_arg0;
-extern char const* const g_011f4aa0_arg0;
-extern char const* const g_011f4aac_arg0;
-extern char const* const g_011f4ab8_arg0;
-extern char const* const g_011f5ae0_arg0;
-extern char const* const g_011f5af4_arg0;
-extern char const* const g_011f5b1c_arg0;
-extern char const* const g_011f5b24_arg0;
-extern char const* const g_011f5b2c_arg0;
-extern char const* const g_011f5b48_arg0;
-extern char const* const g_011f5b50_arg0;
-extern char const* const g_011f5b60_arg0;
-extern char const* const g_011f5b68_arg0;
-extern char const* const g_011f5b78_arg0;
-extern char const* const g_011f5b88_arg0;
-extern char const* const g_011f5c08_arg0;
-extern char const* const g_011f5d20_arg0;
-extern char const* const g_011f5e54_arg0;
-extern char const* const g_011f5e5c_arg0;
-extern char const* const g_011f5e64_arg0;
-extern char const* const g_011f5e6c_arg0;
-extern char const* const g_011f5e84_arg0;
-extern char const* const g_011f5e8c_arg0;
-extern char const* const g_011f5e94_arg0;
-extern char const* const g_011f5eac_arg0;
-extern char const* const g_011f5eb4_arg0;
-extern char const* const g_011f5ebc_arg0;
-extern char const* const g_011f5ec4_arg0;
-extern char const* const g_011f5ecc_arg0;
-extern char const* const g_011f5ed8_arg0;
-extern char const* const g_011f5ee0_arg0;
-extern char const* const g_011f5ee8_arg0;
-extern char const* const g_011f5ef0_arg0;
-extern char const* const g_011f5ef8_arg0;
-extern char const* const g_011f5f0c_arg0;
-extern char const* const g_011f5f14_arg0;
-extern char const* const g_011f5f1c_arg0;
-extern char const* const g_011f5f24_arg0;
-extern char const* const g_011f5f2c_arg0;
-extern char const* const g_011f5f34_arg0;
-extern char const* const g_011f5f40_arg0;
-extern char const* const g_011f5f48_arg0;
-extern char const* const g_011f5f54_arg0;
-extern char const* const g_011f5f5c_arg0;
-extern char const* const g_011f5f64_arg0;
-extern char const* const g_011f5f6c_arg0;
-extern char const* const g_011f5f74_arg0;
+extern char const* const NiAlphaProperty_ms_RTTI_arg0;
+extern char const* const xNodeRTTI_arg0;
+extern char const* const g_kNiVertexColorPropertyRTTI_arg0;
+extern char const* const g_rttiA_arg0;
+extern char const* const NiTexturingProperty_ms_RTTI_arg0;
+extern char const* const NiDefaultAVObjectPalette_ms_RTTI_arg0;
+extern char const* const ms_kRTTI_arg0_011f4a0c;
+extern char const* const g_CameraNodeChildRTTI_arg0;
+extern char const* const g_rtti_arg0;
+extern char const* const g_pcAdditionalGeometryDataName_arg0;
+extern char const* const g_kNiStringExtraDataRTTI_arg0;
+extern char const* const renderTriShapeRTTI_arg0;
+extern char const* const NiLines_ms_RTTI_arg0;
+extern char const* const NiMaterialProperty_ms_RTTI_arg0;
+extern char const* const g_kDirLightRTTI_arg0;
+extern char const* const ms_kRTTI_arg0_011f4a70;
+extern char const* const g_pcStreamClassName_0_arg0;
+extern char const* const kRtti_TriShapeData_arg0;
+extern char const* const NiPixelData_ms_RTTI_arg0;
+extern char const* const g_kPointLightRTTI_arg0;
+extern char const* const ms_kRTTI_arg0_011f4aa0;
+extern char const* const BSPackedAdditionalGeometryData_ms_RTTI_arg0;
+extern char const* const g_kNiBinaryExtraDataRTTI_arg0;
+extern char const* const g_kShadePropertyRTTI_arg0;
+extern char const* const g_kGeometryPacketCheckRTTI_arg0;
+extern char const* const g_kSkinPartitionRTTI_arg0;
+extern char const* const g_pcStreamClassName_1_arg0;
+extern char const* const globalName_arg0;
+extern char const* const NiScreenElements_ms_RTTI_arg0;
+extern char const* const NiScreenElementsData_ms_RTTI_arg0;
+extern char const* const NiFloatsExtraData_ms_RTTI_arg0;
+extern char const* const NiColorExtraData_ms_RTTI_arg0;
+extern char const* const g_ExtraTypeA5_arg0;
+extern char const* const g_pcGeometryDataRTTIName_arg0;
+extern char const* const NiPalette_ms_RTTI_arg0;
+extern char const* const g_pcA8F690Name_arg0;
+extern char const* const NiScreenGeometryData_ms_RTTI_arg0;
+extern char const* const g_pcStreamClassName_4_arg0;
+extern char const* const ms_RTTI_ScreenPolygon_arg0;
+extern char const* const NiScreenSpaceCamera_ms_RTTI_arg0;
+extern char const* const NiVectorExtraData_ms_RTTI_arg0;
+extern char const* const ms_kRTTI_arg0_011f5e8c;
+extern char const* const NiTextureEffect_ms_RTTI_arg0;
+extern char const* const NiSwitchStringExtraData_ms_RTTI_arg0;
+extern char const* const g_kCollisionTraversalNodeRTTI_arg0;
+extern char const* const NiStringsExtraData_ms_RTTI_arg0;
+extern char const* const NiSpotLight_ms_RTTI_arg0;
+extern char const* const NiSpecularProperty_ms_RTTI_arg0;
+extern char const* const NiSortAdjustNode_ms_RTTI_arg0;
+extern char const* const g_pcStreamClassName_2_arg0;
+extern char const* const NiScreenLODData_ms_RTTI_arg0;
+extern char const* const g_pcParticlesDataName_arg0;
+extern char const* const g_pcStreamClassName_5_arg0;
+extern char const* const NiParticleMeshesData_ms_RTTI_arg0;
+extern char const* const NiParticleMeshes_ms_RTTI_arg0;
+extern char const* const NiLODNode_ms_RTTI_arg0;
+extern char const* const g_pcIntegersExtraDataRTTIName_arg0;
+extern char const* const g_pcStreamClassName_3_arg0;
+extern char const* const g_fogRTTI_arg0;
+extern char const* const NiFloatExtraData_ms_RTTI_arg0;
+extern char const* const NiDitherProperty_ms_RTTI_arg0;
+extern char const* const NiBSPNode_ms_RTTI_arg0;
+extern char const* const g_kBooleanExtraDataRTTI_arg0;
+extern char const* const g_kCollisionFilteredGeometryRTTI_arg0;
+extern char const* const g_kLightTypeCheckRTTI_arg0;
+extern char const* const g_kBackToFrontAccumulatorRTTI_arg0;
 
-extern char const* const DAT_0109f0a0;
+extern char const* const str_NiPersistentSrcTextureRendererData;
 
 // @fnv 0x00a8a280
-// src: COMMUNITY 0x00a8a280
+// src: XBOX_RETAIL_PDB 0x00a8a280
 // pdb: NiMainSDM::Shutdown | NiMainSDM.obj | retail, string-set bridge, high
 void __cdecl NiMainSDM_Shutdown()
 {
-    if (DAT_011f5b80)
+    if (g_bNiMainSDMInitialized)
     {
-        DAT_011f5b80 = 0;
+        g_bNiMainSDMInitialized = 0;
 
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4aac_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a30_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f74_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4408_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f6c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5d20_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&BSPackedAdditionalGeometryData_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_pcAdditionalGeometryDataName_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kBackToFrontAccumulatorRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiAlphaProperty_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kLightTypeCheckRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_pcA8F690Name_arg0);
         NiStream::UnregisterObjectLoader("NiAutoNormalParticles");
         NiStream::UnregisterObjectLoader("NiAutoNormalParticlesData");
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4aa0_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4ab8_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f5c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f54_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a18_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&ms_kRTTI_arg0_011f4aa0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kNiBinaryExtraDataRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kBooleanExtraDataRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiBSPNode_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_CameraNodeChildRTTI_arg0);
         NiStream::UnregisterObjectLoader("NiClusterAccumulator");
         NiStream::UnregisterObjectLoader("NiCollisionSwitch");
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5b68_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiColorExtraData_ms_RTTI_arg0);
 
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a04_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a68_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f48_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a80_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f40_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5b60_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f34_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f2c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f24_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f1c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a48_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5b88_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a5c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4428_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5c08_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f14_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiDefaultAVObjectPalette_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kDirLightRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiDitherProperty_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_pcStreamClassName_0_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiFloatExtraData_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiFloatsExtraData_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_fogRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_pcStreamClassName_3_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_pcIntegersExtraDataRTTIName_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiLODNode_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiLines_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_pcGeometryDataRTTIName_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiMaterialProperty_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&xNodeRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiPalette_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiParticleMeshes_ms_RTTI_arg0);
 
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f0c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5f64_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5ef0_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&DAT_0109f0a0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a90_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a98_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5ef8_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiParticleMeshesData_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kCollisionFilteredGeometryRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_pcParticlesDataName_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&str_NiPersistentSrcTextureRendererData);
+        NiStream::UnregisterObjectLoader((char const*)&NiPixelData_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kPointLightRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_pcStreamClassName_5_arg0);
         NiStream::UnregisterObjectLoader("NiRotatingParticles");
         NiStream::UnregisterObjectLoader("NiRotatingParticlesData");
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5ee8_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5ee0_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5ae0_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5b24_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5b2c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5b1c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5ed8_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiScreenLODData_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_pcStreamClassName_2_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kShadePropertyRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_pcStreamClassName_1_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&globalName_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kSkinPartitionRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiSortAdjustNode_ms_RTTI_arg0);
 
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5b48_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5b50_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f444c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5ecc_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5ec4_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a0c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a38_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5ebc_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5eb4_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5eac_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5e94_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f49a4_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a40_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a88_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5af4_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a20_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiScreenElements_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiScreenElementsData_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_rttiA_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiSpecularProperty_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiSpotLight_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&ms_kRTTI_arg0_011f4a0c);
+        NiStream::UnregisterObjectLoader((char const*)&g_kNiStringExtraDataRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiStringsExtraData_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kCollisionTraversalNodeRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiSwitchStringExtraData_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiTextureEffect_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiTexturingProperty_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&renderTriShapeRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&kRtti_TriShapeData_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kGeometryPacketCheckRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_rtti_arg0);
 
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4a70_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5e8c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5e84_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f4430_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5b78_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5e5c_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5e54_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5e64_arg0);
-        NiStream::UnregisterObjectLoader((char const*)&g_011f5e6c_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&ms_kRTTI_arg0_011f4a70);
+        NiStream::UnregisterObjectLoader((char const*)&ms_kRTTI_arg0_011f5e8c);
+        NiStream::UnregisterObjectLoader((char const*)&NiVectorExtraData_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_kNiVertexColorPropertyRTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_ExtraTypeA5_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&g_pcStreamClassName_4_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiScreenGeometryData_ms_RTTI_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&ms_RTTI_ScreenPolygon_arg0);
+        NiStream::UnregisterObjectLoader((char const*)&NiScreenSpaceCamera_ms_RTTI_arg0);
 
         DestroyPairArrays();
-        FUN_00a928b0_shell::NiTextureEffect__SDMShutdown();
+        NiTextureEffect_View::NiTextureEffect__SDMShutdown();
         NiAlphaProperty__SDMShutdown();
         NiFogProperty__SDMShutdown();
         NiMaterialProperty__SDMShutdown();
@@ -274,7 +275,7 @@ void __cdecl NiMainSDM_Shutdown()
         DestroyGlobalPool();
         ReleasePendingTable();
         FreeGlobalAlias();
-        FUN_00a8f730::Release();
+        Release_Class::Release();
         NiSingleShaderMaterialLibrary__SDMShutdown();
         NiMaterialLibrary__SDMShutdown();
         NiTAbstractPoolAllocator_unsigned_int__SDMShutdown();
@@ -283,14 +284,14 @@ void __cdecl NiMainSDM_Shutdown()
     }
 }
 
-extern char DAT_011f5b80;
-extern NiPoint3 DAT_011f426c;
-extern NiPoint3 DAT_011f4288;
-extern float DAT_011f4294;
+extern char g_bNiMainSDMInitialized;
+extern NiPoint3 ZERO_011f426c;
+extern NiPoint3 g_defaultBound;
+extern float g_fStartupResetValue;
 void __cdecl NiGlobalStringTable__SDMInit();
 void __cdecl InitTrigTables();
-void __cdecl FUN_00a9c2a0();
-void __cdecl FUN_00a927e0();
+void __cdecl NiShaderConstantMap_SDMInit();
+void __cdecl NiTextureEffect_SDMInit();
 void __cdecl NiAlphaProperty__SDMInit();
 void __cdecl NiFogProperty__SDMInit();
 void __cdecl NiMaterialProperty__SDMInit();
@@ -298,7 +299,7 @@ void __cdecl Object_DoNothing();
 void __cdecl NiShadeProperty__SDMInit();
 void __cdecl NiShaderConstantMapEntry__SDMInit();
 void __cdecl NiStencilProperty__SDMInit();
-void __cdecl FUN_00a6b410();
+void __cdecl NiTexturingProperty_SDMInit();
 void __cdecl CreateCullingProperty();
 void __cdecl CreateImageConverter();
 void __cdecl NiStream__SDMInit();
@@ -342,7 +343,7 @@ void __cdecl AllocateAndConstruct();
 void __cdecl NiScreenElements_CreateObject();
 void __cdecl CreateBA87920Object();
 void __cdecl NiScreenTexture_CreateObject();
-void __cdecl FUN_00a814e0();
+void __cdecl CreateObject();
 void __cdecl NiSkinData_CreateObject();
 void __cdecl NiSkinInstance_CreateObject();
 void __cdecl BSDismemberSkinInstance_CreateObject();
@@ -374,99 +375,100 @@ void __cdecl NiScreenGeometry_CreateObject();
 void __cdecl NiScreenGeometryData_CreateObject();
 void __cdecl NiScreenPolygon_CreateObject();
 void __cdecl NiScreenGeometryData__SDMInit();
-void __cdecl FUN_00a62110();
+void __cdecl SDMInit();
 void __cdecl NiPoint3__SDMInit();
 void __cdecl NiSingleShaderMaterialLibrary__SDMInit();
 void __cdecl CreateSdmDerived();
 void __cdecl NiProcessorSpecificCode_OptimizeMainEngineForProcessor();
-extern const char DAT_0109df08;
-extern const char DAT_0109d378;
-extern const char DAT_0109f220;
-extern const char DAT_0109b4e0;
-extern const char DAT_0109f210;
-extern const char DAT_0109f1fc;
-extern const char DAT_0109f1e4;
-extern const char DAT_0109f1c8;
-extern const char DAT_0109dec4;
-extern const char DAT_0109df58;
-extern const char DAT_0109f1b4;
-extern const char DAT_0109f1a8;
-extern const char DAT_0109cd04;
-extern const char DAT_0109f190;
-extern const char DAT_0109b0f8;
-extern const char DAT_0109ed6c;
-extern const char DAT_0109ca34;
-extern const char DAT_0109d890;
-extern const char DAT_0109f17c;
-extern const char DAT_0109dab0;
-extern const char DAT_0109f168;
-extern const char DAT_0109ecb0;
-extern const char DAT_0109f158;
-extern const char DAT_0109f144;
-extern const char DAT_0109f130;
-extern const char DAT_0109f124;
-extern const char DAT_0109d64c;
-extern const char DAT_0109f118;
-extern const char DAT_0109d79c;
-extern const char DAT_0109b6b8;
-extern const char DAT_0109f10c;
-extern const char DAT_0109f0f8;
-extern const char DAT_0109f0e0;
-extern const char DAT_0109f0d4;
-extern const char DAT_0109f0c4;
-extern const char DAT_0109dc94;
-extern const char DAT_0109de0c;
-extern const char DAT_0109f090;
-extern const char DAT_0109f07c;
-extern const char DAT_0109f064;
-extern const char DAT_0109f054;
-extern const char DAT_0109ea78;
-extern const char DAT_0109ebd4;
-extern const char DAT_0109f044;
-extern const char DAT_0109e314;
-extern const char DAT_0109e6a0;
-extern const char DAT_0109e6ec;
-extern const char DAT_0109c808;
-extern const char DAT_0109e560;
-extern const char DAT_0109f030;
-extern const char DAT_0109baa4;
-extern const char DAT_0109bb6c;
-extern const char DAT_0109f01c;
-extern const char DAT_0109f010;
-extern const char DAT_0109cb84;
-extern const char DAT_0109d43c;
-extern const char DAT_0109effc;
-extern const char DAT_0109efec;
-extern const char DAT_0109efd4;
-extern const char DAT_0109efc4;
-extern const char DAT_0109c7a0;
-extern const char DAT_0109d548;
-extern const char DAT_0109e96c;
-extern const char DAT_0109db9c;
-extern const char DAT_0109e408;
-extern const char DAT_0109ce38;
-extern const char DAT_0109d990;
-extern const char DAT_0109efac;
-extern const char DAT_0109ef98;
-extern const char DAT_0109b7dc;
-extern const char DAT_0109ef30;
-extern const char DAT_0109ef84;
-extern const char DAT_0109ef70;
-extern const char DAT_0109ef58;
-extern const char DAT_0109ef48;
-void __cdecl FUN_00a64900(const void*, void(__cdecl*)());
-// Runs one-time initialization guarded by DAT_011f5b80: calls setup routines, resets DAT_011f4294/DAT_011f4288, and registers many handlers via FUN_00a64900.
+extern const char str_BSPackedAdditionalGeometryData;
+extern const char str_NiAdditionalGeometryData;
+extern const char str_NiAlphaAccumulator;
+extern const char str_NiAlphaProperty;
+extern const char str_NiAmbientLight;
+extern const char str_NiCullingProperty;
+extern const char str_NiAutoNormalParticles;
+extern const char str_NiAutoNormalParticlesData;
+extern const char str_NiBillboardNode;
+extern const char str_NiBinaryExtraData;
+extern const char str_NiBooleanExtraData;
+extern const char str_NiBSPNode;
+extern const char str_NiCamera;
+extern const char str_NiClusterAccumulator;
+extern const char str_NiCollisionSwitch;
+extern const char str_NiColorExtraData;
+extern const char str_NiDefaultAVObjectPalette;
+extern const char str_NiDirectionalLight;
+extern const char str_NiDitherProperty;
+extern const char str_NiExtraData;
+extern const char str_NiFloatExtraData;
+extern const char str_NiFloatsExtraData;
+extern const char str_NiFogProperty;
+extern const char str_NiIntegerExtraData;
+extern const char str_NiIntegersExtraData;
+extern const char str_NiLODNode;
+extern const char str_NiLines;
+extern const char str_NiLinesData;
+extern const char str_NiMaterialProperty;
+extern const char str_NiNode;
+extern const char str_NiPalette;
+extern const char str_NiParticleMeshes;
+extern const char str_NiParticleMeshesData;
+extern const char str_NiParticles;
+extern const char str_NiParticlesData;
+extern const char str_NiPixelData;
+extern const char str_NiPointLight;
+extern const char str_NiRangeLODData;
+extern const char str_NiRotatingParticles;
+extern const char str_NiRotatingParticlesData;
+extern const char str_NiScreenLODData;
+extern const char str_NiScreenElements;
+extern const char str_NiScreenElementsData;
+extern const char str_NiScreenTexture;
+extern const char str_NiShadeProperty;
+extern const char str_NiSkinData;
+extern const char str_NiSkinInstance;
+extern const char str_BSDismemberSkinInstance;
+extern const char str_NiSkinPartition;
+extern const char str_NiSortAdjustNode;
+extern const char str_NiSourceTexture;
+extern const char str_NiSourceCubeMap;
+extern const char str_NiSpecularProperty;
+extern const char str_NiSpotLight;
+extern const char str_NiStencilProperty;
+extern const char str_NiStringExtraData;
+extern const char str_NiStringsExtraData;
+extern const char str_NiSwitchNode;
+extern const char str_NiSwitchStringExtraData;
+extern const char str_NiTextureEffect;
+extern const char str_NiTexturingProperty;
+extern const char str_NiTriShape;
+extern const char str_BSSegmentedTriShape;
+extern const char str_NiTriShapeData;
+extern const char str_NiTriShapeDynamicData;
+extern const char str_NiTriStrips;
+extern const char str_NiTriStripsData;
+extern const char str_NiTriStripsDynamicData;
+extern const char str_NiVectorExtraData;
+extern const char str_NiVertexColorProperty;
+extern const char str_NiVertWeightsExtraData;
+extern const char str_NiScreenSpaceCamera;
+extern const char str_NiScreenGeometry;
+extern const char str_NiScreenGeometryData;
+extern const char str_NiScreenPolygon;
+void __cdecl RegisterLoader(const void*, void(__cdecl*)());
+// Runs one-time initialization guarded by g_bNiMainSDMInitialized: calls setup routines, resets g_fStartupResetValue/g_defaultBound, and registers many handlers via RegisterLoader.
 // @fnv 0x00a89cc0
+// src: XBOX_RETAIL_PDB 0x00a89cc0
 // pdb: NiMainSDM::Init | NiMainSDM.obj | retail, string-set bridge, high
 void __cdecl InitializeGameSystems()
 {
-    if (DAT_011f5b80 == 0)
+    if (g_bNiMainSDMInitialized == 0)
     {
-        DAT_011f5b80 = 1;
+        g_bNiMainSDMInitialized = 1;
         NiGlobalStringTable__SDMInit();
         InitTrigTables();
-        FUN_00a9c2a0();
-        FUN_00a927e0();
+        NiShaderConstantMap_SDMInit();
+        NiTextureEffect_SDMInit();
         NiAlphaProperty__SDMInit();
         NiFogProperty__SDMInit();
         NiMaterialProperty__SDMInit();
@@ -474,90 +476,90 @@ void __cdecl InitializeGameSystems()
         NiShadeProperty__SDMInit();
         NiShaderConstantMapEntry__SDMInit();
         NiStencilProperty__SDMInit();
-        FUN_00a6b410();
+        NiTexturingProperty_SDMInit();
         CreateCullingProperty();
-        DAT_011f4294 = 0.0f;
-        DAT_011f4288 = DAT_011f426c;
+        g_fStartupResetValue = 0.0f;
+        g_defaultBound = ZERO_011f426c;
         CreateImageConverter();
         NiStream__SDMInit();
-        FUN_00a64900(&DAT_0109df08, BSPackedAdditionalGeometryData_CreateObject);
-        FUN_00a64900(&DAT_0109d378, NiAdditionalGeometryData_CreateObject);
-        FUN_00a64900(&DAT_0109f220, CreateNiAlphaAccumulator);
-        FUN_00a64900(&DAT_0109b4e0, CreateNiAlphaProperty);
-        FUN_00a64900(&DAT_0109f210, NiAmbientLight_CreateObject);
-        FUN_00a64900(&DAT_0109f1fc, CreateProperty);
-        FUN_00a64900(&DAT_0109f1e4, NiParticles_CreateObject);
-        FUN_00a64900(&DAT_0109f1c8, NiParticlesData_CreateObject);
-        FUN_00a64900(&DAT_0109dec4, NiBillboardNode_CreateObject);
-        FUN_00a64900(&DAT_0109df58, NiBinaryExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109f1b4, NiBooleanExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109f1a8, CreateNiParticleObject);
-        FUN_00a64900(&DAT_0109cd04, NiCamera_CreateObject);
-        FUN_00a64900(&DAT_0109f190, CreateNiAlphaAccumulator);
-        FUN_00a64900(&DAT_0109b0f8, NiNode_CreateObject);
-        FUN_00a64900(&DAT_0109ed6c, NiColorExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109ca34, NiDefaultAVObjectPalette_CreateObject);
-        FUN_00a64900(&DAT_0109d890, CreateNiDirectionalLight);
-        FUN_00a64900(&DAT_0109f17c, NiDitherProperty_CreateObject);
-        FUN_00a64900(&DAT_0109dab0, NiExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109f168, NiFloatExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109ecb0, NiFloatsExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109f158, CreateNiFogProperty);
-        FUN_00a64900(&DAT_0109f144, NiIntegerExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109f130, NiIntegersExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109f124, NiLODNode_CreateObject);
-        FUN_00a64900(&DAT_0109d64c, CreateSceneFactoryObject);
-        FUN_00a64900(&DAT_0109f118, CreateNiPairHolder);
-        FUN_00a64900(&DAT_0109d79c, NiMaterialProperty_CreateObject);
-        FUN_00a64900(&DAT_0109b6b8, NiNode_CreateObject);
-        FUN_00a64900(&DAT_0109f10c, NiPalette_CreateObject);
-        FUN_00a64900(&DAT_0109f0f8, NiParticleMeshes_CreateObject);
-        FUN_00a64900(&DAT_0109f0e0, NiParticleMeshesData_CreateObject);
-        FUN_00a64900(&DAT_0109f0d4, NiParticles_CreateObject);
-        FUN_00a64900(&DAT_0109f0c4, NiParticlesData_CreateObject);
-        FUN_00a64900(&DAT_0109f0a0, NiPersistentSrcTextureRendererData_CreateObject);
-        FUN_00a64900(&DAT_0109dc94, CreateSpawnedPixelData);
-        FUN_00a64900(&DAT_0109de0c, NiPointLight_CreateObject);
-        FUN_00a64900(&DAT_0109f090, CreateRangeLODData);
-        FUN_00a64900(&DAT_0109f07c, NiParticles_CreateObject);
-        FUN_00a64900(&DAT_0109f064, CreateObj_a96);
-        FUN_00a64900(&DAT_0109f054, AllocateAndConstruct);
-        FUN_00a64900(&DAT_0109ea78, NiScreenElements_CreateObject);
-        FUN_00a64900(&DAT_0109ebd4, CreateBA87920Object);
-        FUN_00a64900(&DAT_0109f044, NiScreenTexture_CreateObject);
-        FUN_00a64900(&DAT_0109e314, FUN_00a814e0);
-        FUN_00a64900(&DAT_0109e6a0, NiSkinData_CreateObject);
-        FUN_00a64900(&DAT_0109e6ec, NiSkinInstance_CreateObject);
-        FUN_00a64900(&DAT_0109c808, BSDismemberSkinInstance_CreateObject);
-        FUN_00a64900(&DAT_0109e560, NiSkinPartition_CreateObject);
-        FUN_00a64900(&DAT_0109f030, NiSortAdjustNode_CreateObject);
-        FUN_00a64900(&DAT_0109baa4, CreateA5FC10Stub);
-        FUN_00a64900(&DAT_0109bb6c, CreateNiSourceCubeMap);
-        FUN_00a64900(&DAT_0109f01c, NiSpecularProperty_CreateObject);
-        FUN_00a64900(&DAT_0109f010, NiSpotLight_CreateObject);
-        FUN_00a64900(&DAT_0109cb84, NiStencilProperty_CreateObject);
-        FUN_00a64900(&DAT_0109d43c, NiStringExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109effc, NiStringsExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109efec, CreateSwitchNode);
-        FUN_00a64900(&DAT_0109efd4, NiSwitchStringExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109efc4, NiTextureEffect_CreateObject);
-        FUN_00a64900(&DAT_0109c7a0, CreateTexturingProperty);
-        FUN_00a64900(&DAT_0109d548, CreateNiTriShapeX);
-        FUN_00a64900(&DAT_0109e96c, BSSegmentedTriShape_CreateObject);
-        FUN_00a64900(&DAT_0109db9c, NiTriShapeData_CreateObject);
-        FUN_00a64900(&DAT_0109e408, NiTriShapeDynamicData_CreateObject);
-        FUN_00a64900(&DAT_0109ce38, CreateNiTriStrips);
-        FUN_00a64900(&DAT_0109d990, NiTriStripsData_CreateObject);
-        FUN_00a64900(&DAT_0109efac, NiTriStripsDynamicData_CreateObject);
-        FUN_00a64900(&DAT_0109ef98, NiVectorExtraData_CreateObject);
-        FUN_00a64900(&DAT_0109b7dc, NiVertexColorProperty_CreateObject);
-        FUN_00a64900(&DAT_0109ef30, CreateNiExtraData);
-        FUN_00a64900(&DAT_0109ef84, NiScreenSpaceCamera_CreateObject);
-        FUN_00a64900(&DAT_0109ef70, NiScreenGeometry_CreateObject);
-        FUN_00a64900(&DAT_0109ef58, NiScreenGeometryData_CreateObject);
-        FUN_00a64900(&DAT_0109ef48, NiScreenPolygon_CreateObject);
+        RegisterLoader(&str_BSPackedAdditionalGeometryData, BSPackedAdditionalGeometryData_CreateObject);
+        RegisterLoader(&str_NiAdditionalGeometryData, NiAdditionalGeometryData_CreateObject);
+        RegisterLoader(&str_NiAlphaAccumulator, CreateNiAlphaAccumulator);
+        RegisterLoader(&str_NiAlphaProperty, CreateNiAlphaProperty);
+        RegisterLoader(&str_NiAmbientLight, NiAmbientLight_CreateObject);
+        RegisterLoader(&str_NiCullingProperty, CreateProperty);
+        RegisterLoader(&str_NiAutoNormalParticles, NiParticles_CreateObject);
+        RegisterLoader(&str_NiAutoNormalParticlesData, NiParticlesData_CreateObject);
+        RegisterLoader(&str_NiBillboardNode, NiBillboardNode_CreateObject);
+        RegisterLoader(&str_NiBinaryExtraData, NiBinaryExtraData_CreateObject);
+        RegisterLoader(&str_NiBooleanExtraData, NiBooleanExtraData_CreateObject);
+        RegisterLoader(&str_NiBSPNode, CreateNiParticleObject);
+        RegisterLoader(&str_NiCamera, NiCamera_CreateObject);
+        RegisterLoader(&str_NiClusterAccumulator, CreateNiAlphaAccumulator);
+        RegisterLoader(&str_NiCollisionSwitch, NiNode_CreateObject);
+        RegisterLoader(&str_NiColorExtraData, NiColorExtraData_CreateObject);
+        RegisterLoader(&str_NiDefaultAVObjectPalette, NiDefaultAVObjectPalette_CreateObject);
+        RegisterLoader(&str_NiDirectionalLight, CreateNiDirectionalLight);
+        RegisterLoader(&str_NiDitherProperty, NiDitherProperty_CreateObject);
+        RegisterLoader(&str_NiExtraData, NiExtraData_CreateObject);
+        RegisterLoader(&str_NiFloatExtraData, NiFloatExtraData_CreateObject);
+        RegisterLoader(&str_NiFloatsExtraData, NiFloatsExtraData_CreateObject);
+        RegisterLoader(&str_NiFogProperty, CreateNiFogProperty);
+        RegisterLoader(&str_NiIntegerExtraData, NiIntegerExtraData_CreateObject);
+        RegisterLoader(&str_NiIntegersExtraData, NiIntegersExtraData_CreateObject);
+        RegisterLoader(&str_NiLODNode, NiLODNode_CreateObject);
+        RegisterLoader(&str_NiLines, CreateSceneFactoryObject);
+        RegisterLoader(&str_NiLinesData, CreateNiPairHolder);
+        RegisterLoader(&str_NiMaterialProperty, NiMaterialProperty_CreateObject);
+        RegisterLoader(&str_NiNode, NiNode_CreateObject);
+        RegisterLoader(&str_NiPalette, NiPalette_CreateObject);
+        RegisterLoader(&str_NiParticleMeshes, NiParticleMeshes_CreateObject);
+        RegisterLoader(&str_NiParticleMeshesData, NiParticleMeshesData_CreateObject);
+        RegisterLoader(&str_NiParticles, NiParticles_CreateObject);
+        RegisterLoader(&str_NiParticlesData, NiParticlesData_CreateObject);
+        RegisterLoader(&str_NiPersistentSrcTextureRendererData, NiPersistentSrcTextureRendererData_CreateObject);
+        RegisterLoader(&str_NiPixelData, CreateSpawnedPixelData);
+        RegisterLoader(&str_NiPointLight, NiPointLight_CreateObject);
+        RegisterLoader(&str_NiRangeLODData, CreateRangeLODData);
+        RegisterLoader(&str_NiRotatingParticles, NiParticles_CreateObject);
+        RegisterLoader(&str_NiRotatingParticlesData, CreateObj_a96);
+        RegisterLoader(&str_NiScreenLODData, AllocateAndConstruct);
+        RegisterLoader(&str_NiScreenElements, NiScreenElements_CreateObject);
+        RegisterLoader(&str_NiScreenElementsData, CreateBA87920Object);
+        RegisterLoader(&str_NiScreenTexture, NiScreenTexture_CreateObject);
+        RegisterLoader(&str_NiShadeProperty, CreateObject);
+        RegisterLoader(&str_NiSkinData, NiSkinData_CreateObject);
+        RegisterLoader(&str_NiSkinInstance, NiSkinInstance_CreateObject);
+        RegisterLoader(&str_BSDismemberSkinInstance, BSDismemberSkinInstance_CreateObject);
+        RegisterLoader(&str_NiSkinPartition, NiSkinPartition_CreateObject);
+        RegisterLoader(&str_NiSortAdjustNode, NiSortAdjustNode_CreateObject);
+        RegisterLoader(&str_NiSourceTexture, CreateA5FC10Stub);
+        RegisterLoader(&str_NiSourceCubeMap, CreateNiSourceCubeMap);
+        RegisterLoader(&str_NiSpecularProperty, NiSpecularProperty_CreateObject);
+        RegisterLoader(&str_NiSpotLight, NiSpotLight_CreateObject);
+        RegisterLoader(&str_NiStencilProperty, NiStencilProperty_CreateObject);
+        RegisterLoader(&str_NiStringExtraData, NiStringExtraData_CreateObject);
+        RegisterLoader(&str_NiStringsExtraData, NiStringsExtraData_CreateObject);
+        RegisterLoader(&str_NiSwitchNode, CreateSwitchNode);
+        RegisterLoader(&str_NiSwitchStringExtraData, NiSwitchStringExtraData_CreateObject);
+        RegisterLoader(&str_NiTextureEffect, NiTextureEffect_CreateObject);
+        RegisterLoader(&str_NiTexturingProperty, CreateTexturingProperty);
+        RegisterLoader(&str_NiTriShape, CreateNiTriShapeX);
+        RegisterLoader(&str_BSSegmentedTriShape, BSSegmentedTriShape_CreateObject);
+        RegisterLoader(&str_NiTriShapeData, NiTriShapeData_CreateObject);
+        RegisterLoader(&str_NiTriShapeDynamicData, NiTriShapeDynamicData_CreateObject);
+        RegisterLoader(&str_NiTriStrips, CreateNiTriStrips);
+        RegisterLoader(&str_NiTriStripsData, NiTriStripsData_CreateObject);
+        RegisterLoader(&str_NiTriStripsDynamicData, NiTriStripsDynamicData_CreateObject);
+        RegisterLoader(&str_NiVectorExtraData, NiVectorExtraData_CreateObject);
+        RegisterLoader(&str_NiVertexColorProperty, NiVertexColorProperty_CreateObject);
+        RegisterLoader(&str_NiVertWeightsExtraData, CreateNiExtraData);
+        RegisterLoader(&str_NiScreenSpaceCamera, NiScreenSpaceCamera_CreateObject);
+        RegisterLoader(&str_NiScreenGeometry, NiScreenGeometry_CreateObject);
+        RegisterLoader(&str_NiScreenGeometryData, NiScreenGeometryData_CreateObject);
+        RegisterLoader(&str_NiScreenPolygon, NiScreenPolygon_CreateObject);
         NiScreenGeometryData__SDMInit();
-        FUN_00a62110();
+        SDMInit();
         NiPoint3__SDMInit();
         Object_DoNothing();
         NiSingleShaderMaterialLibrary__SDMInit();

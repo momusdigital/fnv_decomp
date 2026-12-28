@@ -37,13 +37,13 @@ void Interface_IsolateMenuElements(bool, bool);
 void Interface_RestoreMenuElements();
 int StartMenu_GetClassStatic();
 int MinInt(int, int);
-int BSMAX_00647b70(int, int);
+int MaxI_00647b70(int, int);
 
 #include "../../../include/SETTING_VALUE.h"
 #include "../../../include/SettingT_GameSettingCollection_.h"
-extern SettingT_GameSettingCollection_ DAT_011d8cfc;
-extern SettingT_GameSettingCollection_ DAT_011d8d38;
-extern bool DAT_011d8ce4;
+extern SettingT_GameSettingCollection_ iConsoleVisibleLines;
+extern SettingT_GameSettingCollection_ iConsoleFont;
+extern bool g_bConsoleKeyReceived;
 
 #include "../../../include/COMPILER_NAME.h"
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
@@ -65,8 +65,8 @@ class MenuSystem
     bool IsMenuClassVisible(int);
 };
 void* DynamicCastByRTTI(void*, NiNode*);
-extern unsigned char DAT_011f4428;
-const char* GetName_00700300(Tile*);
+extern unsigned char xNodeRTTI;
+const char* Tile_GetName(Tile*);
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 67

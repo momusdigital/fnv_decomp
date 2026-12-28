@@ -10,7 +10,7 @@ struct Inner
     void Run();
 };
 
-struct FUN_00e4a540_cls
+struct CollectNodePath_Class
 {
     int unk00;
     int unk04;
@@ -18,12 +18,12 @@ struct FUN_00e4a540_cls
     int unk0C;
     int unk10;
     Inner* m_14;
-    void InvokeVirtualMethod_00e4a540();
+    void CollectNodePath();
 };
 
 // @fnv 0x00e4a540
 // src: GUESS 0x00e4a540 (confidence: low)
-void FUN_00e4a540_cls::InvokeVirtualMethod_00e4a540()
+void CollectNodePath_Class::CollectNodePath()
 {
     m_14->Run();
 }
@@ -32,15 +32,15 @@ void FUN_00e4a540_cls::InvokeVirtualMethod_00e4a540()
 #include "../../../../../include/hkMemoryRouter.h"
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-class FUN_00cb0c00_class
+class release_Class
 {
   public:
     const char* m_pcText;
 
-    void Object_UpdateFields_00cb0c00() throw();
-    ~FUN_00cb0c00_class()
+    void release_00cb0c00() throw();
+    ~release_Class()
     {
-        Object_UpdateFields_00cb0c00();
+        release_00cb0c00();
     }
 };
 
@@ -64,15 +64,16 @@ class hkAlignSceneToNodeOptions : public hkReferencedObject
     char m_transformScale; // src: XBOX_RETAIL_PDB +0xd (old: m_bOption6)
     char m_transformSkew; // src: XBOX_RETAIL_PDB +0xe (old: m_bOption7)
     int m_keyframe; // src: XBOX_RETAIL_PDB +0x10 (old: m_iOptionValue)
-    FUN_00cb0c00_class m_nodeName; // src: XBOX_RETAIL_PDB +0x14 (old: m_kNodeName)
+    release_Class m_nodeName; // src: XBOX_RETAIL_PDB +0x14 (old: m_kNodeName)
 
-    hkAlignSceneToNodeOptions* FUN_00e4afa0(unsigned int uiFlags) throw();
+    hkAlignSceneToNodeOptions* ScalarDeletingDestructor(unsigned int uiFlags) throw();
 };
 
 // Destroys the object and, when uiFlags has bit 0 set, frees its memory via operator delete; returns this.
 // @fnv 0x00e4afa0
+// src: EXE 0x00e4afa0
 // pdb: hkAlignSceneToNodeOptions::`scalar deleting destructor' | hkAlignSceneToNodeOptions.obj | retail, vtable slot, high
-hkAlignSceneToNodeOptions* hkAlignSceneToNodeOptions::FUN_00e4afa0(unsigned int uiFlags) throw()
+hkAlignSceneToNodeOptions* hkAlignSceneToNodeOptions::ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
     this->hkAlignSceneToNodeOptions::~hkAlignSceneToNodeOptions();
     if (uiFlags & 1)
@@ -80,7 +81,7 @@ hkAlignSceneToNodeOptions* hkAlignSceneToNodeOptions::FUN_00e4afa0(unsigned int 
     return this;
 }
 
-// Exe 0x00e4a5a0 FUN_00e4a5a0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e4a5a0 ComputeNodeWorldTransform: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -168,17 +169,17 @@ template <class T, int N> struct InplaceArrE4
 };
 struct NodeOpsE4
 {
-    int InvokeVirtualMethod_00e4a540(void* pSrc, InplaceArrE4<PoseE4*, 32>& arr) throw();
-    int ProcessEntries_00e4a5a0(void* volatile pSrc, Matrix4E4* pOut, int iIndex);
+    int CollectNodePath(void* pSrc, InplaceArrE4<PoseE4*, 32>& arr) throw();
+    int ComputeNodeWorldTransform(void* volatile pSrc, Matrix4E4* pOut, int iIndex);
 };
-// Initializes pOut, then passes one indexed matrix from each gathered pose to FUN_00de8e50; returns 1 when gathering returns nonzero.
+// Initializes pOut, then passes one indexed matrix from each gathered pose to MultiplyInPlace; returns 1 when gathering returns nonzero.
 // @fnv 0x00e4a5a0
-// src: GUESS 0x00e4a5a0 (confidence: low)
-int NodeOpsE4::ProcessEntries_00e4a5a0(void* volatile pSrc, Matrix4E4* pOut, int iIndex)
+// src: GUESS 0x00e4a5a0 (confidence: medium)
+int NodeOpsE4::ComputeNodeWorldTransform(void* volatile pSrc, Matrix4E4* pOut, int iIndex)
 {
     InplaceArrE4<PoseE4*, 32> arr;
     void* source = pSrc;
-    if (InvokeVirtualMethod_00e4a540(source, arr))
+    if (CollectNodePath(source, arr))
         return 1;
     pOut->setIdentity();
     for (int i = 0; i < arr.GetLogicalSize(); i++)

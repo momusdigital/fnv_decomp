@@ -8,7 +8,7 @@
 
 // src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct S_d2f5a0_Obj
+struct invalidateTim_Class
 {
     virtual void v0();
     virtual void v1();
@@ -21,19 +21,19 @@ struct S_d2f5a0_Obj
     virtual void v8();
     virtual void v9(int a);
 };
-struct S_d2f5a0_Entry
+struct hkpBvTreeAgent_Entry
 {
     int unk0;
     int unk4;
-    S_d2f5a0_Obj* m_obj;
+    invalidateTim_Class* m_obj;
 };
-typedef hkArrayBase<S_d2f5a0_Entry> S_d2f5a0_Array;
-struct S_d2f5a0
+typedef hkArrayBase<hkpBvTreeAgent_Entry> invalidateTim_Array;
+struct hkpBvTreeAgent_View
 {
     int unk0;
     int unk4;
     int unk8;
-    S_d2f5a0_Array m_aiIndexedValues;
+    invalidateTim_Array m_aiIndexedValues;
     void hkpBvTreeAgent_invalidateTim(int input);
 };
 struct TargetObject
@@ -78,7 +78,7 @@ struct Built
     int field00;
     short field04;
     int field08;
-    void __thiscall FUN_00d2f980(int);
+    void __thiscall S__Array_Class(int);
 };
 extern "C" Global* __cdecl hkMemoryRouter_getInstance();
 void __cdecl hkpBvTreeAgent_createShapeBvAgent(int bodyA, int bodyB, int input, int mgr);
@@ -159,30 +159,30 @@ class D2FA00ShapeAgent : public D2FA00Agent
     virtual ~D2FA00ShapeAgent();
 };
 D2FA00Agent* __cdecl hkpBvTreeAgent_createBvTreeShapeAgent(const void* bodyA, const void* bodyB, const void* input, void* mgr);
-extern char str_010ce9a4[];
-extern char str_010ce9ac[];
+extern char str_Agent[];
+extern char str_AgentPtrs[];
 extern "C" void* __cdecl hkStatisticsCollector_getAllocatedSize(void* p, int size);
-struct S_00d2f8f0_Elem
+struct hkpBvTreeAgent_Elem
 {
     int unk00;
     int unk04;
     int unk08;
 };
-struct S_00d2f8f0_Array
+struct calcContentStatistics_Array
 {
-    S_00d2f8f0_Elem* m_pEntries;
+    hkpBvTreeAgent_Elem* m_pEntries;
     int m_iArrayLength;
 
-    S_00d2f8f0_Elem* begin() const
+    hkpBvTreeAgent_Elem* begin() const
     {
         return m_pEntries;
     }
-    S_00d2f8f0_Elem* end() const
+    hkpBvTreeAgent_Elem* end() const
     {
         return m_pEntries + m_iArrayLength;
     }
 };
-struct S_00d2f8f0_ArgVtbl
+struct hkpBvTreeAgent_ArgVtbl
 {
     void* unk00;
     void* unk04;
@@ -191,23 +191,23 @@ struct S_00d2f8f0_ArgVtbl
     void* unk10;
     void(__thiscall* unk14)(void*, int, char*, void*, int, void*);
 };
-struct S_00d2f8f0_Arg
+struct hkpBvTreeAgent_Arg
 {
-    S_00d2f8f0_ArgVtbl* m_pVtbl;
+    hkpBvTreeAgent_ArgVtbl* m_pVtbl;
     int unk04;
     int unk08;
     int unk0c;
     char m_bFlag10;
 };
-struct S_00d2f8f0
+struct hkpBvTreeAgent
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00d2f8f0_Array m_aiIndexedValues;
+    calcContentStatistics_Array m_aiIndexedValues;
     int m_iFlags;
 
-    void WriteToStream(S_00d2f8f0_Arg* collector, int cls);
+    void WriteToStream(hkpBvTreeAgent_Arg* collector, int cls);
 };
 class ListenerD2F5
 {
@@ -300,7 +300,7 @@ struct SlotBox
 };
 
 // @fnv 0x00d2f690
-// src: XBOX_PDB 0x00d2f690
+// src: XBOX_RETAIL_PDB 0x00d2f690
 // pdb: hkpBvTreeAgent::calcAabbLinearCast | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, aabbOut
 // pdb locals: bTa
@@ -703,7 +703,7 @@ template <class T> __forceinline void SolFreeStack(T* p)
 extern void __cdecl hkArrayUtil__reserve(SolHeap&, void*, int, int);
 extern void __cdecl hkMemUtil_memMove(void*, const void*, int);
 extern void __cdecl hkSetOutOfMemoryState(int);
-extern char DAT_011b4284, DAT_01268ad4;
+extern char g_bSharedByteFlag, g_bBvTreeAgentOptionEnabled;
 struct SolSortState
 {
 };
@@ -1081,7 +1081,7 @@ template <class E> struct SolMerge
     }
 };
 // @fnv 0x00d2fac0
-// src: XBOX_PDB 0x00d2fac0
+// src: XBOX_RETAIL_PDB 0x00d2fac0
 // pdb: hkpBvTreeAgent::prepareCollisionPartners | hkpBvTreeAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, constraintOwner
 // pdb locals: aabb, hitList, bTa, helper, assertBuf, ostr
@@ -1097,7 +1097,7 @@ void SolUpdater::hkpBvTreeAgent_prepareCollisionPartners(const SolBody& bodyA, c
         }
         float extra = input.getTolerance() * 0.5;
         bodyA.getShape()->getAabb(transform, input.getTolerance() + extra, bounds);
-        if (DAT_011b4284)
+        if (g_bSharedByteFlag)
         {
             if (m_kBoundingBox.contains(bounds))
                 return;
@@ -1116,7 +1116,7 @@ void SolUpdater::hkpBvTreeAgent_prepareCollisionPartners(const SolBody& bodyA, c
     const SolContainer* container = shape->GetShapeContainer();
     SolChildState state(bodyB);
     state.container = container;
-    if (DAT_01268ad4)
+    if (g_bBvTreeAgentOptionEnabled)
         SolMerge<SolEntry>::fast(m_kEntries, keys, bodyA, bodyB, input, m_pContactManager, constraintOwner, state);
     else
     {

@@ -20,20 +20,20 @@ struct FileFormCollection;
 typedef char _sizecheck_TESTextureList[sizeof(FileEntryList) == 8 ? 1 : -1];
 #endif
 #line 19
-struct FUN_008c1be0_shell
+struct bhkTTNode_TESObjectREFR_GetFlags_Class
 {
     void bhkTTNode_TESObjectREFR_GetFlags(int param_1);
 };
 // src: XBOX_PDB 0x008c1be0
-void FUN_008c1be0_shell::bhkTTNode_TESObjectREFR_GetFlags(int param_1)
+void bhkTTNode_TESObjectREFR_GetFlags_Class::bhkTTNode_TESObjectREFR_GetFlags(int param_1)
 {}
-struct FUN_004898c0_shell
+struct BSArchive_GetFlag__Class
 {
     void BSArchive_GetFlag_(int param_1);
 };
-extern bool DAT_011acdf8;
+extern bool g_bUseArchives;
 bool ArchiveManager_ArchivesEnabled();
-struct FUN_00489860_shell
+struct BSHash_BSHash_0_Class
 {
     unsigned char b0;
     unsigned char b1;
@@ -75,23 +75,23 @@ struct G2
     void AddHead(LeveledObject*&);
 };
 void __cdecl _Deallocate(void*);
-struct FUN_004898a0_shell : public FUN_004898c0_shell
+struct HasEmbeddedFileNames_Class : public BSArchive_GetFlag__Class
 {
     int BSArchive_GetFlag_(int param_1);
     bool BSArchive_HasEmbeddedFileNames();
 };
-struct FUN_004f9ec0_shell
+struct BGSDebrisData
 {
     void CallInnerMethod();
     void* __thiscall DestroyIfFlagged(unsigned int flags);
 };
-void __cdecl FUN_00406d30(char* dst, int maxLen, const char* src);
+void __cdecl BSstrcpy(char* dst, int maxLen, const char* src);
 char* __cdecl strrchr_0040ab30(const char* s, int ch);
 class B479FB0Actor;
 class B479FB0Idle
 {
   public:
-    bool FUN_005ff430(B479FB0Actor* pkActor, int iArg, bool bFlag);
+    bool CheckConditions(B479FB0Actor* pkActor, int iArg, bool bFlag);
 };
 class B479FB0Actor
 {
@@ -112,9 +112,9 @@ class B479FB0IdleList
 
     bool BGSIdleCollection_HasIdleForActor(B479FB0Actor* apActor, int apTargetRef);
 };
-int __cdecl B489480Stricmp(const char* pcA, const char* pcB);
-struct FUN_004898a0_shell;
-struct FUN_00489860_shell;
+int __cdecl CompareComponentStricmp(const char* pcA, const char* pcB);
+struct HasEmbeddedFileNames_Class;
+struct BSHash_BSHash_0_Class;
 struct Elem
 {
     unsigned char b0;
@@ -130,9 +130,9 @@ struct Elem
     unsigned char c3;
     int i14;
 };
-struct FUN_00408d60_shell
+struct Bool_Class
 {
-    unsigned char* FUN_00408d60();
+    unsigned char* Bool_00408d60();
 };
 struct Cls
 {
@@ -140,11 +140,11 @@ struct Cls
     unsigned int* m_04;
     void LoadTextureArchiveEntries(Elem* arr, unsigned int count, TESForm* form, const char* model);
 };
-extern char DAT_011c5574;
-extern char DAT_011c555c;
-FUN_004898a0_shell* __cdecl GetFltValue(int);
+extern char bUseOptimizedTextureLoading;
+extern char bWarnOnMissingFileEntry;
+HasEmbeddedFileNames_Class* __cdecl GetFltValue(int);
 bool __cdecl ArchiveManager_ArchivesEnabled();
-unsigned int __cdecl FindFileEntryInArchives(int, FUN_00489860_shell*, FUN_00489860_shell*, int);
+unsigned int __cdecl FindFileEntryInArchives(int, BSHash_BSHash_0_Class*, BSHash_BSHash_0_Class*, int);
 void __cdecl Warning_005b5e40(const char* fmt, ...);
 
 class String;
@@ -196,7 +196,7 @@ void __cdecl Warning_005b5e40(const char*, ...);
 void __cdecl TESModel_LoadModelTextureChunk(TESModel*, TESFile*);
 
 // @fnv 0x004781e0
-// src: XBOX_PDB 0x004781e0
+// src: XBOX_RETAIL_PDB 0x004781e0
 // pdb: BGSDestructibleObjectForm::LoadChunk | BGSDestructibleObjectForm.obj | retail, string-set bridge, high
 // pdb params: apDestruct, apFile
 // pdb locals: chunk, pdata, saveData, pform, stageSaveData, ccurrentStage, pmessage, isize
@@ -206,7 +206,7 @@ void __cdecl BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* apDe
         return;
     int chunkID = apFile->GetChunkID();
     apDestruct->EnsureCurrentEntry();
-    DestructibleData* pkData = apDestruct->FUN_00726070();
+    DestructibleData* pkData = apDestruct->BSstrcat_00726070();
     switch (chunkID)
     {
     case 0x54534544: {

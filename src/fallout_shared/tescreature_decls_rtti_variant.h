@@ -39,7 +39,7 @@ class TESModelList
     virtual void vfn_00() = 0;
     unsigned char modelListLayout[0x10];
     TESModelList();
-    void FUN_00489a60();
+    void ConstructModelList();
     ~TESModelList();
 };
 
@@ -125,11 +125,11 @@ class TESForm
   public:
     void SetFormType(ENUM_FORM_ID);
 };
-extern TESDataHandlerTypes::TESFaction* DAT_011cb550;
+extern TESDataHandlerTypes::TESFaction* g_pDefaultCreatureFaction;
 class TESDataHandler
 {
   public:
-    bool FUN_004516b0();
+    bool GetSaveLoad_004516b0();
 };
 extern TESDataHandler* g_dataHandler;
 class TESAIForm

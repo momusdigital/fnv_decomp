@@ -75,8 +75,8 @@ public:
     bool CanTransition();
 
     PATH_HANDLER_RESULT CompleteNoPathUpdate(float fSeconds);
-    void FUN_009dfe40(void*, void*, void*, void*);
-    void* FUN_009dfe10(unsigned int flags);
+    void ActorPathHandler_Construct(void*, void*, void*, void*);
+    void* ScalarDeletingDestructor(unsigned int flags);
 
     Actor* pActor;
     ActorMover* pActorMover; // src: XBOX_RETAIL_PDB +0x8 (old: m_pActorMover)

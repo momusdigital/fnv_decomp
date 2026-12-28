@@ -15,7 +15,7 @@
 // Preserve the float-only compiler intrinsic type: VC9's byte-array views
 // of __m128 would add /GS instrumentation to the original SIMD stack locals.
 #define _INCLUDED_MM2
-// Exe 0x00d33f40 FUN_00d33f40: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d33f40 processCollision: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -44,7 +44,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 #include "../../../../../../../include/hkpConvexListShape.h"
 #include "../../../../../../../include/hkpGskfAgent.h"
 
-extern "C" void __cdecl hkpAgent1nSector_ProcessEntries_00da3510(void*, void*);
+extern "C" void __cdecl InvalidateAgentSeparationCaches(void*, void*);
 extern "C" void __cdecl hkpConvexListAgent_QueryClosestPointsAfterHullTest(int, int, int, int);
 extern "C"
 {
@@ -52,11 +52,11 @@ extern "C"
 }
 extern void* __cdecl CreateConvexListAgent();
 extern void* __cdecl InitSpawnedBuffer();
-extern void* __cdecl Runtime_UpdateState_00d34970();
-extern void* __cdecl hkpConvexListAgent_staticLinearCast_UpdateState_00d349b0();
+extern void* __cdecl GetClosestPointsFlipped();
+extern void* __cdecl LinearCastFlippedConvexList();
 extern void* __cdecl hkpConvexListAgent_createConvexConvexListAgent();
-extern void* __cdecl _FUN_00d33b90();
-extern void* __cdecl _FUN_00d339d0();
+extern void* __cdecl staticGetPenetrations();
+extern void* __cdecl QueryConvexListClosestPoints();
 extern void* __cdecl hkpConvexListAgent_staticLinearCast();
 extern void* __cdecl hkpConvexListAgent_createConvexListConvexListAgent();
 void __cdecl RegisterConvexListAgentCollisionFuncs(hkpConvexListAgent* self);
@@ -121,13 +121,13 @@ class hkCollectorD347 : public hkCollectorBaseD347
     int m_iFilter;
 };
 extern "C" void __cdecl hkpShapeCollectionAgent_staticGetPenetrations(void* a, void* b, void* c, hkCollectorBaseD347& collector);
-void __cdecl hkCollectorD347_ProcessState_00d34790(void* b, void* a, void* c, int filter);
-extern "C" void __cdecl hkpShapeCollectionAgent_staticLinearCast_UpdateState_00d34810();
+void __cdecl GetShapeCollectionPenetrationsFlipped(void* b, void* a, void* c, int filter);
+extern "C" void __cdecl LinearCastFlippedShapeCollection();
 // @fnv 0x00d36930
-// src: GUESS 0x00d36930 (confidence: low)
-extern "C" void __cdecl hkpConvexListAgent_ForwardCall_00d36930()
+// src: GUESS 0x00d36930 (confidence: medium)
+extern "C" void __cdecl ForwardToFlippedLinearCast()
 {
-    hkpShapeCollectionAgent_staticLinearCast_UpdateState_00d34810();
+    LinearCastFlippedShapeCollection();
 }
 struct hkMemberD337
 {
@@ -135,6 +135,7 @@ struct hkMemberD337
 };
 void __cdecl _hkAgent1nMachine_WarpTime(hkMemberD337* member, float a, float b, int c);
 // @fnv 0x00d33890
+// src: XBOX_RETAIL_PDB 0x00d33890
 // pdb: hkpConvexListAgent::cleanup | hkpConvexListAgent.obj | retail, upstream name already matches, high
 // pdb params: constraintOwner
 extern void __cdecl hkGskManifold_cleanup(void*, int, void*);
@@ -188,9 +189,9 @@ void ContactAgent::hkpConvexListAgent_cleanup(void* input)
     }
     Invalidate(1);
 }
-extern float DAT_01012054;
-extern char DAT_010cebf0[];
-struct __declspec(align(16)) S00d33940_Out
+extern float kFloat_m1_01012054;
+extern char hkpConvexListAgent_vtable[];
+struct __declspec(align(16)) hkpConvexListAgent_Out
 {
     float x;
     float y;
@@ -210,30 +211,30 @@ struct __declspec(align(16)) S00d33940_Out
     float w3;
     void hkTransform_setMulInverseMul(int a, int b);
 };
-struct S00d33940_Sub
+struct hkpGskCache_Sub
 {
-    void hkpGskCache_init(int shapeA, int shapeB, S00d33940_Out* aTb);
+    void hkpGskCache_init(int shapeA, int shapeB, hkpConvexListAgent_Out* aTb);
 };
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern DWORD DAT_0126835c;
-extern char DAT_010cebd0;
+extern DWORD g_pMonitorStream_0126835c;
+extern char hkpFlagCdBodyPairCollector_vtable;
 struct HitCollector
 {
     void* m_vtbl;
     bool m_bHit;
 };
 void __cdecl TestGsk(void* a, void* b, void* c, HitCollector* col);
-void __cdecl hkCollectorD347_ProcessState_00d34790(void* a, void* b, void* c, void* d);
+void __cdecl GetShapeCollectionPenetrationsFlipped(void* a, void* b, void* c, void* d);
 // @fnv 0x00d33b90
-// src: HAVOK_LIB 0x00d33b90
+// src: XBOX_RETAIL_PDB 0x00d33b90
 // pdb: hkpConvexListAgent::staticGetPenetrations | hkpConvexListAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: checker
 extern "C" void __cdecl hkpConvexListAgent_staticGetPenetrations(void* bodyA, void* bodyB, void* input, void* collector)
 {
     volatile DWORD tick;
-    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)pBuf->m_end.m_storage;
@@ -246,12 +247,12 @@ extern "C" void __cdecl hkpConvexListAgent_staticGetPenetrations(void* bodyA, vo
     }
 
     HitCollector col;
-    col.m_vtbl = &DAT_010cebd0;
+    col.m_vtbl = &hkpFlagCdBodyPairCollector_vtable;
     col.m_bHit = false;
     TestGsk(bodyA, bodyB, input, &col);
     if (col.m_bHit)
     {
-        pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
         {
             hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)pBuf->m_end.m_storage;
@@ -261,10 +262,10 @@ extern "C" void __cdecl hkpConvexListAgent_staticGetPenetrations(void* bodyA, vo
             pRec->m_time0 = tick;
             pBuf->m_end.m_storage = reinterpret_cast<char*>((hkMonitorStream::TimerCommand*)((char*)pRec + 0xc));
         }
-        hkCollectorD347_ProcessState_00d34790(bodyA, bodyB, input, collector);
+        GetShapeCollectionPenetrationsFlipped(bodyA, bodyB, input, collector);
     }
 
-    pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->m_end.m_storage < pBuf->m_capacityMinus16.m_storage)
     {
         hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)pBuf->m_end.m_storage;
@@ -277,14 +278,14 @@ extern "C" void __cdecl hkpConvexListAgent_staticGetPenetrations(void* bodyA, vo
 }
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
-extern unsigned long DAT_0126835c;
-extern const char str_010cec28[];
-extern const char str_01076f38[];
-extern int DAT_010c476c;
-extern float DAT_0104da48;
+extern unsigned long g_pMonitorStream_0126835c;
+extern const char str_Stchildren[];
+extern const char str_Lt_01076f38[];
+extern int hkpClosestCdPointCollector_vtable;
+extern float g_D2E9B0MaxDistance_0104da48;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" int __cdecl TestGsk(const void* a, const void* b, const void* c, void* d);
-extern "C" void __cdecl FUN_00dac450(const void* a, const void* b, const void* c, void* d);
+extern "C" void __cdecl staticGetClosestPoints(const void* a, const void* b, const void* c, void* d);
 extern "C" void __cdecl QueryClosestPoints(const void* a, const void* b, const void* c, void* d);
 struct ContactPointPair
 {
@@ -300,7 +301,7 @@ struct ContactPointPair
 extern "C" void __cdecl hkpConvexListAgent_QueryClosestPointsAfterHullTest(int a1, int a2, int a3, int a4)
 {
     {
-        hkMonitorStream* pForm = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        hkMonitorStream* pForm = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         char* p = pForm->m_end.m_storage;
         if (p < pForm->m_capacityMinus16.m_storage)
         {
@@ -317,7 +318,7 @@ extern "C" void __cdecl hkpConvexListAgent_QueryClosestPointsAfterHullTest(int a
     TestGsk((const void*)a1, (const void*)a2, (const void*)a3, &flagCollector);
     if (flagCollector.DidHit())
     {
-        hkMonitorStream* pForm = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        hkMonitorStream* pForm = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         char* p = pForm->m_end.m_storage;
         if (p < pForm->m_capacityMinus16.m_storage)
         {
@@ -334,7 +335,7 @@ extern "C" void __cdecl hkpConvexListAgent_QueryClosestPointsAfterHullTest(int a
     else
     {
         hkpClosestCdPointCollector x;
-        FUN_00dac450((const void*)a1, (const void*)a2, (const void*)a3, &x);
+        staticGetClosestPoints((const void*)a1, (const void*)a2, (const void*)a3, &x);
         if (!x.DidHit())
         {
             goto timer_end;
@@ -349,11 +350,11 @@ extern "C" void __cdecl hkpConvexListAgent_QueryClosestPointsAfterHullTest(int a
             ((hkpCdPointCollector*)a4)->AddCdPoint(point);
             goto timer_end;
         }
-        hkMonitorStream* pForm = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        hkMonitorStream* pForm = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         char* p = pForm->m_end.m_storage;
         if (p < pForm->m_capacityMinus16.m_storage)
         {
-            *(const char**)p = str_010cec28;
+            *(const char**)p = str_Stchildren;
             _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             *(unsigned int*)(p + 4) = t;
@@ -363,11 +364,11 @@ extern "C" void __cdecl hkpConvexListAgent_QueryClosestPointsAfterHullTest(int a
     }
 
 timer_end: {
-    hkMonitorStream* pForm = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* pForm = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* p = pForm->m_end.m_storage;
     if (p < pForm->m_capacityMinus16.m_storage)
     {
-        *(const char**)p = str_01076f38;
+        *(const char**)p = str_Lt_01076f38;
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(p + 4) = t;
@@ -409,8 +410,8 @@ static __forceinline float ParseFloatValue(LocalM128 v)
     return f;
 }
 
-extern void* DAT_010ceb44;
-extern const char str_010ceb84[], str_010ceb7c[], str_010ceb70[], str_010ceca0[], str_01076f38[];
+extern void* hkpMapPointsToSubShapeContactMgr_vtable;
+extern const char str_LtCvxLst[], str_StTim[], str_StStream[], str_StGsk[], str_Lt_01076f38[];
 
 struct L16
 {
@@ -442,7 +443,7 @@ struct Workspace
 {
     L4096 contacts;
     L128 state;
-    void __thiscall FUN_00d33670(Arg4&);
+    void __thiscall hkpProcessCollisionOutputBackup(Arg4&);
     void __thiscall hkpProcessCollisionOutputBackup_rollbackOutput(const Shape&, const Shape&, Arg4&, void*);
 };
 
@@ -597,13 +598,13 @@ struct Big
     Vec4 vec;
 };
 
-void FUN_00d33670(void* a);
+void hkpProcessCollisionOutputBackup(void* a);
 void hkpProcessCollisionOutputBackup_rollbackOutput(void* a, void* b, void* c, void* d);
 void* hkTransform_setMulInverseMul(void* a, void* b);
 int hkpGsk_getClosestPoint(SStruct* input, void* gskCache, void* separatingNormalOut, void* pointOnBOut);
 void hkpConvexListAgent_switchToGskMode(void* a);
 void hkpConvexListAgent_switchToStreamMode(void* a);
-void FUN_00d42020(void* a, void* b, void* c, void* d);
+void processCollision(void* a, void* b, void* c, void* d);
 struct AddressValue
 {
     void* value;
@@ -671,7 +672,7 @@ struct Agent
     short m_86;
     void __thiscall hkpConvexListAgent_switchToGskMode(void*);
     void __thiscall hkpConvexListAgent_switchToStreamMode(void*);
-    void __thiscall FUN_00d42020(const Shape&, const Shape&, const Arg3&, Arg4&);
+    void __thiscall processCollision(const Shape&, const Shape&, const Arg3&, Arg4&);
     __forceinline void processCached(const Shape&, const Shape&, const Arg3&, Arg4&, const Vec4&, Workspace&, StackObj&,
                                      ScalarScratch&, bool&);
     void streamCollision(const Shape&, const Shape&, const Arg3&, Arg4&, const Vec4&, ShapeHead*);
@@ -773,12 +774,12 @@ __forceinline void Agent::processCached(const Shape& a, const Shape& b, const Ar
     }
     {
         hkMonitorStream* pBuf;
-        pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+        pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         scratch.first.monitor = pBuf;
         hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)pBuf->m_end.m_storage;
         if (pRec < (hkMonitorStream::TimerCommand*)pBuf->m_capacityMinus16.m_storage)
         {
-            pRec->m_commandAndMonitor = str_010ceca0;
+            pRec->m_commandAndMonitor = str_StGsk;
             _ReadWriteBarrier();
             scratch.a.stamp = (unsigned int)__rdtsc();
             pRec->m_time0 = scratch.a.stamp;
@@ -786,11 +787,11 @@ __forceinline void Agent::processCached(const Shape& a, const Shape& b, const Ar
         }
         so.kind = 2;
         so.m_06s = 1;
-        so.vptr = &DAT_010ceb44;
+        so.vptr = &hkpMapPointsToSubShapeContactMgr_vtable;
         so.flag = 0;
         so.saved = m_08;
         m_08 = &so;
-        FUN_00d42020(a, b, c, d);
+        processCollision(a, b, c, d);
         m_08 = so.saved;
         if (so.flag == 0)
         {
@@ -828,7 +829,7 @@ __forceinline void Agent::processCached(const Shape& a, const Shape& b, const Ar
     }
 }
 // @fnv 0x00d33f40
-// src: HAVOK_SRC 0x00d33f40
+// src: XBOX_RETAIL_PDB 0x00d33f40
 // pdb: hkpConvexListAgent::processCollision | hkpConvexListAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, output
 // pdb locals: outputBackup, cls, timInfo, assertBuf, ostr, mappingMgr, in3, gskInput, aTb, pointOnB
@@ -847,11 +848,11 @@ void __thiscall Agent::hkpConvexListAgent_processCollision(const Shape& bodyA, c
 
     {
         hkMonitorStream* pBuf;
-        hkMonitorStream::TimerBeginListCommand* pRec = (hkMonitorStream::TimerBeginListCommand*)(pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c))->m_end.m_storage;
+        hkMonitorStream::TimerBeginListCommand* pRec = (hkMonitorStream::TimerBeginListCommand*)(pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c))->m_end.m_storage;
         if (pRec < (hkMonitorStream::TimerBeginListCommand*)pBuf->m_capacityMinus16.m_storage)
         {
-            pRec->m_commandAndMonitor = str_010ceb84;
-            pRec->m_nameOfFirstSplit = str_010ceb7c;
+            pRec->m_commandAndMonitor = str_LtCvxLst;
+            pRec->m_nameOfFirstSplit = str_StTim;
             _ReadWriteBarrier();
             scratch.a.stamp = (unsigned int)__rdtsc();
             pRec->m_time0 = scratch.a.stamp;
@@ -861,17 +862,17 @@ void __thiscall Agent::hkpConvexListAgent_processCollision(const Shape& bodyA, c
     scratch.last.shape = bodyB.m_00;
     scratch.first.dt = input.m_58;
     calculateMotion(*bodyA.m_08, *bodyB.m_08, scratch, vec);
-    ws.FUN_00d33670(output);
+    ws.hkpProcessCollisionOutputBackup(output);
     if (m_84 != 0)
         goto project;
 stream: {
     hkMonitorStream* pBuf;
-    pBuf = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    pBuf = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     scratch.first.monitor = pBuf;
     hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)pBuf->m_end.m_storage;
     if (pRec < (hkMonitorStream::TimerCommand*)pBuf->m_capacityMinus16.m_storage)
     {
-        pRec->m_commandAndMonitor = str_010ceb70;
+        pRec->m_commandAndMonitor = str_StStream;
         _ReadWriteBarrier();
         scratch.b.stamp = (unsigned int)__rdtsc();
         pRec->m_time0 = scratch.b.stamp;
@@ -926,11 +927,11 @@ tail:
     m_85 = 1;
     {
         hkMonitorStream* pBuf;
-        unsigned long index = DAT_0126835c;
+        unsigned long index = g_pMonitorStream_0126835c;
         hkMonitorStream::TimerCommand* pRec = (hkMonitorStream::TimerCommand*)(pBuf = (hkMonitorStream*)profileBuffer(ProfileIndex(index)))->m_end.m_storage;
         if (pRec < (hkMonitorStream::TimerCommand*)pBuf->m_capacityMinus16.m_storage)
         {
-            pRec->m_commandAndMonitor = str_01076f38;
+            pRec->m_commandAndMonitor = str_Lt_01076f38;
             _ReadWriteBarrier();
             scratch.last.stamp = (unsigned int)__rdtsc();
             pRec->m_time0 = scratch.last.stamp;

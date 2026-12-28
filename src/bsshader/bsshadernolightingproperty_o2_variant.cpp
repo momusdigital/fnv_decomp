@@ -5,27 +5,27 @@
 // src/bsshader/bsshadernolightingproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/bsshadernolightingproperty.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00b6fa40_Link
+struct BSShaderNoLightingProperty_Link
 {
     int unk00, unk04, unk08, unk0c;
     int unk10;
 };
-struct S_00b6fa40_Prop
+struct BSShaderNoLightingProperty_Prop
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
     int unk1c;
     unsigned int unk20;
     int unk24, unk28, unk2c, unk30, unk34;
     int unk38;
-    S_00b6fa40_Link* unk3c;
+    BSShaderNoLightingProperty_Link* unk3c;
     void CopySourceValues(const float* f);
 };
-struct S_00b6fa40_Obj
+struct NiAVObject
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual S_00b6fa40_Obj* v3();
+    virtual NiAVObject* v3();
     virtual void v4();
     virtual void v5();
     virtual void v6();
@@ -69,13 +69,13 @@ struct S_00b6fa40_Obj
     int unk94;
     int unk98;
     int unk9c;
-    S_00b6fa40_Obj** unka0;
+    NiAVObject** unka0;
     short unka4;
     unsigned short unka6;
-    S_00b6fa40_Prop* FUN_00a59d30(int mode);
+    BSShaderNoLightingProperty_Prop* NiAVObject_GetProperty(int mode);
 };
 
-static inline int IsLighting(S_00b6fa40_Prop* p)
+static inline int IsLighting(BSShaderNoLightingProperty_Prop* p)
 {
     if (!p)
         return 0;
@@ -83,17 +83,17 @@ static inline int IsLighting(S_00b6fa40_Prop* p)
 }
 
 // @fnv 0x00b6fa40
-// src: XBOX_PDB 0x00b6fa40
+// src: XBOX_RETAIL_PDB 0x00b6fa40
 // pdb: BSShaderNoLightingProperty::SetFalloffRecurse | BSShaderNoLightingProperty.obj | retail, upstream name already matches, high
 // pdb params: apObject, aFalloffData
 // pdb locals: pgeometry, pproperty, pnlprop, pnode, ucount, uindex, pchild
-void __cdecl BSShaderNoLightingProperty_SetFalloffRecurse(S_00b6fa40_Obj* apObject, const float* aFalloffData)
+void __cdecl BSShaderNoLightingProperty_SetFalloffRecurse(NiAVObject* apObject, const float* aFalloffData)
 {
     if (!apObject)
         return;
     if (apObject->v7())
     {
-        S_00b6fa40_Prop* p = apObject->FUN_00a59d30(3);
+        BSShaderNoLightingProperty_Prop* p = apObject->NiAVObject_GetProperty(3);
         if (!IsLighting(p))
             return;
         if (*aFalloffData != -1.0f)
@@ -119,13 +119,13 @@ void __cdecl BSShaderNoLightingProperty_SetFalloffRecurse(S_00b6fa40_Obj* apObje
         }
         return;
     }
-    S_00b6fa40_Obj* n = apObject->v3();
+    NiAVObject* n = apObject->v3();
     if (n)
     {
         unsigned int count = n->unka6;
         for (unsigned int i = 0; i < count; i++)
         {
-            S_00b6fa40_Obj* c = n->unka0[i];
+            NiAVObject* c = n->unka0[i];
             if (c)
             {
                 BSShaderNoLightingProperty_SetFalloffRecurse(c, aFalloffData);

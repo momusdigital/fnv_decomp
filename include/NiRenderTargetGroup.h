@@ -16,7 +16,7 @@ class NiRenderTargetGroup : public NiObject
     NiRenderTargetGroup();
     virtual ~NiRenderTargetGroup();
     NiRenderTargetGroup& operator=(const NiRenderTargetGroup&);
-    void* __thiscall FUN_00ee87e0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 
     virtual unsigned int Unk_23(unsigned int);
     virtual void* vf36(unsigned int);
@@ -27,12 +27,12 @@ class NiRenderTargetGroup : public NiObject
     virtual void vf41();
     virtual void vf42(void* a, int b);
     virtual bool __thiscall SetDepthStencilBuffer(NiDepthStencilBuffer* pkDepthBuffer);
-    virtual NiMemObject* __thiscall GetBuffer_00ee84f0(unsigned int uiIndex) const;
+    virtual NiMemObject* __thiscall GetBufferAt(unsigned int uiIndex) const;
     virtual void vf45();
     virtual void vf46();
     virtual void __thiscall SetResolveDepthBufferMode(bool abResolve);
     virtual void vf48();
-    virtual void SetRendererData_00ee8460(RendererData* pkRendererData);
+    virtual void ReplaceRendererData(RendererData* pkRendererData);
     virtual void* GetBufferRendererData(unsigned int uiIndex) const;
     virtual void vf51();
 

@@ -93,13 +93,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool Equal_00439090(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 ProjectileLaunched_00439e90(const LocalVec3& other);
+    LocalVec3 ProjectileLaunched_00439e90(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -107,35 +107,35 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
-    float FUN_00457910();
-    float FUN_00457990();
-    float FUN_00457990() const;
+    void UpdateObjectLighting_Class(float x, int y, int z);
+    void UpdateObjectLighting_Class(float x, unsigned int y, unsigned int z);
+    float NiPoint3_UnitizeGetLength();
+    float Length_00457990();
+    float Length_00457990() const;
     void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    float BSMultiBound_QShape();
+    float BSMultiBound_QShape() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 Divide_0053d280_2(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
-    void ComputeValue_0063c8a0(const LocalVec3* other);
-    void ComputeValue_0063c8a0(void* other);
-    void FUN_006815c0();
+    void AddTo_0063c8a0(const LocalVec3* other);
+    void AddTo_0063c8a0(void* other);
+    void GetItem_Class_006815c0();
     float CVec3_Distance(LocalVec3* cVec);
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
-    float FUN_00b2a180(void* other);
+    void CVec3_Normalize();
+    LocalVec3 Compute(void* other);
+    LocalVec3 Compute(const LocalVec3& other) const;
+    float DotProduct_Class(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void DestroyMonitorStreamStringMap();
+    void ConstructEmptyArray_Class();
 };
 
-extern double FUN_00ec6054(double);
+extern double SquareRoot(double);
 
 __forceinline float& LocalVec3::operator[](int index)
 {
@@ -148,16 +148,16 @@ __forceinline LocalVec3::LocalVec3()
 __forceinline LocalVec3::LocalVec3(float a, float b, float c) : x(a), y(b), z(c)
 {}
 // src: COMMUNITY 0x00b12790
-inline void LocalVec3::Normalize_00b12790()
+inline void LocalVec3::CVec3_Normalize()
 {
     float lengthSquared = x * x + y * y + z * z;
-    float length = (float)FUN_00ec6054(lengthSquared);
+    float length = (float)SquareRoot(lengthSquared);
     float reciprocal = 1.0f / length;
     x *= reciprocal;
     y *= reciprocal;
     z *= reciprocal;
 }
-inline float LocalVec3::FUN_00b2a180(void* ptr)
+inline float LocalVec3::DotProduct_Class(void* ptr)
 {
     const LocalVec3& rhs = *(const LocalVec3*)ptr;
     float value = x * rhs.x + y * rhs.y + z * rhs.z;
@@ -230,21 +230,21 @@ struct Record;
 struct Iterator
 {
     int unk00, unk04;
-    void FUN_00b42980(int, Record*);
+    void ConstructCheckedIterator_Class(int, Record*);
     __forceinline Iterator(int value, Record* owner)
     {
-        FUN_00b42980(value, owner);
+        ConstructCheckedIterator_Class(value, owner);
     }
-    bool EvaluateValue_00b2ac30(Iterator*);
-    GameContext*& EvaluateValue_00b2ab50();
-    void ProcessAndReturnValue_00b2abc0();
+    bool AreIteratorsEqual(Iterator*);
+    GameContext*& DereferenceCheckedIterator();
+    void IncrementLeafIterator();
     __forceinline bool operator!=(Iterator const& rhs)
     {
-        return !EvaluateValue_00b2ac30((Iterator*)&rhs);
+        return !AreIteratorsEqual((Iterator*)&rhs);
     }
     __forceinline GameContext*& operator->()
     {
-        return EvaluateValue_00b2ab50();
+        return DereferenceCheckedIterator();
     }
 };
 struct Record
@@ -277,11 +277,11 @@ struct DeviceData
     float transformMode;
     float constant, linear, quadratic;
 };
-extern DeviceData DAT_011ad168[8];
-extern unsigned char DAT_011f8d50[8];
-extern float DAT_01012054;
-extern double DAT_01012060;
-extern double DAT_01012070;
+extern DeviceData g_akLeafStaticLightTable[8];
+extern unsigned char g_abLeafStaticLightEnabled[8];
+extern float kFloat_m1_01012054;
+extern double _gModifierZero_01012060;
+extern double g_maxLen_01012070;
 __forceinline void BlendWeight(float& weight, float blend)
 {
     weight = weight * (1.0 - blend) + blend;
@@ -306,7 +306,7 @@ struct Scene
     void CLightingEngine_ComputeLeafStaticLighting(int cTreeCenter, Record* pLeafLods, int nNumLeafLods);
 };
 // @fnv 0x00b2a210
-// src: COMMUNITY 0x00b2a210
+// src: XBOX_RETAIL_PDB 0x00b2a210
 // pdb: CLightingEngine::ComputeLeafStaticLighting | LightingEngine.obj | retail, upstream name already matches, high
 // pdb params: cTreeCenter, pLeafLods, nNumLeafLods
 // pdb locals: nLod, i, cVertex, fMaxDotProduct, cDiffuseColor, cDominantLight, cNormal, cColor, nLight, cLightPos, fDotProduct, cLightVector, cDiffuse, cEmissive, fAttenuation, cAmbient, fDenominator, fDistance
@@ -317,24 +317,24 @@ void Scene::CLightingEngine_ComputeLeafStaticLighting(int cTreeCenter, Record* p
         for (int i = 0; i < nNumLeafLods; ++i)
         {
             Iterator it = pLeafLods[i].begin();
-            for (; it != pLeafLods[i].end(); it.ProcessAndReturnValue_00b2abc0())
+            for (; it != pLeafLods[i].end(); it.IncrementLeafIterator())
             {
                 void* location = &it->location;
                 void* rotationW = &it->rotation;
                 Color origin20;
                 it->CBillboardLeaf_GetColor(&origin20.r);
                 LocalVec3 best;
-                float maximumW2 = DAT_01012054;
+                float maximumW2 = kFloat_m1_01012054;
                 LocalVec3 result5;
                 for (int j = 0; j < 8; ++j)
                 {
-                    if (DAT_011f8d50[j])
+                    if (g_abLeafStaticLightEnabled[j])
                     {
-                        LocalVec3 dir(DAT_011ad168[j].position.x, DAT_011ad168[j].position.y, DAT_011ad168[j].position.z);
+                        LocalVec3 dir(g_akLeafStaticLightTable[j].position.x, g_akLeafStaticLightTable[j].position.y, g_akLeafStaticLightTable[j].position.z);
                         LocalVec3 normal_29 =
-                            DAT_011ad168[j].transformMode == DAT_01012060 ? dir : dir.Diff_00b13040(rotationW);
-                        normal_29.Normalize_00b12790();
-                        float weight = normal_29.FUN_00b2a180(location);
+                            g_akLeafStaticLightTable[j].transformMode == _gModifierZero_01012060 ? dir : dir.Compute(rotationW);
+                        normal_29.CVec3_Normalize();
+                        float weight = normal_29.DotProduct_Class(location);
                         if (weight >= maximumW2)
                         {
                             maximumW2 = weight;
@@ -342,36 +342,36 @@ void Scene::CLightingEngine_ComputeLeafStaticLighting(int cTreeCenter, Record* p
                             best.yb = dir.yb;
                             best.zb = dir.zb;
                         }
-                        if (weight < DAT_01012060)
+                        if (weight < _gModifierZero_01012060)
                             weight = 0.0f;
                         BlendWeight(weight, blend70);
                         if ((flags74 & 1) != 0)
                         {
                             LocalVec3 pos29(position60.x, position60.y, position60.z);
-                            LocalVec3 combined5(DAT_011ad168[j].mix.x * colors48.x, DAT_011ad168[j].mix.y * colors48.y,
-                                           DAT_011ad168[j].mix.z * colors48.z);
+                            LocalVec3 combined5(g_akLeafStaticLightTable[j].mix.x * colors48.x, g_akLeafStaticLightTable[j].mix.y * colors48.y,
+                                           g_akLeafStaticLightTable[j].mix.z * colors48.z);
                             float falloff = 1.0f;
-                            if (DAT_011ad168[j].transformMode != DAT_01012060)
+                            if (g_akLeafStaticLightTable[j].transformMode != _gModifierZero_01012060)
                             {
                                 float dist8 = ((LocalVec3*)rotationW)->CVec3_Distance(&dir);
-                                float polynomial = DAT_011ad168[j].constant + DAT_011ad168[j].linear * dist8 +
-                                                   DAT_011ad168[j].quadratic * dist8 * dist8;
-                                if (polynomial != DAT_01012060)
+                                float polynomial = g_akLeafStaticLightTable[j].constant + g_akLeafStaticLightTable[j].linear * dist8 +
+                                                   g_akLeafStaticLightTable[j].quadratic * dist8 * dist8;
+                                if (polynomial != _gModifierZero_01012060)
                                     falloff = 1.0f / polynomial;
                             }
-                            LocalVec3 attenuation((weight * DAT_011ad168[j].scale.x) * origin20[0],
-                                             (weight * DAT_011ad168[j].scale.y) * origin20[1],
-                                             (weight * DAT_011ad168[j].scale.z) * origin20[2]);
+                            LocalVec3 attenuation((weight * g_akLeafStaticLightTable[j].scale.x) * origin20[0],
+                                             (weight * g_akLeafStaticLightTable[j].scale.y) * origin20[1],
+                                             (weight * g_akLeafStaticLightTable[j].scale.z) * origin20[2]);
                             result5.AddComponents(
                                 &pos29.AddVector(combined5.AddVector(attenuation).ScaleSwizzled(falloff)));
                         }
                     }
                 }
-                result5[0]<DAT_01012060 ? result5[0] = 0.0 : result5[0]> DAT_01012070 ? result5[0] = 1.0
+                result5[0]<_gModifierZero_01012060 ? result5[0] = 0.0 : result5[0]> g_maxLen_01012070 ? result5[0] = 1.0
                                                                                       : result5[0] = result5[0];
-                result5[1]<DAT_01012060 ? result5[1] = 0.0 : result5[1]> DAT_01012070 ? result5[1] = 1.0
+                result5[1]<_gModifierZero_01012060 ? result5[1] = 0.0 : result5[1]> g_maxLen_01012070 ? result5[1] = 1.0
                                                                                       : result5[1] = result5[1];
-                result5[2]<DAT_01012060 ? result5[2] = 0.0 : result5[2]> DAT_01012070 ? result5[2] = 1.0
+                result5[2]<_gModifierZero_01012060 ? result5[2] = 0.0 : result5[2]> g_maxLen_01012070 ? result5[2] = 1.0
                                                                                       : result5[2] = result5[2];
                 if ((flags74 & 1) != 0)
                 {
@@ -386,30 +386,30 @@ void Scene::CLightingEngine_ComputeLeafStaticLighting(int cTreeCenter, Record* p
     }
 }
 
-struct FUN_0044a4c0
+struct CIdvFilename
 {
     int iAl;
     char acBuf[16];
     int iSize;
     int iRes;
-    FUN_0044a4c0(const char* s);
-    FUN_0044a4c0(const FUN_0044a4c0& r);
-    ~FUN_0044a4c0()
+    CIdvFilename(const char* s);
+    CIdvFilename(const CIdvFilename& r);
+    ~CIdvFilename()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
-    void fopen_0044a730(bool b, unsigned n);
+    void _Tidy_0044a730(bool b, unsigned n);
 };
-struct FUN_00b096a0
+struct ConstructRuntimeError_Class
 {
     int aiBase[9];
-    FUN_00b096a0(const FUN_0044a4c0& s);
-    virtual ~FUN_00b096a0();
+    ConstructRuntimeError_Class(const CIdvFilename& s);
+    virtual ~ConstructRuntimeError_Class();
 };
-struct FUN_00b09480 : FUN_00b096a0
+struct IdvFileError_View : ConstructRuntimeError_Class
 {
-    FUN_00b09480(const FUN_0044a4c0& msg, bool bErrno);
-    virtual ~FUN_00b09480();
+    IdvFileError_View(const CIdvFilename& msg, bool bErrno);
+    virtual ~IdvFileError_View();
 };
 struct ByteVec
 {
@@ -444,7 +444,7 @@ struct LightQ
     void CLightingEngine_Parse(Parser* cFile);
 };
 // @fnv 0x00b2a940
-// src: COMMUNITY 0x00b2a940
+// src: XBOX_RETAIL_PDB 0x00b2a940
 // pdb: CLightingEngine::Parse | LightingEngine.obj | retail, string-set bridge, high
 // pdb params: cFile
 // pdb locals: nToken, i
@@ -484,7 +484,7 @@ void LightQ::CLightingEngine_Parse(Parser* cFile)
                 afC[k] = cFile->CTreeFileAccess_ParseFloat();
             break;
         default:
-            throw FUN_00b09480("malformed lighting information", false);
+            throw IdvFileError_View("malformed lighting information", false);
         }
         iToken = cFile->GetNextElement();
     } while (iToken != 0x1f41);

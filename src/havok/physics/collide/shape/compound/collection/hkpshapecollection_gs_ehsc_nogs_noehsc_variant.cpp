@@ -17,7 +17,7 @@ class hkpShapeCollection_L
     virtual ~hkpShapeCollection_L();
     virtual int hkpShapeCollection_getContainer();
 };
-extern char const* const DAT_01268910;
+extern char const* const hkpShapeClass;
 void __cdecl hkReferencedObject_calcContentStatistics(char const* const* collector, char const* const* cls);
 void __cdecl hkpShapeCollection_calcContentStatistics(char const* const* first, char const* const* ignored);
 void __stdcall nullsub_53(int, int);
@@ -36,8 +36,8 @@ struct MemorySystem
     unsigned int field0c;
     Allocator* allocator;
 };
-extern char DAT_010c6fb0;
-extern char DAT_0102e388;
+extern char hkpShapeContainerD5E0_vtable;
+extern char hkBaseObject_vtable;
 struct Holder
 {
     void* vtable;
@@ -52,7 +52,7 @@ struct Holder
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern "C" unsigned long DAT_0126835c;
+extern "C" unsigned long g_pMonitorStream_0126835c;
 struct hkBoolRet
 {
     char m_cBooleanValue;
@@ -87,11 +87,11 @@ struct ShapeRayCastOutput
     hkpShapeKey m_uiShapeKeys[8];
     int m_uiShapeKeyIndex;
 };
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern float DAT_0104e148;
-extern const char str_010ce228[];
-extern const char str_010c41f8[];
+extern float emptyMaximum_0104e148;
+extern const char str_TthkpShapeCollection[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
 class ShapeIterator
 {
   public:
@@ -114,20 +114,21 @@ class hkShape_StandIn : public hkpShape
 // bases declare; the second base's vtable gets a thunk that moves `this` back by sizeof(PrimaryBase) = 0x10.
 struct PrimaryBase
 {
-    virtual void FUN_00cf57d0();
+    virtual void hkpShapeContainer_ScalarDeletingDestructor();
     int unk04;
     int unk08;
     int unk0C;
 };
 struct SecondaryBase
 {
-    virtual void FUN_00cf57d0();
+    virtual void hkpShapeContainer_ScalarDeletingDestructor();
 };
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00cf57d0
-    virtual void FUN_00cf57d0();
+// src: EXE 0x00cf57d0
+    virtual void hkpShapeContainer_ScalarDeletingDestructor();
 };
 Derived::Derived()
 {}
@@ -137,25 +138,25 @@ struct Aabb
 {
     __m128 minimum, maximum;
 };
-extern char DAT_010ce208;
-extern char DAT_010c41f8;
+extern char str_TthkpShapeCollectionGetAabb;
+extern char g_CFFCF0TimerEnd_010c41f8;
 class CollectionAabb : public hkpShapeCollection
 {
   public:
     void hkpShapeCollection_getAabb(const hkTransform& localToWorld, float tolerance, Aabb& out) const;
 };
 // @fnv 0x00d215d0
-// src: EXE 0x00d215d0
+// src: XBOX_RETAIL_PDB 0x00d215d0
 // pdb: hkpShapeCollection::getAabbImpl | hkpShapeCollection.obj | retail, string-set bridge, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: aabb, shapeBuffer
 void CollectionAabb::hkpShapeCollection_getAabb(const hkTransform& localToWorld, float tolerance, Aabb& out) const
 {
-    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     char* event = stream->m_end.m_storage;
     if (event < stream->m_capacityMinus16.m_storage)
     {
-        *(const char**)event = &DAT_010ce208;
+        *(const char**)event = &str_TthkpShapeCollectionGetAabb;
         _ReadWriteBarrier();
         volatile unsigned int stamp = (unsigned int)__rdtsc();
         *(unsigned int*)(event + 4) = stamp;
@@ -174,11 +175,11 @@ void CollectionAabb::hkpShapeCollection_getAabb(const hkTransform& localToWorld,
         out.maximum = _mm_max_ps(out.maximum, child.maximum);
         key = GetNextShapeKey(key);
     }
-    stream = (hkMonitorStream*)TlsGetValue(DAT_0126835c);
+    stream = (hkMonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     event = stream->m_end.m_storage;
     if (event < stream->m_capacityMinus16.m_storage)
     {
-        *(const char**)event = &DAT_010c41f8;
+        *(const char**)event = &g_CFFCF0TimerEnd_010c41f8;
         _ReadWriteBarrier();
         volatile unsigned int stamp = (unsigned int)__rdtsc();
         *(unsigned int*)(event + 4) = stamp;

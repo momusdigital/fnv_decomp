@@ -133,10 +133,10 @@ struct ArchiveManager
 void BGSTextureSet_ClearNullTextureSet();
 BGSTextureSet* __cdecl BGSTextureSet_GetNullTextureSet();
 void __cdecl _Deallocate(void*);
-struct S591140
+struct MESSAGEBOX_BUTTON
 {
-    void FUN_00591170();
-    void* FUN_00591140(unsigned int);
+    void MESSAGEBOX_BUTTON_View();
+    void* DeleteMessageBoxButton(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
 struct FullNameEx
@@ -146,29 +146,29 @@ struct FullNameEx
     int _m2;
     void SetFullName(char const*);
 };
-struct FUN_004855a0
+struct StartForm_Class
 {
     void M();
 };
-struct FUN_00485680
+struct CloseForm_Class
 {
     void M();
 };
-struct FUN_0048e370_obj
+struct Save_Class
 {
     void TESTexture_Save(unsigned int);
 };
-void __cdecl TESForm_AddChunk_00485950(unsigned int, unsigned int);
-extern unsigned int DAT_0118c574[6];
-struct FUN_005e79a0_t : public TESForm
+void __cdecl AddChunk_00485950(unsigned int, unsigned int);
+extern unsigned int kTextureSetChunkTypeTable[6];
+struct Compare_Class : public TESForm
 {
     bool TESForm_CompareAllComponents(TESForm*);
 };
-struct FUN_005932e0_shell
+struct DecalData_View
 {
     bool DecalData_Compare(void*);
 };
-struct FUN_005926f0_entry
+struct BGSTextureSet_entry
 {
     virtual void FUN_0() = 0;
     virtual void FUN_1() = 0;
@@ -183,8 +183,8 @@ struct DecalDataCopier
 {
     void Copy(DecalData* apCopy);
 };
-int FUN_00406d30(char*, unsigned int, const char*);
-namespace s593030 {
+int BSstrcpy(char*, unsigned int, const char*);
+namespace BGSTextureSet_SetTexturePath_Class {
 
 struct ValueList
 {
@@ -192,7 +192,7 @@ struct ValueList
     int unk04;
     int unk08;
 
-    void FUN_00489100(int apFullName);
+    void SetFullName(int apFullName);
 };
 
 struct Owner
@@ -216,22 +216,22 @@ void Owner::BGSTextureSet_SetTexturePath(unsigned int uiType, int iValue)
     switch (uiType)
     {
     case 0:
-        m_kList0.FUN_00489100(iValue);
+        m_kList0.SetFullName(iValue);
         break;
     case 1:
-        m_kList1.FUN_00489100(iValue);
+        m_kList1.SetFullName(iValue);
         break;
     case 2:
-        m_kList2.FUN_00489100(iValue);
+        m_kList2.SetFullName(iValue);
         break;
     case 3:
-        m_kList3.FUN_00489100(iValue);
+        m_kList3.SetFullName(iValue);
         break;
     case 4:
-        m_kList4.FUN_00489100(iValue);
+        m_kList4.SetFullName(iValue);
         break;
     case 5:
-        m_kList5.FUN_00489100(iValue);
+        m_kList5.SetFullName(iValue);
         break;
     }
 }
@@ -239,6 +239,7 @@ void Owner::BGSTextureSet_SetTexturePath(unsigned int uiType, int iValue)
 }
 
 // @fnv 0x005923c0
+// src: XBOX_RETAIL_PDB 0x005923c0
 // pdb: BGSTextureSet::~BGSTextureSet | BGSTextureSet.obj | retail, upstream name already matches, high
 BGSTextureSet::~BGSTextureSet()
 {

@@ -7,9 +7,9 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void* __cdecl hkpBoxBoxAgent_createBoxBoxAgent(void);
 extern "C" void* __cdecl hkpBoxBoxAgent_staticGetPenetrations(void);
-extern "C" void* __cdecl FUN_00dac450(void);
-extern "C" void* __cdecl Object_ProcessEntries_00daf8e0(void);
-struct FUN_00d408e0_1 {
+extern "C" void* __cdecl staticGetClosestPoints(void);
+extern "C" void* __cdecl D41FD0StaticLinearCast_00daf8e0(void);
+struct InitBoxBoxAgentFunctions_1 {
     void* p1;
     void* p2;
     void* p3;
@@ -17,8 +17,8 @@ struct FUN_00d408e0_1 {
     unsigned char b1;
     unsigned char b2;
 };
-void __cdecl Object_InitializeAgentFunctionTable_00d408e0(FUN_00d408e0_1* a);
-struct S_00d40180_Target {
+void __cdecl InitBoxBoxAgentFunctions(InitBoxBoxAgentFunctions_1* a);
+struct hkpBoxBoxAgent_Target {
     virtual void vfn_00();
     virtual void vfn_04();
     virtual void vfn_08();
@@ -26,16 +26,16 @@ struct S_00d40180_Target {
     virtual void vfn_10();
     virtual void vfn_14(unsigned short id, void* p);
 };
-struct S_00d40180_Entry {
+struct hkpBoxBoxAgent_Entry {
     unsigned short unk0;
     unsigned short m_iOwnerObjectOffset;
 };
-struct S_00d40180 {
-    virtual ~S_00d40180();
+struct hkpBoxBoxAgent {
+    virtual ~hkpBoxBoxAgent();
     int unk4;
-    S_00d40180_Target* m_target;
+    hkpBoxBoxAgent_Target* m_target;
     int unkC;
-    S_00d40180_Entry m_entries[8];
+    hkpBoxBoxAgent_Entry m_entries[8];
     unsigned char unk30;
     unsigned char m_uiItemCount;
     void DispatchAndDelete(void* constraintOwner);
@@ -57,9 +57,9 @@ void __cdecl D41FD0StaticGetPenetrations();
 void __cdecl D41FD0StaticGetClosestPoints();
 void __cdecl D41FD0StaticLinearCast();
 void __cdecl hkpPredGskfAgent_registerAgent(D41FD0CollisionDispatcher* dispatcher);
-extern "C" const double DAT_010cf200;
-extern "C" char DAT_010cf1c4;
-extern "C" void* __cdecl FUN_00dacc00(void* a1, void* a2, void* a3, void* a4);
+extern "C" const double kBoxRadiusScale;
+extern "C" char hkpBoxBoxAgent_vtable;
+extern "C" void* __cdecl m_pVirtualFunction0(void* a1, void* a2, void* a3, void* a4);
 extern "C" void* __cdecl hkMemoryRouter_getInstance(void);
 class Allocator
 {
@@ -99,11 +99,11 @@ public:
 void* hkpBoxBoxAgent_createBoxBoxAgent(void* bodyA, void* bodyB, void* input, void* contactMgr);
 extern "C" void __cdecl hkpBoxBoxAgent_staticGetClosestPoints(void* bodyA, void* bodyB, void* input, void* collector);
 // @fnv 0x00d406a0
-// src: HAVOK_SRC 0x00d406a0
+// src: XBOX_RETAIL_PDB 0x00d406a0
 extern "C" void __stdcall hkpBoxBoxAgent_getClosestPoints(void* a, void* b, void* c, void* d) {
     hkpBoxBoxAgent_staticGetClosestPoints(a, b, c, d);
 }
-typedef void (__cdecl *FUN_00d406c0_fn4)(void*, void*, void*, void*);
+typedef void (__cdecl *staticGetPenetrations_fn4)(void*, void*, void*, void*);
 extern "C" void* __cdecl hkpBoxBoxAgent_staticGetPenetrations(void);
 void __stdcall hkpBoxBoxAgent_getPenetrations(void* a1, void* a2, void* a3, void* a4);
 
@@ -113,7 +113,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" unsigned long DAT_0126835c;
+extern "C" unsigned long g_pMonitorStream_0126835c;
 
 struct TimerEntry70 {
     const char* name;
@@ -220,14 +220,14 @@ struct CollisionWork70 {
 };
 
 // @fnv 0x00d40470
-// src: XBOX_PDB 0x00d40470
+// src: XBOX_RETAIL_PDB 0x00d40470
 // pdb: hkpBoxBoxAgent::staticGetClosestPoints | hkpBoxBoxAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: rB, result, event, detector, rA, aTb
 extern "C" void __cdecl hkpBoxBoxAgent_staticGetClosestPoints(void* bodyA, void* bodyB, void* input, void* collector)
 {
     {
-        TimerStream70* stream = (TimerStream70*)TlsGetValue(DAT_0126835c);
+        TimerStream70* stream = (TimerStream70*)TlsGetValue(g_pMonitorStream_0126835c);
         if (stream->top < stream->end) {
             TimerEntry70* r = stream->top;
             r->name = "TtBoxBox";
@@ -270,7 +270,7 @@ extern "C" void __cdecl hkpBoxBoxAgent_staticGetClosestPoints(void* bodyA, void*
     }
 
     {
-        TimerStream70* stream = (TimerStream70*)TlsGetValue(DAT_0126835c);
+        TimerStream70* stream = (TimerStream70*)TlsGetValue(g_pMonitorStream_0126835c);
         if (stream->top < stream->end) {
             TimerEntry70* r = stream->top;
             r->name = "Et";

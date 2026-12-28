@@ -17,10 +17,10 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* apBuffer);
     virtual void InitLoadGame(BGSLoadFormBuffer* apBuffer);
 
-    ActorPackageData* FUN_0067d920();
-    void FUN_006ecd40(void*);
-    TESObjectREFR* FUN_00726070();   // 0x00726070: returns +0x4
-    void FUN_009f41c0();             // 0x009f41c0 (HighProcess::Update 0x008eeec0)
+    ActorPackageData* ConstructActorPackageData();
+    void Initialize_006ecd40(void*);
+    TESObjectREFR* BSstrcat_00726070();   // 0x00726070: returns +0x4
+    void BeginGettingUp();             // 0x009f41c0 (HighProcess::Update 0x008eeec0)
 
     static ActorPackageData* CreateActorPackageData(PTYPE aPackageType);
 };

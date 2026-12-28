@@ -22,10 +22,10 @@ class NiParallelUpdateTaskManager
 };
 
 // The packet has no identities for these menu-state globals and helper.
-extern bool DAT_011dea28;
-extern bool DAT_011dea29;
-extern bool DAT_011dea2b;
-extern Interface* DAT_011d8804;
+extern bool g_bDoStaticMenuBackground;
+extern bool g_bMenuBackgroundActive;
+extern bool g_bB86F190Enabled_011dea2b;
+extern Interface* reloadFade_011d8804;
 bool StartMenu_MainMenuIsActive();
 
 #endif

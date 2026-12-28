@@ -32,7 +32,7 @@ inline unsigned short NiStream::savedFlags()
 }
 
 extern MemoryManager g_memoryManager;
-extern const double runtimeInitializationDouble2;
+extern const double kDouble_2_01011590;
 extern "C"
 {
     __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
@@ -210,8 +210,8 @@ const NiFrustum& NiCamera::GetViewFrustum() const
 }
 #pragma optimize("", on)
 
-extern int DAT_0109cb9c;
-void __fastcall ReleaseStorage_00a5a390(void* pThis);
+extern int g_NiCameraVftable_0109cb9c;
+void __fastcall BaseTeardown(void* pThis);
 
 #include "../../../../include/NiMemObject.h"
 
@@ -219,19 +219,19 @@ void __fastcall ReleaseStorage_00a5a390(void* pThis);
 // pdb: NiCamera::~NiCamera | NiCamera.obj | debug, object-file run extension, low
 void* __fastcall DestroyCamera(int* pThis, int, unsigned int flags)
 {
-    *pThis = (int)&DAT_0109cb9c;
-    ReleaseStorage_00a5a390(pThis);
+    *pThis = (int)&g_NiCameraVftable_0109cb9c;
+    BaseTeardown(pThis);
     if (flags & 1)
         NiMemObject::operator delete(pThis, 0x114);
     return pThis;
 }
 
-extern const char* const g_011f5e6c_arg1;
+extern const char* const NiScreenSpaceCamera_ms_RTTI_arg1;
 // @fnv 0x00a70040
 // src: COMMUNITY 0x00a70040
 const char* const* __cdecl NiCamera_GetRTTI()
 {
-    return &g_011f5e6c_arg1;
+    return &NiScreenSpaceCamera_ms_RTTI_arg1;
 }
 
 struct CloningProcess
@@ -249,7 +249,7 @@ struct CloningProcess
 typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
 #endif
 #line 248
-struct FUN_00a713e0_shell : public NiCamera
+struct CreateClone_Class : public NiCamera
 {
     NiObject* NiCamera_CreateClone(CloningProcess*);
 };
@@ -269,7 +269,7 @@ struct CamStub
     void NiCamera_CopyMembers(void*, CloningProcess*);
 };
 // @fnv 0x00a713e0
-// src: XBOX_PDB 0x00a713e0
+// src: XBOX_RETAIL_PDB 0x00a713e0
 // pdb: NiCamera::CreateClone | NiCamera.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -280,16 +280,16 @@ void* __fastcall NiCamera_CreateClone(CamStub* self, int edx, CloningProcess* kC
     return pkObject;
 }
 
-namespace fnv_00a71430 {
+namespace fnv_CreateObject {
 // @fnv 0x00a71430
-// src: EXE 0x00a71430
+// src: XBOX_RETAIL_PDB 0x00a71430
 // pdb: NiCamera::CreateObject | NiCamera.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 CameraCloneStorage* NiCamera_CreateObject()
 {
     return new CameraCloneStorage();
 }
-}  // namespace fnv_00a71430
+}  // namespace fnv_CreateObject
 
 // 0x00a5ad00 is the viewer append helper, not the shared virtual GetViewerStrings (0x00a5ea70).
 struct CameraViewerAppender
@@ -303,24 +303,24 @@ void FormatCameraPort();
 
 struct NiPoint3ViewerProxy
 {
-    char* GetViewerString_00a59af0(char const* pPrefix);
+    char* NiPoint3_GetViewerString(char const* pPrefix);
 };
 
-extern char const* const g_011f5e6c_arg1;
+extern char const* const NiScreenSpaceCamera_ms_RTTI_arg1;
 
-char* __cdecl _FUN_00a7d330(char const* value);
+char* __cdecl NiGetViewerString_00a7d330(char const* value);
 char* __cdecl NiGetViewerString_00a7d550(char const* name, float value);
 
-struct FUN_00a71920_shell
+struct GetViewerStrings_Class
 {
     void NiCamera_GetViewerStrings(StrArr* pkStrings);
 };
 
 // @fnv 0x00a71920
-// src: XBOX_PDB 0x00a71920
+// src: XBOX_RETAIL_PDB 0x00a71920
 // pdb: NiCamera::GetViewerStrings | NiCamera.obj | retail, string-set bridge, high
 // pdb params: pkStrings
-void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* pkStrings)
+void GetViewerStrings_Class::NiCamera_GetViewerStrings(StrArr* pkStrings)
 {
     reinterpret_cast<CameraViewerAppender*>(this)->AppendViewerStrings(pkStrings);
 
@@ -328,7 +328,7 @@ void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* pkStrings)
     unsigned int index;
     unsigned int size;
 
-    value = _FUN_00a7d330(g_011f5e6c_arg1);
+    value = NiGetViewerString_00a7d330(NiScreenSpaceCamera_ms_RTTI_arg1);
     index = pkStrings->m_usSize;
     size = pkStrings->m_usMaxSize;
     if (index >= size)
@@ -356,7 +356,7 @@ void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* pkStrings)
     point.x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x68);
     point.y = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x74);
     point.z = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x80);
-    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->GetViewerString_00a59af0("m_kWorldDir");
+    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->NiPoint3_GetViewerString("m_kWorldDir");
     index = pkStrings->m_usSize;
     size = pkStrings->m_usMaxSize;
     if (index >= size)
@@ -366,7 +366,7 @@ void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* pkStrings)
     point.x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x6c);
     point.y = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x78);
     point.z = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x84);
-    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->GetViewerString_00a59af0("m_kWorldUp");
+    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->NiPoint3_GetViewerString("m_kWorldUp");
     index = pkStrings->m_usSize;
     size = pkStrings->m_usMaxSize;
     if (index >= size)
@@ -376,7 +376,7 @@ void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* pkStrings)
     point.x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x70);
     point.y = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x7c);
     point.z = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x88);
-    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->GetViewerString_00a59af0("m_kWorldRight");
+    value = reinterpret_cast<NiPoint3ViewerProxy*>(&point)->NiPoint3_GetViewerString("m_kWorldRight");
     index = pkStrings->m_usSize;
     size = pkStrings->m_usMaxSize;
     if (index >= size)
@@ -398,9 +398,9 @@ void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* pkStrings)
     pkStrings->SetAt(index, value);
 }
 
-extern double DAT_01011588;
+extern double kDouble_0p5_01011588;
 
-class FUN_00a6fb90_cls
+class NiCamera_AdjustAspectRatio_Class
 {
   public:
     unsigned int unk00;
@@ -465,24 +465,24 @@ class FUN_00a6fb90_cls
     void NiCamera_AdjustAspectRatio(float scale, unsigned char flag);
 };
 
-// Recomputes the four float members from the current pair, scaled by scale and DAT_01011588, swapping which pair is updated based on flag.
+// Recomputes the four float members from the current pair, scaled by scale and kDouble_0p5_01011588, swapping which pair is updated based on flag.
 // @fnv 0x00a6fb90
 // src: COMMUNITY 0x00a6fb90
-void FUN_00a6fb90_cls::NiCamera_AdjustAspectRatio(float scale, unsigned char flag)
+void NiCamera_AdjustAspectRatio_Class::NiCamera_AdjustAspectRatio(float scale, unsigned char flag)
 {
     if (flag != 0)
     {
         float d = m_fRightBound - m_fLeftBound;
-        float tc = (float)((d / scale) * DAT_01011588);
-        float fSum = (float)((m_fBottomBound + m_fTopBound) * DAT_01011588);
+        float tc = (float)((d / scale) * kDouble_0p5_01011588);
+        float fSum = (float)((m_fBottomBound + m_fTopBound) * kDouble_0p5_01011588);
         m_fTopBound = fSum + tc;
         m_fBottomBound = fSum - tc;
     }
     else
     {
         float d = m_fTopBound - m_fBottomBound;
-        float tc = (float)((d * scale) * DAT_01011588);
-        float fSum = (float)((m_fRightBound + m_fLeftBound) * DAT_01011588);
+        float tc = (float)((d * scale) * kDouble_0p5_01011588);
+        float fSum = (float)((m_fRightBound + m_fLeftBound) * kDouble_0p5_01011588);
         m_fRightBound = fSum + tc;
         m_fLeftBound = fSum - tc;
     }
@@ -490,14 +490,14 @@ void FUN_00a6fb90_cls::NiCamera_AdjustAspectRatio(float scale, unsigned char fla
 
 struct ComparableCamera : NiCamera
 {
-    bool FUN_00a5a260(NiObject*);
+    bool NiAVObject_IsEqual(NiObject*);
     bool IsEqualTo(NiObject* other);
 };
 // @fnv 0x00a6ff20
 bool ComparableCamera::IsEqualTo(NiObject* other)
 {
     NiCamera* camera = (NiCamera*)other;
-    if (FUN_00a5a260(other) && m_kViewFrustum.m_fLeftBound == camera->m_kViewFrustum.m_fLeftBound &&
+    if (NiAVObject_IsEqual(other) && m_kViewFrustum.m_fLeftBound == camera->m_kViewFrustum.m_fLeftBound &&
         m_kViewFrustum.m_fRightBound == camera->m_kViewFrustum.m_fRightBound &&
         m_kViewFrustum.m_fTopBound == camera->m_kViewFrustum.m_fTopBound &&
         m_kViewFrustum.m_fBottomBound == camera->m_kViewFrustum.m_fBottomBound &&
@@ -595,6 +595,7 @@ struct CamLook : public NiCamera
 };
 
 // @fnv 0x00a701b0
+// src: XBOX_RETAIL_PDB 0x00a701b0
 // pdb: NiCamera::LookAtWorldPoint | NiCamera.obj | retail, call graph, high
 // pdb params: kWorldPt, kWorldUp
 // pdb locals: kDir, UpdateData, pkParent, kRot, kRight, kUp
@@ -660,20 +661,20 @@ bool ScreenCamera::ProjectToScreen(const NiPoint3& kPt, float& fBx, float& fBy, 
     return false;
 }
 
-class FUN_00a6ff10_StandIn
+class NiAVObject_View
 {
   public:
-    bool FUN_00a59f00(NiStream& stream);
+    bool NiAVObject_RegisterStreamables(NiStream& stream);
     bool NiDynamicEffect_RegisterStreamables(NiStream& kStream);
 };
 
 // @fnv 0x00a6ff10
-// src: XBOX_PDB 0x00a6ff10
+// src: XBOX_DEBUG_PDB 0x00a6ff10
 // pdb: NiDynamicEffect::RegisterStreamables | NiDynamicEffect.obj | debug, upstream name already matches, high
 // pdb params: kStream
-bool FUN_00a6ff10_StandIn::NiDynamicEffect_RegisterStreamables(NiStream& kStream)
+bool NiAVObject_View::NiDynamicEffect_RegisterStreamables(NiStream& kStream)
 {
-    return FUN_00a59f00(kStream);
+    return NiAVObject_RegisterStreamables(kStream);
 }
 
 struct NiCameraHack : NiCamera
@@ -708,7 +709,7 @@ inline void ReadBinaryValue(NiStream& stream, bool& value)
 
 // Reads camera frustum, port, and trailing values from a NiStream, handling NIF version differences for flags and orthographic projection.
 // @fnv 0x00a71450
-// src: XBOX_PDB 0x00a71450
+// src: XBOX_RETAIL_PDB 0x00a71450
 // pdb: NiCamera::LoadBinary | NiCamera.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: usObsolete, kValue
@@ -765,7 +766,7 @@ static inline float CamAbs(float fValue)
     return float(fabs(fValue));
 }
 
-struct FUN_00a6fdb0_t : public NiCamera
+struct NiCamera_View : public NiCamera
 {
     bool NiCamera_WorldPtToScreenPt3(const NiPoint3& kPt, float& fBx, float& fBy, float& fBz, float fZeroTolerance) const;
 };
@@ -776,7 +777,7 @@ struct FUN_00a6fdb0_t : public NiCamera
 // pdb: NiCamera::WorldPtToScreenPt3 | NiCamera.obj | debug, call graph (shared callers), high
 // pdb params: kPt, fBx, fBy, fBz, fZeroTolerance
 // pdb locals: bret, fW, fInvW
-bool FUN_00a6fdb0_t::NiCamera_WorldPtToScreenPt3(const NiPoint3& kPt, float& fBx, float& fBy, float& fBz,
+bool NiCamera_View::NiCamera_WorldPtToScreenPt3(const NiPoint3& kPt, float& fBx, float& fBy, float& fBz,
                                           float fZeroTolerance) const
 {
     bool bResult = false;
@@ -865,7 +866,7 @@ struct CameraBoundMatcher : public NiCamera
 };
 
 // @fnv 0x00a705f0
-// src: XBOX_PDB 0x00a705f0
+// src: XBOX_RETAIL_PDB 0x00a705f0
 // pdb: NiCamera::ScreenSpaceBoundBound | NiCamera.obj | retail, upstream name already matches, high
 // pdb params: kSBound, kMinBound, kMaxBound, fZeroTolerance
 // pdb locals: fInvFmN, kCSmLoc, kCenter, fMaxZ, sphereUp, fMinZ, kTmp, fW, fRadius, kSphereRight
@@ -1040,6 +1041,7 @@ inline void CameraRight(const NiCamera* camera, float& x, float& y, float& z)
 
 // Computes the m_aafWorldToCam matrix from the camera orientation, translation, and view frustum for orthographic or perspective projection.
 // @fnv 0x00a70ba0
+// src: XBOX_RETAIL_PDB 0x00a70ba0
 // pdb: NiCamera::WorldToCameraMatrix | NiCamera.obj | retail, call graph, high
 // pdb locals: kDVector, fV13, fV03, kLoc, fTmB, fFmN, kUVector, kRVector, fTpB, fRmL, fV23, fRpL, fP03, fP13, fP23, fP11, fP22, fP00, fP02, fP12
 void NiCamera::UpdateWorldToCamera()
@@ -1113,37 +1115,37 @@ void NiCamera::UpdateWorldToCamera()
     }
 }
 
-extern "C" void* __cdecl FUN_00ec44d0(void* destination, const void* source, unsigned int count);
+extern "C" void* __cdecl _memmove_00ec44d0(void* destination, const void* source, unsigned int count);
 
-union FUN_00a70f60_FloatBits
+union NiCamera_FloatBits
 {
     float f;
     unsigned int i;
 };
 
-struct FUN_00a70f60_Obj
+struct CopyMembers_Class
 {
     void __thiscall NiCamera_CopyMembers(NiCamera* pkDest, int kCloning);
 };
 
 // Copies NiCamera state from source to destination via base copy, memcpy, and field assignments.
 // @fnv 0x00a70f60
-// src: XBOX_PDB 0x00a70f60
+// src: XBOX_RETAIL_PDB 0x00a70f60
 // pdb: NiCamera::CopyMembers | NiCamera.obj | retail, upstream name already matches, high
 // pdb params: pkDest, kCloning
 // pdb locals: uiDestSize
-void __thiscall FUN_00a70f60_Obj::NiCamera_CopyMembers(NiCamera* pkDest, int kCloning)
+void __thiscall CopyMembers_Class::NiCamera_CopyMembers(NiCamera* pkDest, int kCloning)
 {
     NiCamera* source = reinterpret_cast<NiCamera*>(this);
 
     source->NiAVObject::CopyMembers_00a5ac90(pkDest, *reinterpret_cast<CloningProcess*>(kCloning));
 
-    FUN_00ec44d0(reinterpret_cast<char*>(pkDest) + 0x9C, reinterpret_cast<char*>(source) + 0x9C, 0x40);
+    _memmove_00ec44d0(reinterpret_cast<char*>(pkDest) + 0x9C, reinterpret_cast<char*>(source) + 0x9C, 0x40);
 
-    FUN_00a70f60_FloatBits* sourceTranslate =
-        reinterpret_cast<FUN_00a70f60_FloatBits*>(reinterpret_cast<char*>(source) + 0x8C);
-    FUN_00a70f60_FloatBits* destinationTranslate =
-        reinterpret_cast<FUN_00a70f60_FloatBits*>(reinterpret_cast<char*>(pkDest) + 0x8C);
+    NiCamera_FloatBits* sourceTranslate =
+        reinterpret_cast<NiCamera_FloatBits*>(reinterpret_cast<char*>(source) + 0x8C);
+    NiCamera_FloatBits* destinationTranslate =
+        reinterpret_cast<NiCamera_FloatBits*>(reinterpret_cast<char*>(pkDest) + 0x8C);
 
     destinationTranslate[0].i = sourceTranslate[0].i;
     destinationTranslate[1].i = sourceTranslate[1].i;
@@ -1173,6 +1175,7 @@ struct CameraWindowRay : NiCamera
 };
 // Maps screen coordinates to a view-space ray using the camera port and view frustum, returning false if the point is outside the port.
 // @fnv 0x00a71080
+// src: XBOX_DEBUG_PDB 0x00a71080
 // pdb: NiCamera::WindowPointToRay | NiCamera.obj | debug, call graph, medium
 // pdb params: lWx, lWy, kOrigin, kDir, pkTarget
 // pdb locals: bConverted, fPy, pkRenderer, fBy, fPx, fBx, fVy, fVx
@@ -1238,7 +1241,7 @@ struct NiCamera_Candidate : public NiCamera
 
 // Saves the camera's AV object data, view frustum, port, and link ID to the binary stream via SerializeValue calls.
 // @fnv 0x00a716c0
-// src: XBOX_PDB 0x00a716c0
+// src: XBOX_RETAIL_PDB 0x00a716c0
 // pdb: NiCamera::SaveBinary | NiCamera.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bOrtho, uiSize, usObsolete
@@ -1280,6 +1283,7 @@ void* NiMalloc(unsigned int);
 
 // Formats the rect's four float bounds into a newly allocated string prefixed by pPrefix.
 // @fnv 0x00a71020
+// src: XBOX_RETAIL_PDB 0x00a71020
 // pdb: NiRect<float>::GetViewerString | NiCamera.obj | retail, unique string literal, high
 // pdb params: pPrefix
 // pdb locals: pString, uiLen
@@ -1330,6 +1334,7 @@ inline void CameraConstructBound(NiCamera* camera) throw()
 
 // Initialises the camera's view frustum, port, near/far limits and trailing value, then calls UpdateWorldData, UpdateWorldFrustum and UpdateCameras.
 // @fnv 0x00a712f0
+// src: XBOX_RETAIL_PDB 0x00a712f0
 // pdb: NiCamera::NiCamera | NiCamera.obj | retail, upstream name already matches, high
 // pdb locals: UpdateData
 extern void* g_NiCameraVftable;
@@ -1380,7 +1385,7 @@ inline NiPoint3 CameraPointDifference(const NiPoint3& first, const NiPoint3& sec
 
 // Projects a bound onto the camera's forward axis to set the view frustum near/far planes, then updates world data and bound.
 // @fnv 0x00a70080
-// src: COMMUNITY 0x00a70080
+// src: XBOX_RETAIL_PDB 0x00a70080
 // pdb: NiCamera::FitNearAndFarToBound | NiCamera.obj | retail, upstream name already matches, high
 // pdb params: kBound
 // pdb locals: fDistToCenter, UpdateData, kCenter, fMinMinDist, fMaxDist, fMinDist

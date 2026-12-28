@@ -50,6 +50,7 @@ void __cdecl LinkNiObjectNET();
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x00a5a030
+// src: XBOX_DEBUG_PDB 0x00a5a030
 // pdb: NiAVObject::UpdateControllers | NiAVObject.obj | debug, upstream name already matches, high
 // pdb params: UpdateData
 void __thiscall NiAVObject::UpdateControllers(NiUpdateData& UpdateData)
@@ -57,22 +58,22 @@ void __thiscall NiAVObject::UpdateControllers(NiUpdateData& UpdateData)
     NiAVObject::UpdateTimeControllers(UpdateData, true);
 }
 
-extern char const* const g_011f4428_arg1;
+extern char const* const xNodeRTTI_arg1;
 
 // @fnv 0x00a5a420
 // src: COMMUNITY 0x00a5a420
 char const* const* __cdecl NiAVObject_GetRTTI()
 {
-    return &g_011f4428_arg1;
+    return &xNodeRTTI_arg1;
 }
 
-extern const void* DAT_011f9140;
+extern const void* BSFadeNode_ms_RTTI;
 
 // @fnv 0x00b4e1d0
 // src: XBOX_PDB 0x00b4e1d0
 const void* __cdecl BSFadeNode_GetRTTI()
 {
-    return &DAT_011f9140;
+    return &BSFadeNode_ms_RTTI;
 }
 
 extern MemoryManager g_memoryManager;
@@ -97,6 +98,7 @@ void __fastcall SetAVObjectBound(NiAVObject* object, void*, NiBound* apBound)
 
 // Calls the object's vtable slot 42 with the update data, then, if the object at offset 0x18 exists, calls its vtable slot 63.
 // @fnv 0x00a59c90
+// src: XBOX_RETAIL_PDB 0x00a59c90
 // pdb: NiAVObject::Update | NiAVObject.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
 void __thiscall NiAVObject::Update(NiUpdateData& UpdateData)
@@ -106,8 +108,9 @@ void __thiscall NiAVObject::Update(NiUpdateData& UpdateData)
         ((void(__thiscall*)(NiNode*))(*(void***)m_pkParent)[63])(m_pkParent);
 }
 
-typedef void(__thiscall* FUN_00a59d00_Fn)(NiNode*, void*);
+typedef void(__thiscall* AttachParent_Fn)(NiNode*, void*);
 // @fnv 0x00a59d00
+// src: XBOX_RETAIL_PDB 0x00a59d00
 // pdb: NiAVObject::AttachParent | NiAVObject.obj | retail, call graph, medium
 // pdb params: pkParent
 // pdb locals: pkOldParent
@@ -116,7 +119,7 @@ void __thiscall NiAVObject::AssignParent(NiNode* pkParent)
     NiNode* pkOldParent = m_pkParent;
     if (pkOldParent)
     {
-        (*(FUN_00a59d00_Fn*)((char*)*(void**)pkOldParent + 0xe8))(pkOldParent, this);
+        (*(AttachParent_Fn*)((char*)*(void**)pkOldParent + 0xe8))(pkOldParent, this);
         m_pkParent = pkParent;
     }
     else
@@ -127,6 +130,7 @@ void __thiscall NiAVObject::AssignParent(NiNode* pkParent)
 
 // Retrieves property 2 and, if present, passes it to the renderer's v61 method.
 // @fnv 0x00a59e50
+// src: XBOX_RETAIL_PDB 0x00a59e50
 // pdb: NiAVObject::PurgeRendererData | NiAVObject.obj | retail, upstream name already matches, high
 // pdb params: apkRenderer
 // pdb locals: pkRenderer, pkProperty
@@ -137,7 +141,7 @@ void __thiscall NiAVObject::PurgeRendererData(NiRenderer* apkRenderer)
         ((void(__thiscall*)(NiRenderer*, NiProperty*))(*(void***)apkRenderer)[61])(apkRenderer, pkProperty);
 }
 
-namespace fnv_00a59ec0 {
+namespace fnv_ProcessClone {
 void __cdecl ProcessPropertyClones();
 
 // @fnv 0x00a59ec0
@@ -153,7 +157,7 @@ void __fastcall ProcessAVObjectClone(NiAVObject* object, void*, CloningProcess& 
     if (pkCollision)
         pkCollision->ProcessClone(kCloning);
 }
-}  // namespace fnv_00a59ec0
+}  // namespace fnv_ProcessClone
 
 struct Param
 {
@@ -208,6 +212,7 @@ void __thiscall Owner::SetSlot(Param* pParam)
 }
 
 // @fnv 0x00a59f90
+// src: XBOX_RETAIL_PDB 0x00a59f90
 // pdb: NiAVObject::UpdateDownwardPass | NiAVObject.obj | retail, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 void __thiscall NiAVObject::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
@@ -220,6 +225,7 @@ void __thiscall NiAVObject::UpdateDownwardPass(NiUpdateData& UpdateData, unsigne
 
 // Returns whether any attached property has a controller.
 // @fnv 0x00a5a110
+// src: XBOX_DEBUG_PDB 0x00a5a110
 // pdb: NiAVObject::HasPropertyController | NiAVObject.obj | debug, call graph (shared callers), medium
 // pdb locals: kPos, pkProperty
 bool __thiscall NiAVObject::GetHasPropertyController() const
@@ -236,14 +242,14 @@ bool __thiscall NiAVObject::GetHasPropertyController() const
     return false;
 }
 
-void __fastcall ReleaseStorage_00a5a390(void*);
+void __fastcall BaseTeardown(void*);
 void __cdecl _delete(void*, unsigned int);
 
-// Calls FUN_00a5a390 on this, frees this with _delete when bit 0 of a1 is set, and returns this.
+// Calls BaseTeardown on this, frees this with _delete when bit 0 of a1 is set, and returns this.
 // @fnv 0x00a5aa90
 void* __fastcall DeleteAVObject(NiAVObject* object, void*, unsigned int auiFlags)
 {
-    ReleaseStorage_00a5a390(object);
+    BaseTeardown(object);
     if (auiFlags & 1)
         _delete(object, 0x9c);
     return object;
@@ -251,6 +257,7 @@ void* __fastcall DeleteAVObject(NiAVObject* object, void*, unsigned int auiFlags
 
 // Updates with a temporary parent before attachment.
 // @fnv 0x00a59cc0
+// src: XBOX_RETAIL_PDB 0x00a59cc0
 // pdb: NiAVObject::PreAttachUpdate | NiAVObject.obj | retail, upstream name already matches, high
 // pdb params: pEventualParent, UpdateData
 void __thiscall NiAVObject::PreAttachUpdate(NiNode* pEventualParent, NiUpdateData& UpdateData)
@@ -261,6 +268,7 @@ void __thiscall NiAVObject::PreAttachUpdate(NiNode* pEventualParent, NiUpdateDat
 }
 
 // @fnv 0x00a59db0
+// src: XBOX_DEBUG_PDB 0x00a59db0
 // pdb: NiAVObject::PreAttachUpdateEffects | NiAVObject.obj | debug, vtable slot, medium
 // pdb params: pEventualParent
 void __thiscall NiAVObject::FinalizeAttachUpdate(NiNode* arg)
@@ -268,14 +276,14 @@ void __thiscall NiAVObject::FinalizeAttachUpdate(NiNode* arg)
     m_pkParent = 0;
 }
 
-namespace fnv_00a59e20 { extern int EmptyFS; }
-using fnv_00a59e20::EmptyFS;
+namespace fnv_GetObjectByName { extern int EmptyFS; }
+using fnv_GetObjectByName::EmptyFS;
 
 // @fnv 0x00a59e20
-// src: GAMEBRYO_LIB 0x00a59e20
+// src: XBOX_DEBUG_PDB 0x00a59e20
 // pdb: NiAVObject::GetObjectByName | NiAVObject.obj | debug, vtable slot, medium
 // pdb params: kName
-int NiAVObject::GetObjectByName_00a59e20(int param)
+int NiAVObject::NiAVObject_GetObjectByName(int param)
 {
     int handle = *reinterpret_cast<int*>(param);
     if (handle == EmptyFS)
@@ -285,6 +293,7 @@ int NiAVObject::GetObjectByName_00a59e20(int param)
 }
 
 // @fnv 0x00a5a430
+// src: XBOX_RETAIL_PDB 0x00a5a430
 // pdb: NiAVObject::PreAttachUpdateProperties | NiAVObject.obj | retail, vtable slot, high
 // pdb params: pEventualParent
 void NiAVObject::SetEventualParent(NiNode* pEventualParent)
@@ -364,6 +373,7 @@ class A59CF0Node
 };
 
 // @fnv 0x00a59cf0
+// src: XBOX_DEBUG_PDB 0x00a59cf0
 // pdb: NiAVObject::PostAttachUpdate | NiAVObject.obj | debug, vtable slot, medium
 void NiAVObject::CompleteAttachUpdate()
 {
@@ -372,6 +382,7 @@ void NiAVObject::CompleteAttachUpdate()
 
 // Updates world data and bounds when selective updates are enabled.
 // @fnv 0x00a59d80
+// src: XBOX_RETAIL_PDB 0x00a59d80
 // pdb: NiAVObject::UpdateTransformAndBounds | NiAVObject.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
 void __thiscall NiAVObject::UpdateTransformAndBounds(NiUpdateData& UpdateData)
@@ -385,6 +396,7 @@ void __thiscall NiAVObject::UpdateTransformAndBounds(NiUpdateData& UpdateData)
 }
 
 // @fnv 0x00a59e00
+// src: XBOX_DEBUG_PDB 0x00a59e00
 // pdb: NiAVObject::Cull | NiAVObject.obj | debug, call graph (shared callers), medium
 // pdb params: kCuller
 void NiAVObject::OnVisible(NiCullingProcess& culler)
@@ -432,7 +444,7 @@ struct ListOwner
 
 struct Filter
 {
-    bool __thiscall FUN_00b63170(ItemBase* item, ListOwner*& owner);
+    bool __thiscall GetAt(ItemBase* item, ListOwner*& owner);
 };
 
 struct Holder
@@ -449,7 +461,7 @@ inline ItemBase* const& GetNext(NiTListItem<ItemBase*>*& pos)
 }
 
 // @fnv 0x00a59e70
-// src: XBOX_PDB 0x00a59e70
+// src: XBOX_RETAIL_PDB 0x00a59e70
 // pdb: NiAVObject::ProcessPropertyClones | NiAVObject.obj | retail, upstream name already matches, high
 // pdb params: pkList, kCloning
 // pdb locals: kPos, bTemp, pkProperty, bProcessed
@@ -459,14 +471,14 @@ void __stdcall NiAVObject_ProcessPropertyClones(ListOwner* pkList, Holder* kClon
     while (node != 0)
     {
         ItemBase* item = GetNext(node);
-        if (kCloning->m_04->FUN_00b63170(item, pkList) == false)
+        if (kCloning->m_04->GetAt(item, pkList) == false)
         {
             item->v26(kCloning);
         }
     }
 }
 
-struct FUN_00a59f00_obj
+struct NiAVObject_View
 {
     virtual void v00()
     {}
@@ -516,6 +528,7 @@ struct FUN_00a59f00_obj
 
 // Registers the base object, attached properties and collision object.
 // @fnv 0x00a59f00
+// src: XBOX_RETAIL_PDB 0x00a59f00
 // pdb: NiAVObject::RegisterStreamables | NiAVObject.obj | retail, call graph (shared callers), medium
 // pdb params: kStream
 // pdb locals: kPos, pkProperty
@@ -525,17 +538,17 @@ bool __fastcall RegisterAVObjectLinks(NiAVObject* object, void*, NiStream& strea
     {
         return false;
     }
-    NiTListItem<FUN_00a59f00_obj*>* node = reinterpret_cast<NiTListItem<FUN_00a59f00_obj*>*>(object->m_kPropertyList.m_pkHead);
+    NiTListItem<NiAVObject_View*>* node = reinterpret_cast<NiTListItem<NiAVObject_View*>*>(object->m_kPropertyList.m_pkHead);
     while (node != 0)
     {
-        FUN_00a59f00_obj*& pObj = node->m_element;
+        NiAVObject_View*& pObj = node->m_element;
         node = node->m_pkNext;
         if (pObj != 0)
         {
             pObj->v21(&stream);
         }
     }
-    FUN_00a59f00_obj* pLastObj = reinterpret_cast<FUN_00a59f00_obj*>(object->m_spCollisionObject.m_pObject);
+    NiAVObject_View* pLastObj = reinterpret_cast<NiAVObject_View*>(object->m_spCollisionObject.m_pObject);
     if (pLastObj != 0)
     {
         pLastObj->v21(&stream);
@@ -551,6 +564,7 @@ inline NiObjectNET* const& GetNextData(NiTListItem<NiObjectNET*>*& pos)
 }
 
 // @fnv 0x00a5a140
+// src: XBOX_DEBUG_PDB 0x00a5a140
 // pdb: NiAVObject::UpdatePropertiesDownward | NiAVObject.obj | debug, call graph (shared callers), high
 // pdb params: pkParentState
 void __fastcall UpdateAVPropertyControllerFlag(NiAVObject* object, void*, int unused)
@@ -568,7 +582,7 @@ void __fastcall UpdateAVPropertyControllerFlag(NiAVObject* object, void*, int un
     object->m_uFlags &= 0xfffbffff;
 }
 
-namespace fnv_00a5a900 {
+namespace fnv_SaveBinary {
 void* __cdecl NiMalloc(unsigned int);
 void __cdecl NiFree(void*);
 
@@ -593,6 +607,7 @@ struct Sub34
 
 // Saves base data, flags, local transform, property links and the collision link.
 // @fnv 0x00a5a900
+// src: XBOX_RETAIL_PDB 0x00a5a900
 // pdb: NiAVObject::SaveBinary | NiAVObject.obj | retail, call graph (shared callers), high
 // pdb params: kStream
 // pdb locals: iListSize, kPos, ppkProperty, i
@@ -622,7 +637,7 @@ void __fastcall SaveAVObject(NiAVObject* object, void*, NiStream& kStream)
     }
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(object->m_spCollisionObject.m_pObject));
 }
-}  // namespace fnv_00a5a900
+}  // namespace fnv_SaveBinary
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
@@ -640,6 +655,7 @@ struct Sub34
 };
 
 // @fnv 0x00a5aa20
+// src: XBOX_RETAIL_PDB 0x00a5aa20
 // pdb: NiAVObject::NiAVObject | NiAVObject.obj | retail, call graph, medium
 NiAVObject* __fastcall ConstructAVObject(NiAVObject* object)
 {
@@ -668,16 +684,16 @@ NiAVObject* __fastcall ConstructAVObject(NiAVObject* object)
     return object;
 }
 
-struct FUN_00a71b70_cls
+struct Init_Class
 {
     char _pad_00[0x18];
     unsigned char m_18;
-    FUN_00a71b70_cls* SetField18(unsigned char v);
+    Init_Class* SetField18(unsigned char v);
 };
 
 // @fnv 0x00a71b70
 // src: GUESS 0x00a71b70 (confidence: low)
-FUN_00a71b70_cls* FUN_00a71b70_cls::SetField18(unsigned char v)
+Init_Class* Init_Class::SetField18(unsigned char v)
 {
     m_18 = v;
     return this;
@@ -744,7 +760,7 @@ struct B4E150Array
     {}
 };
 
-class FUN_00b4e150 : public B4E150SortAdjustNode
+class BSFadeNode_View : public B4E150SortAdjustNode
 {
   public:
     float m_fNearPlane;
@@ -759,13 +775,14 @@ class FUN_00b4e150 : public B4E150SortAdjustNode
     int m_iG;
     B4E150Array m_kUnsortedGeometryList;
 
-    FUN_00b4e150();
-    virtual ~FUN_00b4e150();
+    BSFadeNode_View();
+    virtual ~BSFadeNode_View();
 };
 
 // @fnv 0x00b4e150
+// src: XBOX_RETAIL_PDB 0x00b4e150
 // pdb: BSFadeNode::BSFadeNode | BSFadeNode.obj | retail, call graph, medium
-FUN_00b4e150::FUN_00b4e150() : B4E150SortAdjustNode(0)
+BSFadeNode_View::BSFadeNode_View() : B4E150SortAdjustNode(0)
 {
     m_fNearPlane = 3.402823466e+38f;
     m_fFarPlane = 3.402823466e+38f;
@@ -779,40 +796,40 @@ FUN_00b4e150::FUN_00b4e150() : B4E150SortAdjustNode(0)
     m_iF = 0;
 }
 
-struct FUN_0040fbf0_shell
+struct BSSpinLock
 {
     void BSSpinLock_Lock(char* name);
 };
 
-struct FUN_00a5e3a0_Helper
+struct MemoryManager_Helper
 {
     void NiNode_UpdatePropertiesUpward(NiPropertyState*& ps);
-    NiPropertyState* FUN_00a89ab0();
+    NiPropertyState* NiPropertyState_Construct();
     void* Game_DoHeapAlloc(unsigned int size);
 };
 
-extern unsigned int DAT_011f42a0;
-extern unsigned int DAT_011f42a4;
-extern unsigned int DAT_011f6238;
+extern unsigned int g_kPropertyLock;
+extern unsigned int g_uiDebugTextLockDepth;
+extern unsigned int g_memoryManager_011f6238_2;
 
 // @fnv 0x00a5a040
-// src: XBOX_PDB 0x00a5a040
+// src: XBOX_RETAIL_PDB 0x00a5a040
 // pdb: NiAVObject::UpdateProperties | NiAVObject.obj | retail, upstream name already matches, high
 // pdb locals: spParentState
 void NiAVObject::UpdateProperties()
 {
     NiPropertyState* ps = 0;
-    ((FUN_0040fbf0_shell*)&DAT_011f42a0)->BSSpinLock_Lock(0);
-    if (reinterpret_cast<FUN_00a5e3a0_Helper*>(m_pkParent) != 0)
+    ((BSSpinLock*)&g_kPropertyLock)->BSSpinLock_Lock(0);
+    if (reinterpret_cast<MemoryManager_Helper*>(m_pkParent) != 0)
     {
-        reinterpret_cast<FUN_00a5e3a0_Helper*>(m_pkParent)->NiNode_UpdatePropertiesUpward(ps);
+        reinterpret_cast<MemoryManager_Helper*>(m_pkParent)->NiNode_UpdatePropertiesUpward(ps);
     }
     else
     {
-        void* pAlloc = ((FUN_00a5e3a0_Helper*)&DAT_011f6238)->Game_DoHeapAlloc(28);
+        void* pAlloc = ((MemoryManager_Helper*)&g_memoryManager_011f6238_2)->Game_DoHeapAlloc(28);
         if (pAlloc != 0)
         {
-            ps = ((FUN_00a5e3a0_Helper*)pAlloc)->FUN_00a89ab0();
+            ps = ((MemoryManager_Helper*)pAlloc)->NiPropertyState_Construct();
         }
         else
         {
@@ -824,12 +841,12 @@ void NiAVObject::UpdateProperties()
     if (p != 0)
     {
         p->NiPropertyState_dtor();
-        ((MemoryManager*)&DAT_011f6238)->Deallocate(p);
+        ((MemoryManager*)&g_memoryManager_011f6238_2)->Deallocate(p);
     }
-    DAT_011f42a4--;
-    if (DAT_011f42a4 == 0)
+    g_uiDebugTextLockDepth--;
+    if (g_uiDebugTextLockDepth == 0)
     {
-        DAT_011f42a0 = 0;
+        g_kPropertyLock = 0;
     }
 }
 
@@ -888,16 +905,17 @@ struct LoadedPtr
             InterlockedIncrement(&value->count);
     }
 
-    void FUN_0066b0d0(LoadedRef*);
+    void Reset_Class_0066b0d0(LoadedRef*);
 };
 struct LoadedArray
 {
-    void FUN_00a5a310(const LoadedPtr&) throw();
-    void NiAVObject_AttachProperty_00439fd0(const LoadedPtr&) throw();
+    void AddTail(const LoadedPtr&) throw();
+    void AttachProperty(const LoadedPtr&) throw();
 };
 
 // Reads a child count from the stream and loads each child into children, then loads the controller for newer versions.
 // @fnv 0x00a5a7f0
+// src: XBOX_RETAIL_PDB 0x00a5a7f0
 // pdb: NiAVObject::LinkObject | NiAVObject.obj | retail, call graph, medium
 // pdb params: kStream
 // pdb locals: uiListSize
@@ -912,7 +930,7 @@ void __fastcall LinkAVObject(NiAVObject* object, void*, NiStream* stream)
             count--;
             LoadedRef* raw = reinterpret_cast<LoadedRef*>(stream->GetLoadedObject());
             LoadedPtr child = raw;
-            reinterpret_cast<LoadedArray*>(&object->m_kPropertyList)->FUN_00a5a310(child);
+            reinterpret_cast<LoadedArray*>(&object->m_kPropertyList)->AddTail(child);
             if (raw && !InterlockedDecrement(&raw->count))
                 raw->DeleteThis();
         }
@@ -924,13 +942,13 @@ void __fastcall LinkAVObject(NiAVObject* object, void*, NiStream* stream)
             count--;
             LoadedRef* raw = reinterpret_cast<LoadedRef*>(stream->GetLoadedObject());
             LoadedPtr child = raw;
-            reinterpret_cast<LoadedArray*>(&object->m_kPropertyList)->NiAVObject_AttachProperty_00439fd0(child);
+            reinterpret_cast<LoadedArray*>(&object->m_kPropertyList)->AttachProperty(child);
             if (raw && !InterlockedDecrement(&raw->count))
                 raw->DeleteThis();
         }
         if (StreamField<unsigned int>(*stream, 0xd8) >= 0x05000013)
         {
-            reinterpret_cast<LoadedPtr*>(&object->m_spCollisionObject)->FUN_0066b0d0(reinterpret_cast<LoadedRef*>(stream->GetLoadedObject()));
+            reinterpret_cast<LoadedPtr*>(&object->m_spCollisionObject)->Reset_Class_0066b0d0(reinterpret_cast<LoadedRef*>(stream->GetLoadedObject()));
             LoadedRef* pController = reinterpret_cast<LoadedPtr*>(&object->m_spCollisionObject)->pointer;
             if (pController)
                 pController->ReadVersion(StreamField<unsigned int>(*stream, 0xd8), 0);
@@ -946,14 +964,14 @@ struct Stream
     unsigned short length;
     unsigned short active;
     unsigned short growth;
-    void FUN_0096ad30(unsigned int required);
-    void FUN_0096ae90(unsigned int index, unsigned int* value);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int required);
+    void SetAt_0096ae90(unsigned int index, unsigned int* value);
     __forceinline void Add(unsigned int value)
     {
         unsigned int index = length;
         if (index >= capacity)
-            FUN_0096ad30(index + growth);
-        FUN_0096ae90(index, &value);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + growth);
+        SetAt_0096ae90(index, &value);
     }
 };
 struct SerializedField
@@ -967,7 +985,7 @@ struct SerializedField
     unsigned int state18;
     unsigned int state1C;
     unsigned int state20;
-    unsigned int GetViewerString_00a59af0(const char* name);
+    unsigned int NiPoint3_GetViewerString(const char* name);
     unsigned int ToString(const char* pPrefix);
 };
 struct SmallField
@@ -975,7 +993,7 @@ struct SmallField
     unsigned int state0;
     unsigned int state4;
     unsigned int state8;
-    unsigned int GetViewerString_00a59af0(const char* pPrefix);
+    unsigned int NiPoint3_GetViewerString(const char* pPrefix);
     unsigned int ToString(const char* name);
 };
 struct IndexedElement
@@ -997,29 +1015,30 @@ unsigned int __cdecl NiGetViewerString_00a7d550(const char* name, float value);
 unsigned int __cdecl NiGetViewerString_00a7d5a0(unsigned int pcPrefix, IndexedElement* pvValue);
 struct TextSource
 {
-    unsigned int GetViewerString_00a7fb20(const char* name);
+    unsigned int GetViewerString(const char* name);
 };
-extern unsigned int DAT_011f4280;
-extern char DAT_011f4288;
-extern char DAT_0109b204, DAT_0109b1f8, DAT_0109b1e4, DAT_0109b1d4, DAT_0109b1c4, DAT_0109b1b0;
-extern char DAT_0109b1a0, DAT_0109b190, DAT_0109b184, DAT_0109b178, DAT_0109b164, DAT_0109b154;
-extern char DAT_0109b138, DAT_0109b124, DAT_0109b118, DAT_0109b10c;
+extern unsigned int NiAVObject_ms_RTTI;
+extern char g_defaultBound;
+extern char str_MBAppCulled, str_AlwaysDraw, str_MLocalTranslate, str_MLocalRotate, str_MFLocalScale, str_MWorldTranslate;
+extern char str_MWorldRotate, str_MWorldScale, str_WorldBound, str_SelUpdate, str_SelUpdateTransforms, str_SelUpdateRigid;
+extern char str_SelUpdatePropControllers, str_MSpCollisionObject, str_NoDecals, str_FixedBound;
 
 // @fnv 0x00a5ad00
+// src: XBOX_RETAIL_PDB 0x00a5ad00
 // pdb: NiAVObject::GetViewerStrings | NiAVObject.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: kPos, pkProperty
 void __fastcall GetAVViewerStrings(NiAVObject* object, void*, Stream* stream)
 {
     NiObjectNET_GetViewerStrings(stream);
-    stream->Add(NiViewerStrings_NiGetViewerString_Title(DAT_011f4280));
+    stream->Add(NiViewerStrings_NiGetViewerString_Title(NiAVObject_ms_RTTI));
     union FlagWord
     {
         unsigned int word;
         unsigned char byte;
     } firstFlag;
     firstFlag.byte = static_cast<unsigned char>(object->m_uFlags) & 1;
-    stream->Add(NiGetViewerString(&DAT_0109b204, firstFlag.word));
+    stream->Add(NiGetViewerString(&str_MBAppCulled, firstFlag.word));
     unsigned char bFlag11 = static_cast<unsigned char>(object->m_uFlags >> 11) & 1;
     if (bFlag11)
     {
@@ -1029,43 +1048,43 @@ void __fastcall GetAVViewerStrings(NiAVObject* object, void*, Stream* stream)
             unsigned char byte;
         } flag11;
         flag11.byte = bFlag11;
-        stream->Add(NiGetViewerString(&DAT_0109b1f8, flag11.word));
+        stream->Add(NiGetViewerString(&str_AlwaysDraw, flag11.word));
     }
-    stream->Add((*reinterpret_cast<SmallField*>(&object->m_kLocal.m_Translate)).GetViewerString_00a59af0(&DAT_0109b1e4));
-    stream->Add((*reinterpret_cast<SerializedField*>(&object->m_kLocal.m_Rotate)).ToString(&DAT_0109b1d4));
-    stream->Add(NiGetViewerString_00a7d550(&DAT_0109b1c4, object->m_kLocal.m_fScale));
-    stream->Add((*reinterpret_cast<SmallField*>(&object->m_kWorld.m_Translate)).GetViewerString_00a59af0(&DAT_0109b1b0));
-    stream->Add((*reinterpret_cast<SerializedField*>(&object->m_kWorld.m_Rotate)).ToString(&DAT_0109b1a0));
-    stream->Add(NiGetViewerString_00a7d550(&DAT_0109b190, object->m_kWorld.m_fScale));
-    stream->Add((reinterpret_cast<TextSource*>(object->m_kWorldBound) ? reinterpret_cast<TextSource*>(object->m_kWorldBound) : reinterpret_cast<TextSource*>(&DAT_011f4288))->GetViewerString_00a7fb20(&DAT_0109b184));
+    stream->Add((*reinterpret_cast<SmallField*>(&object->m_kLocal.m_Translate)).NiPoint3_GetViewerString(&str_MLocalTranslate));
+    stream->Add((*reinterpret_cast<SerializedField*>(&object->m_kLocal.m_Rotate)).ToString(&str_MLocalRotate));
+    stream->Add(NiGetViewerString_00a7d550(&str_MFLocalScale, object->m_kLocal.m_fScale));
+    stream->Add((*reinterpret_cast<SmallField*>(&object->m_kWorld.m_Translate)).NiPoint3_GetViewerString(&str_MWorldTranslate));
+    stream->Add((*reinterpret_cast<SerializedField*>(&object->m_kWorld.m_Rotate)).ToString(&str_MWorldRotate));
+    stream->Add(NiGetViewerString_00a7d550(&str_MWorldScale, object->m_kWorld.m_fScale));
+    stream->Add((reinterpret_cast<TextSource*>(object->m_kWorldBound) ? reinterpret_cast<TextSource*>(object->m_kWorldBound) : reinterpret_cast<TextSource*>(&g_defaultBound))->GetViewerString(&str_WorldBound));
     union FlagWord1
     {
         unsigned int word;
         unsigned char byte;
     } flag1;
     flag1.byte = static_cast<unsigned char>(object->m_uFlags >> 1) & 1;
-    stream->Add(NiGetViewerString(&DAT_0109b178, flag1.word));
+    stream->Add(NiGetViewerString(&str_SelUpdate, flag1.word));
     union FlagWord2
     {
         unsigned int word;
         unsigned char byte;
     } flag2;
     flag2.byte = static_cast<unsigned char>(object->m_uFlags >> 2) & 1;
-    stream->Add(NiGetViewerString(&DAT_0109b164, flag2.word));
+    stream->Add(NiGetViewerString(&str_SelUpdateTransforms, flag2.word));
     union FlagWord4
     {
         unsigned int word;
         unsigned char byte;
     } flag4;
     flag4.byte = static_cast<unsigned char>(object->m_uFlags >> 4) & 1;
-    stream->Add(NiGetViewerString(&DAT_0109b154, flag4.word));
+    stream->Add(NiGetViewerString(&str_SelUpdateRigid, flag4.word));
     union FlagWord3
     {
         unsigned int word;
         unsigned char byte;
     } flag3;
     flag3.byte = static_cast<unsigned char>(object->m_uFlags >> 3) & 1;
-    stream->Add(NiGetViewerString(&DAT_0109b138, flag3.word));
+    stream->Add(NiGetViewerString(&str_SelUpdatePropControllers, flag3.word));
     if (object->m_kPropertyList.m_kItemCount.m_uiCount)
     {
         NiTListItem<IndexedElement*>* node = reinterpret_cast<NiTListItem<IndexedElement*>*>(object->m_kPropertyList.m_pkHead);
@@ -1076,7 +1095,7 @@ void __fastcall GetAVViewerStrings(NiAVObject* object, void*, Stream* stream)
             unsigned int next = NiGetViewerString_00a7d5a0(key, element);
             unsigned int index = stream->length;
             if (index >= stream->capacity)
-                stream->FUN_0096ad30(index + stream->growth);
+                stream->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + stream->growth);
             if (index >= stream->length)
             {
                 stream->length = index + 1;
@@ -1096,7 +1115,7 @@ void __fastcall GetAVViewerStrings(NiAVObject* object, void*, Stream* stream)
         }
     }
     if (object->m_spCollisionObject.m_pObject)
-        stream->Add(NiGetViewerString_00a7d5a0((unsigned int)&DAT_0109b124, reinterpret_cast<IndexedElement*>(object->m_spCollisionObject.m_pObject)));
+        stream->Add(NiGetViewerString_00a7d5a0((unsigned int)&str_MSpCollisionObject, reinterpret_cast<IndexedElement*>(object->m_spCollisionObject.m_pObject)));
     unsigned char bFlag10 = static_cast<unsigned char>(object->m_uFlags >> 10) & 1;
     if (bFlag10)
     {
@@ -1106,7 +1125,7 @@ void __fastcall GetAVViewerStrings(NiAVObject* object, void*, Stream* stream)
             unsigned char byte;
         } flag10;
         flag10.byte = bFlag10;
-        stream->Add(NiGetViewerString(&DAT_0109b118, flag10.word));
+        stream->Add(NiGetViewerString(&str_NoDecals, flag10.word));
     }
     unsigned char bit13 = static_cast<unsigned char>(object->m_uFlags >> 13) & 1;
     if (bit13)
@@ -1117,7 +1136,7 @@ void __fastcall GetAVViewerStrings(NiAVObject* object, void*, Stream* stream)
             unsigned char byte;
         } flag13;
         flag13.byte = bit13;
-        stream->Add(NiGetViewerString(&DAT_0109b10c, flag13.word));
+        stream->Add(NiGetViewerString(&str_FixedBound, flag13.word));
     }
 }
 
@@ -1131,6 +1150,7 @@ inline bool GetAVSelectiveTransforms(const NiAVObject* object)
 }
 
 // @fnv 0x00a59fd0
+// src: XBOX_DEBUG_PDB 0x00a59fd0
 // pdb: NiAVObject::UpdateRigidDownwardPass | NiAVObject.obj | debug, upstream name already matches, high
 // pdb params: UpdateData, uFlags
 // pdb locals: boldUpdateValue
@@ -1150,12 +1170,13 @@ void NiAVObject::UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int 
 
 // 0x00c6c760  ret 0xc
 // @fnv 0x00c6c760
-// src: COMMUNITY 0x00c6c760
+// src: EXE 0x00c6c760
 void __stdcall nullsub_34(int, int, int)
 {}
 
 // Returns the first attached property of the requested type.
 // @fnv 0x00a59d30
+// src: XBOX_RETAIL_PDB 0x00a59d30
 // pdb: NiAVObject::GetProperty | NiAVObject.obj | retail, upstream name already matches, high
 // pdb params: iType
 // pdb locals: kPos, pkProperty
@@ -1253,6 +1274,7 @@ inline void SetAVBit(NiAVObject* object, bool value, unsigned int mask)
 }
 
 // @fnv 0x00a5a450
+// src: XBOX_RETAIL_PDB 0x00a5a450
 // pdb: NiAVObject::SetSelectiveUpdateFlags | NiAVObject.obj | retail, upstream name already matches, high
 // pdb params: bSelectiveUpdate, bSelectiveUpdateTransforms, bRigid
 // pdb locals: bSelectiveUpdatePropertyControllers
@@ -1297,12 +1319,12 @@ struct A5a260CompareBase
     virtual void v20() = 0;
     virtual void v21() = 0;
     virtual void v22() = 0;
-    virtual bool FUN_00a5a260(A5a260CompareBase*) = 0;
+    virtual bool NiAVObject_IsEqual(A5a260CompareBase*) = 0;
 };
 
 struct A5a260CompareField
 {
-    bool __thiscall FUN_00a86c30(A5a260CompareField*);
+    bool __thiscall CompareSub(A5a260CompareField*);
 };
 
 inline A5a260CompareBase*& GetNext_a5a(NiTListItem<A5a260CompareBase*>*& pos)
@@ -1314,6 +1336,7 @@ inline A5a260CompareBase*& GetNext_a5a(NiTListItem<A5a260CompareBase*>*& pos)
 
 // Returns false when the flag bit, field comparison, property list, or collision comparison does not match.
 // @fnv 0x00a5a260
+// src: XBOX_RETAIL_PDB 0x00a5a260
 // pdb: NiAVObject::IsEqual | NiAVObject.obj | retail, call graph (shared callers), high
 // pdb params: pkObject
 // pdb locals: pkCO2, pkAVObject, uiCount0, uiCount1, pkCO1, kPos1, kPos0, pkProperty1, pkProperty0
@@ -1327,7 +1350,7 @@ bool __fastcall CompareAVObjects(NiAVObject* object, void*, NiObject* pkObject)
     if ((static_cast<unsigned char>(object->m_uFlags) ^ *reinterpret_cast<volatile unsigned char*>(&other->m_uFlags)) & 1)
         return false;
 
-    if (reinterpret_cast<A5a260CompareField*>(&object->m_kLocal)->FUN_00a86c30(reinterpret_cast<A5a260CompareField*>(&other->m_kLocal)))
+    if (reinterpret_cast<A5a260CompareField*>(&object->m_kLocal)->CompareSub(reinterpret_cast<A5a260CompareField*>(&other->m_kLocal)))
         return false;
 
     unsigned int count = object->m_kPropertyList.m_kItemCount.m_uiCount;
@@ -1346,7 +1369,7 @@ bool __fastcall CompareAVObjects(NiAVObject* object, void*, NiObject* pkObject)
                 return false;
             if (!property0 && property1)
                 return false;
-            if (property0 && !property0->FUN_00a5a260(property1))
+            if (property0 && !property0->NiAVObject_IsEqual(property1))
                 return false;
         }
     }
@@ -1355,7 +1378,7 @@ bool __fastcall CompareAVObjects(NiAVObject* object, void*, NiObject* pkObject)
     A5a260CompareBase* collision1 = reinterpret_cast<A5a260CompareBase*>(other->m_spCollisionObject.m_pObject);
     if (collision0 && collision1)
     {
-        if (!collision0->FUN_00a5a260(collision1))
+        if (!collision0->NiAVObject_IsEqual(collision1))
             return false;
     }
     else if (collision0 != collision1)
@@ -1367,12 +1390,12 @@ bool __fastcall CompareAVObjects(NiAVObject* object, void*, NiObject* pkObject)
 
 #include <string.h>
 
-extern const float DAT_011f426c;
+extern const float ZERO_011f426c;
 struct LoadVector
 {
     float x, y, z;
-    void FUN_00a59be0(NiStream&);
-    bool _Call_439090(const void*);
+    void LoadBinary(NiStream&);
+    bool Equal(const void*);
 };
 struct Matrix3x3
 {
@@ -1434,6 +1457,7 @@ LegacyData* __cdecl InvokeNamedFunction(const char*);
 
 // Reads flags, translation, rotation, and scale, then handles legacy collision data and version-dependent flag updates.
 // @fnv 0x00a5a510
+// src: XBOX_RETAIL_PDB 0x00a5a510
 // pdb: NiAVObject::LoadBinary | NiAVObject.obj | retail, string-set bridge, high
 // pdb params: kStream
 // pdb locals: usf, usFlags, kVel, pkBV, usPropagationBits, bABV, pkObj, kInitData
@@ -1471,7 +1495,7 @@ void __fastcall LoadAVObject(NiAVObject* object, void*, NiStream& stream)
         object->m_uFlags = (object->m_uFlags & ~255u) << 1;
         object->m_uFlags |= (unsigned char)low;
     }
-    reinterpret_cast<LoadVector*>(&object->m_kLocal.m_Translate)->FUN_00a59be0(stream);
+    reinterpret_cast<LoadVector*>(&object->m_kLocal.m_Translate)->LoadBinary(stream);
     reinterpret_cast<Matrix3x3*>(&object->m_kLocal.m_Rotate)->LoadFromStream(stream);
     StreamField<NiBinaryStream*>(stream, 0x24c)->Read(&object->m_kLocal.m_fScale, 4);
     if (StreamField<unsigned int>(stream, 0xd8) < 0x05000013)
@@ -1481,7 +1505,7 @@ void __fastcall LoadAVObject(NiAVObject* object, void*, NiStream& stream)
         object->m_uFlags = (object->m_uFlags >> 3) & 0xfffe;
         object->m_uFlags |= low & 1;
         LoadVector oldTranslation = {0.0f, 0.0f, 0.0f};
-        oldTranslation.FUN_00a59be0(stream);
+        oldTranslation.LoadBinary(stream);
         stream.ReadUnsignedInteger();
         unsigned char enabled;
         unsigned int oldEnabled;
@@ -1496,7 +1520,7 @@ void __fastcall LoadAVObject(NiAVObject* object, void*, NiStream& stream)
         }
         if (strcmp(reinterpret_cast<char*>(&stream) + 0x3bc, "NiCollisionSwitch") == 0 && !((unsigned char)(object->m_uFlags >> 3) & 1))
             mode = 4;
-        if (enabled || oldTranslation._Call_439090(&DAT_011f426c) || (unsigned short)mode != 2)
+        if (enabled || oldTranslation.Equal(&ZERO_011f426c) || (unsigned short)mode != 2)
         {
             LegacyData* data = InvokeNamedFunction("NiCollisionData");
             if (data)
@@ -1528,7 +1552,7 @@ void __fastcall LoadAVObject(NiAVObject* object, void*, NiStream& stream)
     object->m_uFlags = (object->m_uFlags & ~0x10u) | 0x8000e;
 }
 
-namespace fnv_00a89960 {
+namespace fnv_Reset {
 #include <windows.h>
 
 struct WorkerProperty
@@ -1554,12 +1578,12 @@ struct WorkerPointer
         return *this;
     }
 };
-extern WorkerProperty* DAT_011f4410;
-extern WorkerProperty* DAT_011f5d28;
-extern WorkerProperty* DAT_011f4a64;
-extern WorkerProperty* DAT_011f5ae8;
-extern WorkerProperty* DAT_011f4a14;
-extern WorkerProperty* DAT_011f49ac;
+extern WorkerProperty* g_spDefaultAlphaProperty;
+extern WorkerProperty* g_spDefaultCullingProperty;
+extern WorkerProperty* g_pkSharedCachedProperty;
+extern WorkerProperty* g_spDefaultShadeProperty;
+extern WorkerProperty* g_spDefaultStencilProperty;
+extern WorkerProperty* lastProperty;
 struct WorkerProperties
 {
     WorkerPointer alpha;
@@ -1572,20 +1596,20 @@ struct WorkerProperties
 };
 // Assigns six global WorkerProperty pointers to the corresponding WorkerPointer members.
 // @fnv 0x00a89960
-// src: XBOX_PDB 0x00a89960
+// src: XBOX_RETAIL_PDB 0x00a89960
 // pdb: NiPropertyState::Reset | NiPropertyState.obj | retail, upstream name already matches, high
 void WorkerProperties::NiPropertyState_Reset()
 {
-    alpha = DAT_011f4410;
-    culling = DAT_011f5d28;
-    material = DAT_011f4a64;
-    shading = DAT_011f5ae8;
-    stencil = DAT_011f4a14;
-    depth = DAT_011f49ac;
+    alpha = g_spDefaultAlphaProperty;
+    culling = g_spDefaultCullingProperty;
+    material = g_pkSharedCachedProperty;
+    shading = g_spDefaultShadeProperty;
+    stencil = g_spDefaultStencilProperty;
+    depth = lastProperty;
 }
-}  // namespace fnv_00a89960
+}  // namespace fnv_Reset
 
-namespace fnv_00a5a170 {
+namespace fnv_PushLocalProperties {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
@@ -1676,20 +1700,20 @@ struct A170Lock
             m_pOwnerObject = 0;
     }
 };
-extern A170Lock DAT_011f42a0;
+extern A170Lock g_kPropertyLock;
 
 struct A170Heap
 {
     void* __thiscall Game_DoHeapAlloc(unsigned int);
 };
-extern A170Heap DAT_011f6238;
+extern A170Heap g_memoryManager_011f6238_2;
 
 struct A170Set
 {
-    A170Set* __thiscall FUN_00a89810(A170Set* src);
+    A170Set* __thiscall CopyScreenPropertyState(A170Set* src);
 };
 
-}  // namespace fnv_00a5a170
+}  // namespace fnv_PushLocalProperties
 
 // Copies attached properties into a new or existing property state.
 // @fnv 0x00a5a170
@@ -1704,25 +1728,25 @@ void NiAVObject::PushLocalProperties(NiPropertyState* pkParentState, bool bCopyO
         aspPropertyState = pkParentState;
         return;
     }
-    fnv_00a5a170::DAT_011f42a0.BSSpinLock_Lock(0);
+    fnv_PushLocalProperties::g_kPropertyLock.BSSpinLock_Lock(0);
     NiPropertyState* result;
     if (bCopyOnChange)
     {
-        void* p = fnv_00a5a170::DAT_011f6238.Game_DoHeapAlloc(0x1c);
-        result = p ? reinterpret_cast<NiPropertyState*>(((fnv_00a5a170::A170Set*)p)->FUN_00a89810(reinterpret_cast<fnv_00a5a170::A170Set*>(pkParentState))) : 0;
+        void* p = fnv_PushLocalProperties::g_memoryManager_011f6238_2.Game_DoHeapAlloc(0x1c);
+        result = p ? reinterpret_cast<NiPropertyState*>(((fnv_PushLocalProperties::A170Set*)p)->CopyScreenPropertyState(reinterpret_cast<fnv_PushLocalProperties::A170Set*>(pkParentState))) : 0;
     }
     else
     {
         result = pkParentState;
     }
-    fnv_00a5a170::A170Ptr* slots = (fnv_00a5a170::A170Ptr*)result;
-    NiTListItem<fnv_00a5a170::A170Obj*>* node = reinterpret_cast<NiTListItem<fnv_00a5a170::A170Obj*>*>(this->m_kPropertyList.m_pkHead);
+    fnv_PushLocalProperties::A170Ptr* slots = (fnv_PushLocalProperties::A170Ptr*)result;
+    NiTListItem<fnv_PushLocalProperties::A170Obj*>* node = reinterpret_cast<NiTListItem<fnv_PushLocalProperties::A170Obj*>*>(this->m_kPropertyList.m_pkHead);
     while (node)
     {
-        fnv_00a5a170::A170Obj* pElement = fnv_00a5a170::A170GetNext(node);
+        fnv_PushLocalProperties::A170Obj* pElement = fnv_PushLocalProperties::A170GetNext(node);
         if (pElement && pElement->GetIndex() <= 7)
             slots[pElement->GetIndex()] = pElement;
     }
-    fnv_00a5a170::DAT_011f42a0.Unlock();
+    fnv_PushLocalProperties::g_kPropertyLock.Unlock();
     aspPropertyState = result;
 }

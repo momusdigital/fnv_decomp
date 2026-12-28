@@ -18,6 +18,7 @@
 #include "../../../include/SETTING_VALUE.h"
 #include "../../../include/BGSTerrainManager.h"
 // @fnv 0x0063fd90
+// src: XBOX_DEBUG_PDB 0x0063fd90
 // pdb: Stars::Initialize | Stars.obj | debug, upstream name already matches, high
 // pdb params: apSkyRoot
 void Stars::Initialize(NiNode* apSkyRoot)
@@ -27,9 +28,9 @@ void Stars::Initialize(NiNode* apSkyRoot)
 
 
 // @fnv 0x0043fa80
-// src: XBOX_PDB 0x0043fa80
+// src: XBOX_DEBUG_PDB 0x0043fa80
 // pdb: NiPointer<NiGeometryData>::~NiPointer<NiGeometryData> | ModelLoader.obj | debug, call graph, medium
-void NiAVObject::SetRotate_0043fa80(const NiMatrix3& kRot)
+void NiAVObject::NiPointer_NiGeometryData_Destruct(const NiMatrix3& kRot)
 {
     m_kLocal.m_Rotate = kRot;
 }
@@ -41,7 +42,7 @@ struct blob16
 typedef char _sizecheck_NiQuaternion[sizeof(NiQuaternion) == 16 ? 1 : -1];
 
 // @fnv 0x004f0160
-// src: COMMUNITY 0x004f0160
+// src: XBOX_DEBUG_PDB 0x004f0160
 // pdb: NiAVObject::SetRotate | BSBipNode.obj | debug, object-file gap fill, medium
 // pdb params: kQuat
 void NiAVObject::NiNode_SetRotate(const NiQuaternion& rotation)
@@ -50,7 +51,7 @@ void NiAVObject::NiNode_SetRotate(const NiQuaternion& rotation)
 }
 
 class GameSettingCollection;
-namespace fnv_00640020 {
+namespace fnv_Update {
 struct blob12
 {
     char b[12];
@@ -62,13 +63,13 @@ struct blob16
 typedef char _sizecheck_NiPoint3[sizeof(NiPoint3) == 12 ? 1 : -1];
 
 using ::SettingT;
-class GlobalObject_0040e0b0 : public SettingT<GameSettingCollection>
+class ConstructGameFloatSetting_GlobalObject : public SettingT<GameSettingCollection>
 {
 };
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting79;
-extern GlobalObject_0040e0b0 g_011ccdc4;
-extern GlobalObject_0040e0b0 g_011ccddc;
-extern GlobalObject_0040e0b0 g_011cce30;
+extern SettingT<GameSettingCollection> fStarsRotateDays;
+extern ConstructGameFloatSetting_GlobalObject fStarsRotateXAxis;
+extern ConstructGameFloatSetting_GlobalObject fStarsRotateZAxis;
+extern ConstructGameFloatSetting_GlobalObject fStarsRotateYAxis;
 class Calendar
 {
   public:
@@ -77,16 +78,17 @@ class Calendar
 extern Calendar g_calendar;
 float __cdecl fmodf(float, float);
 
-}  // namespace fnv_00640020
+}  // namespace fnv_Update
 
 // Updates the stars node's fade alpha from the sky hour, recolors star geometry, and rotates the stars node by the elapsed game time.
 // @fnv 0x00640020
+// src: XBOX_RETAIL_PDB 0x00640020
 // pdb: Stars::Update | Stars.obj | retail, upstream name already matches, high
 // pdb params: apSky, afSecondsPassed
 // pdb locals: fhour, fSunsetBegin, fBeginFadeIn, fSunriseBegin, fSunsetEnd, fEndFadeOut, fSunriseEnd, icount, colorThisFrame, pchild, felapsed, axis, fangle, pstarsgeo, i, pStarsProp
 void Stars::Update(Sky* apSky, float afSecondsPassed)
 {
-    using namespace fnv_00640020;
+    using namespace fnv_Update;
     if (!apSky->GetAudioBackendData())
         return;
     float fhour = apSky->GetFieldEC();
@@ -150,9 +152,9 @@ void Stars::Update(Sky* apSky, float afSecondsPassed)
             }
             lastColor = colorThisFrame;
             float felapsed = g_calendar.GetDaysPassed() + apSky->GetFieldEC() / 24.0;
-            float fangle = fmodf(felapsed, originalRuntimeFloatSetting79.Float()[0]) * 6.2831854820251465 /
-                           originalRuntimeFloatSetting79.Float()[0];
-            NiPoint3 axis(g_011ccdc4.Float()[0], g_011cce30.Float()[0], g_011ccddc.Float()[0]);
+            float fangle = fmodf(felapsed, fStarsRotateDays.Float()[0]) * 6.2831854820251465 /
+                           fStarsRotateDays.Float()[0];
+            NiPoint3 axis(fStarsRotateXAxis.Float()[0], fStarsRotateYAxis.Float()[0], fStarsRotateZAxis.Float()[0]);
             axis.ComputeMagnitude();
             if ((NiNode*)spStars)
                 ((NiNode*)spStars)->SetLocalRotation(fangle, axis.x, axis.y, axis.z);
@@ -164,6 +166,7 @@ void Stars::Update(Sky* apSky, float afSecondsPassed)
     }
 }
 // @fnv 0x0063fd20
+// src: XBOX_RETAIL_PDB 0x0063fd20
 // pdb: Stars::~Stars | Stars.obj | retail, upstream name already matches, high
 Stars::~Stars()
 {
@@ -181,11 +184,11 @@ class Model
     ~Model();
     NiNode* GetObject3D();
 };
-extern const char* const DAT_011f4428;
+extern const char* const xNodeRTTI;
 bool __cdecl NiObject_IsKindOf(const void*, NiNode*);
 void __cdecl FNV_Warning(const char*);
 // @fnv 0x0063fdb0
-// src: XBOX_PDB 0x0063fdb0
+// src: XBOX_RETAIL_PDB 0x0063fdb0
 // pdb: Stars::LoadGeometry | Stars.obj | retail, upstream name already matches, high
 // pdb params: apFilename
 // pdb locals: model, stream, strTemp
@@ -201,7 +204,7 @@ void Stars::LoadGeometry(const char* apFilename)
     {
         BSStream stream;
         if (!stream.BSStream_Load(fileName, false) || stream.NiStream_GetObjectCount() != 1 ||
-            !NiObject_IsKindOf(&DAT_011f4428, stream.NiStream_GetObjectAt(0)))
+            !NiObject_IsKindOf(&xNodeRTTI, stream.NiStream_GetObjectAt(0)))
         {
             FNV_Warning("DEFAULT: Cannot load the stars.");
             spRoot->NiAVObject_SetDisplayObject(false);

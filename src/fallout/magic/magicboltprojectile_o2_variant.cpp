@@ -8,22 +8,22 @@ struct RefH
 {
     bool IsDeleted() const;
 };
-struct FUN_00811930_shell : RefH
+struct IsNotDeleted_Class : RefH
 {
     bool IsNotDeleted() const;
 };
-extern int DAT_011ae61c;
+extern int g_iBoltVerticesPerSegment;
 void BoltShader_SetSubSegmentCount(int value);
-struct FUN_008133d0_shell
+struct MagicBoltProjectile_SetState_Class
 {
     void MagicBoltProjectile_SetState(int value);
 };
 
 // 0x00bc2360 indexes a 16-byte particle-position stream; NiPoint3 would change the stride to 12.
-struct EmitterPosition4View_00bc2360 { float x, y, z, w; };
+struct BoltShaderProperty_EmitterPosition4View { float x, y, z, w; };
 #include <stdlib.h>
 #include <math.h>
-double FUN_00ec9e10(double);
+double CeilDouble(double);
 inline float rounded(float value)
 {
     float result = (float)ceil(value);
@@ -60,7 +60,7 @@ struct Emitter
     unsigned int unk054;
     unsigned int unk058;
     unsigned int unk05c;
-    EmitterPosition4View_00bc2360* positions;
+    BoltShaderProperty_EmitterPosition4View* positions;
     unsigned int unk064;
     unsigned int unk068;
     unsigned int unk06c;
@@ -134,7 +134,7 @@ struct Emitter
     void BoltShaderProperty_InitSegmentData();
 };
 // @fnv 0x00bc2360
-// src: XBOX_PDB 0x00bc2360
+// src: XBOX_RETAIL_PDB 0x00bc2360
 // pdb: BoltShaderProperty::InitSegmentData | BoltShaderProperty.obj | retail, upstream name already matches, high
 // pdb locals: imaxSegments, ibolt
 void Emitter::BoltShaderProperty_InitSegmentData()

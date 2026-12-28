@@ -37,22 +37,22 @@ int __cdecl CompareByNestedValue(int** ppLeft, int** ppRight)
     return *(int**)(*(ppLeft + 1) + 5) < *(int**)(*(ppRight + 1) + 5);
 }
 
-struct FUN_00d97710_class
+struct ClearEntryByKey_Class
 {
     void ClearEntryByKey(int);
 };
-struct FUN_00d0a270_class
+struct ClearEntryForOffsetKey_Class
 {
     void* p0;
     void* p4;
     void* p8;
     void* pc;
-    FUN_00d97710_class* pv;
+    ClearEntryByKey_Class* pv;
     void ClearEntryByKey_Thunk(int ai);
 };
 // @fnv 0x00d0a270
 // src: GUESS 0x00d0a270 (confidence: medium)
-void FUN_00d0a270_class::ClearEntryByKey_Thunk(int ai)
+void ClearEntryForOffsetKey_Class::ClearEntryByKey_Thunk(int ai)
 {
     pv->ClearEntryByKey(ai + 0x10);
 }
@@ -67,45 +67,46 @@ D107A0RTTI* __cdecl Runtime_GetD107A0RTTIAddress()
     return &g_D107A0RTTI;
 }
 
-extern int DAT_010cd54c;
+extern int hkpNullAgent_vtable;
 
-struct FUN_00d107b0
+struct ConstructNullAgent_Class
 {
     void** vft;
     unsigned short a;
     unsigned short b;
     int c;
-    FUN_00d107b0();
+    ConstructNullAgent_Class();
 };
 
 // @fnv 0x00d107b0
-FUN_00d107b0::FUN_00d107b0()
+// src: GUESS 0x00d107b0 (confidence: high)
+ConstructNullAgent_Class::ConstructNullAgent_Class()
 {
     b = 1;
     c = 0;
-    vft = (void**)&DAT_010cd54c;
+    vft = (void**)&hkpNullAgent_vtable;
 }
 
-struct FUN_00c9ce00_cls
+struct hkpEntity_View
 {
     void hkpEntity_ctor(int);
 };
 
 // @fnv 0x00d1f180
-// src: GUESS 0x00d1f180 (confidence: low)
-void __cdecl Object_ProcessState_00d1f180(FUN_00c9ce00_cls* obj, int v)
+// src: HAVOK_SRC 0x00d1f180
+void __cdecl finishLoadedObjecthkpEntity(hkpEntity_View* obj, int v)
 {
     if (obj)
         obj->hkpEntity_ctor(v);
 }
 
-struct FUN_00d1fa20_t
+struct ResetEntries_Class
 {
     int m_uiCount;
     void ResetEntries();
 };
 // @fnv 0x00d1fa20
-void FUN_00d1fa20_t::ResetEntries()
+void ResetEntries_Class::ResetEntries()
 {
     for (int i = 0; i < *(int*)((char*)this + 0x1c); ++i)
         *(unsigned int*)((char*)*(unsigned char**)((char*)this + 0x18) + i * 4) = 1;
@@ -121,9 +122,9 @@ public:
 };
 
 hkMemoryRouter* hkMemoryRouter_getInstance();
-extern "C" void __cdecl FUN_00ec44d0(void* dst, const void* src, unsigned int size);
+extern "C" void __cdecl _memmove_00ec44d0(void* dst, const void* src, unsigned int size);
 
-struct FUN_00d06c30_cls
+struct hkSmallArrayUtil
 {
     char* m_pData;
     unsigned short m_usElementCount;
@@ -131,16 +132,16 @@ struct FUN_00d06c30_cls
 };
 
 // @fnv 0x00d06c30
-// src: HAVOK_LIB 0x00d06c30
+// src: XBOX_RETAIL_PDB 0x00d06c30
 // pdb: hkSmallArrayUtil::_reserve | hkSmallArray.obj | retail, upstream name already matches, high
 // pdb params: array, numElem, sizeElem
 // pdb locals: assertBuf, ostr
-extern "C" void __cdecl hkSmallArrayUtil__reserve(FUN_00d06c30_cls* array, unsigned int numElem, unsigned int sizeElem)
+extern "C" void __cdecl hkSmallArrayUtil__reserve(hkSmallArrayUtil* array, unsigned int numElem, unsigned int sizeElem)
 {
     hkMemoryRouter* holder = hkMemoryRouter_getInstance();
     Allocator* alloc = reinterpret_cast<Allocator*>(holder->m_heap);
     char* newBuf = (char*)alloc->Alloc(numElem * sizeElem);
-    FUN_00ec44d0(newBuf, array->m_pData, array->m_usElementCount * sizeElem);
+    _memmove_00ec44d0(newBuf, array->m_pData, array->m_usElementCount * sizeElem);
     if ((array->m_usCap & 0x8000) == 0)
     {
         unsigned int size = (array->m_usCap & 0x3fff) * sizeElem;
@@ -153,19 +154,19 @@ extern "C" void __cdecl hkSmallArrayUtil__reserve(FUN_00d06c30_cls* array, unsig
     array->m_usCap = (unsigned short)((array->m_usCap & 0x4000) | (unsigned short)numElem);
 }
 
-class FUN_00d07910_cls;
+class NotifyElements_Class;
 
-class FUN_00d07910_elem
+class NotifyElements_elem
 {
   public:
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0C();
-    virtual void v10(FUN_00d07910_cls* owner);
+    virtual void v10(NotifyElements_Class* owner);
 };
 
-class FUN_00d07910_cls
+class NotifyElements_Class
 {
   public:
     int unk00;
@@ -206,7 +207,7 @@ class FUN_00d07910_cls
     int unk8C;
     int unk90;
     int unk94;
-    FUN_00d07910_elem** m_98;
+    NotifyElements_elem** m_98;
     int m_9C;
     void NotifyElements();
 };
@@ -214,14 +215,14 @@ class FUN_00d07910_cls
 // Iterates the m_98 element array backwards and calls v10(this) on each non-null element.
 // @fnv 0x00d07910
 // pdb: hkpPhantom::firePhantomDeleted | hkpPhantom.obj | retail, object-file run extension, low
-void FUN_00d07910_cls::NotifyElements()
+void NotifyElements_Class::NotifyElements()
 {
     for (int i = m_9C - 1; i >= 0; --i)
     {
-        FUN_00d07910_elem** ppSlot = &m_98[i];
+        NotifyElements_elem** ppSlot = &m_98[i];
         if (m_98[i] != 0)
         {
-            FUN_00d07910_elem* e = *ppSlot;
+            NotifyElements_elem* e = *ppSlot;
             e->v10(this);
         }
     }
@@ -229,8 +230,8 @@ void FUN_00d07910_cls::NotifyElements()
 
 // File-static helper with a compiler-chosen register convention.
 // @fnv 0x00d10ab0
-// src: GUESS 0x00d10ab0 (confidence: low)
-static __declspec(noinline) unsigned int Runtime_EvaluateValue_00d10ab0(unsigned int uiValue)
+// src: GUESS 0x00d10ab0 (confidence: high)
+static __declspec(noinline) unsigned int IncrementAndSetOddBit(unsigned int uiValue)
 {
     if (uiValue != 0xffff)
         uiValue++;
@@ -239,14 +240,14 @@ static __declspec(noinline) unsigned int Runtime_EvaluateValue_00d10ab0(unsigned
 
 unsigned int D10AB0NextOdd(const unsigned int* puiValue)
 {
-    return Runtime_EvaluateValue_00d10ab0(*puiValue);
+    return IncrementAndSetOddBit(*puiValue);
 }
 
 extern int hkpEntitySmallArraySerializeOverrideTypeClass; // src: XBOX_RETAIL_PDB 0x01268838 (old: DAT_01268838/g_01268838)
 
 // @fnv 0x00d1f110
 // src: GUESS 0x00d1f110 (confidence: low)
-int* __cdecl Runtime_GetDAT01268838Address()
+int* __cdecl Runtime_GethkpEntitySmallArraySerializeOverrideTypeClassAddress()
 {
     return &hkpEntitySmallArraySerializeOverrideTypeClass;
 }
@@ -255,16 +256,16 @@ extern int hkpEntitySpuCollisionCallbackClass; // src: XBOX_RETAIL_PDB 0x0126886
 
 // @fnv 0x00d1f130
 // src: GUESS 0x00d1f130 (confidence: low)
-void* __cdecl Runtime_GetUnk01268868Address()
+void* __cdecl Runtime_GetUnkhkpEntitySpuCollisionCallbackClassAddress()
 {
     return &hkpEntitySpuCollisionCallbackClass;
 }
 
-// FUN_00d1f140 : a one-line function - getter
+// GetEntityExtendedListenersClass : a one-line function - getter
 extern int hkpEntityExtendedListenersClass; // src: XBOX_RETAIL_PDB 0x01268898 (old: g_01268898/g_target_00d1f140)
 // @fnv 0x00d1f140
-// src: GUESS 0x00d1f140 (confidence: low)
-void* Object_GetGlobalObjectAddress_00d1f140()
+// src: GUESS 0x00d1f140 (confidence: high)
+void* GetEntityExtendedListenersClass()
 {
     return &hkpEntityExtendedListenersClass;
 }
@@ -276,35 +277,35 @@ class D1F150Object
 };
 
 // @fnv 0x00d1f150
-// src: GUESS 0x00d1f150 (confidence: low)
-void Runtime_DestroySubobject_00d1f150(D1F150Object* pkObject)
+// src: HAVOK_SRC 0x00d1f150
+void cleanupLoadedObjecthkpEntity(D1F150Object* pkObject)
 {
     pkObject->~D1F150Object();
 }
 
-extern int DAT_012688c8;
+extern int g_kEntitiesClass;
 // @fnv 0x00d1f160
-// src: GUESS 0x00d1f160 (confidence: low)
-int* __cdecl Object_GetGlobalObjectAddress_00d1f160()
+// src: GUESS 0x00d1f160 (confidence: medium)
+int* __cdecl GetEntitiesClass()
 {
-    return &DAT_012688c8;
+    return &g_kEntitiesClass;
 }
 
-struct FUN_00d1f1c0_target
+struct CallTargetRun_target
 {
     void Run();
 };
 
 // @fnv 0x00d1f1c0
-// src: GUESS 0x00d1f1c0 (confidence: low)
-void __cdecl Object_InvokeVirtualMethod_00d1f1c0(FUN_00d1f1c0_target* pTarget)
+// src: GUESS 0x00d1f1c0 (confidence: medium)
+void __cdecl CallTargetRun(CallTargetRun_target* pTarget)
 {
     pTarget->Run();
 }
 
-struct S_00d1f730_Base
+struct hkpSimpleShapePhantom_Base
 {
-    S_00d1f730_Base(int a, int b);
+    hkpSimpleShapePhantom_Base(int a, int b);
     virtual void vfn00();
     int unk04;
     int unk08;
@@ -395,12 +396,12 @@ struct S_00d1f730_Base
     int unk15c;
 };
 
-struct S_00d1f730_Arr
+struct hkpSimpleShapePhantom_Arr
 {
     int* m_data;
     int m_iElementCount;
     unsigned m_cap;
-    S_00d1f730_Arr()
+    hkpSimpleShapePhantom_Arr()
     {
         m_data = 0;
         m_iElementCount = 0;
@@ -408,28 +409,29 @@ struct S_00d1f730_Arr
     }
 };
 
-struct S_00d1f730_Flag
+struct hkpSimpleShapePhantom_Flag
 {
     char v;
-    S_00d1f730_Flag()
+    hkpSimpleShapePhantom_Flag()
     {
         v = 0;
     }
 };
 
-struct FUN_00d1f730 : S_00d1f730_Base
+struct hkpSimpleShapePhantom_View : hkpSimpleShapePhantom_Base
 {
-    FUN_00d1f730(int shape, int transform, int collisionFilterInfo);
+    hkpSimpleShapePhantom_View(int shape, int transform, int collisionFilterInfo);
     virtual void vfn00();
-    S_00d1f730_Arr unk160;
-    S_00d1f730_Flag unk16c;
+    hkpSimpleShapePhantom_Arr unk160;
+    hkpSimpleShapePhantom_Flag unk16c;
 };
 
 // Constructs the object from the base constructor and stores the third argument into unk2c.
 // @fnv 0x00d1f730
+// src: XBOX_RETAIL_PDB 0x00d1f730
 // pdb: hkpSimpleShapePhantom::hkpSimpleShapePhantom | hkpSimpleShapePhantom.obj | retail, object-file gap fill, high
 // pdb params: flag
-FUN_00d1f730::FUN_00d1f730(int shape, int transform, int collisionFilterInfo) : S_00d1f730_Base(shape, transform)
+hkpSimpleShapePhantom_View::hkpSimpleShapePhantom_View(int shape, int transform, int collisionFilterInfo) : hkpSimpleShapePhantom_Base(shape, transform)
 {
     unk2c = collisionFilterInfo;
 }
@@ -505,14 +507,14 @@ int __cdecl DispatchNodeByKind(void* pContext, D01E50Node* node)
 
 int __fastcall hkSemaphore_acquire(void*);
 // @fnv 0x00d043b0
-// src: GUESS 0x00d043b0 (confidence: low)
-int __cdecl hkSemaphore_acquire_ForwardCall_00d043b0(void* ap)
+// src: GUESS 0x00d043b0 (confidence: high)
+int __cdecl AcquireSemaphore(void* ap)
 {
     return hkSemaphore_acquire(ap);
 }
 
 // @fnv 0x00d043d0
-// src: COMMUNITY 0x00d043d0
+// src: XBOX_DEBUG_PDB 0x00d043d0
 // pdb: hkDefaultPopJobFunc | hkJobQueue.obj | debug, upstream name already matches, high
 // pdb params: queue, data, jobIn, jobOut
 // pdb locals: assertBuf, ostr
@@ -521,7 +523,7 @@ int __cdecl hkDefaultPopJobFunc()
     return 0;
 }
 
-struct FnvCpu_FUN_00d04430_CpuScalar
+struct GetPointedValue_FnvCpu_FUN_CpuScalar
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -532,7 +534,7 @@ struct FnvCpu_FUN_00d04430_CpuScalar
     unsigned int unk18;
     int value;
 };
-struct FnvCpu_FUN_00d04430_CpuObject
+struct GetPointedValue_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -540,17 +542,17 @@ struct FnvCpu_FUN_00d04430_CpuObject
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    FnvCpu_FUN_00d04430_CpuScalar* value;
-    int EvaluateValue_00d04430();
+    GetPointedValue_FnvCpu_FUN_CpuScalar* value;
+    int GetPointedValue();
 };
 // @fnv 0x00d04430
-// src: GUESS 0x00d04430 (confidence: low)
-int FnvCpu_FUN_00d04430_CpuObject::EvaluateValue_00d04430()
+// src: GUESS 0x00d04430 (confidence: high)
+int GetPointedValue_FnvCpu_FUN_CpuObject::GetPointedValue()
 {
     return value->value;
 }
 
-struct FnvCpu_FUN_00d04440_CpuScalar
+struct hkJobQueue_FnvCpu_FUN_CpuScalar
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -560,7 +562,7 @@ struct FnvCpu_FUN_00d04440_CpuScalar
     unsigned int unk14;
     int value;
 };
-struct FnvCpu_FUN_00d04440_CpuObject
+struct hkJobQueue_FnvCpu_FUN_CpuObject
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -568,14 +570,14 @@ struct FnvCpu_FUN_00d04440_CpuObject
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    FnvCpu_FUN_00d04440_CpuScalar* value;
+    hkJobQueue_FnvCpu_FUN_CpuScalar* value;
     int hkJobQueue_getMasterThreadFinishingFlags();
 };
 // @fnv 0x00d04440
-// src: COMMUNITY 0x00d04440
+// src: XBOX_DEBUG_PDB 0x00d04440
 // pdb: hkJobQueue::getMasterThreadFinishingFlags | hkJobQueue.obj | debug, upstream name already matches, high
 // pdb locals: assertBuf, ostr
-int FnvCpu_FUN_00d04440_CpuObject::hkJobQueue_getMasterThreadFinishingFlags()
+int hkJobQueue_FnvCpu_FUN_CpuObject::hkJobQueue_getMasterThreadFinishingFlags()
 {
     return value->value;
 }
@@ -586,24 +588,25 @@ int FnvCpu_FUN_00d04440_CpuObject::hkJobQueue_getMasterThreadFinishingFlags()
 void nullsub_9()
 {}
 
-struct FUN_00d06f70_s
+struct InitializeReferencedObjectBase_Class
 {
-    void InitializeFields_00d06f70();
+    void InitializeReferencedObjectBase();
 };
 
-struct FUN_00d07070_s : FUN_00d06f70_s
+struct hkBaseObject : InitializeReferencedObjectBase_Class
 {
     int unk00;
     unsigned short unk04;
 
-    int __thiscall FUN_00d07070(unsigned char flag);
+    int __thiscall ScalarDeletingDestructor(unsigned char flag);
 };
 
 // @fnv 0x00d07070
+// src: EXE 0x00d07070
 // pdb: hkStatisticsCollector::`scalar deleting destructor' | hkStatisticsCollector.obj | debug, vtable slot, medium
-int __thiscall FUN_00d07070_s::FUN_00d07070(unsigned char flag)
+int __thiscall hkBaseObject::ScalarDeletingDestructor(unsigned char flag)
 {
-    this->InitializeFields_00d06f70();
+    this->InitializeReferencedObjectBase();
 
     if (flag & 1)
     {
@@ -617,27 +620,27 @@ int __thiscall FUN_00d07070_s::FUN_00d07070(unsigned char flag)
 
 // 0x00d070b0  bare ret
 // @fnv 0x00d070b0
-// src: COMMUNITY 0x00d070b0
+// src: GUESS 0x00d070b0 (confidence: medium)
 void nullsub_30()
 {}
 
-struct FnvCpu_FUN_00d081d0_CpuObject
+struct getCollisionEntriesDeterministicUnchecked_FnvCpu_FUN_CpuObject
 {
     char* hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked();
 };
 // @fnv 0x00d081d0
 // src: XBOX_PDB 0x00d081d0
-char* FnvCpu_FUN_00d081d0_CpuObject::hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked()
+char* getCollisionEntriesDeterministicUnchecked_FnvCpu_FUN_CpuObject::hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked()
 {
     return reinterpret_cast<char*>(this) + 80;
 }
 
-struct FUN_00d081e0_ret
+struct hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_ret
 {
     int base;
 };
 
-class FUN_00d081e0_cls
+class hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_Class
 {
   public:
     int unk00;
@@ -660,13 +663,13 @@ class FUN_00d081e0_cls
     int unk44;
     int unk48;
     int unk4C;
-    FUN_00d081e0_ret unk50;
-    FUN_00d081e0_ret* hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_00d081e0();
+    hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_ret unk50;
+    hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_ret* hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked();
 };
 
 // @fnv 0x00d081e0
 // src: XBOX_PDB 0x00d081e0
-FUN_00d081e0_ret* FUN_00d081e0_cls::hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_00d081e0()
+hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_ret* hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked_Class::hkpLinkedCollidable_getCollisionEntriesDeterministicUnchecked()
 {
     return &unk50;
 }
@@ -696,35 +699,36 @@ void nullsub_12()
 void __cdecl nullsub_13()
 {}
 
-extern int DAT_010cd664;
-void __cdecl FormHeapFreeAndLog_00401030(void*);
-struct FUN_00d1bab0_t
+extern int Collector_vtable;
+void __cdecl TESFile_FreeDecompressedBuffer(void*);
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector
 {
     int m_vft;
-    FUN_00d1bab0_t(bool fInit);
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector(bool fInit);
 };
 // @fnv 0x00d1bab0
+// src: EXE 0x00d1bab0
 // pdb: hkgpMeshInternals::TriangleOverlap::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00d1bab0_t::FUN_00d1bab0_t(bool fInit)
+hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector::hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector(bool fInit)
 {
-    m_vft = (int)&DAT_010cd664;
+    m_vft = (int)&Collector_vtable;
     if (fInit & 1)
-        FormHeapFreeAndLog_00401030(this);
+        TESFile_FreeDecompressedBuffer(this);
 }
 
 // @fnv 0x00d1f100
-// src: COMMUNITY 0x00d1f100
+// src: GUESS 0x00d1f100 (confidence: medium)
 void __cdecl nullsub_94()
 {}
 
 // @fnv 0x00d1f120
-// src: COMMUNITY 0x00d1f120
+// src: GUESS 0x00d1f120 (confidence: medium)
 void __cdecl nullsub_96()
 {}
 
 // @fnv 0x00d1f170
-// src: COMMUNITY 0x00d1f170
+// src: GUESS 0x00d1f170 (confidence: medium)
 void nullsub_95()
 {}
 
@@ -735,7 +739,7 @@ void __cdecl nullsub_14()
 
 // @fnv 0x00d043f0
 // src: GUESS 0x00d043f0 (confidence: high)
-void __stdcall Runtime_DoNothing_00d043f0(int)
+void __stdcall StubIgnoringArgument(int)
 {}
 
 inline void* operator new(unsigned int, void* address)
@@ -759,7 +763,7 @@ struct Holder
     int unk0c;
     ArrayAllocator* allocator;
 };
-Holder* __cdecl _FUN_00c85750();
+Holder* __cdecl hkMemoryRouter_getInstance_00c85750();
 void __cdecl hkArrayUtil__reserve(ArrayAllocator* mem, void* array, int numElem, int sizeElem);
 
 struct IntArray
@@ -770,7 +774,7 @@ struct IntArray
 
     __forceinline ~IntArray()
     {
-        Holder* h = _FUN_00c85750();
+        Holder* h = hkMemoryRouter_getInstance_00c85750();
         ArrayAllocator* allocator = h->allocator;
         int cap = capacity;
         size = 0;
@@ -795,7 +799,7 @@ struct IntArray
     __forceinline IntArray(const IntArray& source) : data(0), size(0), capacity(0x80000000)
     {
         int count = source.size;
-        Holder* h = _FUN_00c85750();
+        Holder* h = hkMemoryRouter_getInstance_00c85750();
         ArrayAllocator* allocator = h->allocator;
         int* buffer = allocate(allocator, count);
         int cap = count ? count : 0x80000000;
@@ -809,7 +813,7 @@ struct IntArray
 
     __forceinline IntArray& operator=(const IntArray& source)
     {
-        ArrayAllocator* allocator = _FUN_00c85750()->allocator;
+        ArrayAllocator* allocator = hkMemoryRouter_getInstance_00c85750()->allocator;
         if ((capacity & 0x3fffffff) < source.size)
         {
             if ((capacity & 0x80000000) == 0)
@@ -835,7 +839,7 @@ struct ArrayOfArrays
     int capacity;
     __forceinline ArrayOfArrays& operator=(const ArrayOfArrays& source)
     {
-        Holder* h = _FUN_00c85750();
+        Holder* h = hkMemoryRouter_getInstance_00c85750();
         ArrayAllocator* allocator = h->allocator;
         int oldSize = size;
         int newSize = source.size;
@@ -870,16 +874,16 @@ struct ArrayRecord
     char flag;
     int value;
     ArrayOfArrays arrays;
-    ArrayRecord& UpdateState_00d05b50(const ArrayRecord& source);
+    ArrayRecord& AssignArrayRecord(const ArrayRecord& source);
 };
 
 // Copies type, flag, value and arrays from source into this ArrayRecord and returns a reference to this.
 // @fnv 0x00d05b50
-// src: GUESS 0x00d05b50 (confidence: low)
+// src: GUESS 0x00d05b50 (confidence: medium)
 // pdb: hkJobQueueHwSetup::operator= | hkJobQueue.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkArray<hkJobQueue::CustomJobTypeSetup,hkContainerHeapAllocator>::~hkArray<hkJobQueue::CustomJobTypeSetup,hkContainerHeapAllocator>
 // pdb params: __that
-ArrayRecord& ArrayRecord::UpdateState_00d05b50(const ArrayRecord& source)
+ArrayRecord& ArrayRecord::AssignArrayRecord(const ArrayRecord& source)
 {
     type = source.type;
     flag = source.flag;
@@ -890,14 +894,14 @@ ArrayRecord& ArrayRecord::UpdateState_00d05b50(const ArrayRecord& source)
 
 // @fnv 0x00d05dd0
 // src: GUESS 0x00d05dd0 (confidence: high)
-void Runtime_DoNothing_00d05dd0()
+void EmptyStubRoutine()
 {}
 
 extern "C" int __cdecl hkStringBuf_printf(void* dst, const char* format, ...);
 
-// Writes a human-readable size string (Bytes, Kb, or Mb) into dst using FUN_00d61d00 based on the value of size.
+// Writes a human-readable size string (Bytes, Kb, or Mb) into dst using printf based on the value of size.
 // @fnv 0x00d06eb0
-// src: HAVOK_LIB 0x00d06eb0
+// src: XBOX_RETAIL_PDB 0x00d06eb0
 // pdb: hkStatisticsCollector::memorySizeToText | hkStatisticsCollector.obj | retail, string-set bridge, high
 // pdb params: size, string
 void __cdecl hkStatisticsCollector_memorySizeToText(int size, void* string)
@@ -921,9 +925,9 @@ void __cdecl hkStatisticsCollector_memorySizeToText(int size, void* string)
     }
 }
 
-struct FUN_00d0bc20_Outer;
+struct hkpContinuousSimulation_Outer;
 
-struct FUN_00d0bc20_Vtable
+struct hkpContinuousSimulation_Vtable
 {
     virtual void vf00();
     virtual void vf04();
@@ -942,17 +946,17 @@ struct FUN_00d0bc20_Vtable
     virtual void vf38();
     virtual void vf3C();
     virtual void vf40();
-    virtual void Method(FUN_00d0bc20_Outer* owner, unsigned int value);
+    virtual void Method(hkpContinuousSimulation_Outer* owner, unsigned int value);
 };
 
-struct FUN_00d0bc20_Outer
+struct hkpContinuousSimulation_Outer
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
     int unk10;
-    FUN_00d0bc20_Vtable* unk14;
+    hkpContinuousSimulation_Vtable* unk14;
     int unk18;
     int unk1C;
     int unk20;
@@ -964,10 +968,10 @@ struct FUN_00d0bc20_Outer
 
 // Sets bit 0 of object->unk27, calls the virtual Method on object->unk14, and stores the negation of bit 3 of unk27 into result.
 // @fnv 0x00d0bc20
-// src: HAVOK_LIB 0x00d0bc20
+// src: XBOX_RETAIL_PDB 0x00d0bc20
 // pdb: hkpContinuousSimulation::fireEarliestToiCallbacksAndCheckEnabled | hkpContinuousSimulation.obj | retail, upstream name already matches, high
 // pdb params: event, rotateNormal
-unsigned char* __stdcall hkpContinuousSimulation_fireEarliestToiCallbacksAndCheckEnabled(unsigned char* result, FUN_00d0bc20_Outer* object, unsigned int value)
+unsigned char* __stdcall hkpContinuousSimulation_fireEarliestToiCallbacksAndCheckEnabled(unsigned char* result, hkpContinuousSimulation_Outer* object, unsigned int value)
 {
     object->unk27 |= 1;
     object->unk14->Method(object, value);
@@ -975,11 +979,11 @@ unsigned char* __stdcall hkpContinuousSimulation_fireEarliestToiCallbacksAndChec
     return result;
 }
 
-extern int DAT_010c63bc;
-extern int DAT_010cd588;
-extern int DAT_010cd598;
+extern int hkpBroadPhaseListener_vtable;
+extern int hkpEntityEntityBroadPhaseListener_vtable;
+extern int hkpEntityEntityBroadPhaseListener_vtable_010cd598;
 
-struct FUN_00d107d0_t
+struct ConstructEntityBroadPhaseListener_Class
 {
     void* p0;
     unsigned short a;
@@ -990,18 +994,18 @@ struct FUN_00d107d0_t
         void* p8b;
     };
     int c;
-    FUN_00d107d0_t* InitializeFields_00d107d0(int v);
+    ConstructEntityBroadPhaseListener_Class* ConstructEntityBroadPhaseListener(int v);
 };
 
-// Sets b to 1, points p8a/p0/p8b at DAT_010c63bc/DAT_010cd598/DAT_010cd588, stores v in c, and returns this.
+// Sets b to 1, points p8a/p0/p8b at hkpBroadPhaseListener_vtable/hkpEntityEntityBroadPhaseListener_vtable_010cd598/hkpEntityEntityBroadPhaseListener_vtable, stores v in c, and returns this.
 // @fnv 0x00d107d0
-// src: GUESS 0x00d107d0 (confidence: low)
-FUN_00d107d0_t* FUN_00d107d0_t::InitializeFields_00d107d0(int v)
+// src: GUESS 0x00d107d0 (confidence: high)
+ConstructEntityBroadPhaseListener_Class* ConstructEntityBroadPhaseListener_Class::ConstructEntityBroadPhaseListener(int v)
 {
     b = 1;
-    p8a = &DAT_010c63bc;
-    p0 = &DAT_010cd598;
-    p8b = &DAT_010cd588;
+    p8a = &hkpBroadPhaseListener_vtable;
+    p0 = &hkpEntityEntityBroadPhaseListener_vtable_010cd598;
+    p8b = &hkpEntityEntityBroadPhaseListener_vtable;
     c = v;
     return this;
 }
@@ -1010,7 +1014,7 @@ FUN_00d107d0_t* FUN_00d107d0_t::InitializeFields_00d107d0(int v)
 extern "C" LocalM128 _mm_load_ps(const float* p);
 extern "C" LocalM128 _mm_sub_ps(LocalM128 a, LocalM128 b);
 
-struct S00d1b7f0_Input
+struct hkKdTreeAabbQueryUtils_Input
 {
     int m00;
     int m04;
@@ -1034,7 +1038,7 @@ struct S00d1b7f0_Input
     int m4C;
 };
 
-struct S00d1b7f0_Frame
+struct hkKdTreeAabbQueryUtils_Frame
 {
     int v0;
     int v1;
@@ -1051,9 +1055,9 @@ extern "C" void __cdecl QueryKdTree(int a, int b, int c, const LocalM128* d, con
 // pdb: hkKdTreeAabbQueryUtils::queryAabbRecursive | hkKdTreeAabbQueryUtils.obj | retail, object-file gap fill, high
 // pdb params: tree, aabb, hits
 // pdb locals: offset, scale
-void __cdecl hkKdTreeAabbQueryUtils_queryAabbRecursive(S00d1b7f0_Input* tree, int aabb, int hits)
+void __cdecl hkKdTreeAabbQueryUtils_queryAabbRecursive(hkKdTreeAabbQueryUtils_Input* tree, int aabb, int hits)
 {
-    S00d1b7f0_Frame frame;
+    hkKdTreeAabbQueryUtils_Frame frame;
 
     int first = tree->m00;
     frame.v0 = tree->m30;
@@ -1069,7 +1073,7 @@ void __cdecl hkKdTreeAabbQueryUtils_queryAabbRecursive(S00d1b7f0_Input* tree, in
 }
 
 // @fnv 0x00d043e0
-// src: COMMUNITY 0x00d043e0
+// src: XBOX_DEBUG_PDB 0x00d043e0
 // pdb: hkDefaultFinishJobFunc | hkJobQueue.obj | debug, upstream name already matches, high
 // pdb params: queue, data, jobIn, newJobCreatedOut
 // pdb locals: assertBuf, ostr
@@ -1159,8 +1163,8 @@ struct DispatchContext
 extern "C" void _ReadWriteBarrier(void);
 // Computes a byte offset from the node subtype and invokes the handler pointer stored at that offset in the context's handler table.
 // @fnv 0x00d04570
-// src: GUESS 0x00d04570 (confidence: low)
-int __cdecl Runtime_UpdateState_00d04570(DispatchContext* apContext, int b, DispatchNode* apNode)
+// src: GUESS 0x00d04570 (confidence: high)
+int __cdecl DispatchBySubtype(DispatchContext* apContext, int b, DispatchNode* apNode)
 {
     unsigned off = apNode->subtype << 4;
 
@@ -1170,12 +1174,12 @@ int __cdecl Runtime_UpdateState_00d04570(DispatchContext* apContext, int b, Disp
 
 // @fnv 0x00d05dc0
 // src: GUESS 0x00d05dc0 (confidence: high)
-void Object_DoNothing_00d05dc0()
+void NoOpRoutine()
 {}
 
 // @fnv 0x00d083d0
 // src: GUESS 0x00d083d0 (confidence: high)
-void __cdecl Runtime_DoNothing_00d083d0()
+void __cdecl EmptyCallback()
 {}
 
 struct D10E90Obj
@@ -1185,7 +1189,7 @@ struct D10E90Obj
 
 // @fnv 0x00d10e90
 // src: GUESS 0x00d10e90 (confidence: low)
-static __declspec(noinline) unsigned short Runtime_EvaluateValue_00d10e90(D10E90Obj* obj)
+static __declspec(noinline) unsigned short GetLeadingWord(D10E90Obj* obj)
 {
     return obj->unk00;
 }
@@ -1195,7 +1199,7 @@ extern unsigned short d10e90_sink;
 
 void d10e90_caller(void)
 {
-    d10e90_sink = Runtime_EvaluateValue_00d10e90(d10e90_stub());
+    d10e90_sink = GetLeadingWord(d10e90_stub());
 }
 
 class MyClass
@@ -1220,22 +1224,22 @@ int* MyClass::GetField20()
     return &unk20;
 }
 
-extern LocalM128 DAT_011b3810;
+extern LocalM128 g_kScaleQuadFactor;
 
 // @fnv 0x00d1b280
 // src: GUESS 0x00d1b280 (confidence: low)
-LocalM128 __cdecl Object_GetDAT_011b3810_00d1b280()
+LocalM128 __cdecl Object_Getg_kScaleQuadFactor_00d1b280()
 {
-    return DAT_011b3810;
+    return g_kScaleQuadFactor;
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
 
-extern unsigned int DAT_0126835c;
-extern char DAT_010cd648[];
-extern char DAT_010c41f8[];
+extern unsigned int g_pMonitorStream_0126835c;
+extern char str_TtqueryAabb[];
+extern char g_CFFCF0TimerEnd_010c41f8[];
 
 struct HkTimer
 {
@@ -1265,19 +1269,19 @@ struct QueryObj
 
 void __cdecl hkKdTreeAabbQueryUtils_queryAabbInternal(const void* root, int projectedEntries, const Vec4* c, const Vec4* d, int aabbIn, int stackSize, int hitArray, int collector, int hitsOut, int maxHits);
 
-// Records two HkTimer profiling markers around a call to FUN_00d1b4d0 with the QueryObj vertex data and bounds.
+// Records two HkTimer profiling markers around a call to queryAabbInternal with the QueryObj vertex data and bounds.
 // @fnv 0x00d1b850
-// src: XBOX_PDB 0x00d1b850
+// src: XBOX_RETAIL_PDB 0x00d1b850
 // pdb: hkKdTreeAabbQueryUtils::queryAabbIterative | hkKdTreeAabbQueryUtils.obj | retail, object-file gap fill, high
 // pdb params: tree, aabbIn, hits
 // pdb locals: offset, scale
 void __cdecl hkKdTreeAabbQueryUtils_queryAabbIterative(QueryObj* tree, int aabbIn, int hits)
 {
-    HkTimer* prof = (HkTimer*)TlsGetValue(DAT_0126835c);
+    HkTimer* prof = (HkTimer*)TlsGetValue(g_pMonitorStream_0126835c);
     char* cur = prof->head;
     if (cur < prof->end)
     {
-        *(const char**)cur = DAT_010cd648;
+        *(const char**)cur = str_TtqueryAabb;
         _ReadWriteBarrier();
         volatile unsigned int stamp = (unsigned int)__rdtsc();
         *(unsigned int*)(cur + 4) = stamp;
@@ -1292,11 +1296,11 @@ void __cdecl hkKdTreeAabbQueryUtils_queryAabbIterative(QueryObj* tree, int aabbI
     int count = tree->unk0c > 0 ? tree->unk0c : 128;
     hkKdTreeAabbQueryUtils_queryAabbInternal(verts, vcount, delta, &mn, aabbIn, count, hits, 0, 0, 0);
 
-    prof = (HkTimer*)TlsGetValue(DAT_0126835c);
+    prof = (HkTimer*)TlsGetValue(g_pMonitorStream_0126835c);
     cur = prof->head;
     if (cur < prof->end)
     {
-        *(const char**)cur = DAT_010c41f8;
+        *(const char**)cur = g_CFFCF0TimerEnd_010c41f8;
         _ReadWriteBarrier();
         volatile unsigned int stamp2 = (unsigned int)__rdtsc();
         *(unsigned int*)(cur + 4) = stamp2;
@@ -1306,15 +1310,15 @@ void __cdecl hkKdTreeAabbQueryUtils_queryAabbIterative(QueryObj* tree, int aabbI
 
 extern "C" void __cdecl hkKdTreeAabbQueryUtils_queryAabbInternal(int, int, const LocalM128*, const int*, int, int, int, int, int, int);
 
-// Builds a frame from the vectors at p->m30 and p->m40 (start and difference) and calls FUN_00d1b4d0 with count m0C, or 128 if that is not positive.
+// Builds a frame from the vectors at p->m30 and p->m40 (start and difference) and calls queryAabbInternal with count m0C, or 128 if that is not positive.
 // @fnv 0x00d1b930
-// src: XBOX_PDB 0x00d1b930
+// src: XBOX_RETAIL_PDB 0x00d1b930
 // pdb: hkKdTreeAabbQueryUtils::queryAabbIterative | hkKdTreeAabbQueryUtils.obj | retail, call graph, high
 // pdb params: tree, aabbIn, hits
 // pdb locals: offset, scale
-void __cdecl hkKdTreeAabbQueryUtils_queryAabbIterative_00d1b930(S00d1b7f0_Input* p, int aabbIn, int hitsOut, int maxHits)
+void __cdecl queryAabbIterative(hkKdTreeAabbQueryUtils_Input* p, int aabbIn, int hitsOut, int maxHits)
 {
-    S00d1b7f0_Frame frame;
+    hkKdTreeAabbQueryUtils_Frame frame;
     LocalM128 end = _mm_load_ps(reinterpret_cast<const float*>(&p->m40));
     LocalM128 start = _mm_load_ps(reinterpret_cast<const float*>(&p->m30));
     LocalM128 difference = _mm_sub_ps(end, start);
@@ -1331,14 +1335,15 @@ void __cdecl hkKdTreeAabbQueryUtils_queryAabbIterative_00d1b930(S00d1b7f0_Input*
     hkKdTreeAabbQueryUtils_queryAabbInternal(first, second, &frame.diff, &frame.v0, aabbIn, count, 0, 0, hitsOut, maxHits);
 }
 
-struct FUN_00d1ba90
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_TreeTreeCollector
 {
-    virtual ~FUN_00d1ba90();
+    virtual ~hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_TreeTreeCollector();
 };
 // @fnv 0x00d1ba90
+// src: EXE 0x00d1ba90
 // pdb: hkgpMesh::PrismPolicy::`scalar deleting destructor' | hkgpMesh.obj | retail, vtable slot, high
 // pdb params: this
-FUN_00d1ba90::~FUN_00d1ba90()
+hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_TreeTreeCollector::~hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_TreeTreeCollector()
 {}
 
 extern "C" void _ReadWriteBarrier();
@@ -1363,12 +1368,12 @@ struct D01B40_Obj
 struct D01B40_cls
 {
     D01B40_Obj* pObj;
-    bool* ProcessAndReturnValue_00d01b40(bool* pbResult);
+    bool* CheckTypeValueAllowed(bool* pbResult);
 };
 // Writes false to pbResult if pObj is null, if unk0C is 0xF, or if unk0C is 7, 9 or 0x17 and GetValue() exceeds 100; otherwise true.
 // @fnv 0x00d01b40
 // src: GUESS 0x00d01b40 (confidence: low)
-bool* D01B40_cls::ProcessAndReturnValue_00d01b40(bool* pbResult)
+bool* D01B40_cls::CheckTypeValueAllowed(bool* pbResult)
 {
     if (!pObj)
     {
@@ -1409,9 +1414,9 @@ extern "C"
     __m128i _mm_load_si128(__m128i const*);
 }
 
-extern double DAT_010217d0;
-extern float DAT_010cd644;
-extern LocalM128 DAT_011b3810;
+extern double kDouble_65535;
+extern float kFloat_1e16;
+extern LocalM128 g_kScaleQuadFactor;
 extern "C" void _ReadWriteBarrier(void);
 
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
@@ -1516,7 +1521,7 @@ void __cdecl QueryKdTree(void* tree, KdNode* node, const Aabb16* prims, const fl
         info.right = (KdNode*)((char*)cur + (cur->a & 0x7ffffffc)) + 1;
         float maxv = query->max[info.axis];
         int lo16 = (int)(unsigned short)b;
-        float lo = (float)((float)lo16 / DAT_010217d0 * scale[info.axis] + offset[info.axis]);
+        float lo = (float)((float)lo16 / kDouble_65535 * scale[info.axis] + offset[info.axis]);
         if (maxv < lo)
         {
             node = info.left;
@@ -1525,7 +1530,7 @@ void __cdecl QueryKdTree(void* tree, KdNode* node, const Aabb16* prims, const fl
         {
             float minv = query->min[info.axis];
             int hi16 = (int)(b >> 16);
-            float hi = (float)((float)hi16 / DAT_010217d0 * scale[info.axis] + offset[info.axis]);
+            float hi = (float)((float)hi16 / kDouble_65535 * scale[info.axis] + offset[info.axis]);
             if (minv > hi)
             {
                 node = info.right;
@@ -1547,14 +1552,14 @@ void __cdecl QueryKdTree(void* tree, KdNode* node, const Aabb16* prims, const fl
 
     ScaleSplat kHi;
     ScaleSplat kLo;
-    kHi.x = DAT_010cd644;
-    kHi.y = DAT_010cd644;
-    kHi.z = DAT_010cd644;
-    kHi.w = DAT_010cd644;
-    kLo.x = DAT_010cd644;
-    kLo.y = DAT_010cd644;
-    kLo.z = DAT_010cd644;
-    kLo.w = DAT_010cd644;
+    kHi.x = kFloat_1e16;
+    kHi.y = kFloat_1e16;
+    kHi.z = kFloat_1e16;
+    kHi.w = kFloat_1e16;
+    kLo.x = kFloat_1e16;
+    kLo.y = kFloat_1e16;
+    kLo.z = kFloat_1e16;
+    kLo.w = kFloat_1e16;
 
     __m128i zero = _mm_setzero_si128();
     const unsigned short* prim = &prims[a & 0x7fffffff].key1;
@@ -1573,7 +1578,7 @@ void __cdecl QueryKdTree(void* tree, KdNode* node, const Aabb16* prims, const fl
         key.s.lo = prim[-4];
         key.s.hi = prim[0];
 
-        LocalM128 sc = _mm_mul_ps(_mm_load_ps(scale), DAT_011b3810);
+        LocalM128 sc = _mm_mul_ps(_mm_load_ps(scale), g_kScaleQuadFactor);
         RawWords bits;
         bits.d0 = ((const Aabb16*)(prim - 7))->words.d0;
         bits.d1 = ((const Aabb16*)(prim - 7))->words.d1;
@@ -1615,9 +1620,9 @@ extern "C" LocalM128 _mm_add_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_mul_ps(LocalM128 a, LocalM128 b);
 extern "C" LocalM128 _mm_rcp_ps(LocalM128 a);
 
-extern LocalM128 DAT_01267e30;
-extern LocalM128 DAT_010c7170;
-extern LocalM128 DAT_010cd670;
+extern LocalM128 g_vZero_01267e30;
+extern LocalM128 g_rowMask_010c7170;
+extern LocalM128 g_vRealMax;
 
 static inline LocalM128 quadRecip(LocalM128 r)
 {
@@ -1667,9 +1672,9 @@ struct HkRayBundle
 {
     __forceinline HkRayBundle(const HkBundle& from, const HkBundle& to, int mask)
     {
-        const HkVec4& kOne = (const HkVec4&)DAT_010c7170;
-        const HkVec4& kMaxPoint = (const HkVec4&)DAT_010cd670;
-        const HkVec4& kZero = (const HkVec4&)DAT_01267e30;
+        const HkVec4& kOne = (const HkVec4&)g_rowMask_010c7170;
+        const HkVec4& kMaxPoint = (const HkVec4&)g_vRealMax;
+        const HkVec4& kZero = (const HkVec4&)g_vZero_01267e30;
         m_uiMask = mask;
         m_vFrom = from;
         HkBundle delta;
@@ -1690,11 +1695,11 @@ struct HkRayBundle
 };
 // Transposes four from vectors and four to vectors into bundles, then returns an HkRayBundle built from them with the given mask.
 // @fnv 0x00d1bb50
-// src: GUESS 0x00d1bb50 (confidence: low)
+// src: GUESS 0x00d1bb50 (confidence: high)
 // pdb: hkAabbTreeQueryUtilsData::bundleRays | hkAabbTreeQueryUtils.obj | retail, object-file run extension, low
 // pdb note: debug build links it to hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb,unsigned short>::AllHitsNodeCollector::addLeaf
 // pdb params: from0, to0, from1, to1, from2, to2, from3, to3, mask
-HkRayBundle __cdecl Runtime_UpdateState_00d1bb50(const HkVec4& from0, const HkVec4& to0, const HkVec4& from1, const HkVec4& to1,
+HkRayBundle __cdecl BundleRays(const HkVec4& from0, const HkVec4& to0, const HkVec4& from1, const HkVec4& to1,
                                  const HkVec4& from2, const HkVec4& to2, const HkVec4& from3, const HkVec4& to3,
                                  int mask)
 {
@@ -1739,19 +1744,19 @@ HkRayBundle __cdecl Runtime_UpdateState_00d1bb50(const HkVec4& from0, const HkVe
     return HkRayBundle(bundleFrom, bundleTo, mask);
 }
 
-typedef void*(__stdcall* S00d1b9b0_TlsGet)(unsigned long dwTlsIndex);
+typedef void*(__stdcall* queryAabbIterative_TlsGet)(unsigned long dwTlsIndex);
 
-// Records a TtqueryAabb timer, calls FUN_00d1b4d0 with the query AABB and count, then records an Et timer.
+// Records a TtqueryAabb timer, calls queryAabbInternal with the query AABB and count, then records an Et timer.
 // @fnv 0x00d1b9b0
 // src: XBOX_PDB 0x00d1b9b0
 // pdb: hkKdTreeAabbQueryUtils::queryAabbIterative | hkKdTreeAabbQueryUtils.obj | retail, object-file run extension, low
 // pdb params: tree, aabbIn, hits
 // pdb locals: offset, scale
-void __cdecl hkKdTreeAabbQueryUtils_queryAabbIterative_00d1b9b0(QueryObj* pQuery, int p1, int p2)
+void __cdecl queryAabbIterative_00d1b9b0(QueryObj* pQuery, int p1, int p2)
 {
     volatile unsigned int tick;
-    S00d1b9b0_TlsGet pfnTls = TlsGetValue;
-    HkTimer* pBuf = (HkTimer*)pfnTls(DAT_0126835c);
+    queryAabbIterative_TlsGet pfnTls = TlsGetValue;
+    HkTimer* pBuf = (HkTimer*)pfnTls(g_pMonitorStream_0126835c);
     if (pBuf->head < pBuf->end)
     {
         char* pRec = pBuf->head;
@@ -1772,7 +1777,7 @@ void __cdecl hkKdTreeAabbQueryUtils_queryAabbIterative_00d1b9b0(QueryObj* pQuery
         count = 0x80;
     hkKdTreeAabbQueryUtils_queryAabbInternal(a, b, &vExtent, &vMin, p1, count, 0, p2, 0, 0);
 
-    pBuf = (HkTimer*)pfnTls(DAT_0126835c);
+    pBuf = (HkTimer*)pfnTls(g_pMonitorStream_0126835c);
     if (pBuf->head < pBuf->end)
     {
         char* pRec = pBuf->head;
@@ -1794,9 +1799,9 @@ extern "C" float _mm_cvtss_f32(LocalM128 a);
 
 // Returns the squared distance from the point at b to the box with min at a and max at a+4 floats, or 0.0f when the point is inside.
 // @fnv 0x00d1bad0
-// src: GUESS 0x00d1bad0 (confidence: low)
+// src: GUESS 0x00d1bad0 (confidence: high)
 // pdb: hkgpMeshInternals::RayCaster::`scalar deleting destructor' | hkgpMesh.obj | debug, object-file run extension, low
-float __cdecl Runtime_ComputeValues_00d1bad0(float* a, float* b)
+float __cdecl GetPointAabbDistanceSquared(float* a, float* b)
 {
     LocalM128 va2 = *reinterpret_cast<LocalM128*>(a + 4);
     LocalM128 vb = *reinterpret_cast<LocalM128*>(b);
@@ -1817,18 +1822,19 @@ float __cdecl Runtime_ComputeValues_00d1bad0(float* a, float* b)
 
 extern "C" LocalM128 _mm_setzero_ps(void);
 
-struct FUN_00d1f9f0
+struct ConstructPenetrationResult_Class
 {
     short boneBegin;
     short boneEnd;
     LocalM128 penetrationPoint;
     LocalM128 penetrationNormal;
 
-    FUN_00d1f9f0();
+    ConstructPenetrationResult_Class();
 };
 
 // @fnv 0x00d1f9f0
-FUN_00d1f9f0::FUN_00d1f9f0()
+// src: GUESS 0x00d1f9f0 (confidence: medium)
+ConstructPenetrationResult_Class::ConstructPenetrationResult_Class()
 {
     boneBegin = 0;
     boneEnd = 1;
@@ -1836,26 +1842,26 @@ FUN_00d1f9f0::FUN_00d1f9f0()
     penetrationNormal = _mm_setzero_ps();
 }
 
-struct S00d1b4d0_Node
+struct hkKdTreeAabbQueryUtils_Node
 {
     unsigned code;
     unsigned packed;
-    S00d1b4d0_Node* child()
+    hkKdTreeAabbQueryUtils_Node* child()
     {
-        return (S00d1b4d0_Node*)((char*)this + (code & 0x7ffffffc));
+        return (hkKdTreeAabbQueryUtils_Node*)((char*)this + (code & 0x7ffffffc));
     }
 };
-struct __declspec(align(8)) S00d1b4d0_NodeCopy
+struct __declspec(align(8)) hkKdTreeAabbQueryUtils_NodeCopy
 {
     unsigned code;
     unsigned packed;
-    void set(const S00d1b4d0_Node* p)
+    void set(const hkKdTreeAabbQueryUtils_Node* p)
     {
         code = p->code;
         packed = p->packed;
     }
 };
-struct S00d1b4d0_Entry
+struct hkKdTreeAabbQueryUtils_Entry
 {
     union
     {
@@ -1869,17 +1875,17 @@ struct S00d1b4d0_Entry
         };
     };
 };
-struct S00d1b4d0_List
+struct hkKdTreeAabbQueryUtils_List
 {
     unsigned* data;
     int size;
     unsigned capacity;
 };
-struct S00d1b4d0_Id
+struct hkKdTreeAabbQueryUtils_Id
 {
     unsigned short lo, hi;
 };
-struct S00d1b4d0_Result
+struct hkKdTreeAabbQueryUtils_Result
 {
     char m_cBooleanValue;
     operator bool() const
@@ -1887,12 +1893,12 @@ struct S00d1b4d0_Result
         return m_cBooleanValue != 0;
     }
 };
-struct S00d1b4d0_Callback
+struct hkKdTreeAabbQueryUtils_Callback
 {
     virtual void slot0();
-    virtual S00d1b4d0_Result slot1(S00d1b4d0_Id id);
+    virtual hkKdTreeAabbQueryUtils_Result slot1(hkKdTreeAabbQueryUtils_Id id);
 };
-struct S00d1b4d0_Aabb
+struct hkKdTreeAabbQueryUtils_Aabb
 {
     LocalM128 m_kMinimumCorner;
     LocalM128 m_kMaximumCorner;
@@ -1911,7 +1917,7 @@ struct RealVec
         return f[i];
     }
 };
-struct S00d1b4d0_Bounds
+struct hkKdTreeAabbQueryUtils_Bounds
 {
     float min[4];
     float max[4];
@@ -1919,7 +1925,7 @@ struct S00d1b4d0_Bounds
 
 void __cdecl ResizeAudioStream(void*, void*, int);
 
-static __forceinline float S00d1b4d0_decode(int v, const RealVec& scale, const RealVec& offset, unsigned axis)
+static __forceinline float queryAabbInternal_decode(int v, const RealVec& scale, const RealVec& offset, unsigned axis)
 {
     return (float)(v / 65535.0 * scale.at(axis) + offset.at(axis));
 }
@@ -1960,37 +1966,37 @@ static __forceinline void copyResult(unsigned* target, int count, const unsigned
         target[i] = value;
 }
 // @fnv 0x00d1b4d0
-// src: XBOX_PDB 0x00d1b4d0
+// src: XBOX_RETAIL_PDB 0x00d1b4d0
 // pdb: hkKdTreeAabbQueryUtils::queryAabbInternal | hkKdTreeAabbQueryUtils.obj | retail, upstream name already matches, high
 // pdb params: root, projectedEntries, scale, offset, aabbIn, stackSize, hitArray, collector, hitsOut, maxHits
 // pdb locals: aabb, stackPtr, currentHits, spuNode, primId, primAabb
-int __cdecl hkKdTreeAabbQueryUtils_queryAabbInternal(S00d1b4d0_Node* root, S00d1b4d0_Entry* projectedEntries, const RealVec& scale, const RealVec& offset,
-                         S00d1b4d0_Bounds* aabbIn, int stackSize, S00d1b4d0_List* hitArray, S00d1b4d0_Callback* collector,
+int __cdecl hkKdTreeAabbQueryUtils_queryAabbInternal(hkKdTreeAabbQueryUtils_Node* root, hkKdTreeAabbQueryUtils_Entry* projectedEntries, const RealVec& scale, const RealVec& offset,
+                         hkKdTreeAabbQueryUtils_Bounds* aabbIn, int stackSize, hkKdTreeAabbQueryUtils_List* hitArray, hkKdTreeAabbQueryUtils_Callback* collector,
                          unsigned** hitsOut, int maxHits)
 {
-    S00d1b4d0_Node* cur = root;
-    S00d1b4d0_Id id;
-    __declspec(align(16)) S00d1b4d0_NodeCopy n;
+    hkKdTreeAabbQueryUtils_Node* cur = root;
+    hkKdTreeAabbQueryUtils_Id id;
+    __declspec(align(16)) hkKdTreeAabbQueryUtils_NodeCopy n;
     n.set(cur);
     hkMemoryRouter* alloc = hkMemoryRouter_getInstance();
-    S00d1b4d0_Node** base = (S00d1b4d0_Node**)alloc->m_stack.m_next.m_storage;
-    S00d1b4d0_Node** top = base;
+    hkKdTreeAabbQueryUtils_Node** base = (hkKdTreeAabbQueryUtils_Node**)alloc->m_stack.m_next.m_storage;
+    hkKdTreeAabbQueryUtils_Node** top = base;
     int bytes = (stackSize * 4 + 127) & ~127;
     alloc->m_stack.m_next.m_storage = (void*)((int)((char*)base + bytes));
-    S00d1b4d0_Bounds bounds = *aabbIn;
+    hkKdTreeAabbQueryUtils_Bounds bounds = *aabbIn;
     int found = 0;
     for (;;)
     {
         while (n.code & 0x80000000)
         {
-            S00d1b4d0_Node* child = cur->child();
+            hkKdTreeAabbQueryUtils_Node* child = cur->child();
             n.code &= 3;
             unsigned axis = n.code;
             n.code = n.packed;
-            S00d1b4d0_Node* other = cur->child() + 1;
-            if (!(bounds.max[axis] < S00d1b4d0_decode((unsigned short)n.code, scale, offset, axis)))
+            hkKdTreeAabbQueryUtils_Node* other = cur->child() + 1;
+            if (!(bounds.max[axis] < queryAabbInternal_decode((unsigned short)n.code, scale, offset, axis)))
             {
-                if (bounds.min[axis] > S00d1b4d0_decode((int)(n.code >> 16), scale, offset, axis))
+                if (bounds.min[axis] > queryAabbInternal_decode((int)(n.code >> 16), scale, offset, axis))
                     cur = other;
                 else
                 {
@@ -2000,7 +2006,7 @@ int __cdecl hkKdTreeAabbQueryUtils_queryAabbInternal(S00d1b4d0_Node* root, S00d1
             }
             else
                 cur = child;
-            n.set(*(S00d1b4d0_Node* volatile*)&cur);
+            n.set(*(hkKdTreeAabbQueryUtils_Node* volatile*)&cur);
         }
         if ((n.code ^ 0x7fffffffu) != 0)
         {
@@ -2026,15 +2032,15 @@ int __cdecl hkKdTreeAabbQueryUtils_queryAabbInternal(S00d1b4d0_Node* root, S00d1
                 {
                     id.lo = p[-4];
                     id.hi = p[0];
-                    LocalM128 factor = _mm_mul_ps(DAT_011b3810, scale.q);
+                    LocalM128 factor = _mm_mul_ps(g_kScaleQuadFactor, scale.q);
                     packedData.m128i_i32[0] =
-                        ((const S00d1b4d0_Entry*)((const char*)p - offsetof(S00d1b4d0_Entry, unk0e)))->word0;
+                        ((const hkKdTreeAabbQueryUtils_Entry*)((const char*)p - offsetof(hkKdTreeAabbQueryUtils_Entry, unk0e)))->word0;
                     packedData.m128i_i32[1] =
-                        ((const S00d1b4d0_Entry*)((const char*)p - offsetof(S00d1b4d0_Entry, unk0e)))->word1;
+                        ((const hkKdTreeAabbQueryUtils_Entry*)((const char*)p - offsetof(hkKdTreeAabbQueryUtils_Entry, unk0e)))->word1;
                     packedData.m128i_i32[2] =
-                        ((const S00d1b4d0_Entry*)((const char*)p - offsetof(S00d1b4d0_Entry, unk0e)))->word2;
+                        ((const hkKdTreeAabbQueryUtils_Entry*)((const char*)p - offsetof(hkKdTreeAabbQueryUtils_Entry, unk0e)))->word2;
                     packedData.m128i_i32[3] =
-                        ((const S00d1b4d0_Entry*)((const char*)p - offsetof(S00d1b4d0_Entry, unk0e)))->word3;
+                        ((const hkKdTreeAabbQueryUtils_Entry*)((const char*)p - offsetof(hkKdTreeAabbQueryUtils_Entry, unk0e)))->word3;
                     LocalM128 off = offset.q;
                     IVector data = {packedData}, zero = {zeroData};
                     IVector lo, hi;
@@ -2047,7 +2053,7 @@ int __cdecl hkKdTreeAabbQueryUtils_queryAabbInternal(S00d1b4d0_Node* root, S00d1
                     vmax.add(vmax, off);
                     vmin.mul(vmin, factor);
                     vmin.add(vmin, off);
-                    S00d1b4d0_Aabb box;
+                    hkKdTreeAabbQueryUtils_Aabb box;
                     box.m_kMinimumCorner = vmin.q;
                     box.m_kMaximumCorner = vmax.q;
                     LocalM128 mincomp = _mm_cmple_ps(box.m_kMinimumCorner, *(const LocalM128*)aabbIn->max);

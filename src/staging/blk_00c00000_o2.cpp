@@ -1,4 +1,4 @@
-extern int DAT_010bc8a4;
+extern int kTableBaseVTable;
 
 
 // src/staging/blk_00c00000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
@@ -135,23 +135,24 @@ template <class T> inline bool operator!=(const NiPointer<T>& left, const NiPoin
 }
 
 extern MemoryManager g_memoryManager;
-void __cdecl FUN_00c03270();
-struct FUN_00c033f0_class
+void __cdecl DestroySunbeamsEffect_Class();
+struct DeleteSunbeamsEffect_Class
 {
-    void* __thiscall FUN_00c033f0(int);
+    void* __thiscall DeleteSunbeamsEffect(int);
 };
-// Calls FUN_00c03270, then deallocates this via g_memoryManager when flag has bit 1 set, and returns this.
+// Calls DestroySunbeamsEffect_Class, then deallocates this via g_memoryManager when flag has bit 1 set, and returns this.
 // @fnv 0x00c033f0
-void* __thiscall FUN_00c033f0_class::FUN_00c033f0(int flag)
+// src: GUESS 0x00c033f0 (confidence: medium)
+void* __thiscall DeleteSunbeamsEffect_Class::DeleteSunbeamsEffect(int flag)
 {
-    FUN_00c03270();
+    DestroySunbeamsEffect_Class();
     if (flag & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
 
-extern int(__stdcall* DAT_00fdf1c4)(void*);
-extern int(__stdcall* DAT_00fdf1c0)(void*);
+extern int(__stdcall* LocalDecrement_00fdf1c4)(void*);
+extern int(__stdcall* g_pfnInterlockedIncrement)(void*);
 
 struct RefObject
 {
@@ -166,33 +167,33 @@ struct RefObject
     }
     void IncRefCount()
     {
-        DAT_00fdf1c0(&m_iObjectReferenceCount);
+        g_pfnInterlockedIncrement(&m_iObjectReferenceCount);
     }
 };
 
-struct Arg_00c04090
+struct AssignRefObjects_Arg
 {
     char pad00[0x4c];
     RefObject* m_sp4c;
     RefObject* m_sp50;
 };
 
-struct Target_00c04090
+struct AssignRefObjects_Target
 {
     char pad00[0x30];
     RefObject* m_sp30;
     RefObject* m_sp34;
     char pad38[0xcc - 0x38];
-    Arg_00c04090* m_pCC;
+    AssignRefObjects_Arg* m_pCC;
 
-    void AssignRefObjects(Arg_00c04090* arg);
+    void AssignRefObjects(AssignRefObjects_Arg* arg);
 };
 
 // Copies two RefObject pointers from arg into m_sp34 and m_sp30 with refcount updates, then stores arg in m_pCC.
 // @fnv 0x00c04090
-void Target_00c04090::AssignRefObjects(Arg_00c04090* apSource)
+void AssignRefObjects_Target::AssignRefObjects(AssignRefObjects_Arg* apSource)
 {
-    int(__stdcall * pfnDec)(void*) = DAT_00fdf1c4;
+    int(__stdcall * pfnDec)(void*) = LocalDecrement_00fdf1c4;
     if (m_sp34 != apSource->m_sp4c)
     {
         if (m_sp34)
@@ -212,66 +213,67 @@ void Target_00c04090::AssignRefObjects(Arg_00c04090* apSource)
     m_pCC = apSource;
 }
 
-namespace fnv_00c04710 {
+namespace fnv_ImageSpaceEffectMenuBG_ScalarDtor {
 extern MemoryManager g_memoryManager;
 
-struct FUN_00c04710Class
+struct ImageSpaceEffectMenuBG_View
 {
-    void __thiscall FUN_00c04620();
-    FUN_00c04710Class* __thiscall ImageSpaceEffectMenuBG_ScalarDtor(bool flag);
+    void __thiscall ImageSpaceEffectMenuBG();
+    ImageSpaceEffectMenuBG_View* __thiscall ImageSpaceEffectMenuBG_ScalarDtor(bool flag);
 };
 
-// Calls FUN_00c04620, then deallocates this via g_memoryManager when flag's low bit is set, and returns this.
+// Calls ImageSpaceEffectMenuBG, then deallocates this via g_memoryManager when flag's low bit is set, and returns this.
 // @fnv 0x00c04710
 // src: XBOX_RETAIL_PDB 0x00c04710
 // pdb: ImageSpaceEffectMenuBG::`scalar deleting destructor' | ImageSpaceEffectMenuBG.obj | retail, object-file gap fill, high
-FUN_00c04710Class* __thiscall FUN_00c04710Class::ImageSpaceEffectMenuBG_ScalarDtor(bool abFree)
+ImageSpaceEffectMenuBG_View* __thiscall ImageSpaceEffectMenuBG_View::ImageSpaceEffectMenuBG_ScalarDtor(bool abFree)
 {
-    FUN_00c04620();
+    ImageSpaceEffectMenuBG();
     if ((unsigned char)abFree & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
-}  // namespace fnv_00c04710
+}  // namespace fnv_ImageSpaceEffectMenuBG_ScalarDtor
 
 extern "C" void __cdecl BSShaderManager_ReturnVelocityBuffers();
 
 
 
-struct FUN_00c04960_class
+struct ResetArrayElement_Class
 {
     void ResetArrayElement();
 };
 
-// Calls FUN_00b4f510, then sets the int array at offset 0x28 to value 0 at index 2.
+// Calls ReturnVelocityBuffers, then sets the int array at offset 0x28 to value 0 at index 2.
 // @fnv 0x00c04960
 // pdb: ImageSpaceEffectMotionBlur::`scalar deleting destructor' | ImageSpaceEffectMotionBlur.obj | debug, object-file run extension, low
-void FUN_00c04960_class::ResetArrayElement()
+void ResetArrayElement_Class::ResetArrayElement()
 {
     BSShaderManager_ReturnVelocityBuffers();
     int value = 0;
     ((NiTPrimitiveArray<int>*)((char*)this + 0x28))->SetAt(2, value);
 }
 
-namespace fnv_00c04a80 {
+namespace fnv_DeleteSingleParamEffect {
 extern MemoryManager g_memoryManager;
-void __cdecl FUN_00c048b0();
-struct FUN_00c04a80_class
+void __cdecl DestroySingleParamEffect_Class();
+struct DeleteSingleParamEffect_Class
 {
-    void* __thiscall FUN_00c04a80(int);
+    void* __thiscall DeleteSingleParamEffect(int);
 };
-// Calls FUN_00c048b0, deallocates this via g_memoryManager when flag has bit 1 set, and returns this.
+// Calls DestroySingleParamEffect_Class, deallocates this via g_memoryManager when flag has bit 1 set, and returns this.
 // @fnv 0x00c04a80
-void* __thiscall FUN_00c04a80_class::FUN_00c04a80(int flag)
+// src: GUESS 0x00c04a80 (confidence: low)
+void* __thiscall DeleteSingleParamEffect_Class::DeleteSingleParamEffect(int flag)
 {
-    FUN_00c048b0();
+    DestroySingleParamEffect_Class();
     if (flag & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
-}  // namespace fnv_00c04a80
+}  // namespace fnv_DeleteSingleParamEffect
 
-struct FUN_00c04d50_class
+struct CopyByteAndStoreInt_Class
 {
     unsigned char b[0x58];
     void CopyByteAndStoreInt(int a);
@@ -279,15 +281,15 @@ struct FUN_00c04d50_class
 
 // Copies the byte at offset 0x58 into offset 5 and stores the int argument at offset 0x5c.
 // @fnv 0x00c04d50
-void FUN_00c04d50_class::CopyByteAndStoreInt(int aiValue)
+void CopyByteAndStoreInt_Class::CopyByteAndStoreInt(int aiValue)
 {
     *(unsigned char*)((char*)this + 5) = *(unsigned char*)((char*)this + 0x58);
     *(int*)((char*)this + 0x5c) = aiValue;
 }
 
-extern "C" unsigned char _DAT_011F941E;
+extern "C" unsigned char g_bNoSky_011f941e;
 
-struct FUN_00c04d60_class
+struct ImageSpaceEffectCinematic_IsActive_Class
 {
     unsigned char pad[0x60];
     int m_0x60;
@@ -296,75 +298,77 @@ struct FUN_00c04d60_class
 
 // @fnv 0x00c04d60
 // src: COMMUNITY 0x00c04d60
-int __thiscall FUN_00c04d60_class::ImageSpaceEffectCinematic_IsActive()
+int __thiscall ImageSpaceEffectCinematic_IsActive_Class::ImageSpaceEffectCinematic_IsActive()
 {
-    if (m_0x60 && !_DAT_011F941E)
+    if (m_0x60 && !g_bNoSky_011f941e)
         return 1;
     return 0;
 }
 
-struct FUN_00c04d80_cls
+struct SetByteValue_Class
 {
     void __thiscall SetByteValue(char v);
 };
 
 // @fnv 0x00c04d80
-void __thiscall FUN_00c04d80_cls::SetByteValue(char acValue)
+void __thiscall SetByteValue_Class::SetByteValue(char acValue)
 {
     if (acValue != *(char*)((char*)this + 0x58))
         *(char*)((char*)this + 5) = 1;
     *(char*)((char*)this + 0x58) = acValue;
 }
 
-namespace fnv_00c05160 {
-extern "C" void __cdecl FUN_00c04da0();
+namespace fnv_DeleteCinematicEffect {
+extern "C" void __cdecl DestroyCinematicEffect_Class();
 extern MemoryManager g_memoryManager;
 
-struct FUN_00c05160_class
+struct DeleteCinematicEffect_Class
 {
-    void* __thiscall FUN_00c05160(int);
+    void* __thiscall DeleteCinematicEffect(int);
 };
 
 // @fnv 0x00c05160
-void* __thiscall FUN_00c05160_class::FUN_00c05160(int aiFlags)
+// src: GUESS 0x00c05160 (confidence: medium)
+void* __thiscall DeleteCinematicEffect_Class::DeleteCinematicEffect(int aiFlags)
 {
-    FUN_00c04da0();
+    DestroyCinematicEffect_Class();
     if (aiFlags & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
-}  // namespace fnv_00c05160
+}  // namespace fnv_DeleteCinematicEffect
 
-extern char DAT_011f9422;
+extern char g_bUseBlurShader;
 
-struct FUN_00c05350_class
+struct ImageSpaceEffectBloom_IsActive_Class
 {
     int ImageSpaceEffectBloom_IsActive();
 };
 
 // @fnv 0x00c05350
 // src: COMMUNITY 0x00c05350
-int FUN_00c05350_class::ImageSpaceEffectBloom_IsActive()
+int ImageSpaceEffectBloom_IsActive_Class::ImageSpaceEffectBloom_IsActive()
 {
-    if (DAT_011f9422 && *(int*)((char*)this + 0x58))
+    if (g_bUseBlurShader && *(int*)((char*)this + 0x58))
         return 1;
     return 0;
 }
 
-extern void* DAT_010bcb60;
-void __cdecl Runtime_UpdateState_00bb45b0();
+extern void* kNoFaderShaderPropertyVTable;
+void __cdecl DestroyLightingProperty();
 extern "C" void __cdecl _delete(void*, unsigned int);
-struct FUN_00c058c0
+struct DeleteDerivedShaderProperty_Class
 {
     void* vtbl;
-    __thiscall FUN_00c058c0(bool flag);
+    __thiscall DeleteDerivedShaderProperty_Class(bool flag);
 };
-// Sets the vtable pointer, calls FUN_00bb45b0, and if flag bit 0 is set, deletes this with size 0x108.
+// Sets the vtable pointer, calls DestroyLightingProperty, and if flag bit 0 is set, deletes this with size 0x108.
 // @fnv 0x00c058c0
-__thiscall FUN_00c058c0::FUN_00c058c0(bool abDelete)
+// src: GUESS 0x00c058c0 (confidence: low)
+__thiscall DeleteDerivedShaderProperty_Class::DeleteDerivedShaderProperty_Class(bool abDelete)
 {
-    vtbl = &DAT_010bcb60;
-    Runtime_UpdateState_00bb45b0();
+    vtbl = &kNoFaderShaderPropertyVTable;
+    DestroyLightingProperty();
     if (abDelete & 1)
         _delete(this, 0x108);
 }
@@ -372,7 +376,7 @@ __thiscall FUN_00c058c0::FUN_00c058c0(bool abDelete)
 extern "C" void __cdecl ShadowLightShader_EnableConstantsForPass(int, int);
 
 // @fnv 0x00c1a2f0
-// src: COMMUNITY 0x00c1a2f0
+// src: XBOX_DEBUG_PDB 0x00c1a2f0
 // pdb: SpeedTreeBranchShader::EnableConstantsForPass | SpeedTreeBranchShader_Update.obj | debug, upstream name already matches, high
 // pdb params: usPassEnum
 void __stdcall SpeedTreeBranchShader_EnableConstantsForPass(unsigned short usPassEnum)
@@ -380,58 +384,58 @@ void __stdcall SpeedTreeBranchShader_EnableConstantsForPass(unsigned short usPas
     ShadowLightShader_EnableConstantsForPass(usPassEnum, 0);
 }
 
-void __fastcall FUN_00a89760(void*);
+void __fastcall DestroyEmptyDerivedObject(void*);
 
 extern "C" void __cdecl _delete(void*, unsigned int);
 
 
-// Calls FUN_00a89760, then if b has bit 0 set frees this with _delete, and returns this.
+// Calls DestroyEmptyDerivedObject, then if b has bit 0 set frees this with _delete, and returns this.
 // @fnv 0x00c1a450
 void* NiScreenElements::DestroyIfRequested(bool abFree)
 {
-    ::FUN_00a89760(this);
+    ::DestroyEmptyDerivedObject(this);
     if (abFree & 1)
         _delete(this, 0xd8);
     return this;
 }
 
-extern int DAT_010bcdc8;
-struct FUN_00a74480_holder
+extern int kTriShapeSubclassVTable;
+struct NiTriShape_holder
 {
     void NiTriShape_ctor(unsigned int);
 };
-struct FUN_00c1a660_holder : FUN_00a74480_holder
+struct ConstructTriShape_holder : NiTriShape_holder
 {
-    FUN_00c1a660_holder* InitializeFields_00c1a660(unsigned int a);
+    ConstructTriShape_holder* ConstructTriShape(unsigned int a);
 };
 // @fnv 0x00c1a660
-// src: GUESS 0x00c1a660 (confidence: low)
-FUN_00c1a660_holder* FUN_00c1a660_holder::InitializeFields_00c1a660(unsigned int a)
+// src: GUESS 0x00c1a660 (confidence: medium)
+ConstructTriShape_holder* ConstructTriShape_holder::ConstructTriShape(unsigned int a)
 {
     NiTriShape_ctor(a);
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_010bcdc8);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&kTriShapeSubclassVTable);
     return this;
 }
 
-extern int DAT_011f9530;
-struct FUN_00c0bb20_class
+extern int g_spDefaultShaderTexture;
+struct Lighting30Shader
 {
     void Lighting30Shader_SetHairMaps(int apPass, int apL30Prop);
 };
 // @fnv 0x00c0bb20
-// src: COMMUNITY 0x00c0bb20
+// src: XBOX_DEBUG_PDB 0x00c0bb20
 // pdb: Lighting30Shader::SetHairMaps | Lighting30Shader_Update.obj | debug, upstream name already matches, high
 // pdb params: apPass, apL30Prop
 // pdb locals: pstage
-void __thiscall FUN_00c0bb20_class::Lighting30Shader_SetHairMaps(int apPass, int apL30Prop)
+void __thiscall Lighting30Shader::Lighting30Shader_SetHairMaps(int apPass, int apL30Prop)
 {
-    *(int*)(*(int*)(*(int*)(apPass + 0x24) + 0x10) + 8) = DAT_011f9530;
+    *(int*)(*(int*)(*(int*)(apPass + 0x24) + 0x10) + 8) = g_spDefaultShaderTexture;
     *(int*)(*(int*)(*(int*)(apPass + 0x24) + 0x14) + 8) = *(int*)(*(int*)(apL30Prop + 0xb4));
 }
 
 
-extern NiShaderConstantMapEntry* DAT_011fec44;
-extern NiShaderConstantMapEntry* DAT_011fec6c;
+extern NiShaderConstantMapEntry* g_spEyePositionConstant;
+extern NiShaderConstantMapEntry* g_spHairTintConstant;
 void __cdecl UpdateFlagHolders(int);
 // @fnv 0x00c02ce0
 void SetShaderConstantMapEntryFlags(int a)
@@ -439,26 +443,27 @@ void SetShaderConstantMapEntryFlags(int a)
     UpdateFlagHolders(a);
     unsigned char v = 0;
     if (a == 193 || a == 194)
-        reinterpret_cast<unsigned char&>(DAT_011fec6c->m_bEnabled) = 1;
+        reinterpret_cast<unsigned char&>(g_spHairTintConstant->m_bEnabled) = 1;
     else
-        reinterpret_cast<unsigned char&>(DAT_011fec6c->m_bEnabled) = v;
-    if (DAT_011fec44 != 0 && (unsigned int)a < 728 && (unsigned int)a > 751)
-        reinterpret_cast<unsigned char&>(DAT_011fec44->m_bEnabled) = v;
+        reinterpret_cast<unsigned char&>(g_spHairTintConstant->m_bEnabled) = v;
+    if (g_spEyePositionConstant != 0 && (unsigned int)a < 728 && (unsigned int)a > 751)
+        reinterpret_cast<unsigned char&>(g_spEyePositionConstant->m_bEnabled) = v;
 }
 
-struct FUN_00c036e0_class
+struct ImageSpaceEffectBloom_SetRadius_Class
 {
     void __thiscall ImageSpaceEffectBloom_SetRadius(int a);
 };
 // @fnv 0x00c036e0
 // src: COMMUNITY 0x00c036e0
-void __thiscall FUN_00c036e0_class::ImageSpaceEffectBloom_SetRadius(int a)
+void __thiscall ImageSpaceEffectBloom_SetRadius_Class::ImageSpaceEffectBloom_SetRadius(int a)
 {
     *(unsigned char*)((char*)this + 5) = 1;
     *(int*)((char*)this + 0x58) = a;
 }
 
 // @fnv 0x00c06dc0
+// src: XBOX_DEBUG_PDB 0x00c06dc0
 // pdb: NiD3DPass::GetStage | NiXenonFragmentShader.obj | debug, call graph, medium
 // pdb params: uiStageNum
 int PackBits(char a, char b, char c, char d, char e, char f, char g, char h)
@@ -466,7 +471,7 @@ int PackBits(char a, char b, char c, char d, char e, char f, char g, char h)
     return ((((((((h * 2 | g) * 2 | f) * 2 | e) * 2 | d) * 2 | c) * 2 | b) * 2 | a));
 }
 
-struct FUN_00c06ee0_class
+struct SetPixelConstantMap_Class
 {
     char pad00[0x34];
     RefObject* m_sp34;
@@ -477,41 +482,41 @@ struct FUN_00c06ee0_class
 // Sets m_sp34 to p, releasing the previous RefObject and incrementing the new one's reference count when it changes.
 // @fnv 0x00c06ee0
 // src: GAMEBRYO_LIB 0x00c06ee0
-void __thiscall FUN_00c06ee0_class::NiPSEmitParticlesCtlr_SetBirthRateInterpolator(RefObject* apObject)
+void __thiscall SetPixelConstantMap_Class::NiPSEmitParticlesCtlr_SetBirthRateInterpolator(RefObject* apObject)
 {
     if (m_sp34 != apObject)
     {
         if (m_sp34)
-            m_sp34->DecRefCount(DAT_00fdf1c4);
+            m_sp34->DecRefCount(LocalDecrement_00fdf1c4);
         m_sp34 = apObject;
         if (m_sp34)
             m_sp34->IncRefCount();
     }
 }
 
-struct FUN_00c06f30_class
+struct SetVertexConstantMap_Class
 {
     char pad[0x48];
     RefObject* m_sp48;
-    void __thiscall NiD3DPass_SetPixelShader_00c06f30(RefObject* p);
+    void __thiscall SetVertexConstantMap(RefObject* p);
 };
 
 // Assigns p to m_sp48, releasing the previous reference and incrementing the new one's ref count when it differs.
 // @fnv 0x00c06f30
 // src: GAMEBRYO_LIB 0x00c06f30
-void __thiscall FUN_00c06f30_class::NiD3DPass_SetPixelShader_00c06f30(RefObject* apRefObject)
+void __thiscall SetVertexConstantMap_Class::SetVertexConstantMap(RefObject* apRefObject)
 {
     if (m_sp48 != apRefObject)
     {
         if (m_sp48)
-            m_sp48->DecRefCount(DAT_00fdf1c4);
+            m_sp48->DecRefCount(LocalDecrement_00fdf1c4);
         m_sp48 = apRefObject;
         if (m_sp48)
             m_sp48->IncRefCount();
     }
 }
 
-struct FUN_00c0d1b0_class
+struct ParallaxShader_View
 {
     virtual void v00();
     virtual void v04();
@@ -610,9 +615,9 @@ struct FUN_00c0d1b0_class
 };
 
 // @fnv 0x00c0d1b0
-// src: COMMUNITY 0x00c0d1b0
+// src: XBOX_RETAIL_PDB 0x00c0d1b0
 // pdb: ParallaxShader::PresetPasses | ParallaxShader_Preset.obj | retail, upstream name already matches, high
-void FUN_00c0d1b0_class::ParallaxShader_PresetPasses()
+void ParallaxShader_View::ParallaxShader_PresetPasses()
 {
     v15c();
     v160();
@@ -622,20 +627,20 @@ void FUN_00c0d1b0_class::ParallaxShader_PresetPasses()
     v170();
 }
 
-struct FUN_00c1a640_class
+struct TallGrassTriStrips_SetCount_Class
 {
     unsigned short __thiscall TallGrassTriStrips_SetCount(unsigned short a);
 };
 // @fnv 0x00c1a640
 // src: COMMUNITY 0x00c1a640
-unsigned short __thiscall FUN_00c1a640_class::TallGrassTriStrips_SetCount(unsigned short a)
+unsigned short __thiscall TallGrassTriStrips_SetCount_Class::TallGrassTriStrips_SetCount(unsigned short a)
 {
     return ((unsigned short*)((char*)this + 0xc4))[0] = a;
 }
 
-extern float DAT_011ae6cc;
-extern float DAT_011ae6c8;
-extern float _DAT_012003c4;
+extern float g_fFourTexturePassConstantZ;
+extern float g_fFourTexturePassConstantY;
+extern float g_fBlurBase;
 
 // pdb: class ImageSpaceShaderParam, size 0x88 (here 0x1), bases: ImageSpaceEffectParam, 13 members
 struct ImageSpaceShaderParam
@@ -643,7 +648,7 @@ struct ImageSpaceShaderParam
     void __thiscall SetShaderConstantVector4(int a, float b, float c, float d, float e);
 };
 
-struct FUN_00c053c0_class
+struct UpdateShaderParam_Class
 {
     char pad00[0x1c];
     ImageSpaceShaderParam* m_pParam;
@@ -653,9 +658,9 @@ struct FUN_00c053c0_class
     bool __thiscall UpdateShaderParam(int);
 };
 
-// Reads a shader param from this+0x1c and sets its values from m_p58 offsets 4/8 or two globals, then stores 4.0 to _DAT_012003c4 and returns true.
+// Reads a shader param from this+0x1c and sets its values from m_p58 offsets 4/8 or two globals, then stores 4.0 to g_fBlurBase and returns true.
 // @fnv 0x00c053c0
-bool __thiscall FUN_00c053c0_class::UpdateShaderParam(int)
+bool __thiscall UpdateShaderParam_Class::UpdateShaderParam(int)
 {
     ImageSpaceShaderParam* p = *reinterpret_cast<ImageSpaceShaderParam**>(reinterpret_cast<int**>(this)[7]);
     if (m_p58)
@@ -664,14 +669,14 @@ bool __thiscall FUN_00c053c0_class::UpdateShaderParam(int)
     }
     else
     {
-        p->SetShaderConstantVector4(0, 0.0f, DAT_011ae6c8, DAT_011ae6cc, 0.0f);
+        p->SetShaderConstantVector4(0, 0.0f, g_fFourTexturePassConstantY, g_fFourTexturePassConstantZ, 0.0f);
     }
-    _DAT_012003c4 = 4.0f;
+    g_fBlurBase = 4.0f;
     return true;
 }
 
 
-struct FUN_00c03260_class
+struct ForwardAddRenderedTexture_Class
 {
     char pad[0x58];
     ImageSpaceTexture m_tex;
@@ -679,50 +684,50 @@ struct FUN_00c03260_class
 };
 // @fnv 0x00c03260
 // src: GUESS 0x00c03260 (confidence: medium)
-void FUN_00c03260_class::AddRenderedTexture_Thunk()
+void ForwardAddRenderedTexture_Class::AddRenderedTexture_Thunk()
 {
     m_tex.AddRenderedTexture();
 }
 
-extern float DAT_012023f4;
-extern float DAT_012023f8;
-extern int DAT_011ae680;
+extern float g_fSunPositionX;
+extern float g_fSunPositionY;
+extern int g_uiSunbeamsStencilReference;
 
-struct FUN_00c03350_class
+struct ImageSpaceEffectSunbeams
 {
     char pad00[0x1c];
-    FUN_00c053c0_class* m_pParam;
+    UpdateShaderParam_Class* m_pParam;
     char pad20[0x58 - 0x20];
     char* m_p58;
     bool __thiscall ImageSpaceEffectSunbeams_UpdateParams(int);
 };
 
-// Sets the shader parameter from DAT_012023f4 and DAT_012023f8, assigns DAT_011ae680 = 0x80, and returns false.
+// Sets the shader parameter from g_fSunPositionX and g_fSunPositionY, assigns g_uiSunbeamsStencilReference = 0x80, and returns false.
 // @fnv 0x00c03350
-// src: COMMUNITY 0x00c03350
+// src: XBOX_RETAIL_PDB 0x00c03350
 // pdb: ImageSpaceEffectSunbeams::UpdateParams | ImageSpaceEffectSunbeams.obj | retail, upstream name already matches, high
 // pdb params: apParam
 // pdb locals: pparam
-bool FUN_00c03350_class::ImageSpaceEffectSunbeams_UpdateParams(int)
+bool ImageSpaceEffectSunbeams::ImageSpaceEffectSunbeams_UpdateParams(int)
 {
     ((ImageSpaceShaderParam*)*((int*)(*(int*)((char*)this + 0x1c) + 4)))
-        ->SetShaderConstantVector4(0, DAT_012023f4, DAT_012023f8, 0.0f, 0.0f);
-    DAT_011ae680 = 0x80;
+        ->SetShaderConstantVector4(0, g_fSunPositionX, g_fSunPositionY, 0.0f, 0.0f);
+    g_uiSunbeamsStencilReference = 0x80;
     return false;
 }
 
 
 
-struct FUN_00c03390_class
+struct ImageSpaceEffectSunbeams_View
 {
     void __thiscall ImageSpaceEffectSunbeams_BorrowTextures(int);
 };
 
 // @fnv 0x00c03390
-// src: COMMUNITY 0x00c03390
+// src: XBOX_RETAIL_PDB 0x00c03390
 // pdb: ImageSpaceEffectSunbeams::BorrowTextures | ImageSpaceEffectSunbeams.obj | retail, upstream name already matches, high
 // pdb params: apParam
-void FUN_00c03390_class::ImageSpaceEffectSunbeams_BorrowTextures(int)
+void ImageSpaceEffectSunbeams_View::ImageSpaceEffectSunbeams_BorrowTextures(int)
 {
     int texture;
     ImageSpaceTexture* pTexture = reinterpret_cast<ImageSpaceTexture*>(reinterpret_cast<char*>(this) + 0x58);
@@ -760,7 +765,7 @@ struct UnkBA38F0
 };
 
 
-extern int DAT_0126f74c;
+extern int g_pCurrentShaderObject_0126f74c;
 
 struct StageReturnPtr
 {
@@ -796,7 +801,7 @@ struct StageReturnPtr
     }
 };
 
-struct FUN_00c04310_class
+struct ReleaseStagePasses_Class
 {
     char pad00[0x98];
     UnkBA38F0** m_ppStages;
@@ -810,13 +815,13 @@ struct FUN_00c04310_class
 // pdb: ImageSpaceShader::SetupGeometryTextures | ImageSpaceShader.obj | debug, object-file run extension, low
 // pdb params: apState
 // pdb locals: spStage, i, ptex
-void __thiscall FUN_00c04310_class::ReleaseStagePasses(int)
+void __thiscall ReleaseStagePasses_Class::ReleaseStagePasses(int)
 {
     StageReturnPtr stageReturn;
 
     for (unsigned int i = 1; i < m_usStageCount; ++i)
     {
-        NiD3DPass* pPass = reinterpret_cast<NiD3DPass*>(DAT_0126f74c);
+        NiD3DPass* pPass = reinterpret_cast<NiD3DPass*>(g_pCurrentShaderObject_0126f74c);
         stageReturn = static_cast<StageReturn*>(pPass->m_kStages.m_pBase[i - 1].m_pObject);
 
         if (stageReturn.m_pObject)
@@ -833,8 +838,8 @@ void __thiscall FUN_00c04310_class::ReleaseStagePasses(int)
     }
 }
 
-namespace fnv_00c04490 {
-extern unsigned int _data_011c16bc;
+namespace fnv_ResetStages {
+extern unsigned int g_uiSharedDword;
 
 struct StageReturn
 {
@@ -940,7 +945,7 @@ struct VirtualTarget
     virtual void __thiscall Call(int, int);
 };
 
-struct FUN_00e7f7c0_class
+struct NiD3DPass_GetD3DRenderState_Class
 {
     char pad00[0x24];
     StageReturn** m_pStages;
@@ -948,9 +953,9 @@ struct FUN_00e7f7c0_class
     VirtualTarget* __thiscall NiD3DPass_GetD3DRenderState();
 };
 
-extern FUN_00e7f7c0_class* DAT_0126f74c;
+extern NiD3DPass_GetD3DRenderState_Class* g_pCurrentShaderObject_0126f74c;
 
-struct FUN_00c04490_class
+struct ResetStages_Class
 {
     char pad00[0x9e];
     unsigned short m_uiItemCount;
@@ -962,23 +967,23 @@ struct FUN_00c04490_class
 // pdb: ImageSpaceShader::PostGeometry | ImageSpaceShader.obj | debug, object-file run extension, low
 // pdb params: apState
 // pdb locals: spStage, i
-void __thiscall FUN_00c04490_class::ResetStages(int)
+void __thiscall ResetStages_Class::ResetStages(int)
 {
     StageReturnPtr current;
 
     for (unsigned int i = 1; i < m_uiItemCount; ++i)
     {
-        current = DAT_0126f74c->m_pStages[i - 1];
+        current = g_pCurrentShaderObject_0126f74c->m_pStages[i - 1];
         if (current.m_p != 0)
         {
             current.m_p->m_8 = 0;
-            DAT_0126f74c->NiD3DPass_GetD3DRenderState()->Call(i - 1, 0);
+            g_pCurrentShaderObject_0126f74c->NiD3DPass_GetD3DRenderState()->Call(i - 1, 0);
         }
     }
 }
-}  // namespace fnv_00c04490
+}  // namespace fnv_ResetStages
 
-extern int DAT_010bca64;
+extern int ImageSpaceEffectMenuBG_vtable;
 // Local until include/ImageSpaceEffect.h is available; constructor binds to 0x00ba4080.
 class ImageSpaceEffect__EffectInput;
 // pdb: class ImageSpaceEffect, size 0x58, 7 members
@@ -996,27 +1001,28 @@ public:
     NiTPrimitiveArray<ImageSpaceEffect__EffectInput*> pEffectInputs;
     NiTPrimitiveArray<int> pEffectOutput;
 };
-struct FUN_00c04600 : ImageSpaceEffect
+struct ConstructSingleFieldEffect_Class : ImageSpaceEffect
 {
     int m_58;
-    FUN_00c04600();
+    ConstructSingleFieldEffect_Class();
 };
 // @fnv 0x00c04600
-FUN_00c04600::FUN_00c04600()
+// src: GUESS 0x00c04600 (confidence: low)
+ConstructSingleFieldEffect_Class::ConstructSingleFieldEffect_Class()
 {
-    *(int*)this = (int)&DAT_010bca64;
+    *(int*)this = (int)&ImageSpaceEffectMenuBG_vtable;
     m_58 = 0;
 }
 
-struct FUN_00c046e0_holder
+struct ImageSpaceEffectMenuBG_holder
 {
     ImageSpaceShaderParam* m_pParam;
 };
 
-struct FUN_00c046e0_class
+struct UpdateParams_Class
 {
     unsigned char pad00[0x1c];
-    FUN_00c046e0_holder* m_pHolder;
+    ImageSpaceEffectMenuBG_holder* m_pHolder;
     unsigned char pad20[0x3c];
     float m_f5c;
 
@@ -1024,56 +1030,58 @@ struct FUN_00c046e0_class
 };
 
 // @fnv 0x00c046e0
-// src: COMMUNITY 0x00c046e0
+// src: XBOX_RETAIL_PDB 0x00c046e0
 // pdb: ImageSpaceEffectMenuBG::UpdateParams | ImageSpaceEffectMenuBG.obj | retail, upstream name already matches, high
 // pdb params: apParam
 // pdb locals: pparam
-bool FUN_00c046e0_class::ImageSpaceEffectMenuBG_UpdateParams(int)
+bool UpdateParams_Class::ImageSpaceEffectMenuBG_UpdateParams(int)
 {
     m_pHolder->m_pParam->SetShaderConstantVector4(0, m_f5c, 0.0f, 0.0f, 0.0f);
     return true;
 }
 
-struct FUN_00c054a0_class
+struct DeleteDerivedImageEffect_Class
 {
-    void FUN_00c05250();
-    void* FUN_00c054a0(unsigned char a);
+    void S__Elem_Class();
+    void* DeleteDerivedImageEffect(unsigned char a);
 };
-// Calls FUN_00c05250, then frees this via g_memoryManager.Deallocate when bit 0 of a is set, and returns this.
+// Calls S__Elem_Class, then frees this via g_memoryManager.Deallocate when bit 0 of a is set, and returns this.
 // @fnv 0x00c054a0
-void* FUN_00c054a0_class::FUN_00c054a0(unsigned char a)
+// src: GUESS 0x00c054a0 (confidence: low)
+void* DeleteDerivedImageEffect_Class::DeleteDerivedImageEffect(unsigned char a)
 {
-    FUN_00c05250();
+    S__Elem_Class();
     if (a & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
 
-struct FUN_00c056a0_class
+struct DestroyEffectParamList_Class_00c056a0
 {
-    void __thiscall FUN_00c056a0();
-    FUN_00c056a0_class* __thiscall FUN_00c05760(char flag);
+    void __thiscall DestroyEffectParamList_Class();
+    DestroyEffectParamList_Class_00c056a0* __thiscall DeleteEffectParamList(char flag);
 };
-// Calls FUN_00c056a0, then frees this via g_memoryManager.Deallocate when flag bit 0 is set, and returns this.
+// Calls DestroyEffectParamList_Class, then frees this via g_memoryManager.Deallocate when flag bit 0 is set, and returns this.
 // @fnv 0x00c05760
-FUN_00c056a0_class* FUN_00c056a0_class::FUN_00c05760(char flag)
+// src: GUESS 0x00c05760 (confidence: medium)
+DestroyEffectParamList_Class_00c056a0* DestroyEffectParamList_Class_00c056a0::DeleteEffectParamList(char flag)
 {
-    FUN_00c056a0();
+    DestroyEffectParamList_Class();
     if (flag & 1)
         g_memoryManager.Deallocate(this);
     return this;
 }
 
-namespace fnv_00c12480 {
-extern int DAT_012022c0;
+namespace fnv_LoadStagesAndPasses {
+extern int g_aiPassIndex_fd20_012022c0;
 
 // @fnv 0x00c12480
-// src: COMMUNITY 0x00c12480
+// src: XBOX_RETAIL_PDB 0x00c12480
 // pdb: SkinShader::LoadStagesAndPasses | SkinShader_Preset.obj | retail, upstream name already matches, high
 // pdb locals: ui
 bool __fastcall SkinShader_LoadStagesAndPasses(int* pObject)
 {
-    int* pPassEntry = &DAT_012022c0;
+    int* pPassEntry = &g_aiPassIndex_fd20_012022c0;
     int iRemaining = 0x1a;
     do
     {
@@ -1084,19 +1092,19 @@ bool __fastcall SkinShader_LoadStagesAndPasses(int* pObject)
     (*(void(__thiscall**)(int*))(*(int*)pObject + 0x158))(pObject);
     return true;
 }
-}  // namespace fnv_00c12480
+}  // namespace fnv_LoadStagesAndPasses
 
-namespace fnv_00c16350 {
-extern int DAT_011f91c0;
-extern int DAT_01202350;
+namespace fnv_LoadStagesAndPasses_00c16350 {
+extern int _fnv_particle_shader_renderer_level_011f91c0;
+extern int g_apvBD4000Shaders_01202350;
 
 // @fnv 0x00c16350
-// src: COMMUNITY 0x00c16350
+// src: XBOX_RETAIL_PDB 0x00c16350
 // pdb: SpeedTreeBranchShader::LoadStagesAndPasses | SpeedTreeBranchShader_Preset.obj | retail, upstream name already matches, high
 // pdb locals: ui
 bool __fastcall SpeedTreeBranchShader_LoadStagesAndPasses(void* self)
 {
-    int* p = &DAT_01202350;
+    int* p = &g_apvBD4000Shaders_01202350;
     int count = 0x1e;
     do
     {
@@ -1106,26 +1114,26 @@ bool __fastcall SpeedTreeBranchShader_LoadStagesAndPasses(void* self)
     } while (count != 0);
 
     (*(void(__thiscall**)(void*))(*(int*)self + 0x15c))(self);
-    if (DAT_011f91c0 >= 2)
+    if (_fnv_particle_shader_renderer_level_011f91c0 >= 2)
         (*(void(__thiscall**)(void*))(*(int*)self + 0x160))(self);
     return true;
 }
-}  // namespace fnv_00c16350
+}  // namespace fnv_LoadStagesAndPasses_00c16350
 
-extern int DAT_010bcc90;
-struct FUN_00c1a480_class
+extern int kShapeSubclassVTable;
+struct NiTriStrips_View
 {
     int m_vtbl;
     int m_iWordAt04;
     int __thiscall NiTriStrips_NiTriStrips(int);
-    int __thiscall SetVirtualTable_00c1a480(int a);
+    int __thiscall ConstructTriStripsSubclass(int a);
 };
 // @fnv 0x00c1a480
-// src: GUESS 0x00c1a480 (confidence: low)
-int FUN_00c1a480_class::SetVirtualTable_00c1a480(int aiArg)
+// src: GUESS 0x00c1a480 (confidence: medium)
+int NiTriStrips_View::ConstructTriStripsSubclass(int aiArg)
 {
     NiTriStrips_NiTriStrips(aiArg);
-    m_vtbl = (int)&DAT_010bcc90;
+    m_vtbl = (int)&kShapeSubclassVTable;
     return (int)this;
 }
 
@@ -1167,32 +1175,32 @@ void Holder::AppendBoundInfo(StrArr* strings)
 }
 
 
-struct FUN_00c1a680_class
+struct TallGrassTriShape
 {
     void __thiscall TallGrassTriShape_UpdateWorldBound();
 };
 // @fnv 0x00c1a680
-// src: COMMUNITY 0x00c1a680
+// src: XBOX_DEBUG_PDB 0x00c1a680
 // pdb: TallGrassTriShape::UpdateWorldBound | TallGrassTriShape.obj | debug, upstream name already matches, high
 // pdb locals: kBound
-void __thiscall FUN_00c1a680_class::TallGrassTriShape_UpdateWorldBound()
+void __thiscall TallGrassTriShape::TallGrassTriShape_UpdateWorldBound()
 {
     ((NiBound*)(*(void**)((char*)this + 0x20)))
         ->Update((char*)this + 0xc8, (char*)this + 0x68);
 }
 
-namespace fnv_00c1a740 {
+namespace fnv_SetLocalBoundAndInstanceCount {
 
 
 struct Caller74690
 {
-    void __thiscall FUN_00a74690(StrArr* value);
+    void __thiscall GetViewerStrings(StrArr* value);
 };
 
 char* __cdecl NiGetViewerString_00a7d490(char const* pcPrefix, unsigned short usValue);
 
 
-struct FUN_00c1a740_class
+struct SetLocalBoundAndInstanceCount_Class
 {
     unsigned char pad00[0xc4];
     unsigned short m_c4;
@@ -1202,11 +1210,11 @@ struct FUN_00c1a740_class
     void __thiscall SetLocalBoundAndInstanceCount(StrArr* value);
 };
 
-// Calls FUN_00a74690, then appends the "pLocalBound" and "instance count" strings to the StrArr, growing it as needed.
+// Calls GetViewerStrings, then appends the "pLocalBound" and "instance count" strings to the StrArr, growing it as needed.
 // @fnv 0x00c1a740
-void __thiscall FUN_00c1a740_class::SetLocalBoundAndInstanceCount(StrArr* pStrArr)
+void __thiscall SetLocalBoundAndInstanceCount_Class::SetLocalBoundAndInstanceCount(StrArr* pStrArr)
 {
-    reinterpret_cast<Caller74690*>(this)->FUN_00a74690(pStrArr);
+    reinterpret_cast<Caller74690*>(this)->GetViewerStrings(pStrArr);
 
     char* text = m_c8.FormatToBuffer("pLocalBound");
 
@@ -1224,7 +1232,7 @@ void __thiscall FUN_00c1a740_class::SetLocalBoundAndInstanceCount(StrArr* pStrAr
 
     pStrArr->SetAt(index, text);
 }
-}  // namespace fnv_00c1a740
+}  // namespace fnv_SetLocalBoundAndInstanceCount
 
 struct FnvObj;
 
@@ -1326,7 +1334,7 @@ struct FnvObj
 
 extern FnvHolder* g_pFnvHolder;
 
-struct FUN_00c02d40_cls
+struct ImageSpaceEffectMotionBlur
 {
     int unk00[0x17];
     float m_f5c;
@@ -1335,9 +1343,9 @@ struct FUN_00c02d40_cls
 
 // Divides m_f5c by the float of the value returned by vt90(0) on the object from g_pFnvHolder->vtc8(), returning the result as float.
 // @fnv 0x00c02d40
-// src: COMMUNITY 0x00c02d40
+// src: XBOX_RETAIL_PDB 0x00c02d40
 // pdb: ImageSpaceEffectMotionBlur::GetObjectBlurConst | ShadowLightShader_Update_2x.obj | retail, upstream name already matches, high
-float FUN_00c02d40_cls::ImageSpaceEffectMotionBlur_GetObjectBlurConst()
+float ImageSpaceEffectMotionBlur::ImageSpaceEffectMotionBlur_GetObjectBlurConst()
 {
     FnvObj* pObj = g_pFnvHolder->vtc8();
     double num = m_f5c;
@@ -1345,16 +1353,16 @@ float FUN_00c02d40_cls::ImageSpaceEffectMotionBlur_GetObjectBlurConst()
     return (float)(num / (double)(float)n);
 }
 
-extern unsigned int DAT_011a9bd0;
-extern unsigned int DAT_011a9bd4;
-extern unsigned int DAT_011a9bd8;
-extern unsigned int DAT_011a9bdc;
-extern float DAT_01018f5c;
-extern unsigned int DAT_011fa2d0;
-extern unsigned int DAT_011fa2d4;
-extern unsigned int DAT_011fa2d8;
-extern unsigned int DAT_011fa2dc;
-class FUN_00c02d90_tgt
+extern unsigned int g_kDefaultColor_011a9bd0;
+extern unsigned int g_fDefaultColorGreen;
+extern unsigned int g_fDefaultColorBlue;
+extern unsigned int g_fDefaultColorAlpha;
+extern float kFloat_30_01018f5c;
+extern unsigned int g_kShadowLightFogColorConstant;
+extern unsigned int g_fShaderToggleConstantY;
+extern unsigned int g_fShaderGeometryAlpha;
+extern unsigned int g_fShaderAlphaConstant;
+class ShadowLightShader_tgt
 {
   public:
     unsigned char unk00[0x24];
@@ -1362,13 +1370,13 @@ class FUN_00c02d90_tgt
     unsigned char unk25[0x38 - 0x25];
     float m_38;
 };
-class FUN_00c02d90_cls
+class ShadowLightShader_View
 {
   public:
     unsigned char unk00[0xa8];
-    FUN_00c02d90_tgt* m_a8;
+    ShadowLightShader_tgt* m_a8;
 };
-class FUN_00c02d90_loc
+class ShadowLightShader_loc
 {
   public:
     float m_00;
@@ -1377,28 +1385,28 @@ class FUN_00c02d90_loc
     unsigned int m_0c;
 };
 // @fnv 0x00c02d90
-// src: COMMUNITY 0x00c02d90
+// src: XBOX_DEBUG_PDB 0x00c02d90
 // pdb: ShadowLightShader::UpdateTogglesConstant | ShadowLightShader_Update_2x.obj | debug, upstream name already matches, high
 // pdb params: apGeometry, apFog, apMat
 // pdb locals: pshaderprop, ptoggle
-void __stdcall ShadowLightShader_UpdateTogglesConstant(FUN_00c02d90_cls* apGeometry, int apFog, FUN_00c02d90_tgt* apMat)
+void __stdcall ShadowLightShader_UpdateTogglesConstant(ShadowLightShader_View* apGeometry, int apFog, ShadowLightShader_tgt* apMat)
 {
-    FUN_00c02d90_loc loc;
-    *(volatile unsigned int*)&loc.m_00 = DAT_011a9bd0;
-    unsigned int uiWord1 = DAT_011a9bd4;
-    *(volatile unsigned int*)&loc.m_08 = DAT_011a9bd8;
-    unsigned int uiWord3 = DAT_011a9bdc;
+    ShadowLightShader_loc loc;
+    *(volatile unsigned int*)&loc.m_00 = g_kDefaultColor_011a9bd0;
+    unsigned int uiWord1 = g_fDefaultColorGreen;
+    *(volatile unsigned int*)&loc.m_08 = g_fDefaultColorBlue;
+    unsigned int uiWord3 = g_fDefaultColorAlpha;
     loc.m_00 = (apGeometry->m_a8->m_24 & 0x20) > 0 ? 1.0f : 0.0f;
     if (apFog != 0)
     {
         loc.m_04 = 1.0f;
         uiWord1 = *(volatile unsigned int*)&loc.m_04;
     }
-    loc.m_08 = (apMat != 0) ? apMat->m_38 : DAT_01018f5c;
-    DAT_011fa2d0 = *(unsigned int*)&loc.m_00;
-    DAT_011fa2d4 = uiWord1;
-    DAT_011fa2d8 = *(unsigned int*)&loc.m_08;
-    DAT_011fa2dc = uiWord3;
+    loc.m_08 = (apMat != 0) ? apMat->m_38 : kFloat_30_01018f5c;
+    g_kShadowLightFogColorConstant = *(unsigned int*)&loc.m_00;
+    g_fShaderToggleConstantY = uiWord1;
+    g_fShaderGeometryAlpha = *(unsigned int*)&loc.m_08;
+    g_fShaderAlphaConstant = uiWord3;
 }
 
 struct FlagHolderB5649
@@ -1407,59 +1415,59 @@ struct FlagHolderB5649
     unsigned char m_flag08;
 };
 
-extern unsigned int DAT_011febdc;
-extern unsigned int DAT_011fec34;
-extern unsigned int DAT_011fec8c;
-extern unsigned int DAT_011fcc80;
-extern unsigned int DAT_011fc0a0;
+extern unsigned int g_spWorldTransposeConstantEntry;
+extern unsigned int g_spFirstMapLeadConstantEntry;
+extern unsigned int g_pFirstMapConstantEntriesEnd;
+extern unsigned int g_auiShaderPassEnableMasks;
+extern unsigned int g_auiShaderPassEnableTable;
 
-// For each non-null FlagHolderB5649 in two pointer arrays, sets m_flag08 from the bit of the idx-th word in DAT_011fcc80 or DAT_011fc0a0.
+// For each non-null FlagHolderB5649 in two pointer arrays, sets m_flag08 from the bit of the idx-th word in g_auiShaderPassEnableMasks or g_auiShaderPassEnableTable.
 // @fnv 0x00c02f70
 void UpdateFlagHolders(unsigned int uiIndex)
 {
     unsigned int m = 1;
-    FlagHolderB5649** cur = (FlagHolderB5649**)&DAT_011febdc;
+    FlagHolderB5649** cur = (FlagHolderB5649**)&g_spWorldTransposeConstantEntry;
     do
     {
         FlagHolderB5649* a = cur[-1];
         unsigned int bit = (m << 1) | (m >> 31);
         if (a != 0)
         {
-            a->m_flag08 = (*(unsigned int*)((char*)&DAT_011fcc80 + uiIndex * 4) & bit) != 0;
+            a->m_flag08 = (*(unsigned int*)((char*)&g_auiShaderPassEnableMasks + uiIndex * 4) & bit) != 0;
         }
         m = (m << 1) | (m >> 31);
         FlagHolderB5649* b = cur[0];
         bit = (m << 1) | (m >> 31);
         if (b != 0)
         {
-            b->m_flag08 = (*(unsigned int*)((char*)&DAT_011fcc80 + uiIndex * 4) & bit) != 0;
+            b->m_flag08 = (*(unsigned int*)((char*)&g_auiShaderPassEnableMasks + uiIndex * 4) & bit) != 0;
         }
         m = (m << 1) | (m >> 31);
         cur += 2;
-    } while ((int)cur < (int)&DAT_011fec34);
+    } while ((int)cur < (int)&g_spFirstMapLeadConstantEntry);
     m = 1;
-    cur = (FlagHolderB5649**)&DAT_011fec34;
+    cur = (FlagHolderB5649**)&g_spFirstMapLeadConstantEntry;
     do
     {
         FlagHolderB5649* a = cur[-1];
         unsigned int bit = (m << 1) | (m >> 31);
         if (a != 0)
         {
-            a->m_flag08 = (*(unsigned int*)((char*)&DAT_011fc0a0 + uiIndex * 4) & bit) != 0;
+            a->m_flag08 = (*(unsigned int*)((char*)&g_auiShaderPassEnableTable + uiIndex * 4) & bit) != 0;
         }
         m = (m << 1) | (m >> 31);
         FlagHolderB5649* b = cur[0];
         bit = (m << 1) | (m >> 31);
         if (b != 0)
         {
-            b->m_flag08 = (*(unsigned int*)((char*)&DAT_011fc0a0 + uiIndex * 4) & bit) != 0;
+            b->m_flag08 = (*(unsigned int*)((char*)&g_auiShaderPassEnableTable + uiIndex * 4) & bit) != 0;
         }
         m = (m << 1) | (m >> 31);
         cur += 2;
-    } while ((int)cur < (int)&DAT_011fec8c);
+    } while ((int)cur < (int)&g_pFirstMapConstantEntriesEnd);
 }
 
-extern int DAT_010bc8a4;
+extern int kTableBaseVTable;
 
 struct Base03270
 {
@@ -1497,7 +1505,7 @@ struct Sub03270
     ~Sub03270();
 };
 
-struct FUN_00c03270 : Base03270
+struct DestroySunbeamsEffect_Class : Base03270
 {
     void* m_vtbl;
     unsigned int unk04;
@@ -1510,14 +1518,15 @@ struct FUN_00c03270 : Base03270
     unsigned int unk20[14];
     Sub03270 m_58;
 
-    ~FUN_00c03270();
+    ~DestroySunbeamsEffect_Class();
 };
 
 // Restores the vtable, releases the two objects held by m_1c and clears their slots in m_18.
 // @fnv 0x00c03270
-FUN_00c03270::~FUN_00c03270()
+// src: GUESS 0x00c03270 (confidence: medium)
+DestroySunbeamsEffect_Class::~DestroySunbeamsEffect_Class()
 {
-    *(void* volatile*)&m_vtbl = (void*)&DAT_010bc8a4;
+    *(void* volatile*)&m_vtbl = (void*)&kTableBaseVTable;
     Holder03270* h = *(Holder03270* volatile*)&m_1c;
     Ptr03270 tmp;
     if (h->m_iWordAt04 != 0)
@@ -1542,26 +1551,27 @@ FUN_00c03270::~FUN_00c03270()
     }
 }
 
-extern unsigned char g_unk012023f0;
+extern unsigned char g_bUseSunbeams;
 
 // @fnv 0x00c03340
 // src: COMMUNITY 0x00c03340
 unsigned char __cdecl ImageSpaceEffectSunbeams_IsActive()
 {
-    return g_unk012023f0;
+    return g_bUseSunbeams;
 }
 
-struct FUN_00c033c0
+struct ConstructSunbeamsEffect_Class
 {
-    FUN_00c033c0();
+    ConstructSunbeamsEffect_Class();
 };
 
 // @fnv 0x00c033c0
+// src: GUESS 0x00c033c0 (confidence: medium)
 // pdb: ImageSpaceEffectSunbeams::ReturnTextures | ImageSpaceEffectSunbeams.obj | debug, object-file run extension, low
-FUN_00c033c0::FUN_00c033c0()
+ConstructSunbeamsEffect_Class::ConstructSunbeamsEffect_Class()
 {
     ((ImageSpaceEffect*)this)->ImageSpaceEffect::ImageSpaceEffect();
-    *(int*)this = (int)&DAT_010bc8a4;
+    *(int*)this = (int)&kTableBaseVTable;
     *(volatile unsigned char*)((char*)this + 0x58) = 0;
     *(volatile unsigned char*)((char*)this + 0x59) = 0;
     *(volatile unsigned char*)((char*)this + 0x5a) = 0;
@@ -1577,14 +1587,14 @@ struct DestroyableReference
 
 struct Handle
 {
-    void FUN_00ba3a00();
+    void ImageSpaceTexture_View();
 };
 
 struct HandlePool
 {
     void MemoryManager_Deallocate(Handle* apMem);
 };
-extern HandlePool DAT_011f6238;
+extern HandlePool g_memoryManager_011f6238_2;
 
 struct RefMapEntries
 {
@@ -1608,7 +1618,7 @@ struct ElementMap
     void* m_entries;
     int m_uiItemCount;
     int m_pRayCursor;
-    void FUN_00ba3aa0(unsigned int index, int* newValue);
+    void SetAt(unsigned int index, int* newValue);
 };
 
 struct Entry
@@ -1625,7 +1635,7 @@ struct Parent
     virtual ~Parent();
 };
 
-struct FUN_00c03580 : Parent
+struct DestroyTextureAndReferenceMaps_Class : Parent
 {
     int m_04;
     int m_08;
@@ -1645,23 +1655,24 @@ struct FUN_00c03580 : Parent
     int m_58;
     Entry m_entries[2];
 
-    ~FUN_00c03580();
+    ~DestroyTextureAndReferenceMaps_Class();
 };
 
 // Releases the handles and destroyable references stored in m_handles and m_refs, then clears those map entries.
 // @fnv 0x00c03580
-FUN_00c03580::~FUN_00c03580()
+// src: GUESS 0x00c03580 (confidence: medium)
+DestroyTextureAndReferenceMaps_Class::~DestroyTextureAndReferenceMaps_Class()
 {
     if (static_cast<HandleMapEntries*>(m_handles.m_entries)->m_iSecondInteger)
     {
         Handle* handle = static_cast<HandleMapEntries*>(m_handles.m_entries)->m_iSecondInteger;
         if (handle)
         {
-            handle->FUN_00ba3a00();
-            DAT_011f6238.MemoryManager_Deallocate(handle);
+            handle->ImageSpaceTexture_View();
+            g_memoryManager_011f6238_2.MemoryManager_Deallocate(handle);
         }
         int cleared = 0;
-        m_handles.FUN_00ba3aa0(2, &cleared);
+        m_handles.SetAt(2, &cleared);
     }
 
     if (static_cast<HandleMapEntries*>(m_handles.m_entries)->m_third)
@@ -1669,11 +1680,11 @@ FUN_00c03580::~FUN_00c03580()
         Handle* handle = static_cast<HandleMapEntries*>(m_handles.m_entries)->m_third;
         if (handle)
         {
-            handle->FUN_00ba3a00();
-            DAT_011f6238.MemoryManager_Deallocate(handle);
+            handle->ImageSpaceTexture_View();
+            g_memoryManager_011f6238_2.MemoryManager_Deallocate(handle);
         }
         int cleared = 0;
-        m_handles.FUN_00ba3aa0(3, &cleared);
+        m_handles.SetAt(3, &cleared);
     }
 
     if (static_cast<RefMapEntries*>(m_refs.m_entries)->m_pHeadNode)
@@ -1684,7 +1695,7 @@ FUN_00c03580::~FUN_00c03580()
             delete ref;
         }
         int cleared = 0;
-        m_refs.FUN_00ba3aa0(1, &cleared);
+        m_refs.SetAt(1, &cleared);
     }
 
     if (static_cast<RefMapEntries*>(m_refs.m_entries)->m_third)
@@ -1695,37 +1706,37 @@ FUN_00c03580::~FUN_00c03580()
             delete ref;
         }
         int cleared = 0;
-        m_refs.FUN_00ba3aa0(3, &cleared);
+        m_refs.SetAt(3, &cleared);
     }
 }
 
-extern float DAT_01202400;
-extern float DAT_0120240c;
+extern float g_fHighestDoubleVisionValue;
+extern float g_fGetHitEffectIntensity;
 
-// Returns true if either global float DAT_01202400 or DAT_0120240c is greater than zero.
+// Returns true if either global float g_fHighestDoubleVisionValue or g_fGetHitEffectIntensity is greater than zero.
 // @fnv 0x00c036b0
 // src: COMMUNITY 0x00c036b0
 int __cdecl ImageSpaceEffectGetHit_IsActive()
 {
-    return DAT_01202400 > 0.0f || DAT_0120240c > 0.0f;
+    return g_fHighestDoubleVisionValue > 0.0f || g_fGetHitEffectIntensity > 0.0f;
 }
 
-class FUN_00c036f0_sub28;
-class FUN_00c036f0_sub5c;
+class InitSubObjects_sub28;
+class ImageSpaceTexture_sub5c;
 
-class FUN_00c036f0_sub28
+class InitSubObjects_sub28
 {
   public:
-    void FUN_00ba3aa0(int aiMode, FUN_00c036f0_sub5c** appRef);
+    void SetAt(int aiMode, ImageSpaceTexture_sub5c** appRef);
 };
 
-class FUN_00c036f0_sub5c
+class ImageSpaceTexture_sub5c
 {
   public:
     void ImageSpaceTexture_BorrowRenderedTexture(int aeType);
 };
 
-class FUN_00c036f0_cls
+class InitSubObjects_Class
 {
   public:
     void InitSubObjects(int aUnused);
@@ -1733,18 +1744,18 @@ class FUN_00c036f0_cls
 
 // Sets value 0x1b on the sub-objects at offsets 0x5c and 0x6c, then calls the sub-object at 0x28 with modes 2 and 3 passing each pointer.
 // @fnv 0x00c036f0
-void FUN_00c036f0_cls::InitSubObjects(int aUnused)
+void InitSubObjects_Class::InitSubObjects(int aUnused)
 {
-    FUN_00c036f0_sub5c* pSub = (FUN_00c036f0_sub5c*)((char*)this + 0x5c);
+    ImageSpaceTexture_sub5c* pSub = (ImageSpaceTexture_sub5c*)((char*)this + 0x5c);
     pSub->ImageSpaceTexture_BorrowRenderedTexture(0x1b);
-    ((FUN_00c036f0_sub28*)((char*)this + 0x28))->FUN_00ba3aa0(2, &pSub);
-    pSub = (FUN_00c036f0_sub5c*)((char*)this + 0x6c);
+    ((InitSubObjects_sub28*)((char*)this + 0x28))->SetAt(2, &pSub);
+    pSub = (ImageSpaceTexture_sub5c*)((char*)this + 0x6c);
     pSub->ImageSpaceTexture_BorrowRenderedTexture(0x1b);
-    ((FUN_00c036f0_sub28*)((char*)this + 0x28))->FUN_00ba3aa0(3, &pSub);
+    ((InitSubObjects_sub28*)((char*)this + 0x28))->SetAt(3, &pSub);
 }
 
 
-class SpawnedPrimary_c03a20
+class SpawnedSecondary_SpawnedPrimary
 {
   public:
     virtual void Vslot00();
@@ -1753,10 +1764,10 @@ class SpawnedPrimary_c03a20
     int unk34, unk38, unk3C, unk40, unk44, unk48;
     int unk4C, unk50, unk54, unk58, unk5C, unk60;
     int unk64, unk68;
-    virtual ~SpawnedPrimary_c03a20();
+    virtual ~SpawnedSecondary_SpawnedPrimary();
 };
 
-class SpawnedSecondary_c03a20
+class SpawnedSecondary_SpawnedSecondary
 {
   public:
     virtual void Vslot00();
@@ -1764,20 +1775,20 @@ class SpawnedSecondary_c03a20
     int unk1C, unk20, unk24, unk28, unk2C, unk30;
     int unk34, unk38, unk3C, unk40, unk44, unk48;
     int unk4C, unk50, unk54;
-    virtual ~SpawnedSecondary_c03a20();
+    virtual ~SpawnedSecondary_SpawnedSecondary();
 };
 
-class FUN_00c03a20_cls : public SpawnedPrimary_c03a20, public SpawnedSecondary_c03a20
+class SpawnedSecondary_Class : public SpawnedSecondary_SpawnedPrimary, public SpawnedSecondary_SpawnedSecondary
 {
   public:
     NiPointer<NiRefObject> m_c4;
     NiPointer<NiRefObject> m_c8;
-    virtual ~FUN_00c03a20_cls();
+    virtual ~SpawnedSecondary_Class();
 };
 
 // @fnv 0x00c03a20
 // pdb: ImageSpaceShader::~ImageSpaceShader | ImageSpaceShader.obj | retail, object-file run extension, low
-FUN_00c03a20_cls::~FUN_00c03a20_cls()
+SpawnedSecondary_Class::~SpawnedSecondary_Class()
 {}
 
 struct ShaderObj
@@ -1867,7 +1878,7 @@ struct ShaderOwner
 
 // Builds vertex and pixel shader paths and names, creates the vertex shader, and creates the pixel shader only when psArg is non-null.
 // @fnv 0x00c03ae0
-// src: XBOX_PDB 0x00c03ae0
+// src: XBOX_RETAIL_PDB 0x00c03ae0
 // pdb: ImageSpaceShader::LoadShaders | ImageSpaceShader.obj | retail, string-set bridge, high
 // pdb params: aVShader, aPShader, apcName, apcVTarget, apcPTarget
 // pdb locals: ptempFName, pcacheFName
@@ -1893,11 +1904,11 @@ void ShaderOwner::ImageSpaceShader_LoadShaders(ShaderDesc* aVShader, ShaderDesc*
     }
 }
 
-// FUN_00c03d70 : copies a member into a global and returns.
+// ImageSpaceShader_InitPass : copies a member into a global and returns.
 //   mov eax,[ecx+0x5c] / mov [0x126f74c],eax / ret 4
-extern int g_00c03d70;
+extern int InitPass;
 
-struct Cls_00c03d70
+struct ImageSpaceShader
 {
     int unk00;
     int unk04;
@@ -1927,15 +1938,15 @@ struct Cls_00c03d70
 };
 
 // @fnv 0x00c03d70
-// src: COMMUNITY 0x00c03d70
+// src: XBOX_DEBUG_PDB 0x00c03d70
 // pdb: ImageSpaceShader::InitPass | ImageSpaceShader.obj | debug, upstream name already matches, high
 // pdb params: auiCurrentPass
-void __thiscall Cls_00c03d70::ImageSpaceShader_InitPass(int auiCurrentPass)
+void __thiscall ImageSpaceShader::ImageSpaceShader_InitPass(int auiCurrentPass)
 {
-    g_00c03d70 = unk5C;
+    InitPass = unk5C;
 }
 
-struct FUN_00c04030_renderer
+struct SetupRenderer_renderer
 {
     virtual void vf00();
     virtual void vf04();
@@ -1985,7 +1996,7 @@ struct FUN_00c04030_renderer
     virtual void vfb4();
 };
 
-struct FUN_00c04030_class
+struct SetupRenderer_Class
 {
     virtual void vf00();
     virtual void vf04();
@@ -2035,20 +2046,20 @@ struct FUN_00c04030_class
     virtual void vfb4();
     virtual void vfb8();
     virtual void vfbc();
-    virtual void vfc0(FUN_00c04030_renderer* renderer);
+    virtual void vfc0(SetupRenderer_renderer* renderer);
 
     void __thiscall SetupRenderer();
 };
 
-extern FUN_00c04030_renderer* DAT_011f9508;
+extern SetupRenderer_renderer* g_pkRenderer_011f9508;
 
-FUN_00c04030_renderer* __cdecl NiDX9ShaderDeclaration_Create(FUN_00c04030_renderer* renderer, int a, int b);
+SetupRenderer_renderer* __cdecl NiDX9ShaderDeclaration_Create(SetupRenderer_renderer* renderer, int a, int b);
 
-// Obtains a renderer via FUN_00e76700, configures it with two vf8c calls, calls vfb4, then passes it to vfc0.
+// Obtains a renderer via Create, configures it with two vf8c calls, calls vfb4, then passes it to vfc0.
 // @fnv 0x00c04030
-void __thiscall FUN_00c04030_class::SetupRenderer()
+void __thiscall SetupRenderer_Class::SetupRenderer()
 {
-    FUN_00c04030_renderer* renderer = NiDX9ShaderDeclaration_Create(DAT_011f9508, 2, 1);
+    SetupRenderer_renderer* renderer = NiDX9ShaderDeclaration_Create(g_pkRenderer_011f9508, 2, 1);
 
     renderer->vf8c(0, 0, 0, 2, 0);
     renderer->vf8c(1, 7, 5, 1, 0);
@@ -2056,7 +2067,7 @@ void __thiscall FUN_00c04030_class::SetupRenderer()
     this->vfc0(renderer);
 }
 
-// FUN_00c043f0: thiscall, one stack arg, two guarded virtual calls on this->m_30 / this->m_34.
+// ImageSpaceShader_SetupGeometryConstants: thiscall, one stack arg, two guarded virtual calls on this->m_30 / this->m_34.
 
 struct B4630X;
 struct B4630Y;
@@ -2161,8 +2172,8 @@ struct B4630G
     void* m_5c;
 };
 
-extern int DAT_011f91e0;
-extern char DAT_011f4288;
+extern int g_pkSh651Pass;
+extern char g_defaultBound;
 
 struct B4630Obj
 {
@@ -2200,7 +2211,7 @@ struct B4630Obj
                      int a10);
 };
 
-class FUN_00c043f0_cls
+class ImageSpaceShader_View
 {
   public:
     int unk00;
@@ -2221,20 +2232,20 @@ class FUN_00c043f0_cls
 };
 
 // @fnv 0x00c043f0
-// src: COMMUNITY 0x00c043f0
+// src: XBOX_RETAIL_PDB 0x00c043f0
 // pdb: ImageSpaceShader::SetupGeometryConstants | ImageSpaceShader.obj | retail, upstream name already matches, high
 // pdb params: apState
 // pdb locals: pgeometry, worldTransform, apRenderPass, worldBound, pbufferData
-void __thiscall FUN_00c043f0_cls::ImageSpaceShader_SetupGeometryConstants(int apState)
+void __thiscall ImageSpaceShader_View::ImageSpaceShader_SetupGeometryConstants(int apState)
 {
-    B4630X* x = (*reinterpret_cast<B4630Holder**>(&DAT_011f91e0))->m_00;
+    B4630X* x = (*reinterpret_cast<B4630Holder**>(&g_pkSh651Pass))->m_00;
     int* pos = &x->m_68;
-    const char* name = x->m_20 != 0 ? x->m_20 : reinterpret_cast<const char*>(&DAT_011f4288);
+    const char* name = x->m_20 != 0 ? x->m_20 : reinterpret_cast<const char*>(&g_defaultBound);
     int edi = x->m_b8->m_34;
     B4630Obj* obj = this->m_30;
     if (obj != 0)
     {
-        void* g44 = (*reinterpret_cast<B4630G**>(&DAT_0126f74c))->m_44;
+        void* g44 = (*reinterpret_cast<B4630G**>(&g_pCurrentShaderObject_0126f74c))->m_44;
         if (g44 != 0)
         {
             obj->v78(g44, x, 0, 0, edi, apState, 0, pos, name, 0, 1);
@@ -2243,7 +2254,7 @@ void __thiscall FUN_00c043f0_cls::ImageSpaceShader_SetupGeometryConstants(int ap
     obj = this->m_34;
     if (obj != 0)
     {
-        void* g5c = (*reinterpret_cast<B4630G**>(&DAT_0126f74c))->m_5c;
+        void* g5c = (*reinterpret_cast<B4630G**>(&g_pCurrentShaderObject_0126f74c))->m_5c;
         if (g5c != 0)
         {
             obj->v78(g5c, x, 0, 0, edi, apState, 0, pos, name, 0, 1);
@@ -2286,17 +2297,18 @@ class C04620Base
     int unk54;
 };
 
-class FUN_00c04620 : public C04620Base
+class ImageSpaceEffectMenuBG : public C04620Base
 {
   public:
-    virtual ~FUN_00c04620();
+    virtual ~ImageSpaceEffectMenuBG();
 
     ImageSpaceTexture* m_pkTexture;
 };
 
 // @fnv 0x00c04620
+// src: XBOX_RETAIL_PDB 0x00c04620
 // pdb: ImageSpaceEffectMenuBG::~ImageSpaceEffectMenuBG | ImageSpaceEffectMenuBG.obj | retail, call graph, high
-FUN_00c04620::~FUN_00c04620()
+ImageSpaceEffectMenuBG::~ImageSpaceEffectMenuBG()
 {
     if (m_pkTexture)
     {
@@ -2310,11 +2322,11 @@ FUN_00c04620::~FUN_00c04620()
     }
 }
 
-class FUN_00c048b0_base
+class DestroySingleParamEffect_base
 {
   public:
     virtual void unk00();
-    ~FUN_00c048b0_base();
+    ~DestroySingleParamEffect_base();
     int unk04;
     int unk08;
     int unk0C;
@@ -2337,10 +2349,10 @@ struct SpawnedInner
     virtual void Release(int flag);
 };
 
-class FUN_00c048b0 : public FUN_00c048b0_base
+class DestroySingleParamEffect_Class : public DestroySingleParamEffect_base
 {
   public:
-    virtual ~FUN_00c048b0();
+    virtual ~DestroySingleParamEffect_Class();
     SpawnedSub18 m_18;
     SpawnedInner** m_1c;
     int unk20;
@@ -2365,8 +2377,9 @@ class FUN_00c048b0 : public FUN_00c048b0_base
 };
 
 // @fnv 0x00c048b0
+// src: GUESS 0x00c048b0 (confidence: low)
 // pdb: ImageSpaceEffectMotionBlur::IsActive | ImageSpaceEffectMotionBlur.obj | debug, object-file run extension, low
-FUN_00c048b0::~FUN_00c048b0()
+DestroySingleParamEffect_Class::~DestroySingleParamEffect_Class()
 {
     if (*m_1c != 0)
     {
@@ -2422,23 +2435,23 @@ bool C04990Geometry::IsAlphaVisible()
     return false;
 }
 
-extern float DAT_01016248;
-extern void* DAT_010bcaac;
+extern float kFloat_0p5_01016248;
+extern void* SingleParamEffect_vtable;
 
-struct FUN_00ba4080_class
+struct ConstructImageSpaceEffect_Class_00ba4080
 {
-    void FUN_00ba4080();
-    FUN_00ba4080_class()
+    void ConstructImageSpaceEffect_Class();
+    ConstructImageSpaceEffect_Class_00ba4080()
     {
-        FUN_00ba4080();
+        ConstructImageSpaceEffect_Class();
     }
-    ~FUN_00ba4080_class();
+    ~ConstructImageSpaceEffect_Class_00ba4080();
 };
-struct FUN_00a90180_class
+struct SetSize_Class
 {
     unsigned int unk28, unk2c, unk30, unk34, unk38, unk3c;
     unsigned int unk40, unk44, unk48, unk4c, unk50, unk54;
-    void FUN_00a90180(unsigned int);
+    void SetSize_00a90180(unsigned int);
 };
 struct FourFloats
 {
@@ -2450,36 +2463,36 @@ struct FourFloats
 };
 struct TailC049C0
 {
-    unsigned int flags;
-    TailC049C0() : flags(0)
+    unsigned char m68, m69, m6a, m6b;
+    unsigned int m6c, m70, m74;
+    TailC049C0() : m68(0), m69(0), m6a(0), m6c(0), m70(0), m74(0)
     {}
     ~TailC049C0();
 };
-struct FUN_00c049c0 : FUN_00ba4080_class
+struct ConstructSingleParamEffect_Class : ConstructImageSpaceEffect_Class_00ba4080
 {
     void* vtable;
     unsigned int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
-    FUN_00a90180_class region;
+    SetSize_Class region;
     FourFloats color;
-    unsigned char m68, m69, m6a, m6b;
-    unsigned int m6c, m70;
-    TailC049C0 m74;
-    FUN_00c049c0();
+    TailC049C0 m68;
+    ConstructSingleParamEffect_Class();
 };
 // @fnv 0x00c049c0
-FUN_00c049c0::FUN_00c049c0() : vtable(&DAT_010bcaac), color(), m68(0), m69(0), m6a(0), m6c(0), m70(0), m74()
+// src: GUESS 0x00c049c0 (confidence: low)
+ConstructSingleParamEffect_Class::ConstructSingleParamEffect_Class() : vtable(&SingleParamEffect_vtable), color(), m68()
 {
-    region.FUN_00a90180(3);
-    color = FourFloats(0.0f, DAT_01016248, 0.0f, 0.0f);
+    region.SetSize_00a90180(3);
+    color = FourFloats(0.0f, kFloat_0p5_01016248, 0.0f, 0.0f);
 }
 
-extern "C" void __cdecl FUN_00ba4080();
+extern "C" void __cdecl ConstructImageSpaceEffect_Class();
 
-extern unsigned char DAT_010bcae8;
-extern char str_011ae684;
-extern unsigned char DAT_011ae694;
+extern unsigned char CinematicEffect_vtable;
+extern char g_szDefaultTextAt5C;
+extern unsigned char g_szDefaultTextAt60;
 
-struct FUN_00c04d20_class
+struct ConstructCinematicEffect_Class
 {
     void* m_vtbl;
     unsigned char pad04[0x54];
@@ -2488,22 +2501,23 @@ struct FUN_00c04d20_class
     unsigned char* m_60;
     unsigned int m_64;
 
-    FUN_00c04d20_class();
+    ConstructCinematicEffect_Class();
 };
 
-// Calls FUN_00ba4080, then sets m_58 and m_64 to 0 and assigns the vtable, m_5c and m_60 pointers.
+// Calls ConstructImageSpaceEffect_Class, then sets m_58 and m_64 to 0 and assigns the vtable, m_5c and m_60 pointers.
 // @fnv 0x00c04d20
-FUN_00c04d20_class::FUN_00c04d20_class()
+// src: GUESS 0x00c04d20 (confidence: medium)
+ConstructCinematicEffect_Class::ConstructCinematicEffect_Class()
 {
-    FUN_00ba4080();
+    ConstructImageSpaceEffect_Class();
     m_58 = 0;
     m_64 = 0;
-    m_vtbl = &DAT_010bcae8;
-    m_5c = &str_011ae684;
-    m_60 = &DAT_011ae694;
+    m_vtbl = &CinematicEffect_vtable;
+    m_5c = &g_szDefaultTextAt5C;
+    m_60 = &g_szDefaultTextAt60;
 }
 
-struct FUN_00c050b0_cls
+struct Init_Class
 {
     char unk00[0x5];
     unsigned char m_05;
@@ -2524,7 +2538,7 @@ struct FUN_00c050b0_cls
 
 // Sets m_05 to 1, clears the m_68..m_84 fields, stores a and b, and sets m_68..m_74 to 1.0 or 0.0 from bits 0-3 of b.
 // @fnv 0x00c050b0
-void FUN_00c050b0_cls::Init(int a, unsigned int auiFlags)
+void Init_Class::Init(int a, unsigned int auiFlags)
 {
     float zero = 0.0f;
     float one = 1.0f;
@@ -2545,24 +2559,24 @@ void FUN_00c050b0_cls::Init(int a, unsigned int auiFlags)
     m_74 = (auiFlags & 8) > 0 ? one : zero;
 }
 
-struct S_00c05250_Obj
+struct S__Elem_Class_00c05250
 {
-    virtual ~S_00c05250_Obj();
+    virtual ~S__Elem_Class_00c05250();
 };
 
 
 
 
 
-struct _Base_00ba3d30
+struct DestroyImageSpaceEffect_Base
 {
-    virtual ~_Base_00ba3d30();
+    virtual ~DestroyImageSpaceEffect_Base();
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
     int unk14;
-    NiTPrimitiveArray<S_00c05250_Obj*> m_18;
+    NiTPrimitiveArray<S__Elem_Class_00c05250*> m_18;
     int unk28;
     int unk2c;
     int unk30;
@@ -2578,17 +2592,17 @@ struct _Base_00ba3d30
     int unk58;
 };
 
-struct FUN_00c05250 : _Base_00ba3d30
+struct S__Elem_Class : DestroyImageSpaceEffect_Base
 {
     ImageSpaceTexture m_5c[2];
-    ~FUN_00c05250();
+    ~S__Elem_Class();
 };
 
 // Deletes the first three objects in m_18 and clears their slots via SetAt.
 // @fnv 0x00c05250
-FUN_00c05250::~FUN_00c05250()
+S__Elem_Class::~S__Elem_Class()
 {
-    S_00c05250_Obj* p;
+    S__Elem_Class_00c05250* p;
 
     if (m_18.m_pBase[0])
     {
@@ -2634,7 +2648,7 @@ struct PropertyCollection
     int field28;
     int field2c;
     int field30;
-    void FUN_00ba3aa0(int index, Property** entry);
+    void SetAt(int index, Property** entry);
 };
 
 struct EffectProperties
@@ -2661,15 +2675,15 @@ void EffectProperties::InitProperties(int)
 {
     Property* entry = &first;
     entry->ImageSpaceTexture_BorrowRenderedTexture(26);
-    collection.FUN_00ba3aa0(2, &entry);
+    collection.SetAt(2, &entry);
     entry = &second;
     entry->ImageSpaceTexture_BorrowRenderedTexture(26);
-    collection.FUN_00ba3aa0(3, &entry);
+    collection.SetAt(3, &entry);
 }
 
 // Constructor-like method: base call, vtable store, field init, flag bit.
 
-struct FUN_00c05880_cls
+struct Lighting30ShaderProperty
 {
     void* m_pVTable;
     unsigned int unk04;
@@ -2736,19 +2750,19 @@ struct FUN_00c05880_cls
     unsigned int unkF8;
     unsigned int unkFC;
     unsigned int m_100;
-    void FUN_00bb4520();
-    FUN_00c05880_cls* InitializeFields_00c05880();
+    void Lighting30ShaderProperty_Construct();
+    Lighting30ShaderProperty* NoFaderShaderProperty_Construct();
 };
 
 // @fnv 0x00c05880
-// src: GUESS 0x00c05880 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x00c05880
 // pdb: NoFaderShaderProperty::NoFaderShaderProperty | NoFaderShaderProperty.obj | debug, call graph, medium
-FUN_00c05880_cls* FUN_00c05880_cls::InitializeFields_00c05880()
+Lighting30ShaderProperty* Lighting30ShaderProperty::NoFaderShaderProperty_Construct()
 {
-    FUN_00bb4520();
+    Lighting30ShaderProperty_Construct();
     unsigned int zero = 0;
     unsigned int flag = 0x800000u;
-    m_pVTable = (void*)&DAT_010bcb60;
+    m_pVTable = (void*)&kNoFaderShaderPropertyVTable;
     m_100 = zero;
     m_58 = 0x1d;
     m_1c = 0xc;
@@ -2840,7 +2854,7 @@ struct ShaderUpdater
     void Lighting30Shader_SetTextureMode(ShaderEntry*, ShaderInterface*);
     void UpdateShaderEntry(ShaderEntryTable*, ShaderInterface*, int);
 };
-// Fetches value kind 3 from the interface into the entry at index, then calls FUN_00bb9640 on the entry.
+// Fetches value kind 3 from the interface into the entry at index, then calls SetTextureMode on the entry.
 // @fnv 0x00c0bae0
 void ShaderUpdater::UpdateShaderEntry(ShaderEntryTable* table, ShaderInterface* interfaceObject, int index)
 {
@@ -3008,13 +3022,13 @@ void __stdcall CopyOwnerValuesToItems(Cb50Ctx* ctx, Cb50Owner* owner, unsigned c
     }
 }
 
-struct S_00c0bba0_Dst
+struct SetDstValueFromB_Dst
 {
     int unk00;
     int unk04;
     int unk08;
 };
-struct S_00c0bba0_A
+struct SetDstValueFromB_A
 {
     int unk00;
     int unk04;
@@ -3025,9 +3039,9 @@ struct S_00c0bba0_A
     int unk18;
     int unk1c;
     int unk20;
-    S_00c0bba0_Dst** unk24;
+    SetDstValueFromB_Dst** unk24;
 };
-struct S_00c0bba0_B
+struct SetDstValueFromB_B
 {
     int unk00;
     int unk04;
@@ -3075,20 +3089,20 @@ struct S_00c0bba0_B
     int unkac;
     int* unkb0;
 };
-extern int DAT_011f9510;
+extern int g_spDefaultNormalMap;
 
-// Stores the value pointed to by b->unkb0 into dst->unk08, falling back to DAT_011f9510 when that value is zero.
+// Stores the value pointed to by b->unkb0 into dst->unk08, falling back to g_spDefaultNormalMap when that value is zero.
 // @fnv 0x00c0bba0
-void __stdcall SetDstValueFromB(S_00c0bba0_A* a, S_00c0bba0_B* pValueHolder)
+void __stdcall SetDstValueFromB(SetDstValueFromB_A* a, SetDstValueFromB_B* pValueHolder)
 {
-    S_00c0bba0_Dst* dst = *a->unk24;
+    SetDstValueFromB_Dst* dst = *a->unk24;
     int v = *pValueHolder->unkb0;
     if (v == 0)
-        v = DAT_011f9510;
+        v = g_spDefaultNormalMap;
     dst->unk08 = v;
 }
 
-struct FUN_00c0bbd0_Value
+struct Lighting30Shader_Value
 {
     char unk00;
     char unk01;
@@ -3101,7 +3115,7 @@ struct FUN_00c0bbd0_Value
     int unk08;
 };
 
-struct FUN_00c0bbd0_Entry
+struct Lighting30Shader_Entry
 {
     char unk00;
     char unk01;
@@ -3111,11 +3125,11 @@ struct FUN_00c0bbd0_Entry
     char unk05;
     char unk06;
     char unk07;
-    FUN_00c0bbd0_Value* unk08;
-    FUN_00c0bbd0_Value* unk0c;
+    Lighting30Shader_Value* unk08;
+    Lighting30Shader_Value* unk0c;
 };
 
-struct FUN_00c0bbd0_Arg
+struct Lighting30Shader_Arg
 {
     char unk00;
     char unk01;
@@ -3153,22 +3167,22 @@ struct FUN_00c0bbd0_Arg
     char unk21;
     char unk22;
     char unk23;
-    FUN_00c0bbd0_Entry* unk24;
+    Lighting30Shader_Entry* unk24;
 };
 
-extern int DAT_011f95e4;
-extern int DAT_011f95e8;
+extern int g_pGrassPassTexture_0;
+extern int g_pGrassPassTexture_1;
 
-// Stores DAT_011f95e4 and DAT_011f95e8 into the unk08 fields of the two values referenced by arg->unk24.
+// Stores g_pGrassPassTexture_0 and g_pGrassPassTexture_1 into the unk08 fields of the two values referenced by arg->unk24.
 // @fnv 0x00c0bbd0
-// src: COMMUNITY 0x00c0bbd0
+// src: XBOX_DEBUG_PDB 0x00c0bbd0
 // pdb: Lighting30Shader::SetProjShadowMaps | Lighting30Shader_Update.obj | debug, upstream name already matches, high
 // pdb params: apPass
 // pdb locals: pstage
-void __stdcall Lighting30Shader_SetProjShadowMaps(FUN_00c0bbd0_Arg* apPass)
+void __stdcall Lighting30Shader_SetProjShadowMaps(Lighting30Shader_Arg* apPass)
 {
-    apPass->unk24->unk08->unk08 = DAT_011f95e4;
-    apPass->unk24->unk0c->unk08 = DAT_011f95e8;
+    apPass->unk24->unk08->unk08 = g_pGrassPassTexture_0;
+    apPass->unk24->unk0c->unk08 = g_pGrassPassTexture_1;
 }
 
 struct FNV_Target
@@ -3374,12 +3388,12 @@ struct FNV_Mgr
     int unk190;
     int m_194;
 };
-extern unsigned int DAT_011f9544;
-extern unsigned int DAT_011f95d4;
-extern unsigned char DAT_011f9427;
+extern unsigned int g_spDefaultCubeMap;
+extern unsigned int g_spReloadShadersTexture;
+extern unsigned char g_bSuppressShaderEffects;
 FNV_Mgr* __cdecl Callee1();
 
-// Calls v3D(4,0) on the node and stores the resulting value into a1->m_p24->m_p04->m_p08, choosing between DAT_011f95d4 and DAT_011f9544 based on flags and a3.
+// Calls v3D(4,0) on the node and stores the resulting value into a1->m_p24->m_p04->m_p08, choosing between g_spReloadShadersTexture and g_spDefaultCubeMap based on flags and a3.
 // @fnv 0x00c0bc00
 void __stdcall SetNodeResultValue(FNV_A1* a1, FNV_Node* apNode, int aiCode)
 {
@@ -3387,16 +3401,16 @@ void __stdcall SetNodeResultValue(FNV_A1* a1, FNV_Node* apNode, int aiCode)
     int ret = apNode->v3D(4, 0);
     if (ret == 0)
     {
-        int ebx = DAT_011f95d4;
+        int ebx = g_spReloadShadersTexture;
         if (aiCode == 0x1be || aiCode == 0x1c0)
             goto L64;
         if ((unsigned int)(apNode->m_flags20 & 0x20000) > 0u)
         {
-            ret = DAT_011f9544;
+            ret = g_spDefaultCubeMap;
             goto L6a;
         }
     L4e:
-        if (DAT_011f9427 != 0 && apNode->Method15(0x15) != 0)
+        if (g_bSuppressShaderEffects != 0 && apNode->Method15(0x15) != 0)
             goto L68;
     L64:
         if (edi == 0)
@@ -3556,11 +3570,11 @@ void C0BC90Shader::SetupPassTextureStage(C0BC90Pass* pkPass, C0BC90Geometry* pkG
     ms_fAlpha = pkGeometry->m_fAlpha;
 }
 
-namespace fnv_00c0bcf0 {
+namespace fnv_ApplyTextureStage {
 struct C0BCF0Texture;
 
-extern C0BCF0Texture* DAT_011f9518;
-extern C0BCF0Texture* DAT_011f9510;
+extern C0BCF0Texture* g_spDefaultGlossTexture;
+extern C0BCF0Texture* g_spDefaultNormalMap;
 
 struct C0BCF0TextureStage
 {
@@ -3657,11 +3671,11 @@ void C0BCF0Shader::ApplyTextureStage(C0BCF0Pass* pkPass, C0BCF0Geometry* pkGeome
     C0BCF0Texture* pkTexture = pkGeometry->m_pkProperty->m_pkTexture;
     C0BCF0TextureStage* pkStage = ppkStages[uiStage];
     if (!pkTexture)
-        pkTexture = (pkGeometry->m_uiValue1 & 0x80) > 0 ? DAT_011f9518 : DAT_011f9510;
+        pkTexture = (pkGeometry->m_uiValue1 & 0x80) > 0 ? g_spDefaultGlossTexture : g_spDefaultNormalMap;
     pkStage->m_pkTexture = pkTexture;
     SetupTextureStage(pkStage, pkGeometry);
 }
-}  // namespace fnv_00c0bcf0
+}  // namespace fnv_ApplyTextureStage
 
 struct TexStage
 {
@@ -3747,26 +3761,26 @@ struct ShaderPass
 
 void __cdecl SetupStage(TexStage* apStage, unsigned int aiStageNum, int aiAddressValue, int aiMipFilter, int abAniso);
 
-extern int DAT_011f9534;
+extern int g_spAttenuationTexture;
 
-extern int DAT_011fd084;
-extern int DAT_011fd088;
-extern int DAT_011fd08c;
-extern int DAT_011fd0b8;
-extern int DAT_011fd0bc;
-extern int DAT_011fd0e4;
-extern int DAT_011fd0e8;
-extern int DAT_011fd110;
-extern int DAT_011fd114;
-extern int DAT_011fc4a4;
-extern int DAT_011fc4a8;
-extern int DAT_011fc4ac;
-extern int DAT_011fc4d8;
-extern int DAT_011fc4dc;
-extern int DAT_011fc504;
-extern int DAT_011fc508;
-extern int DAT_011fc530;
-extern int DAT_011fc534;
+extern int g_uiParallaxADTPassFlags_0;
+extern int g_uiParallaxADTPassFlags_1;
+extern int g_uiParallaxADTPassFlags_2;
+extern int g_uiParallaxADTPassFlags_3;
+extern int g_uiParallaxADTPassFlags_4;
+extern int g_uiParallaxADTPassFlags_5;
+extern int g_uiParallaxADTPassFlags_6;
+extern int g_uiParallaxADTPassFlags_7;
+extern int g_uiParallaxADTPassFlags_8;
+extern int g_uiParallaxADTPassValue2C_0;
+extern int g_uiParallaxADTPassValue2C_1;
+extern int g_uiParallaxADTPassValue3C_0;
+extern int g_uiParallaxADTPassValue2C_2;
+extern int g_uiParallaxADTPassValue3C_1;
+extern int g_uiParallaxADTPassValue2C_3;
+extern int g_uiParallaxADTPassValue3C_2;
+extern int g_uiParallaxADTPassValue2C_4;
+extern int g_uiParallaxADTPassValue3C_3;
 
 struct ShaderPassPtr
 {
@@ -3801,15 +3815,15 @@ struct ShaderPassPtr
     }
 };
 
-extern ShaderPassPtr DAT_01202250;
-extern ShaderPassPtr DAT_01202254;
-extern ShaderPassPtr DAT_01202258;
-extern ShaderPassPtr DAT_0120225c;
-extern ShaderPassPtr DAT_01202260;
-extern ShaderPassPtr DAT_01202264;
-extern ShaderPassPtr DAT_01202268;
-extern ShaderPassPtr DAT_0120226c;
-extern ShaderPassPtr DAT_01202270;
+extern ShaderPassPtr g_spParallaxADTPass_0;
+extern ShaderPassPtr g_spParallaxADTPass_1;
+extern ShaderPassPtr g_spParallaxADTPass_2;
+extern ShaderPassPtr g_spParallaxADTPass_3;
+extern ShaderPassPtr g_spParallaxADTPass_4;
+extern ShaderPassPtr g_spParallaxADTPass_5;
+extern ShaderPassPtr g_spParallaxADTPass_6;
+extern ShaderPassPtr g_spParallaxADTPass_7;
+extern ShaderPassPtr g_spParallaxADTPass_8;
 
 static __forceinline void AssignTex(RefTex*& dst, RefTex* src)
 {
@@ -3827,7 +3841,7 @@ static __forceinline void AssignTex(RefTex*& dst, RefTex* src)
     }
 }
 
-struct FUN_00c0e630_cls
+struct ParallaxShader
 {
     int unk00[0x8c / 4];
     RefTex* m_8c;
@@ -3870,7 +3884,7 @@ static __forceinline void SetupStages(ShaderPassPtr& spRenderPass, TexStagePtr& 
         spRenderPass->SetStage(4, spStage.m_p);
         ShaderPass::CreateStage(&spStage);
         SetupStage(spStage.m_p, 5, 3, 0, 1);
-        spStage.m_p->m_08 = DAT_011f9534;
+        spStage.m_p->m_08 = g_spAttenuationTexture;
         spStage.m_p->m_0c = 1;
         spRenderPass->SetStage(5, spStage.m_p);
         ShaderPass::CreateStage(&spStage);
@@ -3893,86 +3907,86 @@ static __forceinline void SetupRenderStates(ShaderPassPtr& spRenderPass)
 
 // Configures the eight global shader passes: sets up their stages, assigns textures from m_8c..m_fc, applies render states and writes size constants.
 // @fnv 0x00c0e630
-// src: COMMUNITY 0x00c0e630
+// src: XBOX_RETAIL_PDB 0x00c0e630
 // pdb: ParallaxShader::PresetADTPasses_2x | ParallaxShader_Preset.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
-void FUN_00c0e630_cls::ParallaxShader_PresetADTPasses_2x()
+void ParallaxShader::ParallaxShader_PresetADTPasses_2x()
 {
     ShaderPassPtr spRenderPass;
     TexStagePtr spStage;
 
-    spRenderPass = DAT_01202250;
+    spRenderPass = g_spParallaxADTPass_0;
     SetupStages(spRenderPass, spStage);
     AssignTex(spRenderPass->m_5c, m_8c);
     AssignTex(spRenderPass->m_44, m_dc);
-    DAT_011fd084 = 0x780;
-    DAT_011fc4a4 = 0x2c;
+    g_uiParallaxADTPassFlags_0 = 0x780;
+    g_uiParallaxADTPassValue2C_0 = 0x2c;
 
-    spRenderPass = DAT_01202254;
+    spRenderPass = g_spParallaxADTPass_1;
     SetupStages(spRenderPass, spStage);
     AssignTex(spRenderPass->m_5c, m_8c);
     AssignTex(spRenderPass->m_44, m_e0);
-    DAT_011fd088 = 0x780;
-    DAT_011fc4a8 = 0x2c;
+    g_uiParallaxADTPassFlags_1 = 0x780;
+    g_uiParallaxADTPassValue2C_1 = 0x2c;
 
-    spRenderPass = DAT_01202258;
+    spRenderPass = g_spParallaxADTPass_2;
     SetupStages(spRenderPass, spStage);
     AssignTex(spRenderPass->m_5c, m_8c);
     AssignTex(spRenderPass->m_44, m_e4);
     SetupRenderStates(spRenderPass);
-    DAT_011fd08c = 0x780;
-    DAT_011fc4ac = 0x3c;
+    g_uiParallaxADTPassFlags_2 = 0x780;
+    g_uiParallaxADTPassValue3C_0 = 0x3c;
 
-    spRenderPass = DAT_0120225c;
+    spRenderPass = g_spParallaxADTPass_3;
     SetupStages(spRenderPass, spStage);
     AssignTex(spRenderPass->m_5c, m_90);
     AssignTex(spRenderPass->m_44, m_e8);
     SetupRenderStates(spRenderPass);
-    DAT_011fd0b8 = 0x7f0;
-    DAT_011fc4d8 = 0x2c;
+    g_uiParallaxADTPassFlags_3 = 0x7f0;
+    g_uiParallaxADTPassValue2C_2 = 0x2c;
 
-    spRenderPass = DAT_01202260;
+    spRenderPass = g_spParallaxADTPass_4;
     SetupStages(spRenderPass, spStage);
     AssignTex(spRenderPass->m_5c, m_90);
     AssignTex(spRenderPass->m_44, m_ec);
     SetupRenderStates(spRenderPass);
-    DAT_011fd0bc = 0x7f0;
-    DAT_011fc4dc = 0x3c;
+    g_uiParallaxADTPassFlags_4 = 0x7f0;
+    g_uiParallaxADTPassValue3C_1 = 0x3c;
 
-    spRenderPass = DAT_01202264;
+    spRenderPass = g_spParallaxADTPass_5;
     SetupStages(spRenderPass, spStage);
     AssignTex(spRenderPass->m_5c, m_94);
     AssignTex(spRenderPass->m_44, m_f0);
     SetupRenderStates(spRenderPass);
-    DAT_011fd0e4 = 0x780;
-    DAT_011fc504 = 0x2c;
+    g_uiParallaxADTPassFlags_5 = 0x780;
+    g_uiParallaxADTPassValue2C_3 = 0x2c;
 
-    spRenderPass = DAT_01202268;
+    spRenderPass = g_spParallaxADTPass_6;
     SetupStages(spRenderPass, spStage);
     AssignTex(spRenderPass->m_5c, m_94);
     AssignTex(spRenderPass->m_44, m_f4);
     SetupRenderStates(spRenderPass);
-    DAT_011fd0e8 = 0x780;
-    DAT_011fc508 = 0x3c;
+    g_uiParallaxADTPassFlags_6 = 0x780;
+    g_uiParallaxADTPassValue3C_2 = 0x3c;
 
-    spRenderPass = DAT_0120226c;
+    spRenderPass = g_spParallaxADTPass_7;
     SetupStages(spRenderPass, spStage);
     AssignTex(spRenderPass->m_5c, m_98);
     AssignTex(spRenderPass->m_44, m_f8);
     SetupRenderStates(spRenderPass);
-    DAT_011fd110 = 0x7f0;
-    DAT_011fc530 = 0x2c;
+    g_uiParallaxADTPassFlags_7 = 0x7f0;
+    g_uiParallaxADTPassValue2C_4 = 0x2c;
 
-    spRenderPass = DAT_01202270;
+    spRenderPass = g_spParallaxADTPass_8;
     SetupStages(spRenderPass, spStage);
     AssignTex(spRenderPass->m_5c, m_98);
     AssignTex(spRenderPass->m_44, m_fc);
     SetupRenderStates(spRenderPass);
-    DAT_011fd114 = 0x7f0;
-    DAT_011fc534 = 0x3c;
+    g_uiParallaxADTPassFlags_8 = 0x7f0;
+    g_uiParallaxADTPassValue3C_3 = 0x3c;
 }
 
-namespace fnv_00c11790 {
+namespace fnv_ApplyShaderPass {
 
 typedef NiPointer<NiRefObject> RefObjectPtr;
 
@@ -4078,9 +4092,9 @@ struct BeamPassPtr
     }
 };
 
-extern BeamPass* DAT_0120229c;
-extern int DAT_011fd1cc;
-extern int DAT_011fc5ec;
+extern BeamPass* g_spBeamShaderPass;
+extern int g_uiBeamShaderPassFlags;
+extern int g_uiBeamShaderPassValue;
 
 struct BeamShader
 {
@@ -4174,7 +4188,7 @@ void BeamShader::ApplyShaderPass()
 {
     BeamPassPtr spRenderPass;
     StagePtr spStage;
-    spRenderPass = DAT_0120229c;
+    spRenderPass = g_spBeamShaderPass;
 
     if (spRenderPass.m_pObject->m_uiNumberOfStages < 3)
     {
@@ -4193,10 +4207,10 @@ void BeamShader::ApplyShaderPass()
     spRenderPass.m_pObject->SetPixelShader(m_pReferencedObject);
     spRenderPass.m_pObject->GetRenderState()->SetState(0x13, 9, 1);
     spRenderPass.m_pObject->GetRenderState()->SetState(0x14, 1, 1);
-    DAT_011fd1cc = 0x400;
-    DAT_011fc5ec = 0x20;
+    g_uiBeamShaderPassFlags = 0x400;
+    g_uiBeamShaderPassValue = 0x20;
 }
-}  // namespace fnv_00c11790
+}  // namespace fnv_ApplyShaderPass
 
 struct RefHandle
 {
@@ -4206,28 +4220,28 @@ struct RefHandle
     ~RefHandle()
     {
         if (object != 0)
-            object->DecRefCount(DAT_00fdf1c4);
+            object->DecRefCount(LocalDecrement_00fdf1c4);
     }
     operator RefObject*() const
     {
         return object;
     }
 };
-extern RefHandle DAT_011fda48[208];
+extern RefHandle shaderModel1Programs_011fda48[208];
 // @fnv 0x00c163a0
-// src: GUESS 0x00c163a0 (confidence: low)
-RefObject* __cdecl Object_ProcessAndReturnValue_00c163a0(unsigned int index)
+// src: GUESS 0x00c163a0 (confidence: high)
+RefObject* __cdecl GetShaderModel1Program(unsigned int index)
 {
-    return index <= 207 ? DAT_011fda48[index] : static_cast<const RefHandle&>(RefHandle());
+    return index <= 207 ? shaderModel1Programs_011fda48[index] : static_cast<const RefHandle&>(RefHandle());
 }
 
 struct CpuOpaque;
-extern CpuOpaque DAT_012024b8;
+extern CpuOpaque TallGrassTriStrips_ms_RTTI_012024b8;
 // @fnv 0x00c1a3a0
 // src: COMMUNITY 0x00c1a3a0
 CpuOpaque* __cdecl TallGrassTriStrips_GetRTTI()
 {
-    return &DAT_012024b8;
+    return &TallGrassTriStrips_ms_RTTI_012024b8;
 }
 
 class C1A3B0Heap
@@ -4369,6 +4383,7 @@ class C1A3B0Object
 
 // Stores kBound as the world bound, lazily allocates m_pkBound if null, then copies kBound's center and radius into m_pkBound.
 // @fnv 0x00c1a3b0
+// src: XBOX_DEBUG_PDB 0x00c1a3b0
 // pdb: NiAVObject::SetWorldBound | NiPSysBoundUpdateModifier.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: kBound
 void C1A3B0Object::SetWorldBound(C1A3B0Bound kBound)
@@ -4382,7 +4397,7 @@ void C1A3B0Object::SetWorldBound(C1A3B0Bound kBound)
     m_pkBound->SetCenterAndRadius(kBound.GetNavMeshData(), kBound.GetRadius());
 }
 
-struct FUN_00c1a500_out
+struct UpdateOutput_out
 {
     unsigned int m_i00;
     unsigned int m_i04;
@@ -4390,7 +4405,7 @@ struct FUN_00c1a500_out
     float m_f0c;
 };
 
-class FUN_00c1a500_cls
+class UpdateOutput_Class
 {
   public:
     unsigned int unk00;
@@ -4401,7 +4416,7 @@ class FUN_00c1a500_cls
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1C;
-    FUN_00c1a500_out* m_pOut20;
+    UpdateOutput_out* m_pOut20;
     unsigned int unk24;
     unsigned int unk28;
     unsigned int unk2C;
@@ -4448,17 +4463,17 @@ class FUN_00c1a500_cls
     unsigned int m_iCC;
     unsigned int m_iD0;
     float m_fD4;
-    void FUN_00a71d30(unsigned int a1);
+    void RenderTriStripsAlt(unsigned int a1);
     void UpdateOutput(unsigned int a1);
 };
 
-// Copies m_iC8, m_iCC, m_iD0 and m_fD4 into the output struct at m_pOut20, then calls FUN_00a71d30 when m_wC4 is greater than zero.
+// Copies m_iC8, m_iCC, m_iD0 and m_fD4 into the output struct at m_pOut20, then calls RenderTriStripsAlt when m_wC4 is greater than zero.
 // @fnv 0x00c1a500
-void FUN_00c1a500_cls::UpdateOutput(unsigned int a1)
+void UpdateOutput_Class::UpdateOutput(unsigned int a1)
 {
     unsigned int i00 = m_iC8;
     volatile float f = m_fD4;
-    FUN_00c1a500_out* out = m_pOut20;
+    UpdateOutput_out* out = m_pOut20;
     out->m_i00 = i00;
     out->m_i04 = m_iCC;
     unsigned int i08 = m_iD0;
@@ -4466,7 +4481,7 @@ void FUN_00c1a500_cls::UpdateOutput(unsigned int a1)
     out->m_i08 = i08;
     if (m_wC4 > 0)
     {
-        FUN_00a71d30(a1);
+        RenderTriStripsAlt(a1);
     }
 }
 
@@ -4569,15 +4584,15 @@ void C1A550Object::RenderIfActive(NiRenderer* pkRenderer)
         RenderImmediate(pkRenderer);
 }
 
-extern int DAT_012024c0;
+extern int TallGrassTriShape_ms_RTTI_012024c0;
 // @fnv 0x00c1a650
 // src: COMMUNITY 0x00c1a650
 int* __cdecl TallGrassTriShape_GetRTTI()
 {
-    return &DAT_012024c0;
+    return &TallGrassTriShape_ms_RTTI_012024c0;
 }
 
-struct FUN_00c1a6a0_out
+struct CopyStateToOutput_out
 {
     int m_00;
     int m_04;
@@ -4585,7 +4600,7 @@ struct FUN_00c1a6a0_out
     float m_0c;
 };
 
-struct FUN_00c1a6a0_cls
+struct CopyStateToOutput_Class
 {
     int unk00;
     int unk04;
@@ -4595,7 +4610,7 @@ struct FUN_00c1a6a0_cls
     int unk14;
     int unk18;
     int unk1C;
-    FUN_00c1a6a0_out* m_pOutput;
+    CopyStateToOutput_out* m_pOutput;
     int unk24;
     int unk28;
     int unk2C;
@@ -4648,11 +4663,11 @@ struct FUN_00c1a6a0_cls
 
 // Copies m_c8, m_cc, m_d0 and m_d4 into the output struct's fields and calls unkTail when m_c4 is greater than zero.
 // @fnv 0x00c1a6a0
-void FUN_00c1a6a0_cls::CopyStateToOutput(int a1)
+void CopyStateToOutput_Class::CopyStateToOutput(int a1)
 {
     int c8 = m_c8;
     volatile float f = m_d4;
-    FUN_00c1a6a0_out* out = m_pOutput;
+    CopyStateToOutput_out* out = m_pOutput;
     out->m_00 = c8;
     out->m_04 = m_cc;
     int d0 = m_d0;
@@ -4664,7 +4679,7 @@ void FUN_00c1a6a0_cls::CopyStateToOutput(int a1)
     }
 }
 
-struct S_00c1a6f0_Dst
+struct CopyStateToDestination_Dst
 {
     unsigned int a;
     unsigned int b;
@@ -4672,10 +4687,10 @@ struct S_00c1a6f0_Dst
     float f;
 };
 
-struct S_00c1a6f0_Self
+struct NiTriShape_View
 {
     char p00[0x20];
-    S_00c1a6f0_Dst* m_20;
+    CopyStateToDestination_Dst* m_20;
     char p24[0xc4 - 0x24];
     unsigned short m_c4;
     char pc6[0xc8 - 0xc6];
@@ -4684,17 +4699,17 @@ struct S_00c1a6f0_Self
     unsigned int m_d0;
     float m_d4;
 
-    void __thiscall FUN_00a74600(int p);
+    void __thiscall OnlyRenderImmediate(int p);
     void __thiscall CopyStateToDestination(int p);
 };
 
-// Copies m_c8, m_cc, m_d0 and m_d4 into the destination struct pointed to by m_20, then calls FUN_00a74600 if m_c4 is nonzero.
+// Copies m_c8, m_cc, m_d0 and m_d4 into the destination struct pointed to by m_20, then calls OnlyRenderImmediate if m_c4 is nonzero.
 // @fnv 0x00c1a6f0
-void __thiscall S_00c1a6f0_Self::CopyStateToDestination(int p)
+void __thiscall NiTriShape_View::CopyStateToDestination(int p)
 {
     unsigned int a = m_c8;
     volatile float tmp = m_d4;
-    S_00c1a6f0_Dst* dst = m_20;
+    CopyStateToDestination_Dst* dst = m_20;
     dst->a = a;
     dst->b = m_cc;
     unsigned int c = m_d0;
@@ -4702,7 +4717,7 @@ void __thiscall S_00c1a6f0_Self::CopyStateToDestination(int p)
     dst->c = c;
     if (m_c4 > 0)
     {
-        FUN_00a74600(p);
+        OnlyRenderImmediate(p);
         return;
     }
 }
@@ -4721,89 +4736,92 @@ struct CountedObjectBase
     }
 };
 
-struct FUN_00c1cf20 : CountedObjectBase
+struct ConstructCountedObject_Class : CountedObjectBase
 {
     int m_iValue;
-    FUN_00c1cf20();
-    virtual ~FUN_00c1cf20();
+    ConstructCountedObject_Class();
+    virtual ~ConstructCountedObject_Class();
 };
 
 // Initializes m_iValue to 0 and runs the CountedObjectBase constructor, which increments g_liveObjectCount.
 // @fnv 0x00c1cf20
+// src: GUESS 0x00c1cf20 (confidence: low)
 // pdb: NiTPrimitiveSet<float>::NiTPrimitiveSet<float> | NiPSysEmitterCtlr.obj | debug, object-file run extension, low
 // pdb params: uiInitialSize
-FUN_00c1cf20::FUN_00c1cf20()
+ConstructCountedObject_Class::ConstructCountedObject_Class()
 {
     m_iValue = 0;
 }
 
-namespace fnv_00c1d980 {
-extern int DAT_010bd698;
+namespace fnv_ScalarDeletingDestructor {
+extern int NiTArray_V_NiPointer_VNiGeometry_vtable;
 void __cdecl ReleaseObjectArray(int aiValue);
 
-class FUN_00c1d980_pool
+class MemoryManager_pool
 {
   public:
     void MemoryManager_Deallocate(void* apMem);
 };
-extern FUN_00c1d980_pool DAT_011f6238;
+extern MemoryManager_pool g_memoryManager_011f6238_2;
 
-struct FUN_00c1d980_cls
+struct NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry
 {
     int m_vptr;
     int m_04;
 
-    FUN_00c1d980_cls* FUN_00c1d980(unsigned char acFlags);
+    NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // @fnv 0x00c1d980
-FUN_00c1d980_cls* FUN_00c1d980_cls::FUN_00c1d980(unsigned char acFlags)
+// src: EXE 0x00c1d980
+NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry* NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry::ScalarDeletingDestructor(unsigned char acFlags)
 {
     int value = m_04;
-    m_vptr = (int)&DAT_010bd698;
+    m_vptr = (int)&NiTArray_V_NiPointer_VNiGeometry_vtable;
     ReleaseObjectArray(value);
     if (acFlags & 1)
     {
-        DAT_011f6238.MemoryManager_Deallocate(this);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(this);
     }
     return this;
 }
-}  // namespace fnv_00c1d980
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00c1d9b0 {
-extern int DAT_010bd6a0;
+namespace fnv_ScalarDeletingDestructor_00c1d9b0 {
+extern int NiTArray_V_NiPointer_VNiSkinnedEmitterData_NiPSysMeshEmitter_vtable;
 void __cdecl ReleaseObjectArray(int aiValue);
 
-class FUN_00c1d9b0_pool
+class ScalarDeletingDestructor_pool
 {
   public:
     void MemoryManager_Deallocate(void* apMem);
 };
-extern FUN_00c1d9b0_pool DAT_011f6238;
+extern ScalarDeletingDestructor_pool g_memoryManager_011f6238_2;
 
-struct FUN_00c1d9b0_cls
+struct NiTArray_NiPointer_NiPSysMeshEmitter_NiSkinnedEmitterData_NiTNewInterface_NiPointer_NiPSysMeshEmitter_NiSkinnedEmitterData
 {
     int m_vptr;
     int m_04;
 
-    FUN_00c1d9b0_cls* FUN_00c1d9b0(unsigned char acFlags);
+    NiTArray_NiPointer_NiPSysMeshEmitter_NiSkinnedEmitterData_NiTNewInterface_NiPointer_NiPSysMeshEmitter_NiSkinnedEmitterData* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // @fnv 0x00c1d9b0
-FUN_00c1d9b0_cls* FUN_00c1d9b0_cls::FUN_00c1d9b0(unsigned char acFlags)
+// src: EXE 0x00c1d9b0
+NiTArray_NiPointer_NiPSysMeshEmitter_NiSkinnedEmitterData_NiTNewInterface_NiPointer_NiPSysMeshEmitter_NiSkinnedEmitterData* NiTArray_NiPointer_NiPSysMeshEmitter_NiSkinnedEmitterData_NiTNewInterface_NiPointer_NiPSysMeshEmitter_NiSkinnedEmitterData::ScalarDeletingDestructor(unsigned char acFlags)
 {
     int value = m_04;
-    m_vptr = (int)&DAT_010bd6a0;
+    m_vptr = (int)&NiTArray_V_NiPointer_VNiSkinnedEmitterData_NiPSysMeshEmitter_vtable;
     ReleaseObjectArray(value);
     if (acFlags & 1)
     {
-        DAT_011f6238.MemoryManager_Deallocate(this);
+        g_memoryManager_011f6238_2.MemoryManager_Deallocate(this);
     }
     return this;
 }
-}  // namespace fnv_00c1d9b0
+}  // namespace fnv_ScalarDeletingDestructor_00c1d9b0
 
-struct FUN_00c1f4e0_cls
+struct NiPSysModifier
 {
     int unk00;
     int unk04;
@@ -4816,8 +4834,8 @@ struct FUN_00c1f4e0_cls
 };
 
 // @fnv 0x00c1f4e0
-// src: XBOX_PDB 0x00c1f4e0
-void FUN_00c1f4e0_cls::NiPSysModifier_SetActive(unsigned char value)
+// src: EXE 0x00c1f4e0
+void NiPSysModifier::NiPSysModifier_SetActive(unsigned char value)
 {
     m_b14 = value;
 }
@@ -4850,7 +4868,7 @@ struct GlobalShader
     ShaderPasses* m_passes;
 };
 
-extern unsigned int DAT_011f91e4;
+extern unsigned int g_iSh651Pass;
 struct ObjectHandle
 {
     void* m_object;
@@ -4960,7 +4978,7 @@ struct Renderer
     unsigned int unka8;
     ObjectHandle* m_primary;
     ObjectHandle* m_secondary;
-    unsigned short FUN_00b704b0();
+    unsigned short get68();
 };
 struct TextureGenerator
 {
@@ -5055,7 +5073,7 @@ struct RenderOptions
 // @fnv 0x00c02e20
 void __stdcall ApplyRendererToShaderPasses(unsigned int opcode, Renderer* renderer)
 {
-    GlobalShader* g = (GlobalShader*)DAT_0126f74c;
+    GlobalShader* g = (GlobalShader*)g_pCurrentShaderObject_0126f74c;
     if ((unsigned int)(opcode - 445) <= 36)
     {
         if (opcode < 452 || opcode > 455)
@@ -5076,14 +5094,14 @@ void __stdcall ApplyRendererToShaderPasses(unsigned int opcode, Renderer* render
     {
         void* resource = renderer->m_secondary->m_object;
         if (!resource)
-            resource = (void*)DAT_011f9510;
+            resource = (void*)g_spDefaultNormalMap;
         second->m_resource = resource;
         second->ApplyPairToState(renderer->getProperty());
     }
 
-    if ((unsigned int)(DAT_011f91e4 - 452) <= 3 && renderer->FUN_00b704b0() > 0)
+    if ((unsigned int)(g_iSh651Pass - 452) <= 3 && renderer->get68() > 0)
     {
-        RenderOptions* options = (RenderOptions*)DAT_011f91e0;
+        RenderOptions* options = (RenderOptions*)g_pkSh651Pass;
         ShaderResource* resource = options->m_handle->m_resource;
         if (resource->m_bSlotEnabled && resource->m_generator && options->m_bSlotEnabled > 0)
         {
@@ -5103,8 +5121,8 @@ struct V08
 {
     float r, g, b, a;
 };
-extern C08 DAT_011f4998;
-extern V08 DAT_011fa0c0;
+extern C08 g_kColorZero;
+extern V08 g_akTintColorConstants_011fa0c0;
 struct M08c
 {
     int unk00, unk04, unk08;
@@ -5126,7 +5144,7 @@ struct M08
     int unk00, unk04;
     M08a* unk08;
 };
-extern M08* DAT_011f91ac;
+extern M08* g_pSh651Holder_011f91ac;
 struct L08
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
@@ -5139,11 +5157,11 @@ struct L08
 void __stdcall AccumulateLightColor(L08* light)
 {
     C08 color = light->ptr ? *light->ptr : light->color;
-    if (color.r == DAT_011f4998.r && color.g == DAT_011f4998.g && color.b == DAT_011f4998.b)
+    if (color.r == g_kColorZero.r && color.g == g_kColorZero.g && color.b == g_kColorZero.b)
         return;
     float scale;
-    if (_DAT_011F941E)
-        scale = DAT_011f91ac->unk08->unk04->unk6c->unk0c * light->dimmer;
+    if (g_bNoSky_011f941e)
+        scale = g_pSh651Holder_011f91ac->unk08->unk04->unk6c->unk0c * light->dimmer;
     else
     {
         if (!(light->dimmer < 1.0f))
@@ -5154,11 +5172,11 @@ void __stdcall AccumulateLightColor(L08* light)
     color.g *= scale;
     color.b *= scale;
 accumulated:
-    V08 accumColor = DAT_011fa0c0;
+    V08 accumColor = g_akTintColorConstants_011fa0c0;
     accumColor.r += color.r;
     accumColor.g += color.g;
     accumColor.b += color.b;
-    if (!_DAT_011F941E)
+    if (!g_bNoSky_011f941e)
     {
         if (!(accumColor.r < 1.0f))
             accumColor.r = 1.0f;
@@ -5167,11 +5185,11 @@ accumulated:
         if (!(accumColor.b < 1.0f))
             accumColor.b = 1.0f;
     }
-    DAT_011fa0c0 = accumColor;
+    g_akTintColorConstants_011fa0c0 = accumColor;
 }
 
 class NiRenderTargetGroup;
-namespace fnv_00c03d80 {
+namespace fnv_RenderSecondaryGeometry {
 struct RenderColor
 {
     float r, g, b, a;
@@ -5191,9 +5209,9 @@ struct RenderSettings
     unsigned int flags;
     RenderColor clearColor;
 };
-extern RenderSettings DAT_01202410;
-extern RenderColor DAT_011ad840;
-extern bool DAT_011f9426;
+extern RenderSettings g_kImageSpaceShaderParam;
+extern RenderColor g_kTileShaderViewportRect;
+extern bool xg_b_11f9426;
 struct TextureInput
 {
     BSRenderedTexture* GetRenderedTexture() const;
@@ -5617,7 +5635,7 @@ struct RenderDevice
     int unk204;
     unsigned char apply;
 };
-extern RenderDevice* DAT_011f4748;
+extern RenderDevice* ms_pRenderer_011f4748;
 struct RenderManager
 {
     BSRenderedTexture* texture;
@@ -5816,17 +5834,17 @@ struct RenderManager
     int unk304;
     RenderColor color;
 };
-extern RenderManager* DAT_011f91ac;
+extern RenderManager* g_pSh651Holder_011f91ac;
 void __cdecl BSRenderedTexture_Start(unsigned int, int);
 void __cdecl BSRenderedTexture_StartOffscreen(unsigned int, NiRenderTargetGroup*);
 NiRenderTargetGroup* __cdecl GetCurrentItem();
-void __cdecl FUN_00b6b790();
-struct FUN_00ba8cd0
+void __cdecl StopOffscreen();
+struct ReleaseRenderPassLights_Class
 {
     int mode, geometry, enabled, unknown;
-    ~FUN_00ba8cd0();
+    ~ReleaseRenderPassLights_Class();
 };
-FUN_00ba8cd0 __cdecl FUN_00ba8ec0(RenderGeometry*, int, int, int, int);
+ReleaseRenderPassLights_Class __cdecl BSShaderProperty_RenderPass(RenderGeometry*, int, int, int, int);
 void __cdecl BSBatchRenderer_RenderPassImmediately(void*, unsigned short, int, int, int);
 
 // Sets up the geometry's owner, settings and mode, applies clear color and render target, runs the 0x2f6 pass, and restores the previous clear color.
@@ -5834,7 +5852,7 @@ void __cdecl BSBatchRenderer_RenderPassImmediately(void*, unsigned short, int, i
 void RenderSecondary::RenderSecondaryGeometry(RenderGeometry* geometry, int unused, RenderSettings* apSettings,
                                               bool restore)
 {
-    RenderSettings* settings = apSettings ? apSettings : &DAT_01202410;
+    RenderSettings* settings = apSettings ? apSettings : &g_kImageSpaceShaderParam;
     NiPointer<BSRenderedTexture> texture(textures[0]->GetRenderedTexture());
     RenderEffect* effect = static_cast<RenderEffect*>(this);
     geometry->owner = effect;
@@ -5843,59 +5861,59 @@ void RenderSecondary::RenderSecondaryGeometry(RenderGeometry* geometry, int unus
     effect->ProcessEntries();
     unsigned int flags = settings->flags;
     RenderColor oldClearColor = {0, 0, 0, 0};
-    if (!texture.m_pObject && DAT_011f9426)
+    if (!texture.m_pObject && xg_b_11f9426)
     {
         flags = 1;
-        reinterpret_cast<RenderDevice*>(DAT_011f9508)->GetClearColor(&oldClearColor);
-        reinterpret_cast<RenderDevice*>(DAT_011f9508)->SetClearColor(reinterpret_cast<RenderColor*>(&DAT_011a9bd0));
+        reinterpret_cast<RenderDevice*>(g_pkRenderer_011f9508)->GetClearColor(&oldClearColor);
+        reinterpret_cast<RenderDevice*>(g_pkRenderer_011f9508)->SetClearColor(reinterpret_cast<RenderColor*>(&g_kDefaultColor_011a9bd0));
     }
     else if (flags & 1)
     {
-        reinterpret_cast<RenderDevice*>(DAT_011f9508)->GetClearColor(&oldClearColor);
-        reinterpret_cast<RenderDevice*>(DAT_011f9508)->SetClearColor(&settings->clearColor);
+        reinterpret_cast<RenderDevice*>(g_pkRenderer_011f9508)->GetClearColor(&oldClearColor);
+        reinterpret_cast<RenderDevice*>(g_pkRenderer_011f9508)->SetClearColor(&settings->clearColor);
     }
     if (texture.m_pObject)
     {
-        if (DAT_011f4748->state == 0)
+        if (ms_pRenderer_011f4748->state == 0)
             BSRenderedTexture_StartOffscreen(flags, texture->GetGroup());
     }
     else
     {
-        if (DAT_011f4748->state == 0)
+        if (ms_pRenderer_011f4748->state == 0)
             BSRenderedTexture_Start(flags, 0);
     }
-    RenderColor* color = texture.m_pObject == DAT_011f91ac->texture ? &DAT_011f91ac->color : 0;
-    if (!texture.m_pObject && DAT_011f9426)
+    RenderColor* color = texture.m_pObject == g_pSh651Holder_011f91ac->texture ? &g_pSh651Holder_011f91ac->color : 0;
+    if (!texture.m_pObject && xg_b_11f9426)
     {
-        RenderDevice* device = DAT_011f4748;
-        if (DAT_011f4748->GetCurrentGroup() == device->GetDefaultGroup())
-            color = &DAT_011ad840;
+        RenderDevice* device = ms_pRenderer_011f4748;
+        if (ms_pRenderer_011f4748->GetCurrentGroup() == device->GetDefaultGroup())
+            color = &g_kTileShaderViewportRect;
     }
-    if ((DAT_011f4748->state == 1 || DAT_011f4748->state == 2) && DAT_011f4748->apply == 1)
-        DAT_011f4748->ApplyColor(color);
+    if ((ms_pRenderer_011f4748->state == 1 || ms_pRenderer_011f4748->state == 2) && ms_pRenderer_011f4748->apply == 1)
+        ms_pRenderer_011f4748->ApplyColor(color);
     effect->SetMode(0x2f6);
-    FUN_00ba8cd0 pass = FUN_00ba8ec0(geometry, 0x2f6, 1, 0, 0);
+    ReleaseRenderPassLights_Class pass = BSShaderProperty_RenderPass(geometry, 0x2f6, 1, 0, 0);
     BSBatchRenderer_RenderPassImmediately(&pass, 0x2f6, 0, 0, 0);
     if (texture.m_pObject && restore)
     {
-        NiRenderTargetGroup* group = DAT_011f4748->GetCurrentGroup();
+        NiRenderTargetGroup* group = ms_pRenderer_011f4748->GetCurrentGroup();
         if (GetCurrentItem() != group)
-            FUN_00b6b790();
+            StopOffscreen();
     }
     if (settings->flags & 1)
-        reinterpret_cast<RenderDevice*>(DAT_011f9508)->SetClearColor(&oldClearColor);
+        reinterpret_cast<RenderDevice*>(g_pkRenderer_011f9508)->SetClearColor(&oldClearColor);
 }
-}  // namespace fnv_00c03d80
+}  // namespace fnv_RenderSecondaryGeometry
 
 
 
 
 
-class FUN_00c05420 : public ImageSpaceEffect
+class ConstructFourTextureEffect_Class : public ImageSpaceEffect
 {
   public:
-    FUN_00c05420();
-    virtual ~FUN_00c05420();
+    ConstructFourTextureEffect_Class();
+    virtual ~ConstructFourTextureEffect_Class();
 
     int m_iMode;
     ImageSpaceTexture m_akTextures[2];
@@ -5903,12 +5921,13 @@ class FUN_00c05420 : public ImageSpaceEffect
 
 // Initializes m_iMode to 0 and sets the primitive array size to 4.
 // @fnv 0x00c05420
-FUN_00c05420::FUN_00c05420() : m_iMode(0)
+// src: GUESS 0x00c05420 (confidence: medium)
+ConstructFourTextureEffect_Class::ConstructFourTextureEffect_Class() : m_iMode(0)
 {
     pTextures.SetSize(4);
 }
 
-struct FUN_00c05730_class
+struct SetColor_Class
 {
     int unk00;
     int unk04;
@@ -5917,7 +5936,7 @@ struct FUN_00c05730_class
     int unk10;
     int unk14;
     int unk18;
-    FUN_00c046e0_holder* m_pHolder;
+    ImageSpaceEffectMenuBG_holder* m_pHolder;
     int unk20;
     int unk24;
     int unk28;
@@ -5940,7 +5959,7 @@ struct FUN_00c05730_class
 };
 
 // @fnv 0x00c05730
-bool FUN_00c05730_class::SetColor(int)
+bool SetColor_Class::SetColor(int)
 {
     m_pHolder->m_pParam->SetShaderConstantVector4(0, m_fRed, m_fGreen, m_fBlue, 1.0f);
     return false;
@@ -5956,7 +5975,7 @@ struct ElemObj
 {
     void __thiscall SetNodeValue(int a, int b, int c);
 };
-ElemObj* __cdecl FUN_00e7f5d0();
+ElemObj* __cdecl GetFreeRenderStateGroup();
 void __cdecl AssignStageFromPool(StageReturn*& p);
 struct RefPtr
 {
@@ -6027,7 +6046,7 @@ struct ClusterObj
     unsigned int unk60;
     int m_64;
     void __thiscall NiD3DPass_SetStage(int idx, StageReturn* s);
-    void __thiscall FUN_00e80190();
+    void __thiscall ReturnPassToPool();
 };
 struct ClusterPtr
 {
@@ -6045,7 +6064,7 @@ struct ClusterPtr
             if (m_pObject)
             {
                 if (--m_pObject->m_64 == 0)
-                    m_pObject->FUN_00e80190();
+                    m_pObject->ReturnPassToPool();
             }
             m_pObject = p;
             if (m_pObject)
@@ -6057,7 +6076,7 @@ struct ClusterPtr
         if (m_pObject)
         {
             if (--m_pObject->m_64 == 0)
-                m_pObject->FUN_00e80190();
+                m_pObject->ReturnPassToPool();
         }
     }
 };
@@ -6068,32 +6087,32 @@ struct StageFields
     int m_08;
     int m_0c;
 };
-extern ClusterObj* DAT_01202230;
-extern ClusterObj* DAT_01202234;
-extern ClusterObj* DAT_01202238;
-extern ClusterObj* DAT_0120223c;
-extern ClusterObj* DAT_01202240;
-extern ClusterObj* DAT_01202244;
-extern ClusterObj* DAT_01202248;
-extern ClusterObj* DAT_0120224c;
-extern int DAT_011f9534;
-extern int DAT_011fcfe4;
-extern int DAT_011fc404;
-extern int DAT_011fcfe8;
-extern int DAT_011fc408;
-extern int DAT_011fd008;
-extern int DAT_011fc428;
-extern int DAT_011fd00c;
-extern int DAT_011fc42c;
-extern int DAT_011fd02c;
-extern int DAT_011fc44c;
-extern int DAT_011fd030;
-extern int DAT_011fc450;
-extern int DAT_011fd050;
-extern int DAT_011fc470;
-extern int DAT_011fd054;
-extern int DAT_011fc474;
-struct FUN_00c0d200_class
+extern ClusterObj* g_aiPassIndex_ce40_01202230;
+extern ClusterObj* g_spParallaxADPass_0;
+extern ClusterObj* g_spParallaxADPass_1;
+extern ClusterObj* g_spParallaxADPass_2;
+extern ClusterObj* g_spParallaxADPass_3;
+extern ClusterObj* g_spParallaxADPass_4;
+extern ClusterObj* g_spParallaxADPass_5;
+extern ClusterObj* g_spParallaxADPass_6;
+extern int g_spAttenuationTexture;
+extern int g_uiParallaxADPassFlags_0;
+extern int g_uiParallaxADPassValue2C_0;
+extern int g_uiParallaxADPassFlags_1;
+extern int g_uiParallaxADPassValue3C_0;
+extern int g_uiParallaxADPassFlags_2;
+extern int g_uiParallaxADPassValue2C_1;
+extern int g_uiParallaxADPassFlags_3;
+extern int g_uiParallaxADPassValue3C_1;
+extern int g_uiParallaxADPassFlags_4;
+extern int g_uiParallaxADPassValue2C_2;
+extern int g_uiParallaxADPassFlags_5;
+extern int g_uiParallaxADPassValue3C_2;
+extern int g_uiParallaxADPassFlags_6;
+extern int g_uiParallaxADPassValue2C_3;
+extern int g_uiParallaxADPassFlags_7;
+extern int g_uiParallaxADPassValue3C_3;
+struct PresetADPasses_2x_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -6173,381 +6192,381 @@ struct FUN_00c0d200_class
     RefTex111* m_12c;
     void ParallaxShader_PresetADPasses_2x();
 };
-void __cdecl ConfigureBeamStage(FUN_00c0d200_class* apStage, int aiStageNum, int aiAddressValue, int aiMipFilter, int abAniso);
+void __cdecl ConfigureBeamStage(PresetADPasses_2x_Class* apStage, int aiStageNum, int aiAddressValue, int aiMipFilter, int abAniso);
 
 // For each of the eight cluster globals, fills up to seven stage slots and assigns textures, then sets the resolution globals.
 // @fnv 0x00c0d200
 // src: XBOX_RETAIL_PDB 0x00c0d200
 // pdb: ParallaxShader::PresetADPasses_2x | ParallaxShader_Preset.obj | retail, object-file gap fill, high
 // pdb locals: sppass, spstage
-void FUN_00c0d200_class::ParallaxShader_PresetADPasses_2x()
+void PresetADPasses_2x_Class::ParallaxShader_PresetADPasses_2x()
 {
     ClusterPtr cur;
     StagePtr stage;
-    cur = DAT_01202230;
+    cur = g_aiPassIndex_ce40_01202230;
     if (cur->GetCount() < 7)
     {
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 0, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 0, 1, 2, 1);
         cur->NiD3DPass_SetStage(0, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 1, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 1, 1, 2, 1);
         cur->NiD3DPass_SetStage(1, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 2, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 2, 1, 2, 1);
         cur->NiD3DPass_SetStage(2, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 3, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 3, 1, 2, 1);
         cur->NiD3DPass_SetStage(3, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 4, 3, 0, 1);
-        ((StageFields*)stage.m_pObject)->m_08 = DAT_011f9534;
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 4, 3, 0, 1);
+        ((StageFields*)stage.m_pObject)->m_08 = g_spAttenuationTexture;
         ((StageFields*)stage.m_pObject)->m_0c = 1;
         cur->NiD3DPass_SetStage(4, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 5, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 5, 1, 2, 1);
         cur->NiD3DPass_SetStage(5, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 6, 3, 0, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 6, 3, 0, 1);
         cur->NiD3DPass_SetStage(6, stage.m_pObject);
     }
     AssignRef(cur->m_5c.m_pObject, this->m_ac);
     AssignRef(cur->m_44.m_pObject, this->m_110);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(15, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(7, 1, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(23, 4, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(14, 1, 1);
-    DAT_011fcfe4 = 1920;
-    DAT_011fc404 = 44;
-    cur = DAT_01202234;
+    g_uiParallaxADPassFlags_0 = 1920;
+    g_uiParallaxADPassValue2C_0 = 44;
+    cur = g_spParallaxADPass_0;
     if (cur->m_18 < 7)
     {
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 0, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 0, 1, 2, 1);
         cur->NiD3DPass_SetStage(0, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 1, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 1, 1, 2, 1);
         cur->NiD3DPass_SetStage(1, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 2, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 2, 1, 2, 1);
         cur->NiD3DPass_SetStage(2, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 3, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 3, 1, 2, 1);
         cur->NiD3DPass_SetStage(3, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 4, 3, 0, 1);
-        ((StageFields*)stage.m_pObject)->m_08 = DAT_011f9534;
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 4, 3, 0, 1);
+        ((StageFields*)stage.m_pObject)->m_08 = g_spAttenuationTexture;
         ((StageFields*)stage.m_pObject)->m_0c = 1;
         cur->NiD3DPass_SetStage(4, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 5, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 5, 1, 2, 1);
         cur->NiD3DPass_SetStage(5, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 6, 3, 0, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 6, 3, 0, 1);
         cur->NiD3DPass_SetStage(6, stage.m_pObject);
     }
     AssignRef(cur->m_5c.m_pObject, this->m_ac);
     AssignRef(cur->m_44.m_pObject, this->m_114);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(15, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(7, 1, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(23, 4, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(14, 1, 1);
-    DAT_011fcfe8 = 1920;
-    DAT_011fc408 = 60;
-    cur = DAT_01202238;
+    g_uiParallaxADPassFlags_1 = 1920;
+    g_uiParallaxADPassValue3C_0 = 60;
+    cur = g_spParallaxADPass_1;
     if (cur->m_18 < 7)
     {
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 0, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 0, 1, 2, 1);
         cur->NiD3DPass_SetStage(0, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 1, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 1, 1, 2, 1);
         cur->NiD3DPass_SetStage(1, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 2, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 2, 1, 2, 1);
         cur->NiD3DPass_SetStage(2, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 3, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 3, 1, 2, 1);
         cur->NiD3DPass_SetStage(3, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 4, 3, 0, 1);
-        ((StageFields*)stage.m_pObject)->m_08 = DAT_011f9534;
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 4, 3, 0, 1);
+        ((StageFields*)stage.m_pObject)->m_08 = g_spAttenuationTexture;
         ((StageFields*)stage.m_pObject)->m_0c = 1;
         cur->NiD3DPass_SetStage(4, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 5, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 5, 1, 2, 1);
         cur->NiD3DPass_SetStage(5, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 6, 3, 0, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 6, 3, 0, 1);
         cur->NiD3DPass_SetStage(6, stage.m_pObject);
     }
     AssignRef(cur->m_5c.m_pObject, this->m_b0);
     AssignRef(cur->m_44.m_pObject, this->m_118);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(15, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(7, 1, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(23, 4, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(14, 1, 1);
-    DAT_011fd008 = 2032;
-    DAT_011fc428 = 44;
-    cur = DAT_0120223c;
+    g_uiParallaxADPassFlags_2 = 2032;
+    g_uiParallaxADPassValue2C_1 = 44;
+    cur = g_spParallaxADPass_2;
     if (cur->m_18 < 7)
     {
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 0, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 0, 1, 2, 1);
         cur->NiD3DPass_SetStage(0, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 1, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 1, 1, 2, 1);
         cur->NiD3DPass_SetStage(1, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 2, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 2, 1, 2, 1);
         cur->NiD3DPass_SetStage(2, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 3, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 3, 1, 2, 1);
         cur->NiD3DPass_SetStage(3, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 4, 3, 0, 1);
-        ((StageFields*)stage.m_pObject)->m_08 = DAT_011f9534;
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 4, 3, 0, 1);
+        ((StageFields*)stage.m_pObject)->m_08 = g_spAttenuationTexture;
         ((StageFields*)stage.m_pObject)->m_0c = 1;
         cur->NiD3DPass_SetStage(4, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 5, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 5, 1, 2, 1);
         cur->NiD3DPass_SetStage(5, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 6, 3, 0, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 6, 3, 0, 1);
         cur->NiD3DPass_SetStage(6, stage.m_pObject);
     }
     AssignRef(cur->m_5c.m_pObject, this->m_b0);
     AssignRef(cur->m_44.m_pObject, this->m_11c);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(15, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(7, 1, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(23, 4, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(14, 1, 1);
-    DAT_011fd00c = 2032;
-    DAT_011fc42c = 60;
-    cur = DAT_01202240;
+    g_uiParallaxADPassFlags_3 = 2032;
+    g_uiParallaxADPassValue3C_1 = 60;
+    cur = g_spParallaxADPass_3;
     if (cur->m_18 < 7)
     {
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 0, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 0, 1, 2, 1);
         cur->NiD3DPass_SetStage(0, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 1, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 1, 1, 2, 1);
         cur->NiD3DPass_SetStage(1, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 2, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 2, 1, 2, 1);
         cur->NiD3DPass_SetStage(2, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 3, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 3, 1, 2, 1);
         cur->NiD3DPass_SetStage(3, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 4, 3, 0, 1);
-        ((StageFields*)stage.m_pObject)->m_08 = DAT_011f9534;
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 4, 3, 0, 1);
+        ((StageFields*)stage.m_pObject)->m_08 = g_spAttenuationTexture;
         ((StageFields*)stage.m_pObject)->m_0c = 1;
         cur->NiD3DPass_SetStage(4, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 5, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 5, 1, 2, 1);
         cur->NiD3DPass_SetStage(5, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 6, 3, 0, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 6, 3, 0, 1);
         cur->NiD3DPass_SetStage(6, stage.m_pObject);
     }
     AssignRef(cur->m_5c.m_pObject, this->m_b4);
     AssignRef(cur->m_44.m_pObject, this->m_120);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(27, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(15, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(7, 1, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(23, 4, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(14, 1, 1);
-    DAT_011fd02c = 1920;
-    DAT_011fc44c = 44;
-    cur = DAT_01202244;
+    g_uiParallaxADPassFlags_4 = 1920;
+    g_uiParallaxADPassValue2C_2 = 44;
+    cur = g_spParallaxADPass_4;
     if (cur->m_18 < 7)
     {
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 0, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 0, 1, 2, 1);
         cur->NiD3DPass_SetStage(0, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 1, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 1, 1, 2, 1);
         cur->NiD3DPass_SetStage(1, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 2, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 2, 1, 2, 1);
         cur->NiD3DPass_SetStage(2, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 3, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 3, 1, 2, 1);
         cur->NiD3DPass_SetStage(3, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 4, 3, 0, 1);
-        ((StageFields*)stage.m_pObject)->m_08 = DAT_011f9534;
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 4, 3, 0, 1);
+        ((StageFields*)stage.m_pObject)->m_08 = g_spAttenuationTexture;
         ((StageFields*)stage.m_pObject)->m_0c = 1;
         cur->NiD3DPass_SetStage(4, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 5, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 5, 1, 2, 1);
         cur->NiD3DPass_SetStage(5, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 6, 3, 0, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 6, 3, 0, 1);
         cur->NiD3DPass_SetStage(6, stage.m_pObject);
     }
     AssignRef(cur->m_5c.m_pObject, this->m_b4);
     AssignRef(cur->m_44.m_pObject, this->m_124);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(27, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(15, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(7, 1, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(23, 4, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(14, 1, 1);
-    DAT_011fd030 = 1920;
-    DAT_011fc450 = 60;
-    cur = DAT_01202248;
+    g_uiParallaxADPassFlags_5 = 1920;
+    g_uiParallaxADPassValue3C_2 = 60;
+    cur = g_spParallaxADPass_5;
     if (cur->m_18 < 7)
     {
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 0, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 0, 1, 2, 1);
         cur->NiD3DPass_SetStage(0, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 1, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 1, 1, 2, 1);
         cur->NiD3DPass_SetStage(1, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 2, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 2, 1, 2, 1);
         cur->NiD3DPass_SetStage(2, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 3, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 3, 1, 2, 1);
         cur->NiD3DPass_SetStage(3, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 4, 3, 0, 1);
-        ((StageFields*)stage.m_pObject)->m_08 = DAT_011f9534;
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 4, 3, 0, 1);
+        ((StageFields*)stage.m_pObject)->m_08 = g_spAttenuationTexture;
         ((StageFields*)stage.m_pObject)->m_0c = 1;
         cur->NiD3DPass_SetStage(4, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 5, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 5, 1, 2, 1);
         cur->NiD3DPass_SetStage(5, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 6, 3, 0, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 6, 3, 0, 1);
         cur->NiD3DPass_SetStage(6, stage.m_pObject);
     }
     AssignRef(cur->m_5c.m_pObject, this->m_b8);
     AssignRef(cur->m_44.m_pObject, this->m_128);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(27, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(15, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(7, 1, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(23, 4, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(14, 1, 1);
-    DAT_011fd050 = 2032;
-    DAT_011fc470 = 44;
-    cur = DAT_0120224c;
+    g_uiParallaxADPassFlags_6 = 2032;
+    g_uiParallaxADPassValue2C_3 = 44;
+    cur = g_spParallaxADPass_6;
     if (cur->m_18 < 7)
     {
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 0, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 0, 1, 2, 1);
         cur->NiD3DPass_SetStage(0, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 1, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 1, 1, 2, 1);
         cur->NiD3DPass_SetStage(1, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 2, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 2, 1, 2, 1);
         cur->NiD3DPass_SetStage(2, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 3, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 3, 1, 2, 1);
         cur->NiD3DPass_SetStage(3, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 4, 3, 0, 1);
-        ((StageFields*)stage.m_pObject)->m_08 = DAT_011f9534;
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 4, 3, 0, 1);
+        ((StageFields*)stage.m_pObject)->m_08 = g_spAttenuationTexture;
         ((StageFields*)stage.m_pObject)->m_0c = 1;
         cur->NiD3DPass_SetStage(4, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 5, 1, 2, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 5, 1, 2, 1);
         cur->NiD3DPass_SetStage(5, stage.m_pObject);
         AssignStageFromPool(stage.m_pObject);
-        ConfigureBeamStage((FUN_00c0d200_class*)stage.m_pObject, 6, 3, 0, 1);
+        ConfigureBeamStage((PresetADPasses_2x_Class*)stage.m_pObject, 6, 3, 0, 1);
         cur->NiD3DPass_SetStage(6, stage.m_pObject);
     }
     AssignRef(cur->m_5c.m_pObject, this->m_b8);
     AssignRef(cur->m_44.m_pObject, this->m_12c);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(27, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(15, 0, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(7, 1, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(23, 4, 1);
     if (!cur->m_30)
-        cur->m_30 = FUN_00e7f5d0();
+        cur->m_30 = GetFreeRenderStateGroup();
     cur->m_30->SetNodeValue(14, 1, 1);
-    DAT_011fd054 = 2032;
-    DAT_011fc474 = 60;
+    g_uiParallaxADPassFlags_7 = 2032;
+    g_uiParallaxADPassValue3C_3 = 60;
 }
 
-extern ShaderPassPtr DAT_01202294;
-extern ShaderPassPtr DAT_01202298;
-extern int DAT_011fd150;
-extern int DAT_011fc570;
-extern int DAT_011fd180;
-extern int DAT_011fc5a0;
+extern ShaderPassPtr g_spDiffusePtPass_0;
+extern ShaderPassPtr g_spDiffusePtPass_1;
+extern int g_uiDiffusePtPassFlags_0;
+extern int g_uiDiffusePointPassValue_0;
+extern int g_uiDiffusePtPassFlags_1;
+extern int g_uiDiffusePointPassValue_1;
 struct TargetShader
 {
     int m_00;
@@ -6646,7 +6665,7 @@ static __forceinline void SetupFourStages(ShaderPassPtr& pass, TexStagePtr& stag
         SetupStage(stage.m_p, 2, 1, 2, 1);
         pass->SetStage(2, stage.m_p);
         ShaderPass::CreateStage(&stage);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         SetupStage(stage.m_p, 3, 3, 0, 1);
         pass->SetStage(3, stage.m_p);
@@ -6654,45 +6673,45 @@ static __forceinline void SetupFourStages(ShaderPassPtr& pass, TexStagePtr& stag
 }
 
 // @fnv 0x00c113b0
-// src: COMMUNITY 0x00c113b0
+// src: XBOX_RETAIL_PDB 0x00c113b0
 // pdb: ParallaxShader::PresetDiffusePtPasses_2x | ParallaxShader_Preset.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void TargetShader::ParallaxShader_PresetDiffusePtPasses_2x()
 {
     ShaderPassPtr pass;
     TexStagePtr stage;
-    pass = DAT_01202294;
+    pass = g_spDiffusePtPass_0;
     SetupFourStages(pass, stage);
     AssignTex(pass->m_5c, m_bc);
     AssignTex(pass->m_44, m_130);
     pass->GetRSG()->SetRenderState(0x13, 2, true);
     pass->GetRSG()->SetRenderState(0x14, 2, true);
-    DAT_011fd150 = 0x480;
-    DAT_011fc570 = 8;
-    pass = DAT_01202298;
+    g_uiDiffusePtPassFlags_0 = 0x480;
+    g_uiDiffusePointPassValue_0 = 8;
+    pass = g_spDiffusePtPass_1;
     SetupFourStages(pass, stage);
     AssignTex(pass->m_5c, m_c0);
     AssignTex(pass->m_44, m_134);
     pass->GetRSG()->SetRenderState(0x13, 2, true);
     pass->GetRSG()->SetRenderState(0x14, 2, true);
-    DAT_011fd180 = 0x480;
-    DAT_011fc5a0 = 8;
+    g_uiDiffusePtPassFlags_1 = 0x480;
+    g_uiDiffusePointPassValue_1 = 8;
 }
 
-namespace fnv_00c124c0 {
+namespace fnv_PresetPasses {
 struct InitRenderState
 {
     void SetNodeValue(int, int, bool);
 };
-InitRenderState* __cdecl FUN_00e7f5d0();
+InitRenderState* __cdecl GetFreeRenderStateGroup();
 struct RenderStateShaderPass : ShaderPass
 {
-    void FUN_00e80190();
+    void ReturnPassToPool();
     void NiD3DPass_SetStage(unsigned int, TexStage*);
     InitRenderState* const& GetRSG()
     {
         if (!m_30)
-            m_30 = (RenderStateGroup*)FUN_00e7f5d0();
+            m_30 = (RenderStateGroup*)GetFreeRenderStateGroup();
         return (InitRenderState* const&)m_30;
     }
 };
@@ -6704,14 +6723,14 @@ struct InitShaderPassPtr
     ~InitShaderPassPtr()
     {
         if (m_p && --m_p->m_iObjectReferenceCount == 0)
-            m_p->FUN_00e80190();
+            m_p->ReturnPassToPool();
     }
     void operator=(const InitShaderPassPtr& other)
     {
         if (m_p != other.m_p)
         {
             if (m_p && --m_p->m_iObjectReferenceCount == 0)
-                m_p->FUN_00e80190();
+                m_p->ReturnPassToPool();
             m_p = other.m_p;
             if (m_p)
                 ++m_p->m_iObjectReferenceCount;
@@ -6748,7 +6767,7 @@ struct InitPassView
 {
     void NiD3DPass_SetVertexShader(RefTex*);
     void NiD3DPass_SetPixelShader(RefTex*);
-    void FUN_00b80040(int, int, bool);
+    void SetSrcDestBlendRenderState(int, int, bool);
 };
 struct ShaderInitialization
 {
@@ -6924,100 +6943,100 @@ struct ShaderInitialization
     }
     void SkinShader_PresetPasses();
 };
-extern int DAT_011fb7d4;
-extern int DAT_011fb7e0;
-extern int DAT_011fb7f0;
-extern int DAT_011fb7fc;
-extern int DAT_011fb80c;
-extern int DAT_011fb818;
-extern int DAT_011fc3b4;
-extern int DAT_011fc3c0;
-extern int DAT_011fc3d0;
-extern int DAT_011fc3dc;
-extern int DAT_011fc3ec;
-extern int DAT_011fc3f8;
-extern int DAT_011fc40c;
-extern int DAT_011fc418;
-extern int DAT_011fc430;
-extern int DAT_011fc43c;
-extern int DAT_011fc454;
-extern int DAT_011fc460;
-extern int DAT_011fc478;
-extern int DAT_011fc484;
-extern int DAT_011fc4a0;
-extern int DAT_011fc4bc;
-extern int DAT_011fc4d4;
-extern int DAT_011fc4ec;
-extern int DAT_011fc500;
-extern int DAT_011fc518;
-extern int DAT_011fc52c;
-extern int DAT_011fc544;
-extern int DAT_011fc56c;
-extern int DAT_011fc578;
-extern int DAT_011fc59c;
-extern int DAT_011fc5a8;
-extern int DAT_011fcf94;
-extern int DAT_011fcfa0;
-extern int DAT_011fcfb0;
-extern int DAT_011fcfbc;
-extern int DAT_011fcfcc;
-extern int DAT_011fcfd8;
-extern int DAT_011fcfec;
-extern int DAT_011fcff8;
-extern int DAT_011fd010;
-extern int DAT_011fd01c;
-extern int DAT_011fd034;
-extern int DAT_011fd040;
-extern int DAT_011fd058;
-extern int DAT_011fd064;
-extern int DAT_011fd080;
-extern int DAT_011fd09c;
-extern int DAT_011fd0b4;
-extern int DAT_011fd0cc;
-extern int DAT_011fd0e0;
-extern int DAT_011fd0f8;
-extern int DAT_011fd10c;
-extern int DAT_011fd124;
-extern int DAT_011fd14c;
-extern int DAT_011fd158;
-extern int DAT_011fd17c;
-extern int DAT_011fd188;
-extern InitShaderPassPtr DAT_012022c0;
-extern InitShaderPassPtr DAT_012022c4;
-extern InitShaderPassPtr DAT_012022c8;
-extern InitShaderPassPtr DAT_012022cc;
-extern InitShaderPassPtr DAT_012022d0;
-extern InitShaderPassPtr DAT_012022d4;
-extern InitShaderPassPtr DAT_012022d8;
-extern InitShaderPassPtr DAT_012022dc;
-extern InitShaderPassPtr DAT_012022e0;
-extern InitShaderPassPtr DAT_012022e4;
-extern InitShaderPassPtr DAT_012022e8;
-extern InitShaderPassPtr DAT_012022ec;
-extern InitShaderPassPtr DAT_012022f0;
-extern InitShaderPassPtr DAT_012022f4;
-extern InitShaderPassPtr DAT_012022f8;
-extern InitShaderPassPtr DAT_012022fc;
-extern InitShaderPassPtr DAT_01202300;
-extern InitShaderPassPtr DAT_01202304;
-extern InitShaderPassPtr DAT_01202308;
-extern InitShaderPassPtr DAT_0120230c;
-extern InitShaderPassPtr DAT_01202310;
-extern InitShaderPassPtr DAT_01202314;
-extern InitShaderPassPtr DAT_01202318;
-extern InitShaderPassPtr DAT_0120231c;
-extern InitShaderPassPtr DAT_01202320;
-extern InitShaderPassPtr DAT_01202324;
-// Configures each shader pass in DAT_012022c0..DAT_01202324: adds texture stages, assigns textures, sets RSG states and writes size constants.
+extern int g_uiPresetPassValue300_0;
+extern int g_uiPresetPassValue300_1;
+extern int g_uiPresetPassValue300_2;
+extern int g_uiPresetPassValue300_3;
+extern int g_uiPresetPassValue300_4;
+extern int g_uiPresetPassValue300_5;
+extern int g_uiPresetPassValue13C_0;
+extern int g_uiPresetPassValue13C_1;
+extern int g_uiPresetPassValue13C_2;
+extern int g_uiPresetPassValue13C_3;
+extern int g_uiPresetPassValue13C_4;
+extern int g_uiPresetPassValue13C_5;
+extern int g_uiSkinPassValueC_0;
+extern int g_uiSkinPassValueC_1;
+extern int g_uiSkinPassValueC_2;
+extern int g_uiSkinPassValueC_3;
+extern int g_uiSkinPassValueC_4;
+extern int g_uiSkinPassValueC_5;
+extern int g_uiSkinPassValueC_6;
+extern int g_uiSkinPassValueC_7;
+extern int g_uiSkinPassValue2C_0;
+extern int g_uiSkinPassValue2C_1;
+extern int g_uiPresetPassValue2C_0;
+extern int g_uiPresetPassValue2C_1;
+extern int g_uiPresetPassValue2C_2;
+extern int g_uiPresetPassValue2C_3;
+extern int g_uiPresetPassValue2C_4;
+extern int g_uiPresetPassValue2C_5;
+extern int g_uiPresetPassValueC_0;
+extern int g_uiPresetPassValueC_1;
+extern int g_uiPresetPassValueC_2;
+extern int g_uiPresetPassValueC_3;
+extern int g_uiShaderPassFlags_0;
+extern int g_uiShaderPassFlags_1;
+extern int g_uiShaderPassFlags_2;
+extern int g_uiShaderPassFlags_3;
+extern int g_uiShaderPassFlags_4;
+extern int g_uiShaderPassFlags_5;
+extern int g_uiSkinPassFlags_0;
+extern int g_uiSkinPassFlags_1;
+extern int g_uiSkinPassFlags_2;
+extern int g_uiSkinPassFlags_3;
+extern int g_uiSkinPassFlags_4;
+extern int g_uiSkinPassFlags_5;
+extern int g_uiSkinPassFlags_6;
+extern int g_uiSkinPassFlags_7;
+extern int g_uiSkinPassFlags_8;
+extern int g_uiSkinPassFlags_9;
+extern int g_uiShaderPassFlags_6;
+extern int g_uiShaderPassFlags_7;
+extern int g_uiShaderPassFlags_8;
+extern int g_uiShaderPassFlags_9;
+extern int g_uiShaderPassFlags_10;
+extern int g_uiShaderPassFlags_11;
+extern int g_uiShaderPassFlags_12;
+extern int g_uiShaderPassFlags_13;
+extern int g_uiShaderPassFlags_14;
+extern int g_uiShaderPassFlags_15;
+extern InitShaderPassPtr g_aiPassIndex_fd20_012022c0;
+extern InitShaderPassPtr g_spSkinPresetPass_0;
+extern InitShaderPassPtr g_spSkinPresetPass_1;
+extern InitShaderPassPtr g_spSkinPresetPass_2;
+extern InitShaderPassPtr g_spSkinPresetPass_3;
+extern InitShaderPassPtr g_spSkinPresetPass_4;
+extern InitShaderPassPtr g_spSkinPresetPass_5;
+extern InitShaderPassPtr g_spSkinPresetPass_6;
+extern InitShaderPassPtr g_spSkinPresetPass_7;
+extern InitShaderPassPtr g_spSkinPresetPass_8;
+extern InitShaderPassPtr g_spSkinPresetPass_9;
+extern InitShaderPassPtr g_spExtraPresetPass_0;
+extern InitShaderPassPtr g_spExtraPresetPass_1;
+extern InitShaderPassPtr g_spExtraPresetPass_2;
+extern InitShaderPassPtr g_spExtraPresetPass_3;
+extern InitShaderPassPtr g_spExtraPresetPass_4;
+extern InitShaderPassPtr g_spExtraPresetPass_5;
+extern InitShaderPassPtr g_spExtraPresetPass_6;
+extern InitShaderPassPtr g_spExtraPresetPass_7;
+extern InitShaderPassPtr g_spExtraPresetPass_8;
+extern InitShaderPassPtr g_spExtraPresetPass_9;
+extern InitShaderPassPtr g_spExtraPresetPass_10;
+extern InitShaderPassPtr g_spExtraPresetPass_11;
+extern InitShaderPassPtr g_spExtraPresetPass_12;
+extern InitShaderPassPtr g_spExtraPresetPass_13;
+extern InitShaderPassPtr g_spExtraPresetPass_14;
+// Configures each shader pass in g_aiPassIndex_fd20_012022c0..g_spExtraPresetPass_14: adds texture stages, assigns textures, sets RSG states and writes size constants.
 // @fnv 0x00c124c0
-// src: COMMUNITY 0x00c124c0
+// src: XBOX_RETAIL_PDB 0x00c124c0
 // pdb: SkinShader::PresetPasses | SkinShader_Preset.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShaderInitialization::SkinShader_PresetPasses()
 {
     InitShaderPassPtr pass;
     InitTexStagePtr stage;
-    pass = DAT_012022c0;
+    pass = g_aiPassIndex_fd20_012022c0;
     unsigned int uiStageCount = pass->m_18;
     if (uiStageCount < 7)
     {
@@ -7035,7 +7054,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(3, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 4, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7053,9 +7072,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fcfec = 1152;
-    DAT_011fc40c = 12;
-    pass = DAT_012022c4;
+    g_uiSkinPassFlags_0 = 1152;
+    g_uiSkinPassValueC_0 = 12;
+    pass = g_spSkinPresetPass_0;
     if (pass->m_18 < 7)
     {
         AssignStageFromPool(&stage);
@@ -7072,7 +7091,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(3, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 4, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7090,9 +7109,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fcff8 = 3200;
-    DAT_011fc418 = 12;
-    pass = DAT_012022c8;
+    g_uiSkinPassFlags_1 = 3200;
+    g_uiSkinPassValueC_1 = 12;
+    pass = g_spSkinPresetPass_1;
     if (pass->m_18 < 7)
     {
         AssignStageFromPool(&stage);
@@ -7109,7 +7128,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(3, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 4, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7127,9 +7146,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd010 = 1264;
-    DAT_011fc430 = 12;
-    pass = DAT_012022cc;
+    g_uiSkinPassFlags_2 = 1264;
+    g_uiSkinPassValueC_2 = 12;
+    pass = g_spSkinPresetPass_2;
     if (pass->m_18 < 7)
     {
         AssignStageFromPool(&stage);
@@ -7146,7 +7165,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(3, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 4, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7164,9 +7183,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd01c = 3312;
-    DAT_011fc43c = 12;
-    pass = DAT_012022d0;
+    g_uiSkinPassFlags_3 = 3312;
+    g_uiSkinPassValueC_3 = 12;
+    pass = g_spSkinPresetPass_3;
     if (pass->m_18 < 7)
     {
         AssignStageFromPool(&stage);
@@ -7183,7 +7202,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(3, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 4, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7201,9 +7220,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd034 = 1152;
-    DAT_011fc454 = 12;
-    pass = DAT_012022d4;
+    g_uiSkinPassFlags_4 = 1152;
+    g_uiSkinPassValueC_4 = 12;
+    pass = g_spSkinPresetPass_4;
     if (pass->m_18 < 7)
     {
         AssignStageFromPool(&stage);
@@ -7220,7 +7239,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(3, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 4, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7238,9 +7257,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd040 = 3200;
-    DAT_011fc460 = 12;
-    pass = DAT_012022d8;
+    g_uiSkinPassFlags_5 = 3200;
+    g_uiSkinPassValueC_5 = 12;
+    pass = g_spSkinPresetPass_5;
     if (pass->m_18 < 7)
     {
         AssignStageFromPool(&stage);
@@ -7257,7 +7276,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(3, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 4, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7275,9 +7294,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd058 = 1264;
-    DAT_011fc478 = 12;
-    pass = DAT_012022dc;
+    g_uiSkinPassFlags_6 = 1264;
+    g_uiSkinPassValueC_6 = 12;
+    pass = g_spSkinPresetPass_6;
     if (pass->m_18 < 7)
     {
         AssignStageFromPool(&stage);
@@ -7294,7 +7313,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(3, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 4, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7312,9 +7331,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd064 = 3312;
-    DAT_011fc484 = 12;
-    pass = DAT_012022e0;
+    g_uiSkinPassFlags_7 = 3312;
+    g_uiSkinPassValueC_7 = 12;
+    pass = g_spSkinPresetPass_7;
     unsigned int uiStageCount8 = pass->m_18;
     if (uiStageCount8 < 8)
     {
@@ -7335,7 +7354,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 5, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(5, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7353,9 +7372,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd080 = 1920;
-    DAT_011fc4a0 = 44;
-    pass = DAT_012022e4;
+    g_uiSkinPassFlags_8 = 1920;
+    g_uiSkinPassValue2C_0 = 44;
+    pass = g_spSkinPresetPass_8;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7375,7 +7394,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 5, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(5, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7393,9 +7412,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd09c = 3968;
-    DAT_011fc4bc = 44;
-    pass = DAT_012022e8;
+    g_uiSkinPassFlags_9 = 3968;
+    g_uiSkinPassValue2C_1 = 44;
+    pass = g_spSkinPresetPass_9;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7415,7 +7434,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 5, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(5, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7433,9 +7452,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd0b4 = 2032;
-    DAT_011fc4d4 = 44;
-    pass = DAT_012022ec;
+    g_uiShaderPassFlags_6 = 2032;
+    g_uiPresetPassValue2C_0 = 44;
+    pass = g_spExtraPresetPass_0;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7455,7 +7474,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 5, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(5, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7473,9 +7492,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd0cc = 4080;
-    DAT_011fc4ec = 44;
-    pass = DAT_012022f0;
+    g_uiShaderPassFlags_7 = 4080;
+    g_uiPresetPassValue2C_1 = 44;
+    pass = g_spExtraPresetPass_1;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7495,7 +7514,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 5, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(5, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7513,9 +7532,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd0e0 = 1920;
-    DAT_011fc500 = 44;
-    pass = DAT_012022f4;
+    g_uiShaderPassFlags_8 = 1920;
+    g_uiPresetPassValue2C_2 = 44;
+    pass = g_spExtraPresetPass_2;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7535,7 +7554,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 5, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(5, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7553,9 +7572,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd0f8 = 3968;
-    DAT_011fc518 = 44;
-    pass = DAT_012022f8;
+    g_uiShaderPassFlags_9 = 3968;
+    g_uiPresetPassValue2C_3 = 44;
+    pass = g_spExtraPresetPass_3;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7575,7 +7594,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 5, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(5, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7593,9 +7612,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd10c = 2032;
-    DAT_011fc52c = 44;
-    pass = DAT_012022fc;
+    g_uiShaderPassFlags_10 = 2032;
+    g_uiPresetPassValue2C_4 = 44;
+    pass = g_spExtraPresetPass_4;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7615,7 +7634,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         pass->NiD3DPass_SetStage(4, stage.m_p);
         AssignStageFromPool(&stage);
         ConfigureBeamStage(stage.m_p, 5, 3, 0, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         pass->NiD3DPass_SetStage(5, stage.m_p);
         AssignStageFromPool(&stage);
@@ -7633,9 +7652,9 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fd124 = 4080;
-    DAT_011fc544 = 44;
-    pass = DAT_01202300;
+    g_uiShaderPassFlags_11 = 4080;
+    g_uiPresetPassValue2C_5 = 44;
+    pass = g_spExtraPresetPass_5;
     if (pass->m_18 < 4)
     {
         AssignStageFromPool(&stage);
@@ -7648,7 +7667,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         ConfigureBeamStage(stage.m_p, 2, 1, 2, 1);
         pass->NiD3DPass_SetStage(2, stage.m_p);
         AssignStageFromPool(&stage);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         ConfigureBeamStage(stage.m_p, 3, 3, 0, 1);
         pass->NiD3DPass_SetStage(3, stage.m_p);
@@ -7659,10 +7678,10 @@ void ShaderInitialization::SkinShader_PresetPasses()
     ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0cc());
     ((InitPassView*)pass.m_p)->NiD3DPass_SetPixelShader(GetTexture114());
     pass->GetRSG()->SetNodeValue(168, 15, true);
-    ((InitPassView*)pass.m_p)->FUN_00b80040(2, 2, false);
-    DAT_011fd14c = 1920;
-    DAT_011fc56c = 12;
-    pass = DAT_01202304;
+    ((InitPassView*)pass.m_p)->SetSrcDestBlendRenderState(2, 2, false);
+    g_uiShaderPassFlags_12 = 1920;
+    g_uiPresetPassValueC_0 = 12;
+    pass = g_spExtraPresetPass_6;
     if (pass->m_18 < 4)
     {
         AssignStageFromPool(&stage);
@@ -7675,7 +7694,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         ConfigureBeamStage(stage.m_p, 2, 1, 2, 1);
         pass->NiD3DPass_SetStage(2, stage.m_p);
         AssignStageFromPool(&stage);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         ConfigureBeamStage(stage.m_p, 3, 3, 0, 1);
         pass->NiD3DPass_SetStage(3, stage.m_p);
@@ -7686,10 +7705,10 @@ void ShaderInitialization::SkinShader_PresetPasses()
     ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0d0());
     ((InitPassView*)pass.m_p)->NiD3DPass_SetPixelShader(GetTexture114());
     pass->GetRSG()->SetNodeValue(168, 15, true);
-    ((InitPassView*)pass.m_p)->FUN_00b80040(2, 2, false);
-    DAT_011fd158 = 3968;
-    DAT_011fc578 = 12;
-    pass = DAT_01202308;
+    ((InitPassView*)pass.m_p)->SetSrcDestBlendRenderState(2, 2, false);
+    g_uiShaderPassFlags_13 = 3968;
+    g_uiPresetPassValueC_1 = 12;
+    pass = g_spExtraPresetPass_7;
     if (pass->m_18 < 4)
     {
         AssignStageFromPool(&stage);
@@ -7702,7 +7721,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         ConfigureBeamStage(stage.m_p, 2, 1, 2, 1);
         pass->NiD3DPass_SetStage(2, stage.m_p);
         AssignStageFromPool(&stage);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         ConfigureBeamStage(stage.m_p, 3, 3, 0, 1);
         pass->NiD3DPass_SetStage(3, stage.m_p);
@@ -7713,10 +7732,10 @@ void ShaderInitialization::SkinShader_PresetPasses()
     ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0d4());
     ((InitPassView*)pass.m_p)->NiD3DPass_SetPixelShader(GetTexture118());
     pass->GetRSG()->SetNodeValue(168, 15, true);
-    ((InitPassView*)pass.m_p)->FUN_00b80040(2, 2, false);
-    DAT_011fd17c = 1920;
-    DAT_011fc59c = 12;
-    pass = DAT_0120230c;
+    ((InitPassView*)pass.m_p)->SetSrcDestBlendRenderState(2, 2, false);
+    g_uiShaderPassFlags_14 = 1920;
+    g_uiPresetPassValueC_2 = 12;
+    pass = g_spExtraPresetPass_8;
     if (pass->m_18 < 4)
     {
         AssignStageFromPool(&stage);
@@ -7729,7 +7748,7 @@ void ShaderInitialization::SkinShader_PresetPasses()
         ConfigureBeamStage(stage.m_p, 2, 1, 2, 1);
         pass->NiD3DPass_SetStage(2, stage.m_p);
         AssignStageFromPool(&stage);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         stage.m_p->m_0c = 1;
         ConfigureBeamStage(stage.m_p, 3, 3, 0, 1);
         pass->NiD3DPass_SetStage(3, stage.m_p);
@@ -7740,10 +7759,10 @@ void ShaderInitialization::SkinShader_PresetPasses()
     ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0d8());
     ((InitPassView*)pass.m_p)->NiD3DPass_SetPixelShader(GetTexture118());
     pass->GetRSG()->SetNodeValue(168, 15, true);
-    ((InitPassView*)pass.m_p)->FUN_00b80040(2, 2, false);
-    DAT_011fd188 = 3968;
-    DAT_011fc5a8 = 12;
-    pass = DAT_01202310;
+    ((InitPassView*)pass.m_p)->SetSrcDestBlendRenderState(2, 2, false);
+    g_uiShaderPassFlags_15 = 3968;
+    g_uiPresetPassValueC_3 = 12;
+    pass = g_spExtraPresetPass_9;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7779,10 +7798,10 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fcf94 = 526208;
-    DAT_011fc3b4 = 316;
-    DAT_011fb7d4 = 768;
-    pass = DAT_01202314;
+    g_uiShaderPassFlags_0 = 526208;
+    g_uiPresetPassValue13C_0 = 316;
+    g_uiPresetPassValue300_0 = 768;
+    pass = g_spExtraPresetPass_10;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7818,10 +7837,10 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fcfa0 = 528256;
-    DAT_011fc3c0 = 316;
-    DAT_011fb7e0 = 768;
-    pass = DAT_01202318;
+    g_uiShaderPassFlags_1 = 528256;
+    g_uiPresetPassValue13C_1 = 316;
+    g_uiPresetPassValue300_1 = 768;
+    pass = g_spExtraPresetPass_11;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7857,10 +7876,10 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fcfb0 = 526208;
-    DAT_011fc3d0 = 316;
-    DAT_011fb7f0 = 768;
-    pass = DAT_0120231c;
+    g_uiShaderPassFlags_2 = 526208;
+    g_uiPresetPassValue13C_2 = 316;
+    g_uiPresetPassValue300_2 = 768;
+    pass = g_spExtraPresetPass_12;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7896,10 +7915,10 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fcfbc = 528256;
-    DAT_011fc3dc = 316;
-    DAT_011fb7fc = 768;
-    pass = DAT_01202320;
+    g_uiShaderPassFlags_3 = 528256;
+    g_uiPresetPassValue13C_3 = 316;
+    g_uiPresetPassValue300_3 = 768;
+    pass = g_spExtraPresetPass_13;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7935,10 +7954,10 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fcfcc = 526208;
-    DAT_011fc3ec = 316;
-    DAT_011fb80c = 768;
-    pass = DAT_01202324;
+    g_uiShaderPassFlags_4 = 526208;
+    g_uiPresetPassValue13C_4 = 316;
+    g_uiPresetPassValue300_4 = 768;
+    pass = g_spExtraPresetPass_14;
     if (pass->m_18 < 8)
     {
         AssignStageFromPool(&stage);
@@ -7974,11 +7993,11 @@ void ShaderInitialization::SkinShader_PresetPasses()
     pass->GetRSG()->SetNodeValue(7, 1, true);
     pass->GetRSG()->SetNodeValue(23, 4, true);
     pass->GetRSG()->SetNodeValue(14, 1, true);
-    DAT_011fcfd8 = 528256;
-    DAT_011fc3f8 = 316;
-    DAT_011fb818 = 768;
+    g_uiShaderPassFlags_5 = 528256;
+    g_uiPresetPassValue13C_5 = 316;
+    g_uiPresetPassValue300_5 = 768;
 }
-}  // namespace fnv_00c124c0
+}  // namespace fnv_PresetPasses
 
 struct C16400Shader
 {
@@ -8059,99 +8078,99 @@ struct C16400Shader
     RefTex* m_128;
     void SpeedTreeBranchShader_Func_87();
 };
-extern int DAT_011f950c;
-extern int DAT_011f9534;
-extern int DAT_011f9538;
-extern int DAT_011faa40;
-extern int DAT_011faa60;
-extern int DAT_011faa70;
-extern int DAT_011faac8;
-extern int DAT_011faacc;
-extern int DAT_011faad0;
-extern int DAT_011faad8;
-extern int DAT_011faadc;
-extern int DAT_011fad90;
-extern int DAT_011fad94;
-extern int DAT_011fada0;
-extern int DAT_011fada4;
-extern int DAT_011fae08;
-extern int DAT_011fae24;
-extern int DAT_011fae30;
-extern int DAT_011fae34;
-extern int DAT_011fae40;
-extern int DAT_011fae44;
-extern int DAT_011fb228;
-extern int DAT_011fb238;
-extern int DAT_011fb620;
-extern int DAT_011fb640;
-extern int DAT_011fb650;
-extern int DAT_011fb6a8;
-extern int DAT_011fb6ac;
-extern int DAT_011fb6b0;
-extern int DAT_011fb6b8;
-extern int DAT_011fb6bc;
-extern int DAT_011fb970;
-extern int DAT_011fb974;
-extern int DAT_011fb980;
-extern int DAT_011fb984;
-extern int DAT_011fb9e8;
-extern int DAT_011fba04;
-extern int DAT_011fba10;
-extern int DAT_011fba14;
-extern int DAT_011fba20;
-extern int DAT_011fba24;
-extern int DAT_011fbe08;
-extern int DAT_011fbe18;
-extern int DAT_011fc200;
-extern int DAT_011fc220;
-extern int DAT_011fc230;
-extern int DAT_011fc288;
-extern int DAT_011fc28c;
-extern int DAT_011fc290;
-extern int DAT_011fc298;
-extern int DAT_011fc29c;
-extern int DAT_011fc550;
-extern int DAT_011fc554;
-extern int DAT_011fc560;
-extern int DAT_011fc564;
-extern int DAT_011fc5c8;
-extern int DAT_011fc5e4;
-extern int DAT_011fc5f0;
-extern int DAT_011fc5f4;
-extern int DAT_011fc600;
-extern int DAT_011fc604;
-extern int DAT_011fc9e8;
-extern int DAT_011fc9f8;
-extern int DAT_011fcde0;
-extern int DAT_011fce00;
-extern int DAT_011fce10;
-extern int DAT_011fce68;
-extern int DAT_011fce6c;
-extern int DAT_011fce70;
-extern int DAT_011fce78;
-extern int DAT_011fce7c;
-extern int DAT_011fd130;
-extern int DAT_011fd134;
-extern int DAT_011fd140;
-extern int DAT_011fd144;
-extern int DAT_011fd1a8;
-extern int DAT_011fd1c4;
-extern int DAT_011fd1d0;
-extern int DAT_011fd1d4;
-extern int DAT_011fd1e0;
-extern int DAT_011fd1e4;
-extern int DAT_011fd5c8;
-extern int DAT_011fd5d8;
-extern ShaderPassPtr DAT_01202350;
-extern ShaderPassPtr DAT_01202354;
-extern ShaderPassPtr DAT_01202358;
-extern ShaderPassPtr DAT_0120235c;
-extern ShaderPassPtr DAT_01202360;
-extern ShaderPassPtr DAT_01202364;
-extern ShaderPassPtr DAT_01202368;
-extern ShaderPassPtr DAT_0120236c;
-extern ShaderPassPtr DAT_01202370;
-extern ShaderPassPtr DAT_01202374;
+extern int g_spDefaultStageTexture;
+extern int g_spAttenuationTexture;
+extern int g_spAttenuationTextureAlias;
+extern int g_uiSpeedTreeBranchSource_0;
+extern int g_uiSpeedTreeBranchCopy_0;
+extern int g_uiSpeedTreeBranchSource_1;
+extern int g_uiSpeedTreeBranchCopy_1;
+extern int g_uiSpeedTreeBranchCopy_2;
+extern int g_uiSpeedTreeBranchSource_3;
+extern int g_uiSpeedTreeBranchCopy_3;
+extern int g_uiSpeedTreeBranchSource_2;
+extern int g_uiDiffuseDirPassFlags_0;
+extern int g_uiDiffuseDirPassFlags_1;
+extern int g_uiSpeedTreeBranchCopy_4_011fada0;
+extern int g_uiSpeedTreeBranchCopy_5;
+extern int g_uiSpeedTreeBranchSource_6;
+extern int g_uiSpeedTreeBranchCopy_6;
+extern int g_uiSpeedTreeBranchSource_7;
+extern int g_uiSpeedTreeBranchSource_8;
+extern int g_uiSpeedTreeBranchCopy_7;
+extern int g_uiSpeedTreeBranchCopy_8;
+extern int g_uiSpeedTreeBranchSource_9;
+extern int g_uiSpeedTreeBranchCopy_9;
+extern int g_uiSpeedTreeBranchSource_10;
+extern int g_uiSpeedTreeBranchCopy_10;
+extern int g_uiSpeedTreeBranchSource_11;
+extern int g_uiSpeedTreeBranchCopy_11;
+extern int g_uiSpeedTreeBranchCopy_12;
+extern int g_uiSpeedTreeBranchSource_13;
+extern int g_uiSpeedTreeBranchCopy_13;
+extern int g_uiConfigurePassValue_0;
+extern int g_uiSpeedTreeBranchSource_14_011fb970;
+extern int g_uiSpeedTreeBranchSource_15;
+extern int g_uiSpeedTreeBranchCopy_14_011fb980;
+extern int g_uiSpeedTreeBranchCopy_15_011fb984;
+extern int g_uiSpeedTreeBranchSource_16_011fb9e8;
+extern int g_uiSpeedTreeBranchCopy_16_011fba04;
+extern int g_uiSpeedTreeBranchSource_17;
+extern int g_uiSpeedTreeBranchSource_18;
+extern int g_uiSpeedTreeBranchCopy_17_011fba20;
+extern int g_uiSpeedTreeBranchCopy_18_011fba24;
+extern int g_uiFogPassFlags_0;
+extern int g_uiSpeedTreeBranchCopy_19_011fbe18;
+extern int g_uiShadowPassMode_87;
+extern int g_uiSpeedTreeBranchCopy_20_011fc220;
+extern int g_uiRenderPassFlags_0;
+extern int g_uiSpeedTreeBranchCopy_21_011fc288;
+extern int g_uiSpeedTreeBranchCopy_22;
+extern int g_uiRenderPassFlags_24;
+extern int g_uiSpeedTreeBranchCopy_23;
+extern int g_uiRenderPassFlags_27;
+extern int g_uiShadowDiffuseDir1xPassFlags_0;
+extern int g_uiShadowDiffuseDir1xPassFlags_1;
+extern int g_uiSpeedTreeBranchCopy_24;
+extern int g_uiSpeedTreeBranchCopy_25;
+extern int g_uiShadowTexture1xPassFlags_0;
+extern int g_uiSpeedTreeBranchCopy_26;
+extern int g_uiShadowSpecular1xPassFlags_0;
+extern int g_uiShadowSpecular1xPassFlags_1;
+extern int g_uiSpeedTreeBranchCopy_27_011fc600;
+extern int g_uiSpeedTreeBranchCopy_28_011fc604;
+extern int g_uiFogPassFlags_1x_0;
+extern int g_uiSpeedTreeBranchCopy_29;
+extern int g_uiAmbientPassFlags_1x_5;
+extern int g_uiSpeedTreeBranchCopy_30;
+extern int g_uiRenderPassFlags80_0;
+extern int g_uiSpeedTreeBranchCopy_31_011fce68;
+extern int g_uiSpeedTreeBranchCopy_32_011fce6c;
+extern int g_uiInitGraphicsPassFlags_0;
+extern int g_uiSpeedTreeBranchCopy_33_011fce78;
+extern int g_uiConfiguredDefaultPassFlags_0;
+extern int g_uiDiffuseDir1xPassFlags_0;
+extern int g_uiDiffuseDir1xPassFlags_1;
+extern int g_uiBranchShader87PassCopy_0;
+extern int g_uiBranchShader87PassCopy_1;
+extern int g_uiTexture1xPassFlags_0;
+extern int g_uiBranchShader87PassCopy_2;
+extern int g_uiSpecular1xPassFlags_0;
+extern int g_uiSpecular1xPassFlags_1;
+extern int g_uiBranchShader87PassCopy_3;
+extern int g_uiBranchShader87PassCopy_4;
+extern int g_auiFogPassFlags1x_0;
+extern int g_uiBranchShader87PassCopy_5;
+extern ShaderPassPtr g_apvBD4000Shaders_01202350;
+extern ShaderPassPtr g_spSpeedTreeBranchPass_1;
+extern ShaderPassPtr g_spSpeedTreeBranchPass_2;
+extern ShaderPassPtr g_spReferenceStatePass_0;
+extern ShaderPassPtr g_spSpeedTreeBranchPass_4;
+extern ShaderPassPtr g_spSpeedTreeBranchPass_5;
+extern ShaderPassPtr g_spSpeedTreeBranchPass_6;
+extern ShaderPassPtr g_spReferenceStatePass_1;
+extern ShaderPassPtr g_spSpeedTreeBranchPass_8;
+extern ShaderPassPtr g_spSpeedTreeBranchPass_9;
 static __forceinline void SetupC16400Stages1(ShaderPassPtr& pass, TexStagePtr& stage)
 {
     unsigned int count = pass->m_18;
@@ -8187,15 +8206,15 @@ static __forceinline void SetupC16400Stages4(ShaderPassPtr& pass, TexStagePtr& s
         pass->SetStage(pass->unk14, stage.m_p);
         ShaderPass::CreateStage(&stage);
         SetupStage(stage.m_p, 1, 3, 2, 1);
-        stage.m_p->m_08 = DAT_011f9534;
+        stage.m_p->m_08 = g_spAttenuationTexture;
         pass->SetStage(pass->unk14, stage.m_p);
         ShaderPass::CreateStage(&stage);
         SetupStage(stage.m_p, 2, 3, 2, 1);
-        stage.m_p->m_08 = DAT_011f9538;
+        stage.m_p->m_08 = g_spAttenuationTextureAlias;
         pass->SetStage(pass->unk14, stage.m_p);
         ShaderPass::CreateStage(&stage);
         SetupStage(stage.m_p, 3, 1, 2, 1);
-        stage.m_p->m_08 = DAT_011f950c;
+        stage.m_p->m_08 = g_spDefaultStageTexture;
         pass->SetStage(pass->unk14, stage.m_p);
     }
 }
@@ -8206,7 +8225,7 @@ void C16400Shader::SpeedTreeBranchShader_Func_87()
 {
     ShaderPassPtr pass;
     TexStagePtr stage;
-    pass = DAT_01202350;
+    pass = g_apvBD4000Shaders_01202350;
     SetupC16400Stages1(pass, stage);
     AssignTex(pass->m_5c, m_8c);
     AssignTex(pass->m_44, m_104);
@@ -8215,11 +8234,11 @@ void C16400Shader::SpeedTreeBranchShader_Func_87()
     pass->GetRSG()->SetRenderState(7, 1, true);
     pass->GetRSG()->SetRenderState(23, 4, true);
     pass->GetRSG()->SetRenderState(14, 1, true);
-    DAT_011fce00 = DAT_011fcde0;
-    DAT_011fc220 = DAT_011fc200;
-    DAT_011fb640 = DAT_011fb620;
-    DAT_011faa60 = DAT_011faa40;
-    pass = DAT_01202354;
+    g_uiSpeedTreeBranchCopy_30 = g_uiAmbientPassFlags_1x_5;
+    g_uiSpeedTreeBranchCopy_20_011fc220 = g_uiShadowPassMode_87;
+    g_uiSpeedTreeBranchCopy_10 = g_uiSpeedTreeBranchSource_10;
+    g_uiSpeedTreeBranchCopy_0 = g_uiSpeedTreeBranchSource_0;
+    pass = g_spSpeedTreeBranchPass_1;
     SetupC16400Stages2(pass, stage);
     AssignTex(pass->m_5c, m_90);
     AssignTex(pass->m_44, m_108);
@@ -8228,11 +8247,11 @@ void C16400Shader::SpeedTreeBranchShader_Func_87()
     pass->GetRSG()->SetRenderState(7, 1, true);
     pass->GetRSG()->SetRenderState(23, 4, true);
     pass->GetRSG()->SetRenderState(14, 1, true);
-    DAT_011fce68 = DAT_011fce10;
-    DAT_011fc288 = DAT_011fc230;
-    DAT_011fb6a8 = DAT_011fb650;
-    DAT_011faac8 = DAT_011faa70;
-    pass = DAT_01202358;
+    g_uiSpeedTreeBranchCopy_31_011fce68 = g_uiRenderPassFlags80_0;
+    g_uiSpeedTreeBranchCopy_21_011fc288 = g_uiRenderPassFlags_0;
+    g_uiSpeedTreeBranchCopy_11 = g_uiSpeedTreeBranchSource_11;
+    g_uiSpeedTreeBranchCopy_1 = g_uiSpeedTreeBranchSource_1;
+    pass = g_spSpeedTreeBranchPass_2;
     SetupC16400Stages2(pass, stage);
     AssignTex(pass->m_5c, m_94);
     AssignTex(pass->m_44, m_10c);
@@ -8241,11 +8260,11 @@ void C16400Shader::SpeedTreeBranchShader_Func_87()
     pass->GetRSG()->SetRenderState(7, 1, true);
     pass->GetRSG()->SetRenderState(23, 4, true);
     pass->GetRSG()->SetRenderState(14, 1, true);
-    DAT_011fce6c = DAT_011fce7c;
-    DAT_011fc28c = DAT_011fc29c;
-    DAT_011fb6ac = DAT_011fb6bc;
-    DAT_011faacc = DAT_011faadc;
-    pass = DAT_0120235c;
+    g_uiSpeedTreeBranchCopy_32_011fce6c = g_uiConfiguredDefaultPassFlags_0;
+    g_uiSpeedTreeBranchCopy_22 = g_uiRenderPassFlags_27;
+    g_uiSpeedTreeBranchCopy_12 = g_uiConfigurePassValue_0;
+    g_uiSpeedTreeBranchCopy_2 = g_uiSpeedTreeBranchSource_2;
+    pass = g_spReferenceStatePass_0;
     SetupC16400Stages4(pass, stage);
     AssignTex(pass->m_5c, m_98);
     AssignTex(pass->m_44, m_110);
@@ -8254,61 +8273,61 @@ void C16400Shader::SpeedTreeBranchShader_Func_87()
     pass->GetRSG()->SetRenderState(7, 1, true);
     pass->GetRSG()->SetRenderState(23, 4, true);
     pass->GetRSG()->SetRenderState(14, 1, true);
-    DAT_011fce78 = DAT_011fce70;
-    DAT_011fc298 = DAT_011fc290;
-    DAT_011fb6b8 = DAT_011fb6b0;
-    DAT_011faad8 = DAT_011faad0;
-    pass = DAT_01202360;
+    g_uiSpeedTreeBranchCopy_33_011fce78 = g_uiInitGraphicsPassFlags_0;
+    g_uiSpeedTreeBranchCopy_23 = g_uiRenderPassFlags_24;
+    g_uiSpeedTreeBranchCopy_13 = g_uiSpeedTreeBranchSource_13;
+    g_uiSpeedTreeBranchCopy_3 = g_uiSpeedTreeBranchSource_3;
+    pass = g_spSpeedTreeBranchPass_4;
     SetupC16400Stages1(pass, stage);
     AssignTex(pass->m_5c, m_9c);
     AssignTex(pass->m_44, m_114);
     pass->GetRSG()->SetRenderState(19, 2, true);
     pass->GetRSG()->SetRenderState(20, 2, true);
-    DAT_011fd140 = DAT_011fd130;
-    DAT_011fc560 = DAT_011fc550;
-    DAT_011fb980 = DAT_011fb970;
-    DAT_011fada0 = DAT_011fad90;
-    pass = DAT_01202364;
+    g_uiBranchShader87PassCopy_0 = g_uiDiffuseDir1xPassFlags_0;
+    g_uiSpeedTreeBranchCopy_24 = g_uiShadowDiffuseDir1xPassFlags_0;
+    g_uiSpeedTreeBranchCopy_14_011fb980 = g_uiSpeedTreeBranchSource_14_011fb970;
+    g_uiSpeedTreeBranchCopy_4_011fada0 = g_uiDiffuseDirPassFlags_0;
+    pass = g_spSpeedTreeBranchPass_5;
     SetupC16400Stages4(pass, stage);
     AssignTex(pass->m_5c, m_a0);
     AssignTex(pass->m_44, m_118);
     pass->GetRSG()->SetRenderState(19, 2, true);
     pass->GetRSG()->SetRenderState(20, 2, true);
-    DAT_011fd144 = DAT_011fd134;
-    DAT_011fc564 = DAT_011fc554;
-    DAT_011fb984 = DAT_011fb974;
-    DAT_011fada4 = DAT_011fad94;
-    pass = DAT_0120236c;
+    g_uiBranchShader87PassCopy_1 = g_uiDiffuseDir1xPassFlags_1;
+    g_uiSpeedTreeBranchCopy_25 = g_uiShadowDiffuseDir1xPassFlags_1;
+    g_uiSpeedTreeBranchCopy_15_011fb984 = g_uiSpeedTreeBranchSource_15;
+    g_uiSpeedTreeBranchCopy_5 = g_uiDiffuseDirPassFlags_1;
+    pass = g_spReferenceStatePass_1;
     SetupC16400Stages1(pass, stage);
     AssignTex(pass->m_5c, m_a8);
     AssignTex(pass->m_44, m_120);
     pass->GetRSG()->SetRenderState(19, 2, true);
     pass->GetRSG()->SetRenderState(20, 2, true);
-    DAT_011fd1e0 = DAT_011fd1d0;
-    DAT_011fc600 = DAT_011fc5f0;
-    DAT_011fba20 = DAT_011fba10;
-    DAT_011fae40 = DAT_011fae30;
-    pass = DAT_01202370;
+    g_uiBranchShader87PassCopy_3 = g_uiSpecular1xPassFlags_0;
+    g_uiSpeedTreeBranchCopy_27_011fc600 = g_uiShadowSpecular1xPassFlags_0;
+    g_uiSpeedTreeBranchCopy_17_011fba20 = g_uiSpeedTreeBranchSource_17;
+    g_uiSpeedTreeBranchCopy_7 = g_uiSpeedTreeBranchSource_7;
+    pass = g_spSpeedTreeBranchPass_8;
     SetupC16400Stages4(pass, stage);
     AssignTex(pass->m_5c, m_ac);
     AssignTex(pass->m_44, m_124);
     pass->GetRSG()->SetRenderState(19, 2, true);
     pass->GetRSG()->SetRenderState(20, 2, true);
-    DAT_011fd1e4 = DAT_011fd1d4;
-    DAT_011fc604 = DAT_011fc5f4;
-    DAT_011fba24 = DAT_011fba14;
-    DAT_011fae44 = DAT_011fae34;
-    pass = DAT_01202368;
+    g_uiBranchShader87PassCopy_4 = g_uiSpecular1xPassFlags_1;
+    g_uiSpeedTreeBranchCopy_28_011fc604 = g_uiShadowSpecular1xPassFlags_1;
+    g_uiSpeedTreeBranchCopy_18_011fba24 = g_uiSpeedTreeBranchSource_18;
+    g_uiSpeedTreeBranchCopy_8 = g_uiSpeedTreeBranchSource_8;
+    pass = g_spSpeedTreeBranchPass_6;
     SetupC16400Stages1(pass, stage);
     AssignTex(pass->m_5c, m_a4);
     AssignTex(pass->m_44, m_11c);
     pass->GetRSG()->SetRenderState(19, 9, true);
     pass->GetRSG()->SetRenderState(20, 1, true);
-    DAT_011fd1c4 = DAT_011fd1a8;
-    DAT_011fc5e4 = DAT_011fc5c8;
-    DAT_011fba04 = DAT_011fb9e8;
-    DAT_011fae24 = DAT_011fae08;
-    pass = DAT_01202374;
+    g_uiBranchShader87PassCopy_2 = g_uiTexture1xPassFlags_0;
+    g_uiSpeedTreeBranchCopy_26 = g_uiShadowTexture1xPassFlags_0;
+    g_uiSpeedTreeBranchCopy_16_011fba04 = g_uiSpeedTreeBranchSource_16_011fb9e8;
+    g_uiSpeedTreeBranchCopy_6 = g_uiSpeedTreeBranchSource_6;
+    pass = g_spSpeedTreeBranchPass_9;
     SetupC16400Stages1(pass, stage);
     AssignTex(pass->m_5c, m_b0);
     AssignTex(pass->m_44, m_128);
@@ -8319,16 +8338,16 @@ void C16400Shader::SpeedTreeBranchShader_Func_87()
     pass->GetRSG()->SetRenderState(7, 1, true);
     pass->GetRSG()->SetRenderState(23, 3, true);
     pass->GetRSG()->SetRenderState(14, 0, true);
-    DAT_011fd5d8 = DAT_011fd5c8;
-    DAT_011fc9f8 = DAT_011fc9e8;
-    DAT_011fbe18 = DAT_011fbe08;
-    DAT_011fb238 = DAT_011fb228;
+    g_uiBranchShader87PassCopy_5 = g_auiFogPassFlags1x_0;
+    g_uiSpeedTreeBranchCopy_29 = g_uiFogPassFlags_1x_0;
+    g_uiSpeedTreeBranchCopy_19_011fbe18 = g_uiFogPassFlags_0;
+    g_uiSpeedTreeBranchCopy_9 = g_uiSpeedTreeBranchSource_9;
 }
 
-extern int _DAT_012024fc;
-extern int _DAT_012024f8;
-extern char UNK_00fdd3b0;
-void __cdecl FUN_00ec658f(void*);
+extern int g_uiNullNiObjectInitFlags;
+extern int g_spNullNiObjectElement;
+extern char DestroyStaticObjectAtExit;
+void __cdecl _atexit(void*);
 
 // The game's function-local null NiPointer and its initialization guard are
 // referenced explicitly here; their original storage is 0x012024f8/0x012024fc.
@@ -8336,27 +8355,27 @@ void __cdecl FUN_00ec658f(void*);
 template <> void NiTArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject> > >::SetAt(unsigned int index, const NiPointer<NiObject>& value)
 {
     int one = 1;
-    if ((*(unsigned char*)&_DAT_012024fc & one) == 0)
+    if ((*(unsigned char*)&g_uiNullNiObjectInitFlags & one) == 0)
     {
-        _DAT_012024fc |= one;
-        _DAT_012024f8 = 0;
-        FUN_00ec658f(&UNK_00fdd3b0);
+        g_uiNullNiObjectInitFlags |= one;
+        g_spNullNiObjectElement = 0;
+        _atexit(&DestroyStaticObjectAtExit);
     }
 
     if (index >= m_usSize)
     {
         m_usSize = (unsigned short)(index + 1);
-        if (value.m_pObject != (NiObject*)_DAT_012024f8)
+        if (value.m_pObject != (NiObject*)g_spNullNiObjectElement)
             m_usESize += one;
     }
     else
     {
-        if (value.m_pObject != (NiObject*)_DAT_012024f8)
+        if (value.m_pObject != (NiObject*)g_spNullNiObjectElement)
         {
-            if (m_pBase[index].m_pObject == (NiObject*)_DAT_012024f8)
+            if (m_pBase[index].m_pObject == (NiObject*)g_spNullNiObjectElement)
                 m_usESize += one;
         }
-        else if (m_pBase[index].m_pObject != (NiObject*)_DAT_012024f8)
+        else if (m_pBase[index].m_pObject != (NiObject*)g_spNullNiObjectElement)
         {
             m_usESize += 0xffff;
         }
@@ -8379,6 +8398,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 // Finds the first empty slot in the array and stores element there, incrementing m_usESize; returns the index, or appends via SetAtGrow if none is free.
 // @fnv 0x00c1f420
+// src: XBOX_RETAIL_PDB 0x00c1f420
 // pdb: NiTArray<NiPointer<NiPSysMeshEmitter::NiSkinnedEmitterData>,NiTNewInterface<NiPointer<NiPSysMeshEmitter::NiSkinnedEmitterData> > >::AddFirstEmpty | NiPSysMeshEmitter.obj | retail, call graph, high
 // pdb params: element
 // pdb locals: i
@@ -8525,7 +8545,7 @@ struct FNVCubeSurface
     {
         return m_faceCount;
     }
-    void __thiscall FUN_00e80190();
+    void __thiscall ReturnPassToPool();
 
     void __thiscall NiD3DPass_SetStage(void* currentFace, FNVFace* replacement);
 };
@@ -8704,20 +8724,20 @@ struct FNVRenderManager
     void __thiscall SetupCubeSurfaces();
 };
 
-extern FNVCubeSurface* DAT_012022a0;
+extern FNVCubeSurface* g_pRenderCubeSurface_0;
 
-extern FNVCubeSurface* DAT_012022a4;
+extern FNVCubeSurface* g_pRenderCubeSurface_1;
 
-extern FNVCubeSurface* DAT_012022a8;
+extern FNVCubeSurface* g_pRenderCubeSurface_2;
 
-extern FNVCubeSurface* DAT_012022ac;
+extern FNVCubeSurface* g_pRenderCubeSurface_3;
 
-extern FNVCubeSurface* DAT_012022b0;
+extern FNVCubeSurface* g_pRenderCubeSurface_4;
 
-extern unsigned int DAT_011fd1f0, DAT_011fd208, DAT_011fd220, DAT_011fd238, DAT_011fd250;
+extern unsigned int g_uiCubeSurfaceSetupFlags_0, g_uiCubeSurfaceSetupFlags_1, g_uiCubeSurfaceSetupFlags_2, g_uiCubeSurfaceSetupFlags_3, g_uiCubeSurfaceSetupFlags_4;
 
-extern unsigned int DAT_011fc610, DAT_011fc628, DAT_011fc638, DAT_011fc640, DAT_011fc650, DAT_011fc658, DAT_011fc668,
-    DAT_011fc670;
+extern unsigned int g_uiCubeSurfaceFormat_0, g_uiCubeSurfaceFormat_1, g_uiShadowSpecular2xPassFlags_12, g_uiCubeSurfaceFormatCopy_0, g_uiShadowSpecular2xPassFlags_18, g_uiCubeSurfaceFormatCopy_1, g_uiPresetPassFlags40_2,
+    g_uiCubeSurfaceFormatCopy_2;
 
 extern void __cdecl AssignStageFromPool(FNVFace** destination);
 
@@ -8750,7 +8770,7 @@ struct FNVCubeRef
     ~FNVCubeRef()
     {
         if (surface && --surface->m_iObjectReferenceCount == 0)
-            surface->FUN_00e80190();
+            surface->ReturnPassToPool();
     }
 
     void operator=(FNVCubeSurface* const& next)
@@ -8760,7 +8780,7 @@ struct FNVCubeRef
             return;
 
         if (surface && --surface->m_iObjectReferenceCount == 0)
-            surface->FUN_00e80190();
+            surface->ReturnPassToPool();
 
         surface = next;
 
@@ -8797,7 +8817,7 @@ void __thiscall FNVRenderManager::SetupCubeSurfaces()
 
     FNVFaceRef faceRef;
 
-    current = DAT_012022a0;
+    current = g_pRenderCubeSurface_0;
 
     if (current.surface->GetNumberOfFaces() < 6)
     {
@@ -8822,7 +8842,7 @@ void __thiscall FNVRenderManager::SetupCubeSurfaces()
 
         AssignStageFromPool(&faceRef.face);
 
-        faceRef.face->unk008 = DAT_011f9534;
+        faceRef.face->unk008 = g_spAttenuationTexture;
 
         faceRef.face->unk00c = 1;
 
@@ -8848,20 +8868,20 @@ void __thiscall FNVRenderManager::SetupCubeSurfaces()
     AssignTarget(current.surface->m_colorTarget, owner->m_colorTarget0);
 
     if (!current.surface->m_sampler)
-        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(FUN_00e7f5d0());
+        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(GetFreeRenderStateGroup());
 
     current.surface->m_sampler->SetNodeValue(19, 2, 1);
 
     if (!current.surface->m_sampler)
-        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(FUN_00e7f5d0());
+        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(GetFreeRenderStateGroup());
 
     current.surface->m_sampler->SetNodeValue(20, 2, 1);
 
-    DAT_011fd1f0 = 0x480;
+    g_uiCubeSurfaceSetupFlags_0 = 0x480;
 
-    DAT_011fc610 = 0x28;
+    g_uiCubeSurfaceFormat_0 = 0x28;
 
-    current = DAT_012022a4;
+    current = g_pRenderCubeSurface_1;
 
     if (current.surface->GetNumberOfFaces() < 6)
     {
@@ -8886,7 +8906,7 @@ void __thiscall FNVRenderManager::SetupCubeSurfaces()
 
         AssignStageFromPool(&faceRef.face);
 
-        faceRef.face->unk008 = DAT_011f9534;
+        faceRef.face->unk008 = g_spAttenuationTexture;
 
         faceRef.face->unk00c = 1;
 
@@ -8912,20 +8932,20 @@ void __thiscall FNVRenderManager::SetupCubeSurfaces()
     AssignTarget(current.surface->m_colorTarget, pManager->m_colorTarget1);
 
     if (!current.surface->m_sampler)
-        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(FUN_00e7f5d0());
+        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(GetFreeRenderStateGroup());
 
     current.surface->m_sampler->SetNodeValue(19, 2, 1);
 
     if (!current.surface->m_sampler)
-        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(FUN_00e7f5d0());
+        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(GetFreeRenderStateGroup());
 
     current.surface->m_sampler->SetNodeValue(20, 2, 1);
 
-    DAT_011fd208 = 0x4f0;
+    g_uiCubeSurfaceSetupFlags_1 = 0x4f0;
 
-    DAT_011fc628 = 0x28;
+    g_uiCubeSurfaceFormat_1 = 0x28;
 
-    current = DAT_012022a8;
+    current = g_pRenderCubeSurface_2;
 
     if (current.surface->GetNumberOfFaces() < 6)
     {
@@ -8950,7 +8970,7 @@ void __thiscall FNVRenderManager::SetupCubeSurfaces()
 
         AssignStageFromPool(&faceRef.face);
 
-        faceRef.face->unk008 = DAT_011f9534;
+        faceRef.face->unk008 = g_spAttenuationTexture;
 
         faceRef.face->unk00c = 1;
 
@@ -8976,20 +8996,20 @@ void __thiscall FNVRenderManager::SetupCubeSurfaces()
     AssignTarget(current.surface->m_colorTarget, pManager->m_colorTarget2);
 
     if (!current.surface->m_sampler)
-        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(FUN_00e7f5d0());
+        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(GetFreeRenderStateGroup());
 
     current.surface->m_sampler->SetNodeValue(19, 2, 1);
 
     if (!current.surface->m_sampler)
-        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(FUN_00e7f5d0());
+        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(GetFreeRenderStateGroup());
 
     current.surface->m_sampler->SetNodeValue(20, 2, 1);
 
-    DAT_011fd220 = 0x480;
+    g_uiCubeSurfaceSetupFlags_2 = 0x480;
 
-    DAT_011fc640 = DAT_011fc638;
+    g_uiCubeSurfaceFormatCopy_0 = g_uiShadowSpecular2xPassFlags_12;
 
-    current = DAT_012022ac;
+    current = g_pRenderCubeSurface_3;
 
     if (current.surface->GetNumberOfFaces() < 6)
     {
@@ -9014,7 +9034,7 @@ void __thiscall FNVRenderManager::SetupCubeSurfaces()
 
         AssignStageFromPool(&faceRef.face);
 
-        faceRef.face->unk008 = DAT_011f9534;
+        faceRef.face->unk008 = g_spAttenuationTexture;
 
         faceRef.face->unk00c = 1;
 
@@ -9040,20 +9060,20 @@ void __thiscall FNVRenderManager::SetupCubeSurfaces()
     AssignTarget(current.surface->m_colorTarget, pManager->m_colorTarget3);
 
     if (!current.surface->m_sampler)
-        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(FUN_00e7f5d0());
+        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(GetFreeRenderStateGroup());
 
     current.surface->m_sampler->SetNodeValue(19, 2, 1);
 
     if (!current.surface->m_sampler)
-        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(FUN_00e7f5d0());
+        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(GetFreeRenderStateGroup());
 
     current.surface->m_sampler->SetNodeValue(20, 2, 1);
 
-    DAT_011fd238 = 0x480;
+    g_uiCubeSurfaceSetupFlags_3 = 0x480;
 
-    DAT_011fc658 = DAT_011fc650;
+    g_uiCubeSurfaceFormatCopy_1 = g_uiShadowSpecular2xPassFlags_18;
 
-    current = DAT_012022b0;
+    current = g_pRenderCubeSurface_4;
 
     if (current.surface->GetNumberOfFaces() < 6)
     {
@@ -9078,7 +9098,7 @@ void __thiscall FNVRenderManager::SetupCubeSurfaces()
 
         AssignStageFromPool(&faceRef.face);
 
-        faceRef.face->unk008 = DAT_011f9534;
+        faceRef.face->unk008 = g_spAttenuationTexture;
 
         faceRef.face->unk00c = 1;
 
@@ -9104,18 +9124,18 @@ void __thiscall FNVRenderManager::SetupCubeSurfaces()
     AssignTarget(current.surface->m_colorTarget, pManager->m_colorTarget4);
 
     if (!current.surface->m_sampler)
-        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(FUN_00e7f5d0());
+        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(GetFreeRenderStateGroup());
 
     current.surface->m_sampler->SetNodeValue(19, 2, 1);
 
     if (!current.surface->m_sampler)
-        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(FUN_00e7f5d0());
+        current.surface->m_sampler = reinterpret_cast<FNVSampler*>(GetFreeRenderStateGroup());
 
     current.surface->m_sampler->SetNodeValue(20, 2, 1);
 
-    DAT_011fd250 = 0x480;
+    g_uiCubeSurfaceSetupFlags_4 = 0x480;
 
-    DAT_011fc670 = DAT_011fc668;
+    g_uiCubeSurfaceFormatCopy_2 = g_uiPresetPassFlags40_2;
 }
 
 struct Color374
@@ -9124,8 +9144,8 @@ struct Color374
     Color374(float red, float green, float blue, float alpha) : r(red), g(green), b(blue), a(alpha)
     {}
 };
-extern Color374 _DAT_011fa270;
-extern unsigned char DAT_011F941E;
+extern Color374 g_kShadowLightColorConstant;
+extern unsigned char g_bNoSky;
 struct Settings374
 {
     unsigned int unk00, unk04, unk08;
@@ -9147,7 +9167,7 @@ struct Manager374
     unsigned int unk00, unk04;
     Group374* group;
 };
-extern Manager374* _DAT_011f91ac;
+extern Manager374* g_pSh651Holder;
 struct Source374
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
@@ -9160,15 +9180,15 @@ struct Source374
 void __stdcall ApplySourceColor(Source374* source)
 {
     NiPoint3 color = source->color ? *source->color : source->fallback;
-    if (DAT_011F941E)
-        color *= (_DAT_011f91ac->group->material->settings->scale * source->multiplier);
-    _DAT_011fa270 = Color374(color.x, color.y, color.z, 1.0f);
+    if (g_bNoSky)
+        color *= (g_pSh651Holder->group->material->settings->scale * source->multiplier);
+    g_kShadowLightColorConstant = Color374(color.x, color.y, color.z, 1.0f);
 }
 
 extern "C" void __cdecl BSShaderManager_ReturnVelocityBuffers();
 
 // @fnv 0x00c04950
-// src: COMMUNITY 0x00c04950
+// src: XBOX_DEBUG_PDB 0x00c04950
 // pdb: ImageSpaceEffectMotionBlur::Shutdown | ImageSpaceEffectMotionBlur.obj | debug, upstream name already matches, high
 void __cdecl ImageSpaceEffectMotionBlur_Shutdown()
 {
@@ -9176,17 +9196,18 @@ void __cdecl ImageSpaceEffectMotionBlur_Shutdown()
 }
 
 
-template <> void NiTArray<S_00c05250_Obj*, NiTMallocInterface<S_00c05250_Obj*> >::SetAt(unsigned int, S_00c05250_Obj* const&) throw();
+template <> void NiTArray<S__Elem_Class_00c05250*, NiTMallocInterface<S__Elem_Class_00c05250*> >::SetAt(unsigned int, S__Elem_Class_00c05250* const&) throw();
 
-struct FUN_00c04da0 : _Base_00ba3d30
+struct DestroyCinematicEffect_Class : DestroyImageSpaceEffect_Base
 {
-    ~FUN_00c04da0();
+    ~DestroyCinematicEffect_Class();
 };
 // If the first element of m_18 is non-null, deletes it and clears that slot to null.
 // @fnv 0x00c04da0
+// src: GUESS 0x00c04da0 (confidence: medium)
 // pdb: ImageSpaceEffectCinematic::~ImageSpaceEffectCinematic | ImageSpaceEffectCinematic.obj | retail, object-file run extension, low
 // pdb note: debug build links it to ImageSpaceEffectCinematic::Setup
-FUN_00c04da0::~FUN_00c04da0()
+DestroyCinematicEffect_Class::~DestroyCinematicEffect_Class()
 {
     if (m_18.m_pBase[0])
     {
@@ -9196,8 +9217,8 @@ FUN_00c04da0::~FUN_00c04da0()
 }
 
 // @fnv 0x00c05870
-// src: GUESS 0x00c05870 (confidence: low)
-float __cdecl Runtime_EvaluateValue_00c05870()
+// src: GUESS 0x00c05870 (confidence: high)
+float __cdecl ReturnOne()
 {
     return 1.0f;
 }
@@ -9279,11 +9300,11 @@ struct StatePtr
         return *this;
     }
 };
-extern StatePtr DAT_01200ec0[112];
-extern unsigned DAT_01200a28[112];
-extern unsigned DAT_01200868[112];
-extern NiShaderConstantMapEntry* DAT_01201080[17];
-extern NiShaderConstantMapEntry* DAT_012010c4[10];
+extern StatePtr shaderStates_01200ec0[112];
+extern unsigned g_auiLighting30PassExtraConstantMask[112];
+extern unsigned g_auiLighting30PassFlagTable[112];
+extern NiShaderConstantMapEntry* shaderResources_01201080[17];
+extern NiShaderConstantMapEntry* shaderSettings_012010c4[10];
 struct Owner
 {
     int unk00;
@@ -9325,7 +9346,7 @@ void Owner::InitShaderConstantMaps()
     StatePtr state;
     for (int index = 0; index < 112; ++index)
     {
-        state = DAT_01200ec0[index];
+        state = shaderStates_01200ec0[index];
         if (index == 102 || index == 103)
             continue;
         NiD3DShaderConstantMap* vertex = new NiD3DShaderConstantMap(renderer, 0);
@@ -9336,9 +9357,9 @@ void Owner::InitShaderConstantMaps()
             {
                 unsigned currentMask = mask;
                 currentMask = _rotl(currentMask, 1);
-                if (currentMask & DAT_01200a28[index])
+                if (currentMask & g_auiLighting30PassExtraConstantMask[index])
                 {
-                    NiShaderConstantMapEntry* e = DAT_01201080[entry];
+                    NiShaderConstantMapEntry* e = shaderResources_01201080[entry];
                     if (e)
                     {
                         if ((e->m_uiFlags & 0xf0000000) == 0x20000000)
@@ -9356,9 +9377,9 @@ void Owner::InitShaderConstantMaps()
             {
                 unsigned currentMask = mask;
                 currentMask = _rotl(currentMask, 1);
-                if (currentMask & DAT_01200868[index])
+                if (currentMask & g_auiLighting30PassFlagTable[index])
                 {
-                    NiShaderConstantMapEntry* e = DAT_012010c4[entry];
+                    NiShaderConstantMapEntry* e = shaderSettings_012010c4[entry];
                     if (e)
                     {
                         if ((e->m_uiFlags & 0xf0000000) == 0x20000000)
@@ -9373,20 +9394,20 @@ void Owner::InitShaderConstantMaps()
         state.p->vertex = vertex;
         state.p->pixel = pixel;
     }
-    DAT_01200ec0[102].p->vertex = vertex;
-    DAT_01200ec0[102].p->pixel = pixel;
-    DAT_01200ec0[103].p->vertex = vertex;
-    DAT_01200ec0[103].p->pixel = pixel;
+    shaderStates_01200ec0[102].p->vertex = vertex;
+    shaderStates_01200ec0[102].p->pixel = pixel;
+    shaderStates_01200ec0[103].p->vertex = vertex;
+    shaderStates_01200ec0[103].p->pixel = pixel;
 }
 
-void __cdecl FUN_00a74640();
+void __cdecl Clone_00a74640();
 // @fnv 0x00c1a630
-// src: COMMUNITY 0x00c1a630
+// src: XBOX_DEBUG_PDB 0x00c1a630
 // pdb: TallGrassTriShape::CreateClone | TallGrassTriShape.obj | debug, upstream name already matches, high
 // pdb params: arCloneData
 void __cdecl TallGrassTriShape_CreateClone()
 {
-    FUN_00a74640();
+    Clone_00a74640();
 }
 
 extern "C" void _ReadWriteBarrier();
@@ -9406,7 +9427,7 @@ struct P440Position
 struct P440Vector
 {
     float x, y, z;
-    float FUN_00457990();
+    float Length_00457990();
 };
 struct P440LightFlags
 {
@@ -9513,7 +9534,7 @@ struct P440List
     unsigned int unk08;
     unsigned int unk0c;
     unsigned int count;
-    void FUN_00ba9ee0(P440Geometry*, unsigned int, bool, unsigned char, P440Light*, P440Light*, P440Light*, P440Light*);
+    void BSShaderProperty_RenderPassArray_Add(P440Geometry*, unsigned int, bool, unsigned char, P440Light*, P440Light*, P440Light*, P440Light*);
 };
 struct P440Material
 {
@@ -9922,7 +9943,7 @@ struct P440Shader
     unsigned int unkd4;
     unsigned int unkd8;
     P440Extra* extra;
-    __declspec(noinline) bool FUN_004a2020(int index)
+    __declspec(noinline) bool CheckSilhouetteRenderPassArray_004a2020(int index)
     {
         unsigned int word = (unsigned int)index >> 5;
         unsigned int bit = (unsigned int)index % 32;
@@ -9933,19 +9954,19 @@ struct P440Shader
     void BSShaderProperty_CheckCreateConstAlphaRenderPassArray(int);
     void BSShaderProperty_CheckCreateLocalMapRenderPassArray(int);
     void BSShaderProperty_CheckSilhouetteRenderPassArray(int);
-    void FUN_00ba95e0(int);
+    void BSShaderProperty_CheckCreateRenderPassArray(int);
     void BSShaderProperty_SetAlpha(float);
     void SortShadowSceneLights(P440Position*);
-    P440Light* FUN_00b70590(void**);
+    P440Light* GetFirstActiveLight(void**);
     P440Light* BSShaderLightingProperty_GetNextActiveLight(void**);
     P440Light* BSShaderLightingProperty_GetFirstActiveNonShadowLight(void**);
     P440Light* BSShaderLightingProperty_GetNextActiveNonShadowLight(void**);
     P440List* GetPasses(P440Geometry*, unsigned int, int, unsigned int, P440Renderer*, int);
 };
-extern P440Renderer* DAT_011f4748;
-extern float DAT_011f9458, DAT_011f9460, DAT_011f9468, DAT_011f946c;
-extern float DAT_011f9470;
-extern unsigned char DAT_011f91a7;
+extern P440Renderer* ms_pRenderer_011f4748;
+extern float g_fFadeDistanceFlag01, g_fFadeDistanceFlag80, g_fDecalFadeDistance, g_fDecalLODDistance;
+extern float g_fFadeDistanceFlag27;
+extern unsigned char g_bFogPlanesEnabled;
 P440Renderer* __cdecl BSShaderManager_GetAccumulator();
 bool __cdecl IsParticleShaderRendererEnabled();
 int __cdecl GetGlobalFloatAsUInt();
@@ -9971,23 +9992,23 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
         {
             P440Pass* pass = passList->passes[0];
             if (pass->count > 0)
-                pass->lights[0] = DAT_011f4748->active->depthLight;
+                pass->lights[0] = ms_pRenderer_011f4748->active->depthLight;
         }
         else
         {
             if (geometry->material->skinned)
             {
-                if (!FUN_004a2020(1))
-                    passList->FUN_00ba9ee0(geometry, 0x1c9, 1, 1, DAT_011f4748->active->depthLight, 0, 0, 0);
+                if (!CheckSilhouetteRenderPassArray_004a2020(1))
+                    passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1c9, 1, 1, ms_pRenderer_011f4748->active->depthLight, 0, 0, 0);
                 else
-                    passList->FUN_00ba9ee0(geometry, 0x1cb, 1, 1, DAT_011f4748->active->depthLight, 0, 0, 0);
+                    passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1cb, 1, 1, ms_pRenderer_011f4748->active->depthLight, 0, 0, 0);
             }
             else
             {
-                if (!FUN_004a2020(1))
-                    passList->FUN_00ba9ee0(geometry, 0x1c8, 1, 1, DAT_011f4748->active->depthLight, 0, 0, 0);
+                if (!CheckSilhouetteRenderPassArray_004a2020(1))
+                    passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1c8, 1, 1, ms_pRenderer_011f4748->active->depthLight, 0, 0, 0);
                 else
-                    passList->FUN_00ba9ee0(geometry, 0x1ca, 1, 1, DAT_011f4748->active->depthLight, 0, 0, 0);
+                    passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1ca, 1, 1, ms_pRenderer_011f4748->active->depthLight, 0, 0, 0);
             }
         }
         return depthPasses;
@@ -10002,26 +10023,26 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
         {
             P440Pass* pass = passList->passes[0];
             if (0 < pass->count)
-                pass->lights[0] = DAT_011f4748->active->depthLight;
+                pass->lights[0] = ms_pRenderer_011f4748->active->depthLight;
         }
         else
         {
             bool skin = false;
             if (geometry->material->skinned)
                 skin = true;
-            if (!FUN_004a2020(1))
+            if (!CheckSilhouetteRenderPassArray_004a2020(1))
             {
                 if (skin)
-                    passList->FUN_00ba9ee0(geometry, 0x1d4, 1, 1, DAT_011f4748->active->depthLight, 0, 0, 0);
+                    passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1d4, 1, 1, ms_pRenderer_011f4748->active->depthLight, 0, 0, 0);
                 else
-                    passList->FUN_00ba9ee0(geometry, 0x1d3, 1, 1, DAT_011f4748->active->depthLight, 0, 0, 0);
+                    passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1d3, 1, 1, ms_pRenderer_011f4748->active->depthLight, 0, 0, 0);
             }
             else
             {
                 if (skin)
-                    passList->FUN_00ba9ee0(geometry, 0x1d6, 1, 1, DAT_011f4748->active->depthLight, 0, 0, 0);
+                    passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1d6, 1, 1, ms_pRenderer_011f4748->active->depthLight, 0, 0, 0);
                 else
-                    passList->FUN_00ba9ee0(geometry, 0x1d5, 1, 1, DAT_011f4748->active->depthLight, 0, 0, 0);
+                    passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1d5, 1, 1, ms_pRenderer_011f4748->active->depthLight, 0, 0, 0);
             }
         }
         return normalPasses;
@@ -10033,11 +10054,11 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
         if (passList->count == 0)
         {
             if ((flags & 0x100000) > 0)
-                passList->FUN_00ba9ee0(geometry, 0x1df, 1, 0, 0, 0, 0, 0);
-            else if (!FUN_004a2020(1))
-                passList->FUN_00ba9ee0(geometry, 0x1dd, 1, 0, 0, 0, 0, 0);
+                passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1df, 1, 0, 0, 0, 0, 0);
+            else if (!CheckSilhouetteRenderPassArray_004a2020(1))
+                passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1dd, 1, 0, 0, 0, 0, 0);
             else
-                passList->FUN_00ba9ee0(geometry, 0x1de, 1, 0, 0, 0, 0, 0);
+                passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1de, 1, 0, 0, 0, 0, 0);
         }
         return shadowPasses;
     }
@@ -10047,54 +10068,54 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
         P440List* passList = specialPasses;
         if (!passList->count && !geometry->unkbc)
         {
-            if (FUN_004a2020(0x25))
-                passList->FUN_00ba9ee0(geometry, 0x1bc, 1, 0, 0, 0, 0, 0);
+            if (CheckSilhouetteRenderPassArray_004a2020(0x25))
+                passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1bc, 1, 0, 0, 0, 0, 0);
             else
-                passList->FUN_00ba9ee0(geometry, 0x1bb, 1, 0, 0, 0, 0, 0);
+                passList->BSShaderProperty_RenderPassArray_Add(geometry, 0x1bb, 1, 0, 0, 0, 0, 0);
         }
         return specialPasses;
     }
     float previousDistance = distance;
     unsigned long shaderFlags = flags;
-    bool fade80 = ((shaderFlags & 0x80) > 0) && DAT_011f9460 > 0.0f;
-    bool fade20000 = ((shaderFlags & 0x20000) > 0) && DAT_011f9468 > 0.0f;
+    bool fade80 = ((shaderFlags & 0x80) > 0) && g_fFadeDistanceFlag80 > 0.0f;
+    bool fade20000 = ((shaderFlags & 0x20000) > 0) && g_fDecalFadeDistance > 0.0f;
     bool fadeFar =
-        (((shaderFlags & 0x4000000) > 0) || FUN_004a2020(0x1b) == 1) && DAT_011f9470 > 0.0f && !FUN_004a2020(0x23);
-    bool fadeNear = ((shaderFlags & 1) > 0) && DAT_011f9458 > 0.0f;
+        (((shaderFlags & 0x4000000) > 0) || CheckSilhouetteRenderPassArray_004a2020(0x1b) == 1) && g_fFadeDistanceFlag27 > 0.0f && !CheckSilhouetteRenderPassArray_004a2020(0x23);
+    bool fadeNear = ((shaderFlags & 1) > 0) && g_fFadeDistanceFlag01 > 0.0f;
     if (fade20000 || fade80 || fadeFar || fadeNear)
     {
         P440Vector cameraPosition = renderer->camera->GetPosition();
-        P440Position bound = geometry->position ? *geometry->position : *(P440Position*)&DAT_011f4288;
+        P440Position bound = geometry->position ? *geometry->position : *(P440Position*)&g_defaultBound;
         P440Vector delta;
         delta.x = bound.x - cameraPosition.x;
         delta.y = bound.y - cameraPosition.y;
         delta.z = bound.z - cameraPosition.z;
-        distance = delta.FUN_00457990() - bound.r;
+        distance = delta.Length_00457990() - bound.r;
         if (BSShaderManager_GetAccumulator()->active)
             distance *= BSShaderManager_GetAccumulator()->active->scale;
         if (distance != previousDistance)
         {
             if (fade20000)
             {
-                if ((distance < DAT_011f9468 && DAT_011f9468 <= previousDistance) ||
-                    (distance >= DAT_011f9468 && DAT_011f9468 > previousDistance))
+                if ((distance < g_fDecalFadeDistance && g_fDecalFadeDistance <= previousDistance) ||
+                    (distance >= g_fDecalFadeDistance && g_fDecalFadeDistance > previousDistance))
                     cacheKey = 0;
             }
             else if (fade80)
             {
-                if ((distance < DAT_011f9460 && DAT_011f9460 <= previousDistance) ||
-                    (distance >= DAT_011f9460 && DAT_011f9460 > previousDistance))
+                if ((distance < g_fFadeDistanceFlag80 && g_fFadeDistanceFlag80 <= previousDistance) ||
+                    (distance >= g_fFadeDistanceFlag80 && g_fFadeDistanceFlag80 > previousDistance))
                     cacheKey = 0;
             }
-            if (fadeFar && ((distance < DAT_011f9470 && DAT_011f9470 <= previousDistance) ||
-                            (distance >= DAT_011f9470 && DAT_011f9470 > previousDistance)))
+            if (fadeFar && ((distance < g_fFadeDistanceFlag27 && g_fFadeDistanceFlag27 <= previousDistance) ||
+                            (distance >= g_fFadeDistanceFlag27 && g_fFadeDistanceFlag27 > previousDistance)))
                 cacheKey = 0;
             if (fadeNear)
             {
-                if ((distance < DAT_011f9458 && DAT_011f9458 <= previousDistance) ||
-                    (distance >= DAT_011f9458 && DAT_011f9458 > previousDistance))
+                if ((distance < g_fFadeDistanceFlag01 && g_fFadeDistanceFlag01 <= previousDistance) ||
+                    (distance >= g_fFadeDistanceFlag01 && g_fFadeDistanceFlag01 > previousDistance))
                     cacheKey = 0;
-                if (distance >= DAT_011f9458)
+                if (distance >= g_fFadeDistanceFlag01)
                     fadeNear = true;
             }
         }
@@ -10107,11 +10128,11 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
         {
             if (fadeFar)
             {
-                if (DAT_011f9470 != 0.0f && DAT_011f9470 <= distance)
+                if (g_fFadeDistanceFlag27 != 0.0f && g_fFadeDistanceFlag27 <= distance)
                     opaque = false;
-                else if (DAT_011f946c != 0.0f && DAT_011f9470 != 0.0f && DAT_011f946c <= distance &&
-                         distance < DAT_011f9470)
-                    value = LinearInterpolate(0.0f, 1.0f, DAT_011f9470, DAT_011f946c, distance);
+                else if (g_fDecalLODDistance != 0.0f && g_fFadeDistanceFlag27 != 0.0f && g_fDecalLODDistance <= distance &&
+                         distance < g_fFadeDistanceFlag27)
+                    value = LinearInterpolate(0.0f, 1.0f, g_fFadeDistanceFlag27, g_fDecalLODDistance, distance);
                 else
                     value = light->alpha * opacity;
             }
@@ -10126,7 +10147,7 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
     }
     if (dirty)
     {
-        P440Position bound = geometry->position ? *geometry->position : *(P440Position*)&DAT_011f4288;
+        P440Position bound = geometry->position ? *geometry->position : *(P440Position*)&g_defaultBound;
         SortShadowSceneLights(&bound);
     }
     void* lightIterator;
@@ -10183,7 +10204,7 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
                 if (pass->count == 1)
                 {
                     void* specialIterator;
-                    P440Light* light = FUN_00b70590(&specialIterator);
+                    P440Light* light = GetFirstActiveLight(&specialIterator);
                     if (!light || !light->special || (light->settings->flags & 1))
                     {
                         cacheKey = 0;
@@ -10197,54 +10218,54 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
     }
     if (cacheKey == uiCacheKey)
         return passes;
-    FUN_00ba95e0(-1);
+    BSShaderProperty_CheckCreateRenderPassArray(-1);
     passes->count = 0;
     dirty = false;
     _ReadWriteBarrier();
-    bool enabled = !((flags & 0x100000) > 0) || DAT_011f91a7;
-    bool specialBlend = opaque && (FUN_004a2020(0x1a) || FUN_004a2020(0x1b));
+    bool enabled = !((flags & 0x100000) > 0) || g_bFogPlanesEnabled;
+    bool specialBlend = opaque && (CheckSilhouetteRenderPassArray_004a2020(0x1a) || CheckSilhouetteRenderPassArray_004a2020(0x1b));
     if (alpha == 0.0f || !enabled || (fadeFar && !specialBlend))
         return passes;
-    bool flag1 = FUN_004a2020(1);
-    bool flag7 = FUN_004a2020(7) != 0;
-    bool flag17 = FUN_004a2020(0x11);
-    bool flag21 = FUN_004a2020(0x15);
-    bool flag15 = FUN_004a2020(0xf);
-    bool flag16 = FUN_004a2020(0x10);
-    bool flag11 = FUN_004a2020(0xb);
-    bool flag28 = FUN_004a2020(0x1c);
-    bool flag10 = FUN_004a2020(0xa);
+    bool flag1 = CheckSilhouetteRenderPassArray_004a2020(1);
+    bool flag7 = CheckSilhouetteRenderPassArray_004a2020(7) != 0;
+    bool flag17 = CheckSilhouetteRenderPassArray_004a2020(0x11);
+    bool flag21 = CheckSilhouetteRenderPassArray_004a2020(0x15);
+    bool flag15 = CheckSilhouetteRenderPassArray_004a2020(0xf);
+    bool flag16 = CheckSilhouetteRenderPassArray_004a2020(0x10);
+    bool flag11 = CheckSilhouetteRenderPassArray_004a2020(0xb);
+    bool flag28 = CheckSilhouetteRenderPassArray_004a2020(0x1c);
+    bool flag10 = CheckSilhouetteRenderPassArray_004a2020(0xa);
     bool material = *materialFlags != 0;
     bool skinned = false;
-    bool isNear = FUN_004a2020(0) && (int)(uiCacheKey & 8) > 0 && fadeNear;
+    bool isNear = CheckSilhouetteRenderPassArray_004a2020(0) && (int)(uiCacheKey & 8) > 0 && fadeNear;
     bool hasAlpha = translucent || (geometry->properties.flags->unk18 & 1);
-    bool environment = IsParticleShaderRendererEnabled() && !FUN_004a2020(0xd) && GetGlobalFloatAsUInt() &&
+    bool environment = IsParticleShaderRendererEnabled() && !CheckSilhouetteRenderPassArray_004a2020(0xd) && GetGlobalFloatAsUInt() &&
                        BSShaderManager_GetAccumulator()->camera->mode != 1 && BSShaderManager_GetAccumulator()->camera->mode != 3;
-    if (geometry->material->skinned || FUN_004a2020(0x25))
+    if (geometry->material->skinned || CheckSilhouetteRenderPassArray_004a2020(0x25))
         skinned = true;
     if (extra)
         environment = false;
     if (flag15)
     {
         if (flag16)
-            passes->FUN_00ba9ee0(geometry, 0x1d0, 1, 0, 0, 0, 0, 0);
+            passes->BSShaderProperty_RenderPassArray_Add(geometry, 0x1d0, 1, 0, 0, 0, 0, 0);
         else if (!skinned)
-            passes->FUN_00ba9ee0(geometry, (flag1 ? 0x1ce : 0x1cc), 1, 0, 0, 0, 0, 0);
+            passes->BSShaderProperty_RenderPassArray_Add(geometry, (flag1 ? 0x1ce : 0x1cc), 1, 0, 0, 0, 0, 0);
         else
-            passes->FUN_00ba9ee0(geometry, (flag1 ? 0x1cf : 0x1cd), 1, 0, 0, 0, 0, 0);
+            passes->BSShaderProperty_RenderPassArray_Add(geometry, (flag1 ? 0x1cf : 0x1cd), 1, 0, 0, 0, 0, 0);
         passes->passes[passes->count - 1]->blend = 6;
         goto done;
     }
     if ((flags2 & 0x40) > 0)
     {
-        passes->FUN_00ba9ee0(geometry, 0x1d1 + (flag1 ? 1 : 0), 1, 0, 0, 0, 0, 0);
+        passes->BSShaderProperty_RenderPassArray_Add(geometry, 0x1d1 + (flag1 ? 1 : 0), 1, 0, 0, 0, 0, 0);
         passes->passes[passes->count - 1]->blend = 7;
     }
     P440Light* defaultLight = BSShaderManager_GetAccumulator()->camera->defaultLight;
-    passes->FUN_00ba9ee0(geometry, 0, 1, 0, 0, 0, 0, 0);
+    passes->BSShaderProperty_RenderPassArray_Add(geometry, 0, 1, 0, 0, 0, 0, 0);
     P440Pass* pass = passes->passes[passes->count - 1];
     pass->count = 1;
-    P440Light* light = FUN_00b70590(&lightIterator);
+    P440Light* light = GetFirstActiveLight(&lightIterator);
     while (light)
     {
         if (!light->special)
@@ -10259,7 +10280,7 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
             pass->BSShaderProperty_RenderPass_AllocateLightArray(pass->count);
             pass->capacity = pass->count;
         }
-        light = FUN_00b70590(&lightIterator);
+        light = GetFirstActiveLight(&lightIterator);
         pass->lights[0] = defaultLight;
         unsigned char lightIndex = 1;
         while (light)
@@ -10273,7 +10294,7 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
     else
         pass->lights = 0;
     BSShaderProperty_SetFlag(0x1e, false);
-    if (FUN_004a2020(0x12))
+    if (CheckSilhouetteRenderPassArray_004a2020(0x12))
     {
         if (isNear)
         {
@@ -10546,57 +10567,57 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
             }
         }
     }
-    if (FUN_004a2020(0x1a))
-        pass->blend = FUN_004a2020(0x35) ? 1 : 4;
-    else if (FUN_004a2020(0x1b))
-        pass->blend = FUN_004a2020(0x35) ? 1 : 5;
+    if (CheckSilhouetteRenderPassArray_004a2020(0x1a))
+        pass->blend = CheckSilhouetteRenderPassArray_004a2020(0x35) ? 1 : 4;
+    else if (CheckSilhouetteRenderPassArray_004a2020(0x1b))
+        pass->blend = CheckSilhouetteRenderPassArray_004a2020(0x35) ? 1 : 5;
     else if (hasAlpha)
         pass->blend = opacity < 1.0f ? 14 : 1;
-    else if (renderer->mode == 2 || FUN_004a2020(0x22) || FUN_004a2020(0x21))
+    else if (renderer->mode == 2 || CheckSilhouetteRenderPassArray_004a2020(0x22) || CheckSilhouetteRenderPassArray_004a2020(0x21))
         pass->blend = 10;
     if (BSShaderManager_GetShadows())
     {
-        light = FUN_00b70590(&lightIterator);
+        light = GetFirstActiveLight(&lightIterator);
         while (light)
         {
             if (light->special)
             {
-                passes->FUN_00ba9ee0(geometry, 0, 0, 1, light, 0, 0, 0);
+                passes->BSShaderProperty_RenderPassArray_Add(geometry, 0, 0, 1, light, 0, 0, 0);
                 pass = passes->passes[passes->count - 1];
                 if (skinned)
                     pass->shader = (flag1 ? 0x1c7 : 0x1c5);
                 else
                     pass->shader = (flag1 ? 0x1c6 : 0x1c4);
-                if (FUN_004a2020(0x1a))
-                    pass->blend = FUN_004a2020(0x35) ? 1 : 4;
-                else if (FUN_004a2020(0x1b))
-                    pass->blend = FUN_004a2020(0x35) ? 1 : 5;
+                if (CheckSilhouetteRenderPassArray_004a2020(0x1a))
+                    pass->blend = CheckSilhouetteRenderPassArray_004a2020(0x35) ? 1 : 4;
+                else if (CheckSilhouetteRenderPassArray_004a2020(0x1b))
+                    pass->blend = CheckSilhouetteRenderPassArray_004a2020(0x35) ? 1 : 5;
             }
             light = BSShaderLightingProperty_GetNextActiveLight(&lightIterator);
         }
     }
     if (extra && extra->enabled)
     {
-        passes->FUN_00ba9ee0(geometry, 14 + (flag1 ? 1 : 0), 1, 0, 0, 0, 0, 0);
+        passes->BSShaderProperty_RenderPassArray_Add(geometry, 14 + (flag1 ? 1 : 0), 1, 0, 0, 0, 0, 0);
         passes->passes[passes->count - 1]->blend = 14;
     }
-    else if (FUN_004a2020(9) || opacity < 1.0f)
+    else if (CheckSilhouetteRenderPassArray_004a2020(9) || opacity < 1.0f)
     {
         if (!geometry->properties.flags || !(geometry->properties.flags->unk18 & 1))
         {
             if (skinned)
-                passes->FUN_00ba9ee0(geometry, 12 + (flag1 ? 1 : 0), 1, 0, 0, 0, 0, 0);
+                passes->BSShaderProperty_RenderPassArray_Add(geometry, 12 + (flag1 ? 1 : 0), 1, 0, 0, 0, 0, 0);
             else
-                passes->FUN_00ba9ee0(geometry, 10 + (flag1 ? 1 : 0), 1, 0, 0, 0, 0, 0);
+                passes->BSShaderProperty_RenderPassArray_Add(geometry, 10 + (flag1 ? 1 : 0), 1, 0, 0, 0, 0, 0);
             pass = passes->passes[passes->count - 1];
-            pass->blend = FUN_004a2020(9) ? 1 : 14;
+            pass->blend = CheckSilhouetteRenderPassArray_004a2020(9) ? 1 : 14;
             if (opacity < 1.0f || alpha < 1.0f)
                 pass->blend = 14;
         }
     }
     if (extra)
     {
-        passes->FUN_00ba9ee0(geometry, 0x1e0 + (flag1 ? 1 : 0), 1, 0, 0, 0, 0, 0);
+        passes->BSShaderProperty_RenderPassArray_Add(geometry, 0x1e0 + (flag1 ? 1 : 0), 1, 0, 0, 0, 0, 0);
         passes->passes[passes->count - 1]->blend = 1;
     }
     if (flag7)
@@ -10613,22 +10634,22 @@ P440List* P440Shader::GetPasses(P440Geometry* geometry, unsigned int key, int un
         }
         if (!flag21 && flag17)
         {
-            light = FUN_00b70590(&lightIterator);
+            light = GetFirstActiveLight(&lightIterator);
             if (light)
             {
-                passes->FUN_00ba9ee0(geometry, 0, 0, 1, light, 0, 0, 0);
+                passes->BSShaderProperty_RenderPassArray_Add(geometry, 0, 0, 1, light, 0, 0, 0);
                 pass = passes->passes[passes->count - 1];
             }
             else
             {
-                passes->FUN_00ba9ee0(geometry, 0, 0, 1, defaultLight, 0, 0, 0);
+                passes->BSShaderProperty_RenderPassArray_Add(geometry, 0, 0, 1, defaultLight, 0, 0, 0);
                 pass = passes->passes[passes->count - 1];
             }
             pass->shader = 0x1c3;
         }
         else
         {
-            passes->FUN_00ba9ee0(geometry, 0, 0, 0, 0, 0, 0, 0);
+            passes->BSShaderProperty_RenderPassArray_Add(geometry, 0, 0, 0, 0, 0, 0, 0);
             pass = passes->passes[passes->count - 1];
             pass->shader = shaderID;
         }
@@ -10640,7 +10661,7 @@ done:
     return passes;
 }
 
-struct FUN_00c02c30_Obj
+struct ShadowLightShader
 {
     virtual void v00();
     virtual void v01();
@@ -10706,37 +10727,37 @@ struct FUN_00c02c30_Obj
     unsigned char* m_c4;
 };
 
-extern unsigned int DAT_011a9bd0;
-extern unsigned int DAT_011a9bd4;
-extern unsigned int DAT_011a9bd8;
-extern unsigned int DAT_011a9bdc;
-extern unsigned int DAT_011fa2d0;
-extern unsigned int DAT_011fa2d4;
-extern unsigned int DAT_011fa2d8;
-extern unsigned int DAT_011fa2dc;
+extern unsigned int g_kDefaultColor_011a9bd0;
+extern unsigned int g_fDefaultColorGreen;
+extern unsigned int g_fDefaultColorBlue;
+extern unsigned int g_fDefaultColorAlpha;
+extern unsigned int g_kShadowLightFogColorConstant;
+extern unsigned int g_fShaderToggleConstantY;
+extern unsigned int g_fShaderGeometryAlpha;
+extern unsigned int g_fShaderAlphaConstant;
 
-struct S00c02c30_ColorA
+struct ShadowLightShader_ColorA
 {
     float r, g, b, a;
 };
 
 // @fnv 0x00c02c30
-// src: COMMUNITY 0x00c02c30
+// src: XBOX_RETAIL_PDB 0x00c02c30
 // pdb: ShadowLightShader::UpdateTogglesConstantLand | ShadowLightShader_Update_2x.obj | retail, upstream name already matches, high
 // pdb params: apGeometry, apFog, apShaderProp, aiTextureIndex
 // pdb locals: ptoggle
-void __stdcall ShadowLightShader_UpdateTogglesConstantLand(unsigned int apGeometry, int apFog, FUN_00c02c30_Obj* apShaderProp, int aiTextureIndex)
+void __stdcall ShadowLightShader_UpdateTogglesConstantLand(unsigned int apGeometry, int apFog, ShadowLightShader* apShaderProp, int aiTextureIndex)
 {
-    S00c02c30_ColorA kColor = *reinterpret_cast<S00c02c30_ColorA*>(&DAT_011a9bd0);
+    ShadowLightShader_ColorA kColor = *reinterpret_cast<ShadowLightShader_ColorA*>(&g_kDefaultColor_011a9bd0);
     kColor.r = 1.0f;
     if (apFog != 0)
         kColor.g = 1.0f;
     kColor.b = (float)apShaderProp->m_c4[aiTextureIndex];
     kColor.a = (float)(apShaderProp->v3B() + 1.0);
-    *reinterpret_cast<S00c02c30_ColorA*>(&DAT_011fa2d0) = kColor;
+    *reinterpret_cast<ShadowLightShader_ColorA*>(&g_kShadowLightFogColorConstant) = kColor;
 }
 
-// Returns a2->v3D(4, a3), or DAT_011f95d4 when that is zero.
+// Returns a2->v3D(4, a3), or g_spReloadShadersTexture when that is zero.
 // @fnv 0x00c02f30
 // src: COMMUNITY 0x00c02f30
 int __stdcall ShadowLightShader_GetCubeMap(FNV_Node* apNode, int a3)
@@ -10745,22 +10766,22 @@ int __stdcall ShadowLightShader_GetCubeMap(FNV_Node* apNode, int a3)
     int tex = apNode->v3D(4, a3);
     if (!tex)
     {
-        if (DAT_011f9427 && (apNode->m_flags20 & 0x200000))
+        if (g_bSuppressShaderEffects && (apNode->m_flags20 & 0x200000))
         {
-            tex = DAT_011f95d4;
+            tex = g_spReloadShadersTexture;
         }
         else if (flag194)
         {
-            tex = DAT_011f95d4;
+            tex = g_spReloadShadersTexture;
         }
         if (!tex)
-            tex = DAT_011f95d4;
+            tex = g_spReloadShadersTexture;
     }
     return tex;
 }
 
-struct S00c03c80_entry;
-struct S00c03c80_item
+struct ImageSpaceTexture_entry;
+struct S_processor_item
 {
     virtual void v00() = 0;
     virtual void v04() = 0;
@@ -10802,18 +10823,18 @@ struct S00c03c80_item
     virtual int Get94();
     virtual int Get98();
 };
-struct S00c03c80_entry
+struct ImageSpaceTexture_entry
 {
-    S00c03c80_item* __thiscall ImageSpaceTexture_GetTexture();
+    S_processor_item* __thiscall ImageSpaceTexture_GetTexture();
 };
-struct S00c03c80_meta
+struct S_processor_meta
 {
     int unk00;
     int unk04;
     int value08;
     void* value0c;
 };
-struct S00c03c80_provider
+struct S_processor_provider
 {
     virtual void v00() = 0;
     virtual void v04() = 0;
@@ -10859,9 +10880,9 @@ struct S00c03c80_provider
     virtual void va4() = 0;
     virtual void va8() = 0;
     virtual void vac() = 0;
-    virtual S00c03c80_meta* GetMeta(int);
+    virtual S_processor_meta* GetMeta(int);
 };
-struct S00c03c80_manager
+struct S_processor_manager
 {
     virtual void v00() = 0;
     virtual void v04() = 0;
@@ -10913,14 +10934,14 @@ struct S00c03c80_manager
     virtual void vbc() = 0;
     virtual void vc0() = 0;
     virtual void vc4() = 0;
-    virtual S00c03c80_provider* GetProvider();
+    virtual S_processor_provider* GetProvider();
 };
-extern S00c03c80_manager* _DAT_011f4748;
-struct S00c03c80_processor
+extern S_processor_manager* ms_pRenderer;
+struct S_processor_processor
 {
     void __thiscall ImageSpaceShaderParam_SetTextureOffsets(unsigned int, int, void*);
 };
-struct S00c03c80_cls
+struct S_processor_Class
 {
     int unk00;
     int unk04;
@@ -10960,7 +10981,7 @@ struct S00c03c80_cls
     int unk8c;
     int unk90;
     int unk94;
-    S00c03c80_entry** m_entries;
+    ImageSpaceTexture_entry** m_entries;
     unsigned short unk9c;
     unsigned short m_uiItemCount;
     int unkA0;
@@ -10974,16 +10995,16 @@ struct S00c03c80_cls
     int unkC0;
     int unkC4;
     int unkC8;
-    S00c03c80_processor* m_processor;
+    S_processor_processor* m_processor;
     void __thiscall ProcessEntries();
 };
-// Iterates m_entries, calling m_processor->FUN_00b8a6e0 with item data or provider meta values for each index.
+// Iterates m_entries, calling m_processor->ImageSpaceShaderParam_SetTextureOffsets with item data or provider meta values for each index.
 // @fnv 0x00c03c80
-void S00c03c80_cls::ProcessEntries()
+void S_processor_Class::ProcessEntries()
 {
     for (unsigned int i = 0; i < m_uiItemCount; ++i)
     {
-        S00c03c80_item* item;
+        S_processor_item* item;
         if (m_entries[i] != 0 && (item = m_entries[i]->ImageSpaceTexture_GetTexture()) != 0)
         {
             if (m_processor != 0)
@@ -10994,20 +11015,20 @@ void S00c03c80_cls::ProcessEntries()
             if (m_processor != 0)
             {
                 void* meta;
-                S00c03c80_provider* provider = _DAT_011f4748->GetProvider();
+                S_processor_provider* provider = ms_pRenderer->GetProvider();
                 if (provider == 0)
                 {
                     meta = 0;
                 }
                 else
                 {
-                    S00c03c80_meta* m = provider->GetMeta(0);
+                    S_processor_meta* m = provider->GetMeta(0);
                     if (m == 0)
                         meta = 0;
                     else
                         meta = m->value0c;
                 }
-                S00c03c80_provider* provider2 = _DAT_011f4748->GetProvider();
+                S_processor_provider* provider2 = ms_pRenderer->GetProvider();
                 int second;
                 if (provider2 == 0)
                 {
@@ -11015,7 +11036,7 @@ void S00c03c80_cls::ProcessEntries()
                 }
                 else
                 {
-                    S00c03c80_meta* m2 = provider2->GetMeta(0);
+                    S_processor_meta* m2 = provider2->GetMeta(0);
                     if (m2 == 0)
                         second = 0;
                     else
@@ -11027,7 +11048,7 @@ void S00c03c80_cls::ProcessEntries()
     }
 }
 
-struct S00c04f50_V4
+struct ImageSpaceEffectCinematic_Func_08_V4
 {
     float x;
     float y;
@@ -11035,13 +11056,13 @@ struct S00c04f50_V4
     float w;
 };
 
-struct S00c04f50_P3
+struct ImageSpaceEffectCinematic_Func_08_P3
 {
     float x;
     float y;
     float z;
 
-    S00c04f50_P3& operator=(const S00c04f50_P3& o)
+    ImageSpaceEffectCinematic_Func_08_P3& operator=(const ImageSpaceEffectCinematic_Func_08_P3& o)
     {
         x = o.x;
         y = o.y;
@@ -11050,9 +11071,9 @@ struct S00c04f50_P3
     }
 };
 
-struct S00c04f50_Src
+struct ImageSpaceEffectCinematic_Func_08_Src
 {
-    S00c04f50_P3 pos;
+    ImageSpaceEffectCinematic_Func_08_P3 pos;
     float unk0c;
     float unk10;
     float unk14;
@@ -11064,7 +11085,7 @@ struct S00c04f50_Src
     float unk2c;
 };
 
-struct S00c04f50_I4
+struct ImageSpaceEffectCinematic_Func_08_I4
 {
     int x;
     int y;
@@ -11072,7 +11093,7 @@ struct S00c04f50_I4
     int w;
 };
 
-struct S00c04f50_Tmp
+struct ImageSpaceEffectCinematic_Func_08_Tmp
 {
     float f00;
     float f04;
@@ -11090,9 +11111,9 @@ struct S00c04f50_Tmp
     float f34;
 };
 
-struct S00c04f50_Mat
+struct ImageSpaceEffectCinematic_Func_08_Mat
 {
-    S00c04f50_P3 m00;
+    ImageSpaceEffectCinematic_Func_08_P3 m00;
     float m03;
     float m10;
     float m11;
@@ -11108,12 +11129,12 @@ struct S00c04f50_Mat
     float m33;
 };
 
-template <class T> inline T S00c04f50_Max(T a, T b)
+template <class T> inline T ImageSpaceEffectCinematic_Func_08_Max(T a, T b)
 {
     return (a > b) ? a : b;
 }
 
-struct S00c04f50_cls
+struct ImageSpaceEffectCinematic_Func_08_Class
 {
     int unk00;
     int unk04;
@@ -11141,8 +11162,8 @@ struct S00c04f50_cls
     char unk59;
     char unk5a;
     char unk5b;
-    S00c04f50_V4* m_5c;
-    S00c04f50_Src* m_60;
+    ImageSpaceEffectCinematic_Func_08_V4* m_5c;
+    ImageSpaceEffectCinematic_Func_08_Src* m_60;
     int unk64;
     int m_68;
     int m_6c;
@@ -11152,9 +11173,9 @@ struct S00c04f50_cls
     int unk7c;
     int unk80;
     int unk84;
-    S00c04f50_Mat m_88;
+    ImageSpaceEffectCinematic_Func_08_Mat m_88;
 
-    S00c04f50_Mat& ImageSpaceEffectCinematic_Func_08();
+    ImageSpaceEffectCinematic_Func_08_Mat& ImageSpaceEffectCinematic_Func_08();
 };
 
 // Fills m_88 with the m_60 source's position, a far value and three 4-component rows, using m_5c for some values when m_58 is set, and returns m_88.
@@ -11162,23 +11183,23 @@ struct S00c04f50_cls
 // src: COMMUNITY 0x00c04f50
 // pdb: ImageSpaceEffectCinematic::GetParams | ImageSpaceEffectCinematic.obj | debug, object-file run extension, low
 // pdb locals: ffade, ftint, fbright, fenables
-S00c04f50_Mat& S00c04f50_cls::ImageSpaceEffectCinematic_Func_08()
+ImageSpaceEffectCinematic_Func_08_Mat& ImageSpaceEffectCinematic_Func_08_Class::ImageSpaceEffectCinematic_Func_08()
 {
     float fFar;
-    S00c04f50_V4 r1;
-    S00c04f50_I4 r2;
-    S00c04f50_V4 r3;
+    ImageSpaceEffectCinematic_Func_08_V4 r1;
+    ImageSpaceEffectCinematic_Func_08_I4 r2;
+    ImageSpaceEffectCinematic_Func_08_V4 r3;
     r2.x = m_68;
     r2.y = m_6c;
     r2.z = m_70;
     r2.w = m_74;
-    S00c04f50_Src* src = m_60;
+    ImageSpaceEffectCinematic_Func_08_Src* src = m_60;
     if (m_58)
     {
-        S00c04f50_V4* p = m_5c;
+        ImageSpaceEffectCinematic_Func_08_V4* p = m_5c;
         float a = p->w;
         float b = src->unk0c;
-        fFar = S00c04f50_Max(a, b);
+        fFar = ImageSpaceEffectCinematic_Func_08_Max(a, b);
         r1.x = p->x;
         r1.y = p->y;
         r1.z = p->z;
@@ -11233,137 +11254,138 @@ struct ZeroFour
     {}
 };
 
-struct FUN_00c05680 : EffectBaseX
+struct ConstructZeroedEffect_Class : EffectBaseX
 {
     ZeroFour m_zero;
-    FUN_00c05680();
+    ConstructZeroedEffect_Class();
 };
 
 void EffectBaseX::vBase()
 {}
 
-// Constructs a FUN_00c05680 object by initializing its m_zero member to zero.
+// Constructs a ConstructZeroedEffect_Class object by initializing its m_zero member to zero.
 // @fnv 0x00c05680
-FUN_00c05680::FUN_00c05680() : m_zero()
+// src: GUESS 0x00c05680 (confidence: low)
+ConstructZeroedEffect_Class::ConstructZeroedEffect_Class() : m_zero()
 {}
 
 namespace ShaderSelection {
 struct Binding
 {
-    void FUN_00a5f860(void*);
+    void Replace(void*);
 };
-extern void* DAT_01200ec0;
-extern void* DAT_01200ec4;
-extern void* DAT_01200ec8;
-extern void* DAT_01200ecc;
-extern void* DAT_01200ed0;
-extern void* DAT_01200ed4;
-extern void* DAT_01200ed8;
-extern void* DAT_01200edc;
-extern void* DAT_01200ee0;
-extern void* DAT_01200ee4;
-extern void* DAT_01200ee8;
-extern void* DAT_01200eec;
-extern void* DAT_01200ef0;
-extern void* DAT_01200ef4;
-extern void* DAT_01200ef8;
-extern void* DAT_01200efc;
-extern void* DAT_01200f00;
-extern void* DAT_01200f04;
-extern void* DAT_01200f08;
-extern void* DAT_01200f0c;
-extern void* DAT_01200f10;
-extern void* DAT_01200f14;
-extern void* DAT_01200f18;
-extern void* DAT_01200f1c;
-extern void* DAT_01200f20;
-extern void* DAT_01200f24;
-extern void* DAT_01200f28;
-extern void* DAT_01200f2c;
-extern void* DAT_01200f30;
-extern void* DAT_01200f34;
-extern void* DAT_01200f38;
-extern void* DAT_01200f3c;
-extern void* DAT_01200f40;
-extern void* DAT_01200f44;
-extern void* DAT_01200f48;
-extern void* DAT_01200f4c;
-extern void* DAT_01200f50;
-extern void* DAT_01200f54;
-extern void* DAT_01200f58;
-extern void* DAT_01200f5c;
-extern void* DAT_01200f60;
-extern void* DAT_01200f64;
-extern void* DAT_01200f68;
-extern void* DAT_01200f6c;
-extern void* DAT_01200f70;
-extern void* DAT_01200f74;
-extern void* DAT_01200f78;
-extern void* DAT_01200f7c;
-extern void* DAT_01200f80;
-extern void* DAT_01200f84;
-extern void* DAT_01200f88;
-extern void* DAT_01200f8c;
-extern void* DAT_01200f90;
-extern void* DAT_01200f94;
-extern void* DAT_01200f98;
-extern void* DAT_01200f9c;
-extern void* DAT_01200fa0;
-extern void* DAT_01200fa4;
-extern void* DAT_01200fa8;
-extern void* DAT_01200fac;
-extern void* DAT_01200fb0;
-extern void* DAT_01200fb4;
-extern void* DAT_01200fb8;
-extern void* DAT_01200fbc;
-extern void* DAT_01200fc0;
-extern void* DAT_01200fc4;
-extern void* DAT_01200fc8;
-extern void* DAT_01200fcc;
-extern void* DAT_01200fd0;
-extern void* DAT_01200fd4;
-extern void* DAT_01200fd8;
-extern void* DAT_01200fdc;
-extern void* DAT_01200fe0;
-extern void* DAT_01200fe4;
-extern void* DAT_01200fe8;
-extern void* DAT_01200fec;
-extern void* DAT_01200ff0;
-extern void* DAT_01200ff4;
-extern void* DAT_01200ff8;
-extern void* DAT_01200ffc;
-extern void* DAT_01201000;
-extern void* DAT_01201004;
-extern void* DAT_01201008;
-extern void* DAT_0120100c;
-extern void* DAT_01201010;
-extern void* DAT_01201014;
-extern void* DAT_01201018;
-extern void* DAT_0120101c;
-extern void* DAT_01201020;
-extern void* DAT_01201024;
-extern void* DAT_01201028;
-extern void* DAT_0120102c;
-extern void* DAT_01201030;
-extern void* DAT_01201034;
-extern void* DAT_01201038;
-extern void* DAT_0120103c;
-extern void* DAT_01201040;
-extern void* DAT_01201044;
-extern void* DAT_01201048;
-extern void* DAT_0120104c;
-extern void* DAT_01201050;
-extern void* DAT_01201054;
-extern void* DAT_01201058;
-extern void* DAT_0120105c;
-extern void* DAT_01201060;
-extern void* DAT_01201064;
-extern void* DAT_01201068;
-extern void* DAT_0120106c;
-extern void* DAT_01201070;
-extern void* DAT_01201074;
-extern void* DAT_01201078;
-extern void* DAT_0120107c;
+extern void* shaderStates_01200ec0;
+extern void* g_spSetupPass_0;
+extern void* g_spSetupPass_1;
+extern void* g_spSetupPass_2;
+extern void* g_spSetupPass_3;
+extern void* g_spSetupPass_4;
+extern void* g_spSetupPass_5;
+extern void* g_spSetupPass_6;
+extern void* g_spSetupPass_7;
+extern void* g_spSetupPass_8;
+extern void* g_spSetupPass_9;
+extern void* g_spSetupPass_10;
+extern void* g_spSetupPass_11;
+extern void* g_spSetupPass_12;
+extern void* g_spSetupPass_13;
+extern void* g_spSetupPass_14;
+extern void* g_spSetupPass_15;
+extern void* g_spSetupPass_16;
+extern void* g_spSetupPass_17;
+extern void* g_spSetupPass_18;
+extern void* g_spSetupPass_19;
+extern void* g_spSetupPass_20;
+extern void* g_spSetupPass_21;
+extern void* g_spSetupPass_22;
+extern void* g_spSetupPass_23;
+extern void* g_spSetupPass_24;
+extern void* g_spSetupPass_25;
+extern void* g_spSetupPass_26;
+extern void* g_spSetupPass_27;
+extern void* g_spSetupPass_28;
+extern void* g_spSetupPass_29;
+extern void* g_spSetupPass_30;
+extern void* g_spSetupPass_31;
+extern void* g_spSetupPass_32;
+extern void* g_spSetupPass_33;
+extern void* g_spSetupPass_34;
+extern void* g_spLighting30Pass_0;
+extern void* g_spSetupPass_36;
+extern void* g_spSetupPass_37;
+extern void* g_spSetupPass_38;
+extern void* g_spSetupPass_39;
+extern void* g_spSetupPass_40;
+extern void* g_spSetupPass_41;
+extern void* g_spSetupPass_42;
+extern void* g_spSetupPass_43;
+extern void* g_spSetupPass_44;
+extern void* g_spSetupPass_45;
+extern void* g_spSetupPass_46;
+extern void* g_spSetupPass_47;
+extern void* g_spSetupPass_48;
+extern void* g_spSetupPass_49;
+extern void* g_spSetupPass_50;
+extern void* g_spSetupPass_51;
+extern void* g_spSetupPass_52;
+extern void* g_spSetupPass_53;
+extern void* g_spSetupPass_54;
+extern void* g_spSetupPass_55;
+extern void* g_spSetupPass_56;
+extern void* g_spSetupPass_57;
+extern void* g_spSetupPass_58;
+extern void* g_spSetupPass_59;
+extern void* g_spSetupPass_60;
+extern void* g_spSetupPass_61;
+extern void* g_spSetupPass_62;
+extern void* g_spSetupPass_63;
+extern void* g_spSetupPass_64;
+extern void* g_spSetupPass_65;
+extern void* g_spSetupPass_66;
+extern void* g_spSetupPass_67;
+extern void* g_spSetupPass_68;
+extern void* g_spSetupPass_69;
+extern void* g_spSetupPass_70;
+extern void* g_spSetupPass_71;
+extern void* g_spSetupPass_72;
+extern void* g_spSetupPass_73;
+extern void* g_spSetupPass_74;
+extern void* g_spSetupPass_75;
+extern void* g_spSetupPass_76;
+extern void* g_spSetupPass_77;
+extern void* g_spSetupPass_78;
+extern void* g_spSetupPass_79;
+extern void* g_spLighting30Pass_45;
+extern void* g_spSetupPass_81;
+extern void* g_spLighting30Pass_47;
+extern void* g_pD3DPassFirst;
+extern void* g_pD3DPassSecond;
+extern void* g_spSetupPass_85;
+extern void* g_spSetupPass_86;
+extern void* g_spSetupPass_87;
+extern void* g_spSetupPass_88;
+extern void* g_spSetupPass_89;
+extern void* g_spSetupPass_90;
+extern void* g_spSetupPass_91;
+extern void* g_spSetupPass_92;
+extern void* g_spSetupPass_93;
+extern void* g_spSetupPass_94;
+extern void* g_spSetupPass_95;
+extern void* g_spSetupPass_96;
+extern void* g_spSetupPass_97;
+extern void* g_spSetupPass_98;
+extern void* g_spSetupPass_99;
+extern void* g_spSetupPass_100;
+extern void* g_spSetupPass_101;
+extern void* g_spSetupPass_102;
+extern void* g_spSetupPass_103;
+extern void* g_spSetupPass_104;
+extern void* g_spSetupPass_105;
+extern void* g_spSetupPass_106;
+extern void* g_spSetupPass_107;
+extern void* g_spSetupPass_108;
+extern void* g_spSetupPass_109;
+extern void* g_spSetupPass_110;
 struct Shader
 {
     void* field0;
@@ -11406,7 +11428,7 @@ struct Shader
     void* field94;
     void* Lighting30Shader_SelectPass(unsigned int);
 };
-// Selects a DAT_01200xxx value and a Shader field by pass index, calls binding.FUN_00a5f860 on that field, and returns the DAT value.
+// Selects a DAT_01200xxx value and a Shader field by pass index, calls binding.Replace on that field, and returns the DAT value.
 // @fnv 0x00c0abd0
 // src: COMMUNITY 0x00c0abd0
 void* Shader::Lighting30Shader_SelectPass(unsigned int pass)
@@ -11415,460 +11437,460 @@ void* Shader::Lighting30Shader_SelectPass(unsigned int pass)
     switch (pass)
     {
     case 10:
-        result = DAT_01200ec4;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_0;
+        binding.Replace(field7c);
         goto finished;
     case 11:
-        result = DAT_01200ec8;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_1;
+        binding.Replace(field8c);
         goto finished;
     case 12:
-        result = DAT_01200ecc;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_2;
+        binding.Replace(field84);
         goto finished;
     case 13:
-        result = DAT_01200ed0;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_3;
+        binding.Replace(field94);
         goto finished;
     case 14:
-        result = DAT_01200ed4;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_4;
+        binding.Replace(field7c);
         goto finished;
     case 15:
-        result = DAT_01200ed8;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_5;
+        binding.Replace(field8c);
         goto finished;
     case 376:
-        result = DAT_01200ec0;
-        binding.FUN_00a5f860(field7c);
+        result = shaderStates_01200ec0;
+        binding.Replace(field7c);
         goto finished;
     case 383:
-        result = DAT_01200edc;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_6;
+        binding.Replace(field7c);
         goto finished;
     case 384:
-        result = DAT_01200ee0;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_7;
+        binding.Replace(field8c);
         goto finished;
     case 385:
-        result = DAT_01200ee4;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_8;
+        binding.Replace(field84);
         goto finished;
     case 386:
-        result = DAT_01200ee8;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_9;
+        binding.Replace(field7c);
         goto finished;
     case 387:
-        result = DAT_01200eec;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_10;
+        binding.Replace(field7c);
         goto finished;
     case 388:
-        result = DAT_01200ef0;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_11;
+        binding.Replace(field7c);
         goto finished;
     case 389:
-        result = DAT_01200ef4;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_12;
+        binding.Replace(field8c);
         goto finished;
     case 390:
-        result = DAT_01200ef8;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_13;
+        binding.Replace(field7c);
         goto finished;
     case 391:
-        result = DAT_01200efc;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_14;
+        binding.Replace(field8c);
         goto finished;
     case 392:
-        result = DAT_01200f00;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_15;
+        binding.Replace(field84);
         goto finished;
     case 393:
-        result = DAT_01200f04;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_16;
+        binding.Replace(field8c);
         goto finished;
     case 394:
-        result = DAT_01200f08;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_17;
+        binding.Replace(field84);
         goto finished;
     case 395:
-        result = DAT_01200f0c;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_18;
+        binding.Replace(field84);
         goto finished;
     case 396:
-        result = DAT_01200f10;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_19;
+        binding.Replace(field84);
         goto finished;
     case 397:
-        result = DAT_01200f14;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_20;
+        binding.Replace(field94);
         goto finished;
     case 398:
-        result = DAT_01200f18;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_21;
+        binding.Replace(field7c);
         goto finished;
     case 399:
-        result = DAT_01200f1c;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_22;
+        binding.Replace(field8c);
         goto finished;
     case 400:
-        result = DAT_01200f20;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_23;
+        binding.Replace(field84);
         goto finished;
     case 401:
-        result = DAT_01200f24;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_24;
+        binding.Replace(field7c);
         goto finished;
     case 402:
-        result = DAT_01200f28;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_25;
+        binding.Replace(field7c);
         goto finished;
     case 403:
-        result = DAT_01200f2c;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_26;
+        binding.Replace(field7c);
         goto finished;
     case 404:
-        result = DAT_01200f30;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_27;
+        binding.Replace(field8c);
         goto finished;
     case 405:
-        result = DAT_01200f34;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_28;
+        binding.Replace(field7c);
         goto finished;
     case 406:
-        result = DAT_01200f38;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_29;
+        binding.Replace(field8c);
         goto finished;
     case 407:
-        result = DAT_01200f3c;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_30;
+        binding.Replace(field84);
         goto finished;
     case 408:
-        result = DAT_01200f40;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_31;
+        binding.Replace(field94);
         goto finished;
     case 409:
-        result = DAT_01200f44;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_32;
+        binding.Replace(field84);
         goto finished;
     case 410:
-        result = DAT_01200f48;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_33;
+        binding.Replace(field84);
         goto finished;
     case 411:
-        result = DAT_01200f4c;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_34;
+        binding.Replace(field84);
         goto finished;
     case 412:
-        result = DAT_01200f50;
-        binding.FUN_00a5f860(field94);
+        result = g_spLighting30Pass_0;
+        binding.Replace(field94);
         goto finished;
     case 413:
-        result = DAT_01200f54;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_36;
+        binding.Replace(field7c);
         goto finished;
     case 414:
-        result = DAT_01200f58;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_37;
+        binding.Replace(field8c);
         goto finished;
     case 415:
-        result = DAT_01200f5c;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_38;
+        binding.Replace(field84);
         goto finished;
     case 416:
-        result = DAT_01200f60;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_39;
+        binding.Replace(field7c);
         goto finished;
     case 417:
-        result = DAT_01200f64;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_40;
+        binding.Replace(field7c);
         goto finished;
     case 418:
-        result = DAT_01200f68;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_41;
+        binding.Replace(field7c);
         goto finished;
     case 419:
-        result = DAT_01200f6c;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_42;
+        binding.Replace(field8c);
         goto finished;
     case 420:
-        result = DAT_01200f70;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_43;
+        binding.Replace(field7c);
         goto finished;
     case 421:
-        result = DAT_01200f74;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_44;
+        binding.Replace(field8c);
         goto finished;
     case 422:
-        result = DAT_01200f78;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_45;
+        binding.Replace(field84);
         goto finished;
     case 423:
-        result = DAT_01200f7c;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_46;
+        binding.Replace(field94);
         goto finished;
     case 424:
-        result = DAT_01200f80;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_47;
+        binding.Replace(field84);
         goto finished;
     case 425:
-        result = DAT_01200f84;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_48;
+        binding.Replace(field84);
         goto finished;
     case 426:
-        result = DAT_01200f88;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_49;
+        binding.Replace(field84);
         goto finished;
     case 427:
-        result = DAT_01200f8c;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_50;
+        binding.Replace(field94);
         goto finished;
     case 428:
-        result = DAT_01200f90;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_51;
+        binding.Replace(field7c);
         goto finished;
     case 429:
-        result = DAT_01200f94;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_52;
+        binding.Replace(field8c);
         goto finished;
     case 430:
-        result = DAT_01200f98;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_53;
+        binding.Replace(field84);
         goto finished;
     case 431:
-        result = DAT_01200f9c;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_54;
+        binding.Replace(field7c);
         goto finished;
     case 432:
-        result = DAT_01200fa0;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_55;
+        binding.Replace(field7c);
         goto finished;
     case 433:
-        result = DAT_01200fa4;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_56;
+        binding.Replace(field7c);
         goto finished;
     case 434:
-        result = DAT_01200fa8;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_57;
+        binding.Replace(field8c);
         goto finished;
     case 435:
-        result = DAT_01200fac;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_58;
+        binding.Replace(field7c);
         goto finished;
     case 436:
-        result = DAT_01200fb0;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_59;
+        binding.Replace(field8c);
         goto finished;
     case 437:
-        result = DAT_01200fb4;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_60;
+        binding.Replace(field84);
         goto finished;
     case 438:
-        result = DAT_01200fb8;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_61;
+        binding.Replace(field94);
         goto finished;
     case 439:
-        result = DAT_01200fbc;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_62;
+        binding.Replace(field84);
         goto finished;
     case 440:
-        result = DAT_01200fc0;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_63;
+        binding.Replace(field84);
         goto finished;
     case 441:
-        result = DAT_01200fc4;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_64;
+        binding.Replace(field84);
         goto finished;
     case 442:
-        result = DAT_01200fc8;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_65;
+        binding.Replace(field94);
         goto finished;
     case 445:
-        result = DAT_01200fd4;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_68;
+        binding.Replace(field7c);
         goto finished;
     case 446:
-        result = DAT_01200fd8;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_69;
+        binding.Replace(field7c);
         goto finished;
     case 447:
-        result = DAT_01200fdc;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_70;
+        binding.Replace(field84);
         goto finished;
     case 448:
-        result = DAT_01200fe0;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_71;
+        binding.Replace(field84);
         goto finished;
     case 449:
-        result = DAT_01200fe4;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_72;
+        binding.Replace(field8c);
         goto finished;
     case 450:
-        result = DAT_01200fe8;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_73;
+        binding.Replace(field94);
         goto finished;
     case 451:
-        result = DAT_01200fec;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_74;
+        binding.Replace(field7c);
         goto finished;
     case 730:
-        result = DAT_01201060;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_103;
+        binding.Replace(field7c);
         goto finished;
     case 731:
-        result = DAT_01201064;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_104;
+        binding.Replace(field8c);
         goto finished;
     case 736:
-        result = DAT_01201068;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_105;
+        binding.Replace(field7c);
         goto finished;
     case 737:
-        result = DAT_0120106c;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_106;
+        binding.Replace(field8c);
         goto finished;
     case 742:
-        result = DAT_01201070;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_107;
+        binding.Replace(field84);
         goto finished;
     case 743:
-        result = DAT_01201074;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_108;
+        binding.Replace(field94);
         goto finished;
     case 748:
-        result = DAT_01201078;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_109;
+        binding.Replace(field84);
         goto finished;
     case 749:
-        result = DAT_0120107c;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_110;
+        binding.Replace(field94);
         goto finished;
     case 452:
-        result = DAT_01200ff0;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_75;
+        binding.Replace(field7c);
         goto finished;
     case 453:
-        result = DAT_01200ff4;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_76;
+        binding.Replace(field84);
         goto finished;
     case 454:
-        result = DAT_01200ff8;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_77;
+        binding.Replace(field8c);
         goto finished;
     case 455:
-        result = DAT_01200ffc;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_78;
+        binding.Replace(field8c);
         goto finished;
     case 480:
-        result = DAT_01201058;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_101;
+        binding.Replace(field7c);
         goto finished;
     case 481:
-        result = DAT_0120105c;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_102;
+        binding.Replace(field8c);
         goto finished;
     case 456:
-        binding.FUN_00a5f860(field7c);
-        result = DAT_01201000;
+        binding.Replace(field7c);
+        result = g_spSetupPass_79;
         goto finished;
     case 457:
-        binding.FUN_00a5f860(field84);
-        result = DAT_01201004;
+        binding.Replace(field84);
+        result = g_spLighting30Pass_45;
         goto finished;
     case 458:
-        result = DAT_01201008;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_81;
+        binding.Replace(field8c);
         goto finished;
     case 459:
-        result = DAT_0120100c;
-        binding.FUN_00a5f860(field94);
+        result = g_spLighting30Pass_47;
+        binding.Replace(field94);
         goto finished;
     case 460:
-        binding.FUN_00a5f860(field7c);
-        result = DAT_01201010;
+        binding.Replace(field7c);
+        result = g_pD3DPassFirst;
         goto finished;
     case 461:
-        binding.FUN_00a5f860(field84);
-        result = DAT_01201010;
+        binding.Replace(field84);
+        result = g_pD3DPassFirst;
         goto finished;
     case 462:
-        result = DAT_01201014;
-        binding.FUN_00a5f860(field8c);
+        result = g_pD3DPassSecond;
+        binding.Replace(field8c);
         goto finished;
     case 463:
-        result = DAT_01201014;
-        binding.FUN_00a5f860(field8c);
+        result = g_pD3DPassSecond;
+        binding.Replace(field8c);
         goto finished;
     case 464:
-        binding.FUN_00a5f860(field7c);
-        result = DAT_01201018;
+        binding.Replace(field7c);
+        result = g_spSetupPass_85;
         goto finished;
     case 465:
-        binding.FUN_00a5f860(field7c);
-        result = DAT_0120101c;
+        binding.Replace(field7c);
+        result = g_spSetupPass_86;
         goto finished;
     case 466:
-        result = DAT_01201020;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_87;
+        binding.Replace(field8c);
         goto finished;
     case 443:
-        result = DAT_01200fcc;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_66;
+        binding.Replace(field7c);
         goto finished;
     case 444:
-        result = DAT_01200fd0;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_67;
+        binding.Replace(field84);
         goto finished;
     case 467:
-        result = DAT_01201024;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_88;
+        binding.Replace(field7c);
         goto finished;
     case 468:
-        result = DAT_01201028;
-        binding.FUN_00a5f860(field84);
+        result = g_spSetupPass_89;
+        binding.Replace(field84);
         goto finished;
     case 469:
-        result = DAT_0120102c;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_90;
+        binding.Replace(field8c);
         goto finished;
     case 470:
-        result = DAT_01201030;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_91;
+        binding.Replace(field94);
         goto finished;
     case 471:
-        binding.FUN_00a5f860(field7c);
-        result = DAT_01201034;
+        binding.Replace(field7c);
+        result = g_spSetupPass_92;
         goto finished;
     case 472:
-        binding.FUN_00a5f860(field84);
-        result = DAT_01201038;
+        binding.Replace(field84);
+        result = g_spSetupPass_93;
         goto finished;
     case 473:
-        result = DAT_0120103c;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_94;
+        binding.Replace(field8c);
         goto finished;
     case 474:
-        result = DAT_01201040;
-        binding.FUN_00a5f860(field94);
+        result = g_spSetupPass_95;
+        binding.Replace(field94);
         goto finished;
     case 475:
-        result = DAT_01201044;
-        binding.FUN_00a5f860(field7c);
+        result = g_spSetupPass_96;
+        binding.Replace(field7c);
         goto finished;
     case 476:
-        result = DAT_01201048;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_97;
+        binding.Replace(field8c);
         goto finished;
     case 477:
-        binding.FUN_00a5f860(field7c);
-        result = DAT_0120104c;
+        binding.Replace(field7c);
+        result = g_spSetupPass_98;
         goto finished;
     case 478:
-        result = DAT_01201050;
-        binding.FUN_00a5f860(field8c);
+        result = g_spSetupPass_99;
+        binding.Replace(field8c);
         goto finished;
     case 479:
-        binding.FUN_00a5f860(field7c);
-        result = DAT_01201054;
+        binding.Replace(field7c);
+        result = g_spSetupPass_100;
         goto finished;
     }
 finished:
@@ -11888,7 +11910,7 @@ struct C0CD80Pass
 };
 struct C0CD80Rdr
 {
-    unsigned short FUN_00b704b0();
+    unsigned short get68();
 };
 struct C0CD80Item
 {
@@ -11909,8 +11931,8 @@ struct C0CD80Mgr
     unsigned char unk00, unk01, unk02, unk03, unk04, unk05, unk06, unk07, unk08, unk09;
     C0CD80Item** m_kNode;
 };
-extern unsigned int DAT_011f91b0;
-extern long DAT_01201c7c;
+extern unsigned int shaderPassCount_011f91b0;
+extern long g_fLightDataLitToggle;
 struct C0CD80Shader
 {
     void Lighting30Shader_SetTextureMode(ShaderEntry* apStage, ShaderInterface* apProp);
@@ -11919,13 +11941,13 @@ struct C0CD80Shader
 
 // For certain technique values, stores the renderer's primary and secondary objects, and a tertiary one from a manager item, into the global shader's passes.
 // @fnv 0x00c0cd80
-// src: COMMUNITY 0x00c0cd80
+// src: XBOX_RETAIL_PDB 0x00c0cd80
 // pdb: Lighting30Shader::UpdateDiffuseNormalStages | Lighting30Shader_Update.obj | retail, upstream name already matches, high
 // pdb params: auiCurrentPass, apProp
 // pdb locals: pstage, pcurrentpass, pNormalMap, plight
 void C0CD80Shader::Lighting30Shader_UpdateDiffuseNormalStages(unsigned int auiCurrentPass, Renderer* apProp)
 {
-    GlobalShader* g = (GlobalShader*)DAT_0126f74c;
+    GlobalShader* g = (GlobalShader*)g_pCurrentShaderObject_0126f74c;
 
     if (auiCurrentPass < 0x1BD || auiCurrentPass > 0x1E1 || (auiCurrentPass >= 0x1C4 && auiCurrentPass <= 0x1C7) ||
         (auiCurrentPass - 0x1C8) <= 3)
@@ -11941,27 +11963,27 @@ void C0CD80Shader::Lighting30Shader_UpdateDiffuseNormalStages(unsigned int auiCu
             {
                 void* tex = apProp->m_secondary->m_object;
                 if (!tex)
-                    tex = (void*)DAT_011f9510;
+                    tex = (void*)g_spDefaultNormalMap;
                 secondary->m_resource = tex;
                 Lighting30Shader_SetTextureMode((ShaderEntry*)secondary, (ShaderInterface*)apProp);
             }
 
-            if ((DAT_011f91e4 - 0x1C4) <= 3 && ((C0CD80Rdr*)apProp)->FUN_00b704b0() > 0)
+            if ((g_iSh651Pass - 0x1C4) <= 3 && ((C0CD80Rdr*)apProp)->get68() > 0)
             {
-                C0CD80Mgr* mgr = (C0CD80Mgr*)DAT_011f91e0;
+                C0CD80Mgr* mgr = (C0CD80Mgr*)g_pkSh651Pass;
                 C0CD80Item* item = *mgr->m_kNode;
                 if (item->unkEC && item->m_gen && mgr->unk09 > 0)
                 {
                     DecompPass266* tertiary = g->m_passes->m_tertiary;
                     tertiary->m_resource = item->m_gen->BSRenderedTexture_GetTexture(0);
-                    if (DAT_011f91b0 == 3)
+                    if (shaderPassCount_011f91b0 == 3)
                         ((C0CD80Pass*)tertiary)->NiD3DTextureStage_SetFilterMode(1);
                     else
                         ((C0CD80Pass*)tertiary)->NiD3DTextureStage_SetFilterMode(0);
                     ((C0CD80Pass*)tertiary)->ApplyPairToState(0);
-                    bool lit = ((BSShaderPPLightingProperty*)apProp)->FUN_004a2020(8);
+                    bool lit = ((BSShaderPPLightingProperty*)apProp)->CheckSilhouetteRenderPassArray_004a2020(8);
                     lit = lit != 0;
-                    *(float*)&DAT_01201c7c = (float)lit;
+                    *(float*)&g_fLightDataLitToggle = (float)lit;
                 }
             }
         }
@@ -12022,13 +12044,13 @@ struct BloodUpdater : ShaderUpdater
 
 // Dispatches on kind to update shader entry table values from geom, calling helper methods like SetupTextureStages or SetNodeResultValue.
 // @fnv 0x00c0cf10
-// src: COMMUNITY 0x00c0cf10
+// src: XBOX_RETAIL_PDB 0x00c0cf10
 // pdb: Lighting30Shader::UpdatePassTextureStages | Lighting30Shader_Update.obj | retail, upstream name already matches, high
 // pdb params: auiPassEnum, apL30Prop
 // pdb locals: ppass
 void BloodUpdater::Lighting30Shader_UpdatePassTextureStages(unsigned int auiPassEnum, SplatterGeom* apL30Prop)
 {
-    ShaderEntryTable* table = (ShaderEntryTable*)DAT_0126f74c;
+    ShaderEntryTable* table = (ShaderEntryTable*)g_pCurrentShaderObject_0126f74c;
     switch (auiPassEnum)
     {
     case 0xe:
@@ -12036,7 +12058,7 @@ void BloodUpdater::Lighting30Shader_UpdatePassTextureStages(unsigned int auiPass
         SetupTextureStages(apL30Prop, table);
         break;
     case 0x181:
-        table->entries[4]->value = (void*)DAT_011f9530;
+        table->entries[4]->value = (void*)g_spDefaultShaderTexture;
         table->entries[5]->value = (void*)(*apL30Prop->unkB4);
         break;
     case 0x182:
@@ -12149,8 +12171,8 @@ void BloodUpdater::Lighting30Shader_UpdatePassTextureStages(unsigned int auiPass
     }
 }
 
-extern ClusterObj* DAT_01202230;
-extern "C" void __cdecl FUN_00e804d0(void* pSlot);
+extern ClusterObj* g_aiPassIndex_ce40_01202230;
+extern "C" void __cdecl CreateNewPass(void* pSlot);
 struct C0D170Self
 {
     virtual void s00();
@@ -12240,32 +12262,32 @@ struct C0D170Self
     virtual void s84();
     virtual void s85();
     virtual void at158();
-    bool ProcessEntries_00c0d170();
+    bool CreateParallaxPasses();
 };
-// Iterates 33 slots starting at DAT_01202230, calling FUN_00e804d0 on each, then calls at158 and returns true.
+// Iterates 33 slots starting at g_aiPassIndex_ce40_01202230, calling CreateNewPass on each, then calls at158 and returns true.
 // @fnv 0x00c0d170
-// src: GUESS 0x00c0d170 (confidence: low)
+// src: GUESS 0x00c0d170 (confidence: medium)
 // pdb: ParallaxShader::LoadStagesAndPasses | ParallaxShader_Preset.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BSShaderManager::GetAnisotropicMap
 // pdb locals: ui
-bool C0D170Self::ProcessEntries_00c0d170()
+bool C0D170Self::CreateParallaxPasses()
 {
-    void* slot = &DAT_01202230;
+    void* slot = &g_aiPassIndex_ce40_01202230;
     int n = 0x21;
     do
     {
-        FUN_00e804d0(slot);
+        CreateNewPass(slot);
         slot = (char*)slot + 4;
     } while (--n);
     this->at158();
     return true;
 }
 
-struct ColorA_c1a310
+struct SpeedTreeBranchShader_ColorA
 {
     float r, g, b, a;
 };
-struct Obj_c1a310
+struct SpeedTreeBranchShader
 {
     int unk00;
     int unk04;
@@ -12283,25 +12305,25 @@ struct Obj_c1a310
     int unk34;
     float unk38;
 };
-// Copies DAT_011a9bd0 into a color, sets r to 1.0, g to 1.0 if b is set, b from p->unk38 or DAT_01018f5c, and stores it to DAT_011fa2d0.
+// Copies g_kDefaultColor_011a9bd0 into a color, sets r to 1.0, g to 1.0 if b is set, b from p->unk38 or kFloat_30_01018f5c, and stores it to g_kShadowLightFogColorConstant.
 // @fnv 0x00c1a310
-// src: COMMUNITY 0x00c1a310
+// src: XBOX_DEBUG_PDB 0x00c1a310
 // pdb: SpeedTreeBranchShader::UpdateTogglesConstant | SpeedTreeBranchShader_Update.obj | debug, upstream name already matches, high
 // pdb params: apGeometry, apFog, apMat
 // pdb locals: ptoggle
-void __stdcall SpeedTreeBranchShader_UpdateTogglesConstant(int apGeometry, int apFog, Obj_c1a310* apMat)
+void __stdcall SpeedTreeBranchShader_UpdateTogglesConstant(int apGeometry, int apFog, SpeedTreeBranchShader* apMat)
 {
-    ColorA_c1a310 c = *(ColorA_c1a310*)&DAT_011a9bd0;
+    SpeedTreeBranchShader_ColorA c = *(SpeedTreeBranchShader_ColorA*)&g_kDefaultColor_011a9bd0;
     c.r = 1.0f;
     if (apFog)
         c.g = 1.0f;
-    c.b = apMat ? apMat->unk38 : DAT_01018f5c;
-    *(ColorA_c1a310*)&DAT_011fa2d0 = c;
+    c.b = apMat ? apMat->unk38 : kFloat_30_01018f5c;
+    *(SpeedTreeBranchShader_ColorA*)&g_kShadowLightFogColorConstant = c;
 }
 
 extern "C" void __cdecl CreateTriStripsObject();
 // @fnv 0x00c1a390
-// src: COMMUNITY 0x00c1a390
+// src: XBOX_DEBUG_PDB 0x00c1a390
 // pdb: TallGrassTriStrips::CreateClone | TallGrassTriStrips.obj | debug, upstream name already matches, high
 // pdb params: arCloneData
 void __cdecl TallGrassTriStrips_CreateClone()
@@ -12338,7 +12360,7 @@ struct RenderStateBlock
 {
     void SetNodeValue(unsigned int, unsigned int, bool);
 };
-RenderStateBlock* FUN_00e7f5d0();
+RenderStateBlock* GetFreeRenderStateGroup();
 struct ShaderStage
 {
     unsigned int unk00;
@@ -12387,7 +12409,7 @@ struct ShaderStagePointer
 };
 void AssignStageFromPool(ShaderStagePointer*);
 void ConfigureBeamStage(ShaderStage*, unsigned int, unsigned int, unsigned int, bool);
-extern unsigned int DAT_011f9534;
+extern unsigned int g_spAttenuationTexture;
 struct ShaderPass
 {
     unsigned int unk00;
@@ -12420,12 +12442,12 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void ReturnPassToPool();
     void NiD3DPass_SetStage(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* const& GetState()
     {
         if (!state)
-            state = FUN_00e7f5d0();
+            state = GetFreeRenderStateGroup();
         return state;
     }
 };
@@ -12437,14 +12459,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -12455,112 +12477,112 @@ struct ShaderPassPointer
         return object;
     }
 };
-extern float DAT_01200458;
-extern ShaderPass* DAT_011feb58;
-extern RefObject *DAT_011fdfcc, *DAT_011fdc70;
-extern unsigned int DAT_011fd7e0, DAT_011fcc00;
-extern ShaderPass* DAT_011feb5c;
-extern RefObject *DAT_011fdfd0, *DAT_011fdc70;
-extern unsigned int DAT_011fd7e4, DAT_011fcc04;
-extern ShaderPass* DAT_011feb70;
-extern RefObject *DAT_011fdfd4, *DAT_011fdc74;
-extern unsigned int DAT_011fd7f8, DAT_011fcc18;
-extern ShaderPass* DAT_011feb74;
-extern RefObject *DAT_011fdfd8, *DAT_011fdc74;
-extern unsigned int DAT_011fd7fc, DAT_011fcc1c;
-extern ShaderPass* DAT_011feb88;
-extern RefObject *DAT_011fdfdc, *DAT_011fdc70;
-extern unsigned int DAT_011fd810, DAT_011fcc30;
-extern ShaderPass* DAT_011feb8c;
-extern RefObject *DAT_011fdfe0, *DAT_011fdc70;
-extern unsigned int DAT_011fd814, DAT_011fcc34;
-extern ShaderPass* DAT_011feba0;
-extern RefObject *DAT_011fdfe4, *DAT_011fdc74;
-extern unsigned int DAT_011fd828, DAT_011fcc48;
-extern ShaderPass* DAT_011feba4;
-extern RefObject *DAT_011fdfe8, *DAT_011fdc74;
-extern unsigned int DAT_011fd82c, DAT_011fcc4c;
+extern float g_fDecalDepthBias;
+extern ShaderPass* g_spWaterFogPass_0;
+extern RefObject *g_spWaterFogVertexShader_0, *g_spWaterFogPixelShader_0;
+extern unsigned int g_uiWaterFogDeclLowFlags_0, g_uiWaterFogPassFlags_0;
+extern ShaderPass* g_spWaterFogPass_1;
+extern RefObject *g_spWaterFogVertexShader_1, *g_spWaterFogPixelShader_0;
+extern unsigned int g_uiWaterFogDeclHighFlags_0, g_uiWaterFogPassFlags_1;
+extern ShaderPass* g_spWaterFogPass_2;
+extern RefObject *g_spWaterFogVertexShader_2, *g_spWaterFogPixelShader_1;
+extern unsigned int g_uiWaterFogDeclLowFlags_1, g_uiWaterFogPassFlags_2;
+extern ShaderPass* g_spWaterFogPass_3;
+extern RefObject *g_spWaterFogVertexShader_3, *g_spWaterFogPixelShader_1;
+extern unsigned int g_uiWaterFogDeclHighFlags_1, g_uiWaterFogPassFlags_3;
+extern ShaderPass* g_spWaterFogPass_4;
+extern RefObject *g_spWaterFogVertexShader_4, *g_spWaterFogPixelShader_0;
+extern unsigned int g_uiWaterFogDeclLowFlags_2, g_uiWaterFogPassFlags_4;
+extern ShaderPass* g_spWaterFogPass_5;
+extern RefObject *g_spWaterFogVertexShader_5, *g_spWaterFogPixelShader_0;
+extern unsigned int g_uiWaterFogDeclHighFlags_2, g_uiWaterFogPassFlags_5;
+extern ShaderPass* g_spWaterFogPass_6;
+extern RefObject *g_spWaterFogVertexShader_6, *g_spWaterFogPixelShader_1;
+extern unsigned int g_uiWaterFogDeclLowFlags_3, g_uiWaterFogPassFlags_6;
+extern ShaderPass* g_spWaterFogPass_7;
+extern RefObject *g_spWaterFogVertexShader_7, *g_spWaterFogPixelShader_1;
+extern unsigned int g_uiWaterFogDeclHighFlags_3, g_uiWaterFogPassFlags_7;
 inline unsigned int FloatBits(float value)
 {
     return *(unsigned int*)&value;
 }
 // Sets vertex/pixel shaders, render-state values and DAT flags on eight global ShaderPass objects, adding a configured stage to four of them.
 // @fnv 0x00c02340
-// src: COMMUNITY 0x00c02340
+// src: XBOX_RETAIL_PDB 0x00c02340
 // pdb: ShadowLightShader::PresetWaterFogPasses_2x | ShadowLightShader_Preset_2x.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShadowLightShader_PresetWaterFogPasses_2x()
 {
     ShaderPassPointer pass;
     ShaderStagePointer stage;
-    pass = DAT_011feb58;
-    pass->vertexShader = DAT_011fdfcc;
-    pass->pixelShader = DAT_011fdc70;
+    pass = g_spWaterFogPass_0;
+    pass->vertexShader = g_spWaterFogVertexShader_0;
+    pass->pixelShader = g_spWaterFogPixelShader_0;
     pass->GetState()->SetNodeValue(168, 3, 1);
-    pass->GetState()->SetNodeValue(195, FloatBits(DAT_01200458), 1);
-    DAT_011fd7e0 = 16388;
-    DAT_011fcc00 = 0x140040;
-    pass = DAT_011feb5c;
-    pass->vertexShader = DAT_011fdfd0;
-    pass->pixelShader = DAT_011fdc70;
+    pass->GetState()->SetNodeValue(195, FloatBits(g_fDecalDepthBias), 1);
+    g_uiWaterFogDeclLowFlags_0 = 16388;
+    g_uiWaterFogPassFlags_0 = 0x140040;
+    pass = g_spWaterFogPass_1;
+    pass->vertexShader = g_spWaterFogVertexShader_1;
+    pass->pixelShader = g_spWaterFogPixelShader_0;
     pass->GetState()->SetNodeValue(168, 3, 1);
-    pass->GetState()->SetNodeValue(195, FloatBits(DAT_01200458), 1);
-    DAT_011fd7e4 = 34816;
-    DAT_011fcc04 = 0x140040;
-    pass = DAT_011feb70;
+    pass->GetState()->SetNodeValue(195, FloatBits(g_fDecalDepthBias), 1);
+    g_uiWaterFogDeclHighFlags_0 = 34816;
+    g_uiWaterFogPassFlags_1 = 0x140040;
+    pass = g_spWaterFogPass_2;
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 1, 2, true);
     pass->NiD3DPass_SetStage(pass->unk14, stage.object);
-    pass->vertexShader = DAT_011fdfd4;
-    pass->pixelShader = DAT_011fdc74;
+    pass->vertexShader = g_spWaterFogVertexShader_2;
+    pass->pixelShader = g_spWaterFogPixelShader_1;
     pass->GetState()->SetNodeValue(168, 3, 1);
-    pass->GetState()->SetNodeValue(195, FloatBits(DAT_01200458), 1);
-    DAT_011fd7f8 = 16388;
-    DAT_011fcc18 = 0x140040;
-    pass = DAT_011feb74;
+    pass->GetState()->SetNodeValue(195, FloatBits(g_fDecalDepthBias), 1);
+    g_uiWaterFogDeclLowFlags_1 = 16388;
+    g_uiWaterFogPassFlags_2 = 0x140040;
+    pass = g_spWaterFogPass_3;
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 1, 2, true);
     pass->NiD3DPass_SetStage(pass->unk14, stage.object);
-    pass->vertexShader = DAT_011fdfd8;
-    pass->pixelShader = DAT_011fdc74;
+    pass->vertexShader = g_spWaterFogVertexShader_3;
+    pass->pixelShader = g_spWaterFogPixelShader_1;
     pass->GetState()->SetNodeValue(168, 3, 1);
-    pass->GetState()->SetNodeValue(195, FloatBits(DAT_01200458), 1);
-    DAT_011fd7fc = 34816;
-    DAT_011fcc1c = 0x140040;
-    pass = DAT_011feb88;
-    pass->vertexShader = DAT_011fdfdc;
-    pass->pixelShader = DAT_011fdc70;
+    pass->GetState()->SetNodeValue(195, FloatBits(g_fDecalDepthBias), 1);
+    g_uiWaterFogDeclHighFlags_1 = 34816;
+    g_uiWaterFogPassFlags_3 = 0x140040;
+    pass = g_spWaterFogPass_4;
+    pass->vertexShader = g_spWaterFogVertexShader_4;
+    pass->pixelShader = g_spWaterFogPixelShader_0;
     pass->GetState()->SetNodeValue(168, 3, 1);
-    pass->GetState()->SetNodeValue(195, FloatBits(DAT_01200458), 1);
-    DAT_011fd810 = 16388;
-    DAT_011fcc30 = 0x140040;
-    pass = DAT_011feb8c;
-    pass->vertexShader = DAT_011fdfe0;
-    pass->pixelShader = DAT_011fdc70;
+    pass->GetState()->SetNodeValue(195, FloatBits(g_fDecalDepthBias), 1);
+    g_uiWaterFogDeclLowFlags_2 = 16388;
+    g_uiWaterFogPassFlags_4 = 0x140040;
+    pass = g_spWaterFogPass_5;
+    pass->vertexShader = g_spWaterFogVertexShader_5;
+    pass->pixelShader = g_spWaterFogPixelShader_0;
     pass->GetState()->SetNodeValue(168, 3, 1);
-    pass->GetState()->SetNodeValue(195, FloatBits(DAT_01200458), 1);
-    DAT_011fd814 = 34816;
-    DAT_011fcc34 = 0x140040;
-    pass = DAT_011feba0;
+    pass->GetState()->SetNodeValue(195, FloatBits(g_fDecalDepthBias), 1);
+    g_uiWaterFogDeclHighFlags_2 = 34816;
+    g_uiWaterFogPassFlags_5 = 0x140040;
+    pass = g_spWaterFogPass_6;
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 1, 2, true);
     pass->NiD3DPass_SetStage(pass->unk14, stage.object);
-    pass->vertexShader = DAT_011fdfe4;
-    pass->pixelShader = DAT_011fdc74;
+    pass->vertexShader = g_spWaterFogVertexShader_6;
+    pass->pixelShader = g_spWaterFogPixelShader_1;
     pass->GetState()->SetNodeValue(168, 3, 1);
-    pass->GetState()->SetNodeValue(195, FloatBits(DAT_01200458), 1);
-    DAT_011fd828 = 16388;
-    DAT_011fcc48 = 0x140040;
-    pass = DAT_011feba4;
+    pass->GetState()->SetNodeValue(195, FloatBits(g_fDecalDepthBias), 1);
+    g_uiWaterFogDeclLowFlags_3 = 16388;
+    g_uiWaterFogPassFlags_6 = 0x140040;
+    pass = g_spWaterFogPass_7;
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 1, 2, true);
     pass->NiD3DPass_SetStage(pass->unk14, stage.object);
-    pass->vertexShader = DAT_011fdfe8;
-    pass->pixelShader = DAT_011fdc74;
+    pass->vertexShader = g_spWaterFogVertexShader_7;
+    pass->pixelShader = g_spWaterFogPixelShader_1;
     pass->GetState()->SetNodeValue(168, 3, 1);
-    pass->GetState()->SetNodeValue(195, FloatBits(DAT_01200458), 1);
-    DAT_011fd82c = 34816;
-    DAT_011fcc4c = 0x140040;
+    pass->GetState()->SetNodeValue(195, FloatBits(g_fDecalDepthBias), 1);
+    g_uiWaterFogDeclHighFlags_3 = 34816;
+    g_uiWaterFogPassFlags_7 = 0x140040;
 }
 }
 
@@ -12593,11 +12615,11 @@ struct __declspec(novtable) ISBaseA
     int unk60;
     int unk64;
     int unk68;
-    void FUN_00be2200();
-    void FUN_00be0870();
+    void BSShader_Class();
+    void BSShader_Initialize();
     ISBaseA()
     {
-        FUN_00be2200();
+        BSShader_Class();
     }
 };
 struct __declspec(novtable) ISBaseB
@@ -12624,10 +12646,10 @@ struct __declspec(novtable) ISBaseB
     int unk4c;
     int unk50;
     int unk54;
-    void FUN_00ba4080();
+    void ConstructImageSpaceEffect_Class();
     ISBaseB()
     {
-        FUN_00ba4080();
+        ConstructImageSpaceEffect_Class();
     }
 };
 struct ISRefObj
@@ -12649,27 +12671,29 @@ struct ISEffect : ISBaseA, ISBaseB
     void SetupRenderer();
     ISEffect();
 };
-// Constructs an ISEffect, sets unk68 to 0x18, calls FUN_00be0870 and SetupRenderer.
+// Constructs an ISEffect, sets unk68 to 0x18, calls BSShader_Initialize and SetupRenderer.
 // @fnv 0x00c04570
+// src: GUESS 0x00c04570 (confidence: high)
 // pdb: D3DDevice_SetTexture_Inline | ImageSpaceShader.obj | debug, object-file run extension, low
 // pdb params: pDevice, Sampler, pTexture
 // pdb locals: fetchConstant, pendingMask3
 ISEffect::ISEffect()
 {
     unk68 = 0x18;
-    FUN_00be0870();
+    BSShader_Initialize();
     SetupRenderer();
 }
 
 template <> __declspec(noalias) void NiTArray<ImageSpaceEffectParam*, NiTMallocInterface<ImageSpaceEffectParam*> >::SetAt(unsigned int, ImageSpaceEffectParam* const&) throw();
 
-struct FUN_00c056a0 : ImageSpaceEffect
+struct DestroyEffectParamList_Class : ImageSpaceEffect
 {
-    virtual ~FUN_00c056a0();
+    virtual ~DestroyEffectParamList_Class();
 };
 // Destroys the first element of pEffectParamList if it is non-null, then clears the slot.
 // @fnv 0x00c056a0
-FUN_00c056a0::~FUN_00c056a0()
+// src: GUESS 0x00c056a0 (confidence: medium)
+DestroyEffectParamList_Class::~DestroyEffectParamList_Class()
 {
     if (pEffectParamList.m_pBase[0])
     {
@@ -12745,7 +12769,7 @@ struct D3DPassStageBinding
 inline void NiD3DPass::SetRenderState(unsigned int state, unsigned int value, bool save)
 {
     if (!m_pkRenderStateGroup)
-        m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(FUN_00e7f5d0());
+        m_pkRenderStateGroup = reinterpret_cast<D3DRenderStateGroup*>(GetFreeRenderStateGroup());
     reinterpret_cast<ElemObj*>(m_pkRenderStateGroup)->SetNodeValue(state, value, save);
 }
 
@@ -12866,7 +12890,7 @@ struct Target04120
 
     bool ConfigureBeam();
 };
-// Allocates beam stages, sets shader render states, copies texture and property references, and stores the shader pointer in DAT_0126f74c.
+// Allocates beam stages, sets shader render states, copies texture and property references, and stores the shader pointer in g_pCurrentShaderObject_0126f74c.
 // @fnv 0x00c04120
 bool Target04120::ConfigureBeam()
 {
@@ -12898,11 +12922,11 @@ bool Target04120::ConfigureBeam()
         }
     }
     m_shader->SetPixelShader(reinterpret_cast<NiD3DPixelShader*>(m_property));
-    DAT_0126f74c = reinterpret_cast<int>(m_shader);
+    g_pCurrentShaderObject_0126f74c = reinterpret_cast<int>(m_shader);
     return true;
 }
 
-namespace fnv_00c0fdc0 {
+namespace fnv_PresetADTSPasses_2x {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 struct ShaderRefPointer
@@ -12925,7 +12949,7 @@ struct RenderStateBlock
 {
     void SetNodeValue(unsigned int, unsigned int, bool);
 };
-RenderStateBlock* FUN_00e7f5d0();
+RenderStateBlock* GetFreeRenderStateGroup();
 struct ShaderStage
 {
     unsigned int unk00;
@@ -12974,7 +12998,7 @@ struct ShaderStagePointer
 };
 void AssignStageFromPool(ShaderStagePointer*);
 void ConfigureBeamStage(ShaderStage*, unsigned int, unsigned int, unsigned int, bool);
-extern unsigned int DAT_011f9534;
+extern unsigned int g_spAttenuationTexture;
 struct ShaderPass
 {
     unsigned int unk00;
@@ -13007,12 +13031,12 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void ReturnPassToPool();
     void NiD3DPass_SetStage(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
         if (!state)
-            state = FUN_00e7f5d0();
+            state = GetFreeRenderStateGroup();
         return state;
     }
 };
@@ -13024,14 +13048,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -13050,22 +13074,22 @@ extern ShaderPass* passVariant4;
 extern ShaderPass* passVariant5;
 extern ShaderPass* passVariant6;
 extern ShaderPass* passVariant7;
-extern unsigned int DAT_011fcee4;
-extern unsigned int DAT_011fcee8;
-extern unsigned int DAT_011fcf10;
-extern unsigned int DAT_011fcf14;
-extern unsigned int DAT_011fcf3c;
-extern unsigned int DAT_011fcf40;
-extern unsigned int DAT_011fcf68;
-extern unsigned int DAT_011fcf6c;
-extern unsigned int DAT_011fc304;
-extern unsigned int DAT_011fc308;
-extern unsigned int DAT_011fc330;
-extern unsigned int DAT_011fc334;
-extern unsigned int DAT_011fc35c;
-extern unsigned int DAT_011fc360;
-extern unsigned int DAT_011fc388;
-extern unsigned int DAT_011fc38c;
+extern unsigned int g_uiParallaxADTSPassValue780_0;
+extern unsigned int g_uiParallaxADTSPassValue780_1;
+extern unsigned int g_uiParallaxADTSPassValue7F0_0;
+extern unsigned int g_uiParallaxADTSPassValue7F0_1;
+extern unsigned int g_uiParallaxADTSPassValue780_2;
+extern unsigned int g_uiParallaxADTSPassFlags_0;
+extern unsigned int g_uiParallaxADTSPassFlags_1;
+extern unsigned int g_uiParallaxADTSPassFlags_2;
+extern unsigned int g_uiParallaxADTSPassValue2C_0;
+extern unsigned int g_uiParallaxADTSPassValue3C_0;
+extern unsigned int g_uiParallaxADTSPassValue2C_1;
+extern unsigned int g_uiParallaxADTSPassValue3C_1;
+extern unsigned int g_uiParallaxADTSPassValue2C_2;
+extern unsigned int g_uiParallaxADTSPassValue3C_2;
+extern unsigned int g_uiParallaxADTSPassValue2C_3;
+extern unsigned int g_uiParallaxADTSPassValue3C_3;
 struct ShaderSetup
 {
     unsigned int unk00;
@@ -13169,13 +13193,13 @@ __forceinline void ConfigureSpecialStage(ShaderPass* pass, ShaderStagePointer& s
 {
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 5, 3, 0, true);
-    stage.object->texture = DAT_011f9534;
+    stage.object->texture = g_spAttenuationTexture;
     stage.object->unk0c = 1;
     pass->NiD3DPass_SetStage(5, stage.object);
 }
 // Configures the eight global shader pass variants by setting up their stages, vertex and pixel shaders, render states, and associated global values.
 // @fnv 0x00c0fdc0
-// src: COMMUNITY 0x00c0fdc0
+// src: XBOX_RETAIL_PDB 0x00c0fdc0
 // pdb: ParallaxShader::PresetADTSPasses_2x | ParallaxShader_Preset.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void ShaderSetup::ParallaxShader_PresetADTSPasses_2x()
@@ -13201,8 +13225,8 @@ void ShaderSetup::ParallaxShader_PresetADTSPasses_2x()
     pass->GetState()->SetNodeValue(7, 1, true);
     pass->GetState()->SetNodeValue(23, 4, true);
     pass->GetState()->SetNodeValue(14, 1, true);
-    DAT_011fcee4 = 0x780;
-    DAT_011fc304 = 0x2c;
+    g_uiParallaxADTSPassValue780_0 = 0x780;
+    g_uiParallaxADTSPassValue2C_0 = 0x2c;
     pass = passVariant1;
     if (pass->Count() < 8)
     {
@@ -13222,8 +13246,8 @@ void ShaderSetup::ParallaxShader_PresetADTSPasses_2x()
     pass->GetState()->SetNodeValue(7, 1, true);
     pass->GetState()->SetNodeValue(23, 4, true);
     pass->GetState()->SetNodeValue(14, 1, true);
-    DAT_011fcee8 = 0x780;
-    DAT_011fc308 = 0x3c;
+    g_uiParallaxADTSPassValue780_1 = 0x780;
+    g_uiParallaxADTSPassValue3C_0 = 0x3c;
     pass = passVariant2;
     if (pass->Count() < 8)
     {
@@ -13243,8 +13267,8 @@ void ShaderSetup::ParallaxShader_PresetADTSPasses_2x()
     pass->GetState()->SetNodeValue(7, 1, true);
     pass->GetState()->SetNodeValue(23, 4, true);
     pass->GetState()->SetNodeValue(14, 1, true);
-    DAT_011fcf10 = 0x7f0;
-    DAT_011fc330 = 0x2c;
+    g_uiParallaxADTSPassValue7F0_0 = 0x7f0;
+    g_uiParallaxADTSPassValue2C_1 = 0x2c;
     pass = passVariant3;
     if (pass->Count() < 8)
     {
@@ -13264,8 +13288,8 @@ void ShaderSetup::ParallaxShader_PresetADTSPasses_2x()
     pass->GetState()->SetNodeValue(7, 1, true);
     pass->GetState()->SetNodeValue(23, 4, true);
     pass->GetState()->SetNodeValue(14, 1, true);
-    DAT_011fcf14 = 0x7f0;
-    DAT_011fc334 = 0x3c;
+    g_uiParallaxADTSPassValue7F0_1 = 0x7f0;
+    g_uiParallaxADTSPassValue3C_1 = 0x3c;
     pass = passVariant4;
     if (pass->Count() < 8)
     {
@@ -13285,8 +13309,8 @@ void ShaderSetup::ParallaxShader_PresetADTSPasses_2x()
     pass->GetState()->SetNodeValue(7, 1, true);
     pass->GetState()->SetNodeValue(23, 4, true);
     pass->GetState()->SetNodeValue(14, 1, true);
-    DAT_011fcf3c = 0x780;
-    DAT_011fc35c = 0x2c;
+    g_uiParallaxADTSPassValue780_2 = 0x780;
+    g_uiParallaxADTSPassValue2C_2 = 0x2c;
     pass = passVariant5;
     if (pass->Count() < 8)
     {
@@ -13306,8 +13330,8 @@ void ShaderSetup::ParallaxShader_PresetADTSPasses_2x()
     pass->GetState()->SetNodeValue(7, 1, true);
     pass->GetState()->SetNodeValue(23, 4, true);
     pass->GetState()->SetNodeValue(14, 1, true);
-    DAT_011fcf40 = 0x780;
-    DAT_011fc360 = 0x3c;
+    g_uiParallaxADTSPassFlags_0 = 0x780;
+    g_uiParallaxADTSPassValue3C_2 = 0x3c;
     pass = passVariant6;
     if (pass->Count() < 8)
     {
@@ -13327,8 +13351,8 @@ void ShaderSetup::ParallaxShader_PresetADTSPasses_2x()
     pass->GetState()->SetNodeValue(7, 1, true);
     pass->GetState()->SetNodeValue(23, 4, true);
     pass->GetState()->SetNodeValue(14, 1, true);
-    DAT_011fcf68 = 0x7f0;
-    DAT_011fc388 = 0x2c;
+    g_uiParallaxADTSPassFlags_1 = 0x7f0;
+    g_uiParallaxADTSPassValue2C_3 = 0x2c;
     pass = passVariant7;
     if (pass->Count() < 8)
     {
@@ -13348,7 +13372,7 @@ void ShaderSetup::ParallaxShader_PresetADTSPasses_2x()
     pass->GetState()->SetNodeValue(7, 1, true);
     pass->GetState()->SetNodeValue(23, 4, true);
     pass->GetState()->SetNodeValue(14, 1, true);
-    DAT_011fcf6c = 0x7f0;
-    DAT_011fc38c = 0x3c;
+    g_uiParallaxADTSPassFlags_2 = 0x7f0;
+    g_uiParallaxADTSPassValue3C_3 = 0x3c;
 }
-}  // namespace fnv_00c0fdc0
+}  // namespace fnv_PresetADTSPasses_2x

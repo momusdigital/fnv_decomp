@@ -7,20 +7,20 @@ typedef unsigned char u8;
 typedef unsigned __int64 u64;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(u32);
-extern "C" long (__stdcall* DAT_00fdf1ec)(volatile long*, long);
+extern "C" long (__stdcall* g_pfnInterlockedExchangeAdd)(volatile long*, long);
 extern "C" u64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
-extern "C" u32 DAT_0126835c;
+extern "C" u32 g_pMonitorStream_0126835c;
 
-extern const char str_010d3e68[];
-extern const char str_010cd3d8[];
-extern const char str_010c41f8[];
-extern const char str_010d3e4c[];
-extern const char str_010d3e38[];
-extern const char str_010cc5bc[];
-extern const char str_010cc5e4[];
-extern const char str_010cc5d8[];
-extern const char str_01076f38[];
+extern const char str_TtBroadphase[];
+extern const char str_TtWaitForExport[];
+extern const char g_CFFCF0TimerEnd_010c41f8_2[];
+extern const char str_TtWaitForSolverCallbacks[];
+extern const char str_LtAddRemoveAgnts[];
+extern const char str_StInit[];
+extern const char str_StRemoveAgt[];
+extern const char str_StAddAgt[];
+extern const char str_Lt_01076f38[];
 
 struct StepWords { u32 start, end, delta, inverseDelta; };
 struct BreachWords {u32 word0,word1,word2,word3;};
@@ -75,7 +75,7 @@ struct S93ba0_Cmd {
 
 __forceinline void S93ba0_timer(const char* name, const char* extra = 0)
 {
-    S93ba0_Stream* s = (S93ba0_Stream*)TlsGetValue(DAT_0126835c);
+    S93ba0_Stream* s = (S93ba0_Stream*)TlsGetValue(g_pMonitorStream_0126835c);
     S93ba0_Cmd* c = (S93ba0_Cmd*)s->current;
     if ((char*)c < s->limit) {
         c->name = name;
@@ -212,7 +212,7 @@ struct S93ba0_Conn {
 };
 
 struct S93ba0_Stager {
-    void FUN_00cf70f0(S93ba0_Pair* deletedPairs, int numDeletedPairs);
+    void removePairs(S93ba0_Pair* deletedPairs, int numDeletedPairs);
     void hkpTypedBroadPhaseDispatcher_addPairs(S93ba0_Pair* newPairs, int numNewPairs, void* extra);
 };
 
@@ -422,7 +422,7 @@ struct S93ba0_Device {
     int unk334;
     int unk338;
     int pairCapacity;
-    void FUN_00c911d0(int v);
+    void EnterLock(int v);
     void hkpWorld_unlockIslandForConstraintUpdate(int v);
 };
 
@@ -588,7 +588,7 @@ _ReadWriteBarrier();
         job->pitch = (u16)pitch;
 }
 // @fnv 0x00d93ba0
-// src: COMMUNITY 0x00d93ba0
+// src: XBOX_RETAIL_PDB 0x00d93ba0
 // pdb: hkpSingleThreadedJobsOnIsland::cpuBroadPhaseJob | hkpCpuBroadPhaseJob.obj | retail, string-set bridge, high
 // pdb params: tl, jobQueue, nextJobOut
 // pdb locals: delPairs, newPairs, assertBuf, ostr
@@ -603,7 +603,7 @@ void* __cdecl hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(S93ba0_Owner* tl, S
     char* marker; int last;
     int index; S93ba0_Conn** conn;
     S93ba0_Setup* setup = job->setup;
-    S93ba0_timer( str_010d3e68);
+    S93ba0_timer( str_TtBroadphase);
     if (job->block->pending && tl->device->enabled &&
         (setup->newFlags & 12) && !(setup->oldFlags & 12))
         hkpWorldOperationUtil_markIslandInactiveMt(tl->device, setup);
@@ -622,13 +622,13 @@ void* __cdecl hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(S93ba0_Owner* tl, S
     if (block->numThreads == 1)
         { prev = *ref; *ref = prev - 1; }
     else
-        prev = DAT_00fdf1ec(ref, -1);
+        prev = g_pfnInterlockedExchangeAdd(ref, -1);
 
     if (prev == block->numThreads) {
         if (marker) {
-            S93ba0_timer( str_010cd3d8);
+            S93ba0_timer( str_TtWaitForExport);
             while (*(volatile char*)marker != 1 && *(volatile char*)marker != 2) {}
-            S93ba0_timer( str_010c41f8);
+            S93ba0_timer( g_CFFCF0TimerEnd_010c41f8_2);
         }
         if (block->chunks) {
             total = 0;
@@ -650,36 +650,36 @@ void* __cdecl hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(S93ba0_Owner* tl, S
         *marker = 2;
     } else {
         if (*marker != 2) {
-            S93ba0_timer( str_010d3e4c);
+            S93ba0_timer( str_TtWaitForSolverCallbacks);
             while (*(volatile char*)marker != 2) {}
-            S93ba0_timer( str_010c41f8);
+            S93ba0_timer( g_CFFCF0TimerEnd_010c41f8_2);
         }
         if (block->numThreads <= 2)
             left = -1;
         else
-            left = DAT_00fdf1ec(ref, -1) - 1;
+            left = g_pfnInterlockedExchangeAdd(ref, -1) - 1;
     }
 
     if (first.m_iElementCount + second.m_iElementCount > 0) {
-        S93ba0_timer( str_010d3e38, str_010cc5bc);
+        S93ba0_timer( str_LtAddRemoveAgnts, str_StInit);
         conn = setup->conn;
         S93ba0_Device* device = (S93ba0_Device*)tl->device;
         if (first.m_iElementCount + second.m_iElementCount > 0) {
-            S93ba0_timer( str_010cc5e4);
-            device->FUN_00c911d0((*conn)->lockId);
-            device->stager->FUN_00cf70f0(second.m_data, second.m_iElementCount);
+            S93ba0_timer( str_StRemoveAgt);
+            device->EnterLock((*conn)->lockId);
+            device->stager->removePairs(second.m_data, second.m_iElementCount);
             const int needed = first.m_iElementCount;
             if (!hkMemoryRouter_getInstance()->getBlockAlloc()->hasSpace(needed << 10)) {
                 device->hkpWorld_unlockIslandForConstraintUpdate((*conn)->lockId);
             } else {
-                S93ba0_timer( str_010cc5d8);
+                S93ba0_timer( str_StAddAgt);
                 char* extra = device->extra;
                 device->stager->hkpTypedBroadPhaseDispatcher_addPairs(
                     first.m_data, first.m_iElementCount, extra ? extra + 8 : 0);
                 device->hkpWorld_unlockIslandForConstraintUpdate((*conn)->lockId);
             }
         }
-        S93ba0_timer( str_01076f38);
+        S93ba0_timer( str_Lt_01076f38);
     }
 
     if (left == last) {
@@ -727,10 +727,10 @@ initNext(job,dev,param,count,cap,pitch);
             job->blocks = hkpAgentSectorHeader_allocate(n, 16);
             job->numBlocks = (u16)n;
         }
-        S93ba0_timer( str_010c41f8);
+        S93ba0_timer( g_CFFCF0TimerEnd_010c41f8_2);
         return jobQueue->hkJobQueue_finishAddAndGetNextJob(0, 1, job, 0);
     } else {
-        S93ba0_timer( str_010c41f8);
+        S93ba0_timer( g_CFFCF0TimerEnd_010c41f8_2);
         return jobQueue->ProcessCallback(job, job, 0);
     }
 

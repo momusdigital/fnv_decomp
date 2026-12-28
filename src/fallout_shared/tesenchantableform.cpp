@@ -9,6 +9,7 @@ TESForm* GetFormByID(unsigned int formID);
 int Warning(const char* format, ...);
 
 // @fnv 0x004830a0
+// src: XBOX_DEBUG_PDB 0x004830a0
 // pdb: TESEnchantableForm::TESEnchantableForm | TESEnchantableForm.obj | debug, upstream name already matches, high
 TESEnchantableForm::TESEnchantableForm()
 {
@@ -17,6 +18,7 @@ TESEnchantableForm::TESEnchantableForm()
 
 // Resolves the form's enchantment by form ID, warns when it is missing or has an invalid effect trigger, and clears it on failure.
 // @fnv 0x00483210
+// src: XBOX_RETAIL_PDB 0x00483210
 // pdb: TESEnchantableForm::InitItem | TESEnchantableForm.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: tempint
@@ -44,7 +46,7 @@ void TESEnchantableForm::InitItem(TESForm* apOwner)
                 Warning("MASTERFILE: Unable to find enchanting (%08X) on unknown owner.", formID);
         }
 
-        if (pFormEnchanting && apOwner && !pFormEnchanting->FUN_004094f0(apOwner))
+        if (pFormEnchanting && apOwner && !pFormEnchanting->IsValidObject_004094f0(apOwner))
         {
             Warning(
                 "MASTERFILE: Enchanting (%08X) '%s' has invalid effect trigger type or effect for object (%08X) '%s'.",
@@ -60,10 +62,11 @@ void TESEnchantableForm::SetFormEnchantmentAmount(unsigned short amount)
     iAmountofEnchantment = amount;
 }
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int a, unsigned int b);
-void __cdecl TESForm_AddChunk_00485950(unsigned int aeChunkID, unsigned int aiData);
+void __cdecl AddChunk_00485910(unsigned int a, unsigned int b);
+void __cdecl AddChunk_00485950(unsigned int aeChunkID, unsigned int aiData);
 
 // @fnv 0x0047bd70
+// src: XBOX_RETAIL_PDB 0x0047bd70
 // pdb: TESEnchantableForm::Save | TESEnchantableForm.obj | retail, upstream name already matches, high
 // pdb locals: tempint
 void TESEnchantableForm::Save()
@@ -72,11 +75,11 @@ void TESEnchantableForm::Save()
     if (pFormEnchanting != 0)
     {
         tempint = pFormEnchanting->GetFormID();
-        TESForm_AddChunk_00485910(0x4d544945, tempint);
+        AddChunk_00485910(0x4d544945, tempint);
     }
     if (iAmountofEnchantment != 0)
     {
-        TESForm_AddChunk_00485950(0x544d4145, iAmountofEnchantment);
+        AddChunk_00485950(0x544d4145, iAmountofEnchantment);
     }
 }
 
@@ -92,6 +95,7 @@ void TESEnchantableForm::InitializeComponent()
 
 // Returns true when the cast fails or the enchantment or enchantment amount differs.
 // @fnv 0x00483190
+// src: XBOX_RETAIL_PDB 0x00483190
 // pdb: TESEnchantableForm::CompareComponent | TESEnchantableForm.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pCompare
@@ -109,6 +113,7 @@ bool TESEnchantableForm::IsEqualToBase(BaseFormComponent* apCompareFC)
 
 // Casts apComponent to TESEnchantableForm and copies its enchantment, enchantment amount and casting type onto this form.
 // @fnv 0x00483100
+// src: XBOX_RETAIL_PDB 0x00483100
 // pdb: TESEnchantableForm::CopyComponent | TESEnchantableForm.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pCopy

@@ -8,21 +8,21 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // Placeholder declarations
-extern int DAT_010f1008;
-extern int DAT_0126fa34;
-void __cdecl FUN_00e98710();
+extern int NiUnsharedGeometryGroup_vtable;
+extern int g_pkGeometryGroupSingleton;
+void __cdecl NiGeometryGroup_Destruct();
 void __cdecl _delete(void*, unsigned int);
 
 
-// Restores the vtable, clears the global pointer if it refers to this object, calls FUN_00e98710, and optionally deletes the object.
+// Restores the vtable, clears the global pointer if it refers to this object, calls NiGeometryGroup_Destruct, and optionally deletes the object.
 // @fnv 0x00e94d30
 void* __thiscall NiUnsharedGeometryGroup::Destroy(unsigned int flags)
 {
     NiUnsharedGeometryGroup* pThis = this;
-    *(void**)pThis = &DAT_010f1008;
-    if (pThis == *(void**)&DAT_0126fa34)
-        *(void**)&DAT_0126fa34 = 0;
-    FUN_00e98710();
+    *(void**)pThis = &NiUnsharedGeometryGroup_vtable;
+    if (pThis == *(void**)&g_pkGeometryGroupSingleton)
+        *(void**)&g_pkGeometryGroupSingleton = 0;
+    NiGeometryGroup_Destruct();
     if (flags & 1)
         _delete(pThis, 0xc);
     return pThis;
@@ -68,7 +68,7 @@ struct FakeVB
 };
 // Releases the vertex buffer chip for the given stream index, clears its slot and deletes the chip.
 // @fnv 0x00e94ee0
-// src: XBOX_PDB 0x00e94ee0
+// src: XBOX_RETAIL_PDB 0x00e94ee0
 // pdb: NiUnsharedGeometryGroup::ReleaseChip | NiUnsharedGeometryGroup.obj | retail, upstream name already matches, high
 // pdb params: pkBuffData, uiStream
 // pdb locals: pkChip
@@ -119,11 +119,11 @@ struct NiSkinInstance;
 void* _fnv_zlib_memset(void*, int, unsigned int);
 // Removes the geometry buffer data stored at offset 0x28 of pkData, clears its chip array, deletes it and nulls the pointer.
 // @fnv 0x00e95140
-// src: XBOX_PDB 0x00e95140
+// src: GUESS 0x00e95140 (confidence: high)
 // pdb: NiDynamicGeometryGroup::RemoveObject | NiDynamicGeometryGroup.obj | retail, object-file run extension, low
 // pdb params: pkData
 // pdb locals: pkBuffData
-void __fastcall NiDynamicGeometryGroup_RemoveObject_00e95140(NiDynamicGeometryGroup* pkGroup, void*, NiGeometryData* pkData)
+void __fastcall ReleaseShapeBufferData(NiDynamicGeometryGroup* pkGroup, void*, NiGeometryData* pkData)
 {
     NiGeometryBufferData* pkBuffData = *(NiGeometryBufferData**)((char*)pkData + 0x28);
     if (pkBuffData)
@@ -138,11 +138,11 @@ void __fastcall NiDynamicGeometryGroup_RemoveObject_00e95140(NiDynamicGeometryGr
 
 void* _fnv_zlib_memset(void*, int, unsigned int);
 // @fnv 0x00e95190
-// src: XBOX_PDB 0x00e95190
+// src: GUESS 0x00e95190 (confidence: medium)
 // pdb: NiDynamicGeometryGroup::RemoveObject | NiDynamicGeometryGroup.obj | retail, object-file run extension, low
 // pdb params: pkData
 // pdb locals: pkBuffData
-void __fastcall NiDynamicGeometryGroup_RemoveObject_00e95190(NiDynamicGeometryGroup* pkGroup, void*, NiGeometryData* pkData)
+void __fastcall ReleaseSkinPartitionBufferData(NiDynamicGeometryGroup* pkGroup, void*, NiGeometryData* pkData)
 {
     NiGeometryBufferData* pkBuffData = *(NiGeometryBufferData**)((char*)pkData + 0x1c);
     if (pkBuffData)
@@ -156,9 +156,9 @@ void __fastcall NiDynamicGeometryGroup_RemoveObject_00e95190(NiDynamicGeometryGr
     }
 }
 
-extern int DAT_010f1008;
-extern int DAT_0126fa34;
-void __cdecl FUN_00e98710();
+extern int NiUnsharedGeometryGroup_vtable;
+extern int g_pkGeometryGroupSingleton;
+void __cdecl NiGeometryGroup_Destruct();
 void __cdecl _delete(void*, unsigned int);
 struct Direct3DDeviceInterface;
 struct NiScreenTexture;
@@ -351,7 +351,7 @@ struct IDirect3DDevice9_E94
     virtual long __stdcall CreateVertexBuffer(unsigned int Length, unsigned long Usage, unsigned long FVF, int Pool,
                                               IDirect3DVertexBuffer9_E94** ppVB, void** pSharedHandle);
 };
-extern bool DAT_0126f0d0;
+extern bool g_bUseDynamicTextures;
 class NiVBBlock;
 class NiVBDynamicSet;
 // NiVBChip.h is not available yet; retain the 0x20-byte chip layout used by the vertex-buffer allocation.
@@ -386,7 +386,7 @@ class NiVBChip : public NiMemObject
 // The shared unshared-group header does not declare this method; retain it as an ABI-compatible helper.
 // Creates a D3D vertex buffer sized for the stream and returns a new NiVBChip wrapping it with the given size and owning stream.
 // @fnv 0x00e94e30
-// src: XBOX_PDB 0x00e94e30
+// src: XBOX_RETAIL_PDB 0x00e94e30
 // pdb: NiUnsharedGeometryGroup::CreateChip | NiUnsharedGeometryGroup.obj | retail, upstream name already matches, high
 // pdb params: pkBuffData, uiStream
 // pdb locals: uiUsage, pkVB, uiBufferSize, eResult, pkChip
@@ -398,7 +398,7 @@ NiVBChip* __fastcall NiUnsharedGeometryGroup_CreateChip(NiUnsharedGeometryGroup*
     if (pkBuffData->m_bIsInitialized)
         uiUsage = 0x8 | 0x10;
     IDirect3DVertexBuffer9_E94* pkVB;
-    static_cast<IDirect3DDevice9_E94*>(pkGroup->m_pkD3DDevice)->CreateVertexBuffer(uiVBSize, uiUsage, pkBuffData->m_uiGroupIndex, DAT_0126f0d0 ? 0 : 1, &pkVB,
+    static_cast<IDirect3DDevice9_E94*>(pkGroup->m_pkD3DDevice)->CreateVertexBuffer(uiVBSize, uiUsage, pkBuffData->m_uiGroupIndex, g_bUseDynamicTextures ? 0 : 1, &pkVB,
                                           0);
     IDirect3DVertexBuffer9_E94* pkNewVB = pkVB;
     NiVBChip* pkChip = new NiVBChip;

@@ -21,15 +21,16 @@ struct Record
 {
     int unk00;
     unsigned short value;
-    void DestroyFields_00dffca0();
-    Record* FUN_00dffd50(unsigned int flags);
+    void DestroyFields();
+    Record* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00dffca0, and if flags has bit 0 set, notifies the manager from FUN_00c85750 with this record and value; returns this.
+// Calls DestroyFields, and if flags has bit 0 set, notifies the manager from hkMemoryRouter_getInstance with this record and value; returns this.
 // @fnv 0x00dffd50
+// src: EXE 0x00dffd50
 // pdb: hkpConvexPieceStreamData::`scalar deleting destructor' | hkpConvexPieceStreamDataClass.obj | retail, vtable slot, high
-Record* Record::FUN_00dffd50(unsigned int flags)
+Record* Record::ScalarDeletingDestructor(unsigned int flags)
 {
-    DestroyFields_00dffca0();
+    DestroyFields();
     if (flags & 1)
     {
         Holder* holder = hkMemoryRouter_getInstance();
@@ -60,14 +61,14 @@ struct BufferOwnerBase
     {}
 };
 
-struct FUN_00dffca0_cls : BufferOwnerBase
+struct DestroyFields_Class : BufferOwnerBase
 {
     unsigned int unk04;
     OwnedBuffer m_buf0;
     OwnedBuffer m_buf1;
     OwnedBuffer m_buf2;
 
-    void DestroyFields_00dffca0();
+    void DestroyFields();
 };
 
 static void ReleaseOwnedBuffer(OwnedBuffer& buf)
@@ -88,7 +89,7 @@ static void ReleaseOwnedBuffer(OwnedBuffer& buf)
 // @fnv 0x00dffca0
 // src: GUESS 0x00dffca0 (confidence: medium)
 // pdb: hkpConvexPieceStreamData::~hkpConvexPieceStreamData | hkpConvexPieceStreamDataClass.obj | retail, object-file run extension, low
-void FUN_00dffca0_cls::DestroyFields_00dffca0()
+void DestroyFields_Class::DestroyFields()
 {
     ReleaseOwnedBuffer(m_buf2);
     ReleaseOwnedBuffer(m_buf1);

@@ -9,7 +9,7 @@ __if_not_exists(__m128) { union __m128; }
 class Src;
 class ValidationResult;
 class hkVector4;
-class DisplayVectorCallLocal_00ddfd10;
+class hkpShapeDisplayBuilder_DisplayVectorCallLocal;
 class NiPoint3;
 class NiPoint3;
 struct NiPoint3;
@@ -29,10 +29,10 @@ public:
 
         void DecomposeToEulerAngles(float& x, float& y, float& z);
         void NiMatrix3_GetCol(unsigned int axis, NiPoint3& out);
-        void FUN_004769c0(int axis, const NiPoint3& value);
-        Mat FUN_004768c0();
-        Mat FUN_0043f8d0(const Mat& other);
-        NiPoint3 FUN_004b4500(const NiPoint3& value);
+        void SetCol(int axis, const NiPoint3& value);
+        Mat NiMatrix3_Transpose();
+        Mat Multiply_0043f8d0(const Mat& other);
+        NiPoint3 Transform_004b4500(const NiPoint3& value);
     };
 
     struct PlainVec
@@ -117,7 +117,7 @@ public:
     Transform& operator=(const Transform& rhs);
     Transform operator*(const Transform& rhs) const;
     Transform& Relative(Transform& out, const Transform& other);
-    Matrix FUN_004b45b0() const;
+    Matrix Inverse() const;
 
     __forceinline operator const Matrix&() const
     {
@@ -136,21 +136,21 @@ public:
     void setInverseFinal(const Transform& source);
     void setMulFinal(const Transform& a, const Transform& b);
     void setTranslation(const hkVector4& p);
-    void setTranslation(const DisplayVectorCallLocal_00ddfd10& p);
+    void setTranslation(const hkpShapeDisplayBuilder_DisplayVectorCallLocal& p);
     ValidationResult IsTransformValid(float tolerance);
 
     Transform* NiTransform_NiTransform();
-    void FUN_004b4880(Transform* out);
-    void FUN_004b4880(Transform& out);
-    Transform* FUN_004b4880(Transform* out) const;
-    NiPoint3* ComputeValue_00524c40(NiPoint3* out, const NiPoint3* point);
-    NiPoint3* ComputeValue_00524c40(NiPoint3* out, const NiPoint3* point) const;
+    void Invert_004b4880(Transform* out);
+    void Invert_004b4880(Transform& out);
+    Transform* Invert_004b4880(Transform* out) const;
+    NiPoint3* position_00524c40(NiPoint3* out, const NiPoint3* point);
+    NiPoint3* position_00524c40(NiPoint3* out, const NiPoint3* point) const;
     void bhkTransform_setIdentity();
-    Transform* FUN_0062c250(Transform* out, const Transform* other) const;
-    Transform FUN_0062c250(const Transform& rhs) const;
-    void FUN_008b42e0(Transform& out) const;
-    void FUN_00c6cd60(const Transform& other);
-    void FUN_00c6cd60(const Transform* other);
+    Transform* Multiply_0062c250(Transform* out, const Transform* other) const;
+    Transform Multiply_0062c250(const Transform& rhs) const;
+    void InvertNonUniform(Transform& out) const;
+    void AssignMatrix(const Transform& other);
+    void AssignMatrix(const Transform* other);
     void hkTransform_setMul(const Transform& aTb, const Transform& bTc);
     void hkTransform_setMul(const Transform* aTb, const Transform* bTc);
     void hkTransform_setMulInverseMul(Transform* a, Transform* b);
@@ -162,7 +162,7 @@ public:
     void hkRotation_renormalize();
     void setFromTransformNoScale(const Transform* other) throw();
     void BuildMatrixFromRotationScaleAndPosition(int value);
-    void Object_ForwardCall_00ce5300(Matrix43* out);
+    void ForwardToBuildRotationMatrix(Matrix43* out);
 
     static const Transform& GetIdentityTransform();
 };

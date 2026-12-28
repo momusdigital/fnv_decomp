@@ -45,7 +45,7 @@ public:
     __forceinline void set(const char* name, const void* object, const hkClass* pClassInfo)
     {
         m_name = name;
-        m_pReferencedResource.FUN_00d47770(object, pClassInfo);
+        m_pReferencedResource.hkRefVariant_View(object, pClassInfo);
         m_pClassName = m_pReferencedResource.hkRefVariant_getClass() ? m_pReferencedResource.hkRefVariant_getClass()->getName() : 0;
     }
 };
@@ -88,7 +88,7 @@ extern int hkRootLevelContainerClass; // src: XBOX_RETAIL_PDB 0x01268b54 (old: D
 void __cdecl hkpHavokSnapshot_save(hkResult* result, const void* object, const void* pClassInfo, int a3, int a4, int a5, int a6);
 
 // @fnv 0x00cc0bc0
-// src: HAVOK_LIB 0x00cc0bc0
+// src: XBOX_RETAIL_PDB 0x00cc0bc0
 // pdb: hkpHavokSnapshot::saveUnderRootLevel | hkpHavokSnapshot.obj | retail, upstream name already matches, high
 // pdb params: data, dataClass, writer, binaryFormat, targetLayout
 // pdb locals: container

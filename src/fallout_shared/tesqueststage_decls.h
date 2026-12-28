@@ -87,11 +87,11 @@ class Date
 
 extern Calendar g_calendar;
 extern PlayerCharacter* g_thePlayer;
-extern "C" ScriptVariableInfo* DAT_011cb8ec;
+extern "C" ScriptVariableInfo* g_pLoadingQuestScriptVariable;
 
 int __cdecl Warning();
 unsigned int __cdecl SetWarningState(bool enabled);
 void __cdecl BGSMessageWarningAuxiliary(int value);
-extern "C" const char DAT_0104ae98[];
-extern "C" const char DAT_0104ae54[];
+extern "C" const char str_MASTERFILEErrorsWereEncountered[];
+extern "C" const char str_MASTERFILEUnableToFindNextQuestOn[];
 #endif

@@ -12,7 +12,7 @@
 
 // 0x00c7f640 is hkVector4::_setTransformedPos; its matrix is the 64-byte hkTransform.
 
-struct B_00de7580
+struct DrawPointToPlaneConstraint_Class
 {
     __m128 unk00;
     __m128 unk10;
@@ -22,15 +22,15 @@ struct B_00de7580
     float unk44;
 };
 
-struct Arg_00de7580
+struct DrawPointToPlaneConstraint_Arg
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    B_00de7580* unk0c;
+    DrawPointToPlaneConstraint_Class* unk0c;
 };
 
-struct Render_00de7580
+struct DrawPointToPlaneConstraint_Render
 {
     virtual void slot00();
     virtual void slot01();
@@ -44,21 +44,21 @@ struct Render_00de7580
     virtual void draw(void*, void*, void*, int, int);
 };
 
-struct FUN_00e10a10_Obj
+struct hkpPrimitiveDrawer_setDisplayHandler_Class
 {
-    void hkpPrimitiveDrawer_setDisplayHandler(Render_00de7580* a1);
+    void hkpPrimitiveDrawer_setDisplayHandler(DrawPointToPlaneConstraint_Render* a1);
 };
 
-typedef void(__thiscall* VF5_00de7580)(void* self, void* p1, void* p2, void* p3, int p4, int p5);
+typedef void(__thiscall* DrawPointToPlaneConstraint)(void* self, void* p1, void* p2, void* p3, int p4, int p5);
 
 __m128* PackColorBigEndian(float red, float green, float blue, float alpha);
 
-struct ArgHolder_00de7580
+struct DrawPointToPlaneConstraint_ArgHolder
 {
-    Arg_00de7580* const value;
+    DrawPointToPlaneConstraint_Arg* const value;
 };
 
-struct FUN_00de7580_cls
+struct hkpConstraintDrawer
 {
     __m128 unk00;
     __m128 unk10;
@@ -72,17 +72,17 @@ struct FUN_00de7580_cls
     __m128 unk90;
     __m128 unkA0;
     __m128 unkB0;
-    FUN_00e10a10_Obj unkC0;
+    hkpPrimitiveDrawer_setDisplayHandler_Class unkC0;
 
-    void hkpConstraintDrawer_updateCommonParameters(Arg_00de7580* a1, hkTransform* refLocalToWorld, hkTransform* attLocalToWorld);
+    void hkpConstraintDrawer_updateCommonParameters(DrawPointToPlaneConstraint_Arg* a1, hkTransform* refLocalToWorld, hkTransform* attLocalToWorld);
     void hkpConstraintDrawer_drawPivots(int a1, int a2);
     void hkpConstraintDrawer_drawBodyFrames(int id, int tag);
-    void UpdateFields_00de7580(ArgHolder_00de7580 a1, Render_00de7580* a2, int a3, int a4);
+    void DrawPointToPlaneConstraint_00de7580(DrawPointToPlaneConstraint_ArgHolder a1, DrawPointToPlaneConstraint_Render* a2, int a3, int a4);
 };
 
 // @fnv 0x00de7580
-// src: GUESS 0x00de7580 (confidence: low)
-void FUN_00de7580_cls::UpdateFields_00de7580(ArgHolder_00de7580 a1, Render_00de7580* a2, int a3, int a4)
+// src: GUESS 0x00de7580 (confidence: medium)
+void hkpConstraintDrawer::DrawPointToPlaneConstraint_00de7580(DrawPointToPlaneConstraint_ArgHolder a1, DrawPointToPlaneConstraint_Render* a2, int a3, int a4)
 {
     // Pointer storage preserves the original uninitialized temporaries without adding a /GS cookie.
     __declspec(align(16)) void* transform44Storage[sizeof(hkTransform) / sizeof(void*)];
@@ -90,12 +90,12 @@ void FUN_00de7580_cls::UpdateFields_00de7580(ArgHolder_00de7580 a1, Render_00de7
     hkTransform& v44 = *reinterpret_cast<hkTransform*>(transform44Storage);
     hkTransform& v80 = *reinterpret_cast<hkTransform*>(transform80Storage);
     Vec4::Aligned result(Vec4::Uninitialized);
-    B_00de7580* b = a1.value->unk0c;
+    DrawPointToPlaneConstraint_Class* b = a1.value->unk0c;
 
     unkC0.hkpPrimitiveDrawer_setDisplayHandler(a2);
     hkpConstraintDrawer_updateCommonParameters(a1.value, &v44, &v80);
-    unk50.setTransformedPos_00c7f640(v44, reinterpret_cast<const hkVector4&>(b->unk30));
-    unk40.setTransformedPos_00c7f640(v80, reinterpret_cast<const hkVector4&>(b->unk20));
+    unk50.SetTransformedPoint_00c7f640(v44, reinterpret_cast<const hkVector4&>(b->unk30));
+    unk40.SetTransformedPoint_00c7f640(v80, reinterpret_cast<const hkVector4&>(b->unk20));
     hkpConstraintDrawer_drawPivots(a3, a4);
     hkpConstraintDrawer_drawBodyFrames(a3, a4);
 

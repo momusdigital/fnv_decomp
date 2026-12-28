@@ -5,6 +5,7 @@
 #include "../../../include/NiPoint3.h"
 
 // @fnv 0x00634110
+// src: XBOX_RETAIL_PDB 0x00634110
 // pdb: Clouds::Update | Clouds.obj | retail, upstream name already matches, high
 // pdb params: apSky, afSecondsPassed
 // pdb locals: pLastWeather, pCurrentWeather, i, pshadeProperty, fdelta, fCloudSpeed, kcolor, strfilename, ptestexture, pprop, spTex, ptex, pskyprop
@@ -12,7 +13,7 @@ void Clouds::Update(Sky* apSky, float afSecondsPassed)
 {
     SkyObject::Update(apSky, afSecondsPassed);
     TESWeather* m_pWeatherObject = apSky->TESMain_GetThread();
-    TESWeather* m_pPreviousWeather = apSky->FUN_00825c00();
+    TESWeather* m_pPreviousWeather = apSky->GetSection_00825c00();
     if (!m_pWeatherObject)
         return;
     for (int i = 0; i < GetOffset58(); ++i)
@@ -25,22 +26,22 @@ void Clouds::Update(Sky* apSky, float afSecondsPassed)
             float speed;
             float delta;
             CloudsColorController* controller =
-                (!spClouds[i]->FUN_0050d100()->GetControllers()
+                (!spClouds[i]->GetLightData()->GetControllers()
                      ? false
-                     : spClouds[i]->FUN_0050d100()->GetControllers()->FUN_00441110() == 13)
-                    ? (CloudsColorController*)spClouds[i]->FUN_0050d100()->GetControllers()
+                     : spClouds[i]->GetLightData()->GetControllers()->GetMinLevel_00441110() == 13)
+                    ? (CloudsColorController*)spClouds[i]->GetLightData()->GetControllers()
                     : 0;
             if (controller)
             {
                 NiColor color = GetPointAt(i);
                 controller->color = NiColorA(color.r, color.g, color.b, 1.0f);
             }
-            speed = m_pWeatherObject->GetCloudLayerSpeed(i, DAT_011cca6c.Float()->f, 0.0f);
+            speed = m_pWeatherObject->GetCloudLayerSpeed(i, fWeatherCloudSpeedMax.Float()->f, 0.0f);
             if (m_pPreviousWeather)
             {
                 speed *= apSky->Sky_GetCurrentWeatherPct();
                 speed += (1.0f - apSky->Sky_GetCurrentWeatherPct()) *
-                         m_pPreviousWeather->GetCloudLayerSpeed(i, DAT_011cca6c.Float()->f, 0.0f);
+                         m_pPreviousWeather->GetCloudLayerSpeed(i, fWeatherCloudSpeedMax.Float()->f, 0.0f);
             }
             delta = apSky->GetFieldCC() * afSecondsPassed * speed;
             AddToFloatArray((unsigned short)i, delta);
@@ -111,12 +112,13 @@ void Clouds::Update(Sky* apSky, float afSecondsPassed)
                 property->SkyShaderProperty_SetBlendValue(0.0f);
             }
         }
-        spClouds[i]->FUN_00450f90(!property || !property->BGSCameraShot_GetImagespaceTarget());
+        spClouds[i]->NiAVObject_SetAppCulled(!property || !property->BGSCameraShot_GetImagespaceTarget());
     }
 }
 
 // Loads Clouds.nif, attaches its 3D to parent, adds each geometry child to the cloud node, and sets the layer count.
 // @fnv 0x00633ed0
+// src: XBOX_RETAIL_PDB 0x00633ed0
 // pdb: Clouds::Initialize | Clouds.obj | retail, string-set bridge, high
 // pdb params: apSkyRoot
 // pdb locals: stream, model, inumlayers, pnode, inumchildren, i
@@ -139,9 +141,9 @@ void Clouds::Initialize(NiNode* apSkyRoot)
         build.children = build.root->NiNode_GetChildCount();
         for (int i = 0; i < build.children; ++i)
         {
-            if (build.root->FUN_0043b4a0(i)->IsGeometry())
+            if (build.root->NiNode_GetAt(i)->IsGeometry())
             {
-                spClouds[i] = (NiGeometry*)build.root->FUN_0043b4a0(i);
+                spClouds[i] = (NiGeometry*)build.root->NiNode_GetAt(i);
                 spRoot->AttachChildInAvailableSlot((NiAVObject*)(NiGeometry*)spClouds[i], true);
                 ++build.layers;
             }
@@ -151,6 +153,7 @@ void Clouds::Initialize(NiNode* apSkyRoot)
 }
 
 // @fnv 0x006340e0
+// src: XBOX_DEBUG_PDB 0x006340e0
 // pdb: Clouds::SetNumLayers | Clouds.obj | debug, object-file gap fill, medium
 // pdb params: aiNumLayers
 void Clouds::SetCloudCount(int count)
@@ -175,7 +178,7 @@ SkyTextureManager* Sky::GetTextureManager()
 
 // Assigns the fixed string to the cloud texture path at offset 0x74.
 // @fnv 0x00634900
-// src: XBOX_PDB 0x00634900
+// src: XBOX_DEBUG_PDB 0x00634900
 // pdb: SkyShaderProperty::SetTextureFile | Clouds.obj | debug, upstream name already matches, high
 // pdb params: aFilename
 void SkyShaderProperty::SetTextureFile(const NiFixedString& aFilename)
@@ -184,7 +187,7 @@ void SkyShaderProperty::SetTextureFile(const NiFixedString& aFilename)
 }
 
 // @fnv 0x009c8680
-// src: XBOX_PDB 0x009c8680
+// src: XBOX_DEBUG_PDB 0x009c8680
 // pdb: BGSCameraShot::GetImagespaceTarget | VATS.obj | debug, upstream name already matches, high
 NiTexture* SkyShaderProperty::BGSCameraShot_GetImagespaceTarget()
 {
@@ -201,6 +204,7 @@ void __fastcall InitializeCloudColor(NiColor* color)
 void __fastcall ClearCloudGeometry(Clouds*);
 
 // @fnv 0x00633e30
+// src: XBOX_RETAIL_PDB 0x00633e30
 // pdb: Clouds::~Clouds | Clouds.obj | retail, upstream name already matches, high
 Clouds::~Clouds()
 {

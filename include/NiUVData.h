@@ -31,14 +31,14 @@ public:
     virtual void GetViewerStrings(NiViewerStringsArray* apStrings);
 
     void Destructor();
-    void* FUN_00a45200(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
     void ReplaceUOffsetAnim(TimedAnimationKey* pkKeys, unsigned int uiNumKeys, unsigned int eType);
     void ReplaceVOffsetAnim(void* pkKeys, unsigned int uiNumKeys, int eType);
     void ReplaceUTilingAnim(void* pkKeys, unsigned int uiNumKeys, unsigned int eType);
     void ReplaceVTilingAnim(void* pkKeys, unsigned int uiNumKeys, unsigned int eType);
-    bool IsEqual_00a45090(NiUVData* pkOther);
-    void FUN_00a453a0(NiUVStream& kStream);
-    void FUN_00a45610(NiStreamX& kStream);
+    bool NiObject_IsEqual(NiUVData* pkOther);
+    void NiUVData_LoadBinary(NiUVStream& kStream);
+    void NiUVData_SaveBinary(NiStreamX& kStream);
     void AppendKeyNames(StrArr* pStrings);
     void ReplaceUOffsetKeys(NiUVKey* pkKeys, unsigned int uiNumKeys, NiUVKeyType eType);
     void ReplaceVOffsetKeys(NiUVKey* pkKeys, unsigned int uiNumKeys, NiUVKeyType eType);

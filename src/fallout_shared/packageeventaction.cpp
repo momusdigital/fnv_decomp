@@ -50,9 +50,10 @@ int Warning(const char*, ...);
 unsigned int SetWarningState(bool);
 void BGSMessageWarningAuxiliary(int);
 TESForm* GetFormByID(unsigned int);
-extern ScriptVariableInfo* DAT_011d66ac;
+extern ScriptVariableInfo* g_pLoadingScriptVariable;
 
 // @fnv 0x00680890
+// src: XBOX_DEBUG_PDB 0x00680890
 // pdb: TESCondition::TESCondition | TESCondition.obj | debug, call graph, medium
 PackageEventAction::PackageEventAction()
 {
@@ -61,6 +62,7 @@ PackageEventAction::PackageEventAction()
 }
 
 // @fnv 0x0067e190
+// src: XBOX_RETAIL_PDB 0x0067e190
 // pdb: PackageEventAction::InitItem | PackageEventAction.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: pidle, ptopic, tempint, iwarnings, iprevwarnings, pscriptname
@@ -112,6 +114,7 @@ void PackageEventAction::InitItem(TESForm* apOwner)
 
 // Loads a Script from a TESFile: reads variable, condition, data, reference and item/topic chunks, then discards the script if it has no data.
 // @fnv 0x0067dd20
+// src: XBOX_DEBUG_PDB 0x0067dd20
 // pdb: PackageEventAction::Load | PackageEventAction.obj | debug, call graph, high
 // pdb params: apFile
 // pdb locals: iid, bbreak, pMessage, tmpdata, n, pNewItem, tempID
@@ -135,15 +138,15 @@ void PackageEventAction::Load(TESFile* apFile)
         case 0x52564353:
             if (apFile->GetChunkID() == 0x44534c53)
             {
-                DAT_011d66ac = new ScriptVariableInfo;
-                DAT_011d66ac->Load(apFile);
-                ((Script*)pResultScript)->GetVariableList()->AddTail(DAT_011d66ac);
+                g_pLoadingScriptVariable = new ScriptVariableInfo;
+                g_pLoadingScriptVariable->Load(apFile);
+                ((Script*)pResultScript)->GetVariableList()->AddTail(g_pLoadingScriptVariable);
             }
-            else if (DAT_011d66ac)
+            else if (g_pLoadingScriptVariable)
             {
                 char* name = (char*)_alloca(apFile->GetChunkSize());
                 apFile->GetChunkData(name, 512);
-                DAT_011d66ac->name.Set(name, 0);
+                g_pLoadingScriptVariable->name.Set(name, 0);
             }
             break;
         case 0x52484353:
@@ -199,6 +202,7 @@ void PackageEventAction::Load(TESFile* apFile)
 }
 
 // @fnv 0x0067da80
+// src: XBOX_DEBUG_PDB 0x0067da80
 // pdb: PackageEventAction::~PackageEventAction | PackageEventAction.obj | debug, call graph, medium
 void PackageEventAction::Clear()
 {
@@ -208,7 +212,7 @@ void PackageEventAction::Clear()
 }
 
 extern "C" void TESForm_AddChunk(int);
-extern "C" void TESForm_AddChunk_00485910(int, int);
+extern "C" void AddChunk_00485910(int, int);
 // These operations are not declared by the shared Script header yet.
 // This adapter supplies only the missing methods, with no copied Script layout.
 struct PackageEventScriptMethods
@@ -217,6 +221,7 @@ struct PackageEventScriptMethods
     bool Script_CompareResultScripts(void*);
 };
 // @fnv 0x0067dc80
+// src: XBOX_RETAIL_PDB 0x0067dc80
 // pdb: PackageEventAction::Save | PackageEventAction.obj | retail, object-file run extension, high
 // pdb params: aeChunk
 // pdb locals: iid
@@ -224,11 +229,11 @@ void PackageEventAction::Save(int aeChunk)
 {
     TESForm_AddChunk(aeChunk);
     unsigned int iid = pIdle ? ((TESForm*)pIdle)->GetFormID() : 0;
-    TESForm_AddChunk_00485910(0x4d414e49, iid);
+    AddChunk_00485910(0x4d414e49, iid);
     iid = pTopic ? pTopic->GetFormID() : 0;
     if (pResultScript)
         ((PackageEventScriptMethods*)pResultScript)->Script_SaveResultScript();
-    TESForm_AddChunk_00485910(0x4d414e54, iid);
+    AddChunk_00485910(0x4d414e54, iid);
 }
 
 struct QuantityData

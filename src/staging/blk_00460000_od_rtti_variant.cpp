@@ -31,46 +31,46 @@
 #include "../../include/TESObject.h"
 #include "../../include/TESWorldSpace.h"
 
-struct FUN_004600f0_class
+struct GetByteAt618_Class
 {
     unsigned char GetByteAt618();
 };
-struct FUN_00460fb0_class
+struct InterfaceManager_GetHUDEffects_Class
 {
     void* InterfaceManager_GetHUDEffects();
 };
-struct FUN_00460fd0_class
+struct GetBGSDebrisList_Class
 {
     void* TESDataHandler_GetDebrisList();
 };
-struct FUN_004610f0_Class
+struct GetOffset70Ptr_Class
 {
     void* GetOffset70Ptr();
 };
-struct FUN_00462e60_Class
+struct SetByteAt428_Class
 {
     void SetByteAt428(unsigned char value);
 };
-struct FUN_00464f40_class
+struct NiTLargePrimitiveArray_TESForm
 {
-    void __thiscall SetVtableAndProcessState_00470110();
-    void __thiscall ForwardCall_00464f40();
+    void __thiscall NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Destruct();
+    void __thiscall NiTLargePrimitiveArray_TESForm_Destruct();
 };
-struct FUN_0046dcc0_class
+struct SetByteAtOffsetF4_Class
 {
     void __thiscall SetByteAtOffsetF4(unsigned char param);
 };
-struct FUN_0046dce0_class
+struct SetValue_Class_0046dce0
 {
     void TESGlobal_SetValue(float value);
 };
-void __cdecl FUN_00ec825b(char* p, unsigned int a, char const* b, char const* c, char const* d, char const* e);
+void __cdecl MakeFilePathSecure(char* p, unsigned int a, char const* b, char const* c, char const* d, char const* e);
 void __cdecl makepath(char* p, unsigned int a, char const* b, char const* c, char const* d, char const* e);
-struct FUN_0046e880_Class
+struct SetByteField_Class
 {
     void __thiscall SetByteField(int value);
 };
-struct FUN_0046e8c0_class
+struct Special_Class
 {
     bool TESObjectWEAP_IsEmbeddedWeapon();
 };
@@ -78,46 +78,46 @@ struct Arr
 {
     unsigned int* GetAt(int);
 };
-struct FUN_0046eb00_Class
+struct NiTexturingProperty
 {
     unsigned int GetSecondElement();
 };
-struct FUN_0046ebf0_Class
+struct GetMaskedShifted_Class
 {
     unsigned short GetMaskedShifted(unsigned short a, unsigned short b);
 };
-struct FUN_0046fdf0_class
+struct GetZero_Class
 {
     int __thiscall GetZero();
 };
-struct FUN_0046fe90_Class
+struct HasFlag_Class
 {
     bool HasFlag(signed char flag);
 };
-extern int DAT_01019a1c;
-struct FUN_00470040_class
+extern int NiTPrimitiveArray_PAVTESObjectCELL_vtable;
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR
 {
     int m_vft;
-    void FUN_004704e0(int a, int b);
-    FUN_00470040_class(int a, int b);
+    void ConstructCellArray_Class(int a, int b);
+    NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR(int a, int b);
 };
-extern int DAT_01019a2c;
-struct FUN_004700a0
+extern int NiTPrimitiveArray_PAVBGSAddonNode_vtable;
+struct ConstructAddonNodeArray_Class
 {
     void* vtbl;
-    void __thiscall FUN_00470550(int a, int b);
-    FUN_004700a0(int a, int b);
+    void __thiscall ConstructAddonNodeArrayBase(int a, int b);
+    ConstructAddonNodeArray_Class(int a, int b);
 };
 void* __fastcall ImpactImpactMap_NewItem(void*);
-struct FUN_004705c0_cls
+struct NiTPointerListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_NewItem_Class
 {
     void* __fastcall NiTPointerListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_NewItem();
 };
-struct FUN_00471110_Class
+struct SetField3DC_Class
 {
     void SetField3DC(float value);
 };
-struct FUN_00471de0_class
+struct TESFile_IsEndianSwapped_Class
 {
     bool TESFile_IsEndianSwapped();
 };
@@ -128,39 +128,39 @@ struct P03MM
 P03MM* __cdecl MemoryManager_Instance();
 void* __cdecl AllocateProduct(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 struct ActorCombatGroup;
-struct FUN_00474760_This
+struct NiTArray_unsigned_int_NiTMallocInterface_unsigned_int
 {
     const char* p;
     ActorCombatGroup* q;
     void __thiscall NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_dtor();
 };
-extern "C" void* DAT_0101a3b8;
+extern "C" void* BGSAmmoForm_vtable;
 struct BFC_s
 {
     BFC_s();
 };
-struct FUN_008c6060_shell
+struct ClearInstanceData_Class
 {
-    void FUN_008c6060();
+    void ClearInstanceData();
 };
-struct FUN_004748f0 : BFC_s
+struct BGSAmmoForm : BFC_s
 {
     void* vtbl;
-    FUN_004748f0();
+    BGSAmmoForm();
 };
-struct FUN_00475a90_cls
+struct IsFlag2Set_Class
 {
     bool IsFlag2Set();
 };
-struct FUN_00476a00_cls
+struct IsTerminalStage_Class
 {
     bool DestructibleObjectStage_GetCapDamage();
 };
-struct FUN_00476a20_Class
+struct IsFlag4Set_Class
 {
     bool IsFlag4Set();
 };
-struct FUN_00476ae0_class
+struct BSFadeNode_View
 {
     void SetTaskFlag(bool a);
     void BSFadeNode_SetFadingFlag(bool aFade);
@@ -175,132 +175,132 @@ struct MersenneTwister
 {
     unsigned int GetRandomUInt(unsigned int);
 };
-struct FUN_00476be0_Class
+struct BSRandom
 {
     unsigned int BSRandom_UnsignedInt();
 };
-struct FUN_00476c70_Class
+struct Explosion_SetSourceWeapon_Class
 {
     void Explosion_SetSourceWeapon(int value);
 };
-struct FUN_00476c90_Class
+struct Sky_GetMode_Class
 {
     unsigned int __thiscall Sky_GetMode();
 };
-struct FUN_004791f0_holder
+struct InitArrayHolder_holder
 {
     void __thiscall InitArrayHolder(int a);
 };
-extern int DAT_0101a8fc;
-struct FUN_00479190_holder
+extern int _NiTMap_PAVTESObjectREFR_vtable;
+struct Construct_holder
 {
     int m_iWordAt00;
-    FUN_00479190_holder* __thiscall Construct(int a);
+    Construct_holder* __thiscall Construct(int a);
 };
-struct FUN_00573eb0_Class
+struct bhkNiCollisionObject_View
 {
     int NiPathInterpolator_GetBit(int);
     int bhkNiCollisionObject_IsReset();
 };
-struct FUN_0047b4d0_Class
+struct NiPathInterpolator_GetBit_Class
 {
     bool __thiscall NiPathInterpolator_GetBit(unsigned short flags);
 };
 struct S47
 {
-    void __thiscall FUN_0047e2a0(int);
+    void __thiscall AddFormChange(int);
     void __thiscall TESActorBaseData_SetBaseDisposition(short);
 };
-struct FUN_0047ebb0_Class
+struct SetPCMurder_Class
 {
-    void FUN_005fc970(int, char);
+    void SetFactionFlag(int, char);
     void TESFaction_SetPCMurder(int abVal);
 };
-struct FUN_0047ebd0_Class
+struct SetPCAttack_Class
 {
-    void __thiscall FUN_005fc970(int b, int a);
+    void __thiscall SetFactionFlag(int b, int a);
     void __thiscall TESFaction_SetPCAttack(bool abVal);
 };
-struct FUN_0047ff50_class
+struct SetAttackDamage_Class
 {
-    void FUN_0047ff50(unsigned short value);
+    void SetAttackDamage_0047ff50(unsigned short value);
 };
 extern "C" void __cdecl NiFreeAlias(void*);
-extern void* DAT_0101a364;
-struct FUN_00474630 : public NiTPointerMap<int, int>
+extern void* NiTMapBase_V_NiTPointerAllocator_I_vtable;
+struct DestroyFileMapBase_Class : public NiTPointerMap<int, int>
 {
-    void FUN_00474631();
+    void StubAfterFileMapDestructor();
 };
 extern "C" void __cdecl _NiFreeAlias(void*);
-extern int DAT_0101a91c;
-struct FUN_004792c0_Class : NiTPointerMap<int, int>
+extern int NiTMapBase_V_DFALL_V_NiTMapItem_PAVTESObjectREFR_vtable;
+struct DestroyReferenceMapBase_Class : NiTPointerMap<int, int>
 {
-    void __thiscall ReleaseStorage_004792c0();
+    void __thiscall DestroyReferenceMapBase();
 };
-struct FUN_0045d930_class
+struct NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL
 {
-    void __thiscall SetVtableAndProcessState_0046ffd0();
-    void* __thiscall FUN_00470320(unsigned int flags);
+    void __thiscall DestroyCellPointerArray();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_0045d950_Class
+struct NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode
 {
-    void __thiscall SetVtableAndProcessState_00470070();
-    void* __thiscall FUN_00470380(unsigned int flags);
+    void __thiscall DestroyAddonNodeArray();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004703e0_class : public FUN_00464f40_class
+struct NiTLargeArray_TESForm_NiTMallocInterface_TESForm : public NiTLargePrimitiveArray_TESForm
 {
-    void* __thiscall FUN_004703e0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl operator delete(void* p)
 {
     _NiFreeAlias(p);
 }
-struct FUN_00470410_class : public FUN_00464f40_class
+struct NiTLargeArray_TESForm_NiTMallocInterface_TESForm_View : public NiTLargePrimitiveArray_TESForm
 {
-    void* __thiscall FUN_00470410(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004746d0_Class
+struct NiTMapBase_DFALL_NiTMapItem_unsigned_int_TESFile_unsigned_int_TESFile
 {
-    void __thiscall FUN_004746d0();
-    void* __thiscall FUN_00474530(unsigned int flags);
+    void __thiscall DestroyFileMapRemoveAll_Class();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004747c0_Class : public FUN_00474630
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_TESFile_View : public DestroyFileMapBase_Class
 {
-    void* __thiscall FUN_004747c0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor_004747c0(unsigned int flags);
 };
 void __cdecl Deallocate(void*);
-void UpdateState_00474730();
-struct FUN_004747f0_class
+void ReleaseFileMapStorage();
+struct NiTMapBase_DFALL_NiTMapItem_unsigned_int_TESFile_unsigned_int_TESFile_View
 {
-    void UpdateState_00474730();
-    void* FUN_004747f0(unsigned int flags);
+    void ReleaseFileMapStorage();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00473f00_class
+struct NiTPrimitiveArray_unsigned_int
 {
     void __thiscall NiTPrimitiveArray_unsigned_int_dtor();
 };
 void __cdecl Deallocate(void*);
-struct FUN_00474850_class : public FUN_00473f00_class
+struct ScalarDeletingDestructor_Class : public NiTPrimitiveArray_unsigned_int
 {
-    void* __thiscall FUN_00474850(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004752e0_Class
+struct DeleteDestructibleStage_Class
 {
-    void* __thiscall FUN_004752e0(unsigned int flags);
-    void __thiscall UpdateState_00475310();
+    void* __thiscall DeleteDestructibleStage(unsigned int flags);
+    void __thiscall DestructibleObjectStage_Destruct();
 };
 void __cdecl Deallocate(void*);
-struct FUN_00479140_class
+struct BSSimpleArray_NiNode_1024
 {
-    void __thiscall FUN_00479140();
+    void __thiscall BSSimpleArray_NiNode_1024_Destruct();
 };
-struct FUN_00479160_class
+struct BSSimpleArray_NiNode_1024_View
 {
-    void* __thiscall FUN_00479160(unsigned int flags);
+    void* __thiscall BSSimpleArray_NiNode_1024_ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_004792f0_Class : FUN_004792c0_Class
+struct NiTMapBase_DFALL_NiTMapItem_TESObjectREFR_unsigned_int_TESObjectREFR_unsigned_int_View : DestroyReferenceMapBase_Class
 {
-    void* __thiscall FUN_004792f0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
 void BGSImpactDataSet_ClearDefaultImpactDataSet();
@@ -310,18 +310,18 @@ template <int N> struct EndianSizeTag
 };
 void __cdecl BSEndian(unsigned char*, EndianSizeTag<0>);
 void __cdecl BSEndian(unsigned int*, EndianSizeTag<3>);
-struct S_00462230
+struct TwoValues
 {
     void __thiscall TwoValues_Endian();
 };
-struct TlsBlock462480
+struct BGSSaveLoadGame_GetThreadAllowChanges_TlsBlock
 {
     unsigned char pad[0x294];
     int flag;
 };
-extern __declspec(thread) TlsBlock462480 g_tls462480;
+extern __declspec(thread) BGSSaveLoadGame_GetThreadAllowChanges_TlsBlock BGSSaveLoadGame_GetThreadAllowChanges_00462480;
 extern int __tls_index;
-struct FUN_00462480_Class
+struct BGSSaveLoadGame_GetThreadAllowChanges_Class
 {
     unsigned char __thiscall BGSSaveLoadGame_GetThreadAllowChanges();
 };
@@ -336,50 +336,51 @@ struct KFModel
     void* GetControllerSequence();
 };
 void* __cdecl DynamicCastByRTTI(void const*, void*);
-extern char const g_011f4454_arg1[];
-struct FUN_0046e8e0_This
+extern char const g_kTextureInfoControllerRTTI_arg1[];
+struct AddTexture_Class
 {
     void __thiscall TESDataHandler_PrintTextureInfo(KFModel* a, int b, int c, int d, int e);
 };
-extern int DAT_01019a14;
+extern int NiTArray_PAVTESObjectCELL_vtable;
 // @fnv 0x0046ffd0
+// src: GUESS 0x0046ffd0 (confidence: high)
 #include "../../include/NiTMallocInterface.h"
 // src: GUESS 0x0046ffd0 (confidence: low)
-void __thiscall FUN_0045d930_class::SetVtableAndProcessState_0046ffd0()
+void __thiscall NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL::DestroyCellPointerArray()
 {
-    *(void**)this = (void*)&DAT_01019a14;
+    *(void**)this = (void*)&NiTArray_PAVTESObjectCELL_vtable;
     NiTMallocInterface<void*>::Deallocate(*(void***)((char*)this + 4));
 }
-struct FUN_004700d0_class : FUN_004705c0_cls
+struct NiTPointerListBase_DFALL_NiTListItem_NiAVObject_NiAVObject_AddHead_Class : NiTPointerListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_NewItem_Class
 {
     void __thiscall NiTListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddNodeHead(void* p);
     void __thiscall NiTPointerListBase_DFALL_NiTListItem_NiAVObject_NiAVObject_AddHead(int* p);
 };
-struct FUN_00471d90_class
+struct TESFile_SetActive_Class
 {
     char m_auiShapeKeys[0x3e8];
     int m_flags;
     void __thiscall TESFile_SetActive(bool enabled);
 };
-struct FUN_00471e10_class
+struct SetFlag40_Class
 {
     void __thiscall SetFlag40(bool set);
 };
 void* memset(void*, int, unsigned int);
-extern int DAT_010a2480;
-extern unsigned int DAT_01187014;
+extern int kSeekFromStart;
+extern unsigned int g_uiGroupRecordTag;
 struct MyForm
 {
     unsigned int uiID;
     char _rest[0x14];
-    void FUN_00470650();
+    void Endian();
 };
-struct Twin_008d0360
+struct SettingCollection_Setting_Twin
 {
     bool GetBooleanValue();
 };
-Twin_008d0360* NiSystemDesc_GetSystemDesc();
-struct FUN_00471e60_shell
+SettingCollection_Setting_Twin* NiSystemDesc_GetSystemDesc();
+struct LoadFormAndUpdateFlag_Class
 {
     char _pad0[0x10];
     BSFile* pFile;
@@ -391,37 +392,37 @@ struct FUN_00471e60_shell
     void LoadFormAndUpdateFlag();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_00474500_Class
+struct NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_TESFile
 {
-    void __thiscall FUN_004745d0();
-    void* __thiscall FUN_00474500(unsigned int flags);
+    void __thiscall DestroyFilePointerMap_Class();
+    void* __thiscall NiTMapBase_NiTPointerAllocator_unsigned_int_unsigned_int_TESFile_ScalarDeletingDestructor(unsigned int flags);
 };
-extern int DAT_0101a384;
+extern int NiTMapBase_V_DFALL_V_NiTMapItem_IPAVTESFile_vtable;
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl memset(void*, int, unsigned int);
-struct FUN_00474660_class
+struct ConstructFileMapBase_Class
 {
     void* vtbl;
     int count;
     void* data;
     int pad;
-    FUN_00474660_class(int n);
+    ConstructFileMapBase_Class(int n);
 };
-struct FUN_00474880_Helper
+struct ConstructPointerArray_Helper
 {
-    void __thiscall FUN_00474880(unsigned int a, unsigned int b);
+    void __thiscall ConstructPointerArray_Class(unsigned int a, unsigned int b);
 };
-struct FUN_00474790_Class
+struct NiTPrimitiveArray_unsigned_int_View
 {
     const char* m0;
-    FUN_00474790_Class* __thiscall NiTPrimitiveArray_unsigned_int_NiTPrimitiveArray(unsigned int a, unsigned int b);
+    NiTPrimitiveArray_unsigned_int_View* __thiscall NiTPrimitiveArray_unsigned_int_NiTPrimitiveArray(unsigned int a, unsigned int b);
 };
 void __cdecl _Deallocate(void*);
-struct FUN_00474820_Class
+struct NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_View
 {
-    void* __thiscall FUN_00474820(unsigned int);
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
-struct FUN_00474a00_shell
+struct GetAmmoForm_Class
 {
     void* p;
     void* q;
@@ -435,21 +436,21 @@ struct S751
 {
     S751* __thiscall Initialize();
 };
-struct FUN_00476a40_Data
+struct BGSDestructibleObjectForm_GetStage_Data
 {
     int _00;
     unsigned char count;
     unsigned char _pad[3];
     void** items;
 };
-struct FUN_004781b0_This
+struct SAVE_DESTRUCTIBLE_OBJECT_DATA
 {
     int field0;
     unsigned char field4;
     unsigned char field5;
-    FUN_004781b0_This* __thiscall ClearFields_004781b0();
+    SAVE_DESTRUCTIBLE_OBJECT_DATA* __thiscall Endian();
 };
-struct FUN_00478f70_s
+struct DestructibleObjectStage_DestructibleObjectStage_Class
 {
     unsigned char b0;
     unsigned char b1;
@@ -459,7 +460,7 @@ struct FUN_00478f70_s
     unsigned int dc;
     unsigned int d10;
     unsigned int d14;
-    FUN_00478f70_s* DestructibleObjectStage_DestructibleObjectStage();
+    DestructibleObjectStage_DestructibleObjectStage_Class* DestructibleObjectStage_DestructibleObjectStage();
 };
 struct AX
 {
@@ -473,11 +474,11 @@ struct S
 };
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl memset(void* p, int v, unsigned int n);
-struct FUN_004791f0_holder2
+struct InitArrayHolder_holder2
 {
     void* __thiscall InitArrayHolder(int a);
 };
-struct FUN_0047b470_This
+struct bhkCollisionObject
 {
     bool __thiscall bhkCollisionObject_QUseVel();
 };
@@ -486,13 +487,13 @@ struct LH
 {
     bool IsInList(Actor*&);
 };
-struct FUN_0047ba80_This
+struct IsActorInList_Class
 {
     int _0;
     Script* m4;
     bool __thiscall IsActorInList(Actor* actor);
 };
-struct FUN_0046fe10_Class
+struct GetNumDLCs_Class
 {
     int GetNumDLCs();
 };
@@ -501,37 +502,37 @@ struct BSSimpleListTESRaceSize
     int GetSize();
     BSSimpleList<TESForm*>* GetNext();
 };
-struct FUN_00474a00
+struct BGSAmmoForm_View
 {
     TESForm* GetForm();
 };
-struct FUN_00474a40
+struct GetAmmoFormList_Class
 {
     Script* GetScript();
 };
-struct FUN_00474920_shell
+struct GetAmmoHelper_Class
 {
     TESForm* GetFormOrScriptForm();
 };
-struct GlobalObject_00a7b610;
-struct FUN_00476ec0_Class
+struct NiObject_GlobalObject;
+struct UpdateDamageStageNodes_Class
 {
     void BSRangeNode_SetCurrent(unsigned char);
 };
-bool __cdecl NiObject_IsKindOf(GlobalObject_00a7b610*, NiAVObject*);
-extern GlobalObject_00a7b610 g_01202e8c;
+bool __cdecl NiObject_IsKindOf(NiObject_GlobalObject*, NiAVObject*);
+extern NiObject_GlobalObject BSDamageStage_ms_RTTI;
 void __cdecl BGSDestructibleObjectForm_UpdateDamageStageNodes(NiAVObject*, int);
 void __cdecl BGSDestructibleObjectForm_UpdateDamageStageNodes(NiAVObject* apRoot, int aiStageIndex);
-struct FUN_00478130_class
+struct SAVE_DESTRUCTIBLE_OBJECT_STAGE
 {
     void __thiscall SAVE_DESTRUCTIBLE_OBJECT_STAGE_Endian();
 };
-struct FUN_00462e10_Class
+struct SetFlags_Class
 {
     signed char m_flags;
     void SetFlags(signed char mask, bool set);
 };
-struct FUN_004704e0
+struct ConstructCellArray_Class
 {
     void* vtbl;
     ActorCombatGroup** p;
@@ -539,7 +540,7 @@ struct FUN_004704e0
     unsigned short c;
     unsigned short d;
     unsigned short f;
-    FUN_004704e0(unsigned short x, unsigned short y);
+    ConstructCellArray_Class(unsigned short x, unsigned short y);
 };
 struct B2_4fe
 {
@@ -547,69 +548,69 @@ struct B2_4fe
     ~B2_4fe();
     char d[0x20];
 };
-struct FUN_00478570_holder
+struct DestructibleObjectStage_holder
 {
     char m_iWordAt00[0x14];
     B2_4fe* m_cByteAtOffset1;
     void DestructibleObjectStage_CreateReplacementModel();
 };
-struct FUN_0047bac0_NPC : TESForm
+struct GetBipedPointer_NPC : TESForm
 {
     unsigned char m_npc[0x15c];
     void* biped;
 };
-struct FUN_0047bac0_ARMO : TESForm
+struct GetBipedPointer_ARMO : TESForm
 {
     unsigned char m_armor[0xbc];
     void* biped;
 };
 void* GetBipedPointer(TESForm* form);
-struct FUN_0046eb20_Class
+struct NiTexturingProperty_View
 {
     unsigned int GetElementAt2();
 };
-struct FUN_0046ebd0_Class
+struct GetDecalMapCount_Class
 {
     unsigned int NiTexturingProperty_GetDecalMapCount();
 };
-struct FUN_0046fdd0_Class
+struct IsFieldEqual_Class
 {
     char m_iWordAt00[0x38];
     int m_38;
     char IsFieldEqual(int param_2);
 };
-extern int DAT_01019a24;
-extern int DAT_0101a644;
+extern int NiTArray_PAVBGSAddonNode_vtable;
+extern int BGSClipRoundsForm_vtable;
 // pdb: class Date, size 0x4, 2 members
 struct Date
 {
     virtual ~Date();
     virtual int v0();
 };
-struct FUN_004750e0 : Date
+struct BGSClipRoundsForm_View : Date
 {
-    ~FUN_004750e0();
+    ~BGSClipRoundsForm_View();
 };
-struct FUN_0047bcf0_class
+struct IsFlag80Clear_Class
 {
     bool IsFlag80Clear();
 };
-struct FUN_0047eb90_Class
+struct SetPCAnEnemy_Class
 {
-    void FUN_005fc970(int, char);
-    void ForwardCall_0047eb90(int value);
+    void SetFactionFlag(int, char);
+    void SetPCAnEnemy(int value);
 };
-class FUN_00462dc0_cls
+class InvokeAndAccumulate_Class
 {
   public:
     int m_00;
     int m_04;
-    int(__cdecl* m_08)(FUN_00462dc0_cls* self, int a, int b, int c, int d);
+    int(__cdecl* m_08)(InvokeAndAccumulate_Class* self, int a, int b, int c, int d);
     int InvokeAndAccumulate(int a1, int a2, int a3, int a4);
 };
 int __cdecl ConvertFromUni(int a);
-extern int DAT_01019a34;
-extern void* __cdecl FUN_0096afc0(unsigned int count);
+extern int NiTLargeArray_PAVTESForm_vtable;
+extern void* __cdecl Allocate_0096afc0(unsigned int count);
 struct ResourceDescriptor
 {
     void* vtable;
@@ -621,8 +622,8 @@ struct ResourceDescriptor
 
     ResourceDescriptor* __thiscall NiTLargeArray_TESForm_NiTMallocInterface_TESForm_NiTLargeArray(unsigned int initialCount, unsigned int initialOptions);
 };
-extern Twin_008d0360* g_011f6078;
-Twin_008d0360* __cdecl NiSystemDesc_GetSystemDesc();
+extern SettingCollection_Setting_Twin* g_pSystemDesc;
+SettingCollection_Setting_Twin* __cdecl NiSystemDesc_GetSystemDesc();
 class Base_b9207
 {
   public:
@@ -630,26 +631,26 @@ class Base_b9207
     unsigned int unk04;
     unsigned int unk08;
 };
-class FUN_004745d0 : public Base_b9207
+class DestroyFilePointerMap_Class : public Base_b9207
 {
   public:
-    virtual ~FUN_004745d0();
+    virtual ~DestroyFilePointerMap_Class();
     void DoCleanup();
 };
-struct FUN_00475220_member
+struct DestructibleObjectData_member
 {
-    ~FUN_00475220_member();
+    ~DestructibleObjectData_member();
 };
-struct FUN_00475220
+struct DestructibleObjectData
 {
     int unk00;
     unsigned char ucCount;
-    FUN_004752e0_Class** ppItems;
+    DeleteDestructibleStage_Class** ppItems;
     int unk0C;
-    FUN_00475220_member member;
-    ~FUN_00475220();
+    DestructibleObjectData_member member;
+    ~DestructibleObjectData();
 };
-class FUN_00475310_obj
+class DestructibleObjectStage_View
 {
   public:
     virtual void vSlot00();
@@ -658,7 +659,7 @@ class FUN_00475310_obj
     virtual void vSlot0C();
     virtual int vSlot10(int arg);
 };
-class FUN_00475310_cls
+class DestructibleObjectStage
 {
   public:
     int unk00;
@@ -666,9 +667,9 @@ class FUN_00475310_cls
     int unk08;
     int unk0C;
     int unk10;
-    FUN_00475310_obj* m_14;
+    DestructibleObjectStage_View* m_14;
 
-    void UpdateState_00475310();
+    void DestructibleObjectStage_Destruct();
 };
 struct InstanceData36
 {
@@ -680,7 +681,7 @@ struct InstanceData12
 };
 struct OutputRenderer
 {
-    unsigned int FUN_008d6f30();
+    unsigned int GetParentCell_008d6f30_2();
 };
 struct ChildRange;
 struct CollectionItem
@@ -695,17 +696,17 @@ struct CollectionItem
 };
 struct ChildRange
 {
-    unsigned int FUN_0043b480();
-    CollectionItem* FUN_0043b4a0(unsigned int);
+    unsigned int GetArrayCount();
+    CollectionItem* NiNode_GetAt(unsigned int);
 };
-extern unsigned char DAT_01202e7c;
+extern unsigned char BSBlastNode_ms_RTTI;
 bool __cdecl NiObject_IsKindOf(const void*, CollectionItem*);
 void __cdecl CreateProjectileRef(int, OutputRenderer*, OutputRenderer*, unsigned int, InstanceData12, InstanceData36);
 struct ActorProcessor
 {
     int ProcessCollectionTree(CollectionItem*, int, unsigned int, OutputRenderer*);
 };
-extern unsigned char DAT_01202e84;
+extern unsigned char BSDebrisNode_ms_RTTI;
 struct NodeChildren;
 struct Node
 {
@@ -718,32 +719,32 @@ struct Node
 };
 struct NodeChildren
 {
-    unsigned int FUN_0043b480();
-    Node* FUN_0043b4a0(unsigned int i);
+    unsigned int GetArrayCount();
+    Node* NiNode_GetAt(unsigned int i);
 };
 struct Context
 {
-    float TESObjectREFR_GetScale_00567400();
-    int FUN_008d6f30(int value);
+    float GetScale_00567400();
+    int GetParentCell_008d6f30_2(int value);
 };
 struct Receiver
 {
-    void FUN_004fa6f0(int apCell);
+    void SpawnDebris(int apCell);
 };
 extern unsigned char __cdecl NiObject_IsKindOf(const void* descriptor, Node* node);
 struct Walk
 {
     int WalkTree(Node* node, Receiver* receiver, unsigned int mode, Context* context, void* extra);
 };
-struct FUN_00477090_Sound;
-struct FUN_00477090_Space;
-struct FUN_00477090_Handle
+struct BGSDestructibleObjectForm_Sound;
+struct BGSDestructibleObjectForm_Space;
+struct ExtraDataList_Handle
 {
     float GetLevel();
     void SetLevel(float afHealth);
-    void PlayAt(FUN_00477090_Sound* apModelSwap, FUN_00477090_Space* apModelSwapForm);
+    void PlayAt(BGSDestructibleObjectForm_Sound* apModelSwap, BGSDestructibleObjectForm_Space* apModelSwapForm);
 };
-struct FUN_00477090_Ref
+struct BSFile_Ref
 {
     virtual void v000();
     virtual void v004();
@@ -861,10 +862,10 @@ struct FUN_00477090_Ref
     virtual void v1c4();
     virtual void v1c8();
     virtual void RefreshSound(int a, int b);
-    FUN_00477090_Handle* GetHandle();
-    FUN_00477090_Space* GetReferenceSpace();
+    ExtraDataList_Handle* GetHandle();
+    BGSDestructibleObjectForm_Space* GetReferenceSpace();
 };
-struct FUN_00477090_Stage
+struct BGSDestructibleObjectForm_Stage
 {
     unsigned char unk00;
     unsigned char percent;
@@ -874,46 +875,46 @@ struct FUN_00477090_Stage
     int unk08;
     int unk0C;
     int unk10;
-    FUN_00477090_Sound* sound;
+    BGSDestructibleObjectForm_Sound* sound;
 };
-struct FUN_00477090_Data
+struct BGSDestructibleObjectForm_Data
 {
     unsigned int total;
     unsigned char count;
     unsigned char unk05;
     unsigned char unk06;
     unsigned char unk07;
-    FUN_00477090_Stage** stages;
+    BGSDestructibleObjectForm_Stage** stages;
 };
-float __cdecl FUN_00476b20(float value);
-struct FUN_00477230_owner
+float __cdecl GetConditionPercent_00476b20(float value);
+struct BGSDestructibleObjectForm_owner
 {
     int IsFlagged();
 };
-struct FUN_00477230_item
+struct NiNode_item
 {
-    FUN_00477230_owner* GetOwner();
+    BGSDestructibleObjectForm_owner* GetOwner();
     unsigned int GetCount();
-    struct FUN_00477230_node* GetChild(unsigned int i);
+    struct BGSDestructibleObjectForm_node* GetChild(unsigned int i);
 };
-struct FUN_00477230_arg
+struct BSSimpleArray_BGSBodyPart_1024_arg
 {
-    void Update(FUN_00477230_item** out);
+    void Update(NiNode_item** out);
 };
-struct FUN_00477230_node
+struct BGSDestructibleObjectForm_node
 {
     virtual void v00();
     virtual void v04();
     virtual void v08();
-    virtual FUN_00477230_item* v0c();
+    virtual NiNode_item* v0c();
 };
-struct FUN_00477230_cls
+struct BGSDestructibleObjectForm_View
 {
-    void BGSDestructibleObjectForm_FindModelSwapNodes(FUN_00477230_node* apRoot, FUN_00477230_arg* arNodeArray);
+    void BGSDestructibleObjectForm_FindModelSwapNodes(BGSDestructibleObjectForm_node* apRoot, BSSimpleArray_BGSBodyPart_1024_arg* arNodeArray);
 };
-FUN_00477230_owner* SceneHelperA();
-bool __cdecl SceneHelperB(FUN_00477230_owner* a, FUN_00477230_owner* b);
-extern "C" NiFixedString* DAT_011c61d8;
+BGSDestructibleObjectForm_owner* SceneHelperA();
+bool __cdecl SceneHelperB(BGSDestructibleObjectForm_owner* a, BGSDestructibleObjectForm_owner* b);
+extern "C" NiFixedString* g_pkNodeNameModelSwapNode;
 NiFixedString* __cdecl get_g_ModelSwapNode();
 extern const double kFnvListDivisor;
 extern const float kFnvListDefault;
@@ -953,7 +954,7 @@ struct ManagedSceneEntry
     }
 };
 void* __cdecl FormHeap_Allocate(unsigned int size);
-struct SpawnedItem_b10003
+struct SpawnedItem_SpawnedItem
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -963,16 +964,16 @@ struct SpawnedItem_b10003
     unsigned int unk0C;
     unsigned int unk10;
     unsigned int unk14;
-    SpawnedItem_b10003();
+    SpawnedItem_SpawnedItem();
     static void* operator new(unsigned int size) throw()
     {
         return FormHeap_Allocate(size);
     }
 };
 void* __cdecl operator new(unsigned int size);
-struct FUN_0048a3d0;
-typedef void(__thiscall* CopyMethod)(FUN_0048a3d0*, const FUN_0048a3d0*);
-typedef void*(__thiscall* ReleaseMethod)(FUN_0048a3d0*, int);
+struct TESModelTextureSwap;
+typedef void(__thiscall* CopyMethod)(TESModelTextureSwap*, const TESModelTextureSwap*);
+typedef void*(__thiscall* ReleaseMethod)(TESModelTextureSwap*, int);
 struct EffectMethods
 {
     void* unk00;
@@ -981,17 +982,17 @@ struct EffectMethods
     void* unk0c;
     ReleaseMethod release10;
 };
-struct FUN_0048a3d0
+struct TESModelTextureSwap
 {
     EffectMethods* methods;
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
-    FUN_0048a3d0();
+    TESModelTextureSwap();
 };
 struct CopyInterface
 {
     virtual void unknown00();
     virtual void unknown04();
-    virtual void CopyFrom(const FUN_0048a3d0* other);
+    virtual void CopyFrom(const TESModelTextureSwap* other);
 };
 struct EffectData
 {
@@ -1002,51 +1003,51 @@ struct EffectData
     int count08;
     int count0c;
     int count10;
-    FUN_0048a3d0* effect14;
+    TESModelTextureSwap* effect14;
     void DestructibleObjectStage_Copy(const EffectData* apCopy);
 };
-class B479260MapBase
+class DestroyReferenceUIntMap_MapBase
 {
   public:
-    virtual ~B479260MapBase();
+    virtual ~DestroyReferenceUIntMap_MapBase();
     int m_uiHashSize;
     void** m_ppkHashTable;
     int m_uiCount;
 };
-class FUN_00479260_Map : public B479260MapBase
+class DestroyReferenceUIntMap_Map : public DestroyReferenceUIntMap_MapBase
 {
   public:
-    virtual ~FUN_00479260_Map();
+    virtual ~DestroyReferenceUIntMap_Map();
     void RemoveAll();
 };
-struct FUN_0047ead0_cls
+struct TESFaction_View
 {
-    FUN_0047ead0_cls* FUN_005d8a70();
-    FUN_0047ead0_cls** FUN_006815c0();
-    FUN_0047ead0_cls* FUN_004181e0(FUN_0047ead0_cls* a, int b);
+    TESFaction_View* GetDiffuseColor();
+    TESFaction_View** GetItem_Class_006815c0();
+    TESFaction_View* Actor_GetActorBase(TESFaction_View* a, int b);
     int GetFactionRank();
-    FUN_0047ead0_cls* FUN_00726070();
+    TESFaction_View* BSstrcat_00726070();
     void TESFaction_SetPCAttack(int abVal);
     void TESFaction_SetPCMurder(int abVal);
-    void ForwardCall_0047eb90(int v);
+    void SetPCAnEnemy(int v);
     void TESActorBaseData_SetPCFactionFlags(int aeflag);
 };
-extern FUN_0047ead0_cls* DAT_011dea3c;
-struct FUN_0047fe80_class : BaseFormComponent
+extern TESFaction_View* g_thePlayer_011dea3c_2;
+struct TESAttackDamageForm_View : BaseFormComponent
 {
-    virtual void FUN_0047fe80_v1();
-    virtual void FUN_0047fe80_v2();
-    virtual void FUN_0047fe80_v3();
+    virtual void CompareComponent_v1();
+    virtual void CompareComponent_v2();
+    virtual void CompareComponent_v3();
     virtual unsigned short GetAttackDamage();
     bool __thiscall IsAttackDamageDifferent(BaseFormComponent* apCompareFC);
 };
-extern double DAT_01017a40;
-extern const float DAT_01012054;
+extern double g_d100_01017a40;
+extern const float kFloat_m1_01012054;
 struct Standin77900
 {
-    float FUN_00477900();
+    float GetRadiusBSUnits();
 };
-struct FUN_00477a50_Entry
+struct GetHourlyWeightedTime_Entry
 {
     char cType;
     unsigned char ucHour;
@@ -1054,21 +1055,21 @@ struct FUN_00477a50_Entry
     unsigned int ItemUpdateArray;
     Standin77900* pData;
 };
-struct FUN_00477a50_Table
+struct GetHourlyWeightedTime_Table
 {
     unsigned int uiTotal;
     unsigned char ucEntries;
     char pad05[3];
-    FUN_00477a50_Entry** ppEntries;
+    GetHourlyWeightedTime_Entry** ppEntries;
 };
-struct NamedObject_47ab40
+struct BGSOpenCloseForm_NamedObject
 {
     NiFixedString& GetName();
 };
-extern Setting g_011c4c64;
-int FUN_00ec6da0(const char*, const char*);
+extern Setting bAnimateDoorPhysics;
+int CompareEvent(const char*, const char*);
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
-struct World_47ab40
+struct BGSOpenCloseForm_World
 {
     virtual void v00();
     virtual void v01();
@@ -1124,14 +1125,14 @@ struct World_47ab40
     virtual void v33();
     virtual void AddObject(NiNode* node, bool a, bool b, int c, int d);
 };
-struct Cell_47ab40;
-World_47ab40* __fastcall TESObjectCELL_GetbhkWorld(Cell_47ab40* cell);
-struct TaskQueue_47ab40
+struct BGSOpenCloseForm_Cell;
+BGSOpenCloseForm_World* __fastcall TESObjectCELL_GetbhkWorld(BGSOpenCloseForm_Cell* cell);
+struct TaskQueueInterface_TaskQueue
 {
-    static TaskQueue_47ab40* GetInstance();
+    static TaskQueueInterface_TaskQueue* GetInstance();
     void HandlerRegistration(NiNode* ap3D);
 };
-struct Ref_47ab40
+struct BGSOpenCloseForm_Ref
 {
     virtual void v000();
     virtual void v001();
@@ -1250,10 +1251,10 @@ struct Ref_47ab40
     virtual void v072();
     virtual void v073();
     virtual NiNode* Get3D();
-    Cell_47ab40* GetParentCell();
+    BGSOpenCloseForm_Cell* GetParentCell();
 };
-bool BGSOpenCloseForm_HandleAnimEndHavok(Ref_47ab40* apAnimRef, NamedObject_47ab40* apEndSeq);
-FUN_0047b470_This* __cdecl bhkUtilFunctions_FindNextCollisionObject(NiNode*);
+bool BGSOpenCloseForm_HandleAnimEndHavok(BGSOpenCloseForm_Ref* apAnimRef, BGSOpenCloseForm_NamedObject* apEndSeq);
+bhkCollisionObject* __cdecl bhkUtilFunctions_FindNextCollisionObject(NiNode*);
 void __cdecl bhkUtilFunctions_SetCOUseVel(int, void*);
 struct RefWithGetNiNode
 {
@@ -1536,7 +1537,7 @@ void __cdecl ApplyPerkModifiers(int id, PlayerStub* actor, ...);
 extern double _gModifierZero;
 bool __cdecl IsItemEquivalent(ItemForm* a, ItemForm* b);
 
-// FUN_00461cf0 (0x00461cf0, 1340 bytes) -- TESFile record scan.
+// GetExtCellDataFromFileByEditorID (0x00461cf0, 1340 bytes) -- TESFile record scan.
 // Vtable-free; member of the file-list holder (count at +0x218, array at +0x21c).
 
 struct TESRecordHeader
@@ -1562,9 +1563,9 @@ struct XCLC
 class VoiceStr
 {
   public:
-    bool FUN_008256d0();
-    void** FUN_006815c0();
-    VoiceStr* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    void** GetItem_Class_006815c0();
+    VoiceStr* BSstrcat_00726070();
 };
 
 // pdb: class DialogueResponse, size 0x2c (here 0x1), 9 members
@@ -1574,7 +1575,7 @@ class DialogueResponse
     VoiceStr* GetVoiceFilePath();
 };
 
-struct FUN_00585940_shell
+struct TESWorldSpace_View
 {
     bool TESWorldSpace_GetExtCellDataFromFileByEditorID(char*, int*, int*);
 };
@@ -1583,13 +1584,13 @@ struct FUN_00585940_shell
 TESForm* TESForm_GetFormByNumericID(unsigned int);
 int FindFormEnumIndex(unsigned int);
 int __cdecl BSstricmp(const char*, const char*);
-void __cdecl FormHeapFreeAndLog_00401030(void*);
+void __cdecl TESFile_FreeDecompressedBuffer(void*);
 
-extern "C" char DAT_010186b8[];
-extern DialogueResponse* DAT_011c3f2c;
-extern int DAT_01187020;
-extern int DAT_011872b4;
-extern int DAT_01187314;
+extern "C" char str_DFallout3PlatformsCommonCodeFallout[];
+extern DialogueResponse* g_dataHandler_011c3f2c_2;
+extern int kGroupFormType_01187020;
+extern int kGroupRecordSignature;
+extern int kGroupRecordType;
 
 struct TESFileArray
 {
@@ -1600,13 +1601,13 @@ struct TESFileArray
 };
 
 // @fnv 0x00461cf0
-// src: XBOX_PDB 0x00461cf0
+// src: XBOX_RETAIL_PDB 0x00461cf0
 // pdb: TESDataHandler::GetExtCellDataFromFileByEditorID | TESDataHandler.obj | retail, upstream name already matches, high
 // pdb params: apCellID, aiOutX, aiOutY
 // pdb locals: pcellworld, tempMemContext, boptimized, i, pworldlist, pworld, pfile, bfound, pFORM, badvanced, ifileindex, iformID, pformfile, chunk, isize, pfileID, data, bgoodform, formtype
 int TESFileArray::TESDataHandler_GetExtCellDataFromFileByEditorID(char* apCellID, int* aiOutX, int* aiOutY)
 {
-    AutoMemContext ctx(0x16, true, (char*)DAT_010186b8, 0x1041);
+    AutoMemContext ctx(0x16, true, (char*)str_DFallout3PlatformsCommonCodeFallout, 0x1041);
     int result = 0;
     *aiOutX = 0;
     *aiOutY = 0;
@@ -1623,12 +1624,12 @@ int TESFileArray::TESDataHandler_GetExtCellDataFromFileByEditorID(char* apCellID
         }
         if (found)
         {
-            VoiceStr* p = DAT_011c3f2c->GetVoiceFilePath();
-            while (p && !p->FUN_008256d0())
+            VoiceStr* p = g_dataHandler_011c3f2c_2->GetVoiceFilePath();
+            while (p && !p->IsEmpty_Class_008256d0())
             {
-                void* v = *p->FUN_006815c0();
-                p = p->FUN_00726070();
-                if (((FUN_00585940_shell*)v)->TESWorldSpace_GetExtCellDataFromFileByEditorID(apCellID, aiOutX, aiOutY))
+                void* v = *p->GetItem_Class_006815c0();
+                p = p->BSstrcat_00726070();
+                if (((TESWorldSpace_View*)v)->TESWorldSpace_GetExtCellDataFromFileByEditorID(apCellID, aiOutX, aiOutY))
                 {
                     result = (int)v;
                     break;
@@ -1640,28 +1641,28 @@ int TESFileArray::TESDataHandler_GetExtCellDataFromFileByEditorID(char* apCellID
             for (unsigned int j = 0; j < mCount; j++)
             {
                 TESFile* f = mFiles[j];
-                if (f && f->FUN_00470c70(0, 0))
+                if (f && f->TESFile_OpenTES(0, 0))
                 {
                     TESRecordHeader* hdr = f->GetRecordHeader();
                     bool got = false;
                     while (hdr && !got)
                     {
                         bool read = false;
-                        if (hdr->type == (unsigned int)DAT_01187020)
+                        if (hdr->type == (unsigned int)kGroupFormType_01187020)
                         {
-                            if (hdr->fC == 0 && hdr->f8 == (unsigned int)DAT_01187314)
+                            if (hdr->fC == 0 && hdr->f8 == (unsigned int)kGroupRecordType)
                             {
                                 got = true;
-                                read = f->NextForm_00472150(true);
+                                read = f->TESFile_NextForm(true);
                             }
                             else
                             {
-                                read = f->FUN_00473660();
+                                read = f->NextGroup_00473660();
                             }
                         }
                         else
                         {
-                            read = f->NextForm_00472150(true);
+                            read = f->TESFile_NextForm(true);
                         }
                         if (read)
                             hdr = f->GetRecordHeader();
@@ -1675,7 +1676,7 @@ int TESFileArray::TESDataHandler_GetExtCellDataFromFileByEditorID(char* apCellID
                         while (hdr && !got)
                         {
                             bool read2 = false;
-                            if (hdr->type == (unsigned int)DAT_01187314)
+                            if (hdr->type == (unsigned int)kGroupRecordType)
                             {
                                 unsigned int id = hdr->fC;
                                 unsigned int hi = id >> 24;
@@ -1683,11 +1684,11 @@ int TESFileArray::TESDataHandler_GetExtCellDataFromFileByEditorID(char* apCellID
                                 if (!w)
                                     w = f;
                                 id &= 0xffffff;
-                                id |= (unsigned int)(unsigned char)w->FUN_00473250() << 24;
+                                id |= (unsigned int)(unsigned char)w->GetFileCompileIndex_00473250() << 24;
                                 result = (int)dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(id));
-                                read2 = f->NextForm_00472150(true);
+                                read2 = f->TESFile_NextForm(true);
                             }
-                            else if (hdr->type == (unsigned int)DAT_011872b4)
+                            else if (hdr->type == (unsigned int)kGroupRecordSignature)
                             {
                                 int chunk = f->TESFile_GetTESChunk();
                                 if (chunk == 0x44494445)
@@ -1695,7 +1696,7 @@ int TESFileArray::TESDataHandler_GetExtCellDataFromFileByEditorID(char* apCellID
                                     unsigned int len = f->GetField25C() + 1;
                                     char* ptr = (char*)operator new(len);
                                     memset(ptr, 0, len);
-                                    f->FUN_00472890(ptr, 0);
+                                    f->TESFile_GetChunkData(ptr, 0);
                                     if (BSstricmp(ptr, apCellID) == 0)
                                     {
                                         got = true;
@@ -1705,14 +1706,14 @@ int TESFileArray::TESDataHandler_GetExtCellDataFromFileByEditorID(char* apCellID
                                             {
                                                 XCLC v;
                                                 memset(&v, 0, sizeof(v));
-                                                f->FUN_00472890(&v, sizeof(v));
+                                                f->TESFile_GetChunkData(&v, sizeof(v));
                                                 if (f->IsEndianConversionRequired())
                                                     v.TwoValues_Endian();
                                                 *aiOutX = v.x;
                                                 *aiOutY = v.y;
                                                 chunk = 0;
                                             }
-                                            else if (f->FUN_004726f0())
+                                            else if (f->TESFile_NextChunk())
                                             {
                                                 chunk = f->TESFile_GetTESChunk();
                                             }
@@ -1722,21 +1723,21 @@ int TESFileArray::TESDataHandler_GetExtCellDataFromFileByEditorID(char* apCellID
                                             }
                                         }
                                     }
-                                    FormHeapFreeAndLog_00401030(ptr);
+                                    TESFile_FreeDecompressedBuffer(ptr);
                                 }
-                                read2 = f->NextForm_00472150(true);
+                                read2 = f->TESFile_NextForm(true);
                             }
                             else
                             {
                                 bool flag = false;
-                                if (hdr->type == (unsigned int)DAT_01187020)
+                                if (hdr->type == (unsigned int)kGroupFormType_01187020)
                                 {
                                     switch (hdr->fC)
                                     {
                                     case 0:
-                                        if (hdr->f8 == (unsigned int)DAT_01187314)
+                                        if (hdr->f8 == (unsigned int)kGroupRecordType)
                                         {
-                                            read2 = f->NextForm_00472150(true);
+                                            read2 = f->TESFile_NextForm(true);
                                             flag = true;
                                         }
                                         else
@@ -1752,11 +1753,11 @@ int TESFileArray::TESDataHandler_GetExtCellDataFromFileByEditorID(char* apCellID
                                     case 1:
                                     case 4:
                                     case 5:
-                                        read2 = f->NextForm_00472150(true);
+                                        read2 = f->TESFile_NextForm(true);
                                         flag = true;
                                         break;
                                     case 6:
-                                        read2 = f->FUN_00473660();
+                                        read2 = f->NextGroup_00473660();
                                         flag = true;
                                         break;
                                     }
@@ -1771,7 +1772,7 @@ int TESFileArray::TESDataHandler_GetExtCellDataFromFileByEditorID(char* apCellID
                                 hdr = 0;
                         }
                     }
-                    f->FUN_00471130();
+                    f->TESFile_CloseTES();
                     if (!got)
                         result = 0;
                     else

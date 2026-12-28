@@ -11,19 +11,19 @@ extern "C"
 {
     extern const void* NiGeomMorpherUpdateTask_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4100 (old: g_011f4100)
 }
-const void* __cdecl FUN_00a56c00();
-extern int DAT_011a9414;
-extern int DAT_011a941c;
-extern NiGeomMorpherUpdateTask** DAT_011a940c;
-extern int DAT_011f4180;
+const void* __cdecl GetRTTI_00a56c00();
+extern int g_iFreeMorpherTaskCount;
+extern int g_iMorpherTaskPoolSize;
+extern NiGeomMorpherUpdateTask** g_ppFreeMorpherTasks;
+extern int g_kMorpherTaskPoolLock;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct FreeStore
 {
-    void ProcessEntries_00a56e60(int);
+    void GrowUpdateTaskPool(int);
 };
 NiGeomMorpherUpdateTask* __cdecl PopMorpherUpdateTask();
-extern unsigned char DAT_011f5b08;
+extern unsigned char g_bDeferUpdateTaskRelease;
 struct MorphController
 {
     virtual void v00() = 0;
@@ -70,11 +70,11 @@ struct MorphController
     virtual void v41() = 0;
     virtual void MorphFunc() = 0;
 };
-extern int(__stdcall* DAT_00fdf1c4)(void*);
-extern int DAT_01069674;
-extern int(__stdcall* DAT_00fdf1c0)(void*);
-extern "C" void __cdecl FUN_00aa1460(void* apMemory, unsigned int aiSize);
-extern "C" void __cdecl NiMemObject_ReleaseStorage_00aa1490(void* apMemory, unsigned int aiSize);
+extern int(__stdcall* LocalDecrement_00fdf1c4)(void*);
+extern int NiTask_vtable;
+extern int(__stdcall* g_pfnInterlockedIncrement)(void*);
+extern "C" void __cdecl _delete_00aa1460(void* apMemory, unsigned int aiSize);
+extern "C" void __cdecl FreeNiAlignedBlock_00aa1490(void* apMemory, unsigned int aiSize);
 class A56DF0Heap
 {
   public:
@@ -108,14 +108,14 @@ struct A56DF0Registry
     int unk04;
     A56DF0Cache* m_pkCache;
 };
-extern int DAT_011a9414;
-extern A56DF0Registry* DAT_011a9418;
-extern int DAT_011a941c;
-extern int DAT_011a9420;
+extern int g_iFreeMorpherTaskCount;
+extern A56DF0Registry* g_pMorpherTaskRegistry;
+extern int g_iMorpherTaskPoolSize;
+extern int g_iMorpherTaskInitialPoolSize;
 void ResetRegistry();
 class MemoryManager;
 extern MemoryManager g_memoryManager;
-class FUN_00a5e3a0_Helper
+class MemoryManager_Helper
 {
   public:
     void* Game_DoHeapAlloc(unsigned int uiSize);
@@ -141,24 +141,24 @@ struct TaskBlock
 
     static void* operator new(unsigned int uiSize)
     {
-        return ((FUN_00a5e3a0_Helper*)&g_memoryManager)->Game_DoHeapAlloc(uiSize);
+        return ((MemoryManager_Helper*)&g_memoryManager)->Game_DoHeapAlloc(uiSize);
     }
     static void operator delete(void*, int, int);
 };
 
-struct S_00a56ce0_HeapX
+struct MemoryManager_HeapX
 {
     void* Game_DoHeapAlloc(unsigned int n);
 };
-extern S_00a56ce0_HeapX DAT_011f6238;
-extern "C" void* __cdecl FUN_00aa1420(unsigned int n);
+extern MemoryManager_HeapX g_memoryManager_011f6238_2;
+extern "C" void* __cdecl AllocateObjectArray(unsigned int n);
 
 // Global placement allocation preserves the heap path for a zero-length task array.
 inline void* operator new[](size_t size, unsigned int count)
 {
     if (count == 0)
-        return DAT_011f6238.Game_DoHeapAlloc(4);
-    return FUN_00aa1420(size);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(4);
+    return AllocateObjectArray(size);
 }
 
 // @fnv 0x00a56ce0

@@ -31,26 +31,26 @@ void __thiscall BackUpPackage::ForwardToBase(void* apBuffer)
     ((TESPackageUnitSupport*)this)->DispatchToSubobjects(apBuffer);
 }
 
-void __thiscall BackUpPackage::FUN_009ed330()
+void __thiscall BackUpPackage::DestroyBackUpPackage_Class()
 {}
 
-// Calls FUN_009ed330, then deletes this if flags has bit 0 set, and returns this.
+// Calls DestroyBackUpPackage_Class, then deletes this if flags has bit 0 set, and returns this.
 // @fnv 0x009ed0a0
 // pdb: BackUpPackage::`scalar deleting destructor' | BackUpPackage.obj | retail, vtable slot, high
 void* __thiscall BackUpPackage::DestroyOrFree(unsigned int flags)
 {
-    FUN_009ed330();
+    DestroyBackUpPackage_Class();
     if (flags & 1)
         operator delete(this);
     return this;
 }
 
 // @fnv 0x009edb60
-// src: XBOX_PDB 0x009edb60
+// src: XBOX_RETAIL_PDB 0x009edb60
 // pdb: BackUpPackage::SaveGame | BackUpPackage.obj | retail, vtable slot, medium
 // pdb note: debug build links it to BackUpPackage::InitLoadGame
 // pdb locals: icount, itempStartPosition, iblockSize, pcount, pblockSize, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
-void __thiscall BackUpPackage::SaveGame_009edb60(BGSSaveFormBuffer* apBuffer)
+void __thiscall BackUpPackage::BackUpPackage_SaveGame(BGSSaveFormBuffer* apBuffer)
 {
     ((TESPackageUnitSupport*)this)->SaveToBuffer(apBuffer);
     apBuffer->SaveData((char*)this + 0x80, 0xc, 0);
@@ -58,6 +58,7 @@ void __thiscall BackUpPackage::SaveGame_009edb60(BGSSaveFormBuffer* apBuffer)
 
 // Calls TESPackage::LoadGame on the buffer, then reads 12 bytes from the buffer into the object at offset 0x80.
 // @fnv 0x009edb90
+// src: XBOX_RETAIL_PDB 0x009edb90
 // pdb: BackUpPackage::LoadGame | BackUpPackage.obj | retail, vtable slot, medium
 // pdb note: debug build links it to BackUpPackage::SaveGame
 // pdb locals: istartBufferPosition, iblockSize, iblockHeader, pheader, pform, icurrentBufferPosition
@@ -67,7 +68,7 @@ void __thiscall BackUpPackage::LoadGameWithBackup(BGSLoadFormBuffer* apLoadGameB
     apLoadGameBuffer->ReadTypedData((void*)((char*)this + 0x80), 12u);
 }
 
-struct GlobalObject_0045cf30
+struct ConstructBoolSetting_GlobalObject
 {
     unsigned char* __thiscall Bool();
 };
@@ -84,16 +85,16 @@ struct BackuppackageInterfaceView
     static void __cdecl PrintDebugMessage(const char* format, ...);
 };
 
-TESSaveLoadGame* DAT_011de45c;
-GlobalObject_0045cf30 g_011de4e8;
+TESSaveLoadGame* g_TESSaveLoadGame_011de45c_2;
+ConstructBoolSetting_GlobalObject bDebugSaveBuffer;
 
-TESForm* __cdecl _ref_004839c0(unsigned int formID);
+TESForm* __cdecl GetFormByNumericID_004839c0(unsigned int formID);
 
 // @fnv 0x009ed5f0
-// src: XBOX_PDB 0x009ed5f0
+// src: XBOX_RETAIL_PDB 0x009ed5f0
 // pdb: BackUpPackage::GetSaveSize | BackUpPackage.obj | retail, vtable slot, high
 // pdb locals: isize, itempStartSize, pheader, pform
-unsigned short __thiscall BackUpPackage::GetSaveSize_009ed5f0()
+unsigned short __thiscall BackUpPackage::BackUpPackage_GetSaveSize()
 {
     unsigned short usSaveSize = 0;
     unsigned short usOldSize;
@@ -101,7 +102,7 @@ unsigned short __thiscall BackUpPackage::GetSaveSize_009ed5f0()
     usSaveSize += TESPackage::GetSaveSize();
     usOldSize = usSaveSize;
 
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         usSaveSize += 4;
         usSaveSize += 2;
@@ -109,12 +110,12 @@ unsigned short __thiscall BackUpPackage::GetSaveSize_009ed5f0()
 
     usSaveSize += 0xC;
 
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
-        HeaderProxy* header = (HeaderProxy*)DAT_011de45c->FUN_004fd3e0();
+        HeaderProxy* header = (HeaderProxy*)g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (header)
         {
-            TESForm* pForm = _ref_004839c0(header->id);
+            TESForm* pForm = GetFormByNumericID_004839c0(header->id);
             BackuppackageInterfaceView::PrintDebugMessage(
                 "GetSaveSize(): %-5i for form %08X %s with flags %08X ending at line %i in file %s",
                 usSaveSize - usOldSize, header->id, pForm->GetName(),
@@ -134,15 +135,17 @@ unsigned short __thiscall BackUpPackage::GetSaveSize_009ed5f0()
 
 // Initializes the base package and the backup position.
 // @fnv 0x009ed030
+// src: XBOX_RETAIL_PDB 0x009ed030
 // pdb: BackUpPackage::BackUpPackage | BackUpPackage.obj | retail, upstream name already matches, high
 BackUpPackage::BackUpPackage()
 {
-    reinterpret_cast<NiPoint3*>(&pBackUpPoint)->FUN_006815c0();
+    reinterpret_cast<NiPoint3*>(&pBackUpPoint)->GetItem_Class_006815c0();
 }
 
 void ProgramFlow(const char*, ...);
 void Warning_005b5e40(const char*, ...);
 // @fnv 0x009ed700
+// src: XBOX_RETAIL_PDB 0x009ed700
 // pdb: BackUpPackage::SaveGame | BackUpPackage.obj | retail, vtable slot, high
 // pdb locals: icount, itempStartPosition, iblockSize, pcount, pblockSize, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition
 void BackUpPackage::SaveBackupPackage()
@@ -150,27 +153,27 @@ void BackUpPackage::SaveBackupPackage()
     TESPackage::SaveGameTESAlt();
     unsigned short a = 0;
     unsigned short* p = 0;
-    char* i = (char*)DAT_011de45c->FUN_00825c00();
-    if (*g_011de4e8.Bool())
-        i = (char*)DAT_011de45c->FUN_00825c00();
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    char* i = (char*)g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+    if (*bDebugSaveBuffer.Bool())
+        i = (char*)g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int tag = 0x424c4f4b;
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&tag, 4u);
-        p = (unsigned short*)DAT_011de45c->FUN_00825c00();
-        DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&a, 2u);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&tag, 4u);
+        p = (unsigned short*)g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&a, 2u);
     }
     unsigned short s = 0;
-    char* h = (char*)DAT_011de45c->FUN_00825c00();
-    DAT_011de45c->TESSaveLoadGame_SaveGameDataOLD(&s, 2u);
+    char* h = (char*)g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+    g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_SaveGameDataOLD(&s, 2u);
     ((TESPackageUnitSupport*)this)->WriteTypedData(&pBackUpPoint, 12);
-    if (*g_011de4e8.Bool())
+    if (*bDebugSaveBuffer.Bool())
     {
-        char* header = (char*)DAT_011de45c->FUN_00825c00();
-        HeaderProxy* end = (HeaderProxy*)DAT_011de45c->FUN_004fd3e0();
+        char* header = (char*)g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        HeaderProxy* end = (HeaderProxy*)g_TESSaveLoadGame_011de45c_2->GetHitSound_004fd3e0();
         if (end)
         {
-            TESForm* form = _ref_004839c0(end->id);
+            TESForm* form = GetFormByNumericID_004839c0(end->id);
             ProgramFlow("SaveGame(): %-5i for form %08X %s with flags %08X ending at line %i in file %s", header - i,
                          end->id, form->GetName(), *(unsigned int*)&end->unk05, 262,
                          "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\BackUpPackage.cpp");
@@ -181,9 +184,9 @@ void BackUpPackage::SaveBackupPackage()
                          "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\BackUpPackage.cpp");
         }
     }
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        char* finalend = (char*)DAT_011de45c->FUN_00825c00();
+        char* finalend = (char*)g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
         char* saved = (char*)p;
         if (finalend > saved + 65535)
             Warning_005b5e40("SAVELOAD: Save Game Block in file %s on line %i is greater than maximum short size",
@@ -249,6 +252,7 @@ struct LoadHeader
 };
 // Reads a 4-byte block marker and a 2-byte size, then reports block header, overrun and underrun errors against the loaded buffer.
 // @fnv 0x009ed8d0
+// src: XBOX_RETAIL_PDB 0x009ed8d0
 // pdb: BackUpPackage::LoadGame | BackUpPackage.obj | retail, string-set bridge, high
 // pdb locals: istartBufferPosition, iblockSize, iblockHeader, pheader, pform, icurrentBufferPosition
 void BackUpPackage::LoadPackageBlock()
@@ -256,16 +260,16 @@ void BackUpPackage::LoadPackageBlock()
     TESPackage::LoadGameTESAlt();
     unsigned short usBlockSize = 0;
     char* pBlockStart = 0;
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
         unsigned int uiBlockMarker;
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&uiBlockMarker, 4);
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&uiBlockMarker, 4);
         if (uiBlockMarker != 0x424c4f4b)
         {
-            LoadHeader* header = (LoadHeader*)DAT_011de45c->BGSProjectile_GetExplosion();
+            LoadHeader* header = (LoadHeader*)g_TESSaveLoadGame_011de45c_2->BGSProjectile_GetExplosion();
             if (header)
             {
-                TESForm* form = _ref_004839c0(header->formID);
+                TESForm* form = GetFormByNumericID_004839c0(header->formID);
                 Warning_005b5e40(
                     "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Currently loading form is %08X %s with version %i and flags %08X",
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\BackUpPackage.cpp", 270, header->formID,
@@ -276,20 +280,20 @@ void BackUpPackage::LoadPackageBlock()
                 Warning_005b5e40(
                     "SAVELOAD: (LoadGame Buffer error) Block Header is incorrect in file %s on line %i.  Current version is %i",
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\BackUpPackage.cpp", 270,
-                    DAT_011de45c->FUN_008df040());
+                    g_TESSaveLoadGame_011de45c_2->Version());
             }
         }
-        pBlockStart = (char*)DAT_011de45c->FUN_00825c00();
-        DAT_011de45c->TESSaveLoadGame_LoadGameDataOLD(&usBlockSize, 2);
+        pBlockStart = (char*)g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_LoadGameDataOLD(&usBlockSize, 2);
     }
     ((TESPackageUnitSupport*)this)->ReadTypedData(&pBackUpPoint, 12);
-    if (DAT_011de45c->TESSaveLoadGame_UseSaveGameBlocks())
+    if (g_TESSaveLoadGame_011de45c_2->TESSaveLoadGame_UseSaveGameBlocks())
     {
-        char* header = (char*)DAT_011de45c->FUN_00825c00();
-        LoadHeader* pBlockHeader = (LoadHeader*)DAT_011de45c->BGSProjectile_GetExplosion();
+        char* header = (char*)g_TESSaveLoadGame_011de45c_2->GetSection_00825c00();
+        LoadHeader* pBlockHeader = (LoadHeader*)g_TESSaveLoadGame_011de45c_2->BGSProjectile_GetExplosion();
         if (pBlockHeader)
         {
-            TESForm* form = _ref_004839c0(pBlockHeader->formID);
+            TESForm* form = GetFormByNumericID_004839c0(pBlockHeader->formID);
             if (header > pBlockStart + usBlockSize)
             {
                 Warning_005b5e40(
@@ -315,7 +319,7 @@ void BackUpPackage::LoadPackageBlock()
                     "SAVELOAD: LoadGame Buffer overrun of %i bytes in file %s on line %i.  Current version is %i",
                     header - (pBlockStart + usBlockSize),
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\BackUpPackage.cpp", 310,
-                    DAT_011de45c->FUN_008df040());
+                    g_TESSaveLoadGame_011de45c_2->Version());
             }
             else if (header < pBlockStart + usBlockSize)
             {
@@ -323,7 +327,7 @@ void BackUpPackage::LoadPackageBlock()
                     "SAVELOAD: LoadGame Buffer underrun of %i bytes in file %s on line %i.  Current version is %i",
                     (pBlockStart + usBlockSize) - header,
                     "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\BackUpPackage.cpp", 310,
-                    DAT_011de45c->FUN_008df040());
+                    g_TESSaveLoadGame_011de45c_2->Version());
             }
         }
     }

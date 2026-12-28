@@ -15,6 +15,7 @@ BGSListForm* __fastcall GetRepairItemList(BGSRepairItemList* component);
 
 // Resolves pListForm's form ID to a BGSListForm and warns if the lookup fails, naming the owner when available.
 // @fnv 0x0047b8e0
+// src: XBOX_RETAIL_PDB 0x0047b8e0
 // pdb: BGSRepairItemList::InitItem | BGSRepairItemList.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: itempint, pownerFile
@@ -44,6 +45,7 @@ void BGSRepairItemList::InitItem(TESForm* apOwner)
 }
 
 // @fnv 0x0047b850
+// src: XBOX_DEBUG_PDB 0x0047b850
 // pdb: BGSRepairItemList::BGSRepairItemList | BGSRepairItemList.obj | debug, upstream name already matches, high
 BGSRepairItemList::BGSRepairItemList()
 {
@@ -51,13 +53,14 @@ BGSRepairItemList::BGSRepairItemList()
 }
 
 // @fnv 0x0047b880
+// src: XBOX_DEBUG_PDB 0x0047b880
 // pdb: BGSRepairItemList::~BGSRepairItemList | BGSRepairItemList.obj | debug, upstream name already matches, high
 BGSRepairItemList::~BGSRepairItemList()
 {
     BGSRepairItemList::Free();
 }
 
-void __cdecl TESForm_AddChunk_00485910(unsigned int, unsigned int);
+void __cdecl AddChunk_00485910(unsigned int, unsigned int);
 // @fnv 0x0047b8a0
 // src: XBOX_DEBUG_PDB 0x0047b8a0
 // pdb: BGSRepairItemList::Save | BGSRepairItemList.obj | debug, call graph, high
@@ -68,12 +71,13 @@ void __fastcall BGSRepairItemList_Save(BGSRepairItemList* component)
     if (component->pListForm != 0)
     {
         formID = component->pListForm->GetFormID();
-        TESForm_AddChunk_00485910(0x4C504552, formID);
+        AddChunk_00485910(0x4C504552, formID);
     }
 }
 
 // Copies the repair list when the source component is a BGSRepairItemList.
 // @fnv 0x0047b9d0
+// src: XBOX_RETAIL_PDB 0x0047b9d0
 // pdb: BGSRepairItemList::CopyComponent | BGSRepairItemList.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pcopy
@@ -87,6 +91,7 @@ void BGSRepairItemList::CopyFromBase(BaseFormComponent* apCopyFC)
 
 // Returns true if the component has a different repair list or component type.
 // @fnv 0x0047ba20
+// src: XBOX_RETAIL_PDB 0x0047ba20
 // pdb: BGSRepairItemList::CompareComponent | BGSRepairItemList.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcomp

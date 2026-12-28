@@ -4,5 +4,5 @@ struct DefaultObjectInfo
     const char* name;
     unsigned char type;
 };
-extern DefaultObjectInfo DAT_0118c360[];
+extern DefaultObjectInfo g_aDefaultObjectInfoTable[];
 int Warning(const char*, ...);

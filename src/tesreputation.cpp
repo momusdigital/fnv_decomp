@@ -47,6 +47,7 @@ void TESReputation::ResetFormData()
 }
 
 // @fnv 0x00616290
+// src: XBOX_RETAIL_PDB 0x00616290
 // pdb: TESReputation::Load | TESReputation.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage
@@ -110,6 +111,7 @@ float TESReputation::GetUnsignedIntegerPointer(ReputationType type)
 }
 
 // @fnv 0x006153c0
+// src: XBOX_RETAIL_PDB 0x006153c0
 // pdb: TESReputation::TESReputation | TESReputation.obj | retail, upstream name already matches, high
 TESReputation::TESReputation()
 {
@@ -118,14 +120,14 @@ TESReputation::TESReputation()
 }
 
 char __cdecl ConsumeByteAtE4(void);
-extern char DAT_0119a0bc;
+extern char g_ucModalMessageButton;
 
 // @fnv 0x00615720
-// src: COMMUNITY 0x00615720
+// src: XBOX_RETAIL_PDB 0x00615720
 // pdb: FakeModalMessageMenuCallback | TESReputation.obj | retail, upstream name already matches, high
 void __cdecl FakeModalMessageMenuCallback(void)
 {
-    DAT_0119a0bc = ConsumeByteAtE4();
+    g_ucModalMessageButton = ConsumeByteAtE4();
 }
 
 // The shared player header does not yet declare the reputation queue setter.
@@ -150,26 +152,28 @@ const char* TESReputation::GetReputationName()
     return "";
 }
 
-struct FUN_00484bf0
+struct TESForm_View
 {
     unsigned short __thiscall GetSaveSize(unsigned int);
 };
 
 // Returns the save size: the result of GetSaveSize(aiFlags) plus 8 bytes.
 // @fnv 0x006165f0
+// src: XBOX_RETAIL_PDB 0x006165f0
 // pdb: TESReputation::GetSaveSize | TESReputation.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize
 unsigned short __thiscall ReputationOperations::GetReputationSaveSize(unsigned int aiFlags)
 {
     unsigned short isize = 0;
-    isize += ((FUN_00484bf0*)this)->GetSaveSize(aiFlags);
+    isize += ((TESForm_View*)this)->GetSaveSize(aiFlags);
     isize += 4;
     isize += 4;
     return isize;
 }
 
 // @fnv 0x006166a0
+// src: XBOX_RETAIL_PDB 0x006166a0
 // pdb: TESReputation::LoadGame | TESReputation.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void ReputationOperations::LoadFromBuffer(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -179,34 +183,35 @@ void ReputationOperations::LoadFromBuffer(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->ReadTypedData(&fNegativeValue, 4u);
 }
 
-struct S_00487010
+struct SaveName_Class
 {
-    void __thiscall Save_00487010(void);
+    void __thiscall SaveName_00487010(void);
 };
-struct FUN_0048e370_obj
+struct Save_Class
 {
     void __thiscall TESTexture_Save(unsigned int);
 };
-struct FUN_0047a240_shell
+struct BGSMessageIcon_View
 {
-    void __thiscall FUN_0047a240(unsigned int);
+    void __thiscall BGSMessageIcon_Save(unsigned int);
 };
-struct FUN_00485e00_shell
+struct SaveData_Class
 {
     void __thiscall TESForm___SaveData(int, int);
 };
 unsigned char __cdecl TESForm_QEndianSwapOnSave(void);
 // @fnv 0x00616470
+// src: XBOX_RETAIL_PDB 0x00616470
 // pdb: TESReputation::Save | TESReputation.obj | retail, vtable slot, high
 void __thiscall ReputationOperations::SaveRecord()
 {
     TESForm::BeginFormRecord();
-    ((S_00487010*)((char*)this + 0x18))->Save_00487010();
-    ((FUN_0048e370_obj*)((char*)this + 0x24))->TESTexture_Save(0x4e4f4349);
-    ((FUN_0047a240_shell*)((char*)this + 0x30))->FUN_0047a240(0x4f43494d);
+    ((SaveName_Class*)((char*)this + 0x18))->SaveName_00487010();
+    ((Save_Class*)((char*)this + 0x24))->TESTexture_Save(0x4e4f4349);
+    ((BGSMessageIcon_View*)((char*)this + 0x30))->BGSMessageIcon_Save(0x4f43494d);
     if (TESForm_QEndianSwapOnSave())
         data.Endian();
-    ((FUN_00485e00_shell*)this)->TESForm___SaveData((int)((char*)this + 0x40), 4);
+    ((SaveData_Class*)this)->TESForm___SaveData((int)((char*)this + 0x40), 4);
     if (TESForm_QEndianSwapOnSave())
         data.Endian();
     TESForm::FinishFormRecord();
@@ -226,18 +231,19 @@ void TESReputation::SetReputation_00615580(int a, float afValue)
     MarkAsModified(2);
 }
 
-struct FUN_00484d60_holder
+struct TESForm_holder
 {
     void __thiscall SaveIfChanged(unsigned int);
 };
 
 // Saves the base form and both reputation values to the buffer.
 // @fnv 0x00616660
+// src: XBOX_RETAIL_PDB 0x00616660
 // pdb: TESReputation::SaveGame | TESReputation.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void __thiscall ReputationOperations::SaveToBuffer(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    ((FUN_00484d60_holder*)this)->SaveIfChanged((unsigned int)apSaveGameBuffer);
+    ((TESForm_holder*)this)->SaveIfChanged((unsigned int)apSaveGameBuffer);
     apSaveGameBuffer->SaveData(&fPositiveValue, 4, 0);
     apSaveGameBuffer->SaveData(&fNegativeValue, 4, 0);
 }
@@ -247,11 +253,11 @@ struct TutorialState
     bool __thiscall ShowMessage(int, int, unsigned int);
 };
 
-extern char g_011cba30;
-extern char g_011cbcb0;
-extern char g_011d38b8;
+extern char sRepChangeNegSound;
+extern char sRepChangePosSound;
+extern char sOk;
 
-unsigned char* __cdecl _FUN_004b7210(void);
+unsigned char* __cdecl GetMaximumDepth(void);
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 void __cdecl Interface_CreateMessageMenuSound(const char*, const char*, const char*, const char*, void(__cdecl*)(), int, int, float, float,
                           const char*, int);
@@ -266,33 +272,34 @@ void TESReputation::DisplayReputationTitleChange(void)
 
     _sprintf_s(buffer, 0x200, "%s\n%s", GetReputationTitle(), GetReputationDesc());
 
-    reinterpret_cast<TutorialState*>(reinterpret_cast<unsigned char*>(_FUN_004b7210()) + 0x4d4)
+    reinterpret_cast<TutorialState*>(reinterpret_cast<unsigned char*>(GetMaximumDepth()) + 0x4d4)
         ->ShowMessage(0x27, 0, 0x1f4);
 
     if (rSound == ReputationType_REPUTATION_POSITIVE)
     {
         Interface_CreateMessageMenuSound(buffer, TESReputation_GetThresholdIcon(), TESFullName::GetFullName(),
-                     reinterpret_cast<Setting*>(&g_011cbcb0)->String(), FakeModalMessageMenuCallback, 1, 0x17, 0.0f, 0.0f,
-                     reinterpret_cast<Setting*>(&g_011d38b8)->String(), 0);
+                     reinterpret_cast<Setting*>(&sRepChangePosSound)->String(), FakeModalMessageMenuCallback, 1, 0x17, 0.0f, 0.0f,
+                     reinterpret_cast<Setting*>(&sOk)->String(), 0);
     }
     else
     {
         Interface_CreateMessageMenuSound(buffer, TESReputation_GetThresholdIcon(), TESFullName::GetFullName(),
-                     reinterpret_cast<Setting*>(&g_011cba30)->String(), FakeModalMessageMenuCallback, 1, 0x17, 0.0f, 0.0f,
-                     reinterpret_cast<Setting*>(&g_011d38b8)->String(), 0);
+                     reinterpret_cast<Setting*>(&sRepChangeNegSound)->String(), FakeModalMessageMenuCallback, 1, 0x17, 0.0f, 0.0f,
+                     reinterpret_cast<Setting*>(&sOk)->String(), 0);
     }
 }
 
 // @fnv 0x006154b0
+// src: XBOX_RETAIL_PDB 0x006154b0
 // pdb: TESReputation::~TESReputation | TESReputation.obj | retail, upstream name already matches, high
 TESReputation::~TESReputation()
 {
     TESForm::ClearData();
 }
 
-extern Setting DAT_011cba7c;
-extern Setting DAT_011cbc70;
-extern Setting DAT_011cbd68;
+extern Setting fReputationThresholdOne;
+extern Setting fReputationThresholdTwo;
+extern Setting fReputationThresholdThree;
 // @fnv 0x00616950
 // pdb: TESReputation::DisplayReputationTitleChange | TESReputation.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to TESReputation::GetReputationLevel
@@ -309,15 +316,15 @@ unsigned char ReputationOperations::GetReputationRank(int kind)
     {
         value = TESReputation_GetNegativeRatio();
     }
-    if (value >= *DAT_011cba7c.Setting_Float_00403e20() && value < *DAT_011cbc70.Setting_Float_00403e20())
+    if (value >= *fReputationThresholdOne.Float_00403e20() && value < *fReputationThresholdTwo.Float_00403e20())
     {
         rank = 1;
     }
-    else if (value >= *DAT_011cbc70.Setting_Float_00403e20() && value < *DAT_011cbd68.Setting_Float_00403e20())
+    else if (value >= *fReputationThresholdTwo.Float_00403e20() && value < *fReputationThresholdThree.Float_00403e20())
     {
         rank = 2;
     }
-    else if (value >= *DAT_011cbd68.Setting_Float_00403e20())
+    else if (value >= *fReputationThresholdThree.Float_00403e20())
     {
         rank = 3;
     }
@@ -355,30 +362,31 @@ struct BaseComponentC
     __int64 unk08;
 };
 
-struct FUN_00617da0 : public BaseComponentA, public BaseComponentB, public BaseComponentC
+struct TESSkill_View : public BaseComponentA, public BaseComponentB, public BaseComponentC
 {
     int unk30;
     int unk34;
     int unk38;
     int unk3C;
     BaseComponentB unk40[4];
-    FUN_00617da0();
+    TESSkill_View();
     void unk60(int value);
     void unk64();
 };
 
 // Initializes the object by calling unk60 with 15 and then unk64.
 // @fnv 0x00617da0
+// src: XBOX_RETAIL_PDB 0x00617da0
 // pdb: TESSkill::TESSkill | TESSkill.obj | retail, call graph, high
-FUN_00617da0::FUN_00617da0()
+TESSkill_View::TESSkill_View()
 {
     unk60(15);
     unk64();
 }
 
-struct FUN_00617f40_Primary
+struct TESSkill_Primary
 {
-    virtual ~FUN_00617f40_Primary();
+    virtual ~TESSkill_Primary();
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
@@ -386,29 +394,30 @@ struct FUN_00617f40_Primary
     unsigned int unk14;
 };
 
-struct FUN_00617f40_Base18
+struct TESSkill_Base18
 {
     virtual void unk00();
     unsigned int unk04;
 };
 
-struct FUN_00617f40_Base20
+struct TESSkill_Base20
 {
-    virtual ~FUN_00617f40_Base20();
+    virtual ~TESSkill_Base20();
     unsigned int unk04;
 };
 
-struct FUN_00617f40 : FUN_00617f40_Primary, FUN_00617f40_Base18, FUN_00617f40_Base20
+struct TESSkill_Class : TESSkill_Primary, TESSkill_Base18, TESSkill_Base20
 {
-    virtual ~FUN_00617f40();
+    virtual ~TESSkill_Class();
 };
 
 // @fnv 0x00617f40
+// src: XBOX_DEBUG_PDB 0x00617f40
 // pdb: TESSkill::~TESSkill | TESSkill.obj | debug, object-file gap fill, medium
-FUN_00617f40::~FUN_00617f40()
+TESSkill_Class::~TESSkill_Class()
 {}
 
-extern Setting DAT_011cbb98, DAT_011cbc34, DAT_011cba94, DAT_011cba00;
+extern Setting sRepPositiveLoss_011cbb98, sRepPositiveLossIcon_011cbc34, sRepNegativeLoss_011cba94, sRepNegativeLossIcon;
 extern PlayerCharacter* _g_thePlayer;
 bool __cdecl IsInDialog();
 bool __cdecl QueueUIMessage(const char*, int, const char*, const char*, float, bool);
@@ -429,27 +438,27 @@ void TESReputation::RemoveReputationExact(int kind, float amount)
     {
         fPositiveValue -= amount;
         fPositiveValue = fPositiveValue < 0.0 ? 0.0f : fPositiveValue;
-        _sprintf_s(message3, 250, "%s\n%s", TESFullName::GetFullName(), DAT_011cbb98.FUN_00403df0());
+        _sprintf_s(message3, 250, "%s\n%s", TESFullName::GetFullName(), sRepPositiveLoss_011cbb98.String_00403df0());
         newRank = static_cast<ReputationOperations&>(*this).GetReputationRank(1);
         if (newRank != oldRank)
         {
             rSound = ReputationType_REPUTATION_NEGATIVE;
             changed = true;
         }
-        QueueUIMessage(message3, 0, DAT_011cbc34.FUN_00403df0(), 0, 2.0f, false);
+        QueueUIMessage(message3, 0, sRepPositiveLossIcon_011cbc34.String_00403df0(), 0, 2.0f, false);
     }
     else
     {
         fNegativeValue -= amount;
         fNegativeValue = fNegativeValue < 0.0 ? 0.0f : fNegativeValue;
-        _sprintf_s(message3, 250, "%s\n%s", TESFullName::GetFullName(), DAT_011cba94.FUN_00403df0());
+        _sprintf_s(message3, 250, "%s\n%s", TESFullName::GetFullName(), sRepNegativeLoss_011cba94.String_00403df0());
         newRank = static_cast<ReputationOperations&>(*this).GetReputationRank(0);
         if (newRank != oldRank)
         {
             rSound = ReputationType_REPUTATION_POSITIVE;
             changed = true;
         }
-        QueueUIMessage(message3, 0, DAT_011cba00.FUN_00403df0(), 0, 2.0f, false);
+        QueueUIMessage(message3, 0, sRepNegativeLossIcon.String_00403df0(), 0, 2.0f, false);
     }
     if (changed && !_g_thePlayer->PlayerCharacter_IsPlayerCharacterInCombat(0) && !IsInDialog())
         DisplayReputationTitleChange();
@@ -458,16 +467,16 @@ void TESReputation::RemoveReputationExact(int kind, float amount)
     MarkAsModified(2);
 }
 
-extern Setting DAT_011cbc88;
-extern Setting DAT_011cbcc8;
-extern Setting DAT_011cba70;
-extern Setting DAT_011cbc54;
-extern Setting DAT_011cbb70;
-extern Setting DAT_011cbac0;
-extern Setting DAT_011cba58;
-extern Setting DAT_011cbd5c;
-extern Setting DAT_011cbad0;
-extern PlayerCharacter* DAT_011dea3c;
+extern Setting fReputationBumpVeryMinor_011cbc88;
+extern Setting fReputationBumpMinor;
+extern Setting fReputationBumpAverage;
+extern Setting fReputationBumpMajor;
+extern Setting fReputationBumpVeryMajor;
+extern Setting sRepPositiveGain_011cbac0;
+extern Setting sRepNegativeGain_011cba58;
+extern Setting sRepPositiveGainIcon_011cbd5c;
+extern Setting sRepNegativeGainIcon_011cbad0;
+extern PlayerCharacter* g_thePlayer_011dea3c_2;
 bool __cdecl Interface_InDialog();
 bool __cdecl DispatchMessageToSink(const char*, int, const char*, const char*, float, bool);
 // @fnv 0x00615c90
@@ -481,53 +490,53 @@ void TESReputation::ApplyReputationChange(int iReputationType, int amount)
     bool p = false;
     char j = 0;
     char c = 0;
-    Setting* e[5] = {&DAT_011cbc88, &DAT_011cbcc8, &DAT_011cba70, &DAT_011cbc54, &DAT_011cbb70};
+    Setting* e[5] = {&fReputationBumpVeryMinor_011cbc88, &fReputationBumpMinor, &fReputationBumpAverage, &fReputationBumpMajor, &fReputationBumpVeryMajor};
     char l[250];
     j = static_cast<ReputationOperations&>(*this).GetReputationRank(iReputationType);
     if (iReputationType == 1)
     {
-        fPositiveValue += *e[amount - 1]->Setting_Float_00403e20();
+        fPositiveValue += *e[amount - 1]->Float_00403e20();
         fPositiveValue =
             fPositiveValue > data.m_fMaximumReputation ? data.m_fMaximumReputation : fPositiveValue;
-        _sprintf_s(l, 250, "%s\n%s", TESFullName::GetFullName(), DAT_011cbac0.FUN_00403df0());
+        _sprintf_s(l, 250, "%s\n%s", TESFullName::GetFullName(), sRepPositiveGain_011cbac0.String_00403df0());
         c = static_cast<ReputationOperations&>(*this).GetReputationRank(1);
         if (c != j)
         {
             rSound = ReputationType_REPUTATION_POSITIVE;
             p = true;
         }
-        DispatchMessageToSink(l, 0, DAT_011cbd5c.FUN_00403df0(), 0, 2.0f, false);
+        DispatchMessageToSink(l, 0, sRepPositiveGainIcon_011cbd5c.String_00403df0(), 0, 2.0f, false);
     }
     else
     {
-        fNegativeValue += *e[amount - 1]->Setting_Float_00403e20();
+        fNegativeValue += *e[amount - 1]->Float_00403e20();
         fNegativeValue =
             fNegativeValue > data.m_fMaximumReputation ? data.m_fMaximumReputation : fNegativeValue;
-        _sprintf_s(l, 250, "%s\n%s", TESFullName::GetFullName(), DAT_011cba58.FUN_00403df0());
+        _sprintf_s(l, 250, "%s\n%s", TESFullName::GetFullName(), sRepNegativeGain_011cba58.String_00403df0());
         c = static_cast<ReputationOperations&>(*this).GetReputationRank(0);
         if (c != j)
         {
             rSound = ReputationType_REPUTATION_NEGATIVE;
             p = true;
         }
-        DispatchMessageToSink(l, 0, DAT_011cbad0.FUN_00403df0(), 0, 2.0f, false);
+        DispatchMessageToSink(l, 0, sRepNegativeGainIcon_011cbad0.String_00403df0(), 0, 2.0f, false);
     }
-    if (p && !DAT_011dea3c->PlayerCharacter_IsPlayerCharacterInCombat(0) && !Interface_InDialog())
+    if (p && !g_thePlayer_011dea3c_2->PlayerCharacter_IsPlayerCharacterInCombat(0) && !Interface_InDialog())
         DisplayReputationTitleChange();
     else if (p)
-        static_cast<PlayerReputationQueue*>(DAT_011dea3c)->SetValue(this);
+        static_cast<PlayerReputationQueue*>(g_thePlayer_011dea3c_2)->SetValue(this);
     MarkAsModified(2);
 }
 
-namespace fnv_00615fa0 {
-extern Setting g_011cbc88, originalRuntimeFloatSetting52, originalRuntimeFloatSetting53,
-    originalRuntimeFloatSetting54, originalRuntimeFloatSetting55;
-extern Setting g_011cbb98, g_011cbc34, g_011cba94, g_011cbad0;
+namespace fnv_RemoveReputation {
+extern Setting fReputationBumpVeryMinor, fReputationBumpMinor_011cbcc8, fReputationBumpAverage_011cba70,
+    fReputationBumpMajor_011cbc54, fReputationBumpVeryMajor_011cbb70;
+extern Setting sRepPositiveLoss, sRepPositiveLossIcon, sRepNegativeLoss, sRepNegativeGainIcon;
 extern PlayerCharacter* _g_thePlayer;
 bool IsInDialog();
 bool QueueUIMessage(const char*, int, const char*, const char*, float, bool);
 int _sprintf_s(char*, unsigned int, const char*, ...);
-}  // namespace fnv_00615fa0
+}  // namespace fnv_RemoveReputation
 
 // @fnv 0x00615fa0
 // src: COMMUNITY 0x00615fa0
@@ -543,46 +552,46 @@ void TESReputation::RemoveReputation(int kind, int amount)
     char message3[250];
     if (amount <= 0 || amount >= 6)
         return;
-    Setting* settings3[5] = {&fnv_00615fa0::g_011cbc88, &fnv_00615fa0::originalRuntimeFloatSetting52, &fnv_00615fa0::originalRuntimeFloatSetting53,
-                                &fnv_00615fa0::originalRuntimeFloatSetting54, &fnv_00615fa0::originalRuntimeFloatSetting55};
+    Setting* settings3[5] = {&fnv_RemoveReputation::fReputationBumpVeryMinor, &fnv_RemoveReputation::fReputationBumpMinor_011cbcc8, &fnv_RemoveReputation::fReputationBumpAverage_011cba70,
+                                &fnv_RemoveReputation::fReputationBumpMajor_011cbc54, &fnv_RemoveReputation::fReputationBumpVeryMajor_011cbb70};
     oldRank = static_cast<ReputationOperations&>(*this).GetReputationRank(kind);
     if (kind == 1)
     {
         fPositiveValue -= *settings3[amount - 1]->Float();
         fPositiveValue = fPositiveValue < 0.0 ? 0.0f : fPositiveValue;
-        fnv_00615fa0::_sprintf_s(message3, 250, "%s\n%s", TESFullName::GetFullName(), fnv_00615fa0::g_011cbb98.String());
+        fnv_RemoveReputation::_sprintf_s(message3, 250, "%s\n%s", TESFullName::GetFullName(), fnv_RemoveReputation::sRepPositiveLoss.String());
         newRank = static_cast<ReputationOperations&>(*this).GetReputationRank(1);
         if (newRank != oldRank)
         {
             rSound = ReputationType_REPUTATION_NEGATIVE;
             changed = true;
         }
-        fnv_00615fa0::QueueUIMessage(message3, 0, fnv_00615fa0::g_011cbc34.String(), 0, 2.0f, false);
+        fnv_RemoveReputation::QueueUIMessage(message3, 0, fnv_RemoveReputation::sRepPositiveLossIcon.String(), 0, 2.0f, false);
     }
     else
     {
         fNegativeValue -= *settings3[amount - 1]->Float();
         fNegativeValue = fNegativeValue < 0.0 ? 0.0f : fNegativeValue;
-        fnv_00615fa0::_sprintf_s(message3, 250, "%s\n%s", TESFullName::GetFullName(), fnv_00615fa0::g_011cba94.String());
+        fnv_RemoveReputation::_sprintf_s(message3, 250, "%s\n%s", TESFullName::GetFullName(), fnv_RemoveReputation::sRepNegativeLoss.String());
         newRank = static_cast<ReputationOperations&>(*this).GetReputationRank(0);
         if (newRank != oldRank)
         {
             rSound = ReputationType_REPUTATION_POSITIVE;
             changed = true;
         }
-        fnv_00615fa0::QueueUIMessage(message3, 0, fnv_00615fa0::g_011cbad0.String(), 0, 2.0f, false);
+        fnv_RemoveReputation::QueueUIMessage(message3, 0, fnv_RemoveReputation::sRepNegativeGainIcon.String(), 0, 2.0f, false);
     }
-    if (changed && !fnv_00615fa0::_g_thePlayer->PlayerCharacter_IsPlayerCharacterInCombat(0) && !fnv_00615fa0::IsInDialog())
+    if (changed && !fnv_RemoveReputation::_g_thePlayer->PlayerCharacter_IsPlayerCharacterInCombat(0) && !fnv_RemoveReputation::IsInDialog())
         DisplayReputationTitleChange();
     else if (changed)
-        static_cast<PlayerReputationQueue*>(fnv_00615fa0::_g_thePlayer)->SetValue(this);
+        static_cast<PlayerReputationQueue*>(fnv_RemoveReputation::_g_thePlayer)->SetValue(this);
     MarkAsModified(2);
 }
 
-extern SettingT_GameSettingCollection_ g_011cbac0;
-extern SettingT_GameSettingCollection_ g_011cba58;
-extern SettingT_GameSettingCollection_ g_011cbd5c;
-extern SettingT_GameSettingCollection_ g_011cbad0;
+extern SettingT_GameSettingCollection_ sRepPositiveGain;
+extern SettingT_GameSettingCollection_ sRepNegativeGain;
+extern SettingT_GameSettingCollection_ sRepPositiveGainIcon;
+extern SettingT_GameSettingCollection_ sRepNegativeGainIcon;
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 // Exe 0x00615730: unit-local Interface view; declarations and layout are preserved.
 struct TesreputationInterfaceView
@@ -593,7 +602,7 @@ struct TesreputationInterfaceView
 extern PlayerCharacter* g_thePlayer;
 
 // @fnv 0x00615730
-// src: XBOX_PDB 0x00615730
+// src: XBOX_RETAIL_PDB 0x00615730
 // pdb: TESReputation::AddReputationValue | TESReputation.obj | retail, upstream name already matches, high
 // pdb params: RepType, fValue
 // pdb locals: cLevel, cNewLevel, repGain, bChangeLevel
@@ -612,28 +621,28 @@ void TESReputation::AddReputationValue(int RepType, float fValue)
         fPositiveValue += fValue;
         fPositiveValue = (fPositiveValue > data.m_fMaximumReputation) ? (float)data.m_fMaximumReputation
                                                                                    : (float)fPositiveValue;
-        _sprintf_s(i, 250, "%s\n%s", TESFullName::GetFullName(), g_011cbac0.String());
+        _sprintf_s(i, 250, "%s\n%s", TESFullName::GetFullName(), sRepPositiveGain.String());
         after = (char)static_cast<ReputationOperations&>(*this).GetReputationRank(1);
         if (after != val)
         {
             rSound = ReputationType_REPUTATION_POSITIVE;
             changed = true;
         }
-        TesreputationInterfaceView::ShowMessage(i, 0, g_011cbd5c.String(), 0, 2.0f, false);
+        TesreputationInterfaceView::ShowMessage(i, 0, sRepPositiveGainIcon.String(), 0, 2.0f, false);
     }
     else
     {
         fNegativeValue += fValue;
         fNegativeValue = (fNegativeValue > data.m_fMaximumReputation) ? (float)data.m_fMaximumReputation
                                                                                      : (float)fNegativeValue;
-        _sprintf_s(i, 250, "%s\n%s", TESFullName::GetFullName(), g_011cba58.String());
+        _sprintf_s(i, 250, "%s\n%s", TESFullName::GetFullName(), sRepNegativeGain.String());
         after = (char)static_cast<ReputationOperations&>(*this).GetReputationRank(0);
         if (after != val)
         {
             changed = true;
             rSound = ReputationType_REPUTATION_NEGATIVE;
         }
-        TesreputationInterfaceView::ShowMessage(i, 0, g_011cbad0.String(), 0, 2.0f, false);
+        TesreputationInterfaceView::ShowMessage(i, 0, sRepNegativeGainIcon.String(), 0, 2.0f, false);
     }
     if (changed && !g_thePlayer->PlayerCharacter_IsPlayerCharacterInCombat(0) && !TesreputationInterfaceView::IsInDialog())
     {
@@ -649,6 +658,7 @@ void TESReputation::AddReputationValue(int RepType, float fValue)
 extern "C" int __cdecl _memcmp(const void*, const void*, unsigned int);
 
 // @fnv 0x00616570
+// src: XBOX_RETAIL_PDB 0x00616570
 // pdb: TESReputation::Compare | TESReputation.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -672,8 +682,9 @@ struct ReputationComponentCopy
     void TESForm_CopyAllComponents(TESForm* source);
 };
 
-// Copies the two reputation values and the data block from source (cast to TESReputation) into this object, then calls FUN_004851b0 with source.
+// Copies the two reputation values and the data block from source (cast to TESReputation) into this object, then calls CopyAllComponents with source.
 // @fnv 0x00616500
+// src: XBOX_RETAIL_PDB 0x00616500
 // pdb: TESReputation::Copy | TESReputation.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: pmisc

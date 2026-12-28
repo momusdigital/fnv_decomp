@@ -5,7 +5,7 @@
 // src/havok/physics/collide/util/hkpcollidetriangleutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/util/hkpcollidetriangleutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00cd7850 FUN_00cd7850: retain this LocalM128 view; the CRT type changes the matched code.
+// Exe 0x00cd7850 closestPointTriangle: retain this LocalM128 view; the CRT type changes the matched code.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     struct
@@ -56,15 +56,15 @@ struct TriangleLaneComparison
         return (_mm_movemask_ps(q) & 7) == 7;
     }
 };
-struct __declspec(align(16)) S_00cd7850_Vec
+struct __declspec(align(16)) hkpCollideTriangleUtil_Vec
 {
     hkQuadReal quad;
 
-    __forceinline void setSub4(const S_00cd7850_Vec& a, const S_00cd7850_Vec& b)
+    __forceinline void setSub4(const hkpCollideTriangleUtil_Vec& a, const hkpCollideTriangleUtil_Vec& b)
     {
         quad = _mm_sub_ps(a.quad, b.quad);
     }
-    __forceinline void setCross(const S_00cd7850_Vec& v0, const S_00cd7850_Vec& v1)
+    __forceinline void setCross(const hkpCollideTriangleUtil_Vec& v0, const hkpCollideTriangleUtil_Vec& v1)
     {
         const hkQuadReal cross0 =
             _mm_mul_ps(_mm_shuffle_ps(v0.quad, v0.quad, 201), _mm_shuffle_ps(v1.quad, v1.quad, 210));
@@ -77,7 +77,7 @@ struct __declspec(align(16)) S_00cd7850_Vec
         const hkQuadReal t = _mm_load_ss(&s);
         quad = _mm_mul_ps(_mm_shuffle_ps(t, t, 0), quad);
     }
-    __forceinline float dot3(const S_00cd7850_Vec& a) const
+    __forceinline float dot3(const hkpCollideTriangleUtil_Vec& a) const
     {
         const hkQuadReal x2 = _mm_mul_ps(quad, a.quad);
         const hkQuadReal r = _mm_add_ss(_mm_shuffle_ps(x2, x2, 170), _mm_add_ss(_mm_shuffle_ps(x2, x2, 85), x2));
@@ -92,7 +92,7 @@ struct __declspec(align(16)) S_00cd7850_Vec
     }
     __forceinline float normalizeWithLength3()
     {
-        S_00cd7850_Vec original;
+        hkpCollideTriangleUtil_Vec original;
         original.quad = quad;
         const hkQuadReal len2 = original.lengthSquared3();
         const hkQuadReal e = _mm_rsqrt_ss(len2);
@@ -117,12 +117,12 @@ struct __declspec(align(16)) S_00cd7850_Vec
     }
 };
 
-extern const hkQuadReal DAT_01267e30;
-extern const hkQuadReal DAT_010c44d0;
-extern const signed char DAT_010cb438[8];
-extern const signed char DAT_010cb440[];
+extern const hkQuadReal g_vZero_01267e30;
+extern const hkQuadReal negateMask_010c44d0;
+extern const signed char g_aiVertexMaskToIndexTable[8];
+extern const signed char g_aiCyclicVertexIndexTable[];
 
-struct S_00cd7850_Cache
+struct hkpCollideTriangleUtil_Cache
 {
     float unk00;
     float unk04;
@@ -130,39 +130,39 @@ struct S_00cd7850_Cache
     float unk0c;
 };
 
-struct S_00cd7850_Result
+struct hkpCollideTriangleUtil_Result
 {
-    S_00cd7850_Vec m_kNearestPoint;
+    hkpCollideTriangleUtil_Vec m_kNearestPoint;
     float distance;
 };
 
-struct S_00cd7850_Features
+struct hkpCollideTriangleUtil_Features
 {
     unsigned char m_uiMaterialIndex;
     unsigned short m_auiVertexIds[3];
 };
 
-int hkLineSegmentUtil_closestPointLineSeg(const S_00cd7850_Vec& pos, const S_00cd7850_Vec& a, const S_00cd7850_Vec& b, S_00cd7850_Vec* out);
+int hkLineSegmentUtil_closestPointLineSeg(const hkpCollideTriangleUtil_Vec& pos, const hkpCollideTriangleUtil_Vec& a, const hkpCollideTriangleUtil_Vec& b, hkpCollideTriangleUtil_Vec* out);
 
 // @fnv 0x00cd7850
-// src: XBOX_PDB 0x00cd7850
+// src: XBOX_RETAIL_PDB 0x00cd7850
 // pdb: hkpCollideTriangleUtil::closestPointTriangle | hkpCollideTriangleUtil.obj | retail, upstream name already matches, high
 // pdb params: position, tri, cache, result, featureOutput
 // pdb locals: proj, cpls, assertBuf, ostr, cplsB, cplsA, inv
-int hkpCollideTriangleUtil_closestPointTriangle(const S_00cd7850_Vec& position, const S_00cd7850_Vec* tri, const S_00cd7850_Cache& cache,
-                 S_00cd7850_Result& result, S_00cd7850_Features* featureOutput)
+int hkpCollideTriangleUtil_closestPointTriangle(const hkpCollideTriangleUtil_Vec& position, const hkpCollideTriangleUtil_Vec* tri, const hkpCollideTriangleUtil_Cache& cache,
+                 hkpCollideTriangleUtil_Result& result, hkpCollideTriangleUtil_Features* featureOutput)
 {
     if (featureOutput)
     {
         featureOutput->m_uiMaterialIndex = 0;
     }
 
-    S_00cd7850_Vec relPos;
+    hkpCollideTriangleUtil_Vec relPos;
     relPos.setSub4(tri[1], position);
-    S_00cd7850_Vec q;
+    hkpCollideTriangleUtil_Vec q;
     q.setSub4(tri[0], tri[1]);
     const float qRel = q.dot3(relPos);
-    S_00cd7850_Vec w;
+    hkpCollideTriangleUtil_Vec w;
     w.setSub4(tri[2], tri[1]);
     const float wRel = w.dot3(relPos);
 
@@ -170,11 +170,11 @@ int hkpCollideTriangleUtil_closestPointTriangle(const S_00cd7850_Vec& position, 
     float u = cache.unk08 * wRel - cache.unk04 * qRel;
     float v = cache.unk08 * qRel - cache.unk00 * wRel;
 
-    S_00cd7850_Vec uvw;
+    hkpCollideTriangleUtil_Vec uvw;
     uvw.set(u + eps, 1.0f + eps - u - v, v + eps, eps);
 
     TriangleLaneComparison c;
-    c.q = _mm_cmplt_ps(DAT_01267e30, uvw.quad);
+    c.q = _mm_cmplt_ps(g_vZero_01267e30, uvw.quad);
     int mask = c.get();
     if (c.all())
     {
@@ -184,7 +184,7 @@ int hkpCollideTriangleUtil_closestPointTriangle(const S_00cd7850_Vec& position, 
         result.distance = dist;
         if (dist > 0.0f)
         {
-            result.m_kNearestPoint.quad = _mm_xor_ps(result.m_kNearestPoint.quad, DAT_010c44d0);
+            result.m_kNearestPoint.quad = _mm_xor_ps(result.m_kNearestPoint.quad, negateMask_010c44d0);
         }
         else
         {
@@ -200,27 +200,27 @@ int hkpCollideTriangleUtil_closestPointTriangle(const S_00cd7850_Vec& position, 
         return 0;
     }
 
-    int index = DAT_010cb438[mask & 7];
+    int index = g_aiVertexMaskToIndexTable[mask & 7];
     if (index < 0)
     {
         index += 8;
-        int code = hkLineSegmentUtil_closestPointLineSeg(position, tri[DAT_010cb440[index + 2]], tri[DAT_010cb440[index]], &uvw);
+        int code = hkLineSegmentUtil_closestPointLineSeg(position, tri[g_aiCyclicVertexIndexTable[index + 2]], tri[g_aiCyclicVertexIndexTable[index]], &uvw);
         if (featureOutput)
         {
             if (code == 4)
             {
-                featureOutput->m_auiVertexIds[0] = DAT_010cb440[index];
+                featureOutput->m_auiVertexIds[0] = g_aiCyclicVertexIndexTable[index];
                 featureOutput->m_uiMaterialIndex = 1;
             }
             else if (code == 8)
             {
-                featureOutput->m_auiVertexIds[0] = DAT_010cb440[index + 2];
+                featureOutput->m_auiVertexIds[0] = g_aiCyclicVertexIndexTable[index + 2];
                 featureOutput->m_uiMaterialIndex = 1;
             }
             else
             {
-                featureOutput->m_auiVertexIds[0] = DAT_010cb440[index];
-                featureOutput->m_auiVertexIds[1] = DAT_010cb440[index + 2];
+                featureOutput->m_auiVertexIds[0] = g_aiCyclicVertexIndexTable[index];
+                featureOutput->m_auiVertexIds[1] = g_aiCyclicVertexIndexTable[index + 2];
                 featureOutput->m_uiMaterialIndex = 2;
             }
         }
@@ -229,12 +229,12 @@ int hkpCollideTriangleUtil_closestPointTriangle(const S_00cd7850_Vec& position, 
         return 1;
     }
 
-    S_00cd7850_Vec p1;
-    int code0 = hkLineSegmentUtil_closestPointLineSeg(position, tri[index], tri[DAT_010cb440[index + 2]], &uvw);
-    int code1 = hkLineSegmentUtil_closestPointLineSeg(position, tri[DAT_010cb440[index]], tri[index], &p1);
-    S_00cd7850_Vec deltaA;
+    hkpCollideTriangleUtil_Vec p1;
+    int code0 = hkLineSegmentUtil_closestPointLineSeg(position, tri[index], tri[g_aiCyclicVertexIndexTable[index + 2]], &uvw);
+    int code1 = hkLineSegmentUtil_closestPointLineSeg(position, tri[g_aiCyclicVertexIndexTable[index]], tri[index], &p1);
+    hkpCollideTriangleUtil_Vec deltaA;
     deltaA.setSub4(position, uvw);
-    S_00cd7850_Vec deltaB;
+    hkpCollideTriangleUtil_Vec deltaB;
     deltaB.setSub4(position, p1);
     float len0 = deltaA.dot3(deltaA);
     float len1 = deltaB.dot3(deltaB);
@@ -251,13 +251,13 @@ int hkpCollideTriangleUtil_closestPointTriangle(const S_00cd7850_Vec& position, 
             else if (code0 == 8)
             {
                 featureOutput->m_uiMaterialIndex = 1;
-                featureOutput->m_auiVertexIds[0] = DAT_010cb440[index + 2];
+                featureOutput->m_auiVertexIds[0] = g_aiCyclicVertexIndexTable[index + 2];
             }
             else
             {
                 featureOutput->m_uiMaterialIndex = 2;
                 featureOutput->m_auiVertexIds[0] = (unsigned short)index;
-                featureOutput->m_auiVertexIds[1] = DAT_010cb440[index + 2];
+                featureOutput->m_auiVertexIds[1] = g_aiCyclicVertexIndexTable[index + 2];
             }
         }
         result.distance = len0 * invLen;
@@ -278,13 +278,13 @@ int hkpCollideTriangleUtil_closestPointTriangle(const S_00cd7850_Vec& position, 
             else if (code1 == 8)
             {
                 featureOutput->m_uiMaterialIndex = 1;
-                featureOutput->m_auiVertexIds[0] = DAT_010cb440[index];
+                featureOutput->m_auiVertexIds[0] = g_aiCyclicVertexIndexTable[index];
             }
             else
             {
                 featureOutput->m_uiMaterialIndex = 2;
                 featureOutput->m_auiVertexIds[0] = (unsigned short)index;
-                featureOutput->m_auiVertexIds[1] = DAT_010cb440[index];
+                featureOutput->m_auiVertexIds[1] = g_aiCyclicVertexIndexTable[index];
             }
         }
         result.distance = len1 * invLen;

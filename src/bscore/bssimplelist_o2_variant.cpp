@@ -25,7 +25,7 @@ struct MyHost
     MyCtrl* NiObjectNET_GetController(const MyRTTI* pkRTTI) const;
 };
 // @fnv 0x00a5c570
-// src: GAMEBRYO_LIB 0x00a5c570
+// src: XBOX_RETAIL_PDB 0x00a5c570
 // pdb: NiObjectNET::GetController | NiObjectNET.obj | retail, upstream name already matches, high
 // pdb params: pkRTTI
 // pdb locals: pkCtrl

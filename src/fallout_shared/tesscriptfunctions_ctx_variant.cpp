@@ -51,13 +51,13 @@ struct TesscriptfunctionsInterfaceView
     static bool ShowMessage(const char*, int, const char*, const char*, float, bool);
 };
 
-extern char DAT_011d424c;
+extern char sUnequipItemOnPlayer;
 extern Actor* g_thePlayer;
 
 void Interface_UpdateInventory();
 
 // @fnv 0x005d0300
-// src: XBOX_RETAIL_PDB 0x005d0300 (was EXE)
+// src: XBOX_RETAIL_PDB 0x005d0300
 // pdb: Script::UnEquipItemFunction | TESScriptFunctions.obj | retail, string-set bridge, high
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 // pdb locals: iFlag, pItem, iHideMessageFlag, pactor, abforce, pinventory, pextra, pstring, pitem
@@ -86,7 +86,7 @@ bool Script_UnEquipItemFunction(const ScriptParameter* apParameters, const char*
                 if (pChanges)
                 {
                     ExtraDataList* pExtra = 0;
-                    pExtra = pChanges->FUN_004bfda0(pForm, 0);
+                    pExtra = pChanges->WearingObject(pForm, 0);
                     if (pExtra)
                     {
                         pExtra->ExtraDataList_SetCanNotWear(false);
@@ -95,7 +95,7 @@ bool Script_UnEquipItemFunction(const ScriptParameter* apParameters, const char*
                         {
                             BSStringT<char> str;
                             str.PrintfString("%s %s.", TESFullName::GetFullName(pForm),
-                                         ((SettingObj*)&DAT_011d424c)->String());
+                                         ((SettingObj*)&sUnequipItemOnPlayer)->String());
                             TesscriptfunctionsInterfaceView::ShowMessage(str.String(), 0,
                                                    "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
                                                    0, 2.0f, false);

@@ -18,6 +18,7 @@ void* TESKey::Destroy(unsigned int flags)
 }
 
 // @fnv 0x0050a6a0
+// src: XBOX_RETAIL_PDB 0x0050a6a0
 // pdb: TESKey::~TESKey | TESKey.obj | retail, upstream name already matches, high
 TESKey::~TESKey()
 {

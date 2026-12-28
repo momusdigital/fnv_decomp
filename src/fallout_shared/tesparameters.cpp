@@ -27,6 +27,7 @@ unsigned int ScriptFunctionData::GetParamCount(const FunctionData* apData)
 
 // Returns whether the given function parameter is a TESForm, checking the special function case and otherwise the command's parameter type table.
 // @fnv 0x006822a0
+// src: XBOX_DEBUG_PDB 0x006822a0
 // pdb: TESParameters::GetParamIsTESForm | TESParameters.obj | debug, call graph, medium
 // pdb params: apFuncData, aiParam
 // pdb locals: bretval
@@ -36,7 +37,7 @@ bool ScriptFunctionData::IsParamTESForm(const FunctionData* apData, unsigned int
     if (apData && apData->usFunction + 0x1000 == 0x1198)
         isTESForm = IsValidTypeValue(apData, auiParam);
     else if (apData && auiParam < GetParamCount(apData))
-        isTESForm = DAT_0118cdd5[reinterpret_cast<ParamInfo*>(g_scriptCommands[apData->usFunction].pParameters)[auiParam].typeID].isTESForm;
+        isTESForm = g_aScriptParamTypeInfo_0118cdd5[reinterpret_cast<ParamInfo*>(g_scriptCommands[apData->usFunction].pParameters)[auiParam].typeID].isTESForm;
     return isTESForm;
 }
 
@@ -67,17 +68,17 @@ void ScriptFunctionData::TESParameters_InitItem(TESForm* apOwner, FunctionData* 
                         {
                             BSStringT<char> strFormName;
                             apOwner->GetDebugName(&strFormName);
-                            Warning(DAT_01069608, formID, strFormName.String());
+                            Warning(str_MASTERFILEUnableToFindFunctionInfo_01069608, formID, strFormName.String());
                         }
-                        else if (DAT_0118cdd0[reinterpret_cast<ParamInfo*>(g_scriptCommands[apData->usFunction].pParameters)[uiIndex].typeID].type == 11)
+                        else if (g_aScriptParamTypeInfo[reinterpret_cast<ParamInfo*>(g_scriptCommands[apData->usFunction].pParameters)[uiIndex].typeID].type == 11)
                         {
                             apData->uParam[uiIndex].pPointer = __RTDynamicCast(
-                                apData->uParam[uiIndex].pPointer, 0, (void*)&typeid(TESForm), DAT_01183140, 0);
+                                apData->uParam[uiIndex].pPointer, 0, (void*)&typeid(TESForm), RTTI_MagicItem, 0);
                             if (!apData->uParam[uiIndex].pPointer)
                             {
                                 BSStringT<char> strFormName;
                                 apOwner->GetDebugName(&strFormName);
-                                Warning(DAT_010695a8, formID, strFormName.String());
+                                Warning(str_MASTERFILEUnableToFindFunctionInfo, formID, strFormName.String());
                             }
                         }
                     }
@@ -91,7 +92,7 @@ void ScriptFunctionData::TESParameters_InitItem(TESForm* apOwner, FunctionData* 
                         {
                             BSStringT<char> strFormName;
                             apOwner->GetDebugName(&strFormName);
-                            Warning(DAT_01069540, apData->uParam[uiIndex].m_uiFormID,
+                            Warning(str_MASTERFILEUnableToFindVariableIDOn, apData->uParam[uiIndex].m_uiFormID,
                                     script->GetName(), strFormName.String());
                         }
                     }
@@ -103,7 +104,7 @@ void ScriptFunctionData::TESParameters_InitItem(TESForm* apOwner, FunctionData* 
 
 // Returns true when the parameter at aiParam of apFuncData has type 4 or 6, after bounds-checking against the function's parameter count.
 // @fnv 0x00682320
-// src: COMMUNITY 0x00682320
+// src: XBOX_DEBUG_PDB 0x00682320
 // pdb: TESParameters::GetParamIsReference | TESParameters.obj | debug, upstream name already matches, high
 // pdb params: apFuncData, aiParam
 // pdb locals: bretval

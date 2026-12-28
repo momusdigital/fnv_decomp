@@ -8,9 +8,10 @@
 #include "../../../../include/NiProperty.h"
 #include "../../../../include/NiShadeProperty.h"
 
-extern int DAT_0109e274;
+extern int NiShadeProperty_vtable;
 
 // @fnv 0x00a814e0
+// src: XBOX_RETAIL_PDB 0x00a814e0
 // pdb: NiShadeProperty::CreateObject | NiShadeProperty.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 NiObject* NiShadeProperty::CreateObject()
@@ -20,7 +21,7 @@ NiObject* NiShadeProperty::CreateObject()
     {
         node->NiProperty::NiProperty();
         node->m_uFlags = 1;
-        *(void**)node = &DAT_0109e274;
+        *(void**)node = &NiShadeProperty_vtable;
         node->iShaderPropertyType = -1;
         return node;
     }
@@ -32,17 +33,17 @@ inline void* __cdecl operator new(unsigned int, void* p)
     return p;
 }
 // @fnv 0x00a81480
-// src: XBOX_PDB 0x00a81480
+// src: XBOX_RETAIL_PDB 0x00a81480
 // pdb: NiShadeProperty::CreateClone | NiShadeProperty.obj | retail, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-NiObject* NiShadeProperty::CreateClone_00a81480(CloningProcess& kCloning)
+NiObject* NiShadeProperty::CreateClone(CloningProcess& kCloning)
 {
     NiShadeProperty* pkObject = (NiShadeProperty*)NiProperty::operator new(32);
     if (pkObject)
     {
         ::new (pkObject) NiProperty();
-        *(void**)pkObject = (void*)&DAT_0109e274;
+        *(void**)pkObject = (void*)&NiShadeProperty_vtable;
         pkObject->iShaderPropertyType = -1;
         pkObject->m_uFlags = 1;
     }
@@ -64,6 +65,7 @@ struct PropertyRoutines
 };
 
 // @fnv 0x00a815c0
+// src: XBOX_DEBUG_PDB 0x00a815c0
 // pdb: NiShadeProperty::SaveBinary | NiShadeProperty.obj | debug, upstream name already matches, high
 // pdb params: kStream
 void NiShadeProperty::SaveBinary(NiStream& kStream)
@@ -84,7 +86,7 @@ inline unsigned int NiBinaryStream::Read(void* pvBuffer, unsigned int uiSize)
 }
 
 // @fnv 0x00a95190
-// src: XBOX_PDB 0x00a95190
+// src: XBOX_RETAIL_PDB 0x00a95190
 // pdb: NiDitherProperty::LoadBinary | NiDitherProperty.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiShadeProperty::NiDitherProperty_LoadBinary(NiStream& kStream)
@@ -101,7 +103,7 @@ void NiShadeProperty::NiDitherProperty_LoadBinary(NiStream& kStream)
 }
 
 // @fnv 0x00a9a5b0
-// src: XBOX_PDB 0x00a9a5b0
+// src: XBOX_RETAIL_PDB 0x00a9a5b0
 // pdb: NiCullingProperty::IsEqual | NiCullingProperty.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkCulling
@@ -142,11 +144,11 @@ struct PropertyHolder
         }
     }
 };
-extern PropertyHolder DAT_011f5ae8;
+extern PropertyHolder g_spDefaultShadeProperty;
 
-// Creates the default shade property and retains it in DAT_011f5ae8.
+// Creates the default shade property and retains it in g_spDefaultShadeProperty.
 // @fnv 0x00a81520
-// src: XBOX_PDB 0x00a81520
+// src: XBOX_RETAIL_PDB 0x00a81520
 // pdb: NiShadeProperty::_SDMInit | NiShadeProperty.obj | retail, upstream name already matches, high
 void __cdecl NiShadeProperty__SDMInit()
 {
@@ -156,7 +158,7 @@ void __cdecl NiShadeProperty__SDMInit()
     {
         replacement = static_cast<NiShadeProperty*>(allocation);
         replacement->NiProperty::NiProperty();
-        *(void**)replacement = &DAT_0109e274;
+        *(void**)replacement = &NiShadeProperty_vtable;
         replacement->iShaderPropertyType = -1;
         replacement->m_uFlags = 1;
     }
@@ -164,27 +166,27 @@ void __cdecl NiShadeProperty__SDMInit()
     {
         replacement = 0;
     }
-    DAT_011f5ae8.set(replacement);
+    g_spDefaultShadeProperty.set(replacement);
 }
 
-namespace fnv_00a81590 {
-extern NiShadeProperty* DAT_011f5ae8;
+namespace fnv_SDMShutdown {
+extern NiShadeProperty* g_spDefaultShadeProperty;
 
 // If the global object pointer is set, decrements its reference count and clears the pointer.
 // @fnv 0x00a81590
-// src: COMMUNITY 0x00a81590
+// src: XBOX_RETAIL_PDB 0x00a81590
 // pdb: NiShadeProperty::_SDMShutdown | NiShadeProperty.obj | retail, upstream name already matches, high
 void NiShadeProperty__SDMShutdown()
 {
-    if (DAT_011f5ae8)
+    if (g_spDefaultShadeProperty)
     {
-        ReleaseProperty(DAT_011f5ae8);
-        DAT_011f5ae8 = 0;
+        ReleaseProperty(g_spDefaultShadeProperty);
+        g_spDefaultShadeProperty = 0;
     }
 }
-}  // namespace fnv_00a81590
+}  // namespace fnv_SDMShutdown
 
-extern void* DAT_011f5ae0;
+extern void* g_kShadePropertyRTTI;
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* p);
 void* __cdecl NiGetViewerString(const char* pcPrefix, bool bValue);
 struct NiArr
@@ -195,24 +197,25 @@ struct NiArr
     unsigned short m_0a;
     unsigned short m_0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int n);
-    void FUN_0096ae90(unsigned int idx, void** out);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int n);
+    void SetAt_0096ae90(unsigned int idx, void** out);
     void Add(void* x)
     {
         unsigned int i = m_0a;
         if (i >= m_08)
-            FUN_0096ad30(i + m_0e);
-        FUN_0096ae90(i, &x);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(i + m_0e);
+        SetAt_0096ae90(i, &x);
     }
 };
 // @fnv 0x00a81600
+// src: XBOX_RETAIL_PDB 0x00a81600
 // pdb: NiShadeProperty::GetViewerStrings | NiShadeProperty.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 void NiShadeProperty::GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     NiArr* a = reinterpret_cast<NiArr*>(pkStrings);
     reinterpret_cast<PropertyRoutines*>(this)->GetViewerStrings(a);
-    a->Add(NiViewerStrings_NiGetViewerString_Title(DAT_011f5ae0));
+    a->Add(NiViewerStrings_NiGetViewerString_Title(g_kShadePropertyRTTI));
     bool b = (m_uFlags & 1) != 0;
     a->Add(NiGetViewerString("m_bSmooth", b));
 }

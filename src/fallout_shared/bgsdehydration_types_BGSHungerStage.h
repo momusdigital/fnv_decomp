@@ -53,7 +53,7 @@ class BGSHungerStage : public TESForm
     // void __cdecl BGSHungerStage::*()
     BGSHungerStage();
     void ResetFormData();
-    HungerStageData* FUN_00500940();
+    HungerStageData* GetHeader_00500940();
 };
 #pragma pack(pop)
 FNV_STATIC_ASSERT(sizeof(BGSHungerStage) == 32);

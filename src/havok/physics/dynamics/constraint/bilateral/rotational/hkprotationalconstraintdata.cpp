@@ -24,13 +24,13 @@ void __stdcall hkpRotationalConstraintData_getRuntimeInfo(char flag, int* out)
 }
 
 void* __cdecl hkpConstraintData_getConstraintInfoUtil(void*, int, int);
-struct FUN_00e3b500_cls
+struct hkpRotationalConstraintData_getConstraintInfo_Class
 {
     void __thiscall hkpRotationalConstraintData_getConstraintInfo(int arg);
 };
 // @fnv 0x00e3b500
 // src: HAVOK_LIB 0x00e3b500
-void __thiscall FUN_00e3b500_cls::hkpRotationalConstraintData_getConstraintInfo(int arg)
+void __thiscall hkpRotationalConstraintData_getConstraintInfo_Class::hkpRotationalConstraintData_getConstraintInfo(int arg)
 {
     hkpConstraintData_getConstraintInfoUtil((char*)this + 0x10, 0x74, arg);
 }
@@ -63,7 +63,7 @@ struct hkpRotationalConstraintDataHelper : public hkpRotationalConstraintData
 };
 
 // @fnv 0x00e3b550
-// src: XBOX_PDB 0x00e3b550
+// src: XBOX_RETAIL_PDB 0x00e3b550
 // pdb: hkpRotationalConstraintData::isValid | hkpRotationalConstraintData.obj | retail, upstream name already matches, high
 hkBool_ret __thiscall hkpRotationalConstraintDataHelper::hkpRotationalConstraintData_isValid()
 {

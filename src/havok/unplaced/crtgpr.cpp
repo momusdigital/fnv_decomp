@@ -1,7 +1,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include <xmmintrin.h>
-struct __declspec(align(16)) FUN_00d72030_cls
+struct __declspec(align(16)) CopyVelocityAccumulator_Class
 {
     char m_c00;
     int m_i04;
@@ -15,13 +15,13 @@ struct __declspec(align(16)) FUN_00d72030_cls
     __m128 m_k60;
     __m128 m_k70;
 
-    FUN_00d72030_cls* InitializeFields_00d72030(const FUN_00d72030_cls* apSrc);
+    CopyVelocityAccumulator_Class* CopyVelocityAccumulator(const CopyVelocityAccumulator_Class* apSrc);
 };
 
 // Copies all fields from apSrc into this object and returns this.
 // @fnv 0x00d72030
-// src: GUESS 0x00d72030 (confidence: low)
-FUN_00d72030_cls* FUN_00d72030_cls::InitializeFields_00d72030(const FUN_00d72030_cls* apSrc)
+// src: GUESS 0x00d72030 (confidence: medium)
+CopyVelocityAccumulator_Class* CopyVelocityAccumulator_Class::CopyVelocityAccumulator(const CopyVelocityAccumulator_Class* apSrc)
 {
     m_c00 = apSrc->m_c00;
     m_i04 = apSrc->m_i04;

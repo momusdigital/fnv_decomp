@@ -61,6 +61,7 @@ inline void NiInterpolator::DecRefCount()
 }
 
 // @fnv 0x00c1bdf0
+// src: XBOX_RETAIL_PDB 0x00c1bdf0
 // pdb: NiPSysEmitterCtlr::LoadBinary | NiPSysEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysEmitterCtlr::LoadBinary(NiStream& kStream)
@@ -71,6 +72,7 @@ void NiPSysEmitterCtlr::LoadBinary(NiStream& kStream)
 
 // Calls the base ProcessClone, then clones the interpolator stored in the member if it is non-null.
 // @fnv 0x00c1bdc0
+// src: XBOX_RETAIL_PDB 0x00c1bdc0
 // pdb: NiPSysEmitterCtlr::ProcessClone | NiPSysEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 void NiPSysEmitterCtlr::ProcessClone(CloningProcess& kCloning)
@@ -82,6 +84,7 @@ void NiPSysEmitterCtlr::ProcessClone(CloningProcess& kCloning)
 }
 
 // @fnv 0x00c1bd30
+// src: XBOX_DEBUG_PDB 0x00c1bd30
 // pdb: NiPSysEmitterCtlr::CopyMembers | NiPSysEmitterCtlr.obj | debug, call graph, medium
 // pdb params: pkDest, kCloning
 void NiPSysEmitterCtlr::CopyMemberData(NiPSysEmitterCtlr* destination, CloningProcess& arProcess)
@@ -105,10 +108,11 @@ void NiPSysEmitterCtlr::CopyMemberData(NiPSysEmitterCtlr* destination, CloningPr
     }
 
     if ((destination->m_uiObjectFlags & 0x6) == 0 && destination->m_fPhase == 0.0f)
-        destination->m_fPhase = GetRandomNumber() / DAT_01029790 * DAT_01017a40;
+        destination->m_fPhase = GetRandomNumber() / g_C273D0RandMax_01029790 * g_d100_01017a40;
 }
 
 // @fnv 0x00c1c0e0
+// src: XBOX_RETAIL_PDB 0x00c1c0e0
 // pdb: NiPSysEmitterCtlr::LinkObject | NiPSysEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: spData, uiNumKeys, pkFloatInterp, eEmitterActiveKeyType, pkBirthRateKeys, pkBoolInterp, eBirthRateKeyType, ucSize, pkEmitterActiveKeys
@@ -156,7 +160,7 @@ void NiPSysEmitterCtlr::LinkObject(NiStream& kStream)
     }
 
     if ((m_uiObjectFlags & 0x6) == 0 && m_fPhase == 0.0f)
-        m_fPhase = GetRandomNumber() / DAT_01029790 * DAT_01017a40;
+        m_fPhase = GetRandomNumber() / g_C273D0RandMax_01029790 * g_d100_01017a40;
 
     NiInterpolator* active = static_cast<NiInterpolator*>(kStream.GetLoadedObject());
     NiInterpolator* old = m_spEmitterActiveInterpolator.m_pObject;
@@ -175,6 +179,7 @@ void __fastcall ConstructInterpController(NiInterpController* controller) throw(
 extern void* kVtbl_NiSingleInterpController;
 
 // @fnv 0x00a38e00
+// src: XBOX_RETAIL_PDB 0x00a38e00
 // pdb: NiSingleInterpController::NiSingleInterpController | NiSingleInterpController.obj | retail, call graph, medium
 NiSingleInterpController* __fastcall ConstructSingleInterpController(NiSingleInterpController* controller)
 {
@@ -184,8 +189,8 @@ NiSingleInterpController* __fastcall ConstructSingleInterpController(NiSingleInt
     return controller;
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiBoolData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4054 (old: g_011f4054)
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiBoolData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f4054 (old: g_011f4054)
 // Returns the address of the global object g_011f4054.
 // @fnv 0x00a537e0
 // src: COMMUNITY 0x00a537e0
@@ -195,40 +200,41 @@ void* __cdecl NiBoolData_GetRTTI()
 }
 
 // @fnv 0x00c1ba30
-// src: XBOX_PDB 0x00c1ba30
+// src: XBOX_DEBUG_PDB 0x00c1ba30
 // pdb: NiPSysEmitterCtlr::Stop | NiPSysEmitterCtlr.obj | debug, upstream name already matches, high
 void __fastcall NiPSysEmitterCtlr_Stop(NiPSysEmitterCtlr* self, int unused)
 {
-    self->m_fLastScaledTime = DAT_01015f5c;
+    self->m_fLastScaledTime = g_fMaxFallDistance80F_01015f5c;
     self->NiTimeController::Stop();
 }
 
-extern const char* const g_01203340_arg1;
+extern const char* const BSPSysMultiTargetEmitterCtlr_ms_RTTI_base;
 // @fnv 0x00c1c2f0
 // src: COMMUNITY 0x00c1c2f0
 const char* const* __cdecl NiPSysEmitterCtlr_GetRTTI()
 {
-    return &g_01203340_arg1;
+    return &BSPSysMultiTargetEmitterCtlr_ms_RTTI_base;
 }
 
-extern int DAT_011ae754;
-extern int DAT_011ae758;
+extern int g_pcEmitterCtlrInterpolatorID_0;
+extern int g_pcEmitterCtlrInterpolatorID_1;
 
 // @fnv 0x00c1ba50
-// src: XBOX_PDB 0x00c1ba50
+// src: XBOX_DEBUG_PDB 0x00c1ba50
 // pdb: NiPSysEmitterCtlr::GetInterpolatorID | NiPSysEmitterCtlr.obj | debug, upstream name already matches, high
 // pdb params: usIndex
 const char* const* __stdcall NiPSysEmitterCtlr_GetInterpolatorID(unsigned short usIndex)
 {
     if (usIndex == 0)
-        return reinterpret_cast<const char* const*>(DAT_011ae754);
+        return reinterpret_cast<const char* const*>(g_pcEmitterCtlrInterpolatorID_0);
     int r = (usIndex != 1) - 1;
-    r = r & DAT_011ae758;
+    r = r & g_pcEmitterCtlrInterpolatorID_1;
     return reinterpret_cast<const char* const*>(r);
 }
 
 // Stores pkInterpolator into the interpolator slot at offset 0x34 (ref-counted) when usIndex is 0, or at offset 0x40 when usIndex is 1.
 // @fnv 0x00c1bcc0
+// src: XBOX_DEBUG_PDB 0x00c1bcc0
 // pdb: NiPSysEmitterCtlr::SetInterpolator | NiPSysEmitterCtlr.obj | debug, upstream name already matches, high
 // pdb params: pkInterpolator, usIndex
 void NiPSysEmitterCtlr::SetInterpolator(NiInterpolator* pkInterpolator, unsigned short usIndex)
@@ -255,13 +261,13 @@ void NiPSysEmitterCtlr::SetInterpolator(NiInterpolator* pkInterpolator, unsigned
 }
 
 extern MemoryManager g_memoryManager;
-extern int DAT_0109a1d4;
+extern int NiBoolData_vtable;
 void __cdecl _delete(void*, unsigned int);
 // @fnv 0x00a53a10
 void* NiBoolData::Destroy(unsigned int auiFlags)
 {
     void* keys = m_pkKeys;
-    *(void**)this = (void*)&DAT_0109a1d4;
+    *(void**)this = (void*)&NiBoolData_vtable;
     if (keys)
         g_memoryManager.Deallocate((char*)keys - 4);
     ((NiRefObject*)this)->NiRefObject::~NiRefObject();
@@ -274,22 +280,24 @@ extern "C" int __cdecl NiStricmp(const char*, const char*);
 extern const unsigned short DAT_NiInterpController_INVALID_INDEX;
 // Compares pcID against two strings and returns 0, 1, or DAT_NiInterpController_INVALID_INDEX when neither matches.
 // @fnv 0x00c1ba80
+// src: XBOX_RETAIL_PDB 0x00c1ba80
 // pdb: NiPSysEmitterCtlr::GetInterpolatorIndex | NiPSysEmitterCtlr.obj | retail, vtable slot, high
 // pdb params: pcID
 unsigned short __stdcall GetInterpControllerIndex(const char* pcID)
 {
-    if (NiStricmp(pcID, (const char*)DAT_011ae754) == 0)
+    if (NiStricmp(pcID, (const char*)g_pcEmitterCtlrInterpolatorID_0) == 0)
         return 0;
-    if (NiStricmp(pcID, (const char*)DAT_011ae758) == 0)
+    if (NiStricmp(pcID, (const char*)g_pcEmitterCtlrInterpolatorID_1) == 0)
         return 1;
     return DAT_NiInterpController_INVALID_INDEX;
 }
 
 struct S1
 {
-    void* FUN_00a3c390(float);
+    void* NiFloatInterpolator_Class(float);
 };
 // @fnv 0x00c1bad0
+// src: XBOX_RETAIL_PDB 0x00c1bad0
 // pdb: NiPSysEmitterCtlr::CreatePoseInterpolator | NiPSysEmitterCtlr.obj | retail, vtable slot, high
 // pdb params: usIndex
 NiInterpolator* __stdcall CreateInterpolatorByIndex(unsigned short usIndex)
@@ -299,7 +307,7 @@ NiInterpolator* __stdcall CreateInterpolatorByIndex(unsigned short usIndex)
         void* p = BSFadeNode::operator new(0x18);
         if (!p)
             return 0;
-        return (NiInterpolator*)((S1*)p)->FUN_00a3c390(0.0f);
+        return (NiInterpolator*)((S1*)p)->NiFloatInterpolator_Class(0.0f);
     }
     if (usIndex == 1)
     {
@@ -311,27 +319,28 @@ NiInterpolator* __stdcall CreateInterpolatorByIndex(unsigned short usIndex)
     return 0;
 }
 
-struct FUN_00c1bb90_Inner
+struct GetValueForIndex_Inner
 {
     char pad[0x14];
     float v;
 };
-struct S_00c1bb90
+struct GetValueForIndex_Class
 {
     float GetValueForIndex(unsigned char);
 };
 // Returns the cached float at offset 0x20 when the flag at 0xE is 1 and a matches the byte at 0xF, otherwise the float from the array at 0x14 indexed by a.
 // @fnv 0x00c1bb90
 // pdb: NiBoolData::NiBoolData | NiPSysEmitterCtlr.obj | retail, object-file run extension, low
-float S_00c1bb90::GetValueForIndex(unsigned char a)
+float GetValueForIndex_Class::GetValueForIndex(unsigned char a)
 {
     if (*(unsigned char*)((char*)this + 0xE) == 1 && a == *(unsigned char*)((char*)this + 0xF))
         return *(float*)((char*)this + 0x20);
-    return ((FUN_00c1bb90_Inner*)*(char**)((char*)this + 0x14))[a].v;
+    return ((GetValueForIndex_Inner*)*(char**)((char*)this + 0x14))[a].v;
 }
 
 // Returns the NiInterpolator pointer stored at offset 0x34 for index 0, at 0x40 for index 1, otherwise null.
 // @fnv 0x00c1bc90
+// src: XBOX_DEBUG_PDB 0x00c1bc90
 // pdb: NiPSysEmitterCtlr::GetInterpolator | NiPSysEmitterCtlr.obj | debug, vtable slot, medium
 // pdb params: usIndex
 NiInterpolator* __fastcall GetEmitterInterpolator(NiPSysEmitterCtlr* self, int unused, unsigned short usIndex)
@@ -343,14 +352,15 @@ NiInterpolator* __fastcall GetEmitterInterpolator(NiPSysEmitterCtlr* self, int u
     return 0;
 }
 
-bool __stdcall FUN_00a57780(NiStream& kStream);
-// Calls FUN_00a57780, then if the interpolator at offset 0x40 is non-null, registers its streamables with kStream; returns true.
+bool __stdcall NiObject_RegisterStreamables(NiStream& kStream);
+// Calls NiObject_RegisterStreamables, then if the interpolator at offset 0x40 is non-null, registers its streamables with kStream; returns true.
 // @fnv 0x00c1be10
+// src: XBOX_RETAIL_PDB 0x00c1be10
 // pdb: NiPSysEmitterCtlr::RegisterStreamables | NiPSysEmitterCtlr.obj | retail, object-file gap fill, high
 // pdb params: kStream
 bool __fastcall RegisterEmitterInterpolatorStreamables(NiPSysEmitterCtlr* self, int unused, NiStream& kStream)
 {
-    if (!FUN_00a57780(kStream))
+    if (!NiObject_RegisterStreamables(kStream))
         return false;
     NiInterpolator* pkEmitter = self->m_spEmitterActiveInterpolator.m_pObject;
     if (pkEmitter)
@@ -362,6 +372,7 @@ bool __fastcall RegisterEmitterInterpolatorStreamables(NiPSysEmitterCtlr* self, 
 void SaveModifierCtlrBinary();
 
 // @fnv 0x00c1be40
+// src: XBOX_RETAIL_PDB 0x00c1be40
 // pdb: NiPSysEmitterCtlr::SaveBinary | NiPSysEmitterCtlr.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void __fastcall SaveEmitterBinary(NiPSysEmitterCtlr* self, int unused, NiStream& kStream)
@@ -404,37 +415,37 @@ void FloatSetOperations::Reallocate(unsigned int uiNewCapacity)
 }
 
 bool __fastcall CheckSingleInterpTarget(NiSingleInterpController* controller);
-struct B00c1bff0
+struct NiPSysEmitterCtlr_View
 {
-    void* FUN_00c1b0f0(void*);
+    void* GetModifier_00c1b0f0(void*);
 };
-struct M00c1bff0
+struct NiPSysEmitterCtlr_M
 {
     virtual void v0();
     virtual void v1();
     virtual void* v2();
 };
-extern int g_01202500_arg1;
+extern int g_kPrecipitationParticleRTTI_0_arg1;
 struct EmitterTargetCheck : NiPSysEmitterCtlr
 {
     bool NiPSysEmitterCtlr_TargetIsRequiredType();
 };
-// Checks FUN_00a38df0, resolves a modifier via reinterpret_cast<B00c1bff0*>(m_pkTarget)->FUN_00c1b0f0(&m_kTargetModifierName), then scans its RTTI chain for g_01202500_arg1 and returns whether it is found.
+// Checks TargetIsRequiredType, resolves a modifier via reinterpret_cast<NiPSysEmitterCtlr_View*>(m_pkTarget)->GetModifier_00c1b0f0(&m_kTargetModifierName), then scans its RTTI chain for g_kPrecipitationParticleRTTI_0_arg1 and returns whether it is found.
 // @fnv 0x00c1bff0
-// src: XBOX_PDB 0x00c1bff0
+// src: XBOX_RETAIL_PDB 0x00c1bff0
 // pdb: NiPSysEmitterCtlr::TargetIsRequiredType | NiPSysEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb locals: pkModifier
 bool EmitterTargetCheck::NiPSysEmitterCtlr_TargetIsRequiredType()
 {
     if (!CheckSingleInterpTarget(this))
         return false;
-    M00c1bff0* pkModifier = (M00c1bff0*)reinterpret_cast<B00c1bff0*>(m_pkTarget)->FUN_00c1b0f0(&m_kModifierName);
+    NiPSysEmitterCtlr_M* pkModifier = (NiPSysEmitterCtlr_M*)reinterpret_cast<NiPSysEmitterCtlr_View*>(m_pkTarget)->GetModifier_00c1b0f0(&m_kModifierName);
     if (!pkModifier)
         return false;
     void* pRttiEntry = pkModifier->v2();
     for (; pRttiEntry; pRttiEntry = *(void**)((char*)pRttiEntry + 4))
     {
-        if (pRttiEntry == (void*)&g_01202500_arg1)
+        if (pRttiEntry == (void*)&g_kPrecipitationParticleRTTI_0_arg1)
             return true;
     }
     return false;
@@ -458,7 +469,7 @@ struct EmitterRelease : NiPSysEmitterCtlr
 {
     void Release();
 };
-// Frees the pointer at offset 0x50, decrements the ref count of the interpolator at offset 0x40, then calls FUN_00c312a0.
+// Frees the pointer at offset 0x50, decrements the ref count of the interpolator at offset 0x40, then calls DestroyModifierCtlr.
 // @fnv 0x00c1c300
 void EmitterRelease::Release()
 {
@@ -475,7 +486,7 @@ struct EmitterDestroy : NiPSysEmitterCtlr
 {
     void* ReleaseAndMaybeDelete(unsigned int);
 };
-// Frees the pointer at offset 0x50, decrements the ref count of the object at 0x40, calls FUN_00c312a0, and deletes this if flag bit 0 is set.
+// Frees the pointer at offset 0x50, decrements the ref count of the object at 0x40, calls DestroyModifierCtlr, and deletes this if flag bit 0 is set.
 // @fnv 0x00c1c340
 void* EmitterDestroy::ReleaseAndMaybeDelete(unsigned int flag)
 {
@@ -489,58 +500,59 @@ void* EmitterDestroy::ReleaseAndMaybeDelete(unsigned int flag)
     return this;
 }
 
-namespace fnv_00c2b7d0 {
-struct RTTI_00c2b7d0
+namespace fnv_InterpTargetIsCorrectType {
+struct NiPSysEmitterCtlr_RTTI
 {
     int _0;
-    RTTI_00c2b7d0* m_pkBase;
+    NiPSysEmitterCtlr_RTTI* m_pkBase;
 };
-extern RTTI_00c2b7d0 g_01202500_arg1;
-struct S_00c31530
+extern NiPSysEmitterCtlr_RTTI g_kPrecipitationParticleRTTI_0_arg1;
+struct NiPSysModifierCtlr_View
 {
     bool IsTargetParticleSystem(void* pkTarget);
 };
-struct S_00c1b0f0
+struct GetModifier_Class
 {
-    void* FUN_00c1b0f0(void* p);
+    void* GetModifier_00c1b0f0(void* p);
 };
-struct Mod_00c2b7d0
+struct NiPSysEmitterCtlr_Mod
 {
     virtual void _v0();
     virtual void _v1();
-    virtual RTTI_00c2b7d0* _v2();
+    virtual NiPSysEmitterCtlr_RTTI* _v2();
 };
-struct Holder00c2b7d0
+struct NiPSysEmitterCtlr_Holder
 {
     bool NiPSysEmitterCtlr_InterpTargetIsCorrectType(void* pkTarget);
 };
-// Checks the target via IsTargetParticleSystem, resolves a modifier from this+0x38, then walks its RTTI base chain looking for g_01202500_arg1.
+// Checks the target via IsTargetParticleSystem, resolves a modifier from this+0x38, then walks its RTTI base chain looking for g_kPrecipitationParticleRTTI_0_arg1.
 // @fnv 0x00c2b7d0
-// src: XBOX_PDB 0x00c2b7d0
+// src: XBOX_RETAIL_PDB 0x00c2b7d0
 // pdb: NiPSysEmitterCtlr::InterpTargetIsCorrectType | NiPSysEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkTarget
 // pdb locals: pkModifier
-bool Holder00c2b7d0::NiPSysEmitterCtlr_InterpTargetIsCorrectType(void* pkTarget)
+bool NiPSysEmitterCtlr_Holder::NiPSysEmitterCtlr_InterpTargetIsCorrectType(void* pkTarget)
 {
     void* pkModifier;
-    if (!((S_00c31530*)this)->IsTargetParticleSystem(pkTarget))
+    if (!((NiPSysModifierCtlr_View*)this)->IsTargetParticleSystem(pkTarget))
         return false;
-    pkModifier = ((S_00c1b0f0*)pkTarget)->FUN_00c1b0f0((void*)((char*)this + 0x38));
+    pkModifier = ((GetModifier_Class*)pkTarget)->GetModifier_00c1b0f0((void*)((char*)this + 0x38));
     if (!pkModifier)
         return false;
-    RTTI_00c2b7d0* pkRTTI = ((Mod_00c2b7d0*)pkModifier)->_v2();
+    NiPSysEmitterCtlr_RTTI* pkRTTI = ((NiPSysEmitterCtlr_Mod*)pkModifier)->_v2();
     if (!pkRTTI)
         return false;
     for (; pkRTTI; pkRTTI = pkRTTI->m_pkBase)
     {
-        if (pkRTTI == &g_01202500_arg1)
+        if (pkRTTI == &g_kPrecipitationParticleRTTI_0_arg1)
             return true;
     }
     return false;
 }
-}  // namespace fnv_00c2b7d0
+}  // namespace fnv_InterpTargetIsCorrectType
 
 // @fnv 0x00c1bbc0
+// src: XBOX_RETAIL_PDB 0x00c1bbc0
 // pdb: NiPSysEmitterCtlr::GuaranteeTimeRange | NiPSysEmitterCtlr.obj | retail, vtable slot, high
 // pdb params: fStartTime, fEndTime
 void __fastcall SetEmitterActiveTimeRange(NiPSysEmitterCtlr* self, int unused, float afValue1, float afValue2)
@@ -552,21 +564,21 @@ void __fastcall SetEmitterActiveTimeRange(NiPSysEmitterCtlr* self, int unused, f
 }
 
 struct NiBlendInterpolator;
-struct FUN_00a40520
+struct NiBlendFloatInterpolator
 {
-    FUN_00a40520(bool, float, unsigned char);
+    NiBlendFloatInterpolator(bool, float, unsigned char);
 };
-struct FUN_00a40520_shell
+struct NiBlendFloatInterpolator_View
 {
-    NiBlendInterpolator* FUN_00a40520(bool, float, unsigned char);
+    NiBlendInterpolator* NiBlendFloatInterpolator(bool, float, unsigned char);
 };
-struct FUN_00a56560_shell
+struct NiBlendBoolInterpolator
 {
     NiBlendInterpolator* ConstructBlendInterpolator(bool, float, unsigned char);
 };
 // Allocates a 0x34-byte NiBlendInterpolator and constructs variant 0 or 1 based on usIndex, returning null otherwise.
 // @fnv 0x00c1bb20
-// src: XBOX_PDB 0x00c1bb20
+// src: XBOX_RETAIL_PDB 0x00c1bb20
 // pdb: NiPSysEmitterCtlr::CreateBlendInterpolator | NiPSysEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: usIndex, bManagerControlled, bAccumulateAnimations, fWeightThreshold, ucArraySize
 NiBlendInterpolator* __stdcall NiPSysEmitterCtlr_CreateBlendInterpolator(unsigned short usIndex, bool bAccumulateAnimations,
@@ -576,29 +588,30 @@ NiBlendInterpolator* __stdcall NiPSysEmitterCtlr_CreateBlendInterpolator(unsigne
     {
         void* p = BSFadeNode::operator new(0x34);
         if (p)
-            return reinterpret_cast<FUN_00a40520_shell*>(p)->FUN_00a40520(bAccumulateAnimations, fWeightThreshold,
+            return reinterpret_cast<NiBlendFloatInterpolator_View*>(p)->NiBlendFloatInterpolator(bAccumulateAnimations, fWeightThreshold,
                                                                           ucArraySize);
     }
     else if (usIndex == 1)
     {
         void* p = BSFadeNode::operator new(0x34);
         if (p)
-            return reinterpret_cast<FUN_00a56560_shell*>(p)->ConstructBlendInterpolator(bAccumulateAnimations,
+            return reinterpret_cast<NiBlendBoolInterpolator*>(p)->ConstructBlendInterpolator(bAccumulateAnimations,
                                                                                         fWeightThreshold, ucArraySize);
     }
     return 0;
 }
 
-char* __cdecl _FUN_00a7d330(char*);
+char* __cdecl NiGetViewerString_00a7d330(char*);
 void __stdcall AppendModifierInfo(StrArr*);
 
 // @fnv 0x00c1ce70
+// src: XBOX_RETAIL_PDB 0x00c1ce70
 // pdb: NiPSysEmitterCtlr::GetViewerStrings | NiPSysEmitterCtlr.obj | retail, call graph, high
 // pdb params: pkStrings
 void __fastcall AppendEmitterViewerStrings(NiPSysEmitterCtlr* self, int unused, StrArr* pkStrings)
 {
     AppendModifierInfo(pkStrings);
-    char* pcString = _FUN_00a7d330((char*)g_01203340_arg1);
+    char* pcString = NiGetViewerString_00a7d330((char*)BSPSysMultiTargetEmitterCtlr_ms_RTTI_base);
     unsigned int uiIndex = pkStrings->m_usSize;
     unsigned int uiSize = pkStrings->m_usMaxSize;
     if (uiIndex >= uiSize)
@@ -616,9 +629,9 @@ void __fastcall AppendEmitterViewerStrings(NiPSysEmitterCtlr* self, int unused, 
     }
 }
 
-extern int DAT_0109a864;
+extern int NiGeomMorpherUpdateTask_vtable;
 
-struct S_00a56be0
+struct NiObject_View
 {
     void* unk00;
     int unk04;
@@ -626,18 +639,18 @@ struct S_00a56be0
     volatile int unk0c;
     volatile int unk10;
 
-    void FUN_00a5d3a0();
-    S_00a56be0* Initialize();
+    void NiObject_Class();
+    NiObject_View* Initialize();
 };
 
 // @fnv 0x00a56be0
 // pdb: NiAlphaController::~NiAlphaController | NiAlphaController.obj | debug, object-file run extension, low
-S_00a56be0* S_00a56be0::Initialize()
+NiObject_View* NiObject_View::Initialize()
 {
-    this->FUN_00a5d3a0();
+    this->NiObject_Class();
 
     unk08 = 0;
-    unk00 = &DAT_0109a864;
+    unk00 = &NiGeomMorpherUpdateTask_vtable;
     unk0c = 0;
     unk10 = 0;
 
@@ -726,10 +739,10 @@ struct EmitterBoolInterpolatorLookup : NiPSysEmitterCtlr
 };
 
 void FindEmitterBlendInterpolator();
-extern unsigned char DAT_01096968;
-extern GlobalObjectO2_00a7b610 DAT_011f407c;
+extern unsigned char g_ucDefaultInterpPriority;
+extern ConstructRtti_GlobalObjectO2 g_kNiBlendBoolInterpolatorRTTI;
 
-// Returns vf54() if nonzero; otherwise looks up an object by DAT_011f407c and returns a value indexed by its key, or 0.
+// Returns vf54() if nonzero; otherwise looks up an object by g_kNiBlendBoolInterpolatorRTTI and returns a value indexed by its key, or 0.
 // @fnv 0x00c1bf90
 int __thiscall EmitterBoolInterpolatorLookup::GetObjectValueByKey()
 {
@@ -738,11 +751,11 @@ int __thiscall EmitterBoolInterpolatorLookup::GetObjectValueByKey()
     {
         if (m_spEmitterActiveInterpolator.m_pObject != 0)
         {
-            C1BF90Result* pResult = reinterpret_cast<C1BF90Result*(__thiscall*)(NiInterpolator*, const void*)>(&FindEmitterBlendInterpolator)(m_spEmitterActiveInterpolator, &DAT_011f407c);
+            C1BF90Result* pResult = reinterpret_cast<C1BF90Result*(__thiscall*)(NiInterpolator*, const void*)>(&FindEmitterBlendInterpolator)(m_spEmitterActiveInterpolator, &g_kNiBlendBoolInterpolatorRTTI);
             if (pResult != 0)
             {
                 unsigned char key = pResult->FindHighestWeightIndex();
-                if (key != DAT_01096968)
+                if (key != g_ucDefaultInterpPriority)
                 {
                     if (pResult->unk0E == 1 && key == pResult->unk0F)
                         return pResult->unk18;
@@ -761,7 +774,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 extern char* g_pcC1C280NullString;
 
-char* __cdecl FUN_00a5b690(const char* pcString);
+char* __cdecl NiGlobalStringTable_AddString(const char* pcString);
 
 static const float NI_INFINITY = 3.402823466e+38f;
 static const float INVALID_FLOAT = -NI_INFINITY;
@@ -774,7 +787,7 @@ class BC1C280FixedString
         if (pcString == 0)
             m_kHandle = g_pcC1C280NullString;
         else
-            m_kHandle = FUN_00a5b690(pcString);
+            m_kHandle = NiGlobalStringTable_AddString(pcString);
     }
     ~BC1C280FixedString() throw()
     {
@@ -814,11 +827,11 @@ struct BC1C280Links
     void* m_pkThird;
 };
 
-class FUN_00c1c280_cls : public BC1C280Base
+class ConstructNamedEmitterCtlrBase_Class : public BC1C280Base
 {
   public:
-    FUN_00c1c280_cls(const char* pcName) throw();
-    virtual ~FUN_00c1c280_cls();
+    ConstructNamedEmitterCtlrBase_Class(const char* pcName) throw();
+    virtual ~ConstructNamedEmitterCtlrBase_Class();
 
     BC1C280Tracker m_kTracker;
     BC1C280Links m_kLinks;
@@ -826,7 +839,8 @@ class FUN_00c1c280_cls : public BC1C280Base
 
 // Constructs the object by forwarding pcName to the BC1C280Base base-class constructor.
 // @fnv 0x00c1c280
-FUN_00c1c280_cls::FUN_00c1c280_cls(const char* pcName) throw() : BC1C280Base(pcName)
+// src: GUESS 0x00c1c280 (confidence: low)
+ConstructNamedEmitterCtlrBase_Class::ConstructNamedEmitterCtlrBase_Class(const char* pcName) throw() : BC1C280Base(pcName)
 {}
 
 // The shared emitter has no declaration for this operation; it needs no additional storage.
@@ -836,6 +850,7 @@ struct EmitterKeyTimeRange : NiPSysEmitterCtlr
 };
 
 // @fnv 0x00c1bc10
+// src: XBOX_RETAIL_PDB 0x00c1bc10
 // pdb: NiPSysEmitterCtlr::ResetTimeExtrema | NiPSysEmitterCtlr.obj | retail, vtable slot, high
 // pdb locals: fLoKeyTime, fHiKeyTime
 void EmitterKeyTimeRange::UpdateKeyTimeRange()
@@ -852,7 +867,7 @@ void EmitterKeyTimeRange::UpdateKeyTimeRange()
         m_fHiKeyTime = fSecondEnd;
 }
 
-namespace fnv_00c1be60 {
+namespace fnv_IsEqual {
 class NiBaseC1B : public NiPSysEmitterCtlr
 {
 public:
@@ -861,7 +876,7 @@ public:
 };
 
 // @fnv 0x00c1be60
-// src: XBOX_PDB 0x00c1be60
+// src: XBOX_RETAIL_PDB 0x00c1be60
 // pdb: NiPSysEmitterCtlr::IsEqual | NiPSysEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -877,7 +892,7 @@ bool NiBaseC1B::NiPSysEmitterCtlr_IsEqual(NiObject* pkObject)
         return false;
     return true;
 }
-}  // namespace fnv_00c1be60
+}  // namespace fnv_IsEqual
 
 struct EmitterStandIn
 {
@@ -924,7 +939,7 @@ struct EmitterStandIn
     virtual void v40();
     virtual void UpdateEmitter(float fTime, unsigned short uiNumParticles, const float* afAges);
 };
-extern unsigned short DAT_011ae75c;
+extern unsigned short g_usEmitterParticlesLimit;
 struct AgeSet : NiTPrimitiveSet_float_
 {
     void Add(const float& fValue)
@@ -955,8 +970,8 @@ void EmitCtlr::NiPSysEmitterCtlr_EmitParticles(float fTime, float fCurTime, floa
             fStart = fLastTime - fEmitStart;
         unsigned short usFirst = (unsigned short)(fStart * fBirthRate);
         unsigned int uiElementCount = (unsigned short)((unsigned short)(fDuration * fBirthRate) - usFirst);
-        if ((unsigned short)uiElementCount > (unsigned short)DAT_011ae75c)
-            uiElementCount = DAT_011ae75c;
+        if ((unsigned short)uiElementCount > (unsigned short)g_usEmitterParticlesLimit)
+            uiElementCount = g_usEmitterParticlesLimit;
         float fInvBirthRate = 1.0f / fBirthRate;
         m_kParticleAges.m_uiAllocatedCapacity = 0;
         for (unsigned short us = 0; us < (unsigned short)uiElementCount; us++)
@@ -979,7 +994,7 @@ struct Entry_a36
 };
 
 namespace nsa {
-struct FUN_00a368f0_cls
+struct FindHighestWeightIndex_Class
 {
     int unk;
     int unkCur;
@@ -996,7 +1011,7 @@ struct FUN_00a368f0_cls
 
 // Returns fixedIndex if fixed is 1, otherwise scans entries for the highest weight and returns its index, or 0xff if none exceed zero.
 // @fnv 0x00a368f0
-unsigned char nsa::FUN_00a368f0_cls::FindHighestWeightIndex()
+unsigned char nsa::FindHighestWeightIndex_Class::FindHighestWeightIndex()
 {
     if (fixed == 1)
         return fixedIndex;
@@ -1015,9 +1030,9 @@ unsigned char nsa::FUN_00a368f0_cls::FindHighestWeightIndex()
     return bestIndex;
 }
 
-extern char DAT_011f3738;
-extern char DAT_011f3e58;
-extern char DAT_011f404c;
+extern char g_pcC940ClassName;
+extern char g_kBlendFloatInterpolatorRTTI_011f3e58;
+extern char g_kBoolInterpolatorRTTI;
 
 struct C040Node
 {
@@ -1042,23 +1057,23 @@ __forceinline bool C040Has(C040Owner* o, void* p)
     return false;
 }
 
-// Checks whether obj contains one of the global nodes for the given type (0 or 1), or for type 1 whether FUN_0043b300 matches DAT_011f407c.
+// Checks whether obj contains one of the global nodes for the given type (0 or 1), or for type 1 whether IsKindOf matches g_kNiBlendBoolInterpolatorRTTI.
 // @fnv 0x00c1c040
-// src: XBOX_PDB 0x00c1c040
+// src: XBOX_RETAIL_PDB 0x00c1c040
 // pdb: NiPSysEmitterCtlr::InterpolatorIsCorrectType | NiPSysEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: pkInterp, usIndex
 bool __stdcall NiPSysEmitterCtlr_InterpolatorIsCorrectType(C040Owner* pkInterp, unsigned short usIndex)
 {
     if (usIndex == 0)
     {
-        if (pkInterp && (C040Has(pkInterp, &DAT_011f3738) || C040Has(pkInterp, &DAT_011f3e58)))
+        if (pkInterp && (C040Has(pkInterp, &g_pcC940ClassName) || C040Has(pkInterp, &g_kBlendFloatInterpolatorRTTI_011f3e58)))
             return true;
     }
     else if (usIndex == 1)
     {
-        if (pkInterp && C040Has(pkInterp, &DAT_011f404c))
+        if (pkInterp && C040Has(pkInterp, &g_kBoolInterpolatorRTTI))
             return true;
-        if (NiObject_IsKindOf(&DAT_011f407c, pkInterp))
+        if (NiObject_IsKindOf(&g_kNiBlendBoolInterpolatorRTTI, pkInterp))
             return true;
     }
     return false;
@@ -1091,6 +1106,7 @@ inline NiPSysEmitterCtlr* __fastcall ConstructEmitterCtlr(NiPSysEmitterCtlr* con
 }
 
 // @fnv 0x00c1c570
+// src: XBOX_RETAIL_PDB 0x00c1c570
 // pdb: NiPSysEmitterCtlr::CreateClone | NiPSysEmitterCtlr.obj | retail, object-file gap fill, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -1160,12 +1176,12 @@ struct C630Target
     int unkc0, unkc4, unkc8, unkcc, unkd0;
     float offset;
 };
-extern float DAT_01015f5c;
+extern float g_fMaxFallDistance80F_01015f5c;
 extern const float NiInterpController_INVALID_TIME; // src: XBOX_RETAIL_PDB 0x01096324 (old: DAT_01096324/INVALID_TIME_A4F/g_fInvalidTimeBC3/kInvalidTime)
-extern double DAT_010241b0;
-extern double DAT_01011588;
-extern GlobalObjectO2_00a7b610 DAT_011f407c;
-extern char DAT_011f3e58;
+extern double kDouble_m3p40282e38_010241b0;
+extern double kDouble_0p5_01011588;
+extern ConstructRtti_GlobalObjectO2 g_kNiBlendBoolInterpolatorRTTI;
+extern char g_kBlendFloatInterpolatorRTTI_011f3e58;
 extern "C" bool __cdecl NiBoolKey_GenInterp(float, ActiveKey*, unsigned int, unsigned int, unsigned int&,
                                               unsigned char);
 // Retained emitter layout: inheriting the shared emitter changes 0x00c1c630 (2105 bytes to 2082).
@@ -1201,47 +1217,47 @@ struct C630Ctlr
 };
 // Updates the particle controller time and emits particles over the active intervals between the old and new times using the rate interpolator.
 // @fnv 0x00c1c630
-// src: XBOX_PDB 0x00c1c630
+// src: XBOX_RETAIL_PDB 0x00c1c630
 // pdb: NiPSysEmitterCtlr::Update | NiPSysEmitterCtlr.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
 // pdb locals: bDone, pemitter, pkFloatInterp, eEmitterActiveKeyType, bFloatScaledTime, uiLastEmitterActiveIdx, fBoolScaledTime, pkBoolInterp, uiNumEmitterActiveKeys, bLastActive, ucEmitterActiveSize, bCurActive, iLoopCounter, fFloatScaledTime, fScaledTime, bBoolScaledTime, pkEmitterActiveKeys, fLastScaledTime, pkBlendBool, ucIndex, pkBlendFloat, fLoopDeltaTime, fBeginKeyTime, pkBirthRateKeys ...
 void C630Ctlr::NiPSysEmitterCtlr_Update(float* UpdateData)
 {
     if (m_fLastTime > *UpdateData)
-        m_fScaledLastTime = DAT_01015f5c;
+        m_fScaledLastTime = g_fMaxFallDistance80F_01015f5c;
     if (!m_pkTarget || !m_pkTargetModifier)
         return;
     if (Manager())
         m_fControllerTime = NiInterpController_INVALID_TIME;
-    if (m_fLastTime != DAT_010241b0 && !(m_uiObjectFlags & 6) &&
+    if (m_fLastTime != kDouble_m3p40282e38_010241b0 && !(m_uiObjectFlags & 6) &&
         *UpdateData - m_fLastTime > ((C630Modifier*)m_pkTargetModifier)->span)
         m_fLastTime = *UpdateData;
     if (DontDoUpdate(*UpdateData))
         return;
     if (!m_spVisibilityInterpolator.m_pObject || !m_spControllerInterpolator.m_pObject)
         return;
-    float activeBlendTime = DAT_01015f5c;
-    if (NiObject_IsKindOf(&DAT_011f407c, m_spVisibilityInterpolator))
+    float activeBlendTime = g_fMaxFallDistance80F_01015f5c;
+    if (NiObject_IsKindOf(&g_kNiBlendBoolInterpolatorRTTI, m_spVisibilityInterpolator))
     {
         C630Blend* blend = (C630Blend*)m_spVisibilityInterpolator.m_pObject;
         blend->UpdateNormalizedWeights();
         unsigned char index = blend->FindHighestWeightIndex();
-        if (index != DAT_01096968)
+        if (index != g_ucDefaultInterpPriority)
             activeBlendTime = blend->GetValueForIndex(index);
     }
     EmitterKeyInterpolator* emitterActive = GetObjectValueByKey();
-    bool activeTimeSet = activeBlendTime != DAT_010241b0;
-    float birthRateTime = DAT_01015f5c;
-    if (NiObject_IsKindOf(&DAT_011f3e58, m_spControllerInterpolator))
+    bool activeTimeSet = activeBlendTime != kDouble_m3p40282e38_010241b0;
+    float birthRateTime = g_fMaxFallDistance80F_01015f5c;
+    if (NiObject_IsKindOf(&g_kBlendFloatInterpolatorRTTI_011f3e58, m_spControllerInterpolator))
     {
         C630Blend* blend = (C630Blend*)m_spControllerInterpolator.m_pObject;
         blend->UpdateNormalizedWeights();
         unsigned char index = blend->FindHighestWeightIndex();
-        if (index != DAT_01096968)
+        if (index != g_ucDefaultInterpPriority)
             birthRateTime = blend->GetValueForIndex(index);
     }
     EmitterKeyInterpolator* rateInterp = NiPSysEmitterCtlr_GetBirthRateInterpolator();
-    bool rateTimeSet = birthRateTime != DAT_010241b0;
+    bool rateTimeSet = birthRateTime != kDouble_m3p40282e38_010241b0;
     if (!emitterActive || !rateInterp)
         return;
     float newTime = m_fControllerTime;
@@ -1293,20 +1309,20 @@ void C630Ctlr::NiPSysEmitterCtlr_Update(float* UpdateData)
         if (oldTime > newTime)
         {
             double dDelta = rateEnd - oldTime;
-            rateInterp->UpdateFloat((float)(dDelta * DAT_01011588 + oldTime), m_pkTarget, rateValue);
+            rateInterp->UpdateFloat((float)(dDelta * kDouble_0p5_01011588 + oldTime), m_pkTarget, rateValue);
             deltaTime = (float)dDelta;
             NiPSysEmitterCtlr_EmitParticles(offset + deltaTime, rateEnd, oldTime, rateBegin, rateEnd, rateValue);
             oldTime = birthKeys->time;
         }
         double dDelta = newTime - oldTime;
-        rateInterp->UpdateFloat((float)(dDelta * DAT_01011588 + oldTime), m_pkTarget, rateValue);
+        rateInterp->UpdateFloat((float)(dDelta * kDouble_0p5_01011588 + oldTime), m_pkTarget, rateValue);
         NiPSysEmitterCtlr_EmitParticles((float)(offset + dDelta + deltaTime), newTime, oldTime, rateBegin, newTime, rateValue);
         return;
     }
     unsigned int uiLastIndex = 0;
     bool bActive;
     bActive = NiBoolKey_GenInterp(newTime, emitterKeys, activeType, activeCount, uiLastIndex, boolKeySize);
-    if (m_fScaledLastTime == DAT_010241b0)
+    if (m_fScaledLastTime == kDouble_m3p40282e38_010241b0)
     {
         m_bIsInitialized = bActive;
         m_fScaledLastTime = newTime;

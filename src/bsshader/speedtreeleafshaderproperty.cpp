@@ -6,13 +6,13 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
 
-struct FUN_00bb33c0 : NiRefObject
+struct ConstructRefObjectWithZeroedFields_Class : NiRefObject
 {
     int m_kPointB;
     unsigned short m_iThirdValue;
 
-    FUN_00bb33c0();
-    virtual ~FUN_00bb33c0();
+    ConstructRefObjectWithZeroedFields_Class();
+    virtual ~ConstructRefObjectWithZeroedFields_Class();
 };
 
 NiRefObject::NiRefObject()
@@ -22,9 +22,10 @@ NiRefObject::NiRefObject()
 }
 
 // @fnv 0x00bb33c0
+// src: GUESS 0x00bb33c0 (confidence: low)
 // pdb: SpeedTreeShaderLightingProperty::SpeedTreeShaderLightingProperty | SpeedTreeShaderProperty.obj | debug, object-file run extension, low
 // pdb params: apData
-FUN_00bb33c0::FUN_00bb33c0()
+ConstructRefObjectWithZeroedFields_Class::ConstructRefObjectWithZeroedFields_Class()
 {
     m_kPointB = 0;
     m_iThirdValue = 0;

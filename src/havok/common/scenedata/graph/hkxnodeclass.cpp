@@ -78,17 +78,18 @@ template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
     
 }
 
-class FUN_00dfd840 : public DFD840Base
+class DestroyAttributeGroup_Class : public DFD840Base
 {
   public:
-    ~FUN_00dfd840() throw();
+    ~DestroyAttributeGroup_Class() throw();
 
     hkArray<DFD840Entry> m_kEntries;
 };
 
 // @fnv 0x00dfd840
+// src: GUESS 0x00dfd840 (confidence: low)
 // pdb: hkxAttributeGroup::~hkxAttributeGroup | hkxNodeClass.obj | retail, object-file run extension, low
-FUN_00dfd840::~FUN_00dfd840() throw()
+DestroyAttributeGroup_Class::~DestroyAttributeGroup_Class() throw()
 {}
 
 struct CpuAllocator
@@ -110,14 +111,15 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00e3ed80();
-    CpuObject* FUN_00dfd900(unsigned int flags);
+    void hkxNode();
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dfd900
+// src: EXE 0x00dfd900
 // pdb: hkxNode::`scalar deleting destructor' | hkxNodeClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dfd900(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e3ed80();
+    hkxNode();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();
@@ -126,47 +128,48 @@ CpuObject* CpuObject::FUN_00dfd900(unsigned int flags)
     return this;
 }
 
-namespace fnv_00dfd8d0 {
-struct FUN_00dfd8d0_Allocator
+namespace fnv_ScalarDeletingDestructor {
+struct hkBaseObject_Allocator
 {
     virtual void unk00();
     virtual void unk04();
     virtual void ReleaseBlock(void* p, int numBytes);
 };
 
-struct FUN_00dfd8d0_MemoryRouter
+struct hkBaseObject_MemoryRouter
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    FUN_00dfd8d0_Allocator* m_pStreamAllocator;
+    hkBaseObject_Allocator* m_pStreamAllocator;
 
-    FUN_00dfd8d0_Allocator& heap()
+    hkBaseObject_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-extern "C" FUN_00dfd8d0_MemoryRouter& __cdecl hkMemoryRouter_getInstance();
+extern "C" hkBaseObject_MemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
-struct FUN_00dfd8d0
+struct hkBaseObject
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00dfd8d0();
-    virtual ~FUN_00dfd8d0();
+    hkBaseObject();
+    virtual ~hkBaseObject();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00dfd8d0* b = static_cast<FUN_00dfd8d0*>(p);
+        hkBaseObject* b = static_cast<hkBaseObject*>(p);
         hkMemoryRouter_getInstance().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // @fnv 0x00dfd8d0
+// src: EXE 0x00dfd8d0
 // pdb: hkxAttributeHolder::`scalar deleting destructor' | hkxNodeClass.obj | retail, vtable slot, high
-FUN_00dfd8d0::FUN_00dfd8d0()
+hkBaseObject::hkBaseObject()
 {}
-}  // namespace fnv_00dfd8d0
+}  // namespace fnv_ScalarDeletingDestructor

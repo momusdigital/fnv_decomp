@@ -10,7 +10,7 @@
 // the derived class defines only its constructor, so the compiler emits the this-adjusting thunk.
 struct PrimaryBase
 {
-    virtual void FUN_0051b130();
+    virtual void ForwardMiscItemModelVirtual4();
     int unk04;
     int unk08;
     int unk0C;
@@ -29,14 +29,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_0051b130();
+    virtual void ForwardMiscItemModelVirtual4();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x0051b130
-    virtual void FUN_0051b130();
+// src: GUESS 0x0051b130 (confidence: low)
+    virtual void ForwardMiscItemModelVirtual4();
 };
 
 Derived::Derived()

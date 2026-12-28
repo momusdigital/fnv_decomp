@@ -22,13 +22,13 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 // src/fallout_shared/speedtree/bstreenode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00622430_shell
+struct bhkSerializable_View
 {
     unsigned int __thiscall bhkTransformShape_GetCInfoSize();
 };
 struct NiRTTI;
-extern NiRTTI g_011d5e70;
-struct FUN_0066b5b0_shell
+extern NiRTTI g_kWaterListQ;
+struct GetNiRTTI_Class
 {
     const NiRTTI* __thiscall GetNiRTTI();
 };
@@ -38,59 +38,59 @@ extern "C" unsigned char __cdecl BSTreeManager_GetTreesEnabled();
 struct DummyNode
 {
     void __thiscall NiNode_OnVisible(NiCullingProcess* arCuller);
-    void __thiscall FUN_0066bf50(NiCullingProcess* arCuller);
+    void __thiscall BSTreeNode_OnVisible(NiCullingProcess* arCuller);
 };
-struct FUN_00c6c290_holder
+struct DestroyNiCollisionObject_holder
 {
-    void FUN_00c6c290();
+    void DestroyNiCollisionObject_Class();
 };
-struct FUN_0066d410_shell : public FUN_00c6c290_holder
+struct ForwardToBaseRoutine_Class : public DestroyNiCollisionObject_holder
 {
-    void ForwardCall_0066d410();
+    void ForwardToBaseRoutine();
 };
-extern const NiRTTI g_012683d0;
-struct FUN_0066d430_shell
+extern const NiRTTI ms_kRTTI_012683d0;
+struct GetRTTI_Class
 {
     const NiRTTI* GetRTTI() const;
 };
-void __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
-struct FUN_0066d440_shell
+void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* p, unsigned int size);
+struct bhkSPCollisionObject_View
 {
-    void ForwardCall_0066d470();
-    void* FUN_0066d440(unsigned int flags);
+    void bhkSPCollisionObject_Destruct();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_0066d470_shell
+struct bhkSPCollisionObject_Class
 {
-    void ForwardCall_0066d410();
-    void ForwardCall_0066d470();
+    void ForwardToBaseRoutine();
+    void bhkSPCollisionObject_Destruct();
 };
-struct FUN_0066d510_shell
+struct bhkMultiSphereShape_GetRTTI_Class
 {
     const void* bhkMultiSphereShape_GetRTTI();
 };
 extern const void* bhkMultiSphereShape_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012683e0 (old: DAT_012683e0/g_012683e0)
-struct FUN_0066d520_shell
+struct NiRefObject_View
 {
-    void FUN_00cb78b0();
-    void* FUN_0066d520(unsigned int flags);
+    void DestroyCountedSerializableShape_Class();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-void __cdecl __Dummy_00b6fef0(void* p, unsigned int size);
-struct GlobalObjectO2_00a7b610
+void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void* p, unsigned int size);
+struct ConstructRtti_GlobalObjectO2
 {
 };
-extern GlobalObjectO2_00a7b610 g_012681b4;
-struct FUN_0066d610_shell
+extern ConstructRtti_GlobalObjectO2 g_kBhkShapeRTTI;
+struct NiObject_View
 {
-    GlobalObjectO2_00a7b610* GetGlobalObject();
+    ConstructRtti_GlobalObjectO2* GetGlobalObject();
 };
-struct FUN_0066da50_t
+struct DestroyHavokVector4Array_Class_0066da50
 {
-    void FUN_0066da50();
+    void DestroyHavokVector4Array_Class();
 };
-struct FUN_0066d7a0_shell
+struct hkMultiSphereShapeCinfo_View
 {
     int m0;
-    FUN_0066da50_t m1;
+    DestroyHavokVector4Array_Class_0066da50 m1;
     void RunInner();
 };
 struct Flt
@@ -98,12 +98,12 @@ struct Flt
     operator unsigned int() const;
 };
 struct NiTriBasedGeom;
-struct FUN_0066b620_shell
+struct BSTreeNode_View
 {
     NiTriBasedGeom* __thiscall GetTriBasedGeom();
 };
-extern const char* const g_012683d0_arg1;
-struct FUN_0066d400_shell
+extern const char* const ms_kRTTI_arg1_012683d0;
+struct GetArg1Ptr_Class
 {
     const char* const* GetArg1Ptr();
 };
@@ -147,37 +147,37 @@ struct Mid14
     char _0[20];
     Mid8* p14;
 };
-struct S_00c8c390
+struct bhkTransformShape
 {
     char _0[8];
     Mid14* p8;
     bool bhkTransformShape_RegisterStreamables(NiStream*);
 };
-struct S_00c8c810_A
+struct bhkTransformShape_A
 {
     int _0;
     volatile long _ref;
 };
-struct S_00c8c810_B
+struct bhkTransformShape_B
 {
     char _p[8];
-    S_00c8c810_A* p;
+    bhkTransformShape_A* p;
 };
-struct S_00c8c810_C
+struct Link_Class
 {
     char _p[20];
-    S_00c8c810_B* p;
+    bhkTransformShape_B* p;
 };
-struct H_00c8c810
+struct bhkTransformShape_View
 {
     char _p[8];
-    S_00c8c810_C* p;
+    Link_Class* p;
     void __thiscall bhkShape_Link(bool);
     void __thiscall bhkTransformShape_RembhkShapeRef();
     void __thiscall bhkTransformShape_Link(bool);
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-struct Buf00cb7750
+struct bhkSPCollisionObject_Buf
 {
     int m00;
     int m04;
@@ -193,14 +193,14 @@ struct Buf00cb7750
     int m2C;
     int m30;
 };
-struct Inner00cb7750
+struct bhkSPCollisionObject_Inner
 {
     int _00;
     int _04;
     int m_08;
-    void __thiscall bhkShapePhantom_GetTransform_00c9ec60(Buf00cb7750*);
+    void __thiscall bhkShapePhantom_GetTransform_00c9ec60(bhkSPCollisionObject_Buf*);
 };
-struct S00cb7750
+struct bhkSPCollisionObject
 {
     virtual void a00()
     {}
@@ -294,16 +294,16 @@ struct S00cb7750
     {}
     virtual void a45()
     {}
-    virtual void f46(Buf00cb7750*)
+    virtual void f46(bhkSPCollisionObject_Buf*)
     {}
     int _04;
     int _08;
     int _0C;
-    Inner00cb7750* m_10;
+    bhkSPCollisionObject_Inner* m_10;
     void __thiscall bhkSPCollisionObject_hktoNiTransform();
 };
-void* __fastcall NiRTTI_UpdateState_00c6b910(void*);
-extern int DAT_01066b94;
+void* __fastcall bhkNiCollisionObject_Construct(void*);
+extern int bhkPCollisionObject_vtable;
 BSFadeNode* bhkPCollisionObject_CreateObject();
 struct Middle
 {
@@ -320,7 +320,7 @@ struct This
 };
 struct LegacyLinker : NiCollisionObject
 {
-    void FUN_00c6bb70(NiStream*);
+    void bhkNiCollisionObject_LinkObject(NiStream*);
     void bhkPCollisionObject_LinkObject(NiStream*);
 };
 struct C8C330Source
@@ -331,7 +331,7 @@ struct C8C330Source
 };
 struct C8C330Node
 {
-    C8C330Source* FUN_00a63430();
+    C8C330Source* GetLoadedObject_00a63430();
 };
 struct C8C330Child
 {
@@ -443,11 +443,11 @@ struct NativeTransform
     float rotation[12];
     float translation[4];
 };
-void __cdecl HK2NI_00624b10(NiTransform*, NiPoint3*);
-void __cdecl FUN_00458620(NiPoint3*, const float*);
-extern NativeTransform DAT_01268370;
+void __cdecl GethkTransform(NiTransform*, NiPoint3*);
+void __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3*, const float*);
+extern NativeTransform g_kIdentityTransformC8C;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(void*);
-extern unsigned int DAT_0126fd98;
+extern unsigned int g_uiTlsIndex;
 extern __declspec(thread) unsigned int currentTask;
 struct Component
 {
@@ -561,59 +561,59 @@ struct CB7800Object : CB7800Base
 
     void bhkSPCollisionObject_AddViewerStrings(CB7800StringArray* pkStrings);
 };
-struct S_00cb78b0_Base
+struct DestroyCountedSerializableShape_Base
 {
-    virtual ~S_00cb78b0_Base();
+    virtual ~DestroyCountedSerializableShape_Base();
 };
-struct FUN_00cb78b0 : S_00cb78b0_Base
+struct DestroyCountedSerializableShape_Class : DestroyCountedSerializableShape_Base
 {
     static int ms_count;
     void bhkSerializable_Kill();
-    virtual ~FUN_00cb78b0();
+    virtual ~DestroyCountedSerializableShape_Class();
 };
 void bhkSerializable_CloneCritLock();
 void bhkSerializable_CloneCritUnlock();
-extern int DAT_012680f8;
-extern int DAT_01268274;
-extern int DAT_012683dc;
-struct S_00cb79d0_Base
+extern int ms_iCount_012680f8;
+extern int ms_uiInstances_01268274;
+extern int ms_count_012683dc;
+struct bhkMultiSphereShape_Base
 {
     static void* operator new(unsigned int size);
     static void operator delete(void* p, unsigned int);
-    S_00cb79d0_Base();
+    bhkMultiSphereShape_Base();
     virtual void v00();
     int unk04;
     int unk08;
 };
-struct S_00cb79d0_A : S_00cb79d0_Base
+struct bhkShape_A : bhkMultiSphereShape_Base
 {
     int unk0C;
     int unk10;
-    S_00cb79d0_A()
+    bhkShape_A()
     {
         unk0C = 0;
         unk10 = 0;
-        DAT_012680f8++;
+        ms_iCount_012680f8++;
     }
     virtual void v00();
 };
-struct S_00cb79d0_B : S_00cb79d0_A
+struct bhkSphereRepShape_B : bhkShape_A
 {
-    S_00cb79d0_B()
+    bhkSphereRepShape_B()
     {
-        DAT_01268274++;
+        ms_uiInstances_01268274++;
     }
     virtual void v00();
 };
-struct S_00cb79d0_C : S_00cb79d0_B
+struct CreateClone_Class : bhkSphereRepShape_B
 {
-    S_00cb79d0_C()
+    CreateClone_Class()
     {
-        DAT_012683dc++;
+        ms_count_012683dc++;
     }
     virtual void v00();
 };
-struct S_00cb79d0
+struct bhkMultiSphereShape
 {
     virtual void v000();
     virtual void v001();
@@ -664,8 +664,8 @@ struct S_00cb79d0
     virtual void v046();
     virtual void v047();
     virtual void v048();
-    virtual void v049(S_00cb79d0_Base* obj, int arg);
-    S_00cb79d0_C* bhkMultiSphereShape_CreateClone(int arCloneData);
+    virtual void v049(bhkMultiSphereShape_Base* obj, int arg);
+    CreateClone_Class* bhkMultiSphereShape_CreateClone(int arCloneData);
 };
 void SwapByteQuadWords(void* buffer, int words);
 void __cdecl bhkStream_SwapHKArray(void* apCInfo, int aiSize, NiPoint3* apArray);
@@ -862,7 +862,7 @@ struct TlsGuard_t
         g_tlsBlock.m_2b4 = m_saved;
     }
 };
-struct FUN_00c88210_cls
+struct bhkNiCollisionObject_View
 {
     void __thiscall bhkNiCollisionObject_CopyMembers(BSFadeNode* node, unsigned int flags);
     BSFadeNode* bhkPCollisionObject_CreateClone(unsigned int flags);
@@ -885,7 +885,7 @@ struct BC882C0AllocTagScope
 typedef NiTArray<char*, NiTMallocInterface<char*> > BC882C0StringArray;
 extern const char* g_pcC882C0Name;
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
-class FUN_00c882c0_cls
+class AddViewerStrings_Class
 {
   public:
     void C882C0BaseGetViewerStrings(BC882C0StringArray* pkArray);
@@ -914,7 +914,7 @@ struct SourceObject
     int m0c;
     float scale;
 };
-struct FUN_00caaea0_shell
+struct CopyMembers_Class
 {
     virtual void v00() = 0;
     virtual void v01() = 0;
@@ -965,7 +965,7 @@ struct FUN_00caaea0_shell
     void bhkShape_CopyMembers(void* apDest, SourceObject* arCloneData);
     void bhkCapsuleShape_CopyMembers(void* apDest, SourceObject* arCloneData);
 };
-struct S_00caaf40_Tls
+struct bhkCapsuleShape_Tls
 {
     int unk000;
     int unk004;
@@ -1142,23 +1142,23 @@ struct S_00caaf40_Tls
     int unk2b0;
     int ctx;
 };
-__declspec(thread) S_00caaf40_Tls DAT_tls;
-struct S_00caaf40_Ctx
+__declspec(thread) bhkCapsuleShape_Tls DAT_tls;
+struct bhkCapsuleShape_Ctx
 {
     int saved;
-    __forceinline S_00caaf40_Ctx(int c)
+    __forceinline bhkCapsuleShape_Ctx(int c)
     {
         saved = DAT_tls.ctx;
         DAT_tls.ctx = c;
     }
-    __forceinline ~S_00caaf40_Ctx()
+    __forceinline ~bhkCapsuleShape_Ctx()
     {
         DAT_tls.ctx = saved;
     }
 };
 void bhkSerializable_CloneCritLock();
 void bhkSerializable_CloneCritUnlock();
-struct S_00caaf40_Obj
+struct CreateClone_Class_00caaf40
 {
     int unk00;
     int unk04;
@@ -1167,9 +1167,9 @@ struct S_00caaf40_Obj
     int unk10;
     static void* operator new(unsigned int);
     static void operator delete(void*, unsigned int);
-    S_00caaf40_Obj();
+    CreateClone_Class_00caaf40();
 };
-struct S_00caaf40
+struct bhkCapsuleShape_View
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -1220,8 +1220,8 @@ struct S_00caaf40
     virtual void vfn_b8();
     virtual void vfn_bc();
     virtual void vfn_c0();
-    virtual void vfn_c4(S_00caaf40_Obj* o, int a);
-    S_00caaf40_Obj* bhkCapsuleShape_CreateClone(int arCloneData);
+    virtual void vfn_c4(CreateClone_Class_00caaf40* o, int a);
+    CreateClone_Class_00caaf40* bhkCapsuleShape_CreateClone(int arCloneData);
 };
 struct AudioTlsState
 {
@@ -1263,7 +1263,7 @@ struct Heap
     }
 };
 Heap* hkMemoryRouter_getInstance();
-struct FUN_00d22590
+struct hkpCapsuleShape_Class
 {
     int unk00;
     short unk04;
@@ -1282,11 +1282,11 @@ struct FUN_00d22590
     int unk34;
     int unk38;
     int unk3C;
-    FUN_00d22590(int vertexA, int vertexB, float c);
-    void FUN_00c905b0();
+    hkpCapsuleShape_Class(int vertexA, int vertexB, float c);
+    void hkReferencedObject_removeReference();
     static void* operator new(unsigned int size)
     {
-        FUN_00d22590* p = (FUN_00d22590*)hkMemoryRouter_getInstance()->Alloc(size);
+        hkpCapsuleShape_Class* p = (hkpCapsuleShape_Class*)hkMemoryRouter_getInstance()->Alloc(size);
         p->unk04 = (short)size;
         return p;
     }
@@ -1329,10 +1329,10 @@ struct Owner
     virtual void f32();
     virtual void f33();
     virtual void f34();
-    virtual void AddElement(FUN_00d22590* e);
+    virtual void AddElement(hkpCapsuleShape_Class* e);
     void bhkCapsuleShape_Init(int a, int b, float c);
 };
-struct FUN_00cb7790_node
+struct NiAVObject_node
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1360,33 +1360,33 @@ struct FUN_00cb7790_node
     unsigned int unk5C;
     unsigned int unk60;
     unsigned int unk64;
-    Buf00cb7750 transform;
-    void __thiscall FUN_00a68bf0();
+    bhkSPCollisionObject_Buf transform;
+    void __thiscall NiAVObject_UpdateWorldLoc();
 };
-struct FUN_00cb7790_receiver
+struct bhkShapePhantom_receiver
 {
     unsigned int unk00;
     unsigned int unk04;
     void* object;
-    void __thiscall bhkShapePhantom_SetTransform(Buf00cb7750*);
+    void __thiscall bhkShapePhantom_SetTransform(bhkSPCollisionObject_Buf*);
 };
-struct FUN_00cb7790_state
+struct BSSpinLock_state
 {
     unsigned int owner;
     unsigned int depth;
     void __thiscall BSSpinLock_Lock(int);
 };
-extern FUN_00cb7790_state DAT_01267b80;
-struct FUN_00cb7790_class
+extern BSSpinLock_state g_kPhysicsSyncLock;
+struct NitohkTransform_Class
 {
     unsigned int unk00;
     unsigned int unk04;
-    FUN_00cb7790_node* node;
+    NiAVObject_node* node;
     unsigned int unk0C;
-    FUN_00cb7790_receiver* receiver;
+    bhkShapePhantom_receiver* receiver;
     void __thiscall bhkSPCollisionObject_NitohkTransform();
 };
-// FUN_00cb7920 - factory for a bhkMultiSphereShape.
+// CreateObject - factory for a bhkMultiSphereShape.
 //
 // The shape is allocated with the class' own operator new, the base
 // constructor is run on it and the vtable pointer of the object is moved
@@ -1649,7 +1649,7 @@ struct TmpGuard
         }
     }
 };
-struct FUN_00cb8010_cls
+struct SaveBinary_Class
 {
     virtual void v00();
     virtual void v04();
@@ -1874,7 +1874,7 @@ class Havok66C
 extern Havok66C g_kHavok66C;
 
 float __cdecl BSTreeManager_GetSizeConversion();
-float __cdecl NI2HK_004a3e90(float fValue);
+float __cdecl xClampHeight_004a3e90(float fValue);
 void __cdecl Warning_005b5e40(const char* pcMessage);
 
 class Tree66C
@@ -1951,7 +1951,7 @@ class Tree66C
 };
 
 // @fnv 0x0066cb40
-// src: XBOX_PDB 0x0066cb40
+// src: XBOX_RETAIL_PDB 0x0066cb40
 // pdb: BSTreeNode::MakeHavokLeaves | BSTreeNode.obj | retail, upstream name already matches, high
 // pdb params: apST, afScale
 // pdb locals: uiCount, sspci, icf, pln, fsize, pp, pcl, eObjType, fDim, fPos, pTS, pSphere, vSpherePos, tsci, pCap, csci, pBox, vBoxHalfExtents, vBoxPos, i, mssci, pmss, ui, vSphere
@@ -1971,12 +1971,12 @@ void Tree66C::BSTreeNode_MakeHavokLeaves(SpeedTreeCollisionVolumes* apST, float 
             float afCenter[3];
             int iType;
             apST->GetBound(0, &iType, afCenter, afSize);
-            afCenter[0] = NI2HK_004a3e90(afCenter[0]) * fHavokScale;
-            afCenter[1] = NI2HK_004a3e90(afCenter[1]) * fHavokScale;
-            afCenter[2] = NI2HK_004a3e90(afCenter[2]) * fHavokScale;
-            afSize[0] = NI2HK_004a3e90(afSize[0]) * fHavokScale;
-            afSize[1] = NI2HK_004a3e90(afSize[1]) * fHavokScale;
-            afSize[2] = NI2HK_004a3e90(afSize[2]) * fHavokScale;
+            afCenter[0] = xClampHeight_004a3e90(afCenter[0]) * fHavokScale;
+            afCenter[1] = xClampHeight_004a3e90(afCenter[1]) * fHavokScale;
+            afCenter[2] = xClampHeight_004a3e90(afCenter[2]) * fHavokScale;
+            afSize[0] = xClampHeight_004a3e90(afSize[0]) * fHavokScale;
+            afSize[1] = xClampHeight_004a3e90(afSize[1]) * fHavokScale;
+            afSize[2] = xClampHeight_004a3e90(afSize[2]) * fHavokScale;
             switch (iType)
             {
             case 0: {
@@ -2024,10 +2024,10 @@ void Tree66C::BSTreeNode_MakeHavokLeaves(SpeedTreeCollisionVolumes* apST, float 
                 apST->GetBound(i, &iType, afCenter, afSize);
                 if (iType == 0)
                 {
-                    afCenter[0] = NI2HK_004a3e90(afCenter[0]) * fHavokScale;
-                    afCenter[1] = NI2HK_004a3e90(afCenter[1]) * fHavokScale;
-                    afCenter[2] = NI2HK_004a3e90(afCenter[2]) * fHavokScale;
-                    afSize[0] = NI2HK_004a3e90(afSize[0]) * fHavokScale;
+                    afCenter[0] = xClampHeight_004a3e90(afCenter[0]) * fHavokScale;
+                    afCenter[1] = xClampHeight_004a3e90(afCenter[1]) * fHavokScale;
+                    afCenter[2] = xClampHeight_004a3e90(afCenter[2]) * fHavokScale;
+                    afSize[0] = xClampHeight_004a3e90(afSize[0]) * fHavokScale;
                     hkVector4 kSphere(afCenter[0], afCenter[1], afCenter[2], afSize[0]);
                     kSpheres.m_kSpheres.PushBack(kSphere);
                 }
@@ -2047,7 +2047,7 @@ void Tree66C::BSTreeNode_MakeHavokLeaves(SpeedTreeCollisionVolumes* apST, float 
     }
 }
 
-namespace fnv_0066c160 {
+namespace fnv_UpdateBSTreeNode {
 struct __declspec(align(16)) xVec4
 {
     float m_q[4];
@@ -2056,8 +2056,8 @@ struct __declspec(align(16)) xVec4
     void hkVector4_fastNormalize3();
     void hkVector4_mul4(const struct xL&);
     xVec4 hkVector4_lengthSquared3() const;
-    xVec4 FUN_00630b40() const;
-    float EvaluateValue_004586d0() const;
+    xVec4 hkVector4_length3() const;
+    float getReal_004586d0() const;
 };
 struct __declspec(align(16)) xL
 {
@@ -2068,7 +2068,7 @@ struct xP3
 {
     xP3();
     float x, y, z;
-    float FUN_00457990() const;
+    float Length_00457990() const;
 };
 struct xBound
 {
@@ -2101,25 +2101,25 @@ struct xForm
 };
 struct xNode
 {
-    void* FUN_0044ddc0();
+    void* GetFlags_0044ddc0_2();
     unsigned int Modelloader_GetReferencedThis();
 };
 struct xArr
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
     xForm* GetElementPointer16(int);
 };
 struct __declspec(align(16)) xList
 {
     xList();
     ~xList();
-    xArr* FUN_00413f40();
+    xArr* GetName_Class();
     int m_iWordAt00;
     char m_buf[0x10c];
 };
 struct xHasPos
 {
-    xVec4* FUN_00436aa0();
+    xVec4* GetAddTopicList_00436aa0();
 };
 struct xTarget;
 struct xSink
@@ -2136,39 +2136,39 @@ struct xTarget
 };
 struct xCreated
 {
-    xTarget* FUN_009306d0();
+    xTarget* GetCharController_009306d0();
 };
-xCreated* xFUN_00c6dec0(int, void*);
-void* xFUN_004b5950(void*);
+xCreated* LookupFirstByKey(int, void*);
+void* hkpGetPhantom(void*);
 struct xB
 {
     xVec4* hkpRigidBody_getAngularVelocity();
     void OnTrigger(xVec4*);
     void hkpRigidBody_setAngularVelocity(xVec4*);
 };
-xB* xFUN_004b59f0(void*);
-xVec4* __fastcall xFUN_00560dc0(xB*);
-void* __fastcall xFUN_004b4f00(xB*);
-void* xFUN_004b5a80(xB*);
-xP3* xFUN_00458620(xP3*, xVec4*);
-void xFUN_00837550(xBound*);
-float xFUN_005c5420();
-float xFUN_004dfea0();
-int xFUN_00944460(int, int);
-float xFUN_004587d0(float);
-void* xFUN_004a3a40(unsigned int);
+xB* hkpGetRigidBody_004b59f0(void*);
+xVec4* __fastcall getLinearVelocity(xB*);
+void* __fastcall getTransform(xB*);
+void* bhkEntity_Getbhk(xB*);
+xP3* SetNiPoint3FromHkVector4(xP3*, xVec4*);
+void PlayCollisionSound(xBound*);
+float RandomFloat0To1();
+float RandomFloatNeg1To1();
+int RandomInt_00944460(int, int);
+float HK2NI(float);
+void* Getbhk(unsigned int);
 struct xShapeX
 {
     int bhkShape_QMaterial();
 };
-const char* xFUN_00ec7750(const char*, const char*);
+const char* strstr_00ec7750(const char*, const char*);
 struct xIntSetting
 {
     int* Setting_Int();
 };
 struct xFltSetting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 extern xIntSetting xg_11d5ea0;
 extern xIntSetting xg_11d5e94;
@@ -2184,7 +2184,7 @@ struct xObj3D
     virtual void v0();
     virtual void v1();
     virtual void FUN_08(void*);
-    StringProvider* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    StringProvider* GetFormID_0084e3a0_2();
 };
 
 struct xObjPtr
@@ -2241,11 +2241,11 @@ struct xEffect
     char m_auiShapeKeys[0xe4];
     xObjPtr m_e4;
     bool BSTreeNode_CheckForCollision(float);
-    xRef* FUN_0066d7c0();
+    xRef* GetLeafObject();
     void BSTreeNode_UpdateBSTreeNode(float afTime);
 };
 // @fnv 0x0066c160
-// src: XBOX_PDB 0x0066c160
+// src: XBOX_RETAIL_PDB 0x0066c160
 // pdb: BSTreeNode::UpdateBSTreeNode | BSTreeNode.obj | retail, upstream name already matches, high
 // pdb params: afTime
 // pdb locals: pTree, collector, collArray, pCollisionFreq, fCollFreq, i, phkpPhantom, pRigidBody, pMobObj, pc, normal, dum, vLocation, csdata, point, vLV, vAV, pShape, fNewZ, vNewVel, fNewX, fNewY, fNewMag
@@ -2255,35 +2255,35 @@ void xEffect::BSTreeNode_UpdateBSTreeNode(float afTime)
         m_e4->FUN_08(this);
     if (!BSTreeNode_CheckForCollision(afTime))
         return;
-    xRef* PREF = FUN_0066d7c0();
+    xRef* PREF = GetLeafObject();
     if (!PREF || !PREF->FUN_94())
         return;
-    const char* PTAG = xFUN_00ec7750(m_e4->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->GetUnk68(), "~CF");
+    const char* PTAG = strstr_00ec7750(m_e4->GetFormID_0084e3a0_2()->GetUnk68(), "~CF");
     int LEVEL;
     if (PTAG)
         LEVEL = PTAG[3] - '0';
     else
         LEVEL = *xg_11d5ea0.Setting_Int();
-    float CHANCE = LEVEL * *xg_11d5e64.Setting_Float_00403e20() * 100.0;
+    float CHANCE = LEVEL * *xg_11d5e64.Float_00403e20() * 100.0;
     xList LIST;
     PREF->bhkShapePhantom_GetPenetrations(&LIST);
-    xArr* ARR = LIST.FUN_00413f40();
-    for (int I = 0; I < ARR->FUN_00726070(); I++)
+    xArr* ARR = LIST.GetName_Class();
+    for (int I = 0; I < ARR->BSstrcat_00726070(); I++)
     {
-        void* PA = xFUN_004b5950(ARR->GetElementPointer16(I)->m_8);
-        xB* PB = xFUN_004b59f0(ARR->GetElementPointer16(I)->m_8);
+        void* PA = hkpGetPhantom(ARR->GetElementPointer16(I)->m_8);
+        xB* PB = hkpGetRigidBody_004b59f0(ARR->GetElementPointer16(I)->m_8);
         if (PA)
         {
-            xCreated* PC = xFUN_00c6dec0(0x3e8, PA);
+            xCreated* PC = LookupFirstByKey(0x3e8, PA);
             if (PC)
             {
-                xTarget* PD = PC->FUN_009306d0();
+                xTarget* PD = PC->GetCharController_009306d0();
                 if (PD)
                 {
                     xEvent EV;
-                    xVec4 DIR(xFUN_005c5420(), xFUN_005c5420(), xFUN_005c5420(), 0.0f);
+                    xVec4 DIR(RandomFloat0To1(), RandomFloat0To1(), RandomFloat0To1(), 0.0f);
                     DIR.hkVector4_fastNormalize3();
-                    xVec4 POS(*((xHasPos*)ARR->GetElementPointer16(I)->m_8->FUN_0044ddc0())->FUN_00436aa0());
+                    xVec4 POS(*((xHasPos*)ARR->GetElementPointer16(I)->m_8->GetFlags_0044ddc0_2())->GetAddTopicList_00436aa0());
                     EV.hkContactPoint_set(POS, DIR, 0.0f);
                     EV.m_20 = PREF->GetSourceFilesFromObject();
                     EV.m_48 = ARR->GetElementPointer16(I)->m_8;
@@ -2295,40 +2295,40 @@ void xEffect::BSTreeNode_UpdateBSTreeNode(float afTime)
                     BND.m_15 = 7;
                     BND.m_10 = 1.0f;
                     PD->bhkCharacterProxy_GetLinearVelocity(&PT);
-                    BND.m_iThirdValue = PT.FUN_00457990();
+                    BND.m_iThirdValue = PT.Length_00457990();
                     BND.m_18 = (int)PA + (int)PREF;
-                    BND.m_pos = *xFUN_00458620(&PT, &POS);
+                    BND.m_pos = *SetNiPoint3FromHkVector4(&PT, &POS);
                     BND.m_1c = 0;
                     BND.m_20 = 0;
-                    xFUN_00837550(&BND);
+                    PlayCollisionSound(&BND);
                 }
             }
         }
         else if (PB)
         {
-            if (xFUN_00944460(0, 100) <= CHANCE)
+            if (RandomInt_00944460(0, 100) <= CHANCE)
             {
-                xVec4 V1(*xFUN_00560dc0(PB));
+                xVec4 V1(*getLinearVelocity(PB));
                 xVec4 V2(*PB->hkpRigidBody_getAngularVelocity());
-                if (V1.hkVector4_lengthSquared3().EvaluateValue_004586d0() > 1.0)
+                if (V1.hkVector4_lengthSquared3().getReal_004586d0() > 1.0)
                 {
-                    float SPEED = V1.FUN_00630b40().EvaluateValue_004586d0() *
-                                  (1.0 - xFUN_00944460(*xg_11d5e58.Setting_Int(), *xg_11d5e94.Setting_Int()) / 100.0);
-                    float R1 = xFUN_004dfea0();
-                    float R2 = xFUN_004dfea0();
-                    float R3 = xFUN_004dfea0() - 0.25;
+                    float SPEED = V1.hkVector4_length3().getReal_004586d0() *
+                                  (1.0 - RandomInt_00944460(*xg_11d5e58.Setting_Int(), *xg_11d5e94.Setting_Int()) / 100.0);
+                    float R1 = RandomFloatNeg1To1();
+                    float R2 = RandomFloatNeg1To1();
+                    float R3 = RandomFloatNeg1To1() - 0.25;
                     xVec4 D1(R1, R2, R3, 0.0f);
                     D1.hkVector4_fastNormalize3();
                     xL L1(SPEED);
                     D1.hkVector4_mul4(L1);
                     PB->OnTrigger(&D1);
                 }
-                if (V2.hkVector4_lengthSquared3().EvaluateValue_004586d0() > 1.0)
+                if (V2.hkVector4_lengthSquared3().getReal_004586d0() > 1.0)
                 {
-                    float SPEED2 = V2.FUN_00630b40().EvaluateValue_004586d0() * (xFUN_00944460(0, 20) / 100.0 + 90.0);
-                    float R4 = xFUN_004dfea0();
-                    float R5 = xFUN_004dfea0();
-                    float R6 = xFUN_004dfea0() - 0.25;
+                    float SPEED2 = V2.hkVector4_length3().getReal_004586d0() * (RandomInt_00944460(0, 20) / 100.0 + 90.0);
+                    float R4 = RandomFloatNeg1To1();
+                    float R5 = RandomFloatNeg1To1();
+                    float R6 = RandomFloatNeg1To1() - 0.25;
                     xVec4 D2(R4, R5, R6, 0.0f);
                     D2.hkVector4_fastNormalize3();
                     xL L2(SPEED2);
@@ -2337,18 +2337,18 @@ void xEffect::BSTreeNode_UpdateBSTreeNode(float afTime)
                 }
                 xBound BND2;
                 xP3 PT2;
-                xShapeX* PS = (xShapeX*)xFUN_004a3a40(ARR->GetElementPointer16(I)->m_8->Modelloader_GetReferencedThis());
+                xShapeX* PS = (xShapeX*)Getbhk(ARR->GetElementPointer16(I)->m_8->Modelloader_GetReferencedThis());
                 BND2.m_14 = 4;
                 BND2.m_15 = (unsigned char)(PS ? PS->bhkShape_QMaterial() : 0);
                 BND2.m_10 = 1.0f;
-                BND2.m_iThirdValue = xFUN_004587d0(V1.FUN_00630b40().EvaluateValue_004586d0());
+                BND2.m_iThirdValue = HK2NI(V1.hkVector4_length3().getReal_004586d0());
                 BND2.m_18 = (int)PB + (int)PREF;
-                BND2.m_pos = *xFUN_00458620(&PT2, ((xHasPos*)xFUN_004b4f00(PB))->FUN_00436aa0());
-                BND2.m_1c = (int)xFUN_004b5a80(PB);
+                BND2.m_pos = *SetNiPoint3FromHkVector4(&PT2, ((xHasPos*)getTransform(PB))->GetAddTopicList_00436aa0());
+                BND2.m_1c = (int)bhkEntity_Getbhk(PB);
                 BND2.m_20 = 0;
-                xFUN_00837550(&BND2);
+                PlayCollisionSound(&BND2);
             }
         }
     }
 }
-}  // namespace fnv_0066c160
+}  // namespace fnv_UpdateBSTreeNode

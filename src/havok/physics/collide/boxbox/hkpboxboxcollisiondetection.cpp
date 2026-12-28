@@ -25,9 +25,9 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 #include "../../../../../include/hkBool.h"
 
 // RemoveValueAt - drops slot <index> of the eight-slot table held by
-// FUN_00db0920: the last slot in use is moved into the hole and the used-slot
+// InitializeEmptyEntries_Class: the last slot in use is moved into the hole and the used-slot
 // counter goes down by one.
-struct FUN_00db0920
+struct InitializeEmptyEntries_Class
 {
     int values[8];        // +0x00: eight four-byte slots, low half holds the key
     unsigned char unk20;  // +0x20
@@ -37,7 +37,7 @@ struct FUN_00db0920
 };
 
 // @fnv 0x00db0900
-void FUN_00db0920::RemoveValueAt(int index)
+void InitializeEmptyEntries_Class::RemoveValueAt(int index)
 {
     // Stored through an alias on purpose: with a direct member store the
     // compiler hoists the count load above the store, the original does not.

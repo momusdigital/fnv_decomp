@@ -3,6 +3,7 @@
 #include "decaldata_decls.h"
 #include "TESFile.h"
 // @fnv 0x005932b0
+// src: XBOX_DEBUG_PDB 0x005932b0
 // pdb: DecalData::Copy | DecalData.obj | debug, upstream name already matches, high
 // pdb params: apCopy
 void DecalData::Copy(DecalData* apCopy)
@@ -12,6 +13,7 @@ void DecalData::Copy(DecalData* apCopy)
 }
 
 // @fnv 0x00593450
+// src: XBOX_RETAIL_PDB 0x00593450
 // pdb: DecalData::Load | DecalData.obj | retail, upstream name already matches, high
 // pdb params: apFile
 void DecalData::Load(TESFile* apFile)
@@ -22,6 +24,7 @@ void DecalData::Load(TESFile* apFile)
 }
 
 // @fnv 0x00593240
+// src: GUESS 0x00593240 (confidence: high)
 DecalData::DecalData()
 {
     Data.m_fDecalMinHeight = 8.0f;
@@ -35,7 +38,7 @@ DecalData::DecalData()
     Data.iColor = 0xFFFFFFFF;
 }
 
-struct FUN_005932e0_shell
+struct DecalData_View
 {
     bool __thiscall DecalData_Compare(void* apCompare);
 };
@@ -47,7 +50,7 @@ extern int __cdecl _memcmp(const void*, const void*, int);
 // src: XBOX_DEBUG_PDB 0x005932e0
 // pdb: DecalData::Compare | DecalData.obj | debug, call graph (shared callers), high
 // pdb params: apCompare
-bool __thiscall FUN_005932e0_shell::DecalData_Compare(void* apCompare)
+bool __thiscall DecalData_View::DecalData_Compare(void* apCompare)
 {
     if (apCompare == 0)
         return true;
@@ -62,7 +65,7 @@ template <int N> struct EndianSizeTag
 
 void __cdecl BSEndian(int*, EndianSizeTag<4>);
 
-struct FUN_00593370_shell
+struct DECAL_DATA_DATA
 {
     void DECAL_DATA_DATA_Endian();
 };
@@ -71,7 +74,7 @@ struct FUN_00593370_shell
 // @fnv 0x00593370
 // src: XBOX_DEBUG_PDB 0x00593370
 // pdb: DECAL_DATA_DATA::Endian | DecalData.obj | debug, call graph (shared callers), high
-void FUN_00593370_shell::DECAL_DATA_DATA_Endian()
+void DECAL_DATA_DATA::DECAL_DATA_DATA_Endian()
 {
     BSEndian((int*)this, EndianSizeTag<4>());
     BSEndian((int*)this + 1, EndianSizeTag<4>());
@@ -85,7 +88,7 @@ void FUN_00593370_shell::DECAL_DATA_DATA_Endian()
 
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(void*, void*, unsigned int);
-struct FUN_00593320_shell
+struct Save_Class_00593320
 {
     void DecalData_Save(void*);
 };
@@ -93,7 +96,7 @@ struct FUN_00593320_shell
 // src: XBOX_RETAIL_PDB 0x00593320
 // pdb: DecalData::Save | DecalData.obj | retail, call graph (shared callers), high
 // pdb params: aeChunk
-void FUN_00593320_shell::DecalData_Save(void* aeChunk)
+void Save_Class_00593320::DecalData_Save(void* aeChunk)
 {
     if (TESForm_QEndianSwapOnSave())
         ((DecalData*)this)->DECAL_DATA_DATA_Endian();

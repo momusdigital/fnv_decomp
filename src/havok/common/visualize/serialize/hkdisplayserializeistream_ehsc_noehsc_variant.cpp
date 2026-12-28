@@ -1,6 +1,6 @@
 // Keep the original intrinsic declaration: the CRT's extra byte-array aliases
 // cause this /GS unit to acquire a stack cookie absent from the game function.
-// Exe 0x00ddada0 FUN_00ddada0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00ddada0 ReadDisplayGeometry: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -175,11 +175,11 @@ __forceinline void hkDisplaySerializeIStream::ReadGeometry(hkGeometry* g)
 }
 
 // @fnv 0x00ddada0
-// src: GUESS 0x00ddada0 (confidence: low)
+// src: GUESS 0x00ddada0 (confidence: high)
 // pdb: hkDisplaySerializeIStream::readDisplayGeometry | hkDisplaySerializeIStream.obj | retail, object-file run extension, low
 // pdb params: dg
 // pdb locals: transform, sphere, position, top, bottom, halfExtents, minExtent, maxExtent, axis, perp, normal, center, perpToNormal, extent3, assertBuf, ostr
-void hkDisplaySerializeIStream::UpdateFields_00ddada0(hkDisplayGeometry*& geometry)
+void hkDisplaySerializeIStream::ReadDisplayGeometry(hkDisplayGeometry*& geometry)
 {
     hkInt8 type = readInt8();
 

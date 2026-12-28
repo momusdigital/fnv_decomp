@@ -4,6 +4,7 @@
 #include "../../include/MemoryManager.h"
 
 // @fnv 0x00af2f60
+// src: XBOX_DEBUG_PDB 0x00af2f60
 // pdb: BSSaveDataSystemUtility::Destroy | BSSaveDataSystemUtility.obj | debug, upstream name already matches, high
 void BSSaveDataSystemUtility::Destroy()
 {
@@ -11,6 +12,7 @@ void BSSaveDataSystemUtility::Destroy()
 }
 
 // @fnv 0x00af2f40
+// src: XBOX_DEBUG_PDB 0x00af2f40
 // pdb: BSSaveDataSystemUtility::Initialize | BSSaveDataSystemUtility.obj | debug, object-file gap fill, medium
 void BSSaveDataSystemUtility::vf04()
 {
@@ -22,6 +24,7 @@ extern MemoryManager g_memoryManager;
 void DestroyBSSaveDataSystemUtility();
 
 // @fnv 0x00af2fc0
+// src: EXE 0x00af2fc0
 // pdb: BSSaveDataSystemUtility::`scalar deleting destructor' | BSSaveDataSystemUtility.obj | debug, object-file run extension, low
 void* BSSaveDataSystemUtility::vf00(unsigned int flags)
 {

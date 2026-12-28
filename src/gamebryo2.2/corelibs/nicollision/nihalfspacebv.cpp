@@ -89,13 +89,13 @@ public:
     Elem16& expand(Allocator& allocator);
 
     void SetComponents(float x, float y, float z);
-    bool FUN_00439090(const LocalVec3* other);
+    bool Equal_00439090(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other);
     bool HasEqualComponents(const LocalVec3* other) const;
     bool HasEqualComponents(const char* other);
     void ScaleComponents(float scale);
-    LocalVec3 FUN_00439e90(const LocalVec3& other);
-    LocalVec3 FUN_00439e90(const LocalVec3& other) const;
+    LocalVec3 ProjectileLaunched_00439e90(const LocalVec3& other);
+    LocalVec3 ProjectileLaunched_00439e90(const LocalVec3& other) const;
     void SubtractIntoVector();
     LocalVec3 SubtractIntoVector(const LocalVec3& other);
     LocalVec3 SubtractIntoVector(const LocalVec3& other) const;
@@ -103,32 +103,32 @@ public:
     LocalVec3 SubtractIntoVector(const LocalVec3* other);
     void SubtractIntoVector(LocalVec3* output, const LocalVec3* other);
     LocalVec3* SubtractIntoVector(void* output, void* other);
-    void FUN_0043d410(float x, int y, int z);
-    void FUN_0043d410(float x, unsigned int y, unsigned int z);
-    float FUN_00457910();
-    float FUN_00457990();
-    float FUN_00457990() const;
+    void UpdateObjectLighting_Class(float x, int y, int z);
+    void UpdateObjectLighting_Class(float x, unsigned int y, unsigned int z);
+    float NiPoint3_UnitizeGetLength();
+    float Length_00457990();
+    float Length_00457990() const;
     void Unitize_004a0c10();
-    float FUN_004a7290();
-    float FUN_004a7290() const;
-    LocalVec3 FUN_004b3800(const LocalVec3& pt) const;
-    LocalVec3 ProcessAndReturnValue_0053d280(float divisor);
+    float BSMultiBound_QShape();
+    float BSMultiBound_QShape() const;
+    LocalVec3 NiPoint3_Cross(const LocalVec3& pt) const;
+    LocalVec3 Divide_0053d280_2(float divisor);
     float NiPoint3_XYLength();
     float NiPoint3_XYLength() const;
-    void ComputeValue_0063c8a0(const LocalVec3* other);
-    void ComputeValue_0063c8a0(void* other);
-    void FUN_006815c0();
+    void AddTo_0063c8a0(const LocalVec3* other);
+    void AddTo_0063c8a0(void* other);
+    void GetItem_Class_006815c0();
     float CVec3_Distance(LocalVec3* cVec);
     float CVec3_Distance(const LocalVec3& cVec) const;
     LocalVec3 TransformPointByMatrix4(const Mat& cTransform);
     LocalVec3 TransformPointByMatrix4(const Matrix4* cTransform);
-    void Normalize_00b12790();
-    LocalVec3 Diff_00b13040(void* other);
-    LocalVec3 Diff_00b13040(const LocalVec3& other) const;
-    float FUN_00b2a180(void* other);
+    void CVec3_Normalize();
+    LocalVec3 Compute(void* other);
+    LocalVec3 Compute(const LocalVec3& other) const;
+    float DotProduct_Class(void* other);
     LocalVec3& AddComponents(void* other);
-    void ProcessEntries_00ddc870();
-    void FUN_00e0f6e0();
+    void DestroyMonitorStreamStringMap();
+    void ConstructEmptyArray_Class();
 };
 inline NiBoundingVolume::NiBoundingVolume() {}
 
@@ -209,7 +209,7 @@ inline float PlaneDistance<LocalVec3>(const NiPlane& plane, const LocalVec3& poi
 extern "C" void __cdecl SetFromPlane(const NiBoundingVolume* kABV);
 
 // @fnv 0x00e9cc10
-// src: GAMEBRYO_LIB 0x00e9cc10
+// src: XBOX_DEBUG_PDB 0x00e9cc10
 // pdb: NiHalfSpaceBV::Copy | NiHalfSpaceBV.obj | debug, upstream name already matches, high
 // pdb params: kABV
 // pdb locals: kHBV
@@ -219,16 +219,16 @@ void __cdecl NiHalfSpaceBV_Copy(const NiBoundingVolume* kABV)
 }
 
 // @fnv 0x00e9e670
-// src: COMMUNITY 0x00e9e670
-int __cdecl NiTexturingProperty_GetType_00e9e670()
+// src: GUESS 0x00e9e670 (confidence: low)
+int __cdecl ReturnFive()
 {
     return 5;
 }
 
 // Saves the bounding volume, sphere and color sub-objects to the stream in sequence.
 // @fnv 0x00e9cb80
-// src: GAMEBRYO_SRC 0x00e9cb80
-void NiHalfSpaceBV::SaveBinary_00e9cb80(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x00e9cb80
+void NiHalfSpaceBV::NiBoundingVolume_SaveBinary(NiStream& kStream)
 {
     ((NiBoundingVolume*)this)->NiBoundingVolume::SaveBinary(kStream);
     ((NiSphere*)((char*)this + 4))->SaveBinary(kStream);
@@ -250,7 +250,7 @@ int NiHalfSpaceBV::MatchesBoundingVolume(const NiBoundingVolume& kABV) const
     return 0;
 }
 
-extern NiPoint3 DAT_011a9478;
+extern NiPoint3 xg_11a9478_011a9478;
 extern NiPoint3 _NiPoint3_ZERO;
 struct P03MM
 {
@@ -259,17 +259,17 @@ struct P03MM
 extern P03MM g_memoryManager;
 
 // @fnv 0x00e9e700
-// src: GAMEBRYO_SRC 0x00e9e700
+// src: XBOX_RETAIL_PDB 0x00e9e700
 // pdb: NiHalfSpaceBV::Create | NiHalfSpaceBV.obj | retail, upstream name already matches, high
 NiBoundingVolume* NiHalfSpaceBV_Create()
 {
     NiHalfSpaceBV* p = (NiHalfSpaceBV*)g_memoryManager.Allocate(32);
     if (p)
-        return p->NiHalfSpaceBV_00e9e680(_NiPoint3_ZERO, DAT_011a9478);
+        return p->NiHalfSpaceBV_Construct(_NiPoint3_ZERO, xg_11a9478_011a9478);
     return 0;
 }
 
-struct D_00e9e980
+struct NiUnionBV_D
 {
     char _00[8];
     void** m_pp;
@@ -281,11 +281,11 @@ struct D_00e9e980
 bool __cdecl NiBoundingVolume_TestIntersect(float, void*, void*, void*, void*);
 // Scans the pointer array in d up to m_cnt, calls CallConditionFunction on each element, and on success stores the index in m_found and returns true.
 // @fnv 0x00e9e980
-// src: GAMEBRYO_LIB 0x00e9e980
+// src: XBOX_RETAIL_PDB 0x00e9e980
 // pdb: NiUnionBV::UnionOtherTestIntersect | NiUnionBV.obj | retail, upstream name already matches, high
 // pdb params: fTime, kABV0, kV0, kABV1, kV1
 // pdb locals: kUnionABV0, i, pkABV
-bool __cdecl NiUnionBV_UnionOtherTestIntersect(float fTime, D_00e9e980* kABV0, void* kV0, void* kABV1, void* kV1)
+bool __cdecl NiUnionBV_UnionOtherTestIntersect(float fTime, NiUnionBV_D* kABV0, void* kV0, void* kABV1, void* kV1)
 {
     unsigned int i = 0;
     for (; i < kABV0->m_cnt; ++i)
@@ -302,8 +302,8 @@ bool __cdecl NiUnionBV_UnionOtherTestIntersect(float fTime, D_00e9e980* kABV0, v
 
 // Links the object to the stream, then loads the plane and center point from the stream.
 // @fnv 0x00e9cb50
-// src: GAMEBRYO_SRC 0x00e9cb50
-void NiHalfSpaceBV::LoadBinary_00e9cb50(NiStream& stream)
+// src: XBOX_RETAIL_PDB 0x00e9cb50
+void NiHalfSpaceBV::NiBoundingVolume_LoadBinary(NiStream& stream)
 {
     reinterpret_cast<NiObject*>(this)->NiObject::LinkObject(stream);
     m_kHalfSpacePlane.LoadBinary(stream);
@@ -319,7 +319,7 @@ void NiHalfSpaceBV::SetFromPlane(const NiPlane* apPlane)
 {
     NiPoint3 normalized = *reinterpret_cast<const NiPoint3*>(apPlane);
     const double originalDistance = apPlane->m_fConstant;
-    float adjustedDistance = static_cast<float>(originalDistance / reinterpret_cast<NiPoint3*>(&normalized)->FUN_00457910());
+    float adjustedDistance = static_cast<float>(originalDistance / reinterpret_cast<NiPoint3*>(&normalized)->NiPoint3_UnitizeGetLength());
     *reinterpret_cast<NiPoint3*>(&m_kHalfSpacePlane) = normalized;
     m_kHalfSpacePlane.m_fConstant = adjustedDistance;
 }
@@ -369,7 +369,7 @@ static float Dot(const V3& l, const V3& r)
     return l.x * r.x + l.y * r.y + l.z * r.z;
 }
 // @fnv 0x00e9cf50
-// src: GAMEBRYO_LIB 0x00e9cf50
+// src: XBOX_DEBUG_PDB 0x00e9cf50
 // pdb: NiHalfSpaceBV::HalfSpaceCapsuleTestIntersect | NiHalfSpaceBV.obj | debug, upstream name already matches, high
 // pdb params: fTime, kABV0, kV0, kABV1, kV1
 // pdb locals: kCapsule, fRHS, fSignedDistance0, fNdV, kCapABV, kDeltaV, kHalfABV, fSignedDistance1, kPlane
@@ -401,10 +401,10 @@ extern void (__cdecl *const __identifier("??_7NiHalfSpaceBV@@6B@")[])();
 // The shared initializer names the constructor entry point without introducing
 // destructor cleanup that the original constructor does not have.
 // @fnv 0x00e9e680
-// src: GAMEBRYO_LIB 0x00e9e680
+// src: XBOX_RETAIL_PDB 0x00e9e680
 // pdb: NiHalfSpaceBV::NiHalfSpaceBV | NiHalfSpaceBV.obj | retail, call graph (shared callers), high
 // pdb params: kABV
-NiBoundingVolume* NiHalfSpaceBV::NiHalfSpaceBV_00e9e680(const NiPoint3& kPoint, const NiPoint3& kNormal)
+NiBoundingVolume* NiHalfSpaceBV::NiHalfSpaceBV_Construct(const NiPoint3& kPoint, const NiPoint3& kNormal)
 {
     *reinterpret_cast<const void**>(this) = reinterpret_cast<const void*>(__identifier("??_7NiHalfSpaceBV@@6B@"));
     m_kHalfSpacePlane.NiPlane::NiPlane();
@@ -418,10 +418,10 @@ NiBoundingVolume* NiHalfSpaceBV::NiHalfSpaceBV_00e9e680(const NiPoint3& kPoint, 
 
 // Allocates a half-space, initializes its plane, and copies the plane and center.
 // @fnv 0x00e9e730
-// src: GAMEBRYO_SRC 0x00e9e730
+// src: XBOX_RETAIL_PDB 0x00e9e730
 // pdb: NiHalfSpaceBV::Clone | NiHalfSpaceBV.obj | retail, object-file gap fill, high
 // pdb locals: pkClone
-NiBoundingVolume* NiHalfSpaceBV::Clone_00e9e730()
+NiBoundingVolume* NiHalfSpaceBV::NiHalfSpaceBV_Clone()
 {
     NiHalfSpaceBV* clone = static_cast<NiHalfSpaceBV*>(g_memoryManager.Allocate(sizeof(NiHalfSpaceBV)));
     if (clone)
@@ -436,8 +436,8 @@ NiBoundingVolume* NiHalfSpaceBV::Clone_00e9e730()
     return 0;
 }
 
-extern NiPoint3 DAT_011a9478;
-extern NiPoint3 DAT_011f426c;
+extern NiPoint3 xg_11a9478_011a9478;
+extern NiPoint3 ZERO_011f426c;
 extern NiPoint3 _NiPoint3_ZERO;
 
 extern P03MM g_memoryManager;
@@ -457,7 +457,7 @@ NiBoundingVolume* __cdecl NiHalfSpaceBV_CreateFromStream(void* kStream)
     NiBoundingVolume* result;
 
     if (helper)
-        result = helper->NiHalfSpaceBV_00e9e680(DAT_011f426c, DAT_011a9478);
+        result = helper->NiHalfSpaceBV_Construct(ZERO_011f426c, xg_11a9478_011a9478);
     else
         result = 0;
 
@@ -467,7 +467,7 @@ NiBoundingVolume* __cdecl NiHalfSpaceBV_CreateFromStream(void* kStream)
 
 extern "C" size_t __cdecl strlen(const char*);
 void* __cdecl NiMalloc(unsigned int uiSize);
-int __cdecl FUN_00a305b0(char* pcBuffer, unsigned int uiSize, const char* pcFormat, ...);
+int __cdecl NiSprintf_00a305b0(char* pcBuffer, unsigned int uiSize, const char* pcFormat, ...);
 
 class E9E7D0StrArray
 {
@@ -494,6 +494,7 @@ class E9E7D0StrArray
 
 // Formats "<pcName> = HALFSPACE_BV" into a newly allocated buffer and appends it to pkStrings.
 // @fnv 0x00e9e7d0
+// src: XBOX_RETAIL_PDB 0x00e9e7d0
 // pdb: NiHalfSpaceBV::AddViewerStrings | NiHalfSpaceBV.obj | retail, string-set bridge, high
 // pdb params: pcPrefix, pkStrings
 // pdb locals: pString, uiLen
@@ -501,12 +502,12 @@ void NiHalfSpaceBV::AddViewerStrings(char* pcPrefix, NiTPrimitiveArray<char*>* p
 {
     unsigned int uiLen = strlen(pcPrefix) + 16;
     char* pcString = static_cast<char*>(NiMalloc(uiLen));
-    FUN_00a305b0(pcString, uiLen, "%s = HALFSPACE_BV", pcPrefix);
+    NiSprintf_00a305b0(pcString, uiLen, "%s = HALFSPACE_BV", pcPrefix);
     reinterpret_cast<E9E7D0StrArray*>(pkStrings)->Add(pcString);
 }
 
 // @fnv 0x00e9d070
-// src: GAMEBRYO_LIB 0x00e9d070
+// src: XBOX_DEBUG_PDB 0x00e9d070
 // pdb: NiHalfSpaceBV::HalfSpaceHalfSpaceTestIntersect | NiHalfSpaceBV.obj | debug, upstream name already matches, high
 // pdb params: fTime, kABV0, kV0, kABV1, kV1
 // pdb locals: kHalfABV0, kHalfABV1, kPlane1, kPlane0, fNdV, kDeltaV, fDot
@@ -559,7 +560,7 @@ class SweepPoint
 SweepPoint operator*(float fScalar, const SweepPoint& pt);
 
 // @fnv 0x00e9e2c0
-// src: GAMEBRYO_LIB 0x00e9e2c0
+// src: XBOX_DEBUG_PDB 0x00e9e2c0
 // pdb: NiHalfSpaceBV::HalfSpaceTriFindIntersect | NiHalfSpaceBV.obj | debug, upstream name already matches, high
 // pdb params: fTime, kABV0, kV0, kVert0, kVert1, kVert2, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1
 // pdb locals: fSignedDistance2, fRHS, fSignedDistance0, fNdV, kDeltaV, kHalfABV, fSignedDistance1, kPlane
@@ -657,7 +658,7 @@ struct Sphere
 };
 // Checks the sphere's signed plane distance against its radius, then tests whether motion over t reaches that threshold.
 // @fnv 0x00e9cd10
-// src: GAMEBRYO_LIB 0x00e9cd10
+// src: XBOX_DEBUG_PDB 0x00e9cd10
 // pdb: NiHalfSpaceBV::HalfSpaceSphereTestIntersect | NiHalfSpaceBV.obj | debug, upstream name already matches, high
 // pdb params: fTime, kABV0, kV0, kABV1, kV1
 // pdb locals: kSphABV, fSignedDistance, fNdV, kDeltaV, kHalfABV, kPlane
@@ -679,7 +680,7 @@ bool __cdecl NiHalfSpaceBV_HalfSpaceSphereTestIntersect(float fTime, NiHalfSpace
 }
 
 #include <math.h>
-namespace fnv_00e9cde0 {
+namespace fnv_HalfSpaceBoxTestIntersect {
 struct OrientedBoxBound
 {
     LocalVec3 m_kCenter;
@@ -694,6 +695,7 @@ struct BoxBV : NiBoundingVolume
 
 // Tests whether an oriented box overlaps a half-space plane now or within fTime, using projected extents and relative velocity.
 // @fnv 0x00e9cde0
+// src: XBOX_DEBUG_PDB 0x00e9cde0
 // pdb: NiHalfSpaceBV::HalfSpaceBoxTestIntersect | NiHalfSpaceBV.obj | debug, object-file gap fill, medium
 // pdb params: fTime, kABV0, kV0, kABV1, kV1
 // pdb locals: kBoxABV, kBox, fSignedDistance, fNdV, kDeltaV, kHalfABV, afAxisNormalProjLength, kPlane, fRadius
@@ -721,12 +723,12 @@ bool IsIntersectingFogPlane(float fTime, const NiBoundingVolume& kBV0, const Loc
 
     return fDist + fSpeed * fTime >= -fRadius;
 }
-}  // namespace fnv_00e9cde0
+}  // namespace fnv_HalfSpaceBoxTestIntersect
 
 
 // Tests the three vertex distances, then compares a scaled dot product with those distances.
 // @fnv 0x00e9d150
-// src: GAMEBRYO_LIB 0x00e9d150
+// src: XBOX_DEBUG_PDB 0x00e9d150
 // pdb: NiHalfSpaceBV::HalfSpaceTriTestIntersect | NiHalfSpaceBV.obj | debug, upstream name already matches, high
 // pdb params: fTime, kABV0, kV0, kVert0, kVert1, kVert2, kV1
 // pdb locals: fSignedDistance2, fRHS, fSignedDistance0, fNdV, kDeltaV, kHalfABV, fSignedDistance1, kPlane
@@ -862,7 +864,7 @@ __forceinline bool SweepContact(float fTime, const NiBoundingVolume& kBV0, const
 
 // Delegates to SweepContact to compute the intersection time and point between a moving sphere and a half-space plane.
 // @fnv 0x00e9d2c0
-// src: GAMEBRYO_LIB 0x00e9d2c0
+// src: XBOX_DEBUG_PDB 0x00e9d2c0
 // pdb: NiHalfSpaceBV::HalfSpaceSphereFindIntersect | NiHalfSpaceBV.obj | debug, upstream name already matches, high
 // pdb params: fTime, kABV0, kV0, kABV1, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1
 // pdb locals: kSphABV, fSignedDistance, fNdV, kDeltaV, kHalfABV, kPlane
@@ -913,6 +915,7 @@ inline Pt ScaleNormal(const Pt& p, float f)
 }
 // Computes a point and time for the two plane inputs, with optional output normals.
 // @fnv 0x00e9dfa0
+// src: XBOX_DEBUG_PDB 0x00e9dfa0
 // pdb: NiHalfSpaceBV::HalfSpaceHalfSpaceFindIntersect | NiHalfSpaceBV.obj | debug, object-file gap fill, medium
 // pdb params: fTime, kABV0, kV0, kABV1, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1
 // pdb locals: kHalfABV0, kHalfABV1, kPlane1, kPlane0, fNdV, kDeltaV, fDot, fU1, fU0, fFactor, fDiff
@@ -1001,7 +1004,7 @@ class S9d540_BoxBV
 
 // Tests a moving box against a half-space plane and writes a contact time, point, and optional normals.
 // @fnv 0x00e9d540
-// src: GAMEBRYO_LIB 0x00e9d540
+// src: XBOX_RETAIL_PDB 0x00e9d540
 // pdb: NiHalfSpaceBV::HalfSpaceBoxFindIntersect | NiHalfSpaceBV.obj | retail, upstream name already matches, high
 // pdb params: fTime, kABV0, kV0, kABV1, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1
 // pdb locals: kBoxABV, kBox, fSignedDistance, fNdV, kDeltaV, kHalfABV, afAxisNormalProjLength, kPlane, fRadius, i
@@ -1164,7 +1167,7 @@ bool NiHalfSpaceBV_HalfSpaceCapsuleFindIntersect(float fTime, const NiHalfSpaceB
     else if (-shape.radius <= distance0)
     {
         fIntrTime = 0.0f;
-        Sphere72 sphere(1.0f, *(Vec72*)&DAT_011f426c);
+        Sphere72 sphere(1.0f, *(Vec72*)&ZERO_011f426c);
         sphere.radius = kABV1.geometry.radius;
         if (distance1 >= -shape.radius)
         {
@@ -1182,7 +1185,7 @@ bool NiHalfSpaceBV_HalfSpaceCapsuleFindIntersect(float fTime, const NiHalfSpaceB
     else if (distance1 >= -shape.radius)
     {
         fIntrTime = 0.0f;
-        Sphere72 sphere(1.0f, *(Vec72*)&DAT_011f426c);
+        Sphere72 sphere(1.0f, *(Vec72*)&ZERO_011f426c);
         sphere.radius = kABV1.geometry.radius;
         sphere.center = kABV1.geometry.origin + kABV1.geometry.direction;
         return NiHalfSpaceBV_HalfSpaceSphereFindIntersect(fTime, kABV0, kV0, sphere, kV1, fIntrTime, kIntrPt, bCalcNormals, *kNormal0,

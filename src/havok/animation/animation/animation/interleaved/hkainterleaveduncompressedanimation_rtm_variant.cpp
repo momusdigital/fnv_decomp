@@ -10,7 +10,7 @@
 #include "../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../include/Vec4.h"
-struct FUN_00e3f950_class
+struct hkaInterleavedUncompressedAnimation_getNumDataChunks_Class
 {
     int m_00;
     int m_04;
@@ -20,15 +20,15 @@ struct FUN_00e3f950_class
     int m_14;
     int hkaInterleavedUncompressedAnimation_getNumDataChunks(int a, int b);
 };
-struct FUN_00e3f970_class
+struct hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks_Class
 {
     int hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks();
 };
-struct FUN_00e3f990_class
+struct GetRatio_Class
 {
     int GetRatio();
 };
-struct FUN_00e3f920_class
+struct hkaInterleavedUncompressedAnimation_sampleTracks_Class
 {
     virtual void v00();
     virtual void v04();
@@ -36,13 +36,13 @@ struct FUN_00e3f920_class
     virtual void v0c();
     virtual void hkaInterleavedUncompressedAnimation_sampleTracks(float, int, int, int);
 };
-struct S00e3fb60_Anim : public hkaInterleavedUncompressedAnimation
+struct hkaAnimation_Anim : public hkaInterleavedUncompressedAnimation
 {
     void hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const;
     void hkaInterleavedUncompressedAnimation_sampleIndividualFloatTracks(float time, const short* tracks, int numTracks, float* floatTracksOut);
 };
 // src: HAVOK_LIB 0x00e2f7c0
-__declspec(noinline) void S00e3fb60_Anim::hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const
+__declspec(noinline) void hkaAnimation_Anim::hkaAnimation_getFrameAndDelta(float time, int& frameOut, float& deltaOut) const
 {
     unsigned int numPoses = m_transforms.m_iElementCount / m_iNumTransformTracks;
     float f = (time / m_duration) * (float)(numPoses - 1);
@@ -50,7 +50,7 @@ __declspec(noinline) void S00e3fb60_Anim::hkaAnimation_getFrameAndDelta(float ti
     frameOut = i;
     deltaOut = f - (float)i;
 }
-struct S00e3fd20_Desc
+struct hkaInterleavedUncompressedAnimation_Desc
 {
     int m_00;
     int m_04;
@@ -115,22 +115,22 @@ class BaseAnimX
   public:
     BaseAnimX(SrcAnimX* src);
 };
-class FUN_00e402e0 : public BaseAnimX
+class ConstructInterleavedAnimation_Class : public BaseAnimX
 {
   public:
-    FUN_00e402e0(SrcAnimX* src);
+    ConstructInterleavedAnimation_Class(SrcAnimX* src);
     void* m_vfptr;
     int m_unk04, m_unk08, m_unk0c, m_unk10, m_unk14, m_unk18, m_unk1c, m_unk20, m_unk24;
     XformArrayX m_kTransforms;
     FloatArrayX m_kFloats;
 };
 void* hkMemoryRouter_getInstance();
-extern int DAT_010e5474;
+extern int hkaInterleavedUncompressedAnimation_vtable;
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 typedef void*(__stdcall* TlsGetValueFn)(unsigned long);
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 struct QsTm
 {
     __m128 t;
@@ -147,7 +147,7 @@ struct SampleRec
     int b;
     char c;
 };
-inline SampleRec* S00e3ffc0_zero(SampleRec* recs)
+inline SampleRec* samplePartialTracks_zero(SampleRec* recs)
 {
     recs[0].a = 0;
     recs[0].b = 0;
@@ -160,11 +160,11 @@ inline SampleRec* S00e3ffc0_zero(SampleRec* recs)
     recs[2].c = 0;
     return recs;
 }
-struct FUN_00e2f7c0_Obj
+struct hkaAnimation_View
 {
     void hkaAnimation_getFrameAndDelta(float a1, int* frameOut, float* deltaOut);
 };
-__forceinline int S00e3ffc0_getFrame(FUN_00e2f7c0_Obj* o, float t, float* d)
+__forceinline int samplePartialTracks_getFrame(hkaAnimation_View* o, float t, float* d)
 {
     int f;
     o->hkaAnimation_getFrameAndDelta(t, &f, d);
@@ -188,7 +188,7 @@ struct hkaAnimSlot : hkaInterleavedUncompressedAnimation
 };
 
 namespace E3fda0Simd {
-// Exe 0x00e3fda0 FUN_00e3fda0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00e3fda0 samplePartialWithDataChunks: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float x, y, z, w;
@@ -230,14 +230,14 @@ struct DataChunk
 };
 
 
-struct FUN_005611c0_t
+struct hkQuaternion_View
 {
     float x, y, z, w;
     void hkQuaternion_normalize();
 };
 
-extern ::__m128 DAT_010ec7f0;
-extern ::__m128 DAT_010c7160;
+extern ::__m128 ones_010ec7f0;
+extern ::__m128 kFloat_0;
 
 inline float scalarValue(E3fda0Simd::LocalM128 value)
 {
@@ -264,7 +264,7 @@ struct TransformLane
 
 extern "C" void _ReadWriteBarrier();
 // @fnv 0x00e3fda0
-// src: XBOX_PDB 0x00e3fda0
+// src: XBOX_RETAIL_PDB 0x00e3fda0
 // pdb: hkaInterleavedUncompressedAnimation::samplePartialWithDataChunks | hkaInterleavedUncompressedAnimation.obj | retail, upstream name already matches, high
 // pdb params: frameIndex, delta, maxNumTransformTracks, transformTracksOut, maxNumFloatTracks, floatTracksOut, dataChunks, numDataChunks
 // pdb locals: assertBuf, ostr
@@ -288,13 +288,13 @@ void hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks(unsigned in
 
                 E3fda0Simd::LocalM128 tss = E3fda0Simd::_mm_load_ss(&delta);
                 E3fda0Simd::LocalM128 tAll = E3fda0Simd::_mm_shuffle_ps(tss, tss, 0);
-                E3fda0Simd::LocalM128 ones = (*reinterpret_cast<const E3fda0Simd::LocalM128*>(&DAT_010ec7f0));
+                E3fda0Simd::LocalM128 ones = (*reinterpret_cast<const E3fda0Simd::LocalM128*>(&ones_010ec7f0));
                 E3fda0Simd::LocalM128 inv = E3fda0Simd::_mm_sub_ps(ones, tAll);
                 E3fda0Simd::LocalM128 scale = E3fda0Simd::_mm_add_ps(E3fda0Simd::_mm_mul_ps(inv, pose0->scale.v),
                                                                   E3fda0Simd::_mm_mul_ps(tAll, pose1->scale.v));
                 transformTracksOut->scale.v = scale;
 
-                ones = (*reinterpret_cast<const E3fda0Simd::LocalM128*>(&DAT_010ec7f0));
+                ones = (*reinterpret_cast<const E3fda0Simd::LocalM128*>(&ones_010ec7f0));
                 inv = E3fda0Simd::_mm_sub_ps(ones, tAll);
                 E3fda0Simd::LocalM128 trans = E3fda0Simd::_mm_add_ps(E3fda0Simd::_mm_mul_ps(inv, pose0->translation.v),
                                                                   E3fda0Simd::_mm_mul_ps(tAll, pose1->translation.v));
@@ -313,7 +313,7 @@ void hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks(unsigned in
                 {
                     E3fda0Simd::_mm_store_ps(
                         reinterpret_cast<float*>(&neg),
-                        E3fda0Simd::_mm_sub_ss((*reinterpret_cast<const E3fda0Simd::LocalM128*>(&DAT_010c7160)), tss));
+                        E3fda0Simd::_mm_sub_ss((*reinterpret_cast<const E3fda0Simd::LocalM128*>(&kFloat_0)), tss));
                     picked = reinterpret_cast<const Vec4*>(&neg);
                 }
                 else
@@ -326,7 +326,7 @@ void hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks(unsigned in
                 invScalar = E3fda0Simd::_mm_load_ss(&oneMinus);
                 E3fda0Simd::LocalM128 signedAll = E3fda0Simd::_mm_shuffle_ps(signedScalar, signedScalar, 0);
                 E3fda0Simd::LocalM128 invAll = E3fda0Simd::_mm_shuffle_ps(invScalar, invScalar, 0);
-                FUN_005611c0_t quat;
+                hkQuaternion_View quat;
                 E3fda0Simd::_mm_store_ps(&quat.x,
                                          E3fda0Simd::_mm_add_ps(E3fda0Simd::_mm_mul_ps(signedAll, pose1->rotation.v),
                                                                 E3fda0Simd::_mm_mul_ps(invAll, r0)));

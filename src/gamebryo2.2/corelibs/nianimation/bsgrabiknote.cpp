@@ -4,34 +4,34 @@
 
 #include "../../../../include/BSFadeNode.h"
 
-extern "C" void* g_011f3ef0;
+extern "C" void* g_kBSGrabIKNoteRTTI;
 
 // @fnv 0x00a44350
 // src: COMMUNITY 0x00a44350
 void* __cdecl BSGrabIKNote_GetRTTI()
 {
-    return &g_011f3ef0;
+    return &g_kBSGrabIKNoteRTTI;
 }
 
-struct FUN_00a44360_shell
+struct Destroy_Class
 {
     void* Destroy(unsigned int flags);
 };
 
-void __cdecl FUN_00a44830();
+void __cdecl DestroyEmptyBase();
 void __cdecl _delete(void* p, unsigned int size);
 
-// Calls FUN_00a44830, then frees this with _delete when flags has bit 1 set, and returns this.
+// Calls DestroyEmptyBase, then frees this with _delete when flags has bit 1 set, and returns this.
 // @fnv 0x00a44360
-void* __thiscall FUN_00a44360_shell::Destroy(unsigned int flags)
+void* __thiscall Destroy_Class::Destroy(unsigned int flags)
 {
-    FUN_00a44830();
+    DestroyEmptyBase();
     if (flags & 1)
         _delete(this, 0x1c);
     return this;
 }
 
-struct FUN_00a44310_shell
+struct Equals_Class
 {
     void* m_00;
     void* m_04;
@@ -45,7 +45,7 @@ struct FUN_00a44310_shell
 };
 
 // @fnv 0x00a44310
-bool FUN_00a44310_shell::Equals(const void* pOther)
+bool Equals_Class::Equals(const void* pOther)
 {
     if (Matches(pOther) && m_10 == *(const unsigned int*)((const char*)pOther + 0x10) &&
         m_14 == *(const float*)((const char*)pOther + 0x14) &&
@@ -54,7 +54,7 @@ bool FUN_00a44310_shell::Equals(const void* pOther)
     return false;
 }
 
-extern int DAT_01097d34;
+extern int BSGrabIKNote_vtable;
 
 struct ViewerStrings;
 
@@ -74,11 +74,11 @@ struct BSGrabIKNote : ArmNoteBase
     float fGain; // src: XBOX_RETAIL_PDB +0x14 (old: m_fGain)
     unsigned int eState; // src: XBOX_RETAIL_PDB +0x18 (old: m_eAnimationState)
     void* Clone(CloningProcess* arCloneData);
-    void GetViewerStrings_00a44650(ViewerStrings* pkStrings);
+    void GetViewerStrings(ViewerStrings* pkStrings);
 };
 
 // @fnv 0x00a44380
-// src: EXE 0x00a44380
+// src: XBOX_RETAIL_PDB 0x00a44380
 // pdb: BSGrabIKNote::CreateObject | BSGrabIKNote.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl BSGrabIKNote_CreateObject()
@@ -86,11 +86,11 @@ void* __cdecl BSGrabIKNote_CreateObject()
     BSGrabIKNote* node = static_cast<BSGrabIKNote*>(BSFadeNode::operator new(28));
     if (node)
     {
-        reinterpret_cast<BSFadeNode*>(node)->_Call_a5d3a0();
+        reinterpret_cast<BSFadeNode*>(node)->NiObject_Call();
         node->m_fTime = 0.0f;
         node->m_eType = 1;
         node->fGain = 0.0f;
-        node->m_ppVirtualMethodTable = &DAT_01097d34;
+        node->m_ppVirtualMethodTable = &BSGrabIKNote_vtable;
         node->eState = 0;
         return node;
     }
@@ -102,25 +102,26 @@ struct BSAnimNote_shell
     char __thiscall BSAnimNote_RegisterStreamables(NiStream&);
 };
 
-struct FUN_00a43f10_shell : BSAnimNote_shell
+struct RegisterStreamables_Class : BSAnimNote_shell
 {
     bool __thiscall BSGrabIKNote_RegisterStreamables(NiStream&);
 };
 
 // @fnv 0x00a43f10
-// src: XBOX_PDB 0x00a43f10
+// src: XBOX_DEBUG_PDB 0x00a43f10
 // pdb: BSGrabIKNote::RegisterStreamables | BSGrabIKNote.obj | debug, upstream name already matches, high
 // pdb params: arStream
-bool FUN_00a43f10_shell::BSGrabIKNote_RegisterStreamables(NiStream& arStream)
+bool RegisterStreamables_Class::BSGrabIKNote_RegisterStreamables(NiStream& arStream)
 {
     return BSAnimNote_shell::BSAnimNote_RegisterStreamables(arStream);
 }
 
-struct FUN_00a44850_holder
+struct CopyMembersStreamAndFields_holder
 {
-    void CopyMembersStreamAndFields(FUN_00a44850_holder*, CloningProcess*);
+    void CopyMembersStreamAndFields(CopyMembersStreamAndFields_holder*, CloningProcess*);
 };
 // @fnv 0x00a443c0
+// src: XBOX_RETAIL_PDB 0x00a443c0
 // pdb: BSGrabIKNote::CreateClone | BSGrabIKNote.obj | retail, object-file gap fill, high
 // pdb params: arCloneData
 // pdb locals: pkCtlr
@@ -129,31 +130,31 @@ void* BSGrabIKNote::Clone(CloningProcess* arCloneData)
     BSGrabIKNote* node = static_cast<BSGrabIKNote*>(BSFadeNode::operator new(28));
     if (node)
     {
-        reinterpret_cast<BSFadeNode*>(node)->_Call_a5d3a0();
+        reinterpret_cast<BSFadeNode*>(node)->NiObject_Call();
         node->m_fTime = 0.0f;
         node->m_eType = 1;
         node->fGain = 0.0f;
-        node->m_ppVirtualMethodTable = (void*)&DAT_01097d34;
+        node->m_ppVirtualMethodTable = (void*)&BSGrabIKNote_vtable;
         node->eState = 0;
     }
     else
         node = 0;
-    ((FUN_00a44850_holder*)this)->CopyMembersStreamAndFields((FUN_00a44850_holder*)node, arCloneData);
+    ((CopyMembersStreamAndFields_holder*)this)->CopyMembersStreamAndFields((CopyMembersStreamAndFields_holder*)node, arCloneData);
     *(void**)((char*)node + 0x10) = *(void**)((char*)this + 0x10);
     *(float*)((char*)node + 0x14) = *(float*)((char*)this + 0x14);
     *(unsigned int*)((char*)node + 0x18) = *(unsigned int*)((char*)this + 0x18);
     return node;
 }
 
-struct S_00a44530_Bin;
-typedef int(__cdecl* S_00a44530_ReadFn)(S_00a44530_Bin*, void*, int, unsigned int*, int);
-struct S_00a44530_Bin
+struct LoadFromStream_Bin;
+typedef int(__cdecl* LoadFromStream_ReadFn)(LoadFromStream_Bin*, void*, int, unsigned int*, int);
+struct LoadFromStream_Bin
 {
     int unk00;
     int unk04;
-    S_00a44530_ReadFn unk08;
+    LoadFromStream_ReadFn unk08;
 };
-struct S_00a44530_Stream
+struct LoadFromStream_Stream
 {
     int unk00;
     int unk04;
@@ -302,18 +303,18 @@ struct S_00a44530_Stream
     int unk240;
     int unk244;
     int unk248;
-    S_00a44530_Bin* unk24c;
+    LoadFromStream_Bin* unk24c;
 };
-__forceinline void S_00a44530_BinRead(S_00a44530_Bin* b, void* v, int bytes, int n)
+__forceinline void LoadFromStream_BinRead(LoadFromStream_Bin* b, void* v, int bytes, int n)
 {
     unsigned int sz = 4;
     b->unk04 += b->unk08(b, v, bytes, &sz, n);
 }
-__forceinline void S_00a44530_Load(S_00a44530_Stream* s, void* v)
+__forceinline void LoadFromStream_Load(LoadFromStream_Stream* s, void* v)
 {
-    S_00a44530_BinRead(s->unk24c, v, 4, 1);
+    LoadFromStream_BinRead(s->unk24c, v, 4, 1);
 }
-struct S_00a44530_Class
+struct BSAnimNote_View
 {
     int unk00;
     int unk04;
@@ -322,19 +323,19 @@ struct S_00a44530_Class
     int unk10;
     int unk14;
     int unk18;
-    void __thiscall ReadBinaryFields(S_00a44530_Stream* stream);
-    void __thiscall LoadFromStream(S_00a44530_Stream* stream);
+    void __thiscall ReadBinaryFields(LoadFromStream_Stream* stream);
+    void __thiscall LoadFromStream(LoadFromStream_Stream* stream);
 };
 // Calls ReadBinaryFields, then reads three 4-byte values from the stream into unk10, unk14 and unk18.
 // @fnv 0x00a44530
 // pdb: BSGrabIKNote::LoadBinary | BSGrabIKNote.obj | retail, object-file run extension, low
 // pdb params: arStream
-void __thiscall S_00a44530_Class::LoadFromStream(S_00a44530_Stream* stream)
+void __thiscall BSAnimNote_View::LoadFromStream(LoadFromStream_Stream* stream)
 {
     ReadBinaryFields(stream);
-    S_00a44530_Load(stream, &unk10);
-    S_00a44530_Load(stream, &unk14);
-    S_00a44530_Load(stream, &unk18);
+    LoadFromStream_Load(stream, &unk10);
+    LoadFromStream_Load(stream, &unk14);
+    LoadFromStream_Load(stream, &unk18);
 }
 
 struct StreamFile;
@@ -355,10 +356,10 @@ struct StreamOwner
     StreamFile* m_250;
 };
 
-class FUN_00a445c0_cls
+class BSAnimNote
 {
   public:
-    void FUN_00a44a90(StreamOwner* stream);
+    void SaveBinary(StreamOwner* stream);
     void ReadFromStream(StreamOwner* stream);
 
   public:
@@ -379,9 +380,9 @@ static unsigned int StreamReadPart(StreamFile* f, void* buf)
 // @fnv 0x00a445c0
 // pdb: BSGrabIKNote::SaveBinary | BSGrabIKNote.obj | retail, object-file run extension, low
 // pdb params: arStream
-void FUN_00a445c0_cls::ReadFromStream(StreamOwner* stream)
+void BSAnimNote::ReadFromStream(StreamOwner* stream)
 {
-    FUN_00a44a90(stream);
+    SaveBinary(stream);
     StreamFile* f = stream->m_250;
     f->m_04 += StreamReadPart(f, &m_10);
     f = stream->m_250;
@@ -415,10 +416,10 @@ struct ViewerStrings
 
 // Appends the arm, gain and state viewer strings to pkStrings after the base viewer strings.
 // @fnv 0x00a44650
-// src: XBOX_PDB 0x00a44650
+// src: XBOX_RETAIL_PDB 0x00a44650
 // pdb: BSGrabIKNote::GetViewerStrings | BSGrabIKNote.obj | retail, object-file run extension, low
 // pdb params: apStrings
-void BSGrabIKNote::GetViewerStrings_00a44650(ViewerStrings* pkStrings)
+void BSGrabIKNote::GetViewerStrings(ViewerStrings* pkStrings)
 {
     BaseGetViewerStrings(pkStrings);
     switch (eArm)
@@ -444,22 +445,22 @@ void BSGrabIKNote::GetViewerStrings_00a44650(ViewerStrings* pkStrings)
 
 struct TextKeyHandlerBase
 {
-    bool FUN_00a44930(const char* apTextKey);
+    bool ParseTextKeyTime(const char* apTextKey);
 };
-struct S00a44430_Str
+struct NiString_Str
 {
     int m_kHandle;
     void AssignString(const char* apStr);
     bool NiString_ToFloat(float* f);
     void ReleaseHandle();
 };
-int FUN_00ec8a19(const char*, const char*, int);
-int FUN_00ecc7b0(char*, const char*, int);
-extern const char str_01097dc4[];
-extern const char str_010477f4[];
-extern const char str_010639ec[];
+int CompareStringPrefix(const char*, const char*, int);
+int CopyStringBounded(char*, const char*, int);
+extern const char str_GrabIK[];
+extern const char str_Start[];
+extern const char str_Stop[];
 
-struct S00a44430_Obj : TextKeyHandlerBase
+struct BSGrabIKNote_View : TextKeyHandlerBase
 {
     int m_00;
     int m_04;
@@ -473,15 +474,15 @@ struct S00a44430_Obj : TextKeyHandlerBase
 
 // Parses apTextKey for a prefix, side flag, gain value, and mode string, storing results in m_10, m_14, and m_18.
 // @fnv 0x00a44430
-// src: XBOX_PDB 0x00a44430
+// src: XBOX_RETAIL_PDB 0x00a44430
 // pdb: BSGrabIKNote::ParseTextKey | BSGrabIKNote.obj | retail, string-set bridge, high
 // pdb params: apTextKey
 // pdb locals: bret, ptext, gainStr, gain
-bool S00a44430_Obj::BSGrabIKNote_ParseTextKey(const char* apTextKey)
+bool BSGrabIKNote_View::BSGrabIKNote_ParseTextKey(const char* apTextKey)
 {
-    bool bret = FUN_00a44930(apTextKey);
+    bool bret = ParseTextKeyTime(apTextKey);
     const char* ptext = (const char*)*(void**)((char*)apTextKey + 4);
-    if (FUN_00ec8a19(ptext, str_01097dc4, 6) == 0)
+    if (CompareStringPrefix(ptext, str_GrabIK, 6) == 0)
     {
         ptext += 6;
         if (*ptext == ' ' && (ptext[1] == 'R' || ptext[1] == 'L'))
@@ -494,8 +495,8 @@ bool S00a44430_Obj::BSGrabIKNote_ParseTextKey(const char* apTextKey)
         {
             ++ptext;
             int gainBuf[1];
-            FUN_00ecc7b0((char*)gainBuf, ptext, 4);
-            S00a44430_Str gainStr;
+            CopyStringBounded((char*)gainBuf, ptext, 4);
+            NiString_Str gainStr;
             gainStr.AssignString((const char*)gainBuf);
             if (!gainStr.NiString_ToFloat(&m_14))
                 bret = false;
@@ -504,9 +505,9 @@ bool S00a44430_Obj::BSGrabIKNote_ParseTextKey(const char* apTextKey)
             if (bret && *ptext == ' ')
             {
                 ++ptext;
-                if (FUN_00ec8a19(ptext, str_010477f4, 5) == 0)
+                if (CompareStringPrefix(ptext, str_Start, 5) == 0)
                     m_18 = 1;
-                if (FUN_00ec8a19(ptext, str_010639ec, 4) == 0)
+                if (CompareStringPrefix(ptext, str_Stop, 4) == 0)
                     m_18 = 2;
             }
         }

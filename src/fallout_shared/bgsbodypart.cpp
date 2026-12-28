@@ -22,10 +22,10 @@ class TESFileFormVersion
     unsigned short GetFormVersion();
 };
 // Not DialogueItem: 0x005e3fa0 is a folded getter returning the dword at this + 0x6c.
-class FUN_005e3fa0_Field6C
+class GetProgressValue_Field6C
 {
   public:
-    unsigned int FUN_005e3fa0();
+    unsigned int GetProgressValue_005e3fa0();
 };
 class Tile;
 
@@ -81,6 +81,7 @@ void BodyPartInfo::Initialize()
 
 // Queues the model and each present Data sub-object's queueable for loading at the given priority.
 // @fnv 0x005e45e0
+// src: XBOX_RETAIL_PDB 0x005e45e0
 // pdb: BGSBodyPart::QueueFiles | BGSBodyPart.obj | retail, vtable slot, high
 // pdb params: aePriority, apParent
 void BGSBodyPart::QueueResourceLoad(IO_TASK_PRIORITY aePriority, QueuedFile* apParent)
@@ -101,17 +102,19 @@ void BGSBodyPart::QueueResourceLoad(IO_TASK_PRIORITY aePriority, QueuedFile* apP
         ((BGSPreloadable*)((char*)Data.m_pRelatedObject4 + 0x18))->QueueResourceLoad(aePriority, apParent);
 }
 
-// Zeroes the 0x54-byte Data block, calls Data.Initialize(), then FUN_005e3d20().
+// Zeroes the 0x54-byte Data block, calls Data.Initialize(), then InitializeData().
 // @fnv 0x005e3af0
+// src: XBOX_RETAIL_PDB 0x005e3af0
 // pdb: BGSBodyPart::BGSBodyPart | BGSBodyPart.obj | retail, upstream name already matches, high
 BGSBodyPart::BGSBodyPart()
 {
     memset(&Data, 0, 0x54);
     Data.Initialize();
-    InitializeData_005e3d20();
+    InitializeData();
 }
 
 // @fnv 0x005e3d80
+// src: XBOX_RETAIL_PDB 0x005e3d80
 // pdb: BGSBodyPart::InitItem | BGSBodyPart.obj | retail, upstream name already matches, high
 // pdb params: apParentForm
 // pdb locals: itempInt
@@ -119,7 +122,7 @@ void BGSBodyPart::InitItem(TESForm* apParentForm)
 {
     if (!apParentForm || static_cast<const TESForm*>(apParentForm)->GetInitialized())
         return;
-    unsigned int formID = ((FUN_005e3fa0_Field6C*)this)->FUN_005e3fa0();
+    unsigned int formID = ((GetProgressValue_Field6C*)this)->GetProgressValue_005e3fa0();
     if (formID)
     {
         TESForm::RemapFormIDForFile(formID, apParentForm->GetFile(-1));
@@ -150,16 +153,17 @@ void BGSBodyPart::InitItem(TESForm* apParentForm)
         ((InterfaceManager*)this)
             ->BGSTerminal_SetPassword((Tile*)dynamic_cast<BGSImpactDataSet*>(TESForm::GetFormByID(formID)));
     }
-    formID = FUN_005e3fc0();
+    formID = GetInterfaceAuxiliaryNode();
     if (formID)
     {
         TESForm::RemapFormIDForFile(formID, apParentForm->GetFile(-1));
-        FUN_00994ef0(dynamic_cast<BGSImpactDataSet*>(TESForm::GetFormByID(formID)));
+        SetFieldAtA4(dynamic_cast<BGSImpactDataSet*>(TESForm::GetFormByID(formID)));
     }
 }
 
 // Reads BPTN/PNMA/BPNN/BPNT/BPNI/BPND/NAM1/NAM2-5 chunks from a TESFile into the body part's names, model, data and debris scale, defaulting zero scales to 0.1.
 // @fnv 0x005e4100
+// src: XBOX_RETAIL_PDB 0x005e4100
 // pdb: BGSBodyPart::Load | BGSBodyPart.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: bbadScale, ptext, pname, pfilename
@@ -275,28 +279,29 @@ bool BGSBodyPart::Load(TESFile* apFile)
 }
 
 // @fnv 0x005e3be0
+// src: XBOX_DEBUG_PDB 0x005e3be0
 // pdb: BGSTextureModel::BGSTextureModel | TESRace.obj | debug, upstream name already matches, high
 BGSTextureModel::BGSTextureModel()
 {
 }
 
-void __fastcall _ref_006815c0(void*);
+void __fastcall GetItem_ref_006815c0(void*);
 
 // @fnv 0x005e3c00
-// src: XBOX_PDB 0x005e3c00
+// src: XBOX_DEBUG_PDB 0x005e3c00
 // pdb: PART_DATA::PART_DATA | BGSBodyPart.obj | debug, upstream name already matches, high
 void* __fastcall PART_DATA_PART_DATA(char* pObject)
 {
-    _ref_006815c0(pObject + 0x2c);
-    _ref_006815c0(pObject + 0x38);
+    GetItem_ref_006815c0(pObject + 0x2c);
+    GetItem_ref_006815c0(pObject + 0x38);
     return pObject;
 }
 
 // Initializes the model and ragdoll model components.
 // @fnv 0x005e3d20
-// src: XBOX_PDB 0x005e3d20
+// src: XBOX_DEBUG_PDB 0x005e3d20
 // pdb: BGSBodyPart::InitializeData | BGSBodyPart.obj | debug, object-file gap fill, medium
-void BGSBodyPart::InitializeData_005e3d20()
+void BGSBodyPart::InitializeData()
 {
     ExplosionSpecialDebris.Init();
     PSAModel.Init();
@@ -304,6 +309,7 @@ void BGSBodyPart::InitializeData_005e3d20()
 
 // Frees the model and ragdoll model components.
 // @fnv 0x005e3d50
+// src: XBOX_DEBUG_PDB 0x005e3d50
 // pdb: BGSBodyPart::ClearData | BGSBodyPart.obj | debug, call graph, medium
 void __fastcall FreeBodyPartModels(BGSBodyPart* part)
 {
@@ -312,6 +318,7 @@ void __fastcall FreeBodyPartModels(BGSBodyPart* part)
 }
 
 // @fnv 0x005e3c60
+// src: XBOX_RETAIL_PDB 0x005e3c60
 // pdb: BGSBodyPart::~BGSBodyPart | BGSBodyPart.obj | retail, upstream name already matches, high
 BGSBodyPart::~BGSBodyPart()
 {
@@ -344,7 +351,7 @@ class PartSink
     void AddEntry(unsigned int, int);
 };
 
-extern int DAT_011f49d8;
+extern int ms_kRTTI_011f49d8;
 void* __cdecl NiObject_DynamicCast(void*, void*);
 void* __fastcall NiGeometry_GetSkinInstance(void*);
 
@@ -373,7 +380,7 @@ void AddNodeEntries(unsigned int a1, PartNode* pNode)
     {
         void* target = pNode->GetTarget();
         void* base = NiGeometry_GetSkinInstance(target);
-        PartSink* sink2 = (PartSink*)NiObject_DynamicCast(&DAT_011f49d8, base);
+        PartSink* sink2 = (PartSink*)NiObject_DynamicCast(&ms_kRTTI_011f49d8, base);
         if (sink2)
         {
             sink2->AddEntry((unsigned short)a1, 0);
@@ -382,7 +389,7 @@ void AddNodeEntries(unsigned int a1, PartNode* pNode)
     }
 }
 
-struct Entry_005e4810
+struct SetEntryStateByKey_Entry
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -405,7 +412,7 @@ struct SomeClass
     int unk2c;
     int unk30;
     unsigned int unk34;
-    Entry_005e4810* unk38;
+    SetEntryStateByKey_Entry* unk38;
     unsigned char unk3c;
 
     void SetEntryStateByKey(unsigned short param1, unsigned char param2);
@@ -430,13 +437,13 @@ void SomeClass::SetEntryStateByKey(unsigned short ausKey, unsigned char aucState
     }
 }
 
-namespace fnv_005e4890 {
+namespace fnv_UnhideLimb {
 class TreeNode;
 class NodeList
 {
   public:
-    unsigned int FUN_0043b480();
-    TreeNode* FUN_0043b4a0(unsigned int i);
+    unsigned int GetArrayCount();
+    TreeNode* NiNode_GetAt(unsigned int i);
 };
 class KeyName
 {
@@ -459,7 +466,7 @@ class FoundResult
   public:
     void SetEntryStateByKey(unsigned int value, int enabled);
 };
-extern char DAT_011f49d8[];
+extern char ms_kRTTI_011f49d8[];
 FoundResult* __cdecl NiObject_DynamicCast(const char*, const char*);
 // Recurses into a tree node's children; for each leaf with a key name, looks up a result by name and applies key and key+200 to it.
 // @fnv 0x005e4890
@@ -474,16 +481,16 @@ void __cdecl BGSBodyPart_UnhideLimb(unsigned int aeLimb, TreeNode* apObj)
     if (apObj->GetChildren())
     {
         NodeList* children = apObj->GetChildren();
-        for (unsigned int i = 0; i < children->FUN_0043b480(); ++i)
+        for (unsigned int i = 0; i < children->GetArrayCount(); ++i)
         {
-            BGSBodyPart_UnhideLimb(aeLimb, children->FUN_0043b4a0(i));
+            BGSBodyPart_UnhideLimb(aeLimb, children->NiNode_GetAt(i));
         }
     }
     else if (apObj->GetKeyName())
     {
         KeyName* pKeyName = apObj->GetKeyName();
         const char* pcText = pKeyName->NiGeometry_GetSkinInstance();
-        FoundResult* result = NiObject_DynamicCast(DAT_011f49d8, pcText);
+        FoundResult* result = NiObject_DynamicCast(ms_kRTTI_011f49d8, pcText);
         if (result != 0)
         {
             result->SetEntryStateByKey(static_cast<unsigned short>(aeLimb), 1);
@@ -491,7 +498,7 @@ void __cdecl BGSBodyPart_UnhideLimb(unsigned int aeLimb, TreeNode* apObj)
         }
     }
 }
-}  // namespace fnv_005e4890
+}  // namespace fnv_UnhideLimb
 
 // Emits the scalar deleting destructor at 0x005e50c0.
 void DestroyBodyPart(BGSBodyPart* part)

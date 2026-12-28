@@ -1,6 +1,7 @@
 
 #include "nifloatinterpolator_decls.h"
 // @fnv 0x0052ce40
+// src: XBOX_RETAIL_PDB 0x0052ce40
 // pdb: NiFloatInterpolator::ReplaceKeys | TESImageSpaceModifier.obj | retail, call graph, high
 // pdb params: pkKeys, uiNumKeys, eType
 void NiFloatInterpolator::SetAnimationKeys(TimedAnimationKey* pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType)

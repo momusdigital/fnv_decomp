@@ -55,33 +55,33 @@ struct UnkHolder
     volatile int m10;
     volatile int m14;
     UnkRet* hkMemoryRouter_getInstance();
-    void UpdateState_00c72210();
+    void ReleaseScratchBuffer();
 };
 
 struct bhkRigidBody_shell
 {
     int bhkRigidBody_GetMotionType();
-    void* bhkRigidBody_GetLinearVelocity_00560d80();
-    void bhkRigidBody_SetLinearVelocity_00561690(void*);
+    void* GetLinearVelocity();
+    void SetLinearVelocity(void*);
 };
-bhkCollisionObject* __cdecl FUN_0043b610(NiAVObject*);
+bhkCollisionObject* __cdecl GetbhkCollisionObject(NiAVObject*);
 bool __cdecl bhkRigidBody_IsMotionTypeDynamic(int*);
-// LocalVec4_0062b930: 16-byte aligned vector stand-in for FUN_0062b930 (ctor 0x006815c0, set 0x004b4d50); it is not
+// TESHavokUtilities_LocalVec4: 16-byte aligned vector stand-in for AddVelocity (ctor 0x006815c0, set 0x004b4d50); it is not
 // bhkUnaryAction, whose constructor is 0x0056d410.
-struct __declspec(align(16)) LocalVec4_0062b930
+struct __declspec(align(16)) TESHavokUtilities_LocalVec4
 {
     char buf[16];
-    LocalVec4_0062b930();
+    TESHavokUtilities_LocalVec4();
     void Set(float, float, float, float);
     void hkVector4_add4(void*);
 };
 struct Vec3Arg
 {
-    float* FUN_00560d30(int);
+    float* GetVectorElement(int);
 };
 
 // @fnv 0x0062b930
-// src: COMMUNITY 0x0062b930
+// src: XBOX_DEBUG_PDB 0x0062b930
 // pdb: TESHavokUtilities::AddVelocity | TEShavokUtilities.obj | debug, call graph, high
 // pdb params: apObject, aVelocity, abReset
 // pdb locals: pcol, pnode, prb, velocity, I, pchild
@@ -89,7 +89,7 @@ void __cdecl TESHavokUtilities_AddVelocity_0(NiAVObject* apObject, Vec3Arg* aVel
 {
     if (apObject)
     {
-        bhkCollisionObject* j = FUN_0043b610(apObject);
+        bhkCollisionObject* j = GetbhkCollisionObject(apObject);
         if (j)
         {
             bhkRigidBody_shell* e = (bhkRigidBody_shell*)j->bhkNiCollisionObject_GetWorldObject();
@@ -98,22 +98,22 @@ void __cdecl TESHavokUtilities_AddVelocity_0(NiAVObject* apObject, Vec3Arg* aVel
                 int c = e->bhkRigidBody_GetMotionType();
                 if (bhkRigidBody_IsMotionTypeDynamic(&c))
                 {
-                    LocalVec4_0062b930 l;
-                    l.Set(*aVelocity->FUN_00560d30(0), *aVelocity->FUN_00560d30(1), *aVelocity->FUN_00560d30(2), 0.0f);
+                    TESHavokUtilities_LocalVec4 l;
+                    l.Set(*aVelocity->GetVectorElement(0), *aVelocity->GetVectorElement(1), *aVelocity->GetVectorElement(2), 0.0f);
                     if (!abReset)
                     {
-                        l.hkVector4_add4(e->bhkRigidBody_GetLinearVelocity_00560d80());
+                        l.hkVector4_add4(e->GetLinearVelocity());
                     }
-                    e->bhkRigidBody_SetLinearVelocity_00561690(&l);
+                    e->SetLinearVelocity(&l);
                 }
             }
         }
         NiNode* k = apObject->IsSceneNode();
         if (k)
         {
-            for (unsigned int ba = 0; ba < k->FUN_0043b480(); ba++)
+            for (unsigned int ba = 0; ba < k->GetArrayCount(); ba++)
             {
-                NiAVObject* b = k->FUN_0043b4a0(ba);
+                NiAVObject* b = k->NiNode_GetAt(ba);
                 TESHavokUtilities_AddVelocity_0(b, aVelocity, abReset);
             }
         }
@@ -126,7 +126,7 @@ struct xFilter
     unsigned int Modelloader_GetReferencedThis();
     unsigned int m_uiFilterValue;
 };
-unsigned int xFUN_005dbe10();
+unsigned int bhkCollisionFilter_GetNewSystemGroup();
 struct xDH;
 struct xCinfoSub
 {
@@ -151,19 +151,23 @@ struct xNiAlloc
 };
 struct xShape : xNiAlloc
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
     xShape(float, bool);
     int m_auiShapeKeys[5];
 };
 struct xBody : xNiAlloc
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
     xBody(xCinfo*);
     int m_auiShapeKeys[6];
 };
-int __fastcall xFUN_004ae750(void*);
+int __fastcall Bipedanim_GetReferenceFlagsOrZero(void*);
 struct xNode;
 struct xWorld;
 struct xCell;
-xWorld* __fastcall xFUN_004543c0(xCell*);
+xWorld* __fastcall GetbhkWorld(xCell*);
 struct xBodyV
 {
     virtual void v0();
@@ -211,7 +215,7 @@ struct xBodyV
 struct xPtr
 {
     bool operator==(xNode*) const;
-    void FUN_0066b0d0(void*);
+    void Reset_Class_0066b0d0(void*);
     xBodyV* operator->();
     void* m_p;
 };
@@ -340,29 +344,29 @@ struct xRef
     virtual xDHOwner* FUN_1d0();
     char m_pad04[0x9c];
     xPtr m_a0;
-    xCell* FUN_008d6f30();
+    xCell* GetParentCell_008d6f30_2();
     float Explosion_GetRadius();
     void Explosion_InitHavok();
 };
 
 // @fnv 0x009ae280
-// src: COMMUNITY 0x009ae280
+// src: XBOX_RETAIL_PDB 0x009ae280
 // pdb: Explosion::InitHavok | Explosion.obj | retail, upstream name already matches, high
 // pdb locals: info, pshape
 void xRef::Explosion_InitHavok()
 {
-    if (m_a0 == 0 && FUN_008d6f30() && xFUN_004543c0(FUN_008d6f30()))
+    if (m_a0 == 0 && GetParentCell_008d6f30_2() && GetbhkWorld(GetParentCell_008d6f30_2()))
     {
         xCinfo CINFO;
         xShape* SHAPE = new xShape(Explosion_GetRadius(), true);
-        CINFO.m_pCollisionShape = xFUN_004ae750(SHAPE);
-        CINFO.m_uiFilterInfo = xFilter(0x29, xFUN_005dbe10(), 0).Modelloader_GetReferencedThis();
+        CINFO.m_pCollisionShape = Bipedanim_GetReferenceFlagsOrZero(SHAPE);
+        CINFO.m_uiFilterInfo = xFilter(0x29, bhkCollisionFilter_GetNewSystemGroup(), 0).Modelloader_GetReferencedThis();
         if (FUN_1d0())
             CINFO.m_20.bhkTransform_NI2HK(FUN_1d0()->NiAVObject_GetWorldRotate());
         else
             CINFO.m_20.bhkTransform_setIdentity();
-        m_a0.FUN_0066b0d0(new xBody(&CINFO));
-        m_a0->FUN_9c(xFUN_004543c0(FUN_008d6f30()));
+        m_a0.Reset_Class_0066b0d0(new xBody(&CINFO));
+        m_a0->FUN_9c(GetbhkWorld(GetParentCell_008d6f30_2()));
     }
 }
 
@@ -407,7 +411,7 @@ class Shape9BE
 {
   public:
     static void* operator new(unsigned int uiSize);
-    static void operator delete(void* pvMem);
+    static void operator delete(void* memory, unsigned int size);
     Shape9BE(float afRadius, int abBS);
     int unk00;
     int unk04;
@@ -1565,7 +1569,7 @@ bhkCollisionObject* __cdecl bhkNiCollisionObject_GetbhkNiCollisionObject(NiAVObj
 bhkCollisionObject* __cdecl FindFirstCollisionObject(NiAVObject* ap3D);
 WorldObject9BE* __cdecl bhkEntity_Getbhk(Entity9BE* apEnt);
 bool __cdecl Main_GetSceneIsComplex();
-float __cdecl FUN_00716440();
+float __cdecl GetReferenceTimeStep_00716440();
 void __cdecl NiMatrix3_TransformVertices(const Matrix9BE& rot, const NiPoint3& trn, int uiVertexCount, NiPoint3& pInVertex, NiPoint3& pOutVertex);
 void __cdecl CopyBlock48(NiAVObject* pkNode, int iFlag);
 void __cdecl bhkWorld_EnableCollision(NiAVObject* apObject, int abEnable, int abRecurse, int abForce);
@@ -1578,7 +1582,7 @@ void __cdecl bhkWorld_RemoveObjects(NiAVObject* apObject, int abRecurse, int abF
 void __cdecl bhkWorld_UpdatePosition(NiAVObject* apObject, int abRecurse, int abForce);
 
 // @fnv 0x009be0a0
-// src: COMMUNITY 0x009be0a0
+// src: XBOX_RETAIL_PDB 0x009be0a0
 // pdb: Projectile::InitHavok | Projectile.obj | retail, upstream name already matches, high
 // pdb locals: pcell, pw, p3d, pcol, pRigid, pcon, hkRigid, pactor, pobject, pFade, i, pchild, pIn, extraTorque, pOut, mRot, info, fGravity, startVelocity, pos, poldW, poldAV, badd, icolFilter ...
 void ProjectilePhysicsReference::Projectile_InitHavok()
@@ -1639,7 +1643,7 @@ void ProjectilePhysicsReference::Projectile_InitHavok()
                 {
                     for (unsigned int i = 0; i < pkParent->NiNode_GetChildCount(); i++)
                     {
-                        NiAVObject* pkChild = pkParent->FUN_0043b4a0(i);
+                        NiAVObject* pkChild = pkParent->NiNode_GetAt(i);
                         pkCollision = bhkNiCollisionObject_GetbhkNiCollisionObject(pkChild);
                         if (pkCollision)
                         {
@@ -1682,7 +1686,7 @@ void ProjectilePhysicsReference::Projectile_InitHavok()
                 Target9BE* pkTarget = m_pkTarget;
                 kInfo.SetFilter(6, pkTarget->GetFilter().GetGroup());
                 if (pkTarget->m_kPerks.GetLevel(0x33) > 0)
-                    m_fGlyphExtent *= 1.0f / FUN_00716440();
+                    m_fGlyphExtent *= 1.0f / GetReferenceTimeStep_00716440();
             }
             kInfo.SetHeight(m_fGlyphExtent);
             kInfo.SetLayer(6);

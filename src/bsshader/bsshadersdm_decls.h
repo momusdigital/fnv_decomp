@@ -7,5 +7,5 @@ class BSShaderInitializer
   public:
     static void InitializeMultiBounds();
 };
-extern bool DAT_01201f70;
+extern bool g_bMultiBoundsInitialized;
 #endif

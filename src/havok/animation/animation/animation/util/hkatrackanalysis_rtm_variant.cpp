@@ -38,33 +38,33 @@ struct TraceSink
     virtual void begin(unsigned int, const char*);
     virtual void end();
 };
-extern TraceSink* DAT_01268360;
-extern const char str_010ec758[];
-extern const char str_010ec724[];
-extern const char str_010ec74c[];
-extern const char str_010ec70c[];
-extern const char str_010ec6f4[];
-extern const char str_010ec6e0[];
-extern const char str_010ec6cc[];
-extern const char str_010ec6b4[];
-extern const char str_010ec69c[];
-extern const char str_010ec688[];
-extern const char str_010ec670[];
-extern const char str_010ec658[];
-extern const char str_010ec644[];
+extern TraceSink* s_instance_01268360;
+extern const char str_TrackAnalysis[];
+extern const char str_AnimationUtilHkaTrackAnalysisCpp[];
+extern const char str_TotalDOFs[];
+extern const char str_StaticPositionDOFs[];
+extern const char str_StaticRotationDOFs[];
+extern const char str_StaticScaleDOFs[];
+extern const char str_StaticFloatDOFs[];
+extern const char str_ClearPositionDOFs[];
+extern const char str_ClearRotationDOFs[];
+extern const char str_ClearScaleDOFs[];
+extern const char str_DynamicPositionDOFs[];
+extern const char str_DynamicRotationDOFs[];
+extern const char str_DynamicScaleDOFs[];
 extern const char str_010ec6f40[];
-extern const char str_010ec624[];
+extern const char str_Redundancy[];
 struct TextBuilder
 {
     int state;
     int length;
     int bufferCapacity;
-    void FUN_00cb1600(char*, unsigned int);
-    TextBuilder* ProcessAndReturnValue_00cc01c0(const char*, int);
-    TextBuilder* ProcessAndReturnValue_00cc01c0(const char*, float);
-    void EvaluateValue_00cc02d0();
+    void hkErrStream_View(char*, unsigned int);
+    TextBuilder* Append(const char*, int);
+    TextBuilder* Append(const char*, float);
+    void AppendFormattedInteger();
     void WriteFloat();
-    void FUN_00cc00e0();
+    void hkOstream_View();
 };
 struct TrackStatistics
 {
@@ -110,24 +110,24 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& kAllocator, int n
     GrowArrayCapacity(kAllocator, n);
     m_iElementCount = n;
 }
-struct TrackHeader_e50650
+struct ExpandTrackSource_TrackHeader
 {
     int m_iUnk00;
     int m_iArrayLength;
     int m_iUnk08;
 };
-struct TrackSource_e50650
+struct ExpandTrackSource_TrackSource
 {
-    TrackHeader_e50650 m_kHeader;
+    ExpandTrackSource_TrackHeader m_kHeader;
     float m_fCoefficientA;
     float m_fB;
     float m_fC;
     float m_fD;
     unsigned char m_ucE;
 };
-struct TrackBuffers_e50650
+struct ExpandTrackSource_TrackBuffers
 {
-    TrackHeader_e50650 m_kHeader;
+    ExpandTrackSource_TrackHeader m_kHeader;
     hkArray<float> m_kA;
     hkArray<float> m_kB;
     hkArray<float> m_kC;
@@ -136,8 +136,8 @@ struct TrackBuffers_e50650
 
     void ReleaseFiveArrays();
 };
-void hkaTrackAnalysis_analyzeQsTransform(TrackBuffers_e50650* input, void* staticMask, void* staticDOFs, hkBool displayStatsReport);
-void ExpandTrackSource(const TrackSource_e50650* pkSource, void* pkArg, void* pkArgCur);
+void hkaTrackAnalysis_analyzeQsTransform(ExpandTrackSource_TrackBuffers* input, void* staticMask, void* staticDOFs, hkBool displayStatsReport);
+void ExpandTrackSource(const ExpandTrackSource_TrackSource* pkSource, void* pkArg, void* pkArgCur);
 struct StatsB0
 {
     unsigned int m_iWordAt00, m_iWordAt04, m_8, m_iThirdValue, m_10, m_14, m_18, m_1c, m_20, m_24, m_28, m_2c, m_30;
@@ -195,7 +195,7 @@ struct PassBool
     PassBool(const PassBool& other) : value(other.value)
     {}
 };
-typedef void(__cdecl* QsAnalyzeFn)(TrackBuffers_e50650*, void*, void*, PassBool);
+typedef void(__cdecl* QsAnalyzeFn)(ExpandTrackSource_TrackBuffers*, void*, void*, PassBool);
 void __cdecl hkaTrackAnalysis_calcStatsQsTransform(const unsigned short* mask, unsigned int numTracks, TrackStatistics* out);
 void __cdecl hkaTrackAnalysis_calcStats(const unsigned short* staticMaskT, const unsigned short* staticMaskF, unsigned int numTracksT,
                           unsigned int numTracksF, TrackStatistics* out);
@@ -297,7 +297,7 @@ struct SplitInput
 };
 
 // @fnv 0x00e4ecb0
-// src: HAVOK_LIB 0x00e4ecb0
+// src: XBOX_RETAIL_PDB 0x00e4ecb0
 // pdb: hkaTrackAnalysis::channelSplit | hkaTrackAnalysis.obj | retail, upstream name already matches, high
 // pdb params: input, channelData
 // pdb locals: numT, dIdx, t

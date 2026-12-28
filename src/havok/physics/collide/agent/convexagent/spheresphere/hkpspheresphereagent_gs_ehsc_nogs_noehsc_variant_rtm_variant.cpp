@@ -9,7 +9,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void __cdecl hkpSphereSphereAgent_staticGetPenetrations(void* bodyA, void* bodyB, void* input, void* collector);
 void __stdcall hkpSphereSphereAgent_getPenetrations(void* a, void* c, void* b, void* d);
-struct S_00d3f660_Owner
+struct hkpSphereSphereAgent_Owner
 {
     virtual void v0();
     virtual void v1();
@@ -18,11 +18,11 @@ struct S_00d3f660_Owner
     virtual void v4();
     virtual void Release(unsigned short id, void* arg);
 };
-struct S_00d3f660
+struct hkpSphereSphereAgent
 {
-    virtual ~S_00d3f660();
+    virtual ~hkpSphereSphereAgent();
     int unk4;
-    S_00d3f660_Owner* unk8;
+    hkpSphereSphereAgent_Owner* unk8;
     unsigned short unkC;
     void ReleaseAndDelete(void* constraintOwner);
 };
@@ -30,7 +30,7 @@ struct S_00d3f660
 #include <windows.h>
 unsigned __int64 __cdecl __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 struct SRadius
 {
     int unk00;
@@ -100,12 +100,12 @@ struct SListener
     virtual void v04(SProxy* a, SProxy* b) = 0;
 };
 // @fnv 0x00d3f6a0
-// src: XBOX_PDB 0x00d3f6a0
+// src: XBOX_RETAIL_PDB 0x00d3f6a0
 // pdb: hkpSphereSphereAgent::staticGetPenetrations | hkpSphereSphereAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 extern "C" void __cdecl hkpSphereSphereAgent_staticGetPenetrations(void* bodyA, void* bodyB, void* input, void* collector)
 {
-    STraceBuf* pBuf = (STraceBuf*)TlsGetValue(DAT_0126835c);
+    STraceBuf* pBuf = (STraceBuf*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf->unk04 < pBuf->unk0C)
     {
         STraceRec* pRec = pBuf->unk04;
@@ -127,7 +127,7 @@ extern "C" void __cdecl hkpSphereSphereAgent_staticGetPenetrations(void* bodyA, 
     {
         ((SListener*)collector)->v04(pA, pB);
     }
-    STraceBuf* pBuf2 = (STraceBuf*)TlsGetValue(DAT_0126835c);
+    STraceBuf* pBuf2 = (STraceBuf*)TlsGetValue(g_pMonitorStream_0126835c);
     if (pBuf2->unk04 < pBuf2->unk0C)
     {
         STraceRec* pRec2 = pBuf2->unk04;
@@ -146,16 +146,16 @@ extern "C" void __cdecl hkpSphereSphereAgent_staticGetPenetrations(void* bodyA, 
 #include <xmmintrin.h>
 #include <math.h>
 
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
-struct S_00d3fb20_TimerCommand
+struct hkpSphereSphereAgent_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
     unsigned int m_uiEndTicks;
 };
 
-struct S_00d3fb20_MonitorStream
+struct hkpSphereSphereAgent_MonitorStream
 {
     char* m_kRayStart;
     char* m_kRayEnd;
@@ -163,12 +163,12 @@ struct S_00d3fb20_MonitorStream
     char* m_pCurrentCommand;
 };
 
-static inline void S_00d3fb20_Timer(const char* name, unsigned int& t)
+static inline void staticGetClosestPoints_Timer(const char* name, unsigned int& t)
 {
-    S_00d3fb20_MonitorStream* s = (S_00d3fb20_MonitorStream*)TlsGetValue(DAT_0126835c);
+    hkpSphereSphereAgent_MonitorStream* s = (hkpSphereSphereAgent_MonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     if (s->m_kRayEnd < s->m_pCurrentCommand)
     {
-        S_00d3fb20_TimerCommand* h = (S_00d3fb20_TimerCommand*)s->m_kRayEnd;
+        hkpSphereSphereAgent_TimerCommand* h = (hkpSphereSphereAgent_TimerCommand*)s->m_kRayEnd;
         h->m_pCommandName = name;
         _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
@@ -178,7 +178,7 @@ static inline void S_00d3fb20_Timer(const char* name, unsigned int& t)
 }
 
 // hkVector4 stand-in: 4 floats (an __m128 member would add a GS cookie)
-struct __declspec(align(16)) S_00d3fb20_Vector4
+struct __declspec(align(16)) hkpSphereSphereAgent_Vector4
 {
     float x, y, z, w;
     __m128& q()
@@ -189,11 +189,11 @@ struct __declspec(align(16)) S_00d3fb20_Vector4
     {
         return reinterpret_cast<const __m128&>(*this);
     }
-    void setSub4(const S_00d3fb20_Vector4& a, const S_00d3fb20_Vector4& b)
+    void setSub4(const hkpSphereSphereAgent_Vector4& a, const hkpSphereSphereAgent_Vector4& b)
     {
         q() = _mm_sub_ps(a.q(), b.q());
     }
-    float dot3(const S_00d3fb20_Vector4& v) const
+    float dot3(const hkpSphereSphereAgent_Vector4& v) const
     {
         const __m128 p = _mm_mul_ps(q(), v.q());
         const __m128 s = _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p);
@@ -201,31 +201,31 @@ struct __declspec(align(16)) S_00d3fb20_Vector4
         _mm_store_ss(&r, _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), s));
         return r;
     }
-    void setMul4(float r, const S_00d3fb20_Vector4& v)
+    void setMul4(float r, const hkpSphereSphereAgent_Vector4& v)
     {
         q() = _mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(&r), _mm_load_ss(&r), 0), v.q());
     }
-    __forceinline void setAddMul4(const S_00d3fb20_Vector4& a, const S_00d3fb20_Vector4& b, float r)
+    __forceinline void setAddMul4(const hkpSphereSphereAgent_Vector4& a, const hkpSphereSphereAgent_Vector4& b, float r)
     {
         q() = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(&r), _mm_load_ss(&r), 0), b.q()), a.q());
     }
-    void setXYZ(const S_00d3fb20_Vector4& v)
+    void setXYZ(const hkpSphereSphereAgent_Vector4& v)
     {
         q() = _mm_shuffle_ps(v.q(), _mm_unpackhi_ps(v.q(), q()), _MM_SHUFFLE(3, 0, 1, 0));
     }
 };
 
-extern S_00d3fb20_Vector4 DAT_01268370;
+extern hkpSphereSphereAgent_Vector4 g_kIdentityTransformC8C;
 
-struct __declspec(align(16)) S_00d3fb20_Transform
+struct __declspec(align(16)) hkpSphereSphereAgent_Transform
 {
-    S_00d3fb20_Vector4 m_kColumn0;
-    S_00d3fb20_Vector4 m_kColumn1;
-    S_00d3fb20_Vector4 m_kColumn2;
-    S_00d3fb20_Vector4 m_vTranslation;
+    hkpSphereSphereAgent_Vector4 m_kColumn0;
+    hkpSphereSphereAgent_Vector4 m_kColumn1;
+    hkpSphereSphereAgent_Vector4 m_kColumn2;
+    hkpSphereSphereAgent_Vector4 m_vTranslation;
 };
 
-struct S_00d3fb20_SphereShape
+struct hkpSphereSphereAgent_SphereShape
 {
     void* vtbl;
     int unk4;
@@ -238,43 +238,43 @@ struct S_00d3fb20_SphereShape
     }
 };
 
-struct S_00d3fb20_CdBody
+struct hkpSphereSphereAgent_CdBody
 {
-    const S_00d3fb20_SphereShape* m_pCollisionShape;
+    const hkpSphereSphereAgent_SphereShape* m_pCollisionShape;
     unsigned int m_uiCollisionShapeKey;
-    const S_00d3fb20_Transform* m_pMotionState;
-    const S_00d3fb20_CdBody* m_parent;
+    const hkpSphereSphereAgent_Transform* m_pMotionState;
+    const hkpSphereSphereAgent_CdBody* m_parent;
 };
 
-struct S_00d3fb20_Input
+struct hkpSphereSphereAgent_Input
 {
     void* m_pCollisionDispatcher;
     int unk4;
     float m_fScalar;
 };
 
-struct __declspec(align(16)) S_00d3fb20_ContactPoint
+struct __declspec(align(16)) hkpSphereSphereAgent_ContactPoint
 {
-    S_00d3fb20_Vector4 m_vContactPosition;
-    S_00d3fb20_Vector4 m_vSeparatingNormal;
+    hkpSphereSphereAgent_Vector4 m_vContactPosition;
+    hkpSphereSphereAgent_Vector4 m_vSeparatingNormal;
 };
 
-struct __declspec(align(16)) S_00d3fb20_CdPoint
+struct __declspec(align(16)) hkpSphereSphereAgent_CdPoint
 {
-    S_00d3fb20_ContactPoint m_kPoint;
-    const S_00d3fb20_CdBody& m_pBodyA;
-    const S_00d3fb20_CdBody& m_pBodyB;
-    S_00d3fb20_CdPoint(const S_00d3fb20_CdBody& a, const S_00d3fb20_CdBody& b) : m_pBodyA(a), m_pBodyB(b)
+    hkpSphereSphereAgent_ContactPoint m_kPoint;
+    const hkpSphereSphereAgent_CdBody& m_pBodyA;
+    const hkpSphereSphereAgent_CdBody& m_pBodyB;
+    hkpSphereSphereAgent_CdPoint(const hkpSphereSphereAgent_CdBody& a, const hkpSphereSphereAgent_CdBody& b) : m_pBodyA(a), m_pBodyB(b)
     {}
 };
 
-struct S_00d3fb20_Collector
+struct hkpSphereSphereAgent_Collector
 {
     virtual void v00();
-    virtual void AddCdPoint(const S_00d3fb20_CdPoint& event);
+    virtual void AddCdPoint(const hkpSphereSphereAgent_CdPoint& event);
 };
 
-template <class T> struct S_00d3fb20_Ptr
+template <class T> struct hkpSphereSphereAgent_Ptr
 {
     T* p;
     T& val() const
@@ -283,23 +283,23 @@ template <class T> struct S_00d3fb20_Ptr
     }
 };
 
-static __forceinline void S_00d3fb20_SetDist(S_00d3fb20_Vector4& n, float dist, float ra, float rb)
+static __forceinline void staticGetClosestPoints_SetDist(hkpSphereSphereAgent_Vector4& n, float dist, float ra, float rb)
 {
     n.w = dist - (rb + ra);
 }
 
-static __forceinline float S_00d3fb20_W(float dist, const float& rb, const float& ra)
+static __forceinline float staticGetClosestPoints_W(float dist, const float& rb, const float& ra)
 {
     return dist - (rb + ra);
 }
 
 // @fnv 0x00d3fb20
-// src: XBOX_PDB 0x00d3fb20
+// src: XBOX_RETAIL_PDB 0x00d3fb20
 // pdb: hkpSphereSphereAgent::staticGetClosestPoints | hkpSphereSphereAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, collector
 // pdb locals: event
-void __cdecl hkpSphereSphereAgent_staticGetClosestPoints(const S_00d3fb20_CdBody& pA, const S_00d3fb20_CdBody& pB, const S_00d3fb20_Input& pI,
-                          S_00d3fb20_Collector& collector)
+void __cdecl hkpSphereSphereAgent_staticGetClosestPoints(const hkpSphereSphereAgent_CdBody& pA, const hkpSphereSphereAgent_CdBody& pB, const hkpSphereSphereAgent_Input& pI,
+                          hkpSphereSphereAgent_Collector& collector)
 {
     union
     {
@@ -313,10 +313,10 @@ void __cdecl hkpSphereSphereAgent_staticGetClosestPoints(const S_00d3fb20_CdBody
         float distance;
     } scratch;
     {
-        S_00d3fb20_MonitorStream* stream = (S_00d3fb20_MonitorStream*)TlsGetValue(DAT_0126835c);
+        hkpSphereSphereAgent_MonitorStream* stream = (hkpSphereSphereAgent_MonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
         if (stream->m_kRayEnd < stream->m_pCurrentCommand)
         {
-            S_00d3fb20_TimerCommand* h = (S_00d3fb20_TimerCommand*)stream->m_kRayEnd;
+            hkpSphereSphereAgent_TimerCommand* h = (hkpSphereSphereAgent_TimerCommand*)stream->m_kRayEnd;
             h->m_pCommandName = "TtSphereSphere";
             _ReadWriteBarrier();
             scratch.tick = (unsigned int)__rdtsc();
@@ -324,17 +324,17 @@ void __cdecl hkpSphereSphereAgent_staticGetClosestPoints(const S_00d3fb20_CdBody
             stream->m_kRayEnd = (char*)(h + 1);
         }
     }
-    const S_00d3fb20_CdBody& bodyA = pA;
-    const S_00d3fb20_CdBody& bodyB = pB;
-    const S_00d3fb20_Input& input = pI;
+    const hkpSphereSphereAgent_CdBody& bodyA = pA;
+    const hkpSphereSphereAgent_CdBody& bodyB = pB;
+    const hkpSphereSphereAgent_Input& input = pI;
 
-    const S_00d3fb20_SphereShape* sphereA = bodyA.m_pCollisionShape;
-    const S_00d3fb20_Vector4& posB = bodyB.m_pMotionState->m_vTranslation;
-    const S_00d3fb20_SphereShape* sphereB = bodyB.m_pCollisionShape;
-    S_00d3fb20_CdPoint event(bodyA, bodyB);
-    const S_00d3fb20_Vector4& posA = bodyA.m_pMotionState->m_vTranslation;
+    const hkpSphereSphereAgent_SphereShape* sphereA = bodyA.m_pCollisionShape;
+    const hkpSphereSphereAgent_Vector4& posB = bodyB.m_pMotionState->m_vTranslation;
+    const hkpSphereSphereAgent_SphereShape* sphereB = bodyB.m_pCollisionShape;
+    hkpSphereSphereAgent_CdPoint event(bodyA, bodyB);
+    const hkpSphereSphereAgent_Vector4& posA = bodyA.m_pMotionState->m_vTranslation;
 
-    S_00d3fb20_Vector4 vec;
+    hkpSphereSphereAgent_Vector4 vec;
     vec.setSub4(posA, posB);
     reused = sphereA->getRadius() + sphereB->getRadius() + input.m_fScalar;
     const float& radiusSum = reused;
@@ -355,13 +355,13 @@ void __cdecl hkpSphereSphereAgent_staticGetClosestPoints(const S_00d3fb20_CdBody
         else
         {
             dist = 0.0f;
-            event.m_kPoint.m_vSeparatingNormal.setXYZ(DAT_01268370);
+            event.m_kPoint.m_vSeparatingNormal.setXYZ(g_kIdentityTransformC8C);
         }
-        float w = S_00d3fb20_W(dist, sphereB->getRadius(), sphereA->getRadius());
+        float w = staticGetClosestPoints_W(dist, sphereB->getRadius(), sphereA->getRadius());
         event.m_kPoint.m_vContactPosition.setAddMul4(posB, event.m_kPoint.m_vSeparatingNormal, sphereB->getRadius());
         event.m_kPoint.m_vSeparatingNormal.w = w;
         collector.AddCdPoint(event);
     }
 
-    S_00d3fb20_Timer("Et", reusable.u);
+    staticGetClosestPoints_Timer("Et", reusable.u);
 }

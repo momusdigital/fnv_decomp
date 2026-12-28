@@ -11,22 +11,22 @@ class RefCountedNamedObject : public NiRefObject
     const char* GetName();
 };
 
-struct Twin_0044ddc0 : public RefCountedNamedObject
+struct GetFlags_Twin : public RefCountedNamedObject
 {
     const char* GetName();
 };
 // @fnv 0x0044ddc0
-const char* Twin_0044ddc0::GetName()
+const char* GetFlags_Twin::GetName()
 {
     return m_pcName;
 }
 
-struct Twin_00aa7870 : public RefCountedNamedObject
+struct GetName_Twin : public RefCountedNamedObject
 {
     const char* GetName();
 };
 // @fnv 0x00aa7870
-const char* Twin_00aa7870::GetName()
+const char* GetName_Twin::GetName()
 {
     return m_pcName;
 }

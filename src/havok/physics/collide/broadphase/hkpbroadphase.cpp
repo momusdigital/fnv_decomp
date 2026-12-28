@@ -1,7 +1,7 @@
 // src/havok/physics/collide/broadphase/hkpbroadphase.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/hkpbroadphase.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern char DAT_010d3f7c[];
+extern char hkpBroadPhase_vtable[];
 
 struct SpawnedObject
 {
@@ -21,12 +21,12 @@ struct InitObject
 };
 
 // @fnv 0x00d97010
-// src: HAVOK_LIB 0x00d97010
+// src: XBOX_RETAIL_PDB 0x00d97010
 // pdb: hkpBroadPhase::hkpBroadPhase | hkpBroadPhase.obj | retail, upstream name already matches, high
 InitObject* InitObject::hkpBroadPhase_hkpBroadPhase()
 {
     m_w06 = 1;
-    m_pGlobal = DAT_010d3f7c;
+    m_pGlobal = hkpBroadPhase_vtable;
     SpawnedObject* pSubObject = &m_sub;
     pSubObject->m_i00 = 0xfffffff1u;
     pSubObject->m_w04 = 0x8000;
@@ -37,7 +37,7 @@ InitObject* InitObject::hkpBroadPhase_hkpBroadPhase()
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* apSection);
 
-struct FUN_00d97060_cls
+struct hkpBroadPhase_unlockImplementation_Class
 {
     int unk00;
     int unk04;
@@ -50,12 +50,12 @@ struct FUN_00d97060_cls
 
 // @fnv 0x00d97060
 // src: XBOX_PDB 0x00d97060
-void FUN_00d97060_cls::hkpBroadPhase_unlockImplementation()
+void hkpBroadPhase_unlockImplementation_Class::hkpBroadPhase_unlockImplementation()
 {
     LeaveCriticalSection(m_pSection);
 }
 
-// FUN_00d97070: thiscall, one stack parameter, /MT /O2 /GS /EHsc /Gy
+// enableMultiThreading: thiscall, one stack parameter, /MT /O2 /GS /EHsc /Gy
 
 struct SubObj
 {
@@ -100,7 +100,7 @@ class Owner
 };
 
 // @fnv 0x00d97070
-// src: HAVOK_LIB 0x00d97070
+// src: XBOX_RETAIL_PDB 0x00d97070
 // pdb: hkpBroadPhase::enableMultiThreading | hkpBroadPhase.obj | retail, upstream name already matches, high
 // pdb params: spinCountForCriticalSection
 void Owner::hkpBroadPhase_enableMultiThreading(void* spinCountForCriticalSection)
@@ -115,7 +115,7 @@ void Owner::hkpBroadPhase_enableMultiThreading(void* spinCountForCriticalSection
     }
 }
 
-namespace fnv_00d97100 {
+namespace fnv_ScalarDeletingDestructor {
 struct CpuAllocator
 {
     virtual void slot00();
@@ -136,12 +136,13 @@ struct CpuObject
     unsigned int unk00;
     unsigned short size;
     void hkpBroadPhase_dtor();
-    CpuObject* FUN_00d97100(unsigned int flags);
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00d970c0, then if bit 0 of flags is set, invokes the allocator from FUN_00c85750 on this with size, and returns this.
+// Calls hkpBroadPhase::~hkpBroadPhase, then if bit 0 of flags is set, invokes the allocator from hkMemoryRouter_getInstance on this with size, and returns this.
 // @fnv 0x00d97100
+// src: EXE 0x00d97100
 // pdb: hkpBroadPhase::`scalar deleting destructor' | hkpBroadPhase.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00d97100(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
     hkpBroadPhase_dtor();
     if (flags & 1)
@@ -151,11 +152,11 @@ CpuObject* CpuObject::FUN_00d97100(unsigned int flags)
     }
     return this;
 }
-}  // namespace fnv_00d97100
+}  // namespace fnv_ScalarDeletingDestructor
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* apSection);
 
-struct FUN_00d97050_cls
+struct hkpBroadPhase_lockImplementation_Class
 {
     int unk00;
     int unk04;
@@ -168,15 +169,15 @@ struct FUN_00d97050_cls
 
 // @fnv 0x00d97050
 // src: XBOX_PDB 0x00d97050
-void FUN_00d97050_cls::hkpBroadPhase_lockImplementation()
+void hkpBroadPhase_lockImplementation_Class::hkpBroadPhase_lockImplementation()
 {
     EnterCriticalSection(m_pSection);
 }
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* apSection);
-extern char DAT_0102e388[];
+extern char hkBaseObject_vtable[];
 
-struct FUN_00d970c0_cls
+struct hkpBroadPhase
 {
     int m_vptr;
     int unk04;
@@ -194,13 +195,13 @@ struct FreeAllocator
     virtual void Free(void* apMemory, unsigned int auiSize) throw();
 };
 
-// Deletes the critical section m_pCs, frees it via the holder's allocator, clears m_pCs, and sets the vtable pointer to DAT_0102e388.
+// Deletes the critical section m_pCs, frees it via the holder's allocator, clears m_pCs, and sets the vtable pointer to hkBaseObject_vtable.
 // @fnv 0x00d970c0
 // src: XBOX_RETAIL_PDB 0x00d970c0
 // pdb: hkpBroadPhase::~hkpBroadPhase | hkpBroadPhase.obj | retail, call graph (shared callers), high
-void FUN_00d970c0_cls::hkpBroadPhase_dtor()
+void hkpBroadPhase::hkpBroadPhase_dtor()
 {
-    m_vptr = (int)&DAT_010d3f7c;
+    m_vptr = (int)&hkpBroadPhase_vtable;
     void* pCs = m_pCs;
     if (pCs != 0)
     {
@@ -210,5 +211,5 @@ void FUN_00d970c0_cls::hkpBroadPhase_dtor()
         pAllocator->Free(pCs, 0x18);
         m_pCs = 0;
     }
-    m_vptr = (int)&DAT_0102e388;
+    m_vptr = (int)&hkBaseObject_vtable;
 }

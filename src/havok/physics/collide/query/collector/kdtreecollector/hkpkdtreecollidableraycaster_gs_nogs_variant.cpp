@@ -6,11 +6,11 @@
 
 // src/havok/physics/collide/query/collector/kdtreecollector/hkpkdtreecollidableraycaster.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/query/collector/kdtreecollector/hkpkdtreecollidableraycaster.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00d97a10_Class
+struct hkKdTreeCollidableRayBundleCaster_getHitFractions_Class
 {
     void hkKdTreeCollidableRayBundleCaster_getHitFractions(float* p) const;
 };
-struct S_00d979e0_Inner
+struct hkpKdTreeCollidableRaycaster_getHitFraction_Inner
 {
     int unk0;
     int unk4;
@@ -18,16 +18,16 @@ struct S_00d979e0_Inner
     int unkC;
     float unk10;
 };
-struct S_00d979e0
+struct hkpKdTreeCollidableRaycaster_getHitFraction_Class
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00d979e0_Inner* unk10;
+    hkpKdTreeCollidableRaycaster_getHitFraction_Inner* unk10;
     float hkpKdTreeCollidableRaycaster_getHitFraction() const;
 };
-struct S_00d98300_Entry
+struct ResetEntries_Entry
 {
     float m_00;
     int m_04;
@@ -57,13 +57,13 @@ struct S_00d98300_Entry
         m_10 = -1;
     }
 };
-struct S_00d98300
+struct ResetEntries_Class
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0C;
-    S_00d98300_Entry m_entries[4];
+    ResetEntries_Entry m_entries[4];
     void ResetEntries();
 };
 struct NestedFlagBlock
@@ -90,7 +90,7 @@ struct NestedFlagBlock
     unsigned long blk_4c;  // 0x4c
     unsigned long flag;    // 0x50
 };
-struct FUN_00d979c0_Class
+struct GetFlag_Class
 {
     unsigned long dword_00;   // 0x00
     unsigned long dword_04;   // 0x04
@@ -105,14 +105,14 @@ struct SpawnedBase
     virtual ~SpawnedBase()
     {}
 };
-struct FUN_00d979f0_cls : SpawnedBase
+struct ResetFields_Class : SpawnedBase
 {
     int m_i04;
     int m_i08;
     int m_i0C;
     int m_i10;
 
-    FUN_00d979f0_cls* ResetFields() throw();
+    ResetFields_Class* ResetFields() throw();
 };
 
 #include <xmmintrin.h>
@@ -226,7 +226,7 @@ struct Raycaster
 };
 
 // @fnv 0x00d97a40
-// src: HAVOK_SRC 0x00d97a40
+// src: XBOX_RETAIL_PDB 0x00d97a40
 // pdb: hkpKdTreeCollidableRaycaster::addMidPhaseHit | hkpKdTreeCollidableRaycaster.obj | retail, upstream name already matches, high
 // pdb params: primId
 // pdb locals: assertBuf, ostr, shapeInput

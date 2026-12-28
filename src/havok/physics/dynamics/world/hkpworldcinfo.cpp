@@ -9,27 +9,27 @@ extern "C" void _ReadWriteBarrier();
 typedef ::__m128 __m128;
 extern "C" __m128 _mm_setr_ps(float, float, float, float);
 extern "C" void _mm_store_ps(float*, __m128);
-extern char DAT_0102f0ec[];
-extern float DAT_01018180, DAT_01013d84;
-__declspec(selectany) extern const float DAT_0104da48 = 3.402820018375656e38f;
-__declspec(selectany) extern const float DAT_010141cc = 0.0001f;
-extern const float DAT_01017718, DAT_0101e570, DAT_01017868, DAT_0102d934, DAT_010209a0, DAT_01013ea4, DAT_010c636c,
-    DAT_010c6368, DAT_0102226c;
+extern char hkpWorldCinfo_vtable[];
+extern float kFloat_0p6_01018180, kFloat_500_01013d84;
+__declspec(selectany) extern const float g_D2E9B0MaxDistance_0104da48 = 3.402820018375656e38f;
+__declspec(selectany) extern const float kFloat_0p0001_010141cc = 0.0001f;
+extern const float kFloat_3_01017718, kFloat_4_0101e570, kFloat_20_01017868, kFloat_0p02_0102d934, kFloat_0p0333333, kFloat_0p01_01013ea4, kFloat_0p524,
+    kFloat_0p698, kFloat_200_0102226c;
 
-struct Obj_c90b80
+struct hkReferencedObject_View
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
-struct RefPtr_c90b80
+struct hkpWorldCinfo_RefPtr
 {
-    Obj_c90b80* m_pRetainedObject;
-    RefPtr_c90b80() : m_pRetainedObject(0)
+    hkReferencedObject_View* m_pRetainedObject;
+    hkpWorldCinfo_RefPtr() : m_pRetainedObject(0)
     {}
-    void operator=(Obj_c90b80* e)
+    void operator=(hkReferencedObject_View* e)
     {
         if (m_pRetainedObject)
-            m_pRetainedObject->FUN_00c905b0();
+            m_pRetainedObject->hkReferencedObject_removeReference();
         m_pRetainedObject = e;
     }
 };
@@ -72,12 +72,12 @@ struct WorldFieldsC90
     hkInt8 m_iTreeUpdateType;
     hkBool m_bAutoUpdateKdTree;
     hkReal m_fCollisionTolerance;
-    RefPtr_c90b80 m_pCollisionFilter;
-    RefPtr_c90b80 m_pConvexListCollisionFilter;
+    hkpWorldCinfo_RefPtr m_pCollisionFilter;
+    hkpWorldCinfo_RefPtr m_pConvexListCollisionFilter;
     hkReal m_fExpectedMaxLinearVelocity;
     hkInt32 m_sizeOfToiEventQueue;
     hkReal m_fExpectedMinPsiDeltaTime;
-    RefPtr_c90b80 m_pMemoryWatchDog;
+    hkpWorldCinfo_RefPtr m_pMemoryWatchDog;
     hkInt32 m_iBroadPhaseNumMarkers;
     hkInt8 m_iContactPointGeneration;
     hkBool m_bAllowToSkipConfirmedCallbacks;
@@ -123,7 +123,7 @@ struct WorldFieldsC90
     hkBool m_bFireCollisionCallbacks;
     char unkE1, unkE2, unkE3;
     unsigned int unkE4, unkE8, unkEC;
-    WorldFieldsC90() : m_vft(DAT_0102f0ec), m_sReferenceCount(1)
+    WorldFieldsC90() : m_vft(hkpWorldCinfo_vtable), m_sReferenceCount(1)
     {}
     void setVecs(float zero, float a);
     void setToi(float v);
@@ -145,30 +145,31 @@ __forceinline void WorldFieldsC90::setToi(float v)
     m_fToiPenetrationThreshold = v;
 }
 
-struct FUN_00c90b80 : WorldFieldsC90
+struct hkpWorldCinfo_Class : WorldFieldsC90
 {
-    FUN_00c90b80();
+    hkpWorldCinfo_Class();
 };
 
 // Initializes the physics world configuration with Havok default values for gravity, solver, collision, and deactivation parameters.
 // @fnv 0x00c90b80
+// src: XBOX_RETAIL_PDB 0x00c90b80
 // pdb: hkpWorldCinfo::hkpWorldCinfo | hkpWorldCinfo.obj | retail, call graph, medium
-FUN_00c90b80::FUN_00c90b80()
+hkpWorldCinfo_Class::hkpWorldCinfo_Class()
 {
     setVecs(0.0f, -9.8f);
     m_pCollisionFilter = 0;
     m_pConvexListCollisionFilter = 0;
-    m_fSolverTau = DAT_01018180;
+    m_fSolverTau = kFloat_0p6_01018180;
     m_iBroadPhaseNumMarkers = 0;
     m_sizeOfToiEventQueue = 0xfa;
     m_fSolverDamp = 1.0f;
     m_iSolverMicrosteps = 1;
     m_fContactRestingVelocity = 1.0f;
-    m_fMaxConstraintViolation = DAT_0104da48;
+    m_fMaxConstraintViolation = g_D2E9B0MaxDistance_0104da48;
     m_iSolverIterations = 4;
     (volatile char&)m_bForceCoherentConstraintOrderingInSolver = 0;
-    m_fSnapCollisionToConvexEdgeThreshold = DAT_010c636c;
-    m_fSnapCollisionToConcaveEdgeThreshold = DAT_010c6368;
+    m_fSnapCollisionToConvexEdgeThreshold = kFloat_0p524;
+    m_fSnapCollisionToConcaveEdgeThreshold = kFloat_0p698;
     (volatile char&)m_bEnableToiWeldRejection = 0;
     m_fCollisionTolerance = 0.1f;
     _ReadWriteBarrier();
@@ -186,11 +187,11 @@ FUN_00c90b80::FUN_00c90b80()
     m_iMaxSectorsPerNarrowphaseTask = 8;
     m_iMaxEntriesPerMidphaseToiTask = 1;
     (volatile float&)m_fHigherToiPenetrationThreshold = 4.0f;
-    m_fForcedToiPenetrationThreshold = DAT_01017868;
-    m_fDeactivationReferenceDistance = DAT_0102d934;
-    m_fExpectedMaxLinearVelocity = DAT_0102226c;
-    m_fExpectedMinPsiDeltaTime = DAT_010209a0;
-    m_fValue = DAT_01013ea4;
+    m_fForcedToiPenetrationThreshold = kFloat_20_01017868;
+    m_fDeactivationReferenceDistance = kFloat_0p02_0102d934;
+    m_fExpectedMaxLinearVelocity = kFloat_200_0102226c;
+    m_fExpectedMinPsiDeltaTime = kFloat_0p0333333;
+    m_fValue = kFloat_0p01_01013ea4;
     (volatile char&)m_bEnableDeprecatedWelding = 0;
     (volatile int&)m_iValue = 0x14;
     (volatile char&)m_bRigidBodyFlag = 1;
@@ -201,7 +202,7 @@ FUN_00c90b80::FUN_00c90b80()
     (volatile char&)m_ucDeactivationIntegrateCounter = 0;
     (volatile char&)m_iContactPointGeneration = 2;
     (volatile char&)m_bAllowToSkipConfirmedCallbacks = 0;
-    (volatile float&)m_fFrameMarkerPsiSnap = DAT_010141cc;
+    (volatile float&)m_fFrameMarkerPsiSnap = kFloat_0p0001_010141cc;
     (volatile char&)m_iMaxEntriesPerNarrowphaseToiTask = 2;
     m_pMemoryWatchDog = 0;
     m_bProcessActionsInSingleThread = 1;

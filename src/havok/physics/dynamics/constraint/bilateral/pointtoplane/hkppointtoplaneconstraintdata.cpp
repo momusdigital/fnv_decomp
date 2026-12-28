@@ -24,13 +24,13 @@ void __stdcall hkpPointToPlaneConstraintData_getRuntimeInfo(unsigned char a, int
 
 extern "C" void* __cdecl hkpConstraintData_getConstraintInfoUtil(void*, int, int);
 
-struct FUN_00d84760
+struct PopulateInfo_Class
 {
     void* PopulateInfo(int a);
 };
 
 // @fnv 0x00d84760
-void* FUN_00d84760::PopulateInfo(int a)
+void* PopulateInfo_Class::PopulateInfo(int a)
 {
     return hkpConstraintData_getConstraintInfoUtil((char*)this + 0x10, 0x94, a);
 }
@@ -48,7 +48,7 @@ struct ValidationResult
     ValidationResult(bool result) : value(result)
     {}
 };
-struct FUN_00d84b70
+struct CheckValid_Class
 {
     ValidationResult CheckValid();
 };
@@ -57,7 +57,7 @@ struct FUN_00d84b70
 // pdb: NiBSplineBasisData::CreateClone | NiBSplineBasisData.obj | debug, object-file run extension, low
 // pdb params: kCloning
 // pdb locals: pkObject
-ValidationResult FUN_00d84b70::CheckValid()
+ValidationResult CheckValid_Class::CheckValid()
 {
     const hkRotation* pFirstRotation = (const hkRotation*)((char*)this + 0x20);
     const hkRotation* pSecondRotation = (const hkRotation*)((char*)this + 0x60);
@@ -66,7 +66,7 @@ ValidationResult FUN_00d84b70::CheckValid()
 
 #include <xmmintrin.h>
 #include <math.h>
-namespace fnv_00d847c0 {
+namespace fnv_SetFromTransforms {
 // Exe 0x00d847c0 SetFromTransforms: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
@@ -99,7 +99,7 @@ extern "C" LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 #endif
 
-struct Vec_d849a0
+struct NiBSplineBasisData_Vec
 {
     LocalM128 q;
     float& operator()(int i)
@@ -127,7 +127,7 @@ struct Vec_d849a0
         r = _mm_andnot_ps(mask, r);
         q = _mm_mul_ps(_mm_shuffle_ps(r, r, 0), v);
     }
-    void setCross(const Vec_d849a0& a, const Vec_d849a0& b)
+    void setCross(const NiBSplineBasisData_Vec& a, const NiBSplineBasisData_Vec& b)
     {
         LocalM128 c0 = _mm_mul_ps(_mm_shuffle_ps(a.q, a.q, 0xc9), _mm_shuffle_ps(b.q, b.q, 0xd2));
         LocalM128 c1 = _mm_mul_ps(_mm_shuffle_ps(a.q, a.q, 0xd2), _mm_shuffle_ps(b.q, b.q, 0xc9));
@@ -135,19 +135,19 @@ struct Vec_d849a0
     }
 };
 
-static inline float Abs_d849a0(float r)
+static inline float NiBSplineBasisData_SetBasis(float r)
 {
     return (float)fabs(r);
 }
 
-static __forceinline void Perp_d849a0(const Vec_d849a0& vectorIn, Vec_d849a0& biVectorOut)
+static __forceinline void SetBasis_00d849a0(const NiBSplineBasisData_Vec& vectorIn, NiBSplineBasisData_Vec& biVectorOut)
 {
     int minIdx = 0;
     int ok1 = 1;
     int ok2 = 2;
-    float a0 = Abs_d849a0(vectorIn(0));
-    float a1 = Abs_d849a0(vectorIn(1));
-    float a2 = Abs_d849a0(vectorIn(2));
+    float a0 = NiBSplineBasisData_SetBasis(vectorIn(0));
+    float a1 = NiBSplineBasisData_SetBasis(vectorIn(1));
+    float a2 = NiBSplineBasisData_SetBasis(vectorIn(2));
     if (a1 < a0)
     {
         ok1 = 0;
@@ -164,34 +164,34 @@ static __forceinline void Perp_d849a0(const Vec_d849a0& vectorIn, Vec_d849a0& bi
     biVectorOut(ok2) = -vectorIn(ok1);
 }
 
-struct Rot_d849a0
+struct NiBSplineBasisData_Rot
 {
-    Vec_d849a0 col0;
-    Vec_d849a0 col1;
-    Vec_d849a0 col2;
-    Vec_d849a0& getColumn(int i)
+    NiBSplineBasisData_Vec col0;
+    NiBSplineBasisData_Vec col1;
+    NiBSplineBasisData_Vec col2;
+    NiBSplineBasisData_Vec& getColumn(int i)
     {
         return (&col0)[i];
     }
 };
 
-struct Out_d847c0 : public Vec_d849a0
+struct SetFromTransforms_Out : public NiBSplineBasisData_Vec
 {
-    void setRotatedInverseDir(const Rot_d849a0& r, const Vec_d849a0& v);
+    void setRotatedInverseDir(const NiBSplineBasisData_Rot& r, const NiBSplineBasisData_Vec& v);
 };
 
-struct Trans_d847c0
+struct SetFromTransforms_Trans
 {
-    Rot_d849a0 m_rotation;
-    Vec_d849a0 m_vTranslation;
+    NiBSplineBasisData_Rot m_rotation;
+    NiBSplineBasisData_Vec m_vTranslation;
 };
 
-struct Pos_d847c0 : public Vec_d849a0
+struct SetFromTransforms_Pos : public NiBSplineBasisData_Vec
 {
-    void SetTransformedPosition(const Trans_d847c0& t, const Vec_d849a0& v);
+    void SetTransformedPosition(const SetFromTransforms_Trans& t, const NiBSplineBasisData_Vec& v);
 };
 
-struct PointToPlane_d847c0
+struct SetFromTransforms_PointToPlane
 {
     int unk00;
     int unk04;
@@ -201,22 +201,22 @@ struct PointToPlane_d847c0
     int unk14;
     int unk18;
     int unk1c;
-    Vec_d849a0 m_20;
-    Vec_d849a0 m_30;
-    Vec_d849a0 m_40;
-    Pos_d847c0 m_50;
-    Rot_d849a0 m_60;
-    Pos_d847c0 m_90;
+    NiBSplineBasisData_Vec m_20;
+    NiBSplineBasisData_Vec m_30;
+    NiBSplineBasisData_Vec m_40;
+    SetFromTransforms_Pos m_50;
+    NiBSplineBasisData_Rot m_60;
+    SetFromTransforms_Pos m_90;
     unsigned short unkA0;
     unsigned char m_a2;
-    void SetFromTransforms(const Trans_d847c0& bodyA, const Trans_d847c0& bodyB, const Vec_d849a0& pivot,
-                           const Vec_d849a0& normal);
+    void SetFromTransforms(const SetFromTransforms_Trans& bodyA, const SetFromTransforms_Trans& bodyB, const NiBSplineBasisData_Vec& pivot,
+                           const NiBSplineBasisData_Vec& normal);
 };
 
 // Stores pivot transformed by each body into m_50 and m_90, resets m_20/m_30/m_40 to unit axes, and builds m_60 from normal and bodyB's rotation.
 // @fnv 0x00d847c0
-void PointToPlane_d847c0::SetFromTransforms(const Trans_d847c0& bodyA, const Trans_d847c0& bodyB,
-                                            const Vec_d849a0& pivot, const Vec_d849a0& normal)
+void SetFromTransforms_PointToPlane::SetFromTransforms(const SetFromTransforms_Trans& bodyA, const SetFromTransforms_Trans& bodyB,
+                                            const NiBSplineBasisData_Vec& pivot, const NiBSplineBasisData_Vec& normal)
 {
     m_50.SetTransformedPosition(bodyA, pivot);
     m_90.SetTransformedPosition(bodyB, pivot);
@@ -227,19 +227,19 @@ void PointToPlane_d847c0::SetFromTransforms(const Trans_d847c0& bodyA, const Tra
     m_30(1) = 1.0f;
     m_40(2) = 1.0f;
 
-    Rot_d849a0& rot = m_60;
+    NiBSplineBasisData_Rot& rot = m_60;
     int n = m_a2;
-    static_cast<Out_d847c0&>(rot.getColumn(n)).setRotatedInverseDir(bodyB.m_rotation, normal);
+    static_cast<SetFromTransforms_Out&>(rot.getColumn(n)).setRotatedInverseDir(bodyB.m_rotation, normal);
     int i1 = (n + 1) % 3;
 
-    Perp_d849a0(rot.getColumn(n), rot.getColumn(i1));
+    SetBasis_00d849a0(rot.getColumn(n), rot.getColumn(i1));
     rot.getColumn(i1).normalize3();
 
     rot.getColumn((n + 2) % 3).setCross(rot.getColumn(n), rot.getColumn(i1));
 }
-}  // namespace fnv_00d847c0
+}  // namespace fnv_SetFromTransforms
 
-namespace fnv_00d849a0 {
+namespace fnv_SetBasis {
 // Exe 0x00d847c0 SetFromTransforms: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
@@ -272,7 +272,7 @@ extern "C" LocalM128 _mm_andnot_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 #endif
 
-struct Vec_d849a0
+struct NiBSplineBasisData_Vec
 {
     LocalM128 q;
     float& operator()(int i)
@@ -300,7 +300,7 @@ struct Vec_d849a0
         r = _mm_andnot_ps(mask, r);
         q = _mm_mul_ps(_mm_shuffle_ps(r, r, 0), v);
     }
-    void setCross(const Vec_d849a0& a, const Vec_d849a0& b)
+    void setCross(const NiBSplineBasisData_Vec& a, const NiBSplineBasisData_Vec& b)
     {
         LocalM128 c0 = _mm_mul_ps(_mm_shuffle_ps(a.q, a.q, 0xc9), _mm_shuffle_ps(b.q, b.q, 0xd2));
         LocalM128 c1 = _mm_mul_ps(_mm_shuffle_ps(a.q, a.q, 0xd2), _mm_shuffle_ps(b.q, b.q, 0xc9));
@@ -308,19 +308,19 @@ struct Vec_d849a0
     }
 };
 
-static inline float Abs_d849a0(float r)
+static inline float NiBSplineBasisData_SetBasis(float r)
 {
     return (float)fabs(r);
 }
 
-static __forceinline void Perp_d849a0(const Vec_d849a0& vectorIn, Vec_d849a0& biVectorOut)
+static __forceinline void SetBasis_00d849a0(const NiBSplineBasisData_Vec& vectorIn, NiBSplineBasisData_Vec& biVectorOut)
 {
     int minIdx = 0;
     int ok1 = 1;
     int ok2 = 2;
-    float a0 = Abs_d849a0(vectorIn(0));
-    float a1 = Abs_d849a0(vectorIn(1));
-    float a2 = Abs_d849a0(vectorIn(2));
+    float a0 = NiBSplineBasisData_SetBasis(vectorIn(0));
+    float a1 = NiBSplineBasisData_SetBasis(vectorIn(1));
+    float a2 = NiBSplineBasisData_SetBasis(vectorIn(2));
     if (a1 < a0)
     {
         ok1 = 0;
@@ -337,18 +337,18 @@ static __forceinline void Perp_d849a0(const Vec_d849a0& vectorIn, Vec_d849a0& bi
     biVectorOut(ok2) = -vectorIn(ok1);
 }
 
-struct Rot_d849a0
+struct NiBSplineBasisData_Rot
 {
-    Vec_d849a0 col0;
-    Vec_d849a0 col1;
-    Vec_d849a0 col2;
-    Vec_d849a0& getColumn(int i)
+    NiBSplineBasisData_Vec col0;
+    NiBSplineBasisData_Vec col1;
+    NiBSplineBasisData_Vec col2;
+    NiBSplineBasisData_Vec& getColumn(int i)
     {
         return (&col0)[i];
     }
 };
 
-struct Cls_d849a0
+struct NiBSplineBasisData
 {
     int unk00;
     int unk04;
@@ -358,22 +358,23 @@ struct Cls_d849a0
     int unk14;
     int unk18;
     int unk1c;
-    Vec_d849a0 m_20;
-    Vec_d849a0 m_30;
-    Vec_d849a0 m_40;
-    Vec_d849a0 m_50;
-    Rot_d849a0 m_60;
-    Vec_d849a0 m_90;
+    NiBSplineBasisData_Vec m_20;
+    NiBSplineBasisData_Vec m_30;
+    NiBSplineBasisData_Vec m_40;
+    NiBSplineBasisData_Vec m_50;
+    NiBSplineBasisData_Rot m_60;
+    NiBSplineBasisData_Vec m_90;
     unsigned short unkA0;
     unsigned char m_a2;
-    void SetBasis(const Vec_d849a0& a1, const Vec_d849a0& a2, const Vec_d849a0& a3);
+    void SetBasis(const NiBSplineBasisData_Vec& a1, const NiBSplineBasisData_Vec& a2, const NiBSplineBasisData_Vec& a3);
 };
 
 // Stores a1 and a2 into m_50 and m_90, initializes m_20, m_30, m_40 to the identity basis, and builds the m_60 rotation from a3 and m_a2.
 // @fnv 0x00d849a0
+// src: XBOX_DEBUG_PDB 0x00d849a0
 // pdb: NiBSplineBasisData::SetBasis | NiBSplineBasisData.obj | debug, upstream name already matches, high, not renamed: the link is the existing name itself, so its spelling stays
 // pdb params: pkBasisDegree3
-void Cls_d849a0::SetBasis(const Vec_d849a0& a1, const Vec_d849a0& a2, const Vec_d849a0& a3)
+void NiBSplineBasisData::SetBasis(const NiBSplineBasisData_Vec& a1, const NiBSplineBasisData_Vec& a2, const NiBSplineBasisData_Vec& a3)
 {
     m_50.q = a1.q;
     m_90.q = a2.q;
@@ -384,15 +385,15 @@ void Cls_d849a0::SetBasis(const Vec_d849a0& a1, const Vec_d849a0& a2, const Vec_
     m_30(1) = 1.0f;
     m_40(2) = 1.0f;
 
-    Rot_d849a0& rot = m_60;
+    NiBSplineBasisData_Rot& rot = m_60;
     int n = m_a2;
     rot.getColumn(n).q = a3.q;
     int i1 = (n + 1) % 3;
 
-    Perp_d849a0(rot.getColumn(n), rot.getColumn(i1));
+    SetBasis_00d849a0(rot.getColumn(n), rot.getColumn(i1));
     rot.getColumn(i1).normalize3();
 
     int i2 = (n + 2) % 3;
     rot.getColumn(i2).setCross(rot.getColumn(n), rot.getColumn(i1));
 }
-}  // namespace fnv_00d849a0
+}  // namespace fnv_SetBasis

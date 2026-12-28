@@ -140,7 +140,7 @@ class FOPipboyManager : public FORenderedMenu
   public:
     bool IsUnk28Set();
     bool GetByteAtOffsetB9();
-    FORenderedMenu* FUN_00704370();
+    FORenderedMenu* GetPipboyManager_00704370();
 };
 class TileListBoxCalls
 {
@@ -180,7 +180,7 @@ class Tile : public TileListBoxCalls
     static Menu* FindMenuById(int);
     Tile* ReadFile(const char*);
     Menu* GetMenu();
-    NiNode* GetModel_0056c7f0();
+    NiNode* GetNode_0056c7f0();
 };
 int GetTileValueID(const char*, int);
 int Warning(const char*, ...);
@@ -191,7 +191,7 @@ class TileShaderProperty
   public:
     NiTexture* BGSCameraShot_GetLocationNode();
     void SetTextureImage(NiTexture*);
-    void FUN_007700d0(bool);
+    void SetFlagAt91(bool);
 };
 class NiAVObject
 {
@@ -262,7 +262,7 @@ class NiNode : public NiAVObject
     virtual void vfn_e0();
     virtual void vfn_e4();
     virtual void RemoveObject(NiAVObject*);
-    unsigned int FUN_0043b480();
+    unsigned int GetArrayCount();
     NiAVObject* GetAt(unsigned int);
 };
 class MapMarkerData
@@ -527,11 +527,11 @@ template <class T> class ListBox
     void SetSelectedTile(Tile*, bool);
     void ClearSelection(bool);
     void BSSimpleArray_BSStringT_char_1024_BSSimpleArray();
-    void FUN_007a1c90();
-    void FUN_007a27f0();
-    void FUN_007a36e0();
-    void FUN_007a43a0();
-    void FUN_007a50f0();
+    void ConstructListBox_Class();
+    void ConstructListBox_007a27f0();
+    void ListBox_TESObjectREFR_Construct();
+    void ListBox_BGSQuestObjective_View();
+    void ListBox_TESChallenge();
 };
 template <> void ListBox<TESQuest*>::ClearSelection(bool);
 class Menu
@@ -557,7 +557,7 @@ class Menu
     static bool ReadMenuDefinition(const char*, Menu*);
     void SetTileMenu(TileMenu*, bool);
     void SetMenuVisibility(bool);
-    Tile* FUN_00726070();
+    Tile* BSstrcat_00726070();
 };
 class MapMenu : public Menu
 {
@@ -644,7 +644,7 @@ class MapMenu : public Menu
     void SetTileMenu(TileMenu*, bool);
     void SetMenuVisibility(bool);
 };
-extern const double DAT_01074f68, DAT_010301a8;
+extern const double kDouble_850, kUnreferencedDouble;
 void MapMenu_RenderLocalMapGrid(bool);
 class Calendar
 {
@@ -660,22 +660,22 @@ struct SystemLocaleState
 extern SystemLocaleState gSystemLocaleState;
 extern Calendar g_calendar;
 int BSstrcmp(const char*, const char*);
-extern SettingT_GameSettingCollection_ DAT_011d1da8, DAT_011d3f64, DAT_011d45f4, DAT_011d3414, DAT_011d2f10,
-    DAT_011d3180, DAT_011d4cfc, DAT_011d27a8, DAT_011d3798, DAT_011d3210, DAT_011d21e4;
-extern int DAT_011da354, DAT_011da358, DAT_011da350, DAT_011da34c, DAT_011da35c;
-extern MapMenu* DAT_011da368;
+extern SettingT_GameSettingCollection_ sTravel, sMakeActiveQuest, sPlayAudio, sTune, sStopAudio,
+    sPlaceMarker, sShowLocation, sShowAllNotes, sShowActiveNotes, sNextChallenge, sData;
+extern int g_iMapTitleTrait, g_iMapValueTrait, g_iMapXTrait, g_iMapYTrait, g_iMapMagnificationTrait;
+extern MapMenu* g_pkMenu79B_011da368;
 extern PlayerCharacter* g_thePlayer;
 extern TimeGlobal g_timeGlobal;
 extern OSGlobals* g_osGlobals;
-extern bool DAT_011da36c, DAT_011da36d, DAT_011da36f, DAT_011da408;
-extern signed char DAT_011da36e;
-extern unsigned int DAT_011da40c;
-extern int DAT_011da344, DAT_011da348, DAT_011da360;
-extern SettingT<INISettingCollection> DAT_011da3b8;
-extern SettingT_GameSettingCollection_ DAT_011d47bc, DAT_011d4438, DAT_011d4960, DAT_011d33a8, DAT_011d4f54,
-    DAT_011d3a2c, DAT_011d34f8, DAT_011d3684, DAT_011d4a38, DAT_011d48e8, DAT_011db458, DAT_011db37c;
-extern SettingT_GameSettingCollection_* DAT_011a03e4[3];
-extern SettingT_GameSettingCollection_ DAT_011d38ac, DAT_011d204c, DAT_011d5020, DAT_011d28a4, DAT_011d4aec;
+extern bool g_bWorldMapNeedsRebuild, g_bShowChallengeList, g_bMapDialogPending, g_bMapDialogPromptShown;
+extern signed char g_cMapTabMode;
+extern unsigned int g_uiMapDialogPauseTime;
+extern int g_iB79B820ValueTrait_011da344, g_iMapSelectedTrait, g_iMapCurrentTabTrait;
+extern SettingT<INISettingCollection> bRenderLocalMapContinually;
+extern SettingT_GameSettingCollection_ fNoteGreyOutTime, sMoveMarkerQuestion_011d4438, sMoveMarker_011d4960, sRemoveMarker_011d33a8, sLeaveMarker_011d4f54,
+    sSetMarkerQuestion_011d3a2c, sYes_011d34f8, sNo_011d3684, sTravelQuestion_011d4a38, sNoFastTravelUndiscovered_011d48e8, fMiniBurstDuration_011db458, fMiniBurstIntensity_011db37c;
+extern SettingT_GameSettingCollection_* g_apMapTabModeSettings[3];
+extern SettingT_GameSettingCollection_ sLocalMapTabText, sWorldMapTabText, sQuestsTabText, sMiscTabText, sCommsTabText_011d4aec;
 int MapMenu_GetClassStatic();
 InterfaceManager* InterfaceManager_GetSingleton();
 bool InterfaceManager_Has360Controller();

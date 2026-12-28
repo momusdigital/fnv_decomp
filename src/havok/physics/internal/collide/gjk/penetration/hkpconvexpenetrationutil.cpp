@@ -24,7 +24,7 @@ struct Obj
     int m_iThirdValue;
     int m_auiShapeKeys[4];
     Entry m_usTrailingValue[4];
-    void ProcessEntries_00e2d440();
+    void InitializeTetrahedronHull();
     void SetEntries(const hkVector4* a, const hkVector4* b, const hkVector4* c);
 };
 
@@ -41,11 +41,11 @@ void Obj::SetEntries(const hkVector4* aVecA, const hkVector4* aVecB, const hkVec
         m_usTrailingValue[iIndex].m_iThirdValue = aVecC[iIndex];
         m_usTrailingValue[iIndex].m_flag = 0;
     }
-    ProcessEntries_00e2d440();
+    InitializeTetrahedronHull();
     m_iThirdValue = 0;
 }
 
-struct FUN_00df9c40_Obj
+struct PushVectorTriple_Class
 {
     int unk00;
     int unk04;
@@ -81,7 +81,7 @@ struct FUN_00df9c40_Obj
 
 // Stores the three __m128 values from src into the arrays at unk68, unk60 and unk64 at index unk6C, then increments unk6C.
 // @fnv 0x00df9c40
-void FUN_00df9c40_Obj::PushVectorTriple(const __m128* src)
+void PushVectorTriple_Class::PushVectorTriple(const __m128* src)
 {
     int idx = this->unk6C;
     this->unk68[idx] = src[0];
@@ -90,7 +90,7 @@ void FUN_00df9c40_Obj::PushVectorTriple(const __m128* src)
     this->unk6C = idx + 1;
 }
 
-struct S00cd7530_SimdReal
+struct Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_SimdReal
 {
     __m128 m_vValue;
     __forceinline operator float() const
@@ -101,20 +101,20 @@ struct S00cd7530_SimdReal
     }
 };
 
-struct S00cd7530_Vec
+struct Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec
 {
     __m128 m_vComponents;
-    __forceinline void setSub4(const S00cd7530_Vec& a, const S00cd7530_Vec& b)
+    __forceinline void setSub4(const Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec& a, const Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec& b)
     {
         m_vComponents = _mm_sub_ps(a.m_vComponents, b.m_vComponents);
     }
-    __forceinline S00cd7530_SimdReal dot3(const S00cd7530_Vec& a) const
+    __forceinline Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_SimdReal dot3(const Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec& a) const
     {
         __m128 m = _mm_mul_ps(m_vComponents, a.m_vComponents);
         __m128 y = _mm_shuffle_ps(m, m, 0x55);
         __m128 xy = _mm_add_ss(y, m);
         __m128 z = _mm_shuffle_ps(m, m, 0xaa);
-        S00cd7530_SimdReal r;
+        Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_SimdReal r;
         r.m_vValue = _mm_add_ss(z, xy);
         return r;
     }
@@ -122,17 +122,17 @@ struct S00cd7530_Vec
 
 struct P
 {
-    const S00cd7530_Vec* p;
+    const Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec* p;
     P()
     {}
 };
 struct Mid
 {
-    const S00cd7530_Vec* p;
+    const Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec* p;
     Mid()
     {}
 };
-__forceinline void scalarDots(const S00cd7530_Vec& Q, const S00cd7530_Vec& R, float& QQ, float& RR, float& QR)
+__forceinline void scalarDots(const Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec& Q, const Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec& R, float& QQ, float& RR, float& QR)
 {
     QQ = Q.dot3(Q);
     _mm_store_ss(&RR, R.dot3(R).m_vValue);
@@ -148,14 +148,14 @@ void Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates(P pos, P t0,
         __int64 pair;
         struct
         {
-            const S00cd7530_Vec* t2;
+            const Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec* t2;
             float* result;
         } v;
     } tail;
     tail.pair = packedTail;
-    S00cd7530_Vec Q;
+    Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec Q;
     Q.setSub4((*t0.p), *t1.p);
-    S00cd7530_Vec R;
+    Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec R;
     R.setSub4((*tail.v.t2), *t1.p);
     float QQ, RR, QR;
     scalarDots(Q, R, QQ, RR, QR);
@@ -166,7 +166,7 @@ void Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates(P pos, P t0,
     if (Det > 0.0f)
     {
         const float invDet = 1.0f / Det;
-        S00cd7530_Vec relPos;
+        Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec relPos;
         relPos.setSub4(*t1.p, (*pos.p));
         const float sq = relPos.dot3(Q);
         const float sr = relPos.dot3(R);
@@ -178,7 +178,7 @@ void Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates(P pos, P t0,
     }
     else
     {
-        S00cd7530_Vec S;
+        Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec S;
         S.setSub4((*t0.p), (*tail.v.t2));
         const float SS = S.dot3(S);
         if (QQ >= RR)
@@ -188,7 +188,7 @@ void Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates(P pos, P t0,
                 tail.v.result[1] = 0.0f;
                 if (SS > 0.0f)
                 {
-                    S00cd7530_Vec relPos;
+                    Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec relPos;
                     relPos.setSub4((*pos.p), (*tail.v.t2));
                     const float t = relPos.dot3(S) / SS;
                     tail.v.result[0] = t;
@@ -202,7 +202,7 @@ void Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates(P pos, P t0,
             }
             else
             {
-                S00cd7530_Vec relPos;
+                Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec relPos;
                 relPos.setSub4((*pos.p), *t1.p);
                 const float t = relPos.dot3(Q) / QQ;
                 tail.v.result[0] = t;
@@ -214,7 +214,7 @@ void Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates(P pos, P t0,
         {
             if (SS >= RR)
             {
-                S00cd7530_Vec relPos;
+                Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec relPos;
                 relPos.setSub4((*pos.p), (*tail.v.t2));
                 const float t = relPos.dot3(S) / SS;
                 tail.v.result[0] = t;
@@ -223,9 +223,9 @@ void Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates(P pos, P t0,
             }
             else
             {
-                S00cd7530_Vec relPos;
+                Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_Vec relPos;
                 relPos.setSub4((*pos.p), *t1.p);
-                const S00cd7530_SimdReal dot = relPos.dot3(R);
+                const Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates_SimdReal dot = relPos.dot3(R);
                 tail.v.result[0] = 0.0f;
                 const float t = float(dot) / RR;
                 tail.v.result[2] = t;
@@ -235,10 +235,10 @@ void Hkpconvexpenetrationutil_ComputeTriangleBarycentricCoordinates(P pos, P t0,
     }
 }
 
-extern const double DAT_01032980;
-extern const double DAT_010dbb40;
+extern const double kDouble_0p0001;
+extern const double kDouble_0p0002;
 
-struct S00dfa940_Entry
+struct BuildSimplexWithRetries_Entry
 {
     hkVector4 m_iThirdValue;
     hkVector4 m_kPointA;
@@ -246,7 +246,7 @@ struct S00dfa940_Entry
     int m_flag;
 };
 
-struct S00dfa940_Simplex
+struct BuildSimplexWithRetries_Simplex
 {
     int m_iWordAt00;
     int m_iWordAt04;
@@ -256,7 +256,7 @@ struct S00dfa940_Simplex
     int m_14;
     int m_18;
     int m_1c;
-    S00dfa940_Entry m_usTrailingValue[0xBA];
+    BuildSimplexWithRetries_Entry m_usTrailingValue[0xBA];
     int m_t0;
     int m_t1;
     int m_t2;
@@ -268,7 +268,7 @@ struct S00dfa940_Simplex
 
 double rand01();
 
-struct S00dfa940_Solver
+struct BuildSimplexWithRetries_Solver
 {
     int unk00;
     int unk04;
@@ -297,31 +297,31 @@ struct S00dfa940_Solver
     int m_6c;
 
     int BuildSimplexWithRetries(int a1);
-    int ProcessAndReturnValue_00df9fe0(int a1, int* out);
-    void UpdateState_00df9b50(int idx, S00dfa940_Entry* e);
-    int ComputeValues_00df9c90(S00dfa940_Simplex* o, int idx, S00dfa940_Entry* e, int* out);
-    void ProcessEntries_00df9d90(S00dfa940_Simplex* o, int idx, int a1);
+    int BuildTetrahedron(int a1, int* out);
+    void GetMinkowskiSupportVertex(int idx, BuildSimplexWithRetries_Entry* e);
+    int TryToExpandPolytope(BuildSimplexWithRetries_Simplex* o, int idx, BuildSimplexWithRetries_Entry* e, int* out);
+    void S__OwnerP(BuildSimplexWithRetries_Simplex* o, int idx, int a1);
 };
 
-// Loops building simplex entries until FUN_00df9fe0/FUN_00df9c90 give a result; on result 3 retries up to 0x14 times, adding an offset to m_30; returns status.
+// Loops building simplex entries until BuildTetrahedron/TryToExpandPolytope give a result; on result 3 retries up to 0x14 times, adding an offset to m_30; returns status.
 // @fnv 0x00dfa940
 // src: GUESS 0x00dfa940 (confidence: medium)
 // pdb: hkpConvexPenetrationUtil::calculatePenetrationDepth | hkpConvexPenetrationUtil.obj | retail, object-file run extension, low
 // pdb params: output
 // pdb locals: gjkStatus, we, random
-int S00dfa940_Solver::BuildSimplexWithRetries(int a1)
+int BuildSimplexWithRetries_Solver::BuildSimplexWithRetries(int a1)
 {
-    S00dfa940_Simplex simplex;
+    BuildSimplexWithRetries_Simplex simplex;
     hkVector4 tmp;
     int res;
     int vi;
     int ret;
-    S00dfa940_Entry* e;
+    BuildSimplexWithRetries_Entry* e;
 
     for (;;)
     {
         res = 0;
-        if (ProcessAndReturnValue_00df9fe0(a1, &res) == 1)
+        if (BuildTetrahedron(a1, &res) == 1)
         {
             ret = res;
             if (ret != 3)
@@ -333,8 +333,8 @@ int S00dfa940_Solver::BuildSimplexWithRetries(int a1)
             vi = simplex.GetNearestEntry();
             e = &simplex.m_usTrailingValue[simplex.m_num++];
             e->m_flag = 0;
-            UpdateState_00df9b50(vi, e);
-            if (ComputeValues_00df9c90(&simplex, vi, e, &res) != 1)
+            GetMinkowskiSupportVertex(vi, e);
+            if (TryToExpandPolytope(&simplex, vi, e, &res) != 1)
             {
                 for (;;)
                 {
@@ -348,8 +348,8 @@ int S00dfa940_Solver::BuildSimplexWithRetries(int a1)
                     simplex.m_num++;
                     e = &simplex.m_usTrailingValue[n];
                     e->m_flag = 0;
-                    UpdateState_00df9b50(vi, e);
-                    if (ComputeValues_00df9c90(&simplex, vi, e, &res) == 1)
+                    GetMinkowskiSupportVertex(vi, e);
+                    if (TryToExpandPolytope(&simplex, vi, e, &res) == 1)
                         break;
                 }
             }
@@ -365,7 +365,7 @@ int S00dfa940_Solver::BuildSimplexWithRetries(int a1)
         if (m_5c >= 0x14)
             goto out;
         m_6c = 0;
-        float f = (float)((rand01() - DAT_01032980) * DAT_010dbb40);
+        float f = (float)((rand01() - kDouble_0p0001) * kDouble_0p0002);
         tmp.x = f;
         tmp.y = f;
         tmp.z = f;
@@ -373,7 +373,7 @@ int S00dfa940_Solver::BuildSimplexWithRetries(int a1)
         m_30 = tmp;
     }
 done:
-    ProcessEntries_00df9d90(&simplex, vi, a1);
+    S__OwnerP(&simplex, vi, a1);
 out:
     return ret;
 }
@@ -381,9 +381,9 @@ out:
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 #include <windows.h>
-extern DWORD DAT_0126835c;
+extern DWORD g_pMonitorStream_0126835c;
 
-struct S_00dfaac0_TimerCommand
+struct hkCalculatePenetrationDepth_TimerCommand
 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
@@ -395,15 +395,15 @@ struct S_00dfaac0_TimerCommand
     }
 };
 
-struct S_00dfaac0_MonitorStream
+struct hkCalculatePenetrationDepth_MonitorStream
 {
     char* m_kRayStart;
     char* m_kRayEnd;
     char* m_pRayCursor;
     char* m_pCurrentCommand;
-    static S_00dfaac0_MonitorStream& GetMonitorStream()
+    static hkCalculatePenetrationDepth_MonitorStream& GetMonitorStream()
     {
-        return *(S_00dfaac0_MonitorStream*)TlsGetValue(DAT_0126835c);
+        return *(hkCalculatePenetrationDepth_MonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     }
     bool memoryAvailable() const
     {
@@ -413,7 +413,7 @@ struct S_00dfaac0_MonitorStream
     {
         if (memoryAvailable())
         {
-            S_00dfaac0_TimerCommand* h = (S_00dfaac0_TimerCommand*)m_kRayEnd;
+            hkCalculatePenetrationDepth_TimerCommand* h = (hkCalculatePenetrationDepth_TimerCommand*)m_kRayEnd;
             h->m_pCommandName = name;
             _ReadWriteBarrier();
             h->setTime();
@@ -422,10 +422,10 @@ struct S_00dfaac0_MonitorStream
     }
 };
 
-struct __declspec(align(16)) S_00dfaac0_Penetration
+struct __declspec(align(16)) hkCalculatePenetrationDepth_Penetration
 {
     int unk00;
-    S_00dfaac0_Penetration(int a, int b, const hkTransform& t, float f, int c, int d, int e, int g);
+    hkCalculatePenetrationDepth_Penetration(int a, int b, const hkTransform& t, float f, int c, int d, int e, int g);
     int BuildSimplexWithRetries(int out);
     int unk04;
     int unk08;
@@ -458,7 +458,7 @@ struct __declspec(align(16)) S_00dfaac0_Penetration
 
 int __cdecl Geometry_RefineClosestPointsByDirectionSampling(int a, int b, const hkTransform& t, int c, int d, int out);
 
-// Constructs a Penetration object and calls FUN_00dfa940; if it returns 3, calls FUN_00e2db70 and returns 1, otherwise returns the original result.
+// Constructs a Penetration object and calls BuildSimplexWithRetries; if it returns 3, calls Geometry_RefineClosestPointsByDirectionSampling and returns 1, otherwise returns the original result.
 // @fnv 0x00dfaac0
 // src: XBOX_RETAIL_PDB 0x00dfaac0
 // pdb: hkCalculatePenetrationDepth | hkpConvexPenetrationUtil.obj | retail, string-set bridge, high
@@ -466,25 +466,25 @@ int __cdecl Geometry_RefineClosestPointsByDirectionSampling(int a, int b, const 
 // pdb locals: penDepth
 int __cdecl hkCalculatePenetrationDepth(int shapeA, int shapeB, const hkTransform& btoa, float epsTol, int pointsAinA, int pointsBinB, int simplex, int simplexSize, int output)
 {
-    S_00dfaac0_MonitorStream::GetMonitorStream().timer("TtPenetration");
-    S_00dfaac0_Penetration penetration(shapeA, shapeB, btoa, epsTol, pointsAinA, pointsBinB, simplex, simplexSize);
+    hkCalculatePenetrationDepth_MonitorStream::GetMonitorStream().timer("TtPenetration");
+    hkCalculatePenetrationDepth_Penetration penetration(shapeA, shapeB, btoa, epsTol, pointsAinA, pointsBinB, simplex, simplexSize);
     int result = penetration.BuildSimplexWithRetries(output);
     if (result == 3)
     {
         Geometry_RefineClosestPointsByDirectionSampling(shapeA, shapeB, btoa, pointsAinA, pointsBinB, output);
         result = 1;
     }
-    S_00dfaac0_MonitorStream::GetMonitorStream().timer("Et");
+    hkCalculatePenetrationDepth_MonitorStream::GetMonitorStream().timer("Et");
     return result;
 }
 
 extern "C"
 {
     void** hkMemoryRouter_getInstance();
-    void Object_ProcessEntries_00e2d6c0(void*, void*, void*, void*, void*);
+    void FindClosestPointsBetweenHulls(void*, void*, void*, void*, void*);
 }
 
-extern "C" const __m128 DAT_010c44d0;
+extern "C" const __m128 negateMask_010c44d0;
 
 struct Arg1
 {
@@ -582,10 +582,10 @@ struct Item
         m_unk6C = u6c;
     }
 
-    int ProcessAndReturnValue_00df9fe0(LocalStruct70* s, int* arr);
-    void UpdateState_00df9b50(int field2ff0, Entry* entry);
-    int ComputeValues_00df9c90(const WorkObject& obj, int field2ff0, Entry* entry, int* arr);
-    void ProcessEntries_00df9d90(WorkObject* obj, int field2ff0, LocalStruct70* s);
+    int BuildTetrahedron(LocalStruct70* s, int* arr);
+    void GetMinkowskiSupportVertex(int field2ff0, Entry* entry);
+    int TryToExpandPolytope(const WorkObject& obj, int field2ff0, Entry* entry, int* arr);
+    void S__OwnerP(WorkObject* obj, int field2ff0, LocalStruct70* s);
 };
 
 struct WorkArray
@@ -606,7 +606,7 @@ struct WorkArray
 // pdb: hkCalcMultiPenetrationDepth | hkpConvexPenetrationUtil.obj | retail, object-file run extension, low
 // pdb params: transformA, shapeA, shapeBs, numShapeBs, aTb, pointsOut
 // pdb locals: workData, direction, gjkStatii, gjkOut, gjkStatus, output
-int hkTransform_ProcessEntries_00dfaba0(const hkTransform* transform, Arg1* arg1, Arg2** arg2, int count, const hkTransform* arg4,
+int FindContactsAgainstConvexShapes(const hkTransform* transform, Arg1* arg1, Arg2** arg2, int count, const hkTransform* arg4,
                  OutItem** arg5)
 {
     WorkArray storage;
@@ -628,7 +628,7 @@ int hkTransform_ProcessEntries_00dfaba0(const hkTransform* transform, Arg1* arg1
             item->m_arg5 = arg5[i];
             item->init(arg1, arg2[i], *arg4, 0.0001f, item->m_vec70, item->m_vecB0, item->m_vecF0, 0);
 
-            if (item->ProcessAndReturnValue_00df9fe0(&local_s, arr) == 1)
+            if (item->BuildTetrahedron(&local_s, arr) == 1)
             {
                 count--;
             }
@@ -656,7 +656,7 @@ int hkTransform_ProcessEntries_00dfaba0(const hkTransform* transform, Arg1* arg1
         bool flag;
         do
         {
-            Object_ProcessEntries_00e2d6c0(&buffer[0].m_obj, &buffer[1].m_obj, &out_vec, &buffer[0].m_field2ff0, &buffer[1].m_field2ff0);
+            FindClosestPointsBetweenHulls(&buffer[0].m_obj, &buffer[1].m_obj, &out_vec, &buffer[0].m_field2ff0, &buffer[1].m_field2ff0);
             flag = false;
             Item* pItem = buffer;
             for (int i = 0; i < count; ++i, ++pItem)
@@ -666,8 +666,8 @@ int hkTransform_ProcessEntries_00dfaba0(const hkTransform* transform, Arg1* arg1
                     continue;
                 }
                 Entry* entry = pItem->m_obj.allocEntry();
-                pItem->UpdateState_00df9b50(pItem->m_field2ff0, entry);
-                if (pItem->ComputeValues_00df9c90(pItem->m_obj, pItem->m_field2ff0, entry, &arr[i]) == 1)
+                pItem->GetMinkowskiSupportVertex(pItem->m_field2ff0, entry);
+                if (pItem->TryToExpandPolytope(pItem->m_obj, pItem->m_field2ff0, entry, &arr[i]) == 1)
                 {
                     if (arr[i] == 3)
                     {
@@ -686,13 +686,13 @@ int hkTransform_ProcessEntries_00dfaba0(const hkTransform* transform, Arg1* arg1
     float neg_w = -out_vec.w;
     hkVector4 neg_vec_v;
     neg_vec_v = out_vec;
-    __m128 neg_vec = _mm_xor_ps(*(__m128*)&neg_vec_v, DAT_010c44d0);
+    __m128 neg_vec = _mm_xor_ps(*(__m128*)&neg_vec_v, negateMask_010c44d0);
     float f10 = arg1->float10;
 
     Item* pItem = buffer;
     for (int i = 0; i < count; ++i, ++pItem)
     {
-        pItem->ProcessEntries_00df9d90(&pItem->m_obj, pItem->m_field2ff0, &local_s);
+        pItem->S__OwnerP(&pItem->m_obj, pItem->m_field2ff0, &local_s);
 
         __m128 normal_y;
         __m128 normal_x, normal_z;

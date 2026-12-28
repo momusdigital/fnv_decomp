@@ -6,7 +6,7 @@ extern "C"
     __declspec(dllimport) int __stdcall GO(unsigned int id, void* out);
 }
 
-struct FUN_00aff000_tbl
+struct GetValue_tbl
 {
     char pad[0x10];
     unsigned int m10;
@@ -15,7 +15,7 @@ struct FUN_00aff000_tbl
 
 // Calls GO with m10; on success stores the returned 64-bit value through param and returns 0, otherwise stores 0 and returns 4.
 // @fnv 0x00aff000
-unsigned int FUN_00aff000_tbl::GetValue(unsigned int* param)
+unsigned int GetValue_tbl::GetValue(unsigned int* param)
 {
     unsigned int res;
     unsigned __int64 local;

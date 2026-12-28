@@ -8,6 +8,6 @@ class FlameProjectile : public Projectile
 public:
     FlameProjectile();
     virtual bool IsProximityDetonationTriggered();
-    void LoadGame_009b3f00(BGSLoadFormBuffer* apLoadGameBuffer);
-    void RevertBGS_009b3f50(BGSLoadFormBuffer* apLoadGameBuffer);
+    void FlameProjectile_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void FlameProjectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 };

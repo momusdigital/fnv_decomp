@@ -2,7 +2,7 @@
 
 #include "astarsearch.h"
 
-struct FUN_00996840_shell
+struct AStarNodeMap_GetBucketIndex_Class
 {
     unsigned int __thiscall AStarNodeMap_GetBucketIndex(unsigned int a);
 };
@@ -11,7 +11,7 @@ struct FUN_00996840_shell
 // src: COMMUNITY 0x00996840
 // pdb: BSScrapArray<AStarNode<CombatPlanNode *,CombatPlanLink *> *,1024>::_Deallocate | CombatPlanner.obj | debug, object-file run extension, low
 // pdb params: apBuffer
-unsigned int __thiscall FUN_00996840_shell::AStarNodeMap_GetBucketIndex(unsigned int auiValue)
+unsigned int __thiscall AStarNodeMap_GetBucketIndex_Class::AStarNodeMap_GetBucketIndex(unsigned int auiValue)
 {
     return auiValue % 0x7f7;
 }

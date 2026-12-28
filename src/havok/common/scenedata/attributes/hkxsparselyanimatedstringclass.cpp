@@ -3,7 +3,7 @@
 // src/havok/common/scenedata/attributes/hkxsparselyanimatedstringclass.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/scenedata/attributes/hkxsparselyanimatedstringclass.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00e01900_Allocator
+struct S__Allocator_Allocator
 {
     virtual void unk0();
     virtual void unk4();
@@ -12,33 +12,33 @@ struct S_00e01900_Allocator
     virtual void ReturnMemory(void* p, int nbytes);
 };
 
-struct S_00e01900_Router
+struct S__Allocator_Router
 {
     int unk0;
     int unk4;
     int unk8;
     int unkC;
-    S_00e01900_Allocator* m_pStreamAllocator;
-    static S_00e01900_Router& hkMemoryRouter_getInstance();
-    S_00e01900_Allocator& heap()
+    S__Allocator_Allocator* m_pStreamAllocator;
+    static S__Allocator_Router& hkMemoryRouter_getInstance();
+    S__Allocator_Allocator& heap()
     {
         return *m_pStreamAllocator;
     }
 };
 
-struct S_00e01900_Ref
+struct S__Allocator_Ref
 {
     void* m_ptr;
-    void Object_UpdateFields_00cb0c00() throw();
-    ~S_00e01900_Ref() throw()
+    void release_00cb0c00() throw();
+    ~S__Allocator_Ref() throw()
     {
-        Object_UpdateFields_00cb0c00();
+        release_00cb0c00();
     }
 };
 
 template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
 {
-        { S_00e01900_Allocator& alloc = S_00e01900_Router::hkMemoryRouter_getInstance().heap();
+        { S__Allocator_Allocator& alloc = S__Allocator_Router::hkMemoryRouter_getInstance().heap();
         T* p = m_data;
         int n = m_iElementCount;
         for (int i = 0; i < n; i++)
@@ -56,24 +56,24 @@ template <class T, class A> __forceinline hkArray<T, A>::~hkArray()
     
 }
 
-struct S_00e01900_Base
+struct hkBaseObject_Base
 {
     short m_usMemSizeAndFlags;
     short m_sReferenceCount;
-    virtual ~S_00e01900_Base() throw()
+    virtual ~hkBaseObject_Base() throw()
     {}
 };
 
-struct __declspec(novtable) FUN_00e01900 : S_00e01900_Base
+struct __declspec(novtable) S__Allocator_Class : hkBaseObject_Base
 {
-    hkArray<S_00e01900_Ref> m_refs;
+    hkArray<S__Allocator_Ref> m_refs;
     hkArray<int> m_auiHeaderValues;
-    ~FUN_00e01900() throw();
+    ~S__Allocator_Class() throw();
 };
 
 // @fnv 0x00e01900
 // pdb: hkxSparselyAnimatedString::~hkxSparselyAnimatedString | hkxSparselyAnimatedStringClass.obj | retail, object-file run extension, low
-FUN_00e01900::~FUN_00e01900() throw()
+S__Allocator_Class::~S__Allocator_Class() throw()
 {}
 
 struct CpuAllocator
@@ -95,15 +95,16 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00e01900();
-    CpuObject* FUN_00e019a0(unsigned int flags);
+    void S__Allocator_Class();
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00e01900, then if bit 0 of flags is set, invokes the allocator's virtual method on this with size, and returns this.
+// Calls S__Allocator_Class, then if bit 0 of flags is set, invokes the allocator's virtual method on this with size, and returns this.
 // @fnv 0x00e019a0
+// src: EXE 0x00e019a0
 // pdb: hkxSparselyAnimatedString::`scalar deleting destructor' | hkxSparselyAnimatedStringClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00e019a0(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e01900();
+    S__Allocator_Class();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

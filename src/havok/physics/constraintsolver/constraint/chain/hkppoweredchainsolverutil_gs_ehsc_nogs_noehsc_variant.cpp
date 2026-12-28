@@ -8,7 +8,7 @@
 
 // src/havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00df0810_Channel
+struct CopyChannelValue_Channel
 {
     float value1;
     float value2;
@@ -16,12 +16,12 @@ struct FUN_00df0810_Channel
     int unk0c;
     int unk10;
 };
-struct FUN_00df0810_Source
+struct CopyChannelValue_Source
 {
     unsigned char modes;
-    FUN_00df0810_Channel channels[3];
+    CopyChannelValue_Channel channels[3];
 };
-struct FUN_00df0810_Dest
+struct CopyChannelValue_Dest
 {
     int unk00;
     int unk04;
@@ -30,7 +30,7 @@ struct FUN_00df0810_Dest
     float values[3];
     int unk1c;
 };
-void __cdecl CopyChannelValue(int index, int channel, FUN_00df0810_Source* sources, FUN_00df0810_Dest* dests);
+void __cdecl CopyChannelValue(int index, int channel, CopyChannelValue_Source* sources, CopyChannelValue_Dest* dests);
 #include <xmmintrin.h>
 #include "../../../../../../include/hkAabb.h"
 static __forceinline void CopyHelper(__m128* d, const void* s)
@@ -487,13 +487,13 @@ struct __declspec(align(16)) BufB
     float f0bc;
 };
 extern void __cdecl ResetJacobianRows(int a, int b, void* c, void* d);
-extern void __cdecl Object_ProcessEntries_00df07c0(int a, void* b);
+extern void __cdecl ZeroLockedAxisVelocities(int a, void* b);
 extern void __cdecl _hkMatrix6SetTranspose(void* a, void* b);
-extern void __cdecl hkMatrix3_ProcessEntries_00e29470(void* a, void* b, int c);
+extern void __cdecl MultiplyBlockMatrices(void* a, void* b, int c);
 extern void __cdecl Object_SubtractVectorBundles(void* a, void* b);
-extern void __cdecl Runtime_ForwardCall_00e298f0(void* a, void* b);
-extern float DAT_0104da4c;
-void __cdecl Hkppoweredchainsolverutil_UpdateState_00df0870(int arg0, ObjF* __restrict obj, int arg2, __m128* arg3, int* arg4);
+extern void __cdecl InvertSixByMatrix(void* a, void* b);
+extern float LC_EPS;
+void __cdecl FactorPoweredChainRow(int arg0, ObjF* __restrict obj, int arg2, __m128* arg3, int* arg4);
 struct MatrixGroup
 {
     char data0[0xc0];
@@ -509,8 +509,8 @@ struct InputStruct
     char pad2[8];
     hkAabb* aabbs;
 };
-extern "C" void __cdecl hkVector4_ComputeValues_00e29510(void* out, const void* matrix, const void* in);
-void __cdecl hkAabb_ProcessEntries_00df11a0(InputStruct* a, hkAabb* out);
+extern "C" void __cdecl TransformVectorPairByBlockMatrix(void* out, const void* matrix, const void* in);
+void __cdecl ForwardSubstituteChain(InputStruct* a, hkAabb* out);
 
 template <class T> class Slot
 {
@@ -637,8 +637,8 @@ struct PoweredChain
 };
 
 // @fnv 0x00df1260
-// src: GUESS 0x00df1260 (confidence: low)
-extern "C" void __cdecl Object_ProcessEntries_00df1260(PoweredChain* chain, int* chosenConstraint, int* chosenAxis, float* chosenImpulse)
+// src: GUESS 0x00df1260 (confidence: high)
+extern "C" void __cdecl FindWorstMotorLimitViolation(PoweredChain* chain, int* chosenConstraint, int* chosenAxis, float* chosenImpulse)
 {
     const Quad8* target = chain->m_velocities + 1;
     float worst = 0.0f;
@@ -649,7 +649,7 @@ extern "C" void __cdecl Object_ProcessEntries_00df1260(PoweredChain* chain, int*
     for (int i = chain->m_iConstraintCount - 1; i >= 0; i--)
     {
         Quad8 product;
-        hkVector4_ComputeValues_00e29510(&product, &chain->m_kMatrices[i].m_kMiddle, &accum);
+        TransformVectorPairByBlockMatrix(&product, &chain->m_kMatrices[i].m_kMiddle, &accum);
         accum.setSub8(target[i], product);
         for (int axis = 0; axis < 3; axis++)
         {

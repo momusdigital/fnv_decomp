@@ -8,7 +8,7 @@
 
 #include <emmintrin.h>
 
-extern double DAT_01012060;
+extern double _gModifierZero_01012060;
 
 class FnvVehicleState
 {
@@ -23,7 +23,7 @@ class FnvVehicleDefaultVelocityDamper : public hkpVehicleDefaultVelocityDamper
 };
 
 // @fnv 0x00e43ae0
-// src: HAVOK_SRC 0x00e43ae0
+// src: XBOX_RETAIL_PDB 0x00e43ae0
 // pdb: hkpVehicleDefaultVelocityDamper::applyVelocityDamping | hkpVehicleDefaultVelocityDamper.obj | retail, upstream name already matches, high
 // pdb params: deltaTime, vehicle
 // pdb locals: exp_time, newAngVel
@@ -53,7 +53,7 @@ void __thiscall FnvVehicleDefaultVelocityDamper::hkpVehicleDefaultVelocityDamper
         factor = 1.0f - this->m_collisionSpinDamping * deltaTime;
     else
         factor = 1.0f - this->m_normalSpinDamping * deltaTime;
-    factor = (float)((factor < DAT_01012060) ? 0.0 : (double)factor);
+    factor = (float)((factor < _gModifierZero_01012060) ? 0.0 : (double)factor);
 
     const float& fr = factor;
     __m128 s = _mm_load_ss(&fr);

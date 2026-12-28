@@ -18,32 +18,32 @@
 #include "../../../../../../../include/Vec4.h"
 #include "../../../../../../../include/hkVector4.h"
 #include <string.h>
-struct FUN_00e3b720_s
+struct hkpConstraintData_View
 {
     int pad0[3];
     int m_iElementCount;  // +0xc
     int pad1[3];
     int m_uiItemCount;  // +0x1c
-    void getConstraintInfo_00e3b720(int* info) const;
+    void getConstraintInfo(int* info) const;
 };
-struct FUN_00e3b7d0_first
+struct hkpPoweredChainData_first
 {
     int pad[7];
     int count;
 };
-struct FUN_00e3b7d0_second
+struct hkpPoweredChainData_second
 {
     int pad[7];
     unsigned char* data;
 };
-struct FUN_00e3b7d0_object
+struct disableMotor_Class
 {
     int pad0[3];
-    FUN_00e3b7d0_first* first;
+    hkpPoweredChainData_first* first;
     int pad1[8];
-    FUN_00e3b7d0_second* second;
+    hkpPoweredChainData_second* second;
 };
-void hkpPoweredChainData_disableMotor(FUN_00e3b7d0_object* instance, int constraintIndex, int motorIndex);
+void hkpPoweredChainData_disableMotor(disableMotor_Class* instance, int constraintIndex, int motorIndex);
 int __cdecl ReturnConstant_102();
 class hkRefObjE3B8
 {
@@ -63,23 +63,23 @@ class hkBaseE3B8 : public hkRefObjE3B8
     hkBaseE3B8() throw() : m_pOwnerObject(0)
     {}
 };
-struct FUN_00d21ce0_cls
+struct hkpBridgeConstraintAtom_init_Class
 {
     unsigned short m_type;
     unsigned short unk02;
     int unk04;
     int unk08;
 
-    FUN_00d21ce0_cls() throw()
+    hkpBridgeConstraintAtom_init_Class() throw()
     {
         m_type = 1;
     }
     void hkpBridgeConstraintAtom_init(void* owner) throw();
 };
-class FUN_00e3b8f0 : public hkBaseE3B8
+class hkpPoweredChainData_View : public hkBaseE3B8
 {
   public:
-    FUN_00d21ce0_cls m_link;
+    hkpBridgeConstraintAtom_init_Class m_link;
     hkArray<void*> m_items;
     float m_24;
     float m_28;
@@ -89,30 +89,30 @@ class FUN_00e3b8f0 : public hkBaseE3B8
     float m_38;
     float m_3c;
 
-    FUN_00e3b8f0() throw();
-    virtual ~FUN_00e3b8f0() throw();
+    hkpPoweredChainData_View() throw();
+    virtual ~hkpPoweredChainData_View() throw();
 };
-class FUN_00e3b9a0
+class hkpPoweredChainData_Class
 {
   public:
-    ~FUN_00e3b9a0() throw();
+    ~hkpPoweredChainData_Class() throw();
 };
-class hkMemoryAllocatorXe3c210
+class DestroyObject_hkMemoryAllocatorX
 {
   public:
-    virtual ~hkMemoryAllocatorXe3c210() throw();
+    virtual ~DestroyObject_hkMemoryAllocatorX() throw();
     virtual void* AllocateMemoryBlock(int iNumBytes) throw();
     virtual void ReleaseBlock(void* p, int iNumBytes) throw();
 };
-class hkObje3c210 : public FUN_00e3b9a0
+class DestroyObject_hkObj : public hkpPoweredChainData_Class
 {
   public:
-    hkObje3c210* DestroyObject(unsigned int uiFlags) throw();
+    DestroyObject_hkObj* DestroyObject(unsigned int uiFlags) throw();
 
     static void operator delete(void* p) throw()
     {
-        reinterpret_cast<hkMemoryAllocatorXe3c210*>((&hkMemoryRouter::getInstance())->m_heap)
-            ->ReleaseBlock(p, static_cast<hkObje3c210*>(p)->GetAllocationSize());
+        reinterpret_cast<DestroyObject_hkMemoryAllocatorX*>((&hkMemoryRouter::getInstance())->m_heap)
+            ->ReleaseBlock(p, static_cast<DestroyObject_hkObj*>(p)->GetAllocationSize());
     }
     int GetAllocationSize() const
     {
@@ -121,11 +121,11 @@ class hkObje3c210 : public FUN_00e3b9a0
 };
 
 #include <xmmintrin.h>
-__declspec(align(16)) extern const float DAT_010c44d0[4];
+__declspec(align(16)) extern const float negateMask_010c44d0[4];
 
 // @fnv 0x00e3b680
-// src: GUESS 0x00e3b680 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00e3b680(const Vec4& b, const Vec4& a, Vec4& r)
+// src: GUESS 0x00e3b680 (confidence: medium)
+static __declspec(noinline) void ComputeQuaternionDeltaError_00e3b680(const Vec4& b, const Vec4& a, Vec4& r)
 {
     {
         __m128 v1 = reinterpret_cast<const __m128&>(a);
@@ -149,20 +149,20 @@ static __declspec(noinline) void Object_UpdateFields_00e3b680(const Vec4& b, con
     __m128 q = _mm_add_ps(_mm_shuffle_ps(p, p, 0x4e), p);
     __m128 w = _mm_add_ps(_mm_shuffle_ps(q, q, 0xb1), q);
     if (_mm_movemask_ps(w) & 1)
-        reinterpret_cast<__m128&>(r) = _mm_xor_ps(reinterpret_cast<__m128&>(r), *(const __m128*)DAT_010c44d0);
+        reinterpret_cast<__m128&>(r) = _mm_xor_ps(reinterpret_cast<__m128&>(r), *(const __m128*)negateMask_010c44d0);
 }
 
 extern volatile int g_a, g_b, g_r;
-void caller_e3b680()
+void ComputeQuaternionDeltaError()
 {
-    Object_UpdateFields_00e3b680(*(Vec4*)g_b, *(Vec4*)g_a, *(Vec4*)g_r);
+    ComputeQuaternionDeltaError_00e3b680(*(Vec4*)g_b, *(Vec4*)g_a, *(Vec4*)g_r);
 }
 
 inline void* operator new(unsigned int, void* p)
 {
     return p;
 }
-extern const __m128 DAT_010c4c00;
+extern const __m128 negateMask_010c4c00;
 struct Rotation
 {
     hkVector4 col[3];
@@ -261,8 +261,8 @@ struct MemoryAllocator
 void __cdecl hkArrayUtil__reserve(MemoryAllocator*, void*, int, int);
 void __cdecl ResizeAudioStream(void*, void*, int);
 extern "C" void __cdecl AppendEventRecord(const QueryInput*, QueryOutput*, char*, int);
-char* __cdecl _tolower_00dd13d0(char*);
-char* __cdecl Object_GetElementAddress_00dd13e0(char*, int);
+char* __cdecl SkipSchemaHeader(char*);
+char* __cdecl GetChainMatrixTriple(char*, int);
 void __cdecl hkLoadVelocityAccumulators(QueryInput*);
 void __cdecl hkStabilizedBallSocketConstraintBuildJacobian_noSchema(hkVector4*, hkVector4*, float, QueryInput*, char*);
 void __cdecl Hkpbuildjacobianfromatoms_ComputeJacobianInverseEffectiveMass(hkVector4*, QueryInput*, char*, float*);
@@ -399,7 +399,7 @@ __forceinline char* angularAndKeep(char* lin, QueryOutput& out, int n, char*& ke
 {
     char* p = out.jacobian;
     keep = lin;
-    return Object_GetElementAddress_00dd13e0(p, n);
+    return GetChainMatrixTriple(p, n);
 }
 static __forceinline ConstraintInfo& getInfo(hkpPoweredChainData& chain, int i)
 {
@@ -413,11 +413,11 @@ static __forceinline void* motorStep(hkpPoweredChainData* chain, char* solverRes
     return reinterpret_cast<RuntimeAccessor>((*reinterpret_cast<void***>(chain))[10])(chain, solverResults);
 }
 // @fnv 0x00e3ba40
-// src: XBOX_PDB 0x00e3ba40
+// src: XBOX_RETAIL_PDB 0x00e3ba40
 // pdb: hkpPoweredChainData::buildJacobian | hkpPoweredChainData.obj | retail, vtable slot, high
 // pdb params: inNotValid, out
 // pdb locals: newIn, accumulators, angularJacobiansBase, numConstraints, linearJacobians, motorsState, baseAccum, chainInstance, assertBuf, ostr, posA, posB, positionError, target_wTnb, constraintSpace, rotB, deltaTarget, rotA, target_wTob, constrainedDofW, motorIn, motorOut, params
-void hkpPoweredChainData::buildJacobian_00e3ba40(const QueryInput& inNotValid, QueryOutput& out)
+void hkpPoweredChainData::buildJacobian(const QueryInput& inNotValid, QueryOutput& out)
 {
     AppendEventRecord(&inNotValid, &out, inNotValid.runtime, 8);
     QueryInput query = inNotValid;
@@ -437,7 +437,7 @@ void hkpPoweredChainData::buildJacobian_00e3ba40(const QueryInput& inNotValid, Q
     query.transformB = &first->transform;
     char* schema = out.jacobian;
     char* jacobian;
-    char* states = angularAndKeep(_tolower_00dd13d0(schema), out, count, jacobian);
+    char* states = angularAndKeep(SkipSchemaHeader(schema), out, count, jacobian);
     for (int i = 0; i < count; ++i)
     {
         query.offsetA = query.offsetB;
@@ -456,8 +456,8 @@ void hkpPoweredChainData::buildJacobian_00e3ba40(const QueryInput& inNotValid, Q
             jacobian += 0x90;
         }
         hkVector4 rotationA, rotationB;
-        rotationA.FUN_00cb26e0(reinterpret_cast<hkRotation*>(&query.transformA->r[0]));
-        rotationB.FUN_00cb26e0(reinterpret_cast<hkRotation*>(&query.transformB->r[0]));
+        rotationA.SetFromRotation_00cb26e0(reinterpret_cast<hkRotation*>(&query.transformA->r[0]));
+        rotationB.SetFromRotation_00cb26e0(reinterpret_cast<hkRotation*>(&query.transformB->r[0]));
         if (getInfo(*this, i).switched)
         {
             hkVector4 tmp;
@@ -490,15 +490,15 @@ void hkpPoweredChainData::buildJacobian_00e3ba40(const QueryInput& inNotValid, Q
         previous->z = target.z;
         previous->w = target.w;
         hkVector4 error, oldError;
-        Object_UpdateFields_00e3b680(reinterpret_cast<const Vec4&>(rotationB), reinterpret_cast<const Vec4&>(targetWorld),
+        ComputeQuaternionDeltaError_00e3b680(reinterpret_cast<const Vec4&>(rotationB), reinterpret_cast<const Vec4&>(targetWorld),
                      reinterpret_cast<Vec4&>(error));
-        Object_UpdateFields_00e3b680(reinterpret_cast<const Vec4&>(rotationB), reinterpret_cast<const Vec4&>(oldTargetWorld),
+        ComputeQuaternionDeltaError_00e3b680(reinterpret_cast<const Vec4&>(rotationB), reinterpret_cast<const Vec4&>(oldTargetWorld),
                      reinterpret_cast<Vec4&>(oldError));
         error.m_vComponents = _mm_sub_ps(error.m_vComponents, oldError.m_vComponents);
         if (getInfo(*this, i).switched)
         {
-            error.m_vComponents = _mm_xor_ps(error.m_vComponents, DAT_010c4c00);
-            oldError.m_vComponents = _mm_xor_ps(oldError.m_vComponents, DAT_010c4c00);
+            error.m_vComponents = _mm_xor_ps(error.m_vComponents, negateMask_010c4c00);
+            oldError.m_vComponents = _mm_xor_ps(oldError.m_vComponents, negateMask_010c4c00);
         }
         Rotation axes;
         axes.hkRotation_set(&rotationB);

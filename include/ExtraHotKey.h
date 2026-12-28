@@ -9,7 +9,7 @@ public:
     ExtraHotKey();
     ExtraHotKey(char key);
     bool Compare(BSExtraData* apCompare);
-    bool Compare_00432540(BSExtraData* apCompare);
+    bool ExtraHotKey_Compare(BSExtraData* apCompare);
 
     char cKey;
 };

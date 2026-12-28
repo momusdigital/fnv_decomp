@@ -129,14 +129,14 @@ class PassReference
     }
 };
 
-extern const char DAT_010bb750[];
-extern "C" const char DAT_010A1E50[];
+extern const char str_DecalOffset[];
+extern "C" const char kDistantLODConstantName[];
 extern const char kSkinWorldViewProjTranspose[];
 extern const char kBoneMatrix3[];
-extern const char DAT_010bb744[];
-extern const char g_011c72c0_arg1[];
-extern const float DAT_012021d0[];
-extern const float DAT_012021c0[];
+extern const char str_DecalFade[];
+extern const char sD3DDevice_default[];
+extern const float g_afDecalOffset[];
+extern const float g_afDecalFade[];
 
 class GeometryDecalShader : public BSShader
 {
@@ -154,6 +154,7 @@ class GeometryDecalShader : public BSShader
 };
 
 // @fnv 0x00bcbf00
+// src: XBOX_RETAIL_PDB 0x00bcbf00
 // pdb: GeometryDecalShader::GeometryDecalShader | GeometryDecalShader.obj | retail, upstream name already matches, high
 // pdb locals: ui
 GeometryDecalShader::GeometryDecalShader()
@@ -187,84 +188,84 @@ void GeometryDecalShader::CreateConstantMaps()
     {
         m_spPixelConstantMap = new NiD3DShaderConstantMap(m_pkD3DRenderer, 2u);
         ((NiD3DShaderConstantMap*)m_spPixelConstantMap.m_pObject)
-            ->SetConstant(DAT_010bb750, 0x10000007, 0, 15, 1, g_011c72c0_arg1, 16, 4, DAT_012021d0, false);
+            ->SetConstant(str_DecalOffset, 0x10000007, 0, 15, 1, sD3DDevice_default, 16, 4, g_afDecalOffset, false);
     }
     if (!m_spVertexConstantMap.m_pObject)
     {
         m_spVertexConstantMap = new NiD3DShaderConstantMap(m_pkD3DRenderer, 0u);
         ((NiD3DShaderConstantMap*)m_spVertexConstantMap.m_pObject)
-            ->SetConstant(DAT_010A1E50, 0x20000009, 0, 0, 4, 0, 0, 0, 0, false);
-        m_pkPass0 = LookupConstantMapEntry((NiD3DShaderConstantMap*)m_spVertexConstantMap.m_pObject, DAT_010A1E50);
+            ->SetConstant(kDistantLODConstantName, 0x20000009, 0, 0, 4, 0, 0, 0, 0, false);
+        m_pkPass0 = LookupConstantMapEntry((NiD3DShaderConstantMap*)m_spVertexConstantMap.m_pObject, kDistantLODConstantName);
         ((NiD3DShaderConstantMap*)m_spVertexConstantMap.m_pObject)
-            ->AddConstant8(kSkinWorldViewProjTranspose, 0x20000009, 1, g_011c72c0_arg1, 0, 0, 0, false);
+            ->AddConstant8(kSkinWorldViewProjTranspose, 0x20000009, 1, sD3DDevice_default, 0, 0, 0, false);
         m_pkPass1 =
             LookupConstantMapEntry((NiD3DShaderConstantMap*)m_spVertexConstantMap.m_pObject, kSkinWorldViewProjTranspose);
         ((NiD3DShaderConstantMap*)m_spVertexConstantMap.m_pObject)
             ->SetConstant(kBoneMatrix3, 0x20000009, 0x120000, 44, 54, 0, 0, 0, 0, false);
         m_pkPass2 = LookupConstantMapEntry((NiD3DShaderConstantMap*)m_spVertexConstantMap.m_pObject, kBoneMatrix3);
         ((NiD3DShaderConstantMap*)m_spVertexConstantMap.m_pObject)
-            ->SetConstant(DAT_010bb744, 0x10000007, 0, 31, 1, g_011c72c0_arg1, 16, 4, DAT_012021c0, false);
+            ->SetConstant(str_DecalFade, 0x10000007, 0, 31, 1, sD3DDevice_default, 16, 4, g_afDecalFade, false);
     }
 }
 
-extern NiGPUProgram* DAT_012021e0;
-extern NiGPUProgram* DAT_012021e4;
+extern NiGPUProgram* g_spDecalShaderDeclaration;
+extern NiGPUProgram* g_spSkinnedDecalShaderDeclaration;
 
-struct FUN_00bcbc90_shell
+struct GetShaderDecl_Class
 {
     NiGPUProgram* GeometryDecalShader_GetShaderDecl(void* apGeometry, void* apProperty);
 };
 
 // @fnv 0x00bcbc90
-// src: XBOX_PDB 0x00bcbc90
+// src: XBOX_DEBUG_PDB 0x00bcbc90
 // pdb: GeometryDecalShader::GetShaderDecl | GeometryDecalShader.obj | debug, upstream name already matches, high
 // pdb params: apGeometry, apProperty
-NiGPUProgram* __thiscall FUN_00bcbc90_shell::GeometryDecalShader_GetShaderDecl(void* apGeometry, void* apProperty)
+NiGPUProgram* __thiscall GetShaderDecl_Class::GeometryDecalShader_GetShaderDecl(void* apGeometry, void* apProperty)
 {
-    return *(NiGPUProgram**)((char*)apGeometry + 0xbc) ? DAT_012021e4 : DAT_012021e0;
+    return *(NiGPUProgram**)((char*)apGeometry + 0xbc) ? g_spSkinnedDecalShaderDeclaration : g_spDecalShaderDeclaration;
 }
 
-extern NiGPUProgram* DAT_012021e0;
-extern NiGPUProgram* DAT_012021e4;
+extern NiGPUProgram* g_spDecalShaderDeclaration;
+extern NiGPUProgram* g_spSkinnedDecalShaderDeclaration;
 
-struct FUN_00bcbc70_shell : public GeometryDecalShader
+struct ReloadShaders_Class : public GeometryDecalShader
 {
     void __thiscall GeometryDecalShader_LoadShaders();
     void __thiscall GeometryDecalShader_ReloadShaders();
 };
 
 // @fnv 0x00bcbc70
-// src: XBOX_PDB 0x00bcbc70
+// src: XBOX_RETAIL_PDB 0x00bcbc70
 // pdb: GeometryDecalShader::ReloadShaders | GeometryDecalShader.obj | retail, upstream name already matches, high
-void __thiscall FUN_00bcbc70_shell::GeometryDecalShader_ReloadShaders()
+void __thiscall ReloadShaders_Class::GeometryDecalShader_ReloadShaders()
 {
     GeometryDecalShader_LoadShaders();
-    void(__thiscall * fn)(FUN_00bcbc70_shell*) = *(void(__thiscall**)(FUN_00bcbc70_shell*))(*(char**)this + 0x13c);
+    void(__thiscall * fn)(ReloadShaders_Class*) = *(void(__thiscall**)(ReloadShaders_Class*))(*(char**)this + 0x13c);
     fn(this);
 }
 
 void __cdecl _delete(void*, unsigned int);
-struct FUN_00bcb210_shell
+struct GeometryDecalShader_Class
 {
-    void FUN_00bcb210();
+    void GeometryDecalShader_View();
 };
-struct FUN_00bcc070_shell
+struct GeometryDecalShader_ScalarDtor_Class
 {
     void* GeometryDecalShader_ScalarDtor(unsigned int);
 };
-// Calls FUN_00bcb210 on this, frees this with _delete when bit 0 of a is set, and returns this.
+// Calls GeometryDecalShader_View on this, frees this with _delete when bit 0 of a is set, and returns this.
 // @fnv 0x00bcc070
 // src: XBOX_RETAIL_PDB 0x00bcc070
 // pdb: GeometryDecalShader::`scalar deleting destructor' | GeometryDecalShader.obj | retail, object-file gap fill, high
-void* FUN_00bcc070_shell::GeometryDecalShader_ScalarDtor(unsigned int a)
+void* GeometryDecalShader_ScalarDtor_Class::GeometryDecalShader_ScalarDtor(unsigned int a)
 {
-    ((FUN_00bcb210_shell*)this)->FUN_00bcb210();
+    ((GeometryDecalShader_Class*)this)->GeometryDecalShader_View();
     if (a & 1)
         _delete(this, 0x90);
     return this;
 }
 
-struct FUN_00bcb4d0_shell : public GeometryDecalShader
+struct LoadShaders_Class : public GeometryDecalShader
 {
     void GeometryDecalShader_LoadShaders();
 };
@@ -276,7 +277,7 @@ struct ShaderSourceInfo
 };
 void* _fnv_zlib_memset(void*, int, int);
 int _sprintf_s(char*, unsigned int, const char*, ...);
-extern const char DAT_01063f48[];
+extern const char shader_1[];
 
 inline void AssignRef(PassReference& dst, const PassReference& src)
 {
@@ -294,7 +295,7 @@ inline void AssignRef(PassReference& dst, const PassReference& src)
 // src: XBOX_RETAIL_PDB 0x00bcb4d0
 // pdb: GeometryDecalShader::LoadShaders | GeometryDecalShader.obj | retail, string-set bridge, high
 // pdb locals: PSbaseParam, ptempFName, ptarget, pcacheFName, VSbaseParam, VSbaseSParam
-void FUN_00bcb4d0_shell::GeometryDecalShader_LoadShaders()
+void LoadShaders_Class::GeometryDecalShader_LoadShaders()
 {
     char pTempFileName[260];
     const char* pPixelShaderProfile;
@@ -304,11 +305,11 @@ void FUN_00bcb4d0_shell::GeometryDecalShader_LoadShaders()
     ShaderSourceInfo VSbaseParam;
     VSbaseParam.path = "lighting\\2x\\v\\decal.v.hlsl";
     VSbaseParam.macros[0] = "DECAL";
-    VSbaseParam.macros[1] = g_011c72c0_arg1;
+    VSbaseParam.macros[1] = sD3DDevice_default;
     VSbaseParam.macros[2] = "GEOMDECAL";
-    VSbaseParam.macros[3] = g_011c72c0_arg1;
+    VSbaseParam.macros[3] = sD3DDevice_default;
     VSbaseParam.macros[4] = "MAXDECALS";
-    VSbaseParam.macros[5] = DAT_01063f48;
+    VSbaseParam.macros[5] = shader_1;
     VSbaseParam.macros[6] = 0;
     _fnv_zlib_memset(&VSbaseParam.macros[7], 0, 0x2c);
     BSShader::GetShaderPath(VSbaseParam.path, pCacheFileName);
@@ -318,7 +319,7 @@ void FUN_00bcb4d0_shell::GeometryDecalShader_LoadShaders()
 
     ShaderSourceInfo vsSkinnedParams = {
         "lighting\\2x\\v\\decal.v.hlsl",
-        {"DECAL", g_011c72c0_arg1, "GEOMDECAL", g_011c72c0_arg1, "MAXDECALS", DAT_01063f48, "SKIN", g_011c72c0_arg1}};
+        {"DECAL", sD3DDevice_default, "GEOMDECAL", sD3DDevice_default, "MAXDECALS", shader_1, "SKIN", sD3DDevice_default}};
     BSShader::GetShaderPath(vsSkinnedParams.path, pCacheFileName);
     _sprintf_s(pTempFileName, 0x104, "GDECALS.vso");
     pShaderPasses[1] =
@@ -328,11 +329,11 @@ void FUN_00bcb4d0_shell::GeometryDecalShader_LoadShaders()
     ShaderSourceInfo PSbaseParam;
     PSbaseParam.path = "lighting\\2x\\p\\decal.p.hlsl";
     PSbaseParam.macros[0] = "DECAL";
-    PSbaseParam.macros[1] = g_011c72c0_arg1;
+    PSbaseParam.macros[1] = sD3DDevice_default;
     PSbaseParam.macros[2] = "GEOMDECAL";
-    PSbaseParam.macros[3] = g_011c72c0_arg1;
+    PSbaseParam.macros[3] = sD3DDevice_default;
     PSbaseParam.macros[4] = "MAXDECALS";
-    PSbaseParam.macros[5] = DAT_01063f48;
+    PSbaseParam.macros[5] = shader_1;
     PSbaseParam.macros[6] = 0;
     _fnv_zlib_memset(&PSbaseParam.macros[7], 0, 0x2c);
     BSShader::GetShaderPath(PSbaseParam.path, pCacheFileName);
@@ -398,7 +399,7 @@ class D3DRenderStateGroup
     void SetNodeValue(int a, int b, int c);
 };
 
-D3DRenderStateGroup* __cdecl FUN_00e7f5d0();
+D3DRenderStateGroup* __cdecl GetFreeRenderStateGroup();
 
 // The shared pass currently omits the indexed stage setter. Keep only that
 // declaration here, inheriting the shared layout and all other methods.
@@ -443,7 +444,7 @@ struct PtrPass
     }
 };
 
-extern const float DAT_01200458;
+extern const float g_fDecalDepthBias;
 
 struct DecalCls : public BSShader
 {
@@ -459,7 +460,7 @@ struct DecalCls : public BSShader
 
 // Configures both passes: builds missing stages, assigns shaders, and sets map constants via SetNodeValue.
 // @fnv 0x00bcb7f0
-// src: COMMUNITY 0x00bcb7f0
+// src: XBOX_RETAIL_PDB 0x00bcb7f0
 // pdb: GeometryDecalShader::PresetPasses | GeometryDecalShader.obj | retail, upstream name already matches, high
 // pdb locals: sppass, spstage
 void DecalCls::GeometryDecalShader_PresetPasses()
@@ -481,34 +482,34 @@ void DecalCls::GeometryDecalShader_PresetPasses()
     spRenderPass->m_spVertexShader = m_spVertexShaders[0].m_pObject;
     spRenderPass->m_spPixelShader = m_spPixelShaders[0].m_pObject;
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0xa8, 15, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0x1b, 1, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0x13, 9, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0x14, 6, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0xf, 1, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0x19, 5, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0x18, 0, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0xe, 0, 1);
     {
-        float fConst = DAT_01200458;
+        float fConst = g_fDecalDepthBias;
         int iConstBits = *(int*)&fConst;
         if (!spRenderPass->m_pkRenderStateGroup)
-            spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+            spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
         spRenderPass->m_pkRenderStateGroup->SetNodeValue(0xc3, iConstBits, 1);
     }
 
@@ -525,35 +526,35 @@ void DecalCls::GeometryDecalShader_PresetPasses()
     spRenderPass->m_spVertexShader = m_spVertexShaders[1].m_pObject;
     spRenderPass->m_spPixelShader = m_spPixelShaders[1].m_pObject;
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0xa8, 15, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0x1b, 1, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0x13, 9, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0x14, 6, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0xf, 1, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0x19, 5, 1);
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0x18, 0, 1);
     {
-        float fConst = DAT_01200458;
+        float fConst = g_fDecalDepthBias;
         int iConstBits = *(int*)&fConst;
         if (!spRenderPass->m_pkRenderStateGroup)
-            spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+            spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
         spRenderPass->m_pkRenderStateGroup->SetNodeValue(0xc3, iConstBits, 1);
     }
     if (!spRenderPass->m_pkRenderStateGroup)
-        spRenderPass->m_pkRenderStateGroup = FUN_00e7f5d0();
+        spRenderPass->m_pkRenderStateGroup = GetFreeRenderStateGroup();
     spRenderPass->m_pkRenderStateGroup->SetNodeValue(0xe, 0, 1);
 }
 
@@ -583,19 +584,19 @@ struct ShaderInput
     int unk08;
     ShaderParams* unk0c;
 };
-extern GlobalRendererState* DAT_0126f74c;
+extern GlobalRendererState* g_pCurrentShaderObject_0126f74c;
 
 // Copies the shader parameter into the pass's name storage, then applies render state changes.
 // @fnv 0x00bcbcb0
 void __stdcall ApplyShaderInputToPass(ShaderInput* apInput)
 {
-    NiD3DPass* pPass = DAT_0126f74c->unk24->unk04;
+    NiD3DPass* pPass = g_pCurrentShaderObject_0126f74c->unk24->unk04;
     *reinterpret_cast<int*>(&pPass->m_szName[4]) = apInput->unk0c->unk7c;
     pPass->ApplyRenderStateChanges(false);
 }
 
 struct NiRenderer;
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* g_pkRenderer_011f9508;
 NiGPUProgram* __cdecl NiDX9ShaderDeclaration_Create(NiRenderer*, unsigned int, unsigned int);
 struct ProgramView : NiGPUProgram
 {
@@ -662,24 +663,24 @@ inline void SetProgram(NiGPUProgram*& destination, NiGPUProgram* object)
 // pdb locals: pshader
 GeometryDecalShader* __cdecl GeometryDecalShader_CreateShader()
 {
-    SetProgram(DAT_012021e0, NiDX9ShaderDeclaration_Create(DAT_011f9508, 2, 1));
-    SetProgram(DAT_012021e4, NiDX9ShaderDeclaration_Create(DAT_011f9508, 4, 1));
-    static_cast<ProgramView*>(DAT_012021e0)->SetEntry(0, 0, 0, 2, 0);
-    static_cast<ProgramView*>(DAT_012021e0)->SetEntry(1, 3, 3, 2, 0);
-    static_cast<ProgramView*>(DAT_012021e0)->Finish();
-    static_cast<ProgramView*>(DAT_012021e4)->SetEntry(0, 0, 0, 2, 0);
-    static_cast<ProgramView*>(DAT_012021e4)->SetEntry(1, 1, 1, 3, 0);
-    static_cast<ProgramView*>(DAT_012021e4)->SetEntry(2, 2, 2, 4, 0);
-    static_cast<ProgramView*>(DAT_012021e4)->SetEntry(3, 3, 3, 2, 0);
-    static_cast<ProgramView*>(DAT_012021e4)->Finish();
+    SetProgram(g_spDecalShaderDeclaration, NiDX9ShaderDeclaration_Create(g_pkRenderer_011f9508, 2, 1));
+    SetProgram(g_spSkinnedDecalShaderDeclaration, NiDX9ShaderDeclaration_Create(g_pkRenderer_011f9508, 4, 1));
+    static_cast<ProgramView*>(g_spDecalShaderDeclaration)->SetEntry(0, 0, 0, 2, 0);
+    static_cast<ProgramView*>(g_spDecalShaderDeclaration)->SetEntry(1, 3, 3, 2, 0);
+    static_cast<ProgramView*>(g_spDecalShaderDeclaration)->Finish();
+    static_cast<ProgramView*>(g_spSkinnedDecalShaderDeclaration)->SetEntry(0, 0, 0, 2, 0);
+    static_cast<ProgramView*>(g_spSkinnedDecalShaderDeclaration)->SetEntry(1, 1, 1, 3, 0);
+    static_cast<ProgramView*>(g_spSkinnedDecalShaderDeclaration)->SetEntry(2, 2, 2, 4, 0);
+    static_cast<ProgramView*>(g_spSkinnedDecalShaderDeclaration)->SetEntry(3, 3, 3, 2, 0);
+    static_cast<ProgramView*>(g_spSkinnedDecalShaderDeclaration)->Finish();
     GeometryDecalShader* shader = new GeometryDecalShader;
     shader->Initialize();
-    static_cast<FUN_00bcb4d0_shell*>(shader)->GeometryDecalShader_LoadShaders();
+    static_cast<LoadShaders_Class*>(shader)->GeometryDecalShader_LoadShaders();
     for (unsigned int i = 0; i < 2; ++i)
         NiD3DPass::CreateD3DPass(shader->m_spPasses[i]);
     shader->SetupPasses();
     shader->InitShaderConstants();
-    shader->UseShaderDeclaration(reinterpret_cast<NiD3DShaderDeclaration*>(DAT_012021e0));
+    shader->UseShaderDeclaration(reinterpret_cast<NiD3DShaderDeclaration*>(g_spDecalShaderDeclaration));
     return shader;
 }
 
@@ -898,9 +899,9 @@ struct Fx_Color
 {
     float r, g, b, a;
 };
-extern Fx_Mgr** DAT_011f91e0;
-extern int DAT_011f4288[];
-extern float DAT_01016248;
+extern Fx_Mgr** g_pkSh651Pass;
+extern int g_defaultBound[];
+extern float kFloat_0p5_01016248;
 __forceinline float fx_pow10(float x)
 {
     float r = 1.0f;
@@ -917,13 +918,13 @@ __forceinline float fx_pow10(float x)
 }
 inline void fx_dispatch44(Fx_Hook* h, Fx_Mgr* m, int l, int e, Fx_Param* a0, int* v, int* p)
 {
-    if (h && reinterpret_cast<Fx_State*>(DAT_0126f74c)->unk44)
-        h->Call(reinterpret_cast<Fx_State*>(DAT_0126f74c)->unk44, m, l, 0, e, a0, 0, v, p, 0, 1);
+    if (h && reinterpret_cast<Fx_State*>(g_pCurrentShaderObject_0126f74c)->unk44)
+        h->Call(reinterpret_cast<Fx_State*>(g_pCurrentShaderObject_0126f74c)->unk44, m, l, 0, e, a0, 0, v, p, 0, 1);
 }
 inline void fx_dispatch5c(Fx_Hook* h, Fx_Mgr* m, int l, int e, Fx_Param* a0, int* v, int* p)
 {
-    if (h && reinterpret_cast<Fx_State*>(DAT_0126f74c)->unk5c)
-        h->Call(reinterpret_cast<Fx_State*>(DAT_0126f74c)->unk5c, m, l, 0, e, a0, 0, v, p, 0, 1);
+    if (h && reinterpret_cast<Fx_State*>(g_pCurrentShaderObject_0126f74c)->unk5c)
+        h->Call(reinterpret_cast<Fx_State*>(g_pCurrentShaderObject_0126f74c)->unk5c, m, l, 0, e, a0, 0, v, p, 0, 1);
 }
 // Runs the sub-object, sets a global color from s->unkc0, stores 1-pow10(unkbc) and unk28, then dispatches hooks unk30 and unk34.
 // @fnv 0x00bcbce0
@@ -932,49 +933,49 @@ inline void fx_dispatch5c(Fx_Hook* h, Fx_Mgr* m, int l, int e, Fx_Param* a0, int
 // pdb locals: pgeometry, worldTransform, apRenderPass, pkGDProp, worldBound, pbufferData, pskin
 void Fx_Self::UpdateColorAndPower(Fx_Param* apParam)
 {
-    Fx_Mgr* m = *DAT_011f91e0;
+    Fx_Mgr* m = *g_pkSh651Pass;
     int* v = &m->unk68;
     int* p = m->unk20;
     if (!p)
-        p = DAT_011f4288;
+        p = g_defaultBound;
     int e = m->unkb8->unk34;
     int l = m->unkbc;
     Fx_Sub* pSub = apParam->unk0c;
     unk18->Fx_Run(v, 0);
-    Fx_Color* pGlobalColor = reinterpret_cast<Fx_Color*>(const_cast<float*>(DAT_012021d0));
+    Fx_Color* pGlobalColor = reinterpret_cast<Fx_Color*>(const_cast<float*>(g_afDecalOffset));
     Fx_Color c;
     switch (pSub->unkc0)
     {
     case 0:
         c.r = 0.0f;
-        c.g = DAT_01016248;
+        c.g = kFloat_0p5_01016248;
         c.b = 0.0f;
-        c.a = DAT_01016248;
+        c.a = kFloat_0p5_01016248;
         *pGlobalColor = c;
         break;
     case 1:
-        c.r = DAT_01016248;
-        c.g = DAT_01016248;
+        c.r = kFloat_0p5_01016248;
+        c.g = kFloat_0p5_01016248;
         c.b = 0.0f;
-        c.a = DAT_01016248;
+        c.a = kFloat_0p5_01016248;
         *pGlobalColor = c;
         break;
     case 2:
         c.r = 0.0f;
-        c.g = DAT_01016248;
-        c.b = DAT_01016248;
-        c.a = DAT_01016248;
+        c.g = kFloat_0p5_01016248;
+        c.b = kFloat_0p5_01016248;
+        c.a = kFloat_0p5_01016248;
         *pGlobalColor = c;
         break;
     case 3:
-        c.r = DAT_01016248;
-        c.g = DAT_01016248;
-        c.b = DAT_01016248;
-        c.a = DAT_01016248;
+        c.r = kFloat_0p5_01016248;
+        c.g = kFloat_0p5_01016248;
+        c.b = kFloat_0p5_01016248;
+        c.a = kFloat_0p5_01016248;
         *pGlobalColor = c;
         break;
     }
-    float* h = const_cast<float*>(DAT_012021c0);
+    float* h = const_cast<float*>(g_afDecalFade);
     volatile float pw = fx_pow10(pSub->unkbc);
     h[0] = 1.0f - pw;
     h[1] = pSub->unk28;

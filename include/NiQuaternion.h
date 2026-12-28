@@ -38,7 +38,7 @@ public:
     }
 
     NiQuaternion ScaleFourComponents(float scalar) const;
-    void FUN_00a38560();
+    void MakeUnitLength_00a38560();
     void NiQuaternion_ToRotation(Mat112* matrix);
 
     void SetW(float value);

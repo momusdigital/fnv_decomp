@@ -88,8 +88,8 @@ class BSAudio
     BSSoundHandle GetSoundHandleByEditorID(const char* editorID, unsigned int flags, int value);
     BSSoundHandle GetSoundHandleByEditorID(const char* editorID, unsigned int flags, bool value);
     BSSoundHandle GetSoundHandleByFilePath(const char* apFilename, unsigned int aiTypeFlags, void*);
-    BSSoundHandle GetSoundHandleByFormID_00ad73b0(unsigned int formID, unsigned int flags);
-    BSSoundHandle GetSoundHandleByFormID_00ad73b0(int formID, int flags);
+    BSSoundHandle BSAudio_GetSoundHandleByNumericID(unsigned int formID, unsigned int flags);
+    BSSoundHandle BSAudio_GetSoundHandleByNumericID(int formID, int flags);
     weapon_audio::NiPoint3 BSAudio_GetListenerPosition();
     weapon_audio::AudioPlaybackHandle BSAudio_GetSoundHandleByFilename(const char* path);
     BSSoundHandle BSAudio_GetSoundHandleByFilename(const char* apFilename, unsigned int aiTypeFlags, unsigned int apSettingsContext);
@@ -105,7 +105,7 @@ class BSAudio
     bool TESRegionData_GetPriority();
     void BSAudio_UnPauseWorldVoices();
     void BSAudio_PauseWorldSounds();
-    unsigned int FUN_0044ddc0();
+    unsigned int GetFlags_0044ddc0_2();
     unsigned int Deallocate();
     unsigned int GetFlags();
     InputManager* Main_GetControls();
@@ -123,11 +123,11 @@ class BSAudio
     void SetEffectVolume(float);
     void SetMusicVolume(float);
     void SetRadioVolume(float);
-    bool IsListenerUnderwater_00ad7c50();
+    bool BSAudio_IsListenerUnderwater();
     float GetMasterSecondaryVolume();
     void SetConditions(float, unsigned int);
     int BSAudioManager_DebugPrintSounds_(unsigned int);
-    void FUN_00ad7fa0(const char*, int);
+    void BSAudio_Precache(const char*, int);
     void Precache_00ad8100(unsigned int, unsigned int, unsigned int);
     void SetAudioThreadModeAndForward(unsigned int);
     void BSAudio_SetCacheEnabled(bool);
@@ -137,8 +137,8 @@ class BSAudio
     void BSAudio_StopMovingSounds(NiAVObject*, float, unsigned int);
     void EnterDialogue();
     void UnPauseSynchTimer();
-    void FUN_00ad8780(int);
-    void* FUN_00ad8790(unsigned int flags);
+    void SetAudioState_00ad8780(int);
+    void* BSAudio_ScalarDeletingDestructor(unsigned int flags);
 
     hkMemoryAllocator& heap();
     Allocator& GetAlloc();

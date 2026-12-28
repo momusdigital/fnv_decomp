@@ -29,7 +29,7 @@ struct ContactBody
     char unk100[0x10c - 0x100];
     float m_limitC;
 };
-bool Object_ProcessEntries_00d28560(void* unused, char** items, int count, int offset);
+bool CanDeactivateRigidMotions_00d28560(void* unused, char** items, int count, int offset);
 inline void* operator new(unsigned int, void* p) throw()
 {
     return p;
@@ -42,10 +42,10 @@ static inline FinishingFlag NotFinishing()
     flag.m_bFinishing = 0;
     return flag;
 }
-class S00d2c8a0_Base
+class getVtablehkLiquidAction_Base
 {
   public:
-    S00d2c8a0_Base(FinishingFlag flag);  // FUN_00d2c7e0
+    getVtablehkLiquidAction_Base(FinishingFlag flag);  // ConstructActionWithSubObject_Class
     virtual void vf00();
     int unk04;
     int unk08;
@@ -55,10 +55,10 @@ class S00d2c8a0_Base
     int unk18;
     int unk1C;
 };
-class S00d2c8a0_Derived : public S00d2c8a0_Base
+class hkLiquidAction_Derived : public getVtablehkLiquidAction_Base
 {
   public:
-    S00d2c8a0_Derived(FinishingFlag flag) : S00d2c8a0_Base(flag)
+    hkLiquidAction_Derived(FinishingFlag flag) : getVtablehkLiquidAction_Base(flag)
     {}
     virtual void vf04();
     LocalM128 m_kScaleFactors;
@@ -70,11 +70,11 @@ struct SortPair
     unsigned int val;
 };
 // @fnv 0x00d36520
-// src: GUESS 0x00d36520 (confidence: low)
+// src: GUESS 0x00d36520 (confidence: high)
 // pdb: hkAlgorithm::quickSortRecursive<hkShapeKeyPair,hkAlgorithm::less<hkShapeKeyPair> > | hkpCollectionCollectionAgent3.obj | retail, object-file run extension, low
 // pdb params: pArr, d, h, cmpLess
 // pdb locals: str
-extern "C" void Object_ProcessEntries_00d36520(SortPair* arr, int lo, int hi, unsigned int extra)
+extern "C" void QuickSortShapeKeyPairs(SortPair* arr, int lo, int hi, unsigned int extra)
 {
     int i;
     int j;
@@ -111,7 +111,7 @@ extern "C" void Object_ProcessEntries_00d36520(SortPair* arr, int lo, int hi, un
         } while (i <= j);
         if (lo < j)
         {
-            Object_ProcessEntries_00d36520(arr, lo, j, extra);
+            QuickSortShapeKeyPairs(arr, lo, j, extra);
         }
         if (i >= hi)
         {
@@ -128,7 +128,7 @@ void ReleaseHandles();
 void RemoveKeyFromTable();
 void InsertIntoSlotArray();
 void nullsub_15();
-void hkCollideCapsuleUtilCapsVsTri_ProcessEntries_00d39150();
+void GetCapsuleTriangleSeparatingNormal();
 void hkCapsuleTriangleAgent3_process();
 void __cdecl hkCapsuleTriangleAgent3_registerAgent3(hkpCollisionDispatcher* dispatcher);
 extern "C"
@@ -158,9 +158,9 @@ static __forceinline void Dot3(float& result, LocalM128 u, LocalM128 v)
 int hkLineSegmentUtil_closestPointInfLineInfLine(const LocalM128* pa, const LocalM128* pb, const LocalM128* pc, const LocalM128* pd, ClosestPointResult* out);
 using ::_mm_store_ps;
 using ::_mm_xor_ps;
-extern float DAT_0104da48;
-extern LocalM128 DAT_010c44d0;
-extern char DAT_010ce80c;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern LocalM128 negateMask_010c44d0;
+extern char hkpSymmetricAgentFlipCastCollector_vtable;
 struct __declspec(align(16)) D2fInput
 {
     int unk00;
@@ -193,7 +193,7 @@ struct D2fRayHitCollector
 {
     virtual void CollectRayHit(const void* a, const void* b) = 0;
     float m_fHitDistance;
-    D2fRayHitCollector() throw() : m_fHitDistance(DAT_0104da48)
+    D2fRayHitCollector() throw() : m_fHitDistance(g_D2E9B0MaxDistance_0104da48)
     {}
 };
 struct __declspec(align(16)) D2fCollector : D2fRayHitCollector
@@ -208,7 +208,7 @@ struct __declspec(align(16)) D2fCollector : D2fRayHitCollector
 struct D2fWorld
 {
     void hkpBvTreeAgent_linearCast(int a, int b, D2fInput* in, D2fCollector* c1, D2fCollector* c2);
-    void CopyData_00d2f460(int a1, int a2, const D2fInput* a3, int a4, void* a5);
+    void linearCast(int a1, int a2, const D2fInput* a3, int a4, void* a5);
 };
 
 namespace N {
@@ -218,14 +218,14 @@ extern "C"
 }
 }
 
-struct S00d2c960_Info
+struct hkLiquidAction_Info
 {
     float unk00;
     float unk04;
     float m_fTime;
 };
 
-class S00d2c960_Motion
+class hkLiquidAction_Motion
 {
   public:
     virtual void vf00();
@@ -253,10 +253,10 @@ class S00d2c960_Motion
     virtual void vf58(float fTime, void* pTarget, const N::LocalM128* pPosition);
 };
 
-class S00d2c960_Body
+class hkLiquidAction_Body
 {
   public:
-    void activate_00c9c1d0();
+    void Update_00c9c1d0();
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
@@ -313,7 +313,7 @@ class S00d2c960_Body
     unsigned int unkD4;
     unsigned int unkD8;
     unsigned int unkDC;
-    S00d2c960_Motion m_kMotion;
+    hkLiquidAction_Motion m_kMotion;
     unsigned int unkE4;
     unsigned int unkE8;
     unsigned int unkEC;
@@ -332,7 +332,7 @@ class S00d2c960_Body
     N::LocalM128 m_kPathOffset;
 };
 
-class FUN_00d2c960_cls
+class hkLiquidAction
 {
   public:
     unsigned int unk00;
@@ -341,23 +341,23 @@ class FUN_00d2c960_cls
     unsigned int unk0C;
     unsigned int unk10;
     unsigned int unk14;
-    S00d2c960_Body* m_pkBody;
+    hkLiquidAction_Body* m_pkBody;
     unsigned int unk1C;
     unsigned int m_kRoomNode;
 
-    void hkLiquidAction_applyAction(const S00d2c960_Info* stepInfo);
+    void hkLiquidAction_applyAction(const hkLiquidAction_Info* stepInfo);
 };
 
 // @fnv 0x00d2c960
-// src: XBOX_PDB 0x00d2c960
+// src: XBOX_RETAIL_PDB 0x00d2c960
 // pdb: hkLiquidAction::applyAction | hkLiquidAction.obj | retail, upstream name already matches, high
 // pdb params: stepInfo
 // pdb locals: ra, posA, assertBuf, ostr
-void FUN_00d2c960_cls::hkLiquidAction_applyAction(const S00d2c960_Info* stepInfo)
+void hkLiquidAction::hkLiquidAction_applyAction(const hkLiquidAction_Info* stepInfo)
 {
     float fTime = stepInfo->m_fTime;
-    S00d2c960_Body* pkBody = m_pkBody;
+    hkLiquidAction_Body* pkBody = m_pkBody;
     N::LocalM128 kPosition = pkBody->m_kPathOffset;
-    pkBody->activate_00c9c1d0();
+    pkBody->Update_00c9c1d0();
     pkBody->m_kMotion.vf58(fTime, &m_kRoomNode, &kPosition);
 }

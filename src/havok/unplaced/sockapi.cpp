@@ -1,7 +1,7 @@
 
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00cc05f0Target
+struct InvokeFromRequest_Target
 {
     virtual void ReportDiagnostic();
     virtual void unused1();
@@ -13,7 +13,7 @@ struct RequestReceiver
 {
     int unk00;
     int unk04;
-    FUN_00cc05f0Target* unk08;
+    InvokeFromRequest_Target* unk08;
     RequestReceiver* InvokeFromRequest(void* str);
 };
 // @fnv 0x00cc05f0

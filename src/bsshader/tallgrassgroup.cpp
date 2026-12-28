@@ -5,16 +5,16 @@
 #include "../../include/NiAVObject.h"
 #include "../../include/NiNode.h"
 
-extern unsigned int DAT_011f9ef8;
+extern unsigned int g_uiTotalGrassCount;
 
 void* __cdecl fnv_zlib_memset(void* dst, void* src, unsigned int size);
 
-struct FUN_00bd8750_cls
+struct UpdateGroupBound_Class
 {
     void TallGrassGroup_UpdateGroupBound();
 };
 
-struct FUN_00bd8a70_cls
+struct Clear_Class
 {
     int unk00;
     int unk04;
@@ -27,12 +27,12 @@ struct FUN_00bd8a70_cls
     void TallGrassGroup_Clear();
 };
 
-// Clears the two buffers sized by m_10, sets each entry's float at offset 8 to -10.0, subtracts m_12 from DAT_011f9ef8, zeroes m_12, then calls UpdateBounds.
+// Clears the two buffers sized by m_10, sets each entry's float at offset 8 to -10.0, subtracts m_12 from g_uiTotalGrassCount, zeroes m_12, then calls UpdateBounds.
 // @fnv 0x00bd8a70
-// src: COMMUNITY 0x00bd8a70
+// src: XBOX_RETAIL_PDB 0x00bd8a70
 // pdb: TallGrassGroup::Clear | TallGrassGroup.obj | retail, upstream name already matches, high
 // pdb locals: i
-void FUN_00bd8a70_cls::TallGrassGroup_Clear()
+void Clear_Class::TallGrassGroup_Clear()
 {
     fnv_zlib_memset(m_18, 0, (unsigned int)m_10 * 4);
     fnv_zlib_memset(m_14, 0, (unsigned int)m_10 << 4);
@@ -40,9 +40,9 @@ void FUN_00bd8a70_cls::TallGrassGroup_Clear()
     for (int iIndex = 0; iIndex < (int)m_10; ++iIndex)
         *(float*)((char*)m_14 + iIndex * 16 + 8) = -10.0f;
 
-    DAT_011f9ef8 -= m_12;
+    g_uiTotalGrassCount -= m_12;
     m_12 = 0;
-    ((FUN_00bd8750_cls*)this)->TallGrassGroup_UpdateGroupBound();
+    ((UpdateGroupBound_Class*)this)->TallGrassGroup_UpdateGroupBound();
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -86,7 +86,7 @@ struct MM
 };
 extern MM _g_memoryManager;
 
-class FUN_00bd8f90
+class TallGrassGroup_View
 {
   public:
     NiPointer<NiAVObject> m_pReferencedObject;
@@ -98,12 +98,13 @@ class FUN_00bd8f90
     void* m_pUnk18;
 
     void Reset();
-    ~FUN_00bd8f90();
+    ~TallGrassGroup_View();
 };
 
 // @fnv 0x00bd8f90
+// src: XBOX_RETAIL_PDB 0x00bd8f90
 // pdb: TallGrassGroup::~TallGrassGroup | TallGrassGroup.obj | retail, call graph, high
-FUN_00bd8f90::~FUN_00bd8f90()
+TallGrassGroup_View::~TallGrassGroup_View()
 {
     static_cast<NiNode*>(m_spNode.operator->())->RemoveObject(m_pReferencedObject);
     NiNode* pkParent = m_spNode->m_pkParent;
@@ -261,12 +262,12 @@ struct OutputData : RefObject
     {
         return Object_DispatchCommandFour(n);
     }
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     OutputData();
 
     void NiAVObject_AttachProperty(int);
 
-    void FUN_00a67260(void*);
+    void SetProgram(void*);
 
     void SetSize_Thunk(int);
 
@@ -274,7 +275,7 @@ struct OutputData : RefObject
 
     void NiAdditionalGeometryData_SetDataStream(int, int, int, int, int, int, int);
 
-    void FUN_00b57e30(int, int);
+    void PrepareObject(int, int);
 };
 
 struct C1AClass : RefObject
@@ -344,10 +345,14 @@ struct C1AClass : RefObject
 };
 struct StyleOne : C1AClass
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
     StyleOne(RefObject*);
 };
 struct StyleTwo : C1AClass
 {
+    static void* operator new(unsigned int size);
+    static void operator delete(void* memory, unsigned int size);
     StyleTwo(RefObject*);
 };
 void __cdecl FinalizeRoot(C1AClass*, int, int);
@@ -409,7 +414,7 @@ struct C469Class : RefObject
     {
         return Object_DispatchCommandFour(n);
     }
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     C469Class();
 
     virtual void vf2();
@@ -479,7 +484,7 @@ struct SmallRef : RefObject
     {
         return Object_DispatchCommandFour(n);
     }
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     SmallRef();
 };
 
@@ -497,7 +502,7 @@ struct OtherRef : RefObject
     {
         return Object_DispatchCommandFour(n);
     }
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     OtherRef();
 };
 
@@ -517,7 +522,7 @@ struct GridBuffer : RefObject
     {
         return Object_DispatchCommandFour(n);
     }
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     GridBuffer(int, int);
 
     void SetSize_Thunk(int);
@@ -530,11 +535,11 @@ struct GridBuffer : RefObject
 struct BufferSubobject
 {
 
-    void FUN_00b600e0();
+    void ConstructWithUnitScale();
 
     __forceinline BufferSubobject()
     {
-        FUN_00b600e0();
+        ConstructWithUnitScale();
     }
 };
 
@@ -548,16 +553,16 @@ struct QuadIndex
     unsigned int first, second, third, fourth;
 };
 
-extern HeapAllocator DAT_011f6238;
+extern HeapAllocator g_memoryManager_011f6238_2;
 
 __forceinline void* __cdecl operator new[](unsigned int bytes, HeapAllocator& alloc)
 {
     return alloc.Game_DoHeapAlloc(bytes);
 }
 
-extern int DAT_011f91c0;
+extern int _fnv_particle_shader_renderer_level_011f91c0;
 
-extern char DAT_011f941e;
+extern char g_bNoSky_011f941e_2;
 
 template <class T> __forceinline void ResetShared(T*& member, T* next)
 {
@@ -609,7 +614,7 @@ template <class T> struct RefPtr
     }
 };
 
-struct FUN_00bd8ae0
+struct TallGrassGroup
 {
 
     RefPtr<C1AClass> m00;
@@ -646,15 +651,16 @@ struct FUN_00bd8ae0
 
     void TallGrassGroup_Clear();
 
-    FUN_00bd8ae0(ModelSource*, int, int, unsigned char);
+    TallGrassGroup(ModelSource*, int, int, unsigned char);
 };
 
 // Initializes the object from a ModelSource, allocating index arrays, building a GridBuffer, and attaching geometry and node sub-objects.
 // @fnv 0x00bd8ae0
+// src: XBOX_RETAIL_PDB 0x00bd8ae0
 // pdb: TallGrassGroup::TallGrassGroup | TallGrassGroup.obj | retail, object-file gap fill, high
 // pdb params: apCachedGeometry, aiCellX, aiCellY, abLowDetail
 // pdb locals: pbaabb, pnewtrishape, pbound, pgrassprop, pnewtristrips, pstripsdata, pshapedata
-FUN_00bd8ae0::FUN_00bd8ae0(ModelSource* apCachedGeometry, int aiCellX, int aiCellY, unsigned char abLowDetail)
+TallGrassGroup::TallGrassGroup(ModelSource* apCachedGeometry, int aiCellX, int aiCellY, unsigned char abLowDetail)
 {
 
     tag44 = abLowDetail;
@@ -667,13 +673,13 @@ FUN_00bd8ae0::FUN_00bd8ae0(ModelSource* apCachedGeometry, int aiCellX, int aiCel
 
     tag40 = aiCellY;
 
-    vertexIndices = new (DAT_011f6238) unsigned int[strandCount];
+    vertexIndices = new (g_memoryManager_011f6238_2) unsigned int[strandCount];
 
-    lineIndices = new (DAT_011f6238) QuadIndex[strandCount];
+    lineIndices = new (g_memoryManager_011f6238_2) QuadIndex[strandCount];
 
     m12 = 0;
 
-    ((FUN_00bd8a70_cls*)this)->TallGrassGroup_Clear();
+    ((Clear_Class*)this)->TallGrassGroup_Clear();
 
     if (m00.m_pObject)
     {
@@ -693,7 +699,7 @@ FUN_00bd8ae0::FUN_00bd8ae0(ModelSource* apCachedGeometry, int aiCellX, int aiCel
     }
 
     RefObject* property;
-    if (DAT_011f91c0 >= 2 && DAT_011f941e)
+    if (_fnv_particle_shader_renderer_level_011f91c0 >= 2 && g_bNoSky_011f941e_2)
         property = (RefObject*)apCachedGeometry->unk18;
     else
         property = (RefObject*)apCachedGeometry->unk1c;
@@ -758,7 +764,7 @@ FUN_00bd8ae0::FUN_00bd8ae0(ModelSource* apCachedGeometry, int aiCellX, int aiCel
 
     buffer->NiAdditionalGeometryData_SetDataStream(0, 0, 0, 1, total, 4, 4);
 
-    m00->GetData()->FUN_00a67260(buffer);
+    m00->GetData()->SetProgram(buffer);
 
     FinalizeRoot(m00.m_pObject, 0, 0);
 

@@ -10,23 +10,23 @@
 #include "../../../../../../../include/hkError.h"
 #include "../../../../../../../include/hkOstream.h"
 
-extern char DAT_0126efba;
+extern char g_bShapeSetupKeyCodeValid;
 void ValidateHavokKeyCode(char* pKey);
-struct S_00e647e0_Shape;
-struct S_00e647e0_Input { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; S_00e647e0_Shape* m_pCollisionShape; };
-struct S_00e647e0_Local { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; };
-struct S_00e647e0 {
+struct SetupAndProcessShape_Shape;
+struct SetupAndProcessShape_Input { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; SetupAndProcessShape_Shape* m_pCollisionShape; };
+struct SetupAndProcessShape_Local { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; };
+struct SetupAndProcessShape_Class {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
     hkBool m_bHasHit; char unk41; char unk42; char unk43;
-    S_00e647e0_Input* m_pRayCastInput;
-    void ComputeValues_00e645b0(const void* a, const void* b, const void* c, S_00e647e0_Local* out);
-    void queryOBBOnTree(S_00e647e0_Local* l, S_00e647e0_Shape* shape);
-    hkBool SetupAndProcessShape(S_00e647e0_Input* input, const void* b, const void* c, const void* d);
+    SetupAndProcessShape_Input* m_pRayCastInput;
+    void S__Transform(const void* a, const void* b, const void* c, SetupAndProcessShape_Local* out);
+    void queryOBBOnTree(SetupAndProcessShape_Local* l, SetupAndProcessShape_Shape* shape);
+    hkBool SetupAndProcessShape(SetupAndProcessShape_Input* input, const void* b, const void* c, const void* d);
 };
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
-namespace S00e63f10 {
+namespace hkpMoppEarlyExitObbVirtualMachine_View {
 
 struct CollisionShapeRecord
 {
@@ -46,11 +46,11 @@ struct CollisionShapeRecord
 
 }
 
-extern hkError* DAT_01268360;
-extern char DAT_010d5100[];
-extern char DAT_010ecfbc[];
+extern hkError* s_instance_01268360;
+extern char str_UnknownCommandThisMoppDataHasBeen[];
+extern char str_CollideMoppMachine[];
 
-namespace S00e63f10 {
+namespace hkpMoppEarlyExitObbVirtualMachine_View {
 
 static inline int S63_Read24(const unsigned char* p)
 {
@@ -80,11 +80,11 @@ public:
 }
 
 // @fnv 0x00e63f10
-// src: HAVOK_LIB 0x00e63f10
+// src: XBOX_RETAIL_PDB 0x00e63f10
 // pdb: hkpMoppEarlyExitObbVirtualMachine::queryOBBOnTree | hkpMoppEarlyExitObbVirtualMachine.obj | retail, string-set bridge, high
 // pdb params: query, PC
 // pdb locals: scaledQuery, assertBuf, ostr
-void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::queryOBBOnTree(const CollisionShapeRecord* query, const unsigned char* PC)
+void hkpMoppEarlyExitObbVirtualMachine_View::hkpMoppEarlyExitObbVirtualMachine::queryOBBOnTree(const CollisionShapeRecord* query, const unsigned char* PC)
 {
     CollisionShapeRecord newQuery;
     int command;
@@ -407,11 +407,11 @@ void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::queryOBBOnTree(const Collisio
                 // Keep the original explicit stream lifetime without automatic unwinding.
                 union { char bytes[sizeof(hkErrStream)]; void* alignment; } streamStorage;
                 hkErrStream& ostr = *reinterpret_cast<hkErrStream*>(streamStorage.bytes);
-                ostr.FUN_00cb1600(buf, sizeof(buf));
-                ostr.ProcessAndReturnValue_00cc01c0(DAT_010d5100);
-                if (DAT_01268360->message(3, 0x1298fedd, buf, DAT_010ecfbc, 0x156))
+                ostr.hkErrStream_View(buf, sizeof(buf));
+                ostr.Append(str_UnknownCommandThisMoppDataHasBeen);
+                if (s_instance_01268360->message(3, 0x1298fedd, buf, str_CollideMoppMachine, 0x156))
                     __debugbreak();
-                ostr.FUN_00cc00e0();
+                ostr.hkOstream_View();
             }
             continue;
         }

@@ -53,10 +53,10 @@ typedef char _sizecheck_NiColorKey[sizeof(ColorAnimationKey) == 20 ? 1 : -1];
 typedef char _sizecheck_NiColorA[sizeof(NiColorA) == 16 ? 1 : -1];
 
 typedef void(__cdecl* InterpFn)(float, const char*, const char*, void*);
-extern InterpFn DAT_011f3cd8[];
-extern double DAT_010241b0;
+extern InterpFn g_apfnColorInterpTable[];
+extern double kDouble_m3p40282e38_010241b0;
 
-// Returns a table color directly when count is one or f matches DAT_010241b0; otherwise interpolates adjacent entries and updates pIdx.
+// Returns a table color directly when count is one or f matches kDouble_m3p40282e38_010241b0; otherwise interpolates adjacent entries and updates pIdx.
 // @fnv 0x00a296c0
 // src: XBOX_RETAIL_PDB 0x00a296c0
 // pdb: NiColorKey::GenInterp | NiColorKey.obj | retail, call graph (shared callers), high
@@ -65,7 +65,7 @@ extern double DAT_010241b0;
 NiColorA __cdecl NiColorKey_GenInterp(float fTime, const char* pkKeys, unsigned int eType, unsigned int uiNumKeys,
                                    unsigned int* uiLastIdx, unsigned char ucSize)
 {
-    if (uiNumKeys == 1 || fTime == DAT_010241b0)
+    if (uiNumKeys == 1 || fTime == kDouble_m3p40282e38_010241b0)
     {
         return *(const NiColorA*)(pkKeys + 4);
     }
@@ -95,7 +95,7 @@ NiColorA __cdecl NiColorKey_GenInterp(float fTime, const char* pkKeys, unsigned 
     color.b = 0.0f;
     color.a = 0.0f;
     float t = (fTime - prevVal) / (fCurTime - prevVal);
-    DAT_011f3cd8[eType](t, pkKeys + ucSize * idx, pkKeys + ucSize * i, &color);
+    g_apfnColorInterpTable[eType](t, pkKeys + ucSize * idx, pkKeys + ucSize * i, &color);
     *uiLastIdx = idx;
     return color;
 }

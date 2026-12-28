@@ -7,12 +7,12 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 // src/fallout/magic/magicprojectile.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/magicprojectile.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_0081aa80_shell
+struct ConstructThreeFieldNode_Class_0081aa80
 {
     void* m_kPointA;
     void* m_kPointB;
     void* m_iThirdValue;
-    FUN_0081aa80_shell* ComputeValue_0081aa80(void* a, void* b, void* c);
+    ConstructThreeFieldNode_Class_0081aa80* ConstructThreeFieldNode(void* a, void* b, void* c);
 };
 
 #include <xmmintrin.h>
@@ -949,7 +949,7 @@ class Owner80F
     virtual Target80F* GetTarget();
 };
 
-// Physics view of MagicBallProjectile: original RTTI vtable 0x0107A554 binds FUN_0080feb0 at slot 0x1C4, not Actor.
+// Physics view of MagicBallProjectile: original RTTI vtable 0x0107A554 binds InitHavok at slot 0x1C4, not Actor.
 class BallProjectilePhysicsView
 {
   public:
@@ -1128,7 +1128,7 @@ void __cdecl bhkWorld_RemoveObjects(Node80F* apObject, int abRecurse, int abForc
 void __cdecl bhkWorld_UpdatePosition(Node80F* apObject, int abRecurse, int abForce);
 
 // @fnv 0x0080feb0
-// src: XBOX_PDB 0x0080feb0
+// src: XBOX_RETAIL_PDB 0x0080feb0
 // pdb: MagicBallProjectile::InitHavok | MagicBallProjectile.obj | retail, upstream name already matches, high
 // pdb locals: pcell, pw, pcon, info, pcasterObject, pcol, prb, pos, poldW, poldAV, pav, badd, icolFilter, igroup
 void BallProjectilePhysicsView::MagicBallProjectile_InitHavok()
@@ -1232,7 +1232,7 @@ void BallProjectilePhysicsView::MagicBallProjectile_InitHavok()
     }
 }
 
-namespace fnv_00813f30 {
+namespace fnv_InitHavok {
 
 class Filter80F
 {
@@ -2164,7 +2164,7 @@ class Owner80F
     virtual Target80F* GetTarget();
 };
 
-// Physics view of MagicBoltProjectile: original RTTI vtable 0x0107A8F4 binds FUN_00813f30 at slot 0x1C4, not Actor.
+// Physics view of MagicBoltProjectile: original RTTI vtable 0x0107A8F4 binds InitHavok at slot 0x1C4, not Actor.
 class BoltProjectilePhysicsView
 {
   public:
@@ -2343,7 +2343,7 @@ void __cdecl bhkWorld_RemoveObjects(Node80F* apObject, int abRecurse, int abForc
 void __cdecl bhkWorld_UpdatePosition(Node80F* apObject, int abRecurse, int abForce);
 
 // @fnv 0x00813f30
-// src: XBOX_PDB 0x00813f30
+// src: XBOX_RETAIL_PDB 0x00813f30
 // pdb: MagicBoltProjectile::InitHavok | MagicBoltProjectile.obj | retail, upstream name already matches, high
 // pdb locals: pcell, pw, pcon, info, pcasterObject, pcol, prb, pos, poldW, poldAV, pav, badd, icolFilter, igroup
 void BoltProjectilePhysicsView::MagicBoltProjectile_InitHavok()
@@ -2446,9 +2446,9 @@ void BoltProjectilePhysicsView::MagicBoltProjectile_InitHavok()
         }
     }
 }
-}  // namespace fnv_00813f30
+}  // namespace fnv_InitHavok
 
-namespace fnv_00819ca0 {
+namespace fnv_InitHavok_00819ca0 {
 struct Visual;
 struct Scene;
 struct Resource;
@@ -2532,7 +2532,7 @@ struct ColorData
     int unk10;
     ColorData(float, int);
     static void* operator new(unsigned int);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
 };
 struct Resource
 {
@@ -2653,7 +2653,7 @@ struct Resource
     virtual void slot1c8();
     virtual void slot1cc();
     virtual void* GetUnderlyingObject();
-    Handle* FUN_00931ed0(Handle*);
+    Handle* MobileObject_DeleteCurrentProcess(Handle*);
     Handle* bhkWorldObject_GetCollisionFilter(Handle*);
     Resource* bhkNiCollisionObject_GetWorldObject();
 };
@@ -2824,7 +2824,7 @@ struct Scene
     virtual void slot288();
     virtual void slot28c();
     virtual void add(NodeHandle);
-    int FUN_0045cd60();
+    int GetNext_0045cd60();
     Scene* TESObjectCELL_GetbhkWorld();
     float TESObjectCELL_GetWaterHeight();
     bool bhkWorld_QDebugDisplay();
@@ -3303,17 +3303,17 @@ struct Visual
     void bhkCharacterController_SetWorld(Scene*);
     void* bhkCharacterController_GetNiObject();
     void bhkCharacterController_SetNiObject(void*);
-    void SetPosition_005620e0(NiPoint3*);
+    void SetPosition(NiPoint3*);
     Handle bhkCharacterController_GetCollisionFilter();
 };
 
 struct RenderGlobals
 {
-    bool FUN_0047c850();
+    bool GetCanBeAllRaces();
 };
-extern RenderGlobals* DAT_011de45c;
-extern float DAT_01015f5c;
-extern double DAT_010240b0;
+extern RenderGlobals* g_TESSaveLoadGame_011de45c_2;
+extern float g_fMaxFallDistance80F_01015f5c;
+extern double kDouble_8;
 extern void* __cdecl operator new(unsigned int);
 extern void __cdecl operator delete(void*);
 extern Resource* __cdecl FindFirstCollisionObject(void*);
@@ -3323,23 +3323,23 @@ extern void __cdecl CopyBlock48(void*, int);
 extern void __cdecl bhkWorld_SetMotion(void*, int, int, int, int);
 extern void __cdecl bhkWorld_RemoveObjects(void*, int, int);
 extern void __cdecl bhkWorld_UpdatePosition(void*, int, int);
-}  // namespace fnv_00819ca0
+}  // namespace fnv_InitHavok_00819ca0
 
 // @fnv 0x00819ca0
-// src: XBOX_PDB 0x00819ca0
+// src: XBOX_RETAIL_PDB 0x00819ca0
 // pdb: MagicFogProjectile::InitHavok | MagicFogProjectile.obj | retail, upstream name already matches, high
 // pdb locals: pcell, pw, pcon, info, pcasterObject, pcol, prb, pos, poldW, poldAV, pav, badd, icolFilter, igroup
 void Actor::MagicFogProjectile_InitHavok()
 {
-    using namespace fnv_00819ca0;
-    using fnv_00819ca0::Scene;
-    using fnv_00819ca0::Handle;
-    using fnv_00819ca0::bhkCollisionFilter_GetNewSystemGroup;
-    using fnv_00819ca0::Main_GetSceneIsComplex;
-    if (!pCurrentProcess || reinterpret_cast<Scene*>(pCurrentProcess)->FUN_0045cd60())
+    using namespace fnv_InitHavok_00819ca0;
+    using fnv_InitHavok_00819ca0::Scene;
+    using fnv_InitHavok_00819ca0::Handle;
+    using fnv_InitHavok_00819ca0::bhkCollisionFilter_GetNewSystemGroup;
+    using fnv_InitHavok_00819ca0::Main_GetSceneIsComplex;
+    if (!pCurrentProcess || reinterpret_cast<Scene*>(pCurrentProcess)->GetNext_0045cd60())
         return;
-    Visual* active = reinterpret_cast<Visual*>(FUN_009306d0());
-    Scene* parent = reinterpret_cast<Scene*>(FUN_008d6f30());
+    Visual* active = reinterpret_cast<Visual*>(GetCharController_009306d0());
+    Scene* parent = reinterpret_cast<Scene*>(GetParentCell_008d6f30_2());
     Scene* target = parent ? parent->TESObjectCELL_GetbhkWorld() : 0;
     if (!active)
     {
@@ -3353,19 +3353,19 @@ void Actor::MagicFogProjectile_InitHavok()
         state.SetPointer(new ColorData(1.0f, 1));
         state.bhkCharacterControllerCinfo_SetAvoidBox(0);
         Resource* texture = 0;
-        if (FUN_009185e0())
+        if (GetActorStateFlags_009185e0())
         {
-            Scene* sceneObject = reinterpret_cast<Scene*>(FUN_009185e0());
+            Scene* sceneObject = reinterpret_cast<Scene*>(GetActorStateFlags_009185e0());
             texture = sceneObject->getTexture();
         }
-        if (!DAT_011de45c->FUN_0047c850())
+        if (!g_TESSaveLoadGame_011de45c_2->GetCanBeAllRaces())
         {
             if (texture)
             {
                 if (texture->check())
                 {
                     Handle temporary;
-                    state.bhkCharacterControllerCinfo_SetColFilter(7, texture->FUN_00931ed0(&temporary)->CFilter_GetGroup());
+                    state.bhkCharacterControllerCinfo_SetColFilter(7, texture->MobileObject_DeleteCurrentProcess(&temporary)->CFilter_GetGroup());
                 }
                 else
                 {
@@ -3399,7 +3399,7 @@ void Actor::MagicFogProjectile_InitHavok()
         if (parent && target)
             active->bhkCharacterController_SetWaterHeight(parent->TESObjectCELL_GetWaterHeight());
         else
-            active->bhkCharacterController_SetWaterHeight(DAT_01015f5c);
+            active->bhkCharacterController_SetWaterHeight(g_fMaxFallDistance80F_01015f5c);
         Scene* initial = active->bhkCharacterController_GetWorld();
         active->bhkCharacterController_SetWorld(target);
         void* expected = GetNiNode();
@@ -3422,12 +3422,12 @@ void Actor::MagicFogProjectile_InitHavok()
         {
             if (initial)
                 bhkWorld_RemoveObjects(expected, 1, 0);
-            position.z += DAT_010240b0;
+            position.z += kDouble_8;
             dirty = true;
         }
         if (target)
         {
-            active->SetPosition_005620e0(&position);
+            active->SetPosition(&position);
             if (dirty)
             {
                 Handle appearanceHandle = active->bhkCharacterController_GetCollisionFilter();

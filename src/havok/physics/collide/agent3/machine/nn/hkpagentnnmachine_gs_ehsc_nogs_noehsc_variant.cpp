@@ -16,7 +16,7 @@
 
 // src/havok/physics/collide/agent3/machine/nn/hkpagentnnmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/nn/hkpagentnnmachine.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-// This flag variant only defines FUN_00cfe1d0; the unused parent-unit allocator,
+// This flag variant only defines hkAgentMachine_processTransformedShapes; the unused parent-unit allocator,
 // dispatcher, collidable and narrow-phase track declarations are omitted.
 
 __forceinline void hkVector4::mul(const hkVector4& a, const hkVector4& b)
@@ -79,7 +79,7 @@ struct Node
     Matrix rows;
 };
 // @fnv 0x00cfe1d0
-// src: XBOX_PDB 0x00cfe1d0
+// src: XBOX_RETAIL_PDB 0x00cfe1d0
 // pdb: hkAgentMachine_processTransformedShapes | hkpAgentNnMachine.obj | retail, upstream name already matches, high
 // pdb params: cdBody, newCdBodies, newMotionStates, numSlots, cdBodyHasTransformFlag
 // pdb locals: assertBuf, ostr

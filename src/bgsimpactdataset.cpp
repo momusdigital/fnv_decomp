@@ -18,13 +18,14 @@ class ImpactSwap
     const char* GetAltFootstepMaterialName(int);
     BGSImpactData* GetSwappedImpactData(int, BGSImpactData*);
 };
-extern ImpactSwap* DAT_011ca834;
+extern ImpactSwap* g_pImpactSwap;
 void __cdecl SetGlobalPointerAtOffset(int, const char*);
 void __cdecl ResetFootstepSounds();
 
 extern "C" void* __cdecl memset(void*, int, size_t);
 
 // @fnv 0x0058e810
+// src: XBOX_RETAIL_PDB 0x0058e810
 // pdb: BGSImpactDataSet::BGSImpactDataSet | BGSImpactDataSet.obj | retail, upstream name already matches, high
 BGSImpactDataSet::BGSImpactDataSet()
 {
@@ -33,6 +34,7 @@ BGSImpactDataSet::BGSImpactDataSet()
 }
 
 // @fnv 0x0058eb10
+// src: XBOX_DEBUG_PDB 0x0058eb10
 // pdb: BGSImpactDataSet::InitializeData | BGSImpactDataSet.obj | debug, object-file gap fill, medium
 void BGSImpactDataSet::ResetFormData()
 {
@@ -73,6 +75,7 @@ void BGSImpactDataSet::CreateDefaultImpactDataSet()
 
 // Validates the TESForm type is 0x5f, loads the record header, then reads EDID, OBND and DATA chunks until no chunk remains.
 // @fnv 0x0058ec00
+// src: XBOX_RETAIL_PDB 0x0058ec00
 // pdb: BGSImpactDataSet::Load | BGSImpactDataSet.obj | retail, upstream name already matches, high
 // pdb params: apFile
 // pdb locals: chunkid, pMessage, i
@@ -113,6 +116,7 @@ bool BGSImpactDataSet::Load(TESFile* apFile)
 }
 
 // @fnv 0x0058edd0
+// src: XBOX_RETAIL_PDB 0x0058edd0
 // pdb: BGSImpactDataSet::InitItem | BGSImpactDataSet.obj | retail, string-set bridge, high
 // pdb locals: i, itempint
 void BGSImpactDataSet::InitItem()
@@ -138,6 +142,7 @@ void BGSImpactDataSet::InitItem()
 }
 
 // @fnv 0x0058ef10
+// src: XBOX_RETAIL_PDB 0x0058ef10
 // pdb: BGSImpactDataSet::QueueFiles | BGSImpactDataSet.obj | retail, vtable slot, high
 // pdb params: aePriority, apParent
 // pdb locals: i, pimpactData, ptexset
@@ -158,23 +163,25 @@ void BGSImpactDataSet::QueueResourceLoad(IO_TASK_PRIORITY aePriority, QueuedFile
 }
 
 // @fnv 0x0058e9d0
+// src: XBOX_DEBUG_PDB 0x0058e9d0
 // pdb: BGSImpactDataSet::GetImpactData | BGSImpactDataSet.obj | debug, call graph, high
 // pdb params: aeType
 BGSImpactData* BGSImpactDataSet::GetImpactDataForMaterial(int aeType)
 {
-    if (DAT_011ca834)
-        return DAT_011ca834->GetSwappedImpactData(aeType, ppImpactData[aeType]);
+    if (g_pImpactSwap)
+        return g_pImpactSwap->GetSwappedImpactData(aeType, ppImpactData[aeType]);
     return ppImpactData[aeType];
 }
 
-// Stores swap in DAT_011ca834, then for each of 10 indices passes the swap's alt footstep material name (or 0) to SetGlobalPointerAtOffset and calls FUN_00837500.
+// Stores swap in g_pImpactSwap, then for each of 10 indices passes the swap's alt footstep material name (or 0) to SetGlobalPointerAtOffset and calls ResetFootstepSounds.
 // @fnv 0x0058eeb0
+// src: XBOX_DEBUG_PDB 0x0058eeb0
 // pdb: BGSImpactDataSet::ApplyImpactSwap | BGSImpactDataSet.obj | debug, call graph, high
 // pdb params: apSwap
 // pdb locals: i
 void BGSImpactDataSet::RefreshImpactData(ImpactSwap* apSwap)
 {
-    DAT_011ca834 = apSwap;
+    g_pImpactSwap = apSwap;
     for (int i = 0; i < 10; ++i)
     {
         if (apSwap)
@@ -185,17 +192,17 @@ void BGSImpactDataSet::RefreshImpactData(ImpactSwap* apSwap)
     ResetFootstepSounds();
 }
 
-struct FUN_0040f2a0
+struct ImpactSwap_View
 {
     void NiTPointerMap_DeleteImpactDataMaps();
     void* DeleteThis(unsigned int flags);
 };
-// Calls FUN_0058f010, frees this when flags has bit 0 set, and returns this.
+// Calls ImpactSwap::~ImpactSwap, frees this when flags has bit 0 set, and returns this.
 // @fnv 0x0040f2a0
 // pdb: ImpactSwap::~ImpactSwap | BGSImpactDataSet.obj | retail, call graph (shared callers), low
 // pdb note: debug build links it to NiRefObject::DeleteThis
 // pdb locals: i
-void* FUN_0040f2a0::DeleteThis(unsigned int flags)
+void* ImpactSwap_View::DeleteThis(unsigned int flags)
 {
     NiTPointerMap_DeleteImpactDataMaps();
     if (flags & 1)
@@ -204,12 +211,14 @@ void* FUN_0040f2a0::DeleteThis(unsigned int flags)
 }
 
 // @fnv 0x0058e8c0
+// src: XBOX_DEBUG_PDB 0x0058e8c0
 // pdb: BGSImpactDataSet::~BGSImpactDataSet | BGSImpactDataSet.obj | debug, upstream name already matches, high
 BGSImpactDataSet::~BGSImpactDataSet()
 {}
 
-void __cdecl TESForm_AddChunkArray_00485710(unsigned int, unsigned int*, unsigned int);
+void __cdecl AddChunkArray(unsigned int, unsigned int*, unsigned int);
 // @fnv 0x0058ed50
+// src: XBOX_RETAIL_PDB 0x0058ed50
 // pdb: BGSImpactDataSet::Save | BGSImpactDataSet.obj | retail, upstream name already matches, high
 // pdb locals: pids, i
 void BGSImpactDataSet::Save()
@@ -224,20 +233,21 @@ void BGSImpactDataSet::Save()
         else
             auiFormIDs[iIndex] = 0;
     }
-    TESForm_AddChunkArray_00485710(0x41544144, auiFormIDs, 12);
+    AddChunkArray(0x41544144, auiFormIDs, 12);
     TESForm::FinishFormRecord();
 }
 
-struct FUN_0058efd0
+struct ImpactSwap_Class
 {
     char a[0x30];
     char b[0x12c];
-    FUN_0058efd0();
+    ImpactSwap_Class();
 };
 // Zero-initializes the two embedded buffers a and b of the object.
 // @fnv 0x0058efd0
+// src: XBOX_RETAIL_PDB 0x0058efd0
 // pdb: ImpactSwap::ImpactSwap | BGSImpactDataSet.obj | retail, call graph, high
-FUN_0058efd0::FUN_0058efd0()
+ImpactSwap_Class::ImpactSwap_Class()
 {
     memset(a, 0, sizeof(a));
     memset(b, 0, sizeof(b));
@@ -245,7 +255,7 @@ FUN_0058efd0::FUN_0058efd0()
 
 // Deletes each of the 12 item pointers in the array and sets them to null.
 // @fnv 0x0058f010
-// src: GUESS 0x0058f010 (confidence: medium)
+// src: XBOX_DEBUG_PDB 0x0058f010
 // pdb: ImpactSwap::~ImpactSwap | BGSImpactDataSet.obj | debug, object-file gap fill, medium
 // pdb locals: i
 void __fastcall NiTPointerMap_DeleteImpactDataMaps(NiTPointerMap<BGSImpactData*, BGSImpactData*>** apItems)
@@ -270,7 +280,7 @@ struct ImpactDataSwapExtraData : ContainerItemExtraFileData
 bool __cdecl TESForm_QEndianSwapOnSave();
 void __cdecl AppendChunk(unsigned int, void*, unsigned int);
 void __cdecl TESForm_AddChunkArray(unsigned int, void*, unsigned int);
-struct FUN_0058f080
+struct Save_Class
 {
     NiTPointerMap<BGSImpactData*, BGSImpactData*>* m_pData[12];
     void ImpactSwap_Save();
@@ -279,7 +289,7 @@ struct FUN_0058f080
 // src: XBOX_DEBUG_PDB 0x0058f080
 // pdb: ImpactSwap::Save | BGSImpactDataSet.obj | debug, call graph, high
 // pdb locals: i, iter, data
-void FUN_0058f080::ImpactSwap_Save()
+void Save_Class::ImpactSwap_Save()
 {
     void* cur;
     int i;
@@ -308,7 +318,7 @@ void FUN_0058f080::ImpactSwap_Save()
     TESForm_AddChunkArray(0x46504d49, (char*)this + 0x30, 300);
 }
 
-namespace fnv_0058f180 {
+namespace fnv_Load {
 struct ContainerItemExtraFileData
 {
     void Endian();
@@ -319,17 +329,17 @@ struct ImpactDataSwapExtraData : ContainerItemExtraFileData
     unsigned int b;
     unsigned int c;
 };
-struct FUN_0058f740
+struct AddImpactSwap_Class
 {
     void Add(unsigned int, unsigned int, unsigned int);
 };
-struct FUN_0058f180
+struct Load_Class
 {
     void Load(TESFile* apFile);
 };
 // Reads an IMPS chunk into a ContainerItemExtraFileData, byte-swaps it, and adds its three values; an IMPF chunk is read directly into the object at offset 0x30.
 // @fnv 0x0058f180
-void FUN_0058f180::Load(TESFile* apFile)
+void Load_Class::Load(TESFile* apFile)
 {
     ImpactDataSwapExtraData data;
     switch (apFile->GetChunkID())
@@ -339,26 +349,27 @@ void FUN_0058f180::Load(TESFile* apFile)
         apFile->GetChunkData(&data, 12);
         if (apFile->GetChunkData())
             data.Endian();
-        ((FUN_0058f740*)this)->Add(data.a, data.b, data.c);
+        ((AddImpactSwap_Class*)this)->Add(data.a, data.b, data.c);
         break;
     case 0x46504d49:
         apFile->GetChunkData((char*)this + 0x30, 300);
         break;
     }
 }
-}  // namespace fnv_0058f180
+}  // namespace fnv_Load
 
-struct FUN_0058f6f0
+struct GetSwappedImpactData_Class
 {
     DummyPointerMap* m[1];
     unsigned int Get(unsigned int aeType, unsigned int apOrigImpactData);
 };
 // Looks up idx in the pointer map and returns the stored value for def, or def itself when the slot is null.
 // @fnv 0x0058f6f0
+// src: XBOX_DEBUG_PDB 0x0058f6f0
 // pdb: ImpactSwap::GetSwappedImpactData | BGSImpactDataSet.obj | debug, call graph (shared callers), high
 // pdb params: aeType, apOrigImpactData
 // pdb locals: pnewdata
-unsigned int FUN_0058f6f0::Get(unsigned int aeType, unsigned int apOrigImpactData)
+unsigned int GetSwappedImpactData_Class::Get(unsigned int aeType, unsigned int apOrigImpactData)
 {
     unsigned int result = 0;
     if (m[aeType])
@@ -368,25 +379,26 @@ unsigned int FUN_0058f6f0::Get(unsigned int aeType, unsigned int apOrigImpactDat
     return result;
 }
 
-struct FUN_0058f820
+struct ConstructImpactDataMap_Class
 {
     int m0, m1, m2, m3;
-    FUN_0058f820(int);
+    ConstructImpactDataMap_Class(int);
     void SetAt(BGSImpactData*, BGSImpactData*);
 };
-struct FUN_0058f740
+struct AddImpactSwap_Class
 {
-    FUN_0058f820* m_pData[12];
+    ConstructImpactDataMap_Class* m_pData[12];
     void Add(unsigned int aeType, BGSImpactData* apOrig, BGSImpactData* apNew);
 };
 // If apOrig differs from apNew, lazily creates the slot for aeType and records the replacement via SetAt.
 // @fnv 0x0058f740
-void FUN_0058f740::Add(unsigned int aeType, BGSImpactData* apOrig, BGSImpactData* apNew)
+// src: GUESS 0x0058f740 (confidence: high)
+void AddImpactSwap_Class::Add(unsigned int aeType, BGSImpactData* apOrig, BGSImpactData* apNew)
 {
     if (apOrig != apNew)
     {
         if (!m_pData[aeType])
-            m_pData[aeType] = new FUN_0058f820(0x25);
+            m_pData[aeType] = new ConstructImpactDataMap_Class(0x25);
         m_pData[aeType]->SetAt(apOrig, apNew);
     }
 }
@@ -395,7 +407,7 @@ struct ShadowLightData
 {
     static void SetTargetMaskForSelection(unsigned int, unsigned __int64);
 };
-struct FUN_006233c0
+struct DecalCaster
 {
     void DecalCaster_SetCustomPickCollisions(int aeCustomPick);
 };
@@ -404,7 +416,7 @@ struct FUN_006233c0
 // pdb: DecalCaster::SetCustomPickCollisions | DecalCaster.obj | debug, call graph, high
 // pdb params: aeCustomPick
 // pdb locals: uimultiLayer
-void FUN_006233c0::DecalCaster_SetCustomPickCollisions(int aeCustomPick)
+void DecalCaster::DecalCaster_SetCustomPickCollisions(int aeCustomPick)
 {
     switch (aeCustomPick)
     {
@@ -424,7 +436,7 @@ void FUN_006233c0::DecalCaster_SetCustomPickCollisions(int aeCustomPick)
 
 int __cdecl _memcmp(const void*, const void*, unsigned int);
 
-struct FUN_0058f5c0_shell
+struct Compare_Class
 {
     bool ImpactSwap_Compare(ImpactSwap* apSwap);
 };
@@ -435,7 +447,7 @@ struct FUN_0058f5c0_shell
 // pdb: ImpactSwap::Compare | BGSImpactDataSet.obj | debug, call graph, high
 // pdb params: apSwap
 // pdb locals: i, iter, pnewdata, polddata
-bool FUN_0058f5c0_shell::ImpactSwap_Compare(ImpactSwap* apSwap)
+bool Compare_Class::ImpactSwap_Compare(ImpactSwap* apSwap)
 {
     int i;
 
@@ -486,7 +498,7 @@ void __cdecl operator delete(void*);
 
 struct SomeClass
 {
-    FUN_0058f820* m_pData[12];
+    ConstructImpactDataMap_Class* m_pData[12];
     void ImpactSwap_InitItem(TESForm* apOwner);
 };
 
@@ -580,7 +592,7 @@ void SomeClass::ImpactSwap_InitItem(TESForm* apOwner)
 
 // Maps selected integer values to integers 0–9; returns 4 for all other values.
 // @fnv 0x0058e8f0
-// src: XBOX_PDB 0x0058e8f0
+// src: XBOX_DEBUG_PDB 0x0058e8f0
 // pdb: BGSImpactDataSet::GetImpactMaterialType | BGSImpactDataSet.obj | debug, upstream name already matches, high
 // pdb params: aehkMatType
 // pdb locals: eretval
@@ -648,6 +660,7 @@ int BGSImpactDataSet_GetImpactMaterialType(int aehkMatType)
 #include <string.h>
 // Copies impact data from apCopy after casting it to BGSImpactDataSet.
 // @fnv 0x0058eb30
+// src: XBOX_RETAIL_PDB 0x0058eb30
 // pdb: BGSImpactDataSet::Copy | BGSImpactDataSet.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -662,6 +675,7 @@ void BGSImpactDataSet::Copy(TESForm* apCopy)
 
 // Returns true if apCompare is not a BGSImpactDataSet, TESForm::Compare returns true, or the impact-data arrays differ.
 // @fnv 0x0058eb90
+// src: XBOX_RETAIL_PDB 0x0058eb90
 // pdb: BGSImpactDataSet::Compare | BGSImpactDataSet.obj | retail, upstream name already matches, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -685,7 +699,7 @@ struct ImpactSwapMaps
 };
 // Deletes this object's 12 map entries, adds entries from apSwap's maps, then copies 300 bytes from offset 0x30.
 // @fnv 0x0058f4c0
-// src: COMMUNITY 0x0058f4c0
+// src: XBOX_RETAIL_PDB 0x0058f4c0
 // pdb: ImpactSwap::Copy | BGSImpactDataSet.obj | retail, upstream name already matches, high
 // pdb params: apSwap
 // pdb locals: i, iter, pnewdata, polddata
@@ -707,7 +721,7 @@ void ImpactSwapMaps::ImpactSwap_Copy(ImpactSwapMaps* apSwap)
                 BGSImpactData* polddata = 0;
                 pnewdata = 0;
                 apSwap->m_pData[i]->GetNext(iter, polddata, pnewdata);
-                ((FUN_0058f740*)this)->Add(i, polddata, pnewdata);
+                ((AddImpactSwap_Class*)this)->Add(i, polddata, pnewdata);
             }
         }
     }

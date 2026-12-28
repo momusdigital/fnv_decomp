@@ -2,29 +2,29 @@
 // src/bsshader/bsfadenodeculler.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/bsfadenodeculler.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-class GlobalObjectO2_00a7b610
+class ConstructRtti_GlobalObjectO2
 {
 };
 
-extern GlobalObjectO2_00a7b610 BSOrderedNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01201f84 (old: DAT_01201f84/g_01201f84)
+extern ConstructRtti_GlobalObjectO2 BSOrderedNode_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01201f84 (old: DAT_01201f84/g_01201f84)
 
 // @fnv 0x00bc2bc0
 // src: XBOX_PDB 0x00bc2bc0
-GlobalObjectO2_00a7b610* __cdecl BSOrderedNode_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl BSOrderedNode_GetRTTI()
 {
     return &BSOrderedNode_ms_RTTI;
 }
 
-struct FUN_00bc2b20_shell
+struct BSFadeNodeCuller_View
 {
     void __thiscall BSFadeNodeCuller_Process(int apCamera, int apScene, int apVisibleSet);
 };
 
 // @fnv 0x00bc2b20
-// src: XBOX_PDB 0x00bc2b20
+// src: XBOX_RETAIL_PDB 0x00bc2b20
 // pdb: BSFadeNodeCuller::Process | BSFadeNodeCuller.obj | retail, upstream name already matches, high
 // pdb params: apCamera, apScene, apVisibleSet
-void __thiscall FUN_00bc2b20_shell::BSFadeNodeCuller_Process(int apCamera, int apScene, int apVisibleSet)
+void __thiscall BSFadeNodeCuller_View::BSFadeNodeCuller_Process(int apCamera, int apScene, int apVisibleSet)
 {
     *(int*)((char*)this + 0xc) = apCamera;
 }
@@ -73,7 +73,7 @@ struct SpawnedPlane
     float m_fD;
 };
 
-struct FUN_00bc2b30_cls
+struct BSFadeNodeCuller
 {
     int unk00;
     int unk04;
@@ -88,15 +88,15 @@ struct FUN_00bc2b30_cls
     int unk28;
     SpawnedPlane m_kPlaneArray[6];
 
-    void BSFadeNodeCuller_Process_00bc2b30(SpawnedSource* apSource);
+    void BSFadeNodeCuller_Process(SpawnedSource* apSource);
 };
 
 // @fnv 0x00bc2b30
-// src: XBOX_PDB 0x00bc2b30
+// src: XBOX_DEBUG_PDB 0x00bc2b30
 // pdb: BSFadeNodeCuller::Process | BSFadeNodeCuller.obj | debug, vtable slot, medium
 // pdb params: apObject
 // pdb locals: pn, bvisible, i, iSide
-void FUN_00bc2b30_cls::BSFadeNodeCuller_Process_00bc2b30(SpawnedSource* apSource)
+void BSFadeNodeCuller::BSFadeNodeCuller_Process(SpawnedSource* apSource)
 {
     SpawnedObject* pTarget = apSource->GetTarget();
     if (pTarget == 0)

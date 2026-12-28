@@ -11,7 +11,7 @@ hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
 
 struct RefElem_t
 {
-    void FUN_00c905b0();
+    void hkReferencedObject_removeReference();
 };
 
 struct RefBase_cls
@@ -21,7 +21,7 @@ struct RefBase_cls
     {}
 };
 
-class FUN_00dff640_cls : public RefBase_cls
+class hkBaseObject : public RefBase_cls
 {
   public:
     unsigned short m_uSize;
@@ -29,23 +29,24 @@ class FUN_00dff640_cls : public RefBase_cls
     RefElem_t* m_pA;
     RefElem_t* m_pB;
 
-    FUN_00dff640_cls* FUN_00dff640(unsigned char acFlags);
+    hkBaseObject* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // Releases m_pB and m_pA, destroys the base, and if acFlags bit 0 is set frees this through the allocator with m_uSize.
 // @fnv 0x00dff640
+// src: EXE 0x00dff640
 // pdb: hkpDisplayBindingData::RigidBody::`scalar deleting destructor' | hkpDisplayBindingDataClass.obj | retail, vtable slot, high
-FUN_00dff640_cls* FUN_00dff640_cls::FUN_00dff640(unsigned char acFlags)
+hkBaseObject* hkBaseObject::ScalarDeletingDestructor(unsigned char acFlags)
 {
     if (m_pB != 0)
     {
-        m_pB->FUN_00c905b0();
+        m_pB->hkReferencedObject_removeReference();
     }
     *(RefElem_t* volatile*)&m_pB = 0;
     RefElem_t* pElemA = *(RefElem_t* volatile*)&m_pA;
     if (pElemA != 0)
     {
-        pElemA->FUN_00c905b0();
+        pElemA->hkReferencedObject_removeReference();
     }
     bool bShouldFree = (acFlags & 1) != 0;
     m_pA = 0;
@@ -59,7 +60,7 @@ FUN_00dff640_cls* FUN_00dff640_cls::FUN_00dff640(unsigned char acFlags)
     return this;
 }
 
-namespace fnv_00dff730 {
+namespace fnv_hkpDisplayBindingData {
 BSAudio* __cdecl hkMemoryRouter_getInstance();
 
 struct PtrElem
@@ -68,9 +69,9 @@ struct PtrElem
     void Release();
 };
 
-extern int DAT_0102e388;
+extern int hkBaseObject_vtable;
 
-struct FUN_00dff730_cls
+struct hkpDisplayBindingData
 {
     int m_vptr;
     int unk04;
@@ -88,7 +89,7 @@ struct FUN_00dff730_cls
 // @fnv 0x00dff730
 // src: XBOX_RETAIL_PDB 0x00dff730
 // pdb: hkpDisplayBindingData::~hkpDisplayBindingData | hkpDisplayBindingDataClass.obj | retail, object-file gap fill, high
-void FUN_00dff730_cls::hkpDisplayBindingData_dtor()
+void hkpDisplayBindingData::hkpDisplayBindingData_dtor()
 {
     hkMemoryRouter* pHolder = (hkMemoryRouter*)hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAllocator = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_heap);
@@ -131,25 +132,26 @@ void FUN_00dff730_cls::hkpDisplayBindingData_dtor()
     }
     m_pData2 = 0;
     m_uCapBits2 = 0x80000000u;
-    m_vptr = (int)&DAT_0102e388;
+    m_vptr = (int)&hkBaseObject_vtable;
 }
-}  // namespace fnv_00dff730
+}  // namespace fnv_hkpDisplayBindingData
 
-namespace fnv_00dff810 {
+namespace fnv_ScalarDeletingDestructor {
 BSAudio* hkMemoryRouter_getInstance();
 struct Owner
 {
     unsigned int unk00;
     unsigned short size4, unk06;
-    void FUN_00dff6a0();
-    Owner* FUN_00dff810(unsigned int flags);
+    void hkpDisplayBindingData_PhysicsSystem();
+    Owner* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00dff6a0, and if flags has bit 0 set, releases this via the BSAudio allocator with size4 bytes, then returns this.
+// Calls hkpDisplayBindingData_PhysicsSystem, and if flags has bit 0 set, releases this via the BSAudio allocator with size4 bytes, then returns this.
 // @fnv 0x00dff810
+// src: EXE 0x00dff810
 // pdb: hkpDisplayBindingData::PhysicsSystem::`scalar deleting destructor' | hkpDisplayBindingDataClass.obj | retail, vtable slot, high
-Owner* Owner::FUN_00dff810(unsigned int flags)
+Owner* Owner::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00dff6a0();
+    hkpDisplayBindingData_PhysicsSystem();
     if (flags & 1u)
     {
         BSAudio* audio = hkMemoryRouter_getInstance();
@@ -158,20 +160,21 @@ Owner* Owner::FUN_00dff810(unsigned int flags)
     }
     return this;
 }
-}  // namespace fnv_00dff810
+}  // namespace fnv_ScalarDeletingDestructor
 
-namespace fnv_00dff840 {
+namespace fnv_ScalarDeletingDestructor_00dff840 {
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
     void hkpDisplayBindingData_dtor();
-    CpuObject* FUN_00dff840(unsigned int flags);
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00dff840
+// src: EXE 0x00dff840
 // pdb: hkpDisplayBindingData::`scalar deleting destructor' | hkpDisplayBindingDataClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00dff840(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
     hkpDisplayBindingData_dtor();
     if (flags & 1)
@@ -181,4 +184,4 @@ CpuObject* CpuObject::FUN_00dff840(unsigned int flags)
     }
     return this;
 }
-}  // namespace fnv_00dff840
+}  // namespace fnv_ScalarDeletingDestructor_00dff840

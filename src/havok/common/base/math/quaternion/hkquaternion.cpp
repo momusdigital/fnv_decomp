@@ -7,7 +7,7 @@
    for compilation. Do not write or repeat packet-declarations, nor any headers that might
    be present in the checker's context. */
 
-class FUN_005611c0_t
+class hkQuaternion_View
 {
   public:
     void hkQuaternion_normalize();
@@ -23,7 +23,7 @@ extern "C" double cb2550_clobber(double x);
 // register home and the private convention passes it in esi; obj is read
 // exactly once, late, so it stays on the stack.
 // src: COMMUNITY 0x00cb2550
-static __declspec(noinline) void quaternionFromRotatation(FUN_005611c0_t* quatOut, float* r)
+static __declspec(noinline) void quaternionFromRotatation(hkQuaternion_View* quatOut, float* r)
 {
     float s = r[0] * r[1];
     s = (float)cb2550_clobber(s);
@@ -34,11 +34,11 @@ static __declspec(noinline) void quaternionFromRotatation(FUN_005611c0_t* quatOu
 }
 
 // @fnv 0x00cb2830
-// src: HAVOK_LIB 0x00cb2830
+// src: XBOX_RETAIL_PDB 0x00cb2830
 // pdb: hkQuaternion::setAndNormalize | hkQuaternion.obj | retail, upstream name already matches, high
 // pdb params: r
 // pdb locals: assertBuf, ostr
-void FUN_005611c0_t::hkQuaternion_setAndNormalize(float* r)
+void hkQuaternion_View::hkQuaternion_setAndNormalize(float* r)
 {
     quaternionFromRotatation(this, r);
     hkQuaternion_normalize();
@@ -46,7 +46,7 @@ void FUN_005611c0_t::hkQuaternion_setAndNormalize(float* r)
 
 #include <xmmintrin.h>
 #include <math.h>
-struct FUN_00cb24c0_cls
+struct isOk_Class
 {
     __m128 m_00;
     void hkVector4_isOk4(unsigned char* flag);
@@ -57,7 +57,7 @@ struct FUN_00cb24c0_cls
 // @fnv 0x00cb24c0
 // src: XBOX_RETAIL_PDB 0x00cb24c0
 // pdb: hkQuaternion::isOk | hkQuaternion.obj | retail, object-file gap fill, high
-unsigned char* FUN_00cb24c0_cls::hkQuaternion_isOk(unsigned char* apResult)
+unsigned char* isOk_Class::hkQuaternion_isOk(unsigned char* apResult)
 {
     hkVector4_isOk4(apResult);
     __m128 t = _mm_mul_ps(m_00, m_00);
@@ -95,7 +95,7 @@ struct SubObj
     void CallSub(Block64* p);
 };
 
-__declspec(align(16)) struct FUN_00cf5950_cls
+__declspec(align(16)) struct CopyBlock_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -115,7 +115,7 @@ __declspec(align(16)) struct FUN_00cf5950_cls
 // @fnv 0x00cf5950
 // pdb: hkpTransformShape::operator delete | hkpTransformShape.obj | debug, object-file run extension, low
 // pdb params: p
-void FUN_00cf5950_cls::CopyBlock(Block64* src)
+void CopyBlock_Class::CopyBlock(Block64* src)
 {
     Block64* dst = &m_block;
     dst->v0 = src->v0;
@@ -125,7 +125,7 @@ void FUN_00cf5950_cls::CopyBlock(Block64* src)
     m_sub.CallSub(dst);
 }
 
-struct S00cb2550_V4
+struct quaternionFromRotatation_V4
 {
     union
     {
@@ -134,7 +134,7 @@ struct S00cb2550_V4
     };
 };
 
-struct S00cb2550_Rot
+struct quaternionFromRotatation_Rot
 {
     float m[3][4];
     float operator()(int r, int c) const
@@ -143,20 +143,20 @@ struct S00cb2550_Rot
     }
 };
 
-struct S00cb2550_Quat
+struct quaternionFromRotatation_Quat
 {
-    S00cb2550_V4 q;
+    quaternionFromRotatation_V4 q;
 };
 
 // Converts a rotation matrix to a quaternion and stores the quaternion in self->q.
 // @fnv 0x00cb2550
-// src: COMMUNITY 0x00cb2550
+// src: XBOX_RETAIL_PDB 0x00cb2550
 // pdb: quaternionFromRotatation | hkQuaternion.obj | retail, upstream name already matches, high
 // pdb params: quatOut, r
 // pdb locals: u, next
-static __declspec(noinline) void quaternionFromRotatation(S00cb2550_Quat* quatOut, const S00cb2550_Rot& r)
+static __declspec(noinline) void quaternionFromRotatation(quaternionFromRotatation_Quat* quatOut, const quaternionFromRotatation_Rot& r)
 {
-    S00cb2550_V4 v;
+    quaternionFromRotatation_V4 v;
     float trace = r(0, 0) + r(1, 1) + r(2, 2);
     if (trace > 0)
     {
@@ -191,7 +191,15 @@ static __declspec(noinline) void quaternionFromRotatation(S00cb2550_Quat* quatOu
     }
 }
 
-void S00cb2550_caller(S00cb2550_Quat* q, const S00cb2550_Rot& r)
+class hkRotation;
+class hkQuaternion
 {
-    quaternionFromRotatation(q, r);
+  public:
+    void SetFromRotation_00cb26e0(const hkRotation& rotation);
+};
+// @fnv 0x00cb26e0
+// src: GUESS 0x00cb26e0 (confidence: high)
+void hkQuaternion::SetFromRotation_00cb26e0(const hkRotation& rotation)
+{
+    quaternionFromRotatation((quaternionFromRotatation_Quat*)this, (const quaternionFromRotatation_Rot&)rotation);
 }

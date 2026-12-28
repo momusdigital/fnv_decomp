@@ -4,11 +4,12 @@
 #include "../../include/MemoryManager.h"
 
 // @fnv 0x00af3a00
+// src: XBOX_DEBUG_PDB 0x00af3a00
 // pdb: BSGameDataSystemUtility::Destroy | BSGameDataSystemUtility.obj | debug, upstream name already matches, high
 void BSGameDataSystemUtility::Destroy()
 {}
 
-struct FUN_00af39e0_shell : public BSGameDataSystemUtility
+struct BSGameDataSystemUtility_View : public BSGameDataSystemUtility
 {
     void CallVirtualMethod2();
 };
@@ -27,22 +28,24 @@ struct Obj
 }
 
 // @fnv 0x00af39e0
-void FUN_00af39e0_shell::CallVirtualMethod2()
+// src: EXE 0x00af39e0
+void BSGameDataSystemUtility_View::CallVirtualMethod2()
 {
     reinterpret_cast<Obj*>(this)->vt->f2(this);
 }
 
 extern MemoryManager g_memoryManager;
-struct FUN_00af3a10_Class
+struct ScalarDeletingDestructor_Class
 {
-    void SetVirtualTable_00af39c0();
-    void* FUN_00af3a10(unsigned int);
+    void SetGameDataUtilityVtable();
+    void* ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00af3a10
+// src: EXE 0x00af3a10
 // pdb: BSGameDataSystemUtility::`scalar deleting destructor' | BSGameDataSystemUtility.obj | debug, object-file run extension, low
-void* FUN_00af3a10_Class::FUN_00af3a10(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVirtualTable_00af39c0();
+    SetGameDataUtilityVtable();
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;

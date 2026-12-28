@@ -9,7 +9,7 @@ struct MM
     void _DeallocateAlias(void*);
 };
 extern MM g_memoryManager;
-extern int DAT_010f1b44;
+extern int NiOBBRoot_vtable;
 struct DelBase
 {
     virtual ~DelBase();
@@ -19,19 +19,19 @@ struct DelBase
 void* NiOBBRoot::Destroy(unsigned int auiFlags)
 {
     DelBase* t = reinterpret_cast<DelBase*>(unk08);
-    *reinterpret_cast<void**>(this) = (void*)&DAT_010f1b44;
+    *reinterpret_cast<void**>(this) = (void*)&NiOBBRoot_vtable;
     delete t;
     if (auiFlags & 1)
         g_memoryManager._DeallocateAlias(this);
     return this;
 }
 
-struct S_00eb6030_Bound
+struct TestAgainst_Bound
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual int Test(S_00eb6030_Bound* other, int a2, int a3, int a4, int a5, int a6, int a7, int mine, int theirs,
+    virtual int Test(TestAgainst_Bound* other, int a2, int a3, int a4, int a5, int a6, int a7, int mine, int theirs,
                      int a8);
 };
 // Forwards both bounds and their values at offset 0x50 to the bound Test method.
@@ -40,10 +40,10 @@ int NiOBBRoot::TestAgainst(NiOBBRoot* other, int a2, int a3, int a4, int a5, int
 {
     if (this == other)
         return 0;
-    S_00eb6030_Bound* mine = reinterpret_cast<S_00eb6030_Bound*>(unk08);
+    TestAgainst_Bound* mine = reinterpret_cast<TestAgainst_Bound*>(unk08);
     int iMine = *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x50);
     int t = *reinterpret_cast<int*>(reinterpret_cast<char*>(other) + 0x50);
-    return mine->Test(reinterpret_cast<S_00eb6030_Bound*>(other->unk08), a2, a3, a4, a5, a6, a7, iMine, t, a8);
+    return mine->Test(reinterpret_cast<TestAgainst_Bound*>(other->unk08), a2, a3, a4, a5, a6, a7, iMine, t, a8);
 }
 
 // Forwarder: this->m_08->virtual_slot_0x10(a) tail-jumped.
@@ -62,11 +62,11 @@ void NiOBBRoot::vf03(int a)
     reinterpret_cast<Target*>(unk08)->Forward(a);
 }
 
-struct FUN_00eb5ff0_view
+struct CompareBounds_view
 {
     virtual void w0();
     virtual void w1();
-    virtual int w2(FUN_00eb5ff0_view* first, int a2, int a3, int a4, int a5, int mine, int theirs);
+    virtual int w2(CompareBounds_view* first, int a2, int a3, int a4, int a5, int mine, int theirs);
 };
 
 // Compares both bounds using their values at offset 0x50.
@@ -77,8 +77,8 @@ unsigned char NiOBBRoot::CompareBounds(NiOBBRoot* other, int a2, int a3, int a4,
     {
         return 0;
     }
-    FUN_00eb5ff0_view* bound = reinterpret_cast<FUN_00eb5ff0_view*>(this->unk08);
+    CompareBounds_view* bound = reinterpret_cast<CompareBounds_view*>(this->unk08);
     int theirs = *reinterpret_cast<int*>(reinterpret_cast<char*>(other) + 0x50);
     int mine = *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x50);
-    return (unsigned char)bound->w2(reinterpret_cast<FUN_00eb5ff0_view*>(other->unk08), a2, a3, a4, a5, mine, theirs);
+    return (unsigned char)bound->w2(reinterpret_cast<CompareBounds_view*>(other->unk08), a2, a3, a4, a5, mine, theirs);
 }

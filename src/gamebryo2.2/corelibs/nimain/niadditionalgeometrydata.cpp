@@ -2,10 +2,10 @@
 
 #include "../../../../include/NiAdditionalGeometryData.h"
 
-extern ShadowSceneNode* DAT_011f91c8[];
+extern ShadowSceneNode* g_apShadowSceneNodes[];
 
 // @fnv 0x00450b80
 ShadowSceneNode* NiAdditionalGeometryData::GetShadowSceneNodeForIndex(int index)
 {
-    return DAT_011f91c8[index];
+    return g_apShadowSceneNodes[index];
 }

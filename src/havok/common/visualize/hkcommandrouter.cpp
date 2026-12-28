@@ -2,32 +2,32 @@
 // src/havok/common/visualize/hkcommandrouter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkcommandrouter.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct FUN_00dd95b0_Source
+struct hkCommandRouter_Source
 {
     virtual void ReportDiagnostic();
     virtual void unused1();
     virtual int GetBytes(const char** bytes, int* count);
 };
-struct FUN_00cb18f0_t
+struct hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long
 {
     int unk00;
     int unk04;
     int hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_remove(int value);
 };
-struct FUN_00dd95b0_Outer
+struct hkCommandRouter_Outer
 {
     int unk00;
     int unk04;
-    FUN_00cb18f0_t output;
-    void hkCommandRouter_unregisterProcess(FUN_00dd95b0_Source* handler);
+    hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long output;
+    void hkCommandRouter_unregisterProcess(hkCommandRouter_Source* handler);
 };
-// Gets a byte buffer and count from source and feeds each byte to output.FUN_00cb1fb0.
+// Gets a byte buffer and count from source and feeds each byte to output.remove.
 // @fnv 0x00dd95b0
-// src: HAVOK_LIB 0x00dd95b0
+// src: XBOX_RETAIL_PDB 0x00dd95b0
 // pdb: hkCommandRouter::unregisterProcess | hkCommandRouter.obj | retail, upstream name already matches, high
 // pdb params: handler
 // pdb locals: numCommands, commands
-void FUN_00dd95b0_Outer::hkCommandRouter_unregisterProcess(FUN_00dd95b0_Source* handler)
+void hkCommandRouter_Outer::hkCommandRouter_unregisterProcess(hkCommandRouter_Source* handler)
 {
     int count;
     const char* bytes;
@@ -64,7 +64,7 @@ struct MessageProcessor
     MessageSink sink;
     void __thiscall hkCommandRouter_registerProcess(InputProvider* handler);
 };
-// Reads a byte buffer from source and, for each byte, fetches a MessageContext and passes its active pointer with the byte to sink.FUN_00cb1870.
+// Reads a byte buffer from source and, for each byte, fetches a MessageContext and passes its active pointer with the byte to sink.hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_insert.
 // @fnv 0x00dd9600
 // src: XBOX_RETAIL_PDB 0x00dd9600
 // pdb: hkCommandRouter::registerProcess | hkCommandRouter.obj | retail, call graph, high
@@ -88,10 +88,10 @@ void MessageProcessor::hkCommandRouter_registerProcess(InputProvider* handler)
 typedef unsigned char hkUint8;
 typedef unsigned __int64 hkUint64;
 
-struct S_00dd9660_Bool
+struct hkCommandRouter_Bool
 {
     char m_cBooleanValue;
-    S_00dd9660_Bool(bool b)
+    hkCommandRouter_Bool(bool b)
     {
         m_cBooleanValue = (char)b;
     }
@@ -101,7 +101,7 @@ struct S_00dd9660_Bool
     }
 };
 
-struct __declspec(align(16)) S_00dd9660_Vector4
+struct __declspec(align(16)) hkCommandRouter_Vector4
 {
     float x;
     float y;
@@ -109,7 +109,7 @@ struct __declspec(align(16)) S_00dd9660_Vector4
     float w;
 };
 
-struct S_00dd9660_Heap
+struct hkCommandRouter_Heap
 {
     virtual void vfn00();
     virtual void vfn04();
@@ -118,23 +118,23 @@ struct S_00dd9660_Heap
     virtual void ReturnMemory(void* p, int numBytes) throw();
 };
 
-struct S_00dd9660_Router
+struct hkCommandRouter_Router
 {
     int unk00;
     int unk04;
     int unk08;
-    S_00dd9660_Heap* m_pStreamAllocator;
+    hkCommandRouter_Heap* m_pStreamAllocator;
 
-    static S_00dd9660_Router& _FUN_00c85750() throw();
-    S_00dd9660_Heap& heap() throw()
+    static hkCommandRouter_Router& hkMemoryRouter_getInstance_00c85750() throw();
+    hkCommandRouter_Heap& heap() throw()
     {
         return *m_pStreamAllocator;
     }
 };
 
-int __cdecl hkArrayUtil__reserve(S_00dd9660_Heap& mem, void* array, int numElem, int sizeElem) throw();
+int __cdecl hkArrayUtil__reserve(hkCommandRouter_Heap& mem, void* array, int numElem, int sizeElem) throw();
 
-struct S_00dd9660_CharArrayLocalForm
+struct hkCommandRouter_CharArrayLocalForm
 { // local form of hkArray: 0x00dd9660 needs the original inline/out-of-line helper split; shared replacement changes bytes.
     char* m_data;
     int m_iElementCount;
@@ -144,7 +144,7 @@ struct S_00dd9660_CharArrayLocalForm
     {
         return m_iCapacityState & 0x3fffffff;
     }
-    __forceinline void GrowArrayCapacity(S_00dd9660_Heap& alloc, int n) throw()
+    __forceinline void GrowArrayCapacity(hkCommandRouter_Heap& alloc, int n) throw()
     {
         const int capacity = getCapacity();
         if (capacity < n)
@@ -154,16 +154,16 @@ struct S_00dd9660_CharArrayLocalForm
             hkArrayUtil__reserve(alloc, this, newSize, sizeof(char));
         }
     }
-    __forceinline void _setSize(S_00dd9660_Heap& alloc, int n) throw()
+    __forceinline void _setSize(hkCommandRouter_Heap& alloc, int n) throw()
     {
         GrowArrayCapacity(alloc, n);
         m_iElementCount = n;
     }
     __forceinline void SetSizeAndGrow(int n) throw()
     {
-        _setSize(S_00dd9660_Router::_FUN_00c85750().heap(), n);
+        _setSize(hkCommandRouter_Router::hkMemoryRouter_getInstance_00c85750().heap(), n);
     }
-    __forceinline void _clearAndDeallocate(S_00dd9660_Heap& alloc) throw()
+    __forceinline void _clearAndDeallocate(hkCommandRouter_Heap& alloc) throw()
     {
         m_iElementCount = 0;
         if ((m_iCapacityState & 0x80000000) == 0)
@@ -173,9 +173,9 @@ struct S_00dd9660_CharArrayLocalForm
         m_data = 0;
         m_iCapacityState = 0x80000000;
     }
-    __forceinline ~S_00dd9660_CharArrayLocalForm() throw()
+    __forceinline ~hkCommandRouter_CharArrayLocalForm() throw()
     {
-        _clearAndDeallocate(S_00dd9660_Router::_FUN_00c85750().heap());
+        _clearAndDeallocate(hkCommandRouter_Router::hkMemoryRouter_getInstance_00c85750().heap());
     }
     char& operator[](int i)
     {
@@ -183,12 +183,12 @@ struct S_00dd9660_CharArrayLocalForm
     }
 };
 
-struct S_00dd9660_InplaceCharArray : S_00dd9660_CharArrayLocalForm
+struct hkCommandRouter_InplaceCharArray : hkCommandRouter_CharArrayLocalForm
 {
     // 128 chars of inline storage, as words so /GS treats it like Havok's build (no cookie)
     unsigned int m_kStorage[32];
 
-    __forceinline S_00dd9660_InplaceCharArray() throw()
+    __forceinline hkCommandRouter_InplaceCharArray() throw()
     {
         m_data = (char*)m_kStorage;
         m_iElementCount = 0;
@@ -196,11 +196,11 @@ struct S_00dd9660_InplaceCharArray : S_00dd9660_CharArrayLocalForm
     }
 };
 
-struct S_00dd9660_StringBuf
+struct hkStringBuf_StringBuf
 {
-    S_00dd9660_InplaceCharArray m_kStringBuffer;
+    hkCommandRouter_InplaceCharArray m_kStringBuffer;
 
-    __forceinline S_00dd9660_StringBuf() throw()
+    __forceinline hkStringBuf_StringBuf() throw()
     {
         m_kStringBuffer.SetSizeAndGrow(1);
         m_kStringBuffer[0] = 0;
@@ -212,18 +212,18 @@ struct S_00dd9660_StringBuf
     void hkStringBuf_printf(const char* fmt, ...) throw();
 };
 
-struct S_00dd9660_StreamReader;
+struct hkCommandRouter_StreamReader;
 
-struct S_00dd9660_IArchive
+struct hkIArchive_IArchive
 {
     int unk00;
     int unk04;
-    S_00dd9660_StreamReader* m_pStreamReader;
+    hkCommandRouter_StreamReader* m_pStreamReader;
     char m_bStreamResult;
 
     void hkIArchive_readArrayGeneric(void* array, int elemsize, int arraySize);
-    void readQuadVector4(S_00dd9660_Vector4& v);
-    S_00dd9660_Bool GetStreamResult();
+    void readQuadVector4(hkCommandRouter_Vector4& v);
+    hkCommandRouter_Bool GetStreamResult();
 
     __forceinline hkUint8 read8u()
     {
@@ -239,7 +239,7 @@ struct S_00dd9660_IArchive
     }
 };
 
-struct S_00dd9660_Process
+struct hkCommandRouter_Process
 {
     virtual void vfn00();
     virtual void vfn04();
@@ -247,18 +247,18 @@ struct S_00dd9660_Process
     virtual void ExecuteCommand(hkUint8 command);
 };
 
-struct S_00dd9660_CommandMap
+struct hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_CommandMap
 {
-    int LookupBucketValue(unsigned long key, S_00dd9660_Process** out);
+    int LookupBucketValue(unsigned long key, hkCommandRouter_Process** out);
 };
 
-struct S_00dd9660_Handler
+struct hkCommandRouter_Handler
 {
     int unk00;
     int unk04;
-    S_00dd9660_CommandMap m_kCommandMap;
+    hkMapBase_unsigned_long_unsigned_long_hkMapOperations_unsigned_long_CommandMap m_kCommandMap;
 
-    S_00dd9660_Bool hkCommandRouter_consumeCommands(S_00dd9660_IArchive* stream);
+    hkCommandRouter_Bool hkCommandRouter_consumeCommands(hkIArchive_IArchive* stream);
 };
 
 // @fnv 0x00dd9660
@@ -266,7 +266,7 @@ struct S_00dd9660_Handler
 // pdb: hkCommandRouter::consumeCommands | hkCommandRouter.obj | retail, string-set bridge, high
 // pdb params: stream
 // pdb locals: assertBuf, ostr, str, t
-S_00dd9660_Bool S_00dd9660_Handler::hkCommandRouter_consumeCommands(S_00dd9660_IArchive* stream)
+hkCommandRouter_Bool hkCommandRouter_Handler::hkCommandRouter_consumeCommands(hkIArchive_IArchive* stream)
 {
     hkUint8 command;
     do
@@ -274,14 +274,14 @@ S_00dd9660_Bool S_00dd9660_Handler::hkCommandRouter_consumeCommands(S_00dd9660_I
         command = stream->read8u();
         if (command != 0xf0)
         {
-            S_00dd9660_Process* p;
+            hkCommandRouter_Process* p;
             if (m_kCommandMap.LookupBucketValue(command, &p) == 0 && p)
             {
                 p->ExecuteCommand(command);
             }
             else
             {
-                S_00dd9660_Vector4 v;
+                hkCommandRouter_Vector4 v;
                 if (command == 0xb0)
                 {
                     stream->readQuadVector4(v);
@@ -291,7 +291,7 @@ S_00dd9660_Bool S_00dd9660_Handler::hkCommandRouter_consumeCommands(S_00dd9660_I
                 {
                     stream->readQuadVector4(v);
                 }
-                S_00dd9660_StringBuf buf;
+                hkStringBuf_StringBuf buf;
                 buf.clear();
                 buf.hkStringBuf_printf("VDB: Found a command (%x) with no handler. Could corrupt the stream.", command);
             }

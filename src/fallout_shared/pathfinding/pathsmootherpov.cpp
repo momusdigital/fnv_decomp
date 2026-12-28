@@ -63,7 +63,7 @@ void BSClamp_float(float&, float, float);
 class AvoidSphere
 {
   public:
-    const NiPoint3& FUN_006815c0();
+    const NiPoint3& GetItem_Class_006815c0();
     float GetRadius() const;
 };
 extern TES* g_TES;
@@ -84,7 +84,7 @@ class CircularArc
     ANGLE_DIRECTION Direction;
     CircularArc(const SineCosine&, const SineCosine&, ANGLE_DIRECTION);
     CircularArc(const CircularArc&);
-    float FUN_006a07a0(float) const;
+    float GetLength(float) const;
     bool AngleSinCosArc_WithinRange(const SineCosine&) const;
 };
 // pdb: structure Sphere, size 0x10, 2 members
@@ -137,21 +137,21 @@ template <class N, class L> class AStarNode
     float m_fPathingCostCur;
     N Node;
     L Link;
-    const N& FUN_00413f40() const;
-    const L& FUN_007d6bb0() const;
+    const N& GetName_Class() const;
+    const L& GetTargetList() const;
     AStarNode* GetField54() const;
-    float AStarSearch_EvaluateValue_006a7f50() const;
+    float GetX_006a7f50() const;
 };
 class NavMeshInfo;
 
 float GetDirectionAngle(const NiPoint3&);
 float cos(float);
-float sin_004e44b0(float);
+float PFSin(float);
 void BSWrap(float&, float, float);
 
-extern const NiPoint3 DAT_011a9484;
+extern const NiPoint3 xkUp_011a9484;
 bool Pathing_FindClosestOpenEdge(const PathingLocation&, float, NavMeshEdgePoint&);
-NiPoint3 NiPoint3_UpdateState_006ba550(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);
+NiPoint3 ClosestPointOnSegmentToLine(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&);
 bool NavMeshMath_Find2DIntersection_2(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, NiPoint3&);
 // pdb: structure Segment, size 0x18, 2 members
 class Segment
@@ -173,7 +173,7 @@ class SphereIntersection
 bool NavMeshMath_DoCircleAndSegmentIntersect(const NiPoint3&, float, const NiPoint3&, const NiPoint3&);
 void IntersectLineCircle(const Sphere&, const Segment&, SphereIntersection&);
 float NavMeshMath_DistanceFromSegment(const NiPoint3&, const NiPoint3&, const NiPoint3&, float*);
-extern SettingT_GameSettingCollection_ DAT_011d7084;
+extern SettingT_GameSettingCollection_ fPOVSmootherAvoidNodeCost;
 bool Actor_AreReferencedValuesEqual(NavMesh* const&, NavMesh* const&);
 
 // @fnv 0x006afcc0
@@ -183,14 +183,14 @@ void PathSmootherPOVSearch::AddPathPoints(bool addGoal)
     {
         NiPoint3 delta = reinterpret_cast<NiPoint3&>(Links.GetBufferElementAddress(i).m_kEndPoint.fc) -
                          reinterpret_cast<NiPoint3&>(Links.GetBufferElementAddress(i).m_kStartPoint.fc);
-        float segmentLength = delta.FUN_00457990();
+        float segmentLength = delta.Length_00457990();
         bool bAdd = true;
         if (i > 0)
         {
             SineCosine difference =
                 Links.GetBufferElementAddress(i).m_kStartAngle - Links.GetBufferElementAddress(i - 1).m_kEnd;
             CircularArc halfCircle(SineCosine(-1.5707963705062866f), SineCosine(1.5707963705062866f), ANGLE_DIRECTION_AD_CCW);
-            if (difference.AngleSinCos_GetAngle() * Nodes.Object_GetIndexedValue_006a1440(i).m_pAvoidNode->fRadius < 50.0 &&
+            if (difference.AngleSinCos_GetAngle() * Nodes.GetAt_006a1440(i).m_pAvoidNode->fRadius < 50.0 &&
                 halfCircle.AngleSinCosArc_WithinRange(difference))
                 bAdd = false;
             if (bUnderWaterPath)
@@ -207,18 +207,18 @@ void PathSmootherPOVSearch::AddPathPoints(bool addGoal)
             PathingLocation Location(reinterpret_cast<NiPoint3&>(Links.GetBufferElementAddress(i).m_kStartPoint.fc),
                                      reinterpret_cast<NavMesh*&>(Links.GetBufferElementAddress(i).m_kStartPoint.f0)->GetNavMeshInfo_0068efb0());
             NiPoint3 Dir =
-                RotatePoint90(Links.GetBufferElementAddress(i).m_kStartAngle, Nodes.Object_GetIndexedValue_006a1440(i).Direction);
+                RotatePoint90(Links.GetBufferElementAddress(i).m_kStartAngle, Nodes.GetAt_006a1440(i).Direction);
             if (i > 0)
             {
                 SineCosine difference =
                     Links.GetBufferElementAddress(i).m_kStartAngle - Links.GetBufferElementAddress(i - 1).m_kEnd;
-                float arcLength = std::abs(difference.AngleSinCos_GetAngle() * Nodes.Object_GetIndexedValue_006a1440(i).m_pAvoidNode->fRadius);
+                float arcLength = std::abs(difference.AngleSinCos_GetAngle() * Nodes.GetAt_006a1440(i).m_pAvoidNode->fRadius);
                 Dir *= arcLength;
             }
             else
-                Dir *= Nodes.Object_GetIndexedValue_006a1440(i).m_pAvoidNode->fRadius;
+                Dir *= Nodes.GetAt_006a1440(i).m_pAvoidNode->fRadius;
             Dir *= 3.0f;
-            if (Dir.FUN_004a7290() > segmentLength * segmentLength)
+            if (Dir.BSMultiBound_QShape() > segmentLength * segmentLength)
             {
                 Dir.ComputeMagnitude();
                 Dir *= segmentLength;
@@ -235,7 +235,7 @@ void PathSmootherPOVSearch::AddPathPoints(bool addGoal)
         }
         PathingLocation Location(reinterpret_cast<NiPoint3&>(Links.GetBufferElementAddress(i).m_kEndPoint.fc),
                                  reinterpret_cast<NavMesh*&>(Links.GetBufferElementAddress(i).m_kEndPoint.f0)->GetNavMeshInfo_0068efb0());
-        NiPoint3 Dir = RotatePoint90(Links.GetBufferElementAddress(i).m_kEnd, Nodes.Object_GetIndexedValue_006a1440(i + 1).Direction);
+        NiPoint3 Dir = RotatePoint90(Links.GetBufferElementAddress(i).m_kEnd, Nodes.GetAt_006a1440(i + 1).Direction);
         AddNavMeshEdgeRecord(reinterpret_cast<NavMesh*&>(Links.GetBufferElementAddress(i).m_kStartPoint.f0),
                              reinterpret_cast<unsigned short&>(Links.GetBufferElementAddress(i).m_kStartPoint.f4),
                              reinterpret_cast<NiPoint3&>(Links.GetBufferElementAddress(i).m_kStartPoint.fc),
@@ -244,13 +244,13 @@ void PathSmootherPOVSearch::AddPathPoints(bool addGoal)
         {
             SineCosine difference =
                 Links.GetBufferElementAddress(i + 1).m_kStartAngle - Links.GetBufferElementAddress(i).m_kEnd;
-            float arcLength = std::abs(difference.AngleSinCos_GetAngle() * Nodes.Object_GetIndexedValue_006a1440(i + 1).m_pAvoidNode->fRadius);
+            float arcLength = std::abs(difference.AngleSinCos_GetAngle() * Nodes.GetAt_006a1440(i + 1).m_pAvoidNode->fRadius);
             Dir *= arcLength;
         }
         else
-            Dir *= Nodes.Object_GetIndexedValue_006a1440(i + 1).m_pAvoidNode->fRadius;
+            Dir *= Nodes.GetAt_006a1440(i + 1).m_pAvoidNode->fRadius;
         Dir *= 3.0f;
-        if (Dir.FUN_004a7290() > segmentLength * segmentLength)
+        if (Dir.BSMultiBound_QShape() > segmentLength * segmentLength)
         {
             Dir.ComputeMagnitude();
             Dir *= segmentLength;
@@ -259,7 +259,7 @@ void PathSmootherPOVSearch::AddPathPoints(bool addGoal)
     }
     if (pRequest->TESCombatStyle_GetPowerAttackF() && !Links.NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
     {
-        NiPoint3 Dir = pSolution->PathingSolution_GetLastNode()->FUN_005d8a70();
+        NiPoint3 Dir = pSolution->PathingSolution_GetLastNode()->GetDiffuseColor();
         float fStartAngle = GetDirectionAngle(Dir);
         float goalAngle = pRequest->BGSProjectile_GetMuzzleFlashDuration();
         float difference = goalAngle - fStartAngle;
@@ -269,7 +269,7 @@ void PathSmootherPOVSearch::AddPathPoints(bool addGoal)
             float segmentLength = Dir.NiPoint3_XYLength();
             NiPoint3 NewTangent;
             NewTangent.x = cos(goalAngle) * segmentLength;
-            NewTangent.y = sin_004e44b0(goalAngle) * segmentLength;
+            NewTangent.y = PFSin(goalAngle) * segmentLength;
             NewTangent.z = 0.0f;
             pSolution->PathingSolution_GetLastNode()->FORenderedMenu_SetScreenLightColor(NewTangent);
         }
@@ -287,7 +287,7 @@ void PathSmootherPOVSearch::BuildSmoothedPath()
     if (Pathing_FindClosestOpenEdge(StartLoc, pRequest->GetFloatAtOffset68(), startEdge))
     {
         NiPoint3 Diff = m_kPathStartPosition - reinterpret_cast<NiPoint3&>(startEdge.fc);
-        NiPoint3 Perp = DAT_011a9484.CrossProduct(Diff);
+        NiPoint3 Perp = xkUp_011a9484.CrossProduct(Diff);
         PathSmootherPOVPoint* pLeftPOV = new PathSmootherPOVPoint;
         pLeftPOV->eType = 4;
         pLeftPOV->m_kFirstEdge = NiPoint3::ZERO;
@@ -315,7 +315,7 @@ void PathSmootherPOVSearch::BuildSmoothedPath()
     if (Pathing_FindClosestOpenEdge(GoalPathLocation, pRequest->GetFloatAtOffset68(), GoalEdgeLoc))
     {
         NiPoint3 Diff = GoalLocation - reinterpret_cast<NiPoint3&>(GoalEdgeLoc.fc);
-        NiPoint3 Perp = DAT_011a9484.CrossProduct(Diff);
+        NiPoint3 Perp = xkUp_011a9484.CrossProduct(Diff);
         PathSmootherPOVPoint* pLeftPOV = new PathSmootherPOVPoint;
         pLeftPOV->eType = 4;
         pLeftPOV->m_kFirstEdge = NiPoint3::ZERO;
@@ -374,7 +374,7 @@ bool PathSmootherPOVSearch::SmoothPath(PathingRequest* apRequest,
         m_kPathStartPosition.z = z;
     }
     bool bGoalUnderWater = false;
-    if (!apRequest->NiAVObject_GetRotate_006a9540()->PathingLocation_QUnused() &&
+    if (!apRequest->NiAVObject_GetLocalTransform()->PathingLocation_QUnused() &&
         aTriSolution.GetLastElement().m_pLocationNavMesh->GetCurrentMoveModeType() &&
         aTriSolution.GetLastElement().FastNavMeshTriLocation_GetLocation().z <
             g_TES->UpdateTESState(aGoalLocation, aTriSolution.GetLastElement().m_pLocationNavMesh->GetCurrentMoveModeType()) +
@@ -394,13 +394,13 @@ bool PathSmootherPOVSearch::SmoothPath(PathingRequest* apRequest,
     m_kPrimaryEdgeRecords.GrowCapacity(const_cast<BSSimpleArray<NavMeshTriangleEdgeReference>&>(aLinks).GetSize());
     m_kSecondaryEdgeRecords.GrowCapacity(const_cast<BSSimpleArray<NavMeshTriangleEdgeReference>&>(aLinks).GetSize());
     m_kRequestPathPoints.GrowCapacity(pRequest->GetString() ? pRequest->GetString()->GetSize() * 2 : 0);
-    allPOVs.GrowCapacity(const_cast<BSSimpleArray<NavMeshTriangleEdgeReference>&>(aLinks).GetSize() * 2 + m_kRequestPathPoints.GetHavokWorldObjectCountInSceneGraph_0084e3a0() + 2);
+    allPOVs.GrowCapacity(const_cast<BSSimpleArray<NavMeshTriangleEdgeReference>&>(aLinks).GetSize() * 2 + m_kRequestPathPoints.GetFormID_0084e3a0_2() + 2);
     AddAvoidanceNodes();
     PathSmootherPOVAvoidanceNode m_kStartingTriangle;
     m_kStartingTriangle.m_pAvoidNode = pStartPov;
     m_kStartingTriangle.Direction = ANGLE_DIRECTION_AD_CCW;
     AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_AddStartNode(GetKeyForNode(pStartPov, ANGLE_DIRECTION_AD_CCW), m_kStartingTriangle,
-               (GoalLocation - m_kPathStartPosition).FUN_00457990() * 0.75f);
+               (GoalLocation - m_kPathStartPosition).Length_00457990() * 0.75f);
     Nodes.Clear(false);
     Links.Clear(false);
     bool success = AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_Search(&Nodes, &Links, true);
@@ -426,10 +426,10 @@ bool PathSmootherPOVSearch::SmoothPath(PathingRequest* apRequest,
     AddPathPoints(!success);
     for (unsigned int i = 0; i < const_cast<BSSimpleArray<NavMeshTriangleReference>&>(aTriSolution).GetSize(); ++i)
     {
-        if (aTriSolution.GetIndexedValue_006b3160(i).NavMeshSearchNode_GetTriangle()->FUN_00691140(0x1000))
+        if (aTriSolution.GetItem_006b3160(i).NavMeshSearchNode_GetTriangle()->GetFlag_00691140(0x1000))
         {
-            void* door = (void*)aTriSolution.GetIndexedValue_006b3160(i)
-                             .m_pLocationNavMesh->GetClosedDoorInfo(aTriSolution.GetIndexedValue_006b3160(i).m_usTriangleIdentifier)
+            void* door = (void*)aTriSolution.GetItem_006b3160(i)
+                             .m_pLocationNavMesh->GetClosedDoorInfo(aTriSolution.GetItem_006b3160(i).m_usTriangleIdentifier)
                              ->DoorFormID;
             reinterpret_cast<BSSimpleArray<void*>*>(&pSolution->unk30)->Add(door);
         }
@@ -442,12 +442,13 @@ bool PathSmootherPOVSearch::SmoothPath(PathingRequest* apRequest,
 #undef link
 
 // @fnv 0x006b0ad0
+// src: XBOX_RETAIL_PDB 0x006b0ad0
 // pdb: PathSmootherPOVSearch::GetNodeConnections | PathSmootherPOV.obj | retail, vtable slot, high
 // pdb params: apNode, apRetNodes
 // pdb locals: icount, parentPOVNode, isize, imaxFail, i, pPOV
 bool PathSmootherPOVSearch::CollectConnections(const POVNode* apNode, BSSimpleArray<POVNode*>* apRetNodes)
 {
-    const PathSmootherPOVAvoidanceNode& Node = apNode->FUN_00413f40();
+    const PathSmootherPOVAvoidanceNode& Node = apNode->GetName_Class();
     const int iMaxFailureCount = 4;
     unsigned int size = 0xffffffff;
     unsigned int failures = 0;
@@ -599,27 +600,27 @@ void PathSmootherPOVSearch::AddNavMeshEdgeRecord(NavMesh* mesh, unsigned short t
                     NavMeshEdgeVertexPair vertices =
                         entry.m_pLocationNavMesh->NavMesh_GetEdgeVertices_0(entry.m_usTriangleID, entry.m_iEdgeIndex);
                     NiPoint3 center = (*vertices.p1 + *vertices.p2) * 0.5f;
-                    CurrentLoc = NiPoint3_UpdateState_006ba550(*vertices.p1, *vertices.p2, start, end);
+                    CurrentLoc = ClosestPointOnSegmentToLine(*vertices.p1, *vertices.p2, start, end);
                     CurrentLoc += (center - CurrentLoc) * 0.01f;
                 }
-                NiPoint3 exitNormal = exit.m_pLocationNavMesh->FUN_006971e0(exit.m_usTriangleID);
-                NiPoint3 entryNormal = entry.m_pLocationNavMesh->FUN_006971e0(entry.m_usTriangleID);
+                NiPoint3 exitNormal = exit.m_pLocationNavMesh->GetNormal(exit.m_usTriangleID);
+                NiPoint3 entryNormal = entry.m_pLocationNavMesh->GetNormal(entry.m_usTriangleID);
                 if (exitNormal.Dot(entryNormal) < 0.9f)
                 {
                     NiPoint3 p1, p2;
-                    exit.m_pLocationNavMesh->GetEdgeVertices_0068f0c0(exit.m_usTriangleID, exit.m_iEdgeIndex, p1, p2);
+                    exit.m_pLocationNavMesh->NavMesh_GetEdgeVertices(exit.m_usTriangleID, exit.m_iEdgeIndex, p1, p2);
                     NiPoint3 Crossing;
                     if (NavMeshMath_Find2DIntersection_2(p1, p2, start, end, Crossing))
                     {
-                        if ((Crossing - start).FUN_004a7290() > 1024.0f && (Crossing - end).FUN_004a7290() > 1024.0f &&
+                        if ((Crossing - start).BSMultiBound_QShape() > 1024.0f && (Crossing - end).BSMultiBound_QShape() > 1024.0f &&
                             pSolution->PathingSolution_GetLastNode() &&
-                            (Crossing - pSolution->PathingSolution_GetLastNode()->FUN_00717e50().FUN_005c3420())
-                                    .FUN_004a7290() > 1024.0f)
+                            (Crossing - pSolution->PathingSolution_GetLastNode()->GetPosition_00717e50().GetLocation_005c3420())
+                                    .BSMultiBound_QShape() > 1024.0f)
                         {
                             if (bUnderWaterPath)
                             {
                                 float water = g_TES->UpdateTESState(
-                                    Crossing, reinterpret_cast<unsigned int>(pSolution->PathingSolution_GetLastNode()->FUN_00717e50().FUN_006dd4f0()));
+                                    Crossing, reinterpret_cast<unsigned int>(pSolution->PathingSolution_GetLastNode()->GetPosition_00717e50().GetCell()));
                                 if (water >= Crossing.z)
                                     Crossing.z = water;
                             }
@@ -650,7 +651,7 @@ void PathSmootherPOVSearch::AddNavMeshEdgeRecord(NavMesh* mesh, unsigned short t
 bool PathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(PathSmootherPOVPoint* apPrevPOV, PathSmootherPOVPoint* apNextPOV,
                                               const NiPoint3& aStart, const NiPoint3& aGoal, float* afRetCost)
 {
-    *afRetCost = (aGoal - aStart).FUN_00457990();
+    *afRetCost = (aGoal - aStart).Length_00457990();
     if ((aGoal - aStart).GetSquaredXYLength() < 0.001f)
         return true;
     for (unsigned int i = 0; i < m_kRequestPathPoints.GetSize(); ++i)
@@ -692,12 +693,12 @@ bool PathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(PathSmootherPOVPoint* 
                 else
                     *afRetCost *= 10.0f;
             }
-            float segmentLength = (leavePoint - entryPoint).FUN_00457990();
+            float segmentLength = (leavePoint - entryPoint).Length_00457990();
             float fDist = NavMeshMath_DistanceFromSegment(pov->Center, entryPoint, leavePoint, 0);
             float costFraction = (pov->fRadius - fDist) / pov->fRadius;
             if (costFraction < 0.0f)
                 costFraction = 0.0f;
-            *afRetCost += (1.0f + costFraction * DAT_011d7084.Float()->f) * segmentLength;
+            *afRetCost += (1.0f + costFraction * fPOVSmootherAvoidNodeCost.Float()->f) * segmentLength;
         }
     }
     return true;
@@ -724,7 +725,7 @@ void PathSmootherPOVSearch::CollectUniqueNavMeshes()
             pov->eType = 4;
             pov->m_kFirstEdge = NiPoint3::ZERO;
             pov->m_kSecondEdge = NiPoint3::ZERO;
-            pov->Center = mesh->NavMesh_GetAvoidNode(j).FUN_006815c0();
+            pov->Center = mesh->NavMesh_GetAvoidNode(j).GetItem_Class_006815c0();
             pov->m_fWeight = 1.0f;
             pov->fRadius = mesh->NavMesh_GetAvoidNode(j).GetRadius() + pRequest->GetFloatAtOffset68() * 1.2f;
             pov->m_uiReferenceIndex = 0xffffffff;
@@ -737,17 +738,19 @@ void PathSmootherPOVSearch::CollectUniqueNavMeshes()
 
 // Destructor for PathSmootherPOVSearch; the empty body performs no cleanup.
 // @fnv 0x006ad690
+// src: XBOX_RETAIL_PDB 0x006ad690
 // pdb: PathSmootherPOVSearch::~PathSmootherPOVSearch | PathSmootherPOV.obj | retail, upstream name already matches, high
 PathSmootherPOVSearch::~PathSmootherPOVSearch()
 {}
 
-// Returns true when the node's FUN_00413f40 result has an eType field equal to 3.
+// Returns true when the node's GetName_Class result has an eType field equal to 3.
 // @fnv 0x006b1dc0
+// src: XBOX_DEBUG_PDB 0x006b1dc0
 // pdb: PathSmootherPOVSearch::IsGoalNode | PathSmootherPOV.obj | debug, vtable slot, medium
 // pdb params: apNode
 bool PathSmootherPOVSearch::HasReachedGoal(const POVNode* node)
 {
-    return node->FUN_00413f40().m_pAvoidNode->eType == 3;
+    return node->GetName_Class().m_pAvoidNode->eType == 3;
 }
 
 // MSVC9 allocates these locals by identifier as well as scope.
@@ -790,11 +793,11 @@ bool PathSmootherPOVSearch::FindPathToPoint(const POVNode* node, PathSmootherPOV
     int failedCount;
     const NavMeshEdgeSegment* incomingLink;
     {
-        const PathSmootherPOVAvoidanceNode& currentNode = node->FUN_00413f40();
-        incomingLink = &node->FUN_007d6bb0();
+        const PathSmootherPOVAvoidanceNode& currentNode = node->GetName_Class();
+        incomingLink = &node->GetTargetList();
         if (pov == currentNode.m_pAvoidNode)
             return true;
-        if (node->GetField54() && pov == node->GetField54()->FUN_00413f40().m_pAvoidNode)
+        if (node->GetField54() && pov == node->GetField54()->GetName_Class().m_pAvoidNode)
             return true;
         NiPoint3 centerDelta = pov->Center - currentNode.m_pAvoidNode->Center;
         float xyDistanceSquared = centerDelta.GetSquaredXYLength();
@@ -809,7 +812,7 @@ bool PathSmootherPOVSearch::FindPathToPoint(const POVNode* node, PathSmootherPOV
         if (!node->GetField54())
         {
             NiPoint3 direction = currentNode.m_pAvoidNode->Center - pov->Center;
-            if (direction.FUN_004a7290() < pov->fRadius * pov->fRadius)
+            if (direction.BSMultiBound_QShape() < pov->fRadius * pov->fRadius)
             {
                 direction.z = 0.0f;
                 float radialDistance = direction.GetLengthSquared();
@@ -957,9 +960,9 @@ bool PathSmootherPOVSearch::FindPathToPoint(const POVNode* node, PathSmootherPOV
                                 continue;
                             discount *= 0.8999999761581421;
                             BSClamp_float(discount, 0.0f, 1.0f);
-                            cost = node->AStarSearch_EvaluateValue_006a7f50();
+                            cost = node->GetX_006a7f50();
                             if (node->GetField54())
-                                cost += sourceArc.FUN_006a07a0(currentNode.m_pAvoidNode->fRadius) * pov->m_fWeight *
+                                cost += sourceArc.GetLength(currentNode.m_pAvoidNode->fRadius) * pov->m_fWeight *
                                         (1.0f - discount);
                             cost += fScaleMultiplier * pov->m_fWeight * (1.0f - discount);
                             switch (AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_GetOrCreateAStarNode(GetKeyForNode(pov, tangentData.Tangents[i].Direction), cost,
@@ -1031,15 +1034,15 @@ unsigned int PathSmootherPOVSearch::GetKeyForNode(PathSmootherPOVPoint* apPOV, A
     return reinterpret_cast<unsigned int>(apPOV) + aDirection;
 }
 
-struct FUN_006a04b0_stand
+struct SetCenterAndRadius_stand
 {
     NiPoint3 center;
     float r;
-    FUN_006a04b0_stand* SetCenterAndRadius(const NiPoint3* c, float radius);
+    SetCenterAndRadius_stand* SetCenterAndRadius(const NiPoint3* c, float radius);
 };
 // Copies the given NiPoint3 into center, stores radius in r, and returns this.
 // @fnv 0x006a04b0
-FUN_006a04b0_stand* FUN_006a04b0_stand::SetCenterAndRadius(const NiPoint3* apCenter, float radius)
+SetCenterAndRadius_stand* SetCenterAndRadius_stand::SetCenterAndRadius(const NiPoint3* apCenter, float radius)
 {
     center = *apCenter;
     r = radius;
@@ -1056,8 +1059,8 @@ void* __fastcall Object_InitializePathingFields(char* pObject)
     *(NiPoint3*)(pObject + 4) = NiPoint3::ZERO;
     *(float*)(pObject + 0x10) = 0.0f;
     ((NiBound*)(pObject + 0x14))->NiBound::NiBound();
-    ((AvoidSphere*)(pObject + 0x20))->FUN_006815c0();
-    ((AvoidSphere*)(pObject + 0x2c))->FUN_006815c0();
+    ((AvoidSphere*)(pObject + 0x20))->GetItem_Class_006815c0();
+    ((AvoidSphere*)(pObject + 0x2c))->GetItem_Class_006815c0();
     *(float*)(pObject + 0x38) = 1.0f;
     return pObject;
 }
@@ -1070,6 +1073,7 @@ bool PathingSolution::IsIncomplete()
 }
 
 // @fnv 0x006b1df0
+// src: XBOX_DEBUG_PDB 0x006b1df0
 // pdb: PathSmootherPOVSearch::SetNodeData | PathSmootherPOV.obj | debug, object-file gap fill, medium
 // pdb params: apNode, apPOV, aDirection
 void PathSmootherPOVSearch::SetPOVSearchNode(POVNode* apNode, PathSmootherPOVPoint* apPOV, ANGLE_DIRECTION aDirection)
@@ -1080,7 +1084,7 @@ void PathSmootherPOVSearch::SetPOVSearchNode(POVNode* apNode, PathSmootherPOVPoi
     *reinterpret_cast<float*>(reinterpret_cast<char*>(apNode) + 4) =
         (*reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(apPOV) + 4) -
          *reinterpret_cast<NiPoint3*>(*reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x20c8) + 4))
-            .FUN_00457990() *
+            .Length_00457990() *
         0.1f;
 }
 
@@ -1094,25 +1098,27 @@ NavMeshEdgeSegment& BSSimpleArray<NavMeshEdgeSegment>::GetBufferElementAddress(u
 // @fnv 0x006b3160
 template <>
 // src: GUESS 0x006b3160 (confidence: low)
-const NavMeshTriangleReference& BSSimpleArray<NavMeshTriangleReference>::GetIndexedValue_006b3160(unsigned int uiIndex) const
+const NavMeshTriangleReference& BSSimpleArray<NavMeshTriangleReference>::GetItem_006b3160(unsigned int uiIndex) const
 {
     return pBuffer[uiIndex];
 }
 
 // @fnv 0x006b3180
+// src: XBOX_DEBUG_PDB 0x006b3180
 // pdb: BSSimpleArray<NavMeshSearchNode,1024>::GetFirst | PathSmootherPOV.obj | debug, call graph, high
 template <>
 const NavMeshTriangleReference& BSSimpleArray<NavMeshTriangleReference>::GetFirstElement() const
 {
-    return GetIndexedValue_006b3160(0);
+    return GetItem_006b3160(0);
 }
 
 // @fnv 0x006b31a0
+// src: XBOX_DEBUG_PDB 0x006b31a0
 // pdb: BSSimpleArray<NavMeshSearchNode,1024>::GetLast | PathSmootherPOV.obj | debug, call graph, high
 template <>
 const NavMeshTriangleReference& BSSimpleArray<NavMeshTriangleReference>::GetLastElement() const
 {
-    return GetIndexedValue_006b3160(iSize - 1);
+    return GetItem_006b3160(iSize - 1);
 }
 
 // pdb: class Date, size 0x4 (here 0x1), 2 members
@@ -1122,17 +1128,17 @@ class Date
     ~Date();
 };
 
-class FUN_00982610_Type
+class AStarDefaultHeap
 {
   public:
     int pad[4];
-    ~FUN_00982610_Type();
+    ~AStarDefaultHeap();
 };
 
-struct FUN_006b3270_Class
+struct AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_View
 {
-    virtual ~FUN_006b3270_Class();
-    FUN_00982610_Type m_sub0;
+    virtual ~AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_View();
+    AStarDefaultHeap m_sub0;
     Date m_date1;
     char m_auiShapeKeys[0x1ff4 - 0x14 - sizeof(Date)];
     Date m_date2;
@@ -1140,11 +1146,13 @@ struct FUN_006b3270_Class
 
 // Destroys the object; the body is empty, so the compiler-generated member destructors do the work.
 // @fnv 0x006b3270
+// src: XBOX_DEBUG_PDB 0x006b3270
 // pdb: AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::~AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink> | PathSmootherPOV.obj | debug, call graph, medium
-FUN_006b3270_Class::~FUN_006b3270_Class()
+AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_View::~AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_View()
 {}
 
 // @fnv 0x006b35a0
+// src: XBOX_DEBUG_PDB 0x006b35a0
 // pdb: BSSimpleArray<PathSmootherPOV *,1024>::~BSSimpleArray<PathSmootherPOV *,1024> | PathSmootherPOV.obj | debug, call graph, medium
 template <>
 BSSimpleArray<PathSmootherPOVPoint*>::~BSSimpleArray()
@@ -1153,6 +1161,7 @@ BSSimpleArray<PathSmootherPOVPoint*>::~BSSimpleArray()
 }
 
 // @fnv 0x006b35f0
+// src: XBOX_DEBUG_PDB 0x006b35f0
 // pdb: BSSimpleArray<PathSmootherPOVNode,1024>::~BSSimpleArray<PathSmootherPOVNode,1024> | PathSmootherPOV.obj | debug, call graph, medium
 template <>
 BSSimpleArray<PathSmootherPOVAvoidanceNode>::~BSSimpleArray()
@@ -1161,6 +1170,7 @@ BSSimpleArray<PathSmootherPOVAvoidanceNode>::~BSSimpleArray()
 }
 
 // @fnv 0x006b3640
+// src: XBOX_DEBUG_PDB 0x006b3640
 // pdb: BSSimpleArray<PathSmootherPOVLink,1024>::~BSSimpleArray<PathSmootherPOVLink,1024> | PathSmootherPOV.obj | debug, call graph, medium
 template <>
 BSSimpleArray<NavMeshEdgeSegment>::~BSSimpleArray()
@@ -1169,6 +1179,7 @@ BSSimpleArray<NavMeshEdgeSegment>::~BSSimpleArray()
 }
 
 // @fnv 0x006b3710
+// src: XBOX_DEBUG_PDB 0x006b3710
 // pdb: BSSimpleArray<PathSmootherPOVSearch::PathEdgeVert,1024>::~BSSimpleArray<PathSmootherPOVSearch::PathEdgeVert,1024> | PathSmootherPOV.obj | debug, call graph, medium
 template <>
 BSSimpleArray<PathSmootherPOVSearch::NavMeshEdgeRecord>::~BSSimpleArray()
@@ -1180,16 +1191,17 @@ struct WaitableObject
 {
     void NiRefObject_IncRefCount();
 };
-struct FUN_006b37b0_stand
+struct NiPointer_PathingAvoidNodeArray_stand
 {
     int* p;
-    FUN_006b37b0_stand* SetObject(int* obj);
+    NiPointer_PathingAvoidNodeArray_stand* SetObject(int* obj);
 };
-// Stores obj in p and, if non-null, calls FUN_0040f6e0 on the subobject at offset 0x10; returns this.
+// Stores obj in p and, if non-null, calls IncRefCount on the subobject at offset 0x10; returns this.
 // @fnv 0x006b37b0
+// src: XBOX_DEBUG_PDB 0x006b37b0
 // pdb: NiPointer<PathingAvoidNodeArray>::NiPointer<PathingAvoidNodeArray> | PathSmootherPOV.obj | debug, call graph, medium
 // pdb params: pObject
-FUN_006b37b0_stand* FUN_006b37b0_stand::SetObject(int* pObject)
+NiPointer_PathingAvoidNodeArray_stand* NiPointer_PathingAvoidNodeArray_stand::SetObject(int* pObject)
 {
     p = pObject;
     if (p)
@@ -1197,8 +1209,8 @@ FUN_006b37b0_stand* FUN_006b37b0_stand::SetObject(int* pObject)
     return this;
 }
 
-namespace fnv_006b37e0 {
-// If the object pointer at pThis is non-null, calls FUN_00401970 on the NiAVObject at offset 0x10 of that pointer.
+namespace fnv_NiPointer_PathingAvoidNodeArray {
+// If the object pointer at pThis is non-null, calls DecRefCount on the NiAVObject at offset 0x10 of that pointer.
 // @fnv 0x006b37e0
 // src: XBOX_DEBUG_PDB 0x006b37e0
 // pdb: NiPointer<PathingAvoidNodeArray>::~NiPointer<PathingAvoidNodeArray> | PathSmootherPOV.obj | debug, call graph, high
@@ -1209,14 +1221,15 @@ void __fastcall NiPointer_PathingAvoidNodeArray_dtor(char** pThis)
         ((NiAVObject*)(*pThis + 0x10))->NiRefObject_DecRefCount();
     }
 }
-}  // namespace fnv_006b37e0
+}  // namespace fnv_NiPointer_PathingAvoidNodeArray
 
 // @fnv 0x006ced90
+// src: XBOX_DEBUG_PDB 0x006ced90
 // pdb: BSSimpleArray<NiPoint3,1024>::GetLast | BGSAutoWater.obj | debug, call graph, medium
 template <>
 const PathSmootherPOVAvoidanceNode& BSSimpleArray<PathSmootherPOVAvoidanceNode>::GetLastEdge()
 {
-    return Object_GetIndexedValue_006a1440(iSize - 1);
+    return GetAt_006a1440(iSize - 1);
 }
 
 // @fnv 0x006b3100
@@ -1246,6 +1259,7 @@ BSSimpleArray<PathSmootherPOVSearch::NavMeshEdgeRecord>::GetLastEdge()
 }
 
 // @fnv 0x006b3570
+// src: XBOX_DEBUG_PDB 0x006b3570
 // pdb: BSSimpleArray<PathSmootherPOV *,1024>::BSSimpleArray<PathSmootherPOV *,1024> | PathSmootherPOV.obj | debug, object-file gap fill, medium
 template <>
 BSSimpleArray<PathSmootherPOVPoint*>::BSSimpleArray()
@@ -1263,6 +1277,7 @@ BSSimpleArray<PathSmootherPOVSearch::NavMeshEdgeRecord>::_Allocate(unsigned int 
 }
 
 // @fnv 0x006b35c0
+// src: XBOX_DEBUG_PDB 0x006b35c0
 // pdb: BSSimpleArray<PathSmootherPOVNode,1024>::BSSimpleArray<PathSmootherPOVNode,1024> | PathSmootherPOV.obj | debug, call graph, high
 template <>
 BSSimpleArray<PathSmootherPOVAvoidanceNode>::BSSimpleArray()
@@ -1290,44 +1305,47 @@ void* PathSmootherPOVSearch::DestroyPathSmootherPOVSearch(unsigned int flags)
     return this;
 }
 
-namespace fnv_006aeb70 {
+namespace fnv_ConstructPathEdgeVert {
 struct BaseS
 {
     char _d[8];
     BaseS();
 };
-struct FUN_006aeb70
+struct ConstructPathEdgeVert_Class
 {
     BaseS a;
     NiBound b;
-    FUN_006aeb70();
+    ConstructPathEdgeVert_Class();
 };
 // Constructs the object, default-constructing its BaseS member and NiBound member.
 // @fnv 0x006aeb70
+// src: GUESS 0x006aeb70 (confidence: medium)
 // pdb: PathSmootherPOVSearch::PathEdgeVert::PathEdgeVert | PathSmootherPOV.obj | debug, object-file run extension, low
-FUN_006aeb70::FUN_006aeb70()
+ConstructPathEdgeVert_Class::ConstructPathEdgeVert_Class()
 {}
-}  // namespace fnv_006aeb70
+}  // namespace fnv_ConstructPathEdgeVert
 
-struct B006815c0
+struct NiMatrix3_View
 {
     char _d[8];
-    B006815c0();
+    NiMatrix3_View();
 };
-struct FUN_006b1d80
+struct PathSmootherPOVLink_View
 {
-    B006815c0 m0;
-    B006815c0 m1;
+    NiMatrix3_View m0;
+    NiMatrix3_View m1;
     NavMeshEdgePoint m2;
     NavMeshEdgePoint m3;
-    FUN_006b1d80();
+    PathSmootherPOVLink_View();
 };
 // @fnv 0x006b1d80
+// src: XBOX_DEBUG_PDB 0x006b1d80
 // pdb: PathSmootherPOVLink::PathSmootherPOVLink | PathSmootherPOV.obj | debug, object-file gap fill, medium
-FUN_006b1d80::FUN_006b1d80()
+PathSmootherPOVLink_View::PathSmootherPOVLink_View()
 {}
 
 // @fnv 0x006b3610
+// src: XBOX_DEBUG_PDB 0x006b3610
 // pdb: BSSimpleArray<PathSmootherPOVLink,1024>::BSSimpleArray<PathSmootherPOVLink,1024> | PathSmootherPOV.obj | debug, call graph, high
 template <>
 BSSimpleArray<NavMeshEdgeSegment>::BSSimpleArray()
@@ -1346,6 +1364,7 @@ unsigned int BSSimpleArray<NavMeshEdgeSegment>::Add(const NavMeshEdgeSegment& va
 }
 
 // @fnv 0x006b36e0
+// src: XBOX_DEBUG_PDB 0x006b36e0
 // pdb: BSSimpleArray<PathSmootherPOVSearch::PathEdgeVert,1024>::BSSimpleArray<PathSmootherPOVSearch::PathEdgeVert,1024> | PathSmootherPOV.obj | debug, call graph, high
 template <>
 BSSimpleArray<PathSmootherPOVSearch::NavMeshEdgeRecord>::BSSimpleArray()
@@ -1360,6 +1379,7 @@ struct NavMeshEdgeRecordAssignment : PathSmootherPOVSearch::NavMeshEdgeRecord
 };
 
 // @fnv 0x006b3730
+// src: GUESS 0x006b3730 (confidence: medium)
 // pdb: BSSimpleArray<PathSmootherPOVSearch::PathEdgeVert,1024>::_Deallocate | PathSmootherPOV.obj | debug, object-file run extension, low
 // pdb params: apBuffer
 template <>
@@ -1374,6 +1394,7 @@ unsigned int BSSimpleArray<PathSmootherPOVSearch::NavMeshEdgeRecord>::Add(
 }
 
 // @fnv 0x006ad4c0
+// src: XBOX_RETAIL_PDB 0x006ad4c0
 // pdb: PathSmootherPOVSearch::PathSmootherPOVSearch | PathSmootherPOV.obj | retail, upstream name already matches, high
 // pdb locals: StartLocation, GoalLocation
 PathSmootherPOVSearch::PathSmootherPOVSearch()
@@ -1397,7 +1418,7 @@ struct PSNode
     unsigned int uiKey;
     PSNode* pNext;
 };
-struct FUN_00996840_shell
+struct AStarNodeMap_GetBucketIndex_Class
 {
     PSNode* m_ppNodes[2040];
     unsigned int AStarNodeMap_GetBucketIndex(unsigned int);
@@ -1411,11 +1432,11 @@ struct PSOpenList
 {
     void UnlinkFromList(PSNode*);
 };
-struct FUN_006b3420_shell
+struct GetOrCreateAStarNode_Class
 {
     void* pad00;
     PSNodePool kPool;
-    FUN_00996840_shell kMap;
+    AStarNodeMap_GetBucketIndex_Class kMap;
     PSOpenList kOpen;
     int AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_GetOrCreateAStarNode(unsigned int aiKey, float afCost, PSNode** aRetNode);
 };
@@ -1425,7 +1446,7 @@ struct FUN_006b3420_shell
 // pdb: AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::GetOrCreateAStarNode | PathSmootherPOV.obj | retail, call graph (shared callers), high
 // pdb params: aiKey, afCost, aRetNode
 // pdb locals: pBuckHead, pcurrent, pprev
-int FUN_006b3420_shell::AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_GetOrCreateAStarNode(unsigned int aiKey, float afCost, PSNode** aRetNode)
+int GetOrCreateAStarNode_Class::AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_GetOrCreateAStarNode(unsigned int aiKey, float afCost, PSNode** aRetNode)
 {
     PSNode** pBucketHead = &kMap.m_ppNodes[kMap.AStarNodeMap_GetBucketIndex(aiKey)];
     if (*pBucketHead)
@@ -1588,7 +1609,7 @@ struct Sphere17
 };
 struct MeshOps17
 {
-    unsigned int FUN_0059bb30();
+    unsigned int GetThreadID_0059bb30();
 };
 struct Link17
 {
@@ -1596,7 +1617,7 @@ struct Link17
     NavMeshEdgePoint m2, m3;
     Link17();
 };
-int FUN_006bb570(const Sphere17&, const Sphere17&, ANGLE_DIRECTION, SphereTangents&);
+int FindSphereTangents_006bb570(const Sphere17&, const Sphere17&, ANGLE_DIRECTION, SphereTangents&);
 struct PathSmootherPOVLastNodeCalls : PathSmootherPOVSearch
 {
     bool CheckArcAgainstNavMesh(const NavMeshEdgePoint&, Sphere17&, Arc17, NavMeshEdgePoint*);
@@ -1604,6 +1625,7 @@ struct PathSmootherPOVLastNodeCalls : PathSmootherPOVSearch
 };
 // Computes tangents between the current node and the target, validates the path, adjusts the endpoint for water, and appends a link and node.
 // @fnv 0x006b1970
+// src: XBOX_RETAIL_PDB 0x006b1970
 // pdb: PathSmootherPOVSearch::CheckForLastNode | PathSmootherPOV.obj | retail, call graph, high
 // pdb locals: arcToTangent, delta, thisPOVSphere, entryLoc, tangentResults, iValidSideCount, exitLocation, lastLink, parentPOVSphere, entryLocation, bestNode, bestLink, lastNode, fdummy, fdummyCost, fwaterHeight
 bool PathSmootherPOVSearch::TryAddLastNode()
@@ -1615,7 +1637,7 @@ bool PathSmootherPOVSearch::TryAddLastNode()
     Sphere17 f((const Point17&)h.m_pAvoidNode->Center, h.m_pAvoidNode->fRadius);
     Sphere17 k((const Point17&)pGoalPov->Center, pGoalPov->fRadius);
     SphereTangents b;
-    int q = FUN_006bb570(f, k, h.Direction, b);
+    int q = FindSphereTangents_006bb570(f, k, h.Direction, b);
     if (!q)
         return false;
     Arc17 c((const Angle17&)eb.m_kEnd, (const Angle17&)b.Tangents[0].m_kStartAngle, h.Direction);
@@ -1648,7 +1670,7 @@ bool PathSmootherPOVSearch::TryAddLastNode()
     }
     if (bUnderWaterPath)
     {
-        float water = g_TES->UpdateTESState(reinterpret_cast<NiPoint3&>(s.fc), ((MeshOps17*)reinterpret_cast<NavMesh*&>(s.f0))->FUN_0059bb30());
+        float water = g_TES->UpdateTESState(reinterpret_cast<NiPoint3&>(s.fc), ((MeshOps17*)reinterpret_cast<NavMesh*&>(s.f0))->GetThreadID_0059bb30());
         if (water >= reinterpret_cast<NiPoint3&>(s.fc).z)
             reinterpret_cast<NiPoint3&>(s.fc).z = water;
     }
@@ -1671,7 +1693,7 @@ bool PathSmootherPOVSearch::TryAddLastNode()
 }
 
 // @fnv 0x006b2fc0
-// src: COMMUNITY 0x006b2fc0
+// src: XBOX_RETAIL_PDB 0x006b2fc0
 // pdb: PathSmootherPOVSearch::AddIntersectingPOVsAsBadNodes | PathSmootherPOV.obj | retail, upstream name already matches, high
 // pdb params: apBadNodeArray
 // pdb locals: baddedBadNodes, k, vert2Loc, vert1Loc
@@ -1684,9 +1706,9 @@ bool PathSmootherPOVSearch::AddIntersectingPOVsAsBadNodes(BSSimpleArray<NavMeshT
     {
         NiPoint3 kStartPt;
         NiPoint3 kEndPt;
-        Edges->operator[](i).m_pLocationNavMesh->GetEdgeVertices_0068f0c0(Edges->operator[](i).m_usTriangleIdentifier,
+        Edges->operator[](i).m_pLocationNavMesh->NavMesh_GetEdgeVertices(Edges->operator[](i).m_usTriangleIdentifier,
                                                               Edges->operator[](i).m_iEdgeIndex, kStartPt, kEndPt);
-        if ((kStartPt - kEndPt).FUN_004a7290() < pRequest->GetFloatAtOffset68() * pRequest->GetFloatAtOffset68() * 4.0)
+        if ((kStartPt - kEndPt).BSMultiBound_QShape() < pRequest->GetFloatAtOffset68() * pRequest->GetFloatAtOffset68() * 4.0)
         {
             apBadNodeArray->Add(Edges->operator[](i));
             bStateChanged = true;
@@ -1695,17 +1717,17 @@ bool PathSmootherPOVSearch::AddIntersectingPOVsAsBadNodes(BSSimpleArray<NavMeshT
     return bStateChanged;
 }
 
-struct FUN_006b31c0_sub04
+struct ConstructPOVAStarSearch_sub04
 {
     int unk0000;
     int unk0004;
     int unk0008;
     int unk000C;
-    FUN_006b31c0_sub04();
-    ~FUN_006b31c0_sub04();
+    ConstructPOVAStarSearch_sub04();
+    ~ConstructPOVAStarSearch_sub04();
 };
 
-struct FUN_006b31c0_sub14
+struct ConstructPOVAStarSearch_sub14
 {
     int unk0000;
     int unk0004;
@@ -3747,11 +3769,11 @@ struct FUN_006b31c0_sub14
     int unk1FD4;
     int unk1FD8;
     int unk1FDC;
-    FUN_006b31c0_sub14();
-    ~FUN_006b31c0_sub14();
+    ConstructPOVAStarSearch_sub14();
+    ~ConstructPOVAStarSearch_sub14();
 };
 
-struct FUN_006b31c0_sub1ff4
+struct ConstructPOVAStarSearch_sub1ff4
 {
     int unk0000;
     int unk0004;
@@ -3774,27 +3796,28 @@ struct FUN_006b31c0_sub1ff4
     int unk0048;
     int unk004C;
     int unk0050;
-    FUN_006b31c0_sub1ff4();
+    ConstructPOVAStarSearch_sub1ff4();
 };
 
-class FUN_006b31c0_cls
+class ConstructPOVAStarSearch_Class
 {
   public:
-    virtual ~FUN_006b31c0_cls();
-    FUN_006b31c0_sub04 m_04;
-    FUN_006b31c0_sub14 m_14;
-    FUN_006b31c0_sub1ff4 m_1ff4;
+    virtual ~ConstructPOVAStarSearch_Class();
+    ConstructPOVAStarSearch_sub04 m_04;
+    ConstructPOVAStarSearch_sub14 m_14;
+    ConstructPOVAStarSearch_sub1ff4 m_1ff4;
     int m_2048;
     int m_204c;
     int m_2050;
     char m_2054;
-    FUN_006b31c0_cls();
+    ConstructPOVAStarSearch_Class();
 };
 
 // Initializes m_2048, m_204c, m_2050 and m_2054 to zero.
 // @fnv 0x006b31c0
+// src: GUESS 0x006b31c0 (confidence: medium)
 // pdb: AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink> | PathSmootherPOV.obj | debug, object-file run extension, low
-FUN_006b31c0_cls::FUN_006b31c0_cls()
+ConstructPOVAStarSearch_Class::ConstructPOVAStarSearch_Class()
 {
     m_2048 = 0;
     m_204c = 0;
@@ -3843,7 +3866,7 @@ POVNode* PSSearchView::AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_AddSt
     }
 }
 
-struct FUN_006b3380_obj
+struct AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink
 {
     virtual void v0();
     virtual void v1();
@@ -3851,11 +3874,11 @@ struct FUN_006b3380_obj
     virtual unsigned char v3(int);
 };
 
-FUN_006b3380_obj* FUN_00b00a00();
-int FUN_0040fc90();
+AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink* BSTaskletManager_QInstance();
+int gm_GetCurrentThreadId_0040fc90();
 
 // @fnv 0x006b3380
-// src: COMMUNITY 0x006b3380
+// src: XBOX_RETAIL_PDB 0x006b3380
 // pdb: AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::Search | PathSmootherPOV.obj | retail, call graph, high
 // pdb params: apReturnArray, apReturnLinkArray, abReturnBestPathIfFailed
 // pdb locals: pbestNode, psolutionNode, bretValue
@@ -3865,7 +3888,7 @@ bool PathSmootherPOVSearch::AStarSearch_PathSmootherPOVNode_PathSmootherPOVLink_
     bool result2;
     void* p4;
     void* cur;
-    searchState[0x2050] = FUN_00b00a00()->v3(FUN_0040fc90());
+    searchState[0x2050] = BSTaskletManager_QInstance()->v3(gm_GetCurrentThreadId_0040fc90());
     p4 = ComputePathNodes();
     if (p4 != 0)
     {
@@ -3895,11 +3918,11 @@ struct NiPoint3Cmp
 NiPoint3 operator*(float scale, const NiPoint3& point);
 
 // @fnv 0x006ba550
-// src: GUESS 0x006ba550 (confidence: low)
+// src: XBOX_DEBUG_PDB 0x006ba550
 // pdb: NavMeshMath::ClosestPointOnSegmentToLine | NavMeshMath.obj | debug, call graph, high
 // pdb params: aSegmentStart, aSegmentEnd, aLineStart, aLineEnd
 // pdb locals: fa2, t, fa1, lineLineIntersection
-NiPoint3 NiPoint3_UpdateState_006ba550(const NiPoint3& aSegmentStart, const NiPoint3& aSegmentEnd, const NiPoint3& aLineStart, const NiPoint3& aLineEnd)
+NiPoint3 ClosestPointOnSegmentToLine(const NiPoint3& aSegmentStart, const NiPoint3& aSegmentEnd, const NiPoint3& aLineStart, const NiPoint3& aLineEnd)
 {
     if (((NiPoint3Cmp*)&aSegmentStart)->IsEqual(aSegmentEnd))
         return aSegmentStart;
@@ -3909,7 +3932,7 @@ NiPoint3 NiPoint3_UpdateState_006ba550(const NiPoint3& aSegmentStart, const NiPo
     NiPoint3 kResult3 = aSegmentStart + fRatio * (aSegmentEnd - aSegmentStart);
     if (fB * fA2 > 0.0)
     {
-        if ((kResult3 - aSegmentStart).FUN_004a7290() < (kResult3 - aSegmentEnd).FUN_004a7290())
+        if ((kResult3 - aSegmentStart).BSMultiBound_QShape() < (kResult3 - aSegmentEnd).BSMultiBound_QShape())
             return aSegmentStart;
         else
             return aSegmentEnd;
@@ -3921,10 +3944,10 @@ NiPoint3 NiPoint3_UpdateState_006ba550(const NiPoint3& aSegmentStart, const NiPo
 }
 
 namespace AvoidNodes {
-extern const NiPoint3 DAT_011a9484;
-extern const float DAT_01016248, DAT_0101df44, DAT_01016410;
-extern const double DAT_010290c0, DAT_010290b0;
-struct FUN_006ae120
+extern const NiPoint3 xkUp_011a9484;
+extern const float kFloat_0p5_01016248, kFloat_0p2_0101df44, kFloat_100_01016410;
+extern const double kDouble_0p4, kDouble_0p25_010290b0;
+struct Object_InitializePathingFields_Class
 {
     int type;
     NiPoint3 center;
@@ -3934,7 +3957,7 @@ struct FUN_006ae120
     float cost;
     unsigned int thisSide, otherSide, avoidIndex;
     unsigned short vertex;
-    FUN_006ae120();
+    Object_InitializePathingFields_Class();
 };
 struct Request
 {
@@ -3956,38 +3979,38 @@ void PathSmootherPOVSearch::AddAvoidanceNodes()
     BuildSmoothedPath();
     if (((AvoidNodes::Request*)pRequest)->GetTryToUseCurvedPath())
     {
-        AvoidNodes::FUN_006ae120* centerSlot13 = new AvoidNodes::FUN_006ae120;
+        AvoidNodes::Object_InitializePathingFields_Class* centerSlot13 = new AvoidNodes::Object_InitializePathingFields_Class;
         centerSlot13->type = 4;
         centerSlot13->center =
-            ((NiPoint3&)m_kPathStartPosition).FUN_00439e90((NiPoint3&)GoalLocation).ApplyScaled(AvoidNodes::DAT_01016248);
+            ((NiPoint3&)m_kPathStartPosition).ProjectileLaunched_00439e90((NiPoint3&)GoalLocation).ApplyScaled(AvoidNodes::kFloat_0p5_01016248);
         centerSlot13->radius =
-            ((NiPoint3&)m_kPathStartPosition).SubtractIntoVector((NiPoint3&)GoalLocation).FUN_00457990() * AvoidNodes::DAT_010290c0;
+            ((NiPoint3&)m_kPathStartPosition).SubtractIntoVector((NiPoint3&)GoalLocation).Length_00457990() * AvoidNodes::kDouble_0p4;
         centerSlot13->vertex = 0xffff;
-        centerSlot13->cost = AvoidNodes::DAT_01016410;
+        centerSlot13->cost = AvoidNodes::kFloat_100_01016410;
         allPOVs.Add(reinterpret_cast<PathSmootherPOVPoint*&>(centerSlot13));
         m_kRequestPathPoints.Add(reinterpret_cast<PathSmootherPOVPoint*&>(centerSlot13));
         NiPoint3 direction = ((NiPoint3&)m_kPathStartPosition).SubtractIntoVector((NiPoint3&)GoalLocation);
-        NiPoint3 perpendicularSlot2 = AvoidNodes::DAT_011a9484.FUN_004b3800(direction);
-        AvoidNodes::FUN_006ae120* leftSlot15 = new AvoidNodes::FUN_006ae120;
+        NiPoint3 perpendicularSlot2 = AvoidNodes::xkUp_011a9484.NiPoint3_Cross(direction);
+        AvoidNodes::Object_InitializePathingFields_Class* leftSlot15 = new AvoidNodes::Object_InitializePathingFields_Class;
         leftSlot15->type = 4;
         leftSlot15->center = ((NiPoint3&)GoalLocation)
-                                 .FUN_00439e90(direction.ApplyScaled(AvoidNodes::DAT_0101df44))
-                                 .FUN_00439e90(perpendicularSlot2.ApplyScaled(AvoidNodes::DAT_0101df44));
+                                 .ProjectileLaunched_00439e90(direction.ApplyScaled(AvoidNodes::kFloat_0p2_0101df44))
+                                 .ProjectileLaunched_00439e90(perpendicularSlot2.ApplyScaled(AvoidNodes::kFloat_0p2_0101df44));
         leftSlot15->radius =
-            ((NiPoint3&)m_kPathStartPosition).SubtractIntoVector((NiPoint3&)GoalLocation).FUN_00457990() * AvoidNodes::DAT_010290b0;
+            ((NiPoint3&)m_kPathStartPosition).SubtractIntoVector((NiPoint3&)GoalLocation).Length_00457990() * AvoidNodes::kDouble_0p25_010290b0;
         leftSlot15->vertex = 0xffff;
-        leftSlot15->cost = AvoidNodes::DAT_01016410;
+        leftSlot15->cost = AvoidNodes::kFloat_100_01016410;
         allPOVs.Add(reinterpret_cast<PathSmootherPOVPoint*&>(leftSlot15));
         m_kRequestPathPoints.Add(reinterpret_cast<PathSmootherPOVPoint*&>(leftSlot15));
-        AvoidNodes::FUN_006ae120* rightSlot10 = new AvoidNodes::FUN_006ae120;
+        AvoidNodes::Object_InitializePathingFields_Class* rightSlot10 = new AvoidNodes::Object_InitializePathingFields_Class;
         rightSlot10->type = 4;
         rightSlot10->center = ((NiPoint3&)GoalLocation)
-                                  .FUN_00439e90(direction.ApplyScaled(AvoidNodes::DAT_0101df44))
-                                  .SubtractIntoVector(perpendicularSlot2.ApplyScaled(AvoidNodes::DAT_0101df44));
+                                  .ProjectileLaunched_00439e90(direction.ApplyScaled(AvoidNodes::kFloat_0p2_0101df44))
+                                  .SubtractIntoVector(perpendicularSlot2.ApplyScaled(AvoidNodes::kFloat_0p2_0101df44));
         rightSlot10->radius =
-            ((NiPoint3&)m_kPathStartPosition).SubtractIntoVector((NiPoint3&)GoalLocation).FUN_00457990() * AvoidNodes::DAT_010290b0;
+            ((NiPoint3&)m_kPathStartPosition).SubtractIntoVector((NiPoint3&)GoalLocation).Length_00457990() * AvoidNodes::kDouble_0p25_010290b0;
         rightSlot10->vertex = 0xffff;
-        rightSlot10->cost = AvoidNodes::DAT_01016410;
+        rightSlot10->cost = AvoidNodes::kFloat_100_01016410;
         allPOVs.Add(reinterpret_cast<PathSmootherPOVPoint*&>(rightSlot10));
         m_kRequestPathPoints.Add(reinterpret_cast<PathSmootherPOVPoint*&>(rightSlot10));
     }
@@ -4015,7 +4038,7 @@ class AvoidNodeArrayHolder
     AvoidNodeArray* Get();
 };
 
-extern const NiPoint3 DAT_011f426c;
+extern const NiPoint3 ZERO_011f426c;
 
 // @fnv 0x006aefc0
 // pdb: PathSmootherPOVSearch::AddPOVsFromAvoidNodes | PathSmootherPOV.obj | debug, object-file run extension, low
@@ -4030,9 +4053,9 @@ void PathSmootherPOVSearch::CollectAvoidSpheres()
             AvoidSphereExt* avoid = (AvoidSphereExt*)holder.Get()->At(i);
             PathSmootherPOVPoint* cur = new PathSmootherPOVPoint();
             cur->eType = 4;
-            cur->m_kFirstEdge = DAT_011f426c;
-            cur->m_kSecondEdge = DAT_011f426c;
-            cur->Center = avoid->FUN_006815c0();
+            cur->m_kFirstEdge = ZERO_011f426c;
+            cur->m_kSecondEdge = ZERO_011f426c;
+            cur->Center = avoid->GetItem_Class_006815c0();
             cur->m_fWeight = 1.0f;
             cur->fRadius = (float)(avoid->GetRadius() + this->pRequest->GetFloatAtOffset68() * 1.2f);
             cur->m_uiReferenceIndex = 0xffffffff;
@@ -4044,9 +4067,9 @@ void PathSmootherPOVSearch::CollectAvoidSpheres()
             {
                 PathSmootherPOVPoint* pov2 = new PathSmootherPOVPoint();
                 pov2->eType = 5;
-                pov2->m_kFirstEdge = DAT_011f426c;
-                pov2->m_kSecondEdge = DAT_011f426c;
-                pov2->Center = avoid->FUN_006815c0();
+                pov2->m_kFirstEdge = ZERO_011f426c;
+                pov2->m_kSecondEdge = ZERO_011f426c;
+                pov2->Center = avoid->GetItem_Class_006815c0();
                 pov2->m_fWeight = 10.0f;
                 pov2->fRadius = (float)(avoid->GetRadius() * 0.25 + this->pRequest->GetFloatAtOffset68() * 1.2f);
                 pov2->m_uiReferenceIndex = 0xffffffff;
@@ -4213,7 +4236,7 @@ void PathSmootherPOVSearch::BuildPOVLinks()
 #undef leftPOVs
 #undef rightPOVs
 
-namespace fnv_006b1e50 {
+namespace fnv_CheckArcAgainstNavMesh {
 
 struct ASC
 {
@@ -4234,31 +4257,31 @@ struct ASCArc
 struct PtEx
 {
     float x, y, z, r;
-    NiPoint3 FUN_00439e90(const NiPoint3&) const;
+    NiPoint3 ProjectileLaunched_00439e90(const NiPoint3&) const;
 };
 
-extern float DAT_01064f64;
-extern float DAT_0106b3a8;
+extern float kFloat_0p261799;
+extern float kFloat_m0p261799;
 
-}  // namespace fnv_006b1e50
+}  // namespace fnv_CheckArcAgainstNavMesh
 
-#define sphere reinterpret_cast<fnv_006b1e50::PtEx&>(sphereRef)
-#define arc reinterpret_cast<fnv_006b1e50::ASCArc&>(arcValue)
+#define sphere reinterpret_cast<fnv_CheckArcAgainstNavMesh::PtEx&>(sphereRef)
+#define arc reinterpret_cast<fnv_CheckArcAgainstNavMesh::ASCArc&>(arcValue)
 // @fnv 0x006b1e50
-// src: XBOX_PDB 0x006b1e50
+// src: XBOX_RETAIL_PDB 0x006b1e50
 // pdb: PathSmootherPOVSearch::CheckArcAgainstNavMesh | PathSmootherPOV.obj | retail, upstream name already matches, high
 // pdb params: aEntryLocation, aSphere, aArc, apReturnLocation
 // pdb locals: aAngleStep, icount, currentGoalAngle, currentStartLocation, iIgnoreEdge, currentStartAngle, lastGoalLoc, fdummy, currentGoalLoc, currentEndLocation
 bool PathSmootherPOVSearch::CheckArcAgainstNavMesh(const NavMeshEdgePoint& aEntryLocation, Sphere& sphereRef,
                                           CircularArc arcValue, NavMeshEdgePoint* apReturnLocation)
 {
-    using namespace fnv_006b1e50;
+    using namespace fnv_CheckArcAgainstNavMesh;
     ASC rot3;
-    rot3.SetFromAngle(arc.Direction == 0 ? DAT_01064f64 : DAT_0106b3a8);
+    rot3.SetFromAngle(arc.Direction == 0 ? kFloat_0p261799 : kFloat_m0p261799);
     ASC startAng5;
     startAng5 = arc.Start;
     ASC angTmp = startAng5.Multiply(rot3);
-    NiPoint3 RunFourthVirtual = sphere.FUN_00439e90(angTmp.MakePointOnCircle(sphere.r));
+    NiPoint3 RunFourthVirtual = sphere.ProjectileLaunched_00439e90(angTmp.MakePointOnCircle(sphere.r));
     NavMeshEdgePoint cur4(aEntryLocation);
     NavMeshEdgePoint arr5;
     unsigned int count9 = 0;
@@ -4275,7 +4298,7 @@ bool PathSmootherPOVSearch::CheckArcAgainstNavMesh(const NavMeshEdgePoint& aEntr
         static_cast<NavMeshEdgePoint&>(cur4) = arr5;
         startAng5 = angTmp;
         angTmp = startAng5.Multiply(rot3);
-        RunFourthVirtual = sphere.FUN_00439e90(angTmp.MakePointOnCircle(sphere.r));
+        RunFourthVirtual = sphere.ProjectileLaunched_00439e90(angTmp.MakePointOnCircle(sphere.r));
         idx4 = reinterpret_cast<int&>(arr5.f8);
         count9 = count9 + 1;
     }
@@ -4284,7 +4307,7 @@ bool PathSmootherPOVSearch::CheckArcAgainstNavMesh(const NavMeshEdgePoint& aEntr
         *apReturnLocation = arr5;
         return false;
     }
-    NiPoint3 q2 = sphere.FUN_00439e90(arc.End.MakePointOnCircle(sphere.r));
+    NiPoint3 q2 = sphere.ProjectileLaunched_00439e90(arc.End.MakePointOnCircle(sphere.r));
     reinterpret_cast<int&>(cur4.f8) = -1;
     if (!CheckSegmentAgainstNavMesh(reinterpret_cast<const NavMeshEdgePoint&>(cur4), reinterpret_cast<const NiPoint3&>(q2), reinterpret_cast<NavMeshEdgePoint&>(arr5), weight))
     {
@@ -4335,10 +4358,11 @@ class EdgeLocation : public NavMeshEdgePoint
   public:
     EdgeLocation(const MeshEdgeRecord&, const NiPoint3&);
 };
-extern SettingT_GameSettingCollection_ DAT_011d6ef0;
+extern SettingT_GameSettingCollection_ fPathingLargeActorRadius;
 bool NavMeshMath_Find2DIntersectionStable(const NiPoint3&, const NiPoint3&, const NiPoint3&, const NiPoint3&, NiPoint3&);
 
 // @fnv 0x006b2060
+// src: XBOX_RETAIL_PDB 0x006b2060
 #define output (&outputRef)
 // src: XBOX_RETAIL_PDB 0x006b2060
 // pdb: PathSmootherPOVSearch::CheckSegmentAgainstNavMesh | PathSmootherPOV.obj | retail, call graph (shared callers), high
@@ -4359,7 +4383,7 @@ bool PathSmootherPOVSearch::CheckSegmentAgainstNavMesh(const NavMeshEdgePoint& a
     {
         ++index7;
         if (static_cast<TriangleAccess*>(
-                current.m_pLocationNavMesh->FUN_005582f0(current.m_usTriangleID))
+                current.m_pLocationNavMesh->NavMesh_GetTriangle(current.m_usTriangleID))
                 ->HasFlag40())
             ++count;
         int NextEdge = current.m_pLocationNavMesh->FindIntersectingEdgeFast(current.m_usTriangleID, current.m_iEdgeIndex,
@@ -4385,9 +4409,9 @@ bool PathSmootherPOVSearch::CheckSegmentAgainstNavMesh(const NavMeshEdgePoint& a
                                           ->GetEdgeExtraInfo(next2.m_usTriangleID, next2.m_iEdgeIndex);
                 if (info && info->eType == 1)
                     result9 = false;
-                if (pRequest->GetFloatAtOffset68() > DAT_011d6ef0.Float()->f &&
+                if (pRequest->GetFloatAtOffset68() > fPathingLargeActorRadius.Float()->f &&
                     static_cast<TriangleAccess*>(
-                        next.m_pLocationNavMesh->FUN_005582f0(next.m_usTriangleID))
+                        next.m_pLocationNavMesh->NavMesh_GetTriangle(next.m_usTriangleID))
                         ->IsNoLargeCreature())
                     result9 = false;
             }
@@ -4398,7 +4422,7 @@ bool PathSmootherPOVSearch::CheckSegmentAgainstNavMesh(const NavMeshEdgePoint& a
                     NavMeshEdgeVertexPair index =
                         next.m_pLocationNavMesh->NavMesh_GetEdgeVertices_0(next.m_usTriangleID, next.m_iEdgeIndex);
                     NiPoint3 point = (*index.p1 + *index.p2) * 0.5F;
-                    position = NiPoint3_UpdateState_006ba550(*index.p1, *index.p2, position2, position8);
+                    position = ClosestPointOnSegmentToLine(*index.p1, *index.p2, position2, position8);
                     position += (point - position) * 0.01F;
                 }
                 current = next;
@@ -4423,12 +4447,12 @@ bool PathSmootherPOVSearch::CheckSegmentAgainstNavMesh(const NavMeshEdgePoint& a
 }
 #undef output
 
-namespace fnv_006aeb00 {
+namespace fnv_AddRight {
 struct PathPos6AE
 {
     int unk00;
     int unk04;
-    PathPos6AE* FUN_0069a690(const PathPos6AE* pkOther);
+    PathPos6AE* FUN_FNVH(const PathPos6AE* pkOther);
 };
 
 struct PathLoc6AE
@@ -4439,14 +4463,14 @@ struct PathLoc6AE
     PathLoc6AE& CopyFromNavMeshEdge(const PathLoc6AE& kOther);
 };
 
-struct FUN_006aeb70
+struct ConstructPathEdgeVert_Class
 {
     PathPos6AE kPos;
     PathLoc6AE kLoc;
     int iCount1;
     int iCount2;
     int iIndex;
-    FUN_006aeb70();
+    ConstructPathEdgeVert_Class();
 };
 
 
@@ -4455,22 +4479,22 @@ class SecondaryEdgeRecords : public PathSmootherPOVSearch
 public:
     int AddEntry(const PathPos6AE*, const PathLoc6AE&);
 };
-// Copies the position and location into a request, sets counts from both lists, and returns the result of calling kList2.FUN_006b3730.
+// Copies the position and location into a request, sets counts from both lists, and returns the result of calling kList2.AddNavMeshEdgeRecord.
 // @fnv 0x006aeb00
 // pdb: PathSmootherPOVSearch::AddRightVert | PathSmootherPOV.obj | debug, object-file run extension, low
 // pdb params: aVert, aEdge
 // pdb locals: vert
 int SecondaryEdgeRecords::AddEntry(const PathPos6AE* pkPos, const PathLoc6AE& kLoc)
 {
-    FUN_006aeb70 kRequest;
-    kRequest.kPos.FUN_0069a690(pkPos);
+    ConstructPathEdgeVert_Class kRequest;
+    kRequest.kPos.FUN_FNVH(pkPos);
     kRequest.kLoc.CopyFromNavMeshEdge(kLoc);
     kRequest.iCount1 = m_kPrimaryEdgeRecords.GetSize();
     kRequest.iCount2 = m_kSecondaryEdgeRecords.GetSize();
     kRequest.iIndex = -1;
     return m_kSecondaryEdgeRecords.Add(reinterpret_cast<const NavMeshEdgeRecord&>(kRequest));
 }
-}  // namespace fnv_006aeb00
+}  // namespace fnv_AddRight
 
 // Rotates a 2D point 90 degrees clockwise or counter-clockwise based on flag, storing the result in out with z set to zero.
 // @fnv 0x006b0a60
@@ -4498,7 +4522,7 @@ typedef PathSmootherPOVSearch::NavMeshEdgeRecord PathEdgeVertType;
 typedef BSSimpleArray<PathEdgeVertType, 1024> EdgeVertArray;
 struct NavMeshVertexAccess : NavMesh
 {
-    const NiPoint3* GetVertex_0068f0a0(unsigned short);
+    const NiPoint3* Vertex_0068f0a0(unsigned short);
 };
 struct Unitizer
 {
@@ -4506,16 +4530,16 @@ struct Unitizer
 };
 struct CrossAccess
 {
-    NiPoint3 FUN_004b3800(const NiPoint3&) const;
+    NiPoint3 NiPoint3_Cross(const NiPoint3&) const;
 };
 struct RequestAccess
 {
     float GetFloatAtOffset68();
 };
-extern const double DAT_01012060;
-extern const double DAT_0103c7c8;
-extern const double DAT_0106b9d8;
-extern const double DAT_010290f0;
+extern const double _gModifierZero_01012060;
+extern const double kDouble_0p05;
+extern const double kDouble_m0p05;
+extern const double kDouble_1p2;
 
 // Checks the vertex directions, then adds a PathSmootherPOVPoint to the path lists when endpoint or cross and dot conditions select it.
 // @fnv 0x006aeba0
@@ -4528,7 +4552,7 @@ void PathSmootherPOVSearch::InsertPOVPoint(EdgeVertArray* vertices, unsigned int
         *reinterpret_cast<NavMeshVertexAccess*>(
              reinterpret_cast<PathEdgeVertType*>(&vertices->GetBufferEntry(index))
                  ->m_pLocationNavMesh)
-             ->GetVertex_0068f0a0(
+             ->Vertex_0068f0a0(
                  reinterpret_cast<PathEdgeVertType*>(&vertices->GetBufferEntry(index))
                      ->m_usVertexId);
     NiPoint3 prevDir;
@@ -4543,7 +4567,7 @@ void PathSmootherPOVSearch::InsertPOVPoint(EdgeVertArray* vertices, unsigned int
             *reinterpret_cast<NavMeshVertexAccess*>(
                  reinterpret_cast<PathEdgeVertType*>(&vertices->GetBufferEntry(index - 1))
                      ->m_pLocationNavMesh)
-                 ->GetVertex_0068f0a0(reinterpret_cast<PathEdgeVertType*>(
+                 ->Vertex_0068f0a0(reinterpret_cast<PathEdgeVertType*>(
                                     &vertices->GetBufferEntry(index - 1))
                                     ->m_usVertexId) -
             point;
@@ -4558,7 +4582,7 @@ void PathSmootherPOVSearch::InsertPOVPoint(EdgeVertArray* vertices, unsigned int
             *reinterpret_cast<NavMeshVertexAccess*>(
                  reinterpret_cast<PathEdgeVertType*>(&vertices->GetBufferEntry(index + 1))
                      ->m_pLocationNavMesh)
-                 ->GetVertex_0068f0a0(reinterpret_cast<PathEdgeVertType*>(
+                 ->Vertex_0068f0a0(reinterpret_cast<PathEdgeVertType*>(
                                     &vertices->GetBufferEntry(index + 1))
                                     ->m_usVertexId) -
             point;
@@ -4567,22 +4591,22 @@ void PathSmootherPOVSearch::InsertPOVPoint(EdgeVertArray* vertices, unsigned int
     right.z = 0.0f;
     reinterpret_cast<Unitizer*>(&prevDir)->Unitize();
     reinterpret_cast<Unitizer*>(&right)->Unitize();
-    NiPoint3 cross = left ? reinterpret_cast<CrossAccess*>(&prevDir)->FUN_004b3800(right)
-                          : reinterpret_cast<CrossAccess*>(&right)->FUN_004b3800(prevDir);
+    NiPoint3 cross = left ? reinterpret_cast<CrossAccess*>(&prevDir)->NiPoint3_Cross(right)
+                          : reinterpret_cast<CrossAccess*>(&right)->NiPoint3_Cross(prevDir);
     float dot = right.Dot(prevDir);
     bool usePOV = false;
     if (index == 0 || index == vertices->GetSize() - 1)
     {
         usePOV = true;
     }
-    else if (dot > DAT_01012060)
+    else if (dot > _gModifierZero_01012060)
     {
-        if (cross.z < DAT_0103c7c8)
+        if (cross.z < kDouble_0p05)
         {
             usePOV = true;
         }
     }
-    else if (cross.z < DAT_0106b9d8)
+    else if (cross.z < kDouble_m0p05)
     {
         usePOV = true;
     }
@@ -4596,7 +4620,7 @@ void PathSmootherPOVSearch::InsertPOVPoint(EdgeVertArray* vertices, unsigned int
         pov->m_kSecondEdge = right;
         pov->Center = point;
         pov->m_fWeight = 1.0f;
-        pov->fRadius = reinterpret_cast<RequestAccess*>(pRequest)->GetFloatAtOffset68() * DAT_010290f0;
+        pov->fRadius = reinterpret_cast<RequestAccess*>(pRequest)->GetFloatAtOffset68() * kDouble_1p2;
         pov->m_usResult =
             reinterpret_cast<PathEdgeVertType*>(&vertices->GetBufferEntry(index))
                 ->m_usVertexId;
@@ -4631,14 +4655,14 @@ struct VectorNegation
 {
     NiPoint3 GetNegatedVector() const;
 };
-extern const double DAT_0106b9e8;
-extern const float DAT_01016248;
-extern const float DAT_010177e8;
-extern const float DAT_01016970;
+extern const double kDouble_0p9;
+extern const float kFloat_0p5_01016248;
+extern const float kFloat_0p9_010177e8;
+extern const float g_fPrjMaxDistance_01016970;
 
 // Finds a path from origin to target, then probes four lateral offsets around the route to verify clearance, adjusting the hit height if flipB is false.
 // @fnv 0x006b25f0
-// src: COMMUNITY 0x006b25f0
+// src: XBOX_RETAIL_PDB 0x006b25f0
 // pdb: PathSmootherPOVSearch::TripleCheckSegmentAgainstNavMesh | PathSmootherPOV.obj | retail, upstream name already matches, high
 // pdb params: aStartLocation, aEndLocation, apReturnLocation, abStartNode, abGoalNode, afRetPercentPreferred
 // pdb locals: leftLoc, delta, dummyLeftEnd, unitDelta, goalLeftOffsetVec, rightLoc, startLeftOffsetVec, forwardVec, leftVec, fdummy, startRightOffsetVec, goalRightOffsetVec, dummyRightEnd, fforwardAmount, zvalue
@@ -4661,39 +4685,39 @@ bool PathSmootherPOVSearch::TripleCheckSegmentAgainstNavMesh(const NavMeshEdgePo
     NiPoint3 offsetAVal, offsetBVal, aOffsetC, offsetD2;
 
     float spread9;
-    if (pRequest->GetFloatAtOffset68() * pRequest->GetFloatAtOffset68() > delta.FUN_004a7290())
-        spread9 = delta.FUN_00457990() * DAT_0106b9e8;
+    if (pRequest->GetFloatAtOffset68() * pRequest->GetFloatAtOffset68() > delta.BSMultiBound_QShape())
+        spread9 = delta.Length_00457990() * kDouble_0p9;
     else
-        spread9 = pRequest->GetFloatAtOffset68() * DAT_0106b9e8;
+        spread9 = pRequest->GetFloatAtOffset68() * kDouble_0p9;
 
     NiPoint3 advance3 = kDirection * spread9;
-    NiPoint3 lateral4 = reinterpret_cast<const CrossAccess*>(&DAT_011a9484)->FUN_004b3800(kDirection);
+    NiPoint3 lateral4 = reinterpret_cast<const CrossAccess*>(&xkUp_011a9484)->NiPoint3_Cross(kDirection);
 
     if (abStartNode)
     {
-        offsetAVal = ((lateral4 * spread9) * DAT_01016248) + (advance3 * DAT_01016248);
-        offsetBVal = ((reinterpret_cast<const VectorNegation*>(&lateral4)->GetNegatedVector() * spread9) * DAT_01016248) +
-                     (advance3 * DAT_01016248);
+        offsetAVal = ((lateral4 * spread9) * kFloat_0p5_01016248) + (advance3 * kFloat_0p5_01016248);
+        offsetBVal = ((reinterpret_cast<const VectorNegation*>(&lateral4)->GetNegatedVector() * spread9) * kFloat_0p5_01016248) +
+                     (advance3 * kFloat_0p5_01016248);
     }
     else
     {
-        offsetAVal = (lateral4 * pRequest->GetFloatAtOffset68()) * DAT_010177e8;
+        offsetAVal = (lateral4 * pRequest->GetFloatAtOffset68()) * kFloat_0p9_010177e8;
         offsetBVal =
             (reinterpret_cast<const VectorNegation*>(&lateral4)->GetNegatedVector() * pRequest->GetFloatAtOffset68()) *
-            DAT_010177e8;
+            kFloat_0p9_010177e8;
     }
     if (abGoalNode)
     {
-        aOffsetC = ((lateral4 * spread9) * DAT_01016248) - (advance3 * DAT_01016248);
-        offsetD2 = ((reinterpret_cast<const VectorNegation*>(&lateral4)->GetNegatedVector() * spread9) * DAT_01016248) -
-                   (advance3 * DAT_01016248);
+        aOffsetC = ((lateral4 * spread9) * kFloat_0p5_01016248) - (advance3 * kFloat_0p5_01016248);
+        offsetD2 = ((reinterpret_cast<const VectorNegation*>(&lateral4)->GetNegatedVector() * spread9) * kFloat_0p5_01016248) -
+                   (advance3 * kFloat_0p5_01016248);
     }
     else
     {
-        aOffsetC = (lateral4 * pRequest->GetFloatAtOffset68()) * DAT_010177e8;
+        aOffsetC = (lateral4 * pRequest->GetFloatAtOffset68()) * kFloat_0p9_010177e8;
         offsetD2 =
             (reinterpret_cast<const VectorNegation*>(&lateral4)->GetNegatedVector() * pRequest->GetFloatAtOffset68()) *
-            DAT_010177e8;
+            kFloat_0p9_010177e8;
     }
 
     float height2;
@@ -4712,8 +4736,8 @@ bool PathSmootherPOVSearch::TripleCheckSegmentAgainstNavMesh(const NavMeshEdgePo
     if (!abGoalNode)
     {
         float savedHeight = apReturnLocation->f14;
-        reinterpret_cast<NavMesh*&>(apReturnLocation->f0)->ComputeTriangleZForLocation(reinterpret_cast<unsigned short&>(apReturnLocation->f4), reinterpret_cast<NiPoint3&>(apReturnLocation->fc), DAT_01016970,
-                                                          DAT_01016970, savedHeight);
+        reinterpret_cast<NavMesh*&>(apReturnLocation->f0)->ComputeTriangleZForLocation(reinterpret_cast<unsigned short&>(apReturnLocation->f4), reinterpret_cast<NiPoint3&>(apReturnLocation->fc), g_fPrjMaxDistance_01016970,
+                                                          g_fPrjMaxDistance_01016970, savedHeight);
         apReturnLocation->f14 = savedHeight;
     }
     return true;

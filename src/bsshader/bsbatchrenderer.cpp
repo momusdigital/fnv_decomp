@@ -30,6 +30,7 @@ template <> inline BSSimpleList<unsigned short>::~BSSimpleList()
 }
 
 // @fnv 0x00b9a490
+// src: XBOX_RETAIL_PDB 0x00b9a490
 // pdb: BSBatchRenderer::GeometryGroup::ClearPasses | BSBatchRenderer.obj | retail, call graph, high
 void BSBatchRenderer__GeometryGroup::ClearPassTextureSlots()
 {
@@ -46,6 +47,7 @@ void BSBatchRenderer__GeometryGroup::ClearPassTextureSlots()
 
 // Frees the owned object pointer if set and clears it to null.
 // @fnv 0x00b9a410
+// src: XBOX_RETAIL_PDB 0x00b9a410
 // pdb: BSBatchRenderer::GeometryGroup::~GeometryGroup | BSBatchRenderer.obj | retail, call graph, high
 BSBatchRenderer__GeometryGroup::~BSBatchRenderer__GeometryGroup()
 {
@@ -57,6 +59,7 @@ BSBatchRenderer__GeometryGroup::~BSBatchRenderer__GeometryGroup()
 }
 
 // @fnv 0x00b9a090
+// src: XBOX_RETAIL_PDB 0x00b9a090
 // pdb: BSBatchRenderer::PrepareNextRenderPass | BSBatchRenderer.obj | retail, call graph, medium
 // pdb params: auiPass, aiBucket, abFirstPass
 // pdb locals: bret, uiindex, bisNextBucketInCurrentPass
@@ -87,6 +90,7 @@ bool BSBatchRenderer::FindPassBucket(unsigned int& uiGroupKey, int& bucketIndex,
 
 // Scans the five 20-byte bucket slots of a group for a non-null pointer and stores the matching slot index in bucketIndex.
 // @fnv 0x00b98ae0
+// src: XBOX_DEBUG_PDB 0x00b98ae0
 // pdb: BSBatchRenderer::PrepareNextRenderPass_SetNextBucket | BSBatchRenderer.obj | debug, call graph, medium
 // pdb params: auiIndex, aiBucket
 // pdb locals: i
@@ -139,6 +143,7 @@ void BSBatchRenderer::ReleaseGeometryGroups()
 }
 
 // @fnv 0x00b99730
+// src: XBOX_DEBUG_PDB 0x00b99730
 // pdb: BSSimpleList<unsigned short>::RemoveHead | BSBatchRenderer.obj | debug, call graph, medium
 // pdb locals: pkNext
 template <> void BSSimpleList<unsigned short>::RemoveHead()
@@ -158,12 +163,12 @@ template <> void BSSimpleList<unsigned short>::RemoveHead()
     }
 }
 
-struct Node_00b98e20
+struct BSSimpleList_UInt16_AddHead_Node
 {
     unsigned short m_item;
-    Node_00b98e20* m_pkNext;
+    BSSimpleList_UInt16_AddHead_Node* m_pkNext;
 
-    Node_00b98e20(const unsigned short& item) : m_item(item), m_pkNext(0)
+    BSSimpleList_UInt16_AddHead_Node(const unsigned short& item) : m_item(item), m_pkNext(0)
     {}
     void* operator new(size_t stSize)
     {
@@ -173,13 +178,13 @@ struct Node_00b98e20
 
 // @fnv 0x00b98e20
 // src: COMMUNITY 0x00b98e20
-void __fastcall BSSimpleList_UInt16_AddHead(Node_00b98e20* pThis, int, const unsigned short* pItem)
+void __fastcall BSSimpleList_UInt16_AddHead(BSSimpleList_UInt16_AddHead_Node* pThis, int, const unsigned short* pItem)
 {
     if (*pItem)
     {
         if (pThis->m_item)
         {
-            Node_00b98e20* pkNew = new Node_00b98e20(pThis->m_item);
+            BSSimpleList_UInt16_AddHead_Node* pkNew = new BSSimpleList_UInt16_AddHead_Node(pThis->m_item);
             pkNew->m_pkNext = pThis->m_pkNext;
             pThis->m_pkNext = pkNew;
             pThis->m_item = *pItem;
@@ -250,7 +255,7 @@ static inline PassListElement* const& GetNext(PassListNode*& pkPos)
     return kElem;
 }
 
-// If the pass list has entries, iterates each element and calls FUN_00b994f0 on those with a pass, then resets the list head, tail and count.
+// If the pass list has entries, iterates each element and calls RenderPassImmediately on those with a pass, then resets the list head, tail and count.
 // @fnv 0x00b99990
 void __cdecl ClearPassList(BSBatchRenderer__PassList* pList, int a2)
 {
@@ -281,26 +286,26 @@ void __cdecl ClearPassList(BSBatchRenderer__PassList* pList, int a2)
     }
 }
 
-struct FUN_00b99630_Arg
+struct SortList_Arg
 {
     void(__cdecl* fn)();
 };
 
 void __cdecl CompareSortPassesByDepth();
-void __fastcall SortList(void*, FUN_00b99630_Arg);
+void __fastcall SortList(void*, SortList_Arg);
 
-extern char DAT_011ffe35;
-extern int DAT_011ffe38;
+extern char g_bAlphaSortModeFlag;
+extern int g_pAlphaSortCamera;
 
 // @fnv 0x00b99a10
-// src: COMMUNITY 0x00b99a10
+// src: XBOX_RETAIL_PDB 0x00b99a10
 // pdb: BSBatchRenderer::SortAlphaPasses | BSBatchRenderer.obj | retail, upstream name already matches, high
 // pdb params: apCamera, abGetSortByClosestPoint
 void __fastcall BSBatchRenderer_SortAlphaPasses(char* this_ptr, int, int param_1, char param_2)
 {
-    DAT_011ffe38 = param_1;
-    DAT_011ffe35 = param_2;
-    FUN_00b99630_Arg arg = {CompareSortPassesByDepth};
+    g_pAlphaSortCamera = param_1;
+    g_bAlphaSortModeFlag = param_2;
+    SortList_Arg arg = {CompareSortPassesByDepth};
     SortList(*(char**)(this_ptr + 0x70) + 0xc, arg);
     SortList(*(char**)(this_ptr + 0x74) + 0xc, arg);
 }
@@ -312,6 +317,7 @@ struct PassGroup_Layout
 };
 
 // @fnv 0x00b99a50
+// src: XBOX_RETAIL_PDB 0x00b99a50
 // pdb: BSBatchRenderer::PassGroup::Clear | BSBatchRenderer.obj | retail, call graph, medium
 // pdb params: abReportNotEmpty
 // pdb locals: j, cerr
@@ -332,7 +338,7 @@ void __fastcall ClearPassGroups(PassGroup_Layout* pThis, int, bool)
     pThis->ItemUpdateArray = 0;
 }
 
-struct BSBatchRenderer_GroupEntry_00b99bc0
+struct BSBatchRenderer_BSBatchRenderer_GroupEntry
 {
     BSBatchRenderer__PassList passLists[5];
     unsigned int ItemUpdateArray;
@@ -375,6 +381,7 @@ __forceinline void NiTMapBase<TAlloc, TKEY, TVAL>::GetNext(void*& pos, TKEY& key
 
 // Clears each mapped group and removes all active pass indices.
 // @fnv 0x00b99bc0
+// src: XBOX_RETAIL_PDB 0x00b99bc0
 // pdb: BSBatchRenderer::ClearRenderPasses | BSBatchRenderer.obj | retail, call graph (shared callers), medium
 // pdb params: abReportUnrendered
 // pdb locals: uiindex, uipass, itr
@@ -388,8 +395,8 @@ void BSBatchRenderer::ClearAllGroups(int unusedArg)
         unsigned int iGroupIndex;
         reinterpret_cast<NiTPointerMap<unsigned int, unsigned int>*>(&RenderPassMap)->GetNext(pItem, key, iGroupIndex);
 
-        BSBatchRenderer_GroupEntry_00b99bc0* group =
-            &reinterpret_cast<BSBatchRenderer_GroupEntry_00b99bc0*>(pRenderPassA)[iGroupIndex];
+        BSBatchRenderer_BSBatchRenderer_GroupEntry* group =
+            &reinterpret_cast<BSBatchRenderer_BSBatchRenderer_GroupEntry*>(pRenderPassA)[iGroupIndex];
         for (int i = 0; i < 5; ++i)
         {
             BSBatchRenderer__PassList* list = &group->passLists[i];
@@ -418,23 +425,23 @@ bool __cdecl BSShaderAccumulator_IsShadowPass(unsigned int v)
     return false;
 }
 
-struct FUN_00e879b0_holder
+struct SetCullModeFromTable_holder
 {
     void CallSlot68WithField(int, int);
 };
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* g_pkRenderer_011f9508;
 // @fnv 0x00b984d0
-// src: COMMUNITY 0x00b984d0
+// src: XBOX_RETAIL_PDB 0x00b984d0
 // pdb: BSRenderState::SetCullMode | BSRenderState_Xenon.obj | retail, upstream name already matches, high
 // pdb params: aeDrawMode, aeLock
 void __cdecl BSRenderState_SetCullMode(int aiValue)
 {
-    reinterpret_cast<FUN_00e879b0_holder*>(static_cast<NiDX9Renderer*>(DAT_011f9508)->pRenderState)
+    reinterpret_cast<SetCullModeFromTable_holder*>(static_cast<NiDX9Renderer*>(g_pkRenderer_011f9508)->pRenderState)
         ->CallSlot68WithField(aiValue, 0);
 }
 
-namespace fnv_00b98540 {
-struct FUN_00b98540_Dev
+namespace fnv_SetAlphaToCoverageEnable {
+struct BSRenderState_Dev
 {
     virtual void v0();
     virtual void v1();
@@ -464,20 +471,20 @@ struct FUN_00b98540_Dev
     virtual void v25();
     virtual void SetState(unsigned int id, unsigned int value, int a, int b);
 };
-extern NiDX9Renderer* DAT_011f9508;
-extern int DAT_011f94b8;
-extern int DAT_011ffa28;
+extern NiDX9Renderer* g_pkRenderer_011f9508;
+extern int g_iAlphaToCoverageMode;
+extern int g_iAlphaToCoverageLockCount;
 
-// If no pending count, sets a device state (0xb5 or 0x9a) based on flag and renderer mode, then adds count to DAT_011ffa28.
+// If no pending count, sets a device state (0xb5 or 0x9a) based on flag and renderer mode, then adds count to g_iAlphaToCoverageLockCount.
 // @fnv 0x00b98540
-// src: COMMUNITY 0x00b98540
+// src: XBOX_RETAIL_PDB 0x00b98540
 // pdb: BSRenderState::SetAlphaToCoverageEnable | BSRenderState_Xenon.obj | retail, upstream name already matches, high
 // pdb params: abEnabled, aeLock
 void __cdecl BSRenderState_SetAlphaToCoverageEnable(bool abEnabled, int aeLock)
 {
-    if (DAT_011ffa28 == 0)
+    if (g_iAlphaToCoverageLockCount == 0)
     {
-        if (DAT_011f94b8 == 1)
+        if (g_iAlphaToCoverageMode == 1)
         {
             unsigned int value;
             if (abEnabled)
@@ -487,20 +494,20 @@ void __cdecl BSRenderState_SetAlphaToCoverageEnable(bool abEnabled, int aeLock)
                 float zero = 0.0f;
                 value = *(unsigned int*)&zero;
             }
-            reinterpret_cast<FUN_00b98540_Dev*>(DAT_011f9508->pRenderState)->SetState(0xb5, value, 0, 0);
-            DAT_011ffa28 += aeLock;
+            reinterpret_cast<BSRenderState_Dev*>(g_pkRenderer_011f9508->pRenderState)->SetState(0xb5, value, 0, 0);
+            g_iAlphaToCoverageLockCount += aeLock;
             return;
         }
-        if (DAT_011f94b8 == 2)
+        if (g_iAlphaToCoverageMode == 2)
         {
-            reinterpret_cast<FUN_00b98540_Dev*>(DAT_011f9508->pRenderState)->SetState(0x9a, (abEnabled ? 0x01000000 : 0) + 0x304d3241, 0, 0);
-            DAT_011ffa28 += aeLock;
+            reinterpret_cast<BSRenderState_Dev*>(g_pkRenderer_011f9508->pRenderState)->SetState(0x9a, (abEnabled ? 0x01000000 : 0) + 0x304d3241, 0, 0);
+            g_iAlphaToCoverageLockCount += aeLock;
             return;
         }
     }
-    DAT_011ffa28 = DAT_011ffa28 + aeLock;
+    g_iAlphaToCoverageLockCount = g_iAlphaToCoverageLockCount + aeLock;
 }
-}  // namespace fnv_00b98540
+}  // namespace fnv_SetAlphaToCoverageEnable
 
 struct Node
 {
@@ -509,14 +516,14 @@ struct Node
     void* m_element;
 };
 
-struct FUN_00b99630_shell : public BSBatchRenderer__PassList
+struct SortList_Class : public BSBatchRenderer__PassList
 {
     void SortList(int(__cdecl* cmp)(const void*, const void*));
 };
 
 // Bottom-up merge sort of the linked list using cmp on each node's m_element, rebuilding m_pkNext/m_pkPrev links and updating pHead and pTail.
 // @fnv 0x00b99630
-void FUN_00b99630_shell::SortList(int(__cdecl* cmp)(const void*, const void*))
+void SortList_Class::SortList(int(__cdecl* cmp)(const void*, const void*))
 {
     ResetPassList();
 
@@ -604,18 +611,18 @@ struct NodePoolView
     unsigned int count;
     void* AddHead();
 };
-struct FUN_00b99890_Node
+struct PushFront_Node
 {
-    FUN_00b99890_Node* next;
-    FUN_00b99890_Node* prev;
+    PushFront_Node* next;
+    PushFront_Node* prev;
     unsigned int item;
 };
-struct FUN_00b99890_List
+struct PushFront_List
 {
     int pad;
-    FUN_00b99890_Node* head;
-    FUN_00b99890_Node* tail;
-    FUN_00b99890_Node* freeList;
+    PushFront_Node* head;
+    PushFront_Node* tail;
+    PushFront_Node* freeList;
     NodePoolView pool;
 };
 // Takes a node from the free list or pool, stores the value, and links it at the head of the list, updating tail when empty.
@@ -623,11 +630,11 @@ struct FUN_00b99890_List
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,BSBatchRenderer::GeometryGroup *>::AddTail | BSBatchRenderer.obj | debug, object-file run extension, low
 // pdb params: element
 // pdb locals: pkNode
-void __fastcall PushFront(FUN_00b99890_List* list, int, unsigned int* value)
+void __fastcall PushFront(PushFront_List* list, int, unsigned int* value)
 {
-    FUN_00b99890_Node* node = list->freeList;
+    PushFront_Node* node = list->freeList;
     if (!node)
-        node = (FUN_00b99890_Node*)list->pool.AddHead();
+        node = (PushFront_Node*)list->pool.AddHead();
     else
         list->freeList = node->next;
     node->item = *value;
@@ -647,15 +654,16 @@ void __fastcall PushFront(FUN_00b99890_List* list, int, unsigned int* value)
     }
 }
 
-struct FUN_00b998e0
+struct ConstructThreeZeroFields_Class
 {
     int a;
     int b;
     int c;
-    FUN_00b998e0();
+    ConstructThreeZeroFields_Class();
 };
 // @fnv 0x00b998e0
-FUN_00b998e0::FUN_00b998e0()
+// src: GUESS 0x00b998e0 (confidence: low)
+ConstructThreeZeroFields_Class::ConstructThreeZeroFields_Class()
 {
     c = 0;
     a = 0;
@@ -673,16 +681,17 @@ BSBatchRenderer__PassList* __fastcall DestroyPassList(BSBatchRenderer__PassList*
     return p;
 }
 
-struct FUN_00b99bb0
+struct DestroyRenderPassEntry_Class
 {
     BSBatchRenderer__PassList passes[5];
-    ~FUN_00b99bb0();
+    ~DestroyRenderPassEntry_Class();
 };
 // @fnv 0x00b99bb0
-FUN_00b99bb0::~FUN_00b99bb0()
+// src: GUESS 0x00b99bb0 (confidence: low)
+DestroyRenderPassEntry_Class::~DestroyRenderPassEntry_Class()
 {}
 
-namespace fnv_00b9a3c0 {
+namespace fnv_SkipNextRenderPass {
 struct PassGroup_Layout
 {
     int x[26];
@@ -691,7 +700,7 @@ struct PassGroup_Layout
 
 
 // @fnv 0x00b9a3c0
-// src: COMMUNITY 0x00b9a3c0
+// src: XBOX_RETAIL_PDB 0x00b9a3c0
 // pdb: BSBatchRenderer::SkipNextRenderPass | BSBatchRenderer.obj | retail, upstream name already matches, high
 // pdb params: auiPass, aiBucket, abFirstPass, abAlphaPass
 // pdb locals: bret, uiindex
@@ -703,9 +712,9 @@ bool __fastcall BSBatchRenderer_SkipNextRenderPass(BSBatchRenderer* pThis, int, 
     ((PassGroup_Layout*)((char*)pGroups + idx * 0x68))->ClearPassGroups(false);
     return pThis->FindPassBucket(auiPass, aiBucket, abFlag);
 }
-}  // namespace fnv_00b9a3c0
+}  // namespace fnv_SkipNextRenderPass
 
-struct FUN_00b9a4d0_Owner
+struct BSBatchRenderer_GeometryGroup_Owner
 {
     virtual void v0();
     virtual void v1();
@@ -747,23 +756,23 @@ struct FUN_00b9a4d0_Owner
     unsigned char pad[0x28];
     BSSimpleList<unsigned short> list;
 };
-struct FUN_00b9a4d0_Obj
+struct BSBatchRenderer_GeometryGroup
 {
     unsigned char flags;
     unsigned char pad1;
     unsigned short count;
     unsigned int pad4;
-    FUN_00b9a4d0_Owner* owner;
+    BSBatchRenderer_GeometryGroup_Owner* owner;
     BSBatchRenderer__PassList passList;
 };
 void __cdecl ClearPassList(BSBatchRenderer__PassList*, int);
 
 // If flags bit 0 is set, forwards arg to ClearPassList on passList; otherwise notifies owner with (1, 0x2f1, arg); then clears owner's list and resets count to 0.
 // @fnv 0x00b9a4d0
-// src: COMMUNITY 0x00b9a4d0
+// src: XBOX_RETAIL_PDB 0x00b9a4d0
 // pdb: BSBatchRenderer::GeometryGroup::Render | BSBatchRenderer.obj | retail, upstream name already matches, high
 // pdb params: abAlphaPass
-void __fastcall BSBatchRenderer_GeometryGroup_Render(FUN_00b9a4d0_Obj* self, int unused, int arg)
+void __fastcall BSBatchRenderer_GeometryGroup_Render(BSBatchRenderer_GeometryGroup* self, int unused, int arg)
 {
     if ((self->flags & 1) > 0)
         ClearPassList(&self->passList, arg);
@@ -774,15 +783,16 @@ void __fastcall BSBatchRenderer_GeometryGroup_Render(FUN_00b9a4d0_Obj* self, int
     self->count = 0;
 }
 
-struct FUN_00b9a530
+struct ConstructEmptyTailList_Class
 {
     BSBatchRenderer__PassList passes[5];
     int tail;
-    FUN_00b9a530();
+    ConstructEmptyTailList_Class();
 };
 // Initializes the pass list container by setting its tail counter to zero.
 // @fnv 0x00b9a530
-FUN_00b9a530::FUN_00b9a530()
+// src: GUESS 0x00b9a530 (confidence: low)
+ConstructEmptyTailList_Class::ConstructEmptyTailList_Class()
 {
     tail = 0;
 }
@@ -805,7 +815,7 @@ struct MyPassList : public BSBatchRenderer__PassList
     }
 };
 
-struct FUN_00b9a560
+struct ConstructGeometryGroup_Class
 {
     char b0;
     short s2;
@@ -813,15 +823,16 @@ struct FUN_00b9a560
     void* p8;
     MyPassList passList;
 
-    FUN_00b9a560(void* p);
-    ~FUN_00b9a560();
+    ConstructGeometryGroup_Class(void* p);
+    ~ConstructGeometryGroup_Class();
 };
 
 // Initializes the object: clears b0, p8 and s2, stores p in p4, and clears passList.
 // @fnv 0x00b9a560
+// src: GUESS 0x00b9a560 (confidence: medium)
 // pdb: BSBatchRenderer::GeometryGroup::GeometryGroup | BSBatchRenderer.obj | retail, object-file run extension, low
 // pdb params: auiPassCount
-FUN_00b9a560::FUN_00b9a560(void* p)
+ConstructGeometryGroup_Class::ConstructGeometryGroup_Class(void* p)
 {
     b0 = 0;
     p8 = 0;
@@ -830,16 +841,16 @@ FUN_00b9a560::FUN_00b9a560(void* p)
     passList.Clear();
 }
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
     int x;
 };
-extern GlobalObjectO2_00a7b610 g_011ffe3c;
+extern ConstructRtti_GlobalObjectO2 BSBatchRenderer_ms_RTTI;
 // @fnv 0x00b9aa70
 // src: XBOX_PDB 0x00b9aa70
-GlobalObjectO2_00a7b610* __cdecl BSBatchRenderer_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl BSBatchRenderer_GetRTTI()
 {
-    return &g_011ffe3c;
+    return &BSBatchRenderer_ms_RTTI;
 }
 
 
@@ -891,9 +902,9 @@ struct SortBound
     SortPt kTargetCenter;
     float fRadius;
 };
-extern SortBound DAT_011f4288;
-extern char DAT_011ffe35;
-extern int DAT_011ffe38;
+extern SortBound g_defaultBound;
+extern char g_bAlphaSortModeFlag;
+extern int g_pAlphaSortCamera;
 struct SortCamera
 {
     char pad[0x68];
@@ -915,7 +926,7 @@ struct SortGeom
     SortBound* pWorldBound;
     const SortBound& GetBoundingVolume() const
     {
-        return pWorldBound ? *pWorldBound : DAT_011f4288;
+        return pWorldBound ? *pWorldBound : g_defaultBound;
     }
 };
 struct SortPass
@@ -929,9 +940,9 @@ int __cdecl CompareSortPassesByDepth(const void* apA, const void* apB)
 {
     SortPass* pA = *(SortPass**)apA;
     SortPass* pB = *(SortPass**)apB;
-    SortPt kWorldPosition = ((SortCamera*)DAT_011ffe38)->GetWorldTranslation();
+    SortPt kWorldPosition = ((SortCamera*)g_pAlphaSortCamera)->GetWorldTranslation();
     float fDepthB, fDepthA;
-    if (DAT_011ffe35)
+    if (g_bAlphaSortModeFlag)
     {
         fDepthA =
             pA->pGeom->GetBoundingVolume().kTargetCenter.Dot(kWorldPosition) - pA->pGeom->GetBoundingVolume().fRadius;
@@ -950,7 +961,7 @@ int __cdecl CompareSortPassesByDepth(const void* apA, const void* apB)
     return -1;
 }
 
-struct FUN_00b99390_S
+struct SetShaderPass_Class
 {
     virtual void v0();
     virtual void v1();
@@ -1018,51 +1029,51 @@ struct FUN_00b99390_S
     virtual void vfc(unsigned int);
     virtual void v100(unsigned int);
 };
-struct FUN_00b7dd50_c
+struct ShadowLightShader
 {
     void ShadowLightShader_SetupPass_ADT_Opt();
 };
-struct FUN_00b7deb0_c2
+struct ShadowLightShader_c2
 {
     void ShadowLightShader_SetupPass_ADT4_Opt();
 };
-struct FUN_00b7deb0_class
+struct SetupPass_ADT4_Opt_Class
 {
     void ShadowLightShader_SetupPass_ADT4_Opt();
 };
 void __cdecl BSRenderState_SetZEnable(unsigned int, unsigned int);
 void __cdecl BSBatchRenderer_EndPass();
-extern short DAT_011ae63c;
-extern unsigned int _DAT_0126f680[16];
-extern unsigned int DAT_011ffe30;
-extern FUN_00b99390_S* DAT_011ffe2c;
-extern bool DAT_011ad8ec;
+extern short g_sLastShaderPassSlot;
+extern unsigned int g_auiRenderStateCache[16];
+extern unsigned int g_uiCurrentShaderPass;
+extern SetShaderPass_Class* g_pCurrentPassShader;
+extern bool g_bShaderPassStatePending;
 // @fnv 0x00b99390
 // pdb: BSBatchRenderer::QWaterRefractionPassWithinRange | BSBatchRenderer.obj | debug, object-file run extension, low
 // pdb params: aeStartRange, aeEndRange
 // pdb locals: pkList, uistart, uiend, uicurrentPass
-void __cdecl SetShaderPass(unsigned int pass, FUN_00b99390_S* shader)
+void __cdecl SetShaderPass(unsigned int pass, SetShaderPass_Class* shader)
 {
     BSBatchRenderer_EndPass();
-    DAT_011ae63c = -1;
+    g_sLastShaderPassSlot = -1;
     shader->vf0(pass);
     for (int i = 0; i < 16; i++)
-        _DAT_0126f680[i] = 0;
+        g_auiRenderStateCache[i] = 0;
     switch (pass)
     {
     case 0xfc:
     case 0xfd:
-        ((FUN_00b7dd50_c*)shader)->ShadowLightShader_SetupPass_ADT_Opt();
+        ((ShadowLightShader*)shader)->ShadowLightShader_SetupPass_ADT_Opt();
         BSRenderState_SetZEnable(1, 0);
         break;
     case 0x102:
-        ((FUN_00b7dd50_c*)shader)->ShadowLightShader_SetupPass_ADT_Opt();
+        ((ShadowLightShader*)shader)->ShadowLightShader_SetupPass_ADT_Opt();
         break;
     case 0xca:
-        ((FUN_00b7deb0_class*)shader)->ShadowLightShader_SetupPass_ADT4_Opt();
+        ((SetupPass_ADT4_Opt_Class*)shader)->ShadowLightShader_SetupPass_ADT4_Opt();
         break;
     case 0xd1:
-        ((FUN_00b7deb0_c2*)shader)->ShadowLightShader_SetupPass_ADT4_Opt();
+        ((ShadowLightShader_c2*)shader)->ShadowLightShader_SetupPass_ADT4_Opt();
         break;
     default:
         shader->vfc(pass);
@@ -1071,13 +1082,13 @@ void __cdecl SetShaderPass(unsigned int pass, FUN_00b99390_S* shader)
         break;
     }
     shader->vf4(pass);
-    DAT_011ffe30 = pass;
-    DAT_011ffe2c = shader;
-    DAT_011ad8ec = true;
+    g_uiCurrentShaderPass = pass;
+    g_pCurrentPassShader = shader;
+    g_bShaderPassStatePending = true;
 }
 
-namespace fnv_00b994f0 {
-struct Shader_b994f0
+namespace fnv_RenderPassImmediately {
+struct ShadowLightShader_Shader
 {
     char pad[0x68];
     int iType;
@@ -1092,7 +1103,7 @@ struct Shader_b994f0
     void ShadowLightShader_DisableNonVolatileConstantsForPass(unsigned int);
     void Lighting30Shader_DisableNonVolatileConstantsForPass(unsigned int);
 };
-struct Prop_b994f0
+struct BSBatchRenderer_Prop
 {
     char pad[0x18];
     unsigned short usFlags;
@@ -1101,7 +1112,7 @@ struct Prop_b994f0
         return (usFlags >> 9) & 1;
     }
 };
-struct Geom_b994f0
+struct BSBatchRenderer_Geom
 {
     virtual void s0();
     virtual void s1();
@@ -1160,59 +1171,59 @@ struct Geom_b994f0
     virtual void s54();
     virtual void RenderImmediate55(NiRenderer*);
     char pad04[0x98];
-    Prop_b994f0* pProp;
+    BSBatchRenderer_Prop* pProp;
     char pada0[0x20];
-    Shader_b994f0* pShader;
+    ShadowLightShader_Shader* pShader;
 };
-struct Pass_b994f0
+struct BSBatchRenderer_Pass
 {
-    Geom_b994f0* pGeom;
+    BSBatchRenderer_Geom* pGeom;
     unsigned short m_usShaderPassType;
 };
 
-struct Handler_b994f0
+struct BSBatchRenderer_Handler
 {
-    bool NiDX9Renderer_IsHardwareSkinned(Geom_b994f0*, int);
+    bool NiDX9Renderer_IsHardwareSkinned(BSBatchRenderer_Geom*, int);
 };
-extern Handler_b994f0* DAT_011f9508;
-extern Pass_b994f0* DAT_011f91e0;
-extern unsigned int DAT_011f91e4;
-extern bool DAT_011f9421;
-extern Shader_b994f0* DAT_011ffe2c;
-extern unsigned int DAT_011ffe30;
+extern BSBatchRenderer_Handler* g_pkRenderer_011f9508;
+extern BSBatchRenderer_Pass* g_pkSh651Pass;
+extern unsigned int g_iSh651Pass;
+extern bool g_bShaderPassToggle;
+extern ShadowLightShader_Shader* g_pCurrentPassShader;
+extern unsigned int g_uiCurrentShaderPass;
 int __cdecl BSRenderState_SetAlphaToCoverageEnable(int, int);
-void __cdecl SetShaderPass(unsigned int, Shader_b994f0*);
-void __cdecl BSBatchRenderer_RenderPassImmediately_Skinned(Pass_b994f0*, bool, bool, bool);
-void __cdecl DrawGeometryPass(Pass_b994f0*, bool, bool, bool);
+void __cdecl SetShaderPass(unsigned int, ShadowLightShader_Shader*);
+void __cdecl BSBatchRenderer_RenderPassImmediately_Skinned(BSBatchRenderer_Pass*, bool, bool, bool);
+void __cdecl DrawGeometryPass(BSBatchRenderer_Pass*, bool, bool, bool);
 
 // @fnv 0x00b994f0
-// src: XBOX_PDB 0x00b994f0
+// src: XBOX_RETAIL_PDB 0x00b994f0
 // pdb: BSBatchRenderer::RenderPassImmediately | BSBatchRenderer.obj | retail, upstream name already matches, high
 // pdb params: prenderpass, uicurrentPass, balphaTest, abAlphaPass, abGeometryRenderStates
 // pdb locals: bfirstpass, pshader
-void BSBatchRenderer_RenderPassImmediately(Pass_b994f0* prenderpass, unsigned int uicurrentPass, bool balphaTest, bool abAlphaPass,
+void BSBatchRenderer_RenderPassImmediately(BSBatchRenderer_Pass* prenderpass, unsigned int uicurrentPass, bool balphaTest, bool abAlphaPass,
                   bool abGeometryRenderStates)
 {
     if (prenderpass->m_usShaderPassType != uicurrentPass)
         return;
-    DAT_011f91e4 = uicurrentPass;
-    DAT_011f91e0 = prenderpass;
-    Shader_b994f0* pshader = prenderpass->pGeom->pShader;
+    g_iSh651Pass = uicurrentPass;
+    g_pkSh651Pass = prenderpass;
+    ShadowLightShader_Shader* pshader = prenderpass->pGeom->pShader;
     bool bfirstpass = false;
-    if (DAT_011ffe30 != uicurrentPass || uicurrentPass == 0x2f6 || pshader != DAT_011ffe2c)
+    if (g_uiCurrentShaderPass != uicurrentPass || uicurrentPass == 0x2f6 || pshader != g_pCurrentPassShader)
     {
         bfirstpass = true;
         SetShaderPass(uicurrentPass, pshader);
     }
-    if (DAT_011f9421)
+    if (g_bShaderPassToggle)
     {
-        Prop_b994f0* pProp = prenderpass->pGeom->pProp;
+        BSBatchRenderer_Prop* pProp = prenderpass->pGeom->pProp;
         if (pProp && pProp->GetFlag9())
             BSRenderState_SetAlphaToCoverageEnable(1, 0);
         else
             BSRenderState_SetAlphaToCoverageEnable(0, 0);
     }
-    if (DAT_011f9508->NiDX9Renderer_IsHardwareSkinned(prenderpass->pGeom, 0))
+    if (g_pkRenderer_011f9508->NiDX9Renderer_IsHardwareSkinned(prenderpass->pGeom, 0))
     {
         BSBatchRenderer_RenderPassImmediately_Skinned(prenderpass, balphaTest, abAlphaPass, abGeometryRenderStates);
     }
@@ -1228,23 +1239,23 @@ void BSBatchRenderer_RenderPassImmediately(Pass_b994f0* prenderpass, unsigned in
     {
         DrawGeometryPass(prenderpass, balphaTest, abAlphaPass, abGeometryRenderStates);
     }
-    if (bfirstpass && DAT_011ffe2c)
+    if (bfirstpass && g_pCurrentPassShader)
     {
-        if (DAT_011ffe2c->IsLit())
-            DAT_011ffe2c->ShadowLightShader_DisableNonVolatileConstantsForPass(uicurrentPass);
-        else if (DAT_011ffe2c->IsType11())
-            DAT_011ffe2c->Lighting30Shader_DisableNonVolatileConstantsForPass(uicurrentPass);
+        if (g_pCurrentPassShader->IsLit())
+            g_pCurrentPassShader->ShadowLightShader_DisableNonVolatileConstantsForPass(uicurrentPass);
+        else if (g_pCurrentPassShader->IsType11())
+            g_pCurrentPassShader->Lighting30Shader_DisableNonVolatileConstantsForPass(uicurrentPass);
     }
 }
-}  // namespace fnv_00b994f0
+}  // namespace fnv_RenderPassImmediately
 
-namespace fnv_00b9aa80 {
+namespace fnv_BSBatchRenderer_00b9aa80 {
 extern MemoryManager _g_memoryManager;
 
-class FUN_00b99bb0
+class DestroyRenderPassEntry_Class
 {
   public:
-    ~FUN_00b99bb0();
+    ~DestroyRenderPassEntry_Class();
     unsigned char data[0x68];
     static void operator delete[](void* p)
     {
@@ -1252,28 +1263,29 @@ class FUN_00b99bb0
     }
 };
 
-struct FUN_00bd9150_Inst
+struct FreeElementArray_Inst
 {
-    void Runtime_ReleaseStorage_00bd9150();
+    void FreeElementArray();
 };
 
 
-}  // namespace fnv_00b9aa80
+}  // namespace fnv_BSBatchRenderer_00b9aa80
 
 // @fnv 0x00b9aa80
+// src: XBOX_RETAIL_PDB 0x00b9aa80
 // pdb: BSBatchRenderer::~BSBatchRenderer | BSBatchRenderer.obj | retail, upstream name already matches, high
 // pdb locals: i
 BSBatchRenderer::~BSBatchRenderer()
 {
     ClearAllGroups(0);
-    delete[] static_cast<fnv_00b9aa80::FUN_00b99bb0*>(pRenderPassA);
-    fnv_00b9aa80::FUN_00bd9150_Inst* pInstance =
-        reinterpret_cast<fnv_00b9aa80::FUN_00bd9150_Inst*>(pInstanceRenderer);
+    delete[] static_cast<fnv_BSBatchRenderer_00b9aa80::DestroyRenderPassEntry_Class*>(pRenderPassA);
+    fnv_BSBatchRenderer_00b9aa80::FreeElementArray_Inst* pInstance =
+        reinterpret_cast<fnv_BSBatchRenderer_00b9aa80::FreeElementArray_Inst*>(pInstanceRenderer);
     uiRenderPassCount = 0;
     if (pInstance)
     {
-        pInstance->Runtime_ReleaseStorage_00bd9150();
-        fnv_00b9aa80::_g_memoryManager.Deallocate(pInstance);
+        pInstance->FreeElementArray();
+        fnv_BSBatchRenderer_00b9aa80::_g_memoryManager.Deallocate(pInstance);
         pInstanceRenderer = 0;
     }
     for (unsigned int i = 0; i < 13; i++)
@@ -1282,25 +1294,25 @@ BSBatchRenderer::~BSBatchRenderer()
         if (group)
         {
             group->~BSBatchRenderer__GeometryGroup();
-            fnv_00b9aa80::_g_memoryManager.Deallocate(group);
+            fnv_BSBatchRenderer_00b9aa80::_g_memoryManager.Deallocate(group);
         }
     }
     BSBatchRenderer__GeometryGroup* a = pAlphaGroupA[0];
     if (a)
     {
         a->~BSBatchRenderer__GeometryGroup();
-        fnv_00b9aa80::_g_memoryManager.Deallocate(a);
+        fnv_BSBatchRenderer_00b9aa80::_g_memoryManager.Deallocate(a);
     }
     a = pAlphaGroupA[1];
     if (a)
     {
         a->~BSBatchRenderer__GeometryGroup();
-        fnv_00b9aa80::_g_memoryManager.Deallocate(a);
+        fnv_BSBatchRenderer_00b9aa80::_g_memoryManager.Deallocate(a);
     }
 }
 
 
-extern float DAT_01015f5c;
+extern float g_fMaxFallDistance80F_01015f5c;
 typedef NiTListItem<SortPass* > SortPassNode;
 class NiTListItem_BSBatchRenderer__GeometryGroup___
 {
@@ -1309,7 +1321,7 @@ class NiTListItem_BSBatchRenderer__GeometryGroup___
     NiTListItem_BSBatchRenderer__GeometryGroup___* m_pkPrev;
     BSBatchRenderer__GeometryGroup* m_element;
 };
-float __cdecl BSMAX_00404010(float a, float b);
+float __cdecl PrjMax_00404010(float a, float b);
 
 // @fnv 0x00b98c80
 float __fastcall ComputeAlphaDepth(BSBatchRenderer* pThis, int, int iIndex, SortCamera* pkCamera, bool bUseRadius)
@@ -1317,7 +1329,7 @@ float __fastcall ComputeAlphaDepth(BSBatchRenderer* pThis, int, int iIndex, Sort
     SortPt kWorldPosition = pkCamera->GetWorldTranslation();
     BSBatchRenderer__GeometryGroup* pkGroup = pThis->pAlphaGroupA[iIndex];
     if (pkGroup->m_usPassCountLocal == 0 && pThis->AlphaGroupList[iIndex].m_kItemCount.m_uiCount == 0)
-        return DAT_01015f5c;
+        return g_fMaxFallDistance80F_01015f5c;
     if (pkGroup->m_usPassCountLocal == 0)
         return pThis->AlphaGroupList[iIndex].m_pkHead->m_element->m_fProjectionDepth;
     if (pThis->AlphaGroupList[iIndex].m_kItemCount.m_uiCount == 0)
@@ -1333,10 +1345,10 @@ float __fastcall ComputeAlphaDepth(BSBatchRenderer* pThis, int, int iIndex, Sort
     {
         const SortBound& kB1 = pkGeom->GetBoundingVolume();
         const SortBound& kB2 = pkGeom->GetBoundingVolume();
-        return BSMAX_00404010(fListDepth, kB1.kTargetCenter.Dot(kWorldPosition) - kB2.fRadius);
+        return PrjMax_00404010(fListDepth, kB1.kTargetCenter.Dot(kWorldPosition) - kB2.fRadius);
     }
     const SortPt& center = pkGeom->GetBoundingVolume().kTargetCenter;
-    return BSMAX_00404010(fListDepth, (float)(static_cast<const volatile float&>(kWorldPosition.x) * center.x +
+    return PrjMax_00404010(fListDepth, (float)(static_cast<const volatile float&>(kWorldPosition.x) * center.x +
                                             kWorldPosition.y * center.y + kWorldPosition.z * center.z));
 }
 
@@ -1477,20 +1489,21 @@ struct RenderManager
     RenderSetup* setup;
     void* group;
 };
-extern RenderManager* DAT_011f4748;
-extern bool DAT_011ad8ec;
+extern RenderManager* ms_pRenderer_011f4748;
+extern bool g_bShaderPassStatePending;
 bool __cdecl BSShaderAccumulator_IsShadowPass(unsigned int);
 // Exe 0x00b98e80: unit-local ShaderPassEntry view; declarations and layout are preserved.
 
 // Sets the manager's current transform, prepares the shader for the pass id, applies optional updates, draws the geometry and finishes the shader.
 // @fnv 0x00b98e80
+// src: XBOX_RETAIL_PDB 0x00b98e80
 // pdb: BSBatchRenderer::RenderPassImmediately_Standard | BSBatchRenderer.obj | retail, call graph, medium
 // pdb params: apRenderPass, abAlphaTest, abAlphaPass, abGeometryRenderStates
 // pdb locals: pgeometry, prenderer, ppropState, pbuffData, pshader, pgeomData, uipass
 void __cdecl DrawGeometryPass(BSShaderProperty::ShaderPassEntry* pass, bool updateB, bool updateA, bool updateAlpha)
 {
     unsigned int id = pass->m_usShaderPassType;
-    RenderManager* manager = DAT_011f4748;
+    RenderManager* manager = ms_pRenderer_011f4748;
     RenderGeometry* geometry = reinterpret_cast<RenderGeometry*>(pass->m_pShaderGeometry);
     RenderShader* shader = geometry->shader;
     RenderData* data = geometry->data;
@@ -1544,10 +1557,10 @@ void __cdecl DrawGeometryPass(BSShaderProperty::ShaderPassEntry* pass, bool upda
             if (updateB && !(id >= 4 && id <= 5) && !(id >= 14 && id <= 15) && id != 570)
                 shader->UpdateB(world);
         }
-        else if (DAT_011ad8ec && !BSShaderAccumulator_IsShadowPass(id))
+        else if (g_bShaderPassStatePending && !BSShaderAccumulator_IsShadowPass(id))
         {
             shader->Reset(world);
-            DAT_011ad8ec = false;
+            g_bShaderPassStatePending = false;
         }
         if (updateAlpha)
             shader->UpdateActorPresentation(world, pass->m_bIsBest);
@@ -1558,15 +1571,15 @@ void __cdecl DrawGeometryPass(BSShaderProperty::ShaderPassEntry* pass, bool upda
     shader->Finish(world);
 }
 
-void FUN_00b71300();
+void ClearLights_00b71300();
 // @fnv 0x00b998f0
-// src: GUESS 0x00b998f0 (confidence: low)
-void BSBatchRenderer_ForwardCall_00b998f0()
+// src: GUESS 0x00b998f0 (confidence: medium)
+void ClearBatchRendererLights()
 {
-    FUN_00b71300();
+    ClearLights_00b71300();
 }
 
-namespace fnv_00b9ac80 {
+namespace fnv_AddSortedGroup {
 inline void* operator new(size_t, void* p)
 {
     return p;
@@ -1694,26 +1707,26 @@ struct PoolLock
 {
     void Lock(int);
 };
-extern PoolLock g_011c5f80;
-extern int DAT_011c5f80;
-extern void* DAT_011c5f58;
-extern unsigned int DAT_011c5f84;
+extern PoolLock ms_kPoolState_011c5f80;
+extern int ms_kPoolState;
+extern void* ms_pFreeList_011c5f58;
+extern unsigned int g_uiAlphaNodePoolUseCount;
 void __cdecl NiTAbstractPoolAllocator_unsigned_int_CreateFreeMem();
 static inline AlphaNode* PoolCreateNode()
 {
-    g_011c5f80.Lock(0);
-    AlphaNode* pkNode = (AlphaNode*)DAT_011c5f58;
+    ms_kPoolState_011c5f80.Lock(0);
+    AlphaNode* pkNode = (AlphaNode*)ms_pFreeList_011c5f58;
     if (pkNode == 0)
     {
         NiTAbstractPoolAllocator_unsigned_int_CreateFreeMem();
-        pkNode = (AlphaNode*)DAT_011c5f58;
+        pkNode = (AlphaNode*)ms_pFreeList_011c5f58;
     }
-    DAT_011c5f58 = pkNode->m_pkNext;
+    ms_pFreeList_011c5f58 = pkNode->m_pkNext;
     pkNode->m_element = 0;
     pkNode->m_pkNext = 0;
     pkNode->m_pkPrev = 0;
-    if (--DAT_011c5f84 == 0)
-        DAT_011c5f80 = 0;
+    if (--g_uiAlphaNodePoolUseCount == 0)
+        ms_kPoolState = 0;
     return pkNode;
 }
 // @fnv 0x00b9ac80
@@ -1798,12 +1811,12 @@ void __fastcall AddSortedGroup(BSBatchRenderer* pRenderer, int dummy, SortBound*
     }
     pRenderer->iGroupingAlphas += 1;
 }
-}  // namespace fnv_00b9ac80
+}  // namespace fnv_AddSortedGroup
 
 
-// When a list value is in range, removes the head, looks up that value, and calls FUN_00b98ae0.
+// When a list value is in range, removes the head, looks up that value, and calls PrepareNextRenderPass_SetNextBucket.
 // @fnv 0x00b99900
-// src: COMMUNITY 0x00b99900
+// src: XBOX_RETAIL_PDB 0x00b99900
 // pdb: BSBatchRenderer::PrepareNextRenderPass_SetNextPass | BSBatchRenderer.obj | retail, upstream name already matches, high
 // pdb params: auiPass, aiBucket
 // pdb locals: pklist, uiindex
@@ -1832,9 +1845,9 @@ bool __fastcall BSBatchRenderer_PrepareNextRenderPass_SetNextPass(BSBatchRendere
     }
 }
 
-namespace fnv_00b99110 {
+namespace fnv_RenderPassImmediately_Skinned {
 extern bool __cdecl BSShaderAccumulator_IsShadowPass(unsigned int);
-extern bool DAT_011ad8ec;
+extern bool g_bShaderPassStatePending;
 struct DrawPartition
 {
     unsigned int unk00;
@@ -1858,7 +1871,7 @@ struct SkinData
     unsigned int unk0, unk4, count;
     DrawPartition* partitions;
 };
-extern unsigned int DAT_011f49d8;
+extern unsigned int ms_kRTTI_011f49d8;
 struct SkinInstance
 {
     virtual void v0();
@@ -1883,7 +1896,7 @@ struct DrawBound
 {
     float x, y, z, radius;
 };
-extern DrawBound DAT_011f4288;
+extern DrawBound g_defaultBound;
 struct DrawGeometry
 {
     unsigned int unk00;
@@ -1938,7 +1951,7 @@ struct DrawGeometry
 // src: XBOX_PDB 0x0043d450
     __declspec(noinline) const DrawBound& NiAVObject_GetWorldBound() const
     {
-        return unk20 ? *unk20 : DAT_011f4288;
+        return unk20 ? *unk20 : g_defaultBound;
     }
 };
 struct DrawRenderer;
@@ -2590,8 +2603,8 @@ struct DrawRenderer
         currentIndex = 0;
     }
 };
-extern DrawRenderer* DAT_011f4748;
-extern unsigned int DAT_011f49d8;
+extern DrawRenderer* ms_pRenderer_011f4748;
+extern unsigned int ms_kRTTI_011f49d8;
 struct DrawPass
 {
     DrawGeometry* geometry;
@@ -2599,7 +2612,7 @@ struct DrawPass
     unsigned char unk6;
     bool alpha;
 };
-inline bool S00b99110_IsExact(void* rtti, SkinInstance* obj)
+inline bool RenderPassImmediately_Skinned_IsExact(void* rtti, SkinInstance* obj)
 {
     if (!obj)
         return false;
@@ -2607,14 +2620,14 @@ inline bool S00b99110_IsExact(void* rtti, SkinInstance* obj)
 }
 // Sets up the renderer and shader, then iterates skin partitions to draw geometry with optional alpha, depth, and blend state handling.
 // @fnv 0x00b99110
-// src: XBOX_PDB 0x00b99110
+// src: XBOX_RETAIL_PDB 0x00b99110
 // pdb: BSBatchRenderer::RenderPassImmediately_Skinned | BSBatchRenderer.obj | retail, upstream name already matches, high
 // pdb params: apRenderPass, abAlphaTest, abAlphaPass, abGeometryRenderStates
 // pdb locals: pgeometry, uiPartitionCount, pkPartitionExtraDataArray, prenderer, bfirstPartition, ppropState, pshader, pgeomData, pkPartitionArray, pkSkinPartition, uipass, pkSkinInstance, pkBuffData, pkDismemberSkinInstance, uiPartition, pkCurrPartition
 void __cdecl BSBatchRenderer_RenderPassImmediately_Skinned(DrawPass* apRenderPass, bool abAlphaTest, bool abAlphaPass, bool abGeometryRenderStates)
 {
     unsigned int passId = apRenderPass->pass;
-    DrawRenderer* renderer = DAT_011f4748;
+    DrawRenderer* renderer = ms_pRenderer_011f4748;
     DrawGeometry* geometry = apRenderPass->geometry;
     SkinInstance* skin = geometry->skin;
     DrawData* data = geometry->data;
@@ -2626,7 +2639,7 @@ void __cdecl BSBatchRenderer_RenderPassImmediately_Skinned(DrawPass* apRenderPas
     renderer->context->ProcessCollector(renderer->driver, data, skin, 1, 0, 0);
     unsigned int count = skinData->count;
     PartitionFlags* flags = 0;
-    if (S00b99110_IsExact(&DAT_011f49d8, skin))
+    if (RenderPassImmediately_Skinned_IsExact(&ms_kRTTI_011f49d8, skin))
         flags = skin->flags;
     bool first = true;
     unsigned int i = 0;
@@ -2649,10 +2662,10 @@ void __cdecl BSBatchRenderer_RenderPassImmediately_Skinned(DrawPass* apRenderPas
                     if (abAlphaTest && !(passId >= 4 && passId <= 5) && !(passId >= 14 && passId <= 15))
                         shader->Depth(properties);
                 }
-                else if (DAT_011ad8ec)
+                else if (g_bShaderPassStatePending)
                 {
                     shader->Reset(properties);
-                    DAT_011ad8ec = false;
+                    g_bShaderPassStatePending = false;
                 }
                 if (abGeometryRenderStates)
                     shader->Blend(properties, apRenderPass->alpha);
@@ -2683,14 +2696,14 @@ void __cdecl BSBatchRenderer_RenderPassImmediately_Skinned(DrawPass* apRenderPas
     geometry->data->flags &= 0xf000;
     shader->End(properties);
 }
-}  // namespace fnv_00b99110
+}  // namespace fnv_RenderPassImmediately_Skinned
 
 struct BSBatchRenderer__ActivePassList_b6359Pool
 {
   public:
     void* Game_DoHeapAlloc(unsigned int size);
 };
-extern BSBatchRenderer__ActivePassList_b6359Pool DAT_011f6238;
+extern BSBatchRenderer__ActivePassList_b6359Pool g_memoryManager_011f6238_2;
 
 typedef int(__cdecl* ActivePassCompare)(unsigned int, unsigned short);
 
@@ -2702,7 +2715,7 @@ struct ActivePassNode
 {
     static void* operator new(unsigned int n)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(n);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(n);
     }
     ActivePassNode(unsigned short x) : item(x), next(0)
     {}
@@ -2767,7 +2780,7 @@ void ActivePassNode::InsertItem(ItemValue volatile item, ActivePassCompare afCom
     }
 }
 
-namespace fnv_00b99a90 {
+namespace fnv_AddNode {
 struct Node
 {
     Node* m_next;
@@ -2826,9 +2839,9 @@ void Thing::AddNode(int index, int value)
     entry->m_uiItemCount++;
     m_total++;
 }
-}  // namespace fnv_00b99a90
+}  // namespace fnv_AddNode
 
-namespace fnv_00b99b00 {
+namespace fnv_AppendNode {
 struct Node
 {
     Node* m_next;
@@ -2887,7 +2900,7 @@ void Thing::AppendNode(int index, int value)
     entry->m_uiItemCount++;
     m_total++;
 }
-}  // namespace fnv_00b99b00
+}  // namespace fnv_AppendNode
 
 struct NiProperty99
 {
@@ -3072,17 +3085,17 @@ void __fastcall AddPassToGroup(BSBatchRenderer* pThis, int, RenderPass99* pkPass
         static_cast<PassGroup99*>(pThis->pRenderPassA)[uiIndex].AppendNode(iGroup, pkPass);
 }
 
-namespace fnv_00b9a5b0 {
+namespace fnv_BSBatchRenderer {
 extern void* __cdecl NiMalloc(unsigned int);
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 extern "C" void _ReadWriteBarrier();
-extern const void* DAT_0106cf88[];
-extern const void* DAT_0106cf68[];
+extern const void* NiTMapBase_V_DFALL_V_NiTMapItem_II_vtable[];
+extern const void* NiTMap_II_vtable[];
 
-struct FUN_00bd9120
+struct AllocateElementArray_Class
 {
     int data;
-    FUN_00bd9120();
+    AllocateElementArray_Class();
     static void* operator new(size_t n)
     {
         return g_memoryManager.Allocate(n);
@@ -3107,9 +3120,9 @@ struct RenderPassListCollection
         g_memoryManager.Deallocate(p);
     }
 };
-struct FUN_00b9a560 : BSBatchRenderer__GeometryGroup
+struct ConstructGeometryGroup_Class : BSBatchRenderer__GeometryGroup
 {
-    FUN_00b9a560(void*) throw();
+    ConstructGeometryGroup_Class(void*) throw();
     static void* operator new(size_t n)
     {
         return g_memoryManager.Allocate(n);
@@ -3293,74 +3306,75 @@ struct AudioTlsState
     unsigned int unk2B0;
     unsigned int context;
 };
-extern __declspec(thread) AudioTlsState DAT_01272000;
+extern __declspec(thread) AudioTlsState g_tlsBlock;
 struct MemGuard
 {
     unsigned int oldContext;
     MemGuard(unsigned int value)
     {
-        oldContext = DAT_01272000.context;
-        DAT_01272000.context = value;
+        oldContext = g_tlsBlock.context;
+        g_tlsBlock.context = value;
     }
     ~MemGuard()
     {
-        DAT_01272000.context = oldContext;
+        g_tlsBlock.context = oldContext;
     }
 };
 
 
 // Allocates the pass collection and initializes group and alpha entries according to mode; modes 99 and 101 initialize both alpha lists.
-}  // namespace fnv_00b9a5b0
+}  // namespace fnv_BSBatchRenderer
 
 inline NiTMap_unsigned_int_unsigned_int_::NiTMap_unsigned_int_unsigned_int_(int)
 {
-    *reinterpret_cast<const void***>(this) = fnv_00b9a5b0::DAT_0106cf88;
+    *reinterpret_cast<const void***>(this) = fnv_BSBatchRenderer::NiTMapBase_V_DFALL_V_NiTMapItem_II_vtable;
     m_uiHashSize = 37;
     m_kItemCount.m_uiCount = 0;
     m_ppkHashTable = reinterpret_cast<NiTMapItem<unsigned int, unsigned int>**>(
-        fnv_00b9a5b0::NiMalloc(37 * sizeof(void*)));
+        fnv_BSBatchRenderer::NiMalloc(37 * sizeof(void*)));
     struct Size
     {
         unsigned int size;
     } bytes = {m_uiHashSize * sizeof(void*)};
-    fnv_00b9a5b0::fnv_zlib_memset(m_ppkHashTable, 0, bytes.size);
-    *reinterpret_cast<const void***>(this) = fnv_00b9a5b0::DAT_0106cf68;
+    fnv_BSBatchRenderer::fnv_zlib_memset(m_ppkHashTable, 0, bytes.size);
+    *reinterpret_cast<const void***>(this) = fnv_BSBatchRenderer::NiTMap_II_vtable;
 }
 
 // @fnv 0x00b9a5b0
+// src: XBOX_RETAIL_PDB 0x00b9a5b0
 // pdb: BSBatchRenderer::BSBatchRenderer | BSBatchRenderer.obj | retail, upstream name already matches, high
 // pdb params: auiPassCount, aeBatchRendererCreationType
 // pdb locals: tempMemContext
 BSBatchRenderer::BSBatchRenderer(unsigned int auiPassCount, int aeBatchRendererCreationType) : RenderPassMap(0)
 {
-    fnv_00b9a5b0::MemGuard context(0x26);
-    pInstanceRenderer = reinterpret_cast<BSBatchRenderer__RenderContext*>(new fnv_00b9a5b0::FUN_00bd9120);
-    pRenderPassA = new fnv_00b9a5b0::RenderPassListCollection[auiPassCount];
+    fnv_BSBatchRenderer::MemGuard context(0x26);
+    pInstanceRenderer = reinterpret_cast<BSBatchRenderer__RenderContext*>(new fnv_BSBatchRenderer::AllocateElementArray_Class);
+    pRenderPassA = new fnv_BSBatchRenderer::RenderPassListCollection[auiPassCount];
     uiRenderPassCount = auiPassCount;
     iGroupingAlphas = 0;
     ClearAllGroups(0);
     switch (aeBatchRendererCreationType)
     {
     case 99:
-        pGeometryGroupsA[0] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
-        pGeometryGroupsA[1] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
-        pGeometryGroupsA[2] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
-        pGeometryGroupsA[3] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
-        pGeometryGroupsA[4] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
-        pGeometryGroupsA[5] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
-        pGeometryGroupsA[6] = new fnv_00b9a5b0::FUN_00b9a560((void*)6);
-        pGeometryGroupsA[7] = new fnv_00b9a5b0::FUN_00b9a560((void*)1);
-        pGeometryGroupsA[8] = new fnv_00b9a5b0::FUN_00b9a560((void*)4);
-        pGeometryGroupsA[9] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
-        pGeometryGroupsA[10] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
-        pGeometryGroupsA[11] = new fnv_00b9a5b0::FUN_00b9a560((void*)6);
-        pGeometryGroupsA[12] = new fnv_00b9a5b0::FUN_00b9a560((void*)4);
-        pAlphaGroupA[0] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
-        pAlphaGroupA[1] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
+        pGeometryGroupsA[0] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
+        pGeometryGroupsA[1] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
+        pGeometryGroupsA[2] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
+        pGeometryGroupsA[3] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
+        pGeometryGroupsA[4] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
+        pGeometryGroupsA[5] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
+        pGeometryGroupsA[6] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)6);
+        pGeometryGroupsA[7] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)1);
+        pGeometryGroupsA[8] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)4);
+        pGeometryGroupsA[9] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
+        pGeometryGroupsA[10] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
+        pGeometryGroupsA[11] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)6);
+        pGeometryGroupsA[12] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)4);
+        pAlphaGroupA[0] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
+        pAlphaGroupA[1] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
         pAlphaGroupA[0]->m_ucEntryType |= 1;
         pAlphaGroupA[1]->m_ucEntryType |= 1;
-        AlphaGroupList[0].FUN_00b71300();
-        AlphaGroupList[1].FUN_00b71300();
+        AlphaGroupList[0].ClearLights_00b71300();
+        AlphaGroupList[1].ClearLights_00b71300();
         break;
     case 100:
         pGeometryGroupsA[0] = 0;
@@ -3389,29 +3403,29 @@ BSBatchRenderer::BSBatchRenderer(unsigned int auiPassCount, int aeBatchRendererC
         pGeometryGroupsA[6] = 0;
         pGeometryGroupsA[7] = 0;
         pGeometryGroupsA[8] = 0;
-        pGeometryGroupsA[9] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
+        pGeometryGroupsA[9] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
         pGeometryGroupsA[10] = 0;
         pGeometryGroupsA[11] = 0;
         pGeometryGroupsA[12] = 0;
-        pAlphaGroupA[0] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
-        pAlphaGroupA[1] = new fnv_00b9a5b0::FUN_00b9a560((void*)0x2f7);
+        pAlphaGroupA[0] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
+        pAlphaGroupA[1] = new fnv_BSBatchRenderer::ConstructGeometryGroup_Class((void*)0x2f7);
         pAlphaGroupA[0]->m_ucEntryType |= 1;
         pAlphaGroupA[1]->m_ucEntryType |= 1;
-        AlphaGroupList[0].FUN_00b71300();
-        AlphaGroupList[1].FUN_00b71300();
+        AlphaGroupList[0].ClearLights_00b71300();
+        AlphaGroupList[1].ClearLights_00b71300();
         break;
     }
 }
 
 
-namespace fnv_00b99e20 {
-extern unsigned char DAT_011f94a6;
-extern unsigned char DAT_011f9421;
-extern int DAT_011ffa28;
-extern int DAT_011ffa24;
-extern int DAT_011ff9e8;
+namespace fnv_RenderBatches {
+extern unsigned char g_bRenderBatchesDebugFlag;
+extern unsigned char g_bShaderPassToggle;
+extern int g_iAlphaToCoverageLockCount;
+extern int g_iRenderStateLockCount_1;
+extern int g_iRenderStateLockCount_0;
 
-void FUN_00bbb840();
+void ResetPerFrameConstantData();
 bool BSShaderAccumulator_IsShadowPass(unsigned int);
 
 struct RendererState
@@ -3576,14 +3590,14 @@ __forceinline void __fastcall RenderGroup(BSBatchRenderer* pThis, int, unsigned 
         {
             BSRenderState_SetCullMode(1, 0);
             BSRenderState_SetAlphaTestEnable(0, 0);
-            if (DAT_011f9421)
+            if (g_bShaderPassToggle)
                 BSRenderState_SetAlphaToCoverageEnable(0, 1);
         }
         else if (i == 1)
         {
             BSRenderState_SetCullMode(3, 1);
             BSRenderState_SetAlphaTestEnable(0, 0);
-            if (DAT_011f9421)
+            if (g_bShaderPassToggle)
                 BSRenderState_SetAlphaToCoverageEnable(0, 1);
         }
         else if (i == 2)
@@ -3591,7 +3605,7 @@ __forceinline void __fastcall RenderGroup(BSBatchRenderer* pThis, int, unsigned 
             BSRenderState_SetCullMode(3, 1);
             BSRenderState_SetAlphaTestEnable(1, 1);
             bAlpha = true;
-            if (DAT_011f9421)
+            if (g_bShaderPassToggle)
                 BSRenderState_SetAlphaToCoverageEnable(1, 1);
         }
         else if (i == 3)
@@ -3599,7 +3613,7 @@ __forceinline void __fastcall RenderGroup(BSBatchRenderer* pThis, int, unsigned 
             BSRenderState_SetCullMode(1, 1);
             BSRenderState_SetAlphaTestEnable(1, 1);
             bAlpha = true;
-            if (DAT_011f9421)
+            if (g_bShaderPassToggle)
                 BSRenderState_SetAlphaToCoverageEnable(1, 1);
         }
         else if (i == 4)
@@ -3607,7 +3621,7 @@ __forceinline void __fastcall RenderGroup(BSBatchRenderer* pThis, int, unsigned 
             BSRenderState_SetCullMode(1, 1);
             BSRenderState_SetAlphaTestEnable(1, 1);
             bAlpha = true;
-            if (DAT_011f9421)
+            if (g_bShaderPassToggle)
                 BSRenderState_SetAlphaToCoverageEnable(0, 1);
         }
 
@@ -3619,23 +3633,23 @@ __forceinline void __fastcall RenderGroup(BSBatchRenderer* pThis, int, unsigned 
             BSBatchRenderer_RenderPassImmediately(pInfo, (unsigned short)uiPass, bAlpha, arg3, 0);
         }
 
-        if (DAT_011f9421)
+        if (g_bShaderPassToggle)
         {
-            DAT_011ffa28--;
+            g_iAlphaToCoverageLockCount--;
             BSRenderState_SetAlphaToCoverageEnable(0, 0);
         }
         BSRenderState_SetAlphaToCoverageEnable(0, 0);
-        if (DAT_011ffa24)
-            DAT_011ffa24--;
-        if (DAT_011ff9e8)
-            DAT_011ff9e8--;
+        if (g_iRenderStateLockCount_1)
+            g_iRenderStateLockCount_1--;
+        if (g_iRenderStateLockCount_0)
+            g_iRenderStateLockCount_0--;
     }
     static_cast<RenderPassListCollection*>(pThis->pRenderPassA)[uiRenderPassIndex].ClearPassGroups(false);
 }
 
 // Iterates active passes in range, renders matching groups via RenderGroup, then resets renderer state.
 // @fnv 0x00b99e20
-// src: XBOX_PDB 0x00b99e20
+// src: XBOX_RETAIL_PDB 0x00b99e20
 // pdb: BSBatchRenderer::RenderBatches | BSBatchRenderer.obj | retail, upstream name already matches, high
 // pdb params: aePass, aePassEnd, abAlphaPass
 // pdb locals: uistart, uiend, pkList, uicurrentPass, uiindex, ibucket, balphaTest, kiter, prenderpass
@@ -3649,8 +3663,8 @@ void __fastcall BSBatchRenderer_RenderBatches(BSBatchRenderer* pThis, int, unsig
         maxPass = 753;
     }
 
-    if (DAT_011f94a6)
-        FUN_00bbb840();
+    if (g_bRenderBatchesDebugFlag)
+        ResetPerFrameConstantData();
 
     if (!reinterpret_cast<ActivePass*>(&pThis->kActivePassIndexList)->IsEmpty())
     {
@@ -3683,7 +3697,7 @@ void __fastcall BSBatchRenderer_RenderBatches(BSBatchRenderer* pThis, int, unsig
     BSRenderState_SetAlphaTestEnable(0, 0);
     BSBatchRenderer_EndPass();
 }
-}  // namespace fnv_00b99e20
+}  // namespace fnv_RenderBatches
 
 struct BatchPass
 {
@@ -3739,15 +3753,15 @@ struct BatchGroup
     BatchQueue queues[5];
     unsigned count;
 };
-extern bool DAT_011f9421;
-extern int DAT_011ffa24, DAT_011ff9e8, DAT_011ffa28;
+extern bool g_bShaderPassToggle;
+extern int g_iRenderStateLockCount_1, g_iRenderStateLockCount_0, g_iAlphaToCoverageLockCount;
 void BSRenderState_SetCullMode(int, int);
 void BSRenderState_SetAlphaTestEnable(int, int);
 int BSRenderState_SetAlphaToCoverageEnable(int, int);
 void BSBatchRenderer_RenderPassImmediately(void*, unsigned int, bool, int, int);
 // Processes a batch queue by applying state, rendering passes, and removing them until a kind change or empty queue is reached.
 // @fnv 0x00b9a120
-// src: COMMUNITY 0x00b9a120
+// src: XBOX_RETAIL_PDB 0x00b9a120
 // pdb: BSBatchRenderer::RenderNextRenderPass | BSBatchRenderer.obj | retail, upstream name already matches, high
 // pdb params: auiPass, aiBucket, abFirstPass, abAlphaPass
 // pdb locals: bret, balphaTest, uiindex, bdone, bsavedfirstpass, prenderpass
@@ -3775,7 +3789,7 @@ bool __fastcall BSBatchRenderer_RenderNextRenderPass(BSBatchRenderer* pThis, int
         BSRenderState_SetCullMode(3, 1);
         BSRenderState_SetAlphaTestEnable(1, 1);
         alpha = true;
-        if (DAT_011f9421)
+        if (g_bShaderPassToggle)
             BSRenderState_SetAlphaToCoverageEnable(1, 1);
     }
     if (bucket == 3)
@@ -3783,7 +3797,7 @@ bool __fastcall BSBatchRenderer_RenderNextRenderPass(BSBatchRenderer* pThis, int
         BSRenderState_SetCullMode(1, 1);
         BSRenderState_SetAlphaTestEnable(1, 1);
         alpha = true;
-        if (DAT_011f9421)
+        if (g_bShaderPassToggle)
             BSRenderState_SetAlphaToCoverageEnable(1, 1);
     }
     if (bucket == 4)
@@ -3791,7 +3805,7 @@ bool __fastcall BSBatchRenderer_RenderNextRenderPass(BSBatchRenderer* pThis, int
         BSRenderState_SetCullMode(1, 1);
         BSRenderState_SetAlphaTestEnable(1, 1);
         alpha = true;
-        if (DAT_011f9421)
+        if (g_bShaderPassToggle)
             BSRenderState_SetAlphaToCoverageEnable(0, 1);
     }
 
@@ -3815,13 +3829,13 @@ bool __fastcall BSBatchRenderer_RenderNextRenderPass(BSBatchRenderer* pThis, int
         pass = static_cast<BatchGroup*>(pThis->pRenderPassA)[index].queues[bucket].GetHead();
     }
 
-    if (DAT_011ffa24)
-        --DAT_011ffa24;
-    if (DAT_011ff9e8)
-        --DAT_011ff9e8;
-    if (DAT_011f9421)
+    if (g_iRenderStateLockCount_1)
+        --g_iRenderStateLockCount_1;
+    if (g_iRenderStateLockCount_0)
+        --g_iRenderStateLockCount_0;
+    if (g_bShaderPassToggle)
     {
-        --DAT_011ffa28;
+        --g_iAlphaToCoverageLockCount;
         BSRenderState_SetAlphaToCoverageEnable(0, 0);
     }
     BSRenderState_SetAlphaToCoverageEnable(0, 0);

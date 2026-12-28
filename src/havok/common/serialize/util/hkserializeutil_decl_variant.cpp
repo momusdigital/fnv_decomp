@@ -1,6 +1,6 @@
 
 // src/havok/common/serialize/util/hkserializeutil_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00d485a0: the skeleton of src/havok/common/serialize/util/hkserializeutil.cpp
-// with declarations corrected to what the original code does (unit: extern "C" void __cdecl FUN_00d485a0(int, int, int, int, int -> extern "C" int __cdecl FUN_00d485a0(int, int, int, int, int)). Move the function to its real unit once
+// with declarations corrected to what the original code does (unit: extern "C" void __cdecl saveTagfile(int, int, int, int, int -> extern "C" int __cdecl saveTagfile(int, int, int, int, int)). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/havok/common/serialize/util/hkserializeutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp).
@@ -8,20 +8,20 @@
 #include "../../../../../include/hkReferencedObject.h"
 #include "../../../../../include/Pair.h"
 
-void __cdecl Object_ForwardCall_00d48620(int a, int b, int c);
-void __cdecl Object_ForwardCall_00d48640(int a, int b);
+void __cdecl SaveTagfileWithDefaults(int a, int b, int c);
+void __cdecl ForwardWithOptionEnabled(int a, int b);
 extern "C" int __cdecl hkSerializeUtil_saveTagfile(int, int, int, int, int);
-void __cdecl Object_ForwardCall_00d48660(int a, int b, int c);
-extern int DAT_0102e388;
-extern int DAT_010d7540;
-struct FUN_00dcc160_cls
+void __cdecl SaveTagfileWithDefaults_00d48660(int a, int b, int c);
+extern int hkBaseObject_vtable;
+extern int hkIstream_vtable;
+struct hkIstream
 {
     void* vtbl;
     int a;
     hkReferencedObject* b;
-    void SetVirtualTable_00dcc160();
+    void hkIstream_Destruct();
 };
-struct FUN_00dbc670_storage
+struct hkBinaryPackfileWriter_storage
 {
     void* vtbl;
     int unk04;
@@ -77,12 +77,12 @@ struct FUN_00dbc670_storage
     int unkCC;
     int unkD0;
 };
-struct FUN_00dbc670_shell
+struct hkBinaryPackfileWriter_View
 {
-    void FUN_00dbc670();
+    void hkBinaryPackfileWriter();
     void hkPackfileWriter_setContents(int, int, int);
     int ProcessPoly(int, int);
-    void SetVirtualTableAndProcessState_00dbc6e0();
+    void DestroyBinaryPackfileWriter();
 };
 struct GlobalDispatch
 {
@@ -91,36 +91,36 @@ struct GlobalDispatch
     virtual int V2();
     virtual int Dispatch(int, int, int, int, int);
 };
-extern GlobalDispatch* DAT_01269b74;
+extern GlobalDispatch* g_pSerializeLoader;
 int __cdecl hkSerializeUtil_savePackfile(int object, int klass, int writer, int options, int binary, int userListener);
 extern void* hkSerializeUtil_load(void* streamIn, int errorOut, int classReg);
 struct CtorBox
 {
     CtorBox* hkIstream_ctor(void* fname);
-    void SetVirtualTable_00dcc160();
+    void hkIstream_Destruct();
 
     void* f0;
     int f4;
     void* b;
 };
-void* __cdecl hkSerializeUtil_load_00d48ec0(void* filename, int resultOut, int classReg);
-struct S_00d49310_Lock
+void* __cdecl load_00d48ec0(void* filename, int resultOut, int classReg);
+struct detectFormat_Lock
 {
     int unk0;
     int unk4;
-    S_00d49310_Lock() throw();
-    ~S_00d49310_Lock() throw();
+    detectFormat_Lock() throw();
+    ~detectFormat_Lock() throw();
 };
-struct S_00d49310_Result
+struct detectFormat_Result
 {
     int m_uiFilterValue;
-    S_00d49310_Result(int v) : m_uiFilterValue(v)
+    detectFormat_Result(int v) : m_uiFilterValue(v)
     {}
 };
 void hkSerializeUtil_detectFormat(void* reader, int* details) throw();
-S_00d49310_Result hkSerializeUtil_detectFormat_00d49310(void* reader);
+detectFormat_Result detectFormat(void* reader);
 int hkString_strCmp(const char* a, const char* b);
-static inline int S_00d49350_Compare(const char* a, const char* b)
+static inline int Equals_Compare(const char* a, const char* b)
 {
     if (a)
     {
@@ -130,7 +130,7 @@ static inline int S_00d49350_Compare(const char* a, const char* b)
     }
     return b ? -1 : 0;
 }
-struct S_00d49350
+struct Equals_Class
 {
     unsigned int m_pcText;
 
@@ -140,7 +140,7 @@ struct S_00d49350
     }
     int Equals(const char* s) const;
 };
-struct FUN_00d493a0_cls
+struct hkVersionPatchManager
 {
     char m_00;
     char m_01;
@@ -187,13 +187,13 @@ struct GlobalObj
 struct Obj5
 {
     void* hkDataClass_getName();
-    void Object_DoNothing_00dba660();
+    void DoNothingDataObjectStub();
 };
 struct Obj2
 {
     void GetObjectValue(Obj5* apOut);
     int hkDataObject_isNull();
-    void Object_DoNothing_00dba660();
+    void DoNothingDataObjectStub();
     void GetSourcePair(Pair* apOut);
 };
 struct Obj1
@@ -207,8 +207,8 @@ struct PairVt
     virtual void unk08();
     virtual void unk0c(void** apFirst, void** apSecond);
 };
-extern int DAT_01268b08;
-struct FUN_00d49420_cls
+extern int g_pkBuiltinTypeRegistryN;
+struct ProcessPair_Class
 {
     int unk00;
     int unk04;
@@ -218,7 +218,7 @@ struct FUN_00d49420_cls
     void unk20(Obj1* apA, void* apB, void* apC);
 };
 
-extern int DAT_010cf9b4;
+extern int ForwardingPackfileListerer_vtable;
 struct Lister
 {
     const int* vtbl;
@@ -254,14 +254,14 @@ struct Proxy
     void* vtbl;
     short refs;
 };
-extern int DAT_010cf9c8;
+extern int hkBinaryTagfileWriter_vtable;
 int __cdecl dispatch(Proxy*, int*, int, void*);
 static __declspec(noinline) int _saveTagfile(int a, void* b, int* c) // src: XBOX_RETAIL_PDB 0x00d48560
 {
     if (!a)
         return 1;
     Proxy p;
-    p.vtbl = &DAT_010cf9c8;
+    p.vtbl = &hkBinaryTagfileWriter_vtable;
     p.refs = 1;
     return dispatch(&p, c, a, b);
 }
@@ -277,13 +277,13 @@ extern "C" int __cdecl hkSerializeUtil_saveTagfile(int object, int klass, int wr
     world.hkDataWorldNative_ctor();
     world.hkDataWorldNative_setContents(object, klass);
     lister.f06 = 1;
-    lister.vtbl = &DAT_010cf9b4;
+    lister.vtbl = &ForwardingPackfileListerer_vtable;
     lister.f08 = userListener;
     lister.f0c = &world;
     int* obj = world.method2(&userListener);
     int r = _saveTagfile(writer, &lister, obj);
     ((RefHolder*)&userListener)->release();
-    lister.vtbl = &DAT_0102e388;
+    lister.vtbl = &hkBaseObject_vtable;
     world.dtor();
     return r;
 }

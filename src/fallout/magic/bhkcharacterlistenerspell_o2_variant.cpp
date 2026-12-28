@@ -7,16 +7,16 @@
 #include "../../../include/NiRTTI.h"
 #include "../../../include/bhkCharacterProxy.h"
 extern const NiRTTI bhkCharacterProxy_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268344 (old: g_01268344)
-struct FUN_00806f10_shell
+struct GetCinfoSize_Class
 {
     unsigned int bhkCharacterController_GetCinfoSize();
 };
 
-struct FUN_00cbe8d0_class
+struct bhkCollisionBox
 {
     void __thiscall bhkCollisionBox_Update();
 };
-struct FUN_00c6d4a0_class
+struct bhkCharacterController
 {
     int unk000;
     int unk004;
@@ -376,13 +376,13 @@ struct FUN_00c6d4a0_class
     int unk58C;
     int unk590;
     int unk594;
-    FUN_00cbe8d0_class* unk598;
+    bhkCollisionBox* unk598;
     void __thiscall bhkCharacterController_UpdateCollisionBox();
 };
 // @fnv 0x00c6d4a0
-// src: COMMUNITY 0x00c6d4a0
+// src: XBOX_DEBUG_PDB 0x00c6d4a0
 // pdb: bhkCharacterController::UpdateCollisionBox | bhkCharacterController.obj | debug, upstream name already matches, high
-void FUN_00c6d4a0_class::bhkCharacterController_UpdateCollisionBox()
+void bhkCharacterController::bhkCharacterController_UpdateCollisionBox()
 {
     if (unk598)
         unk598->bhkCollisionBox_Update();

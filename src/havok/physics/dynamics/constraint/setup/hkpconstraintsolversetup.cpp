@@ -3,7 +3,7 @@
 // src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00d883c0 FUN_00d883c0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d883c0 calcBufferOffsetsForSolve: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -26,7 +26,7 @@ inline void hkVector4::setZero4()
 void __cdecl hkSolveStepJacobians(void* owner, void* current, int eventCode, int tmp);
 // Optionally resets currentA/currentB to their reset values, zeroes the float range up to end, and notifies callbacks when current differs from desired.
 // @fnv 0x00d88340
-// src: HAVOK_LIB 0x00d88340
+// src: XBOX_RETAIL_PDB 0x00d88340
 // pdb: hkpConstraintSolverSetup::subSolve | hkpConstraintSolverSetup.obj | retail, upstream name already matches, high
 // pdb params: s, mode
 void __cdecl hkpConstraintSolverSetup_subSolve(hkpConstraintSolverResources* s, int mode)
@@ -172,8 +172,8 @@ hkpVelocityAccumulator* __cdecl hkRigidMotionUtilApplyForcesAndBuildAccumulators
                                                  hkpVelocityAccumulator* accumulatorsOut);
 
 // @fnv 0x00d88670
-// src: GUESS 0x00d88670 (confidence: low)
-void __cdecl hkpConstraintSolverResources_ProcessEntries_00d88670(hkpConstraintSolverResources& kResources, hkpEntity* const* ppkEntities,
+// src: GUESS 0x00d88670 (confidence: high)
+void __cdecl BuildEntityVelocityAccumulators(hkpConstraintSolverResources& kResources, hkpEntity* const* ppkEntities,
                           unsigned int uiNumEntities)
 {
     if (!uiNumEntities)
@@ -440,7 +440,7 @@ inline void S88_buildJacobianFromAtoms(S88_Atom* atoms, int atomsSize, const S88
 }
 
 // @fnv 0x00d88760
-// src: XBOX_PDB 0x00d88760
+// src: XBOX_RETAIL_PDB 0x00d88760
 // pdb: hkpConstraintSolverSetup::internalAddJacobianSchemas | hkpConstraintSolverSetup.obj | retail, upstream name already matches, high
 // pdb params: s, constraints, numConstraints, constraintStatus
 // pdb locals: out, cEnd, cinfo
@@ -670,9 +670,9 @@ int __cdecl hkpConstraintSolverSetup_calcBufferOffsetsForSolve(const S883_Island
 
 extern "C" void _mm_prefetch(char const*, int);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0126835c;
-extern const char str_010d3d70[];
-extern const char str_010d3d60[];
+extern unsigned long g_pMonitorStream_0126835c;
+extern const char str_MiNumJacobians[];
+extern const char str_MiNumEntities[];
 
 // hkMemoryAllocator
 struct S88b50_Allocator
@@ -913,7 +913,7 @@ struct S88b50_MonitorStream
     char* m_pCurrentCommand;
     static S88b50_MonitorStream& GetMonitorStream()
     {
-        return *(S88b50_MonitorStream*)TlsGetValue(DAT_0126835c);
+        return *(S88b50_MonitorStream*)TlsGetValue(g_pMonitorStream_0126835c);
     }
     bool memoryAvailable() const
     {
@@ -1132,7 +1132,7 @@ static __forceinline int S88b50_integrate2(const void* solverInfo, const hkStepI
 
 // Allocates solver buffers, builds velocity accumulators and Jacobian schemas, solves the constraint system, and integrates the island bodies.
 // @fnv 0x00d88b50
-// src: XBOX_PDB 0x00d88b50
+// src: XBOX_RETAIL_PDB 0x00d88b50
 // pdb: hkpConstraintSolverSetup::solve | hkpConstraintSolverSetup.obj | retail, upstream name already matches, high
 // pdb params: stepInfo, solverInfo, constraintQueryIn, island, preallocatedBuffer, preallocatedBufferSize, bodies, numBodies
 // pdb locals: scratch2Size, schemasB, scratchpad, schemas, numInactiveFrames, elemTemp, totalSize, velAccums, assertBuf, ostr
@@ -1196,7 +1196,7 @@ redoElemTemp:
             if (mStream.memoryAvailable())
             {
                 S88b50_AddValueCommand* h = (S88b50_AddValueCommand*)mStream.GetStreamEnd();
-                h->m_pCommandName = str_010d3d70;
+                h->m_pCommandName = str_MiNumJacobians;
                 h->m_uiFilterValue = (float)island.m_iSolverResultCount;
                 mStream.setEnd((char*)(h + 1));
             }
@@ -1206,7 +1206,7 @@ redoElemTemp:
             if (mStream.memoryAvailable())
             {
                 S88b50_AddValueCommand* h = (S88b50_AddValueCommand*)mStream.GetStreamEnd();
-                h->m_pCommandName = str_010d3d60;
+                h->m_pCommandName = str_MiNumEntities;
                 h->m_uiFilterValue = (float)numBodies;
                 mStream.setEnd((char*)(h + 1));
             }

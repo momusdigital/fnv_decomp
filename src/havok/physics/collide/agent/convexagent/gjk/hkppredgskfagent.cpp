@@ -2,7 +2,7 @@
 // src/havok/physics/collide/agent/convexagent/gjk/hkppredgskfagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/gjk/hkppredgskfagent.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct __declspec(align(16)) FUN_00d41f00_Local
+struct __declspec(align(16)) hkPredGskAgent3_Local
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -22,22 +22,22 @@ struct __declspec(align(16)) FUN_00d41f00_Local
     unsigned char unk33;
 };
 
-void __cdecl hkPredGskAgent3_initAgentFunc(FUN_00d41f00_Local* p);
+void __cdecl hkPredGskAgent3_initAgentFunc(hkPredGskAgent3_Local* p);
 
 class SpawnedObject
 {
   public:
-    void hkpCollisionDispatcher_registerAgent3(FUN_00d41f00_Local* f, int typeA, int typeB);
+    void hkpCollisionDispatcher_registerAgent3(hkPredGskAgent3_Local* f, int typeA, int typeB);
 };
 
 // @fnv 0x00d41f00
-// src: HAVOK_LIB 0x00d41f00
+// src: XBOX_RETAIL_PDB 0x00d41f00
 // pdb: hkPredGskAgent3::registerAgent3 | hkpPredGskAgent3.obj | retail, upstream name already matches, high
 // pdb params: dispatcher, typeA, typeB
 // pdb locals: f
 void __cdecl hkPredGskAgent3_registerAgent3(SpawnedObject* dispatcher, int typeA, int typeB)
 {
-    FUN_00d41f00_Local local;
+    hkPredGskAgent3_Local local;
     local.unk30 = 0;
     local.unk31 = 0;
     local.unk32 = 0;

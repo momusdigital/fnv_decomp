@@ -4,6 +4,7 @@
 
 // Destructor: if the file is good and open, flushes and closes m_pFile, then frees m_pBuffer.
 // @fnv 0x00aa1690
+// src: XBOX_RETAIL_PDB 0x00aa1690
 // pdb: NiFile::~NiFile | NiFile_Xenon.obj | retail, upstream name already matches, high
 // pdb locals: dwBytesIO
 NiFile::~NiFile()
@@ -17,6 +18,7 @@ NiFile::~NiFile()
 }
 
 // @fnv 0x00aa15a0
+// src: XBOX_RETAIL_PDB 0x00aa15a0
 // pdb: NiFile::Flush | NiFile_Xenon.obj | retail, upstream name already matches, high
 bool NiFile::Flush()
 {
@@ -64,7 +66,7 @@ unsigned int NiBinaryStream::GetLine(char* buffer, unsigned int maxChars)
 
 int __cdecl _ftell(void*);
 int __cdecl _fseek(void*, int, int);
-struct S_00aa15f0
+struct GetFileSize_Class
 {
     unsigned char _pad[0x24];
     void* _f;
@@ -73,7 +75,7 @@ struct S_00aa15f0
 // @fnv 0x00aa15f0
 // pdb: NiFile::DefaultCreateDirectoryFunc | NiFile_Xenon.obj | debug, object-file run extension, low
 // pdb params: pcDirName
-int S_00aa15f0::GetFileSize()
+int GetFileSize_Class::GetFileSize()
 {
     int cur = _ftell(_f);
     if (cur < 0)
@@ -84,18 +86,18 @@ int S_00aa15f0::GetFileSize()
     return len < 0 ? 0 : len;
 }
 
-// FUN_00aa14d0 : NiFile constructor (name, open mode, buffer size).
+// ConstructNiFile : NiFile constructor (name, open mode, buffer size).
 // Installs the NiFile vtable, opens the file with fopen-style mode string
 // selected from the open mode, records good/bad and allocates a read buffer.
 
-extern int DAT_010a2490;
+extern int NiFile_vtable;
 extern const char kModeReadBinary[];
 extern const char kModeWriteBinary[];
 
 typedef struct _iobuf FILE;
 
-extern "C" int __cdecl FUN_00ec9a5e(FILE** ppFile, const char* name, const char* mode);
-void* __cdecl _NiMalloc_00aa1070(unsigned int size);
+extern "C" int __cdecl OpenFileSecure(FILE** ppFile, const char* name, const char* mode);
+void* __cdecl NiMalloc_00aa1070(unsigned int size);
 
 struct NiBinaryStreamBase
 {
@@ -106,7 +108,7 @@ struct NiBinaryStreamBase
     virtual void vFirst();
 };
 
-struct FUN_00aa14d0_cls : NiBinaryStreamBase
+struct ConstructNiFile_Class : NiBinaryStreamBase
 {
     unsigned int m_uiBufferAllocSize;
     unsigned int m_uiBufferReadSize;
@@ -117,12 +119,13 @@ struct FUN_00aa14d0_cls : NiBinaryStreamBase
     unsigned int m_eMode;
     unsigned char m_bGood;
 
-    FUN_00aa14d0_cls(const char* name, unsigned int mode, unsigned int bufSize);
+    ConstructNiFile_Class(const char* name, unsigned int mode, unsigned int bufSize);
     void NiFile_SetEndianSwap(unsigned int);
 };
 
 // @fnv 0x00aa14d0
-FUN_00aa14d0_cls::FUN_00aa14d0_cls(const char* name, unsigned int mode, unsigned int bufSize)
+// src: GUESS 0x00aa14d0 (confidence: high)
+ConstructNiFile_Class::ConstructNiFile_Class(const char* name, unsigned int mode, unsigned int bufSize)
 {
     NiFile_SetEndianSwap(0);
     m_uiTotalFileSize = 0;
@@ -134,13 +137,13 @@ FUN_00aa14d0_cls::FUN_00aa14d0_cls(const char* name, unsigned int mode, unsigned
         openMode = kModeWriteBinary;
     else
         openMode = "ab";
-    int bOpened = (FUN_00ec9a5e(&m_pFile, name, openMode) == 0 && m_pFile != 0) ? 1 : 0;
+    int bOpened = (OpenFileSecure(&m_pFile, name, openMode) == 0 && m_pFile != 0) ? 1 : 0;
     m_bGood = (unsigned char)bOpened;
     m_uiBufferAllocSize = bufSize;
     m_uiBufferReadSize = 0;
     m_uiPos = 0;
     if ((unsigned char)bOpened != 0 && bufSize > 0)
-        m_pBuffer = (char*)_NiMalloc_00aa1070(bufSize);
+        m_pBuffer = (char*)NiMalloc_00aa1070(bufSize);
     else
         m_pBuffer = 0;
 }
@@ -156,19 +159,19 @@ bool __cdecl IsDirectory(const char* pcPath)
     return (uiAttributes & 0x10) != 0;
 }
 
-int __cdecl FUN_00aa85c0(void*, int, int);
+int __cdecl RequestFileAccess_00aa85c0(void*, int, int);
 
-struct FUN_00aa16d0_cls : NiFile
+struct Seek_Class : NiFile
 {
     void NiFile_Seek(unsigned int iOffset, unsigned int iWhence);
 };
 
 // Seeks the file: advances within the read buffer when possible, otherwise flushes and calls the underlying seek, updating position and good flag.
 // @fnv 0x00aa16d0
-// src: XBOX_PDB 0x00aa16d0
+// src: XBOX_RETAIL_PDB 0x00aa16d0
 // pdb: NiFile::Seek | NiFile_Xenon.obj | retail, upstream name already matches, high
 // pdb params: iNumBytes
-void FUN_00aa16d0_cls::NiFile_Seek(unsigned int iOffset, unsigned int iWhence)
+void Seek_Class::NiFile_Seek(unsigned int iOffset, unsigned int iWhence)
 {
     if (!m_bGood)
     {
@@ -189,7 +192,7 @@ void FUN_00aa16d0_cls::NiFile_Seek(unsigned int iOffset, unsigned int iWhence)
         }
     }
     Flush();
-    m_bGood = FUN_00aa85c0(m_pFile, iOffset, iWhence) == 0;
+    m_bGood = RequestFileAccess_00aa85c0(m_pFile, iOffset, iWhence) == 0;
     if (m_bGood)
     {
         m_uiFilePos = _ftell(m_pFile);
@@ -265,7 +268,7 @@ struct NiFileFlushExposer : NiFile
         return Flush();
     }
 };
-struct FUN_00aa18c0 : NiBinaryStream
+struct NiFile_View : NiBinaryStream
 {
     unsigned int m_uiBufferAllocSize;
     unsigned int m_uiBufferReadSize;
@@ -275,7 +278,7 @@ struct FUN_00aa18c0 : NiBinaryStream
     FILE* m_pFile;
     NiFile::OpenMode m_eMode;
     bool m_bGood;
-    virtual ~FUN_00aa18c0();
+    virtual ~NiFile_View();
     void operator delete(void* p)
     {
         g_memoryManager._DeallocateAlias(p);
@@ -283,7 +286,8 @@ struct FUN_00aa18c0 : NiBinaryStream
 };
 // When m_bGood and m_pFile are set, flushes and closes the file, then frees m_pBuffer.
 // @fnv 0x00aa18c0
-FUN_00aa18c0::~FUN_00aa18c0()
+// src: EXE 0x00aa18c0
+NiFile_View::~NiFile_View()
 {
     if (m_bGood && m_pFile)
     {

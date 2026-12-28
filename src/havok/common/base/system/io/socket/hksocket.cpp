@@ -4,23 +4,24 @@
 
 #include "../../../../../../../include/hkReferencedObject.h"
 
-struct S_00d2b790_Target
+struct hkSocket_ReaderAdapter_Target
 {
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0C(void* pArg);
 };
-struct S_00d2b790
+struct hkSocket_ReaderAdapter_View
 {
     int unk00;
     int unk04;
-    S_00d2b790_Target* m_pFlagTarget;
+    hkSocket_ReaderAdapter_Target* m_pFlagTarget;
     void* DispatchToTarget(void* pArg);
 };
 // @fnv 0x00d2b790
+// src: XBOX_RETAIL_PDB 0x00d2b790
 // pdb: hkSocket::ReaderAdapter::isOk | hkSocket.obj | retail, vtable slot, high
-void* S_00d2b790::DispatchToTarget(void* pArg)
+void* hkSocket_ReaderAdapter_View::DispatchToTarget(void* pArg)
 {
     m_pFlagTarget->v0C(pArg);
     return pArg;
@@ -46,7 +47,7 @@ struct Owner
 };
 
 // @fnv 0x00d2b7b0
-// src: HAVOK_LIB 0x00d2b7b0
+// src: XBOX_RETAIL_PDB 0x00d2b7b0
 // pdb: hkSocket::WriterAdapter::write | hkSocket.obj | retail, upstream name already matches, high
 // pdb params: buf, nbytes
 int Owner::hkSocket_WriterAdapter_write(int buf, int nbytes)
@@ -65,13 +66,13 @@ int Owner::hkSocket_WriterAdapter_write(int buf, int nbytes)
     return nbytes;
 }
 
-struct FUN_00da30a0_class
+struct InitWithParam_Class
 {
     int unk00;
     unsigned short unk04;
     void InitWithParam(int value);
 };
-struct FUN_00c85750_context
+struct hkMemoryRouter_getInstance_context
 {
     int unk00;
     int unk04;
@@ -80,16 +81,16 @@ struct FUN_00c85750_context
     struct Allocator
     {
         virtual void first();
-        virtual FUN_00da30a0_class* allocate(unsigned int);
+        virtual InitWithParam_Class* allocate(unsigned int);
     }* unk10;
 };
-FUN_00c85750_context* __cdecl hkMemoryRouter_getInstance();
+hkMemoryRouter_getInstance_context* __cdecl hkMemoryRouter_getInstance();
 // @fnv 0x00d2b820
 // pdb: hkSocketCreate | hkSocket.obj | retail, object-file run extension, low
 void __cdecl CreateAllocatedValue()
 {
-    FUN_00c85750_context* context = hkMemoryRouter_getInstance();
-    FUN_00da30a0_class* value = context->unk10->allocate(0x24);
+    hkMemoryRouter_getInstance_context* context = hkMemoryRouter_getInstance();
+    InitWithParam_Class* value = context->unk10->allocate(0x24);
     value->unk04 = 0x24;
     value->InitWithParam(-1);
 }
@@ -101,13 +102,13 @@ int __stdcall DllMain_12(int a, int b, int c)
     return 1;
 }
 
-namespace fnv_00d2b8c0 {
-struct FUN_00d2b8c0_Class;
+namespace fnv_ScalarDeletingDestructor {
+struct hkBaseObject_View;
 struct RetPart
 {
     virtual void first();
     virtual void second();
-    virtual void Release(FUN_00d2b8c0_Class* owner, unsigned int count);
+    virtual void Release(hkBaseObject_View* owner, unsigned int count);
 };
 struct UnkRet
 {
@@ -117,7 +118,7 @@ struct UnkRet
     int unk0c;
     RetPart* part10;
 };
-struct FUN_00d2b8c0_Class
+struct hkBaseObject_View
 {
     void* vptr00;
     unsigned short refCount;
@@ -126,17 +127,18 @@ struct FUN_00d2b8c0_Class
     int unk0c;
     int unk10;
     void* vptr14;
-    FUN_00d2b8c0_Class* FUN_00d2b8c0(unsigned int flags);
+    hkBaseObject_View* ScalarDeletingDestructor(unsigned int flags);
 };
-void* DAT_0102e388;
+void* hkBaseObject_vtable;
 UnkRet* hkMemoryRouter_getInstance();
 // @fnv 0x00d2b8c0
+// src: EXE 0x00d2b8c0
 // pdb: hkSocket::`scalar deleting destructor' | hkSocket.obj | retail, vtable slot, high
-FUN_00d2b8c0_Class* FUN_00d2b8c0_Class::FUN_00d2b8c0(unsigned int flags)
+hkBaseObject_View* hkBaseObject_View::ScalarDeletingDestructor(unsigned int flags)
 {
-    vptr14 = &DAT_0102e388;
-    vptr08 = &DAT_0102e388;
-    vptr00 = &DAT_0102e388;
+    vptr14 = &hkBaseObject_vtable;
+    vptr08 = &hkBaseObject_vtable;
+    vptr00 = &hkBaseObject_vtable;
     if (flags & 1)
     {
         UnkRet* object = hkMemoryRouter_getInstance();
@@ -146,7 +148,7 @@ FUN_00d2b8c0_Class* FUN_00d2b8c0_Class::FUN_00d2b8c0(unsigned int flags)
     }
     return this;
 }
-}  // namespace fnv_00d2b8c0
+}  // namespace fnv_ScalarDeletingDestructor
 
 struct StreamIface
 {
@@ -158,7 +160,7 @@ struct StreamIface
     virtual int Read(char* buf, int size);
 };
 
-class FUN_00d2b740_cls
+class read_Class
 {
   public:
     unsigned int unk00;
@@ -169,10 +171,10 @@ class FUN_00d2b740_cls
 };
 
 // @fnv 0x00d2b740
-// src: HAVOK_LIB 0x00d2b740
+// src: XBOX_RETAIL_PDB 0x00d2b740
 // pdb: hkSocket::ReaderAdapter::read | hkSocket.obj | retail, upstream name already matches, high
 // pdb params: buf, nbytes
-int FUN_00d2b740_cls::hkSocket_ReaderAdapter_read(char* buf, int nbytes)
+int read_Class::hkSocket_ReaderAdapter_read(char* buf, int nbytes)
 {
     int total = 0;
     if (nbytes > 0)
@@ -190,7 +192,7 @@ int FUN_00d2b740_cls::hkSocket_ReaderAdapter_read(char* buf, int nbytes)
     return nbytes;
 }
 
-struct FUN_00d2b800_cls;
+struct hkSocket_WriterAdapter_View;
 
 struct NvdTarget
 {
@@ -200,7 +202,7 @@ struct NvdTarget
     virtual void v3(void* a);
 };
 
-struct FUN_00d2b800_cls
+struct hkSocket_WriterAdapter_View
 {
     char unk00[8];
     NvdTarget* m_08;
@@ -209,20 +211,21 @@ struct FUN_00d2b800_cls
 };
 
 // @fnv 0x00d2b800
+// src: XBOX_RETAIL_PDB 0x00d2b800
 // pdb: hkSocket::WriterAdapter::isOk | hkSocket.obj | retail, vtable slot, high
-void* FUN_00d2b800_cls::ForwardToTarget(void* apArg)
+void* hkSocket_WriterAdapter_View::ForwardToTarget(void* apArg)
 {
     m_08->v3(apArg);
     return apArg;
 }
 
 typedef void(__cdecl* InitFuncD2B)();
-extern "C" bool DAT_01268a44;
-extern "C" InitFuncD2B DAT_011b3de8;
+extern "C" bool g_bNetworkInitialized;
+extern "C" InitFuncD2B g_pfnNetworkInit;
 
 
 
-class FUN_00d2b850;
+class hkSocket_View;
 
 class hkSocket_ReaderAdapter : public hkReferencedObject // src: EXE 0x010ce5fc (vtable; old: PartAD2B)
 {
@@ -231,7 +234,7 @@ class hkSocket_ReaderAdapter : public hkReferencedObject // src: EXE 0x010ce5fc 
     {}
     virtual ~hkSocket_ReaderAdapter() throw();
 
-    FUN_00d2b850* m_pOwnerObject;
+    hkSocket_View* m_pOwnerObject;
 };
 
 class hkSocket_WriterAdapter : public hkReferencedObject // src: EXE 0x010ce630 (vtable; old: PartBD2B)
@@ -241,28 +244,29 @@ class hkSocket_WriterAdapter : public hkReferencedObject // src: EXE 0x010ce630 
     {}
     virtual ~hkSocket_WriterAdapter() throw();
 
-    FUN_00d2b850* m_pOwnerObject;
+    hkSocket_View* m_pOwnerObject;
 };
 
-class FUN_00d2b850 : public hkReferencedObject
+class hkSocket_View : public hkReferencedObject
 {
   public:
-    FUN_00d2b850() throw();
-    virtual ~FUN_00d2b850() throw();
+    hkSocket_View() throw();
+    virtual ~hkSocket_View() throw();
 
     hkSocket_ReaderAdapter m_partA;
     hkSocket_WriterAdapter m_partB;
 };
 
 // @fnv 0x00d2b850
+// src: GUESS 0x00d2b850 (confidence: medium)
 // pdb: hkSocket::hkSocket | hkSocket.obj | retail, object-file run extension, low
-FUN_00d2b850::FUN_00d2b850() throw()
+hkSocket_View::hkSocket_View() throw()
 {
     m_partA.m_pOwnerObject = this;
     m_partB.m_pOwnerObject = this;
-    if (!DAT_01268a44 && DAT_011b3de8)
+    if (!g_bNetworkInitialized && g_pfnNetworkInit)
     {
-        DAT_011b3de8();
-        DAT_01268a44 = true;
+        g_pfnNetworkInit();
+        g_bNetworkInitialized = true;
     }
 }

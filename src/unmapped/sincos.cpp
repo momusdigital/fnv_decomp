@@ -1,45 +1,45 @@
 
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern double DAT_0101ff40;
-extern double DAT_0104ed58;
-extern double DAT_0108c160;
-extern double DAT_010b7f30;
-extern double DAT_010731a8;
-extern double DAT_01012060;
-extern double DAT_0101a6b0;
-extern double DAT_010290b0;
-extern float DAT_01200060;
-extern float DAT_01200064;
-extern float DAT_01200068;
+extern double kDouble_3p14159;
+extern double kDouble_180;
+extern double kDouble_100000;
+extern double kDouble_9p81;
+extern double kDouble_75;
+extern double _gModifierZero_01012060;
+extern double b4225_kCompareConst;
+extern double kDouble_0p25_010290b0;
+extern float g_fPhillipsAmplitude;
+extern float g_fWaterWindDirectionDegrees;
+extern float g_fWaterWindSpeed;
 
 extern "C" double __cdecl cos(double value);
 extern "C" double __cdecl sin(double value);
 extern "C" double __cdecl exp(double value);
 
 // @fnv 0x00ba1480
-// src: COMMUNITY 0x00ba1480
+// src: XBOX_RETAIL_PDB 0x00ba1480
 // pdb: ImageSpaceEffectWaterFFT::Phillips | ImageSpaceEffectWaterFFT.obj | retail, upstream name already matches, high
 // pdb params: kx, ky
 // pdb locals: L, fWindDir, kdotwhat, phillips, A, damp, ksqr, w
 float __stdcall ImageSpaceEffectWaterFFT_Phillips(float kx, float ky)
 {
-    float a = (float)((double)DAT_01200064 * DAT_0101ff40 / DAT_0104ed58);
-    float fScaleB = (float)((double)DAT_01200060 / DAT_0108c160);
-    float fScaleC = (float)((double)DAT_01200068 * DAT_01200068 / DAT_010b7f30);
-    float fScaleD = (float)((double)fScaleC / DAT_010731a8);
+    float a = (float)((double)g_fWaterWindDirectionDegrees * kDouble_3p14159 / kDouble_180);
+    float fScaleB = (float)((double)g_fPhillipsAmplitude / kDouble_100000);
+    float fScaleC = (float)((double)g_fWaterWindSpeed * g_fWaterWindSpeed / kDouble_9p81);
+    float fScaleD = (float)((double)fScaleC / kDouble_75);
     float fRadiusSq = kx * kx + ky * ky;
 
     float fCosAngle = (float)cos((double)a);
     double dCosTerm = (double)(fCosAngle * kx);
     float fSinAngle = (float)sin((double)a);
     kx = (float)((double)(fSinAngle * ky) + dCosTerm);
-    if (kx < DAT_01012060)
+    if (kx < _gModifierZero_01012060)
     {
         kx = 0.0f;
     }
 
-    float q = (float)(DAT_0101a6b0 / ((double)fRadiusSq * ((double)fScaleC * fScaleC)));
+    float q = (float)(b4225_kCompareConst / ((double)fRadiusSq * ((double)fScaleC * fScaleC)));
     q = (float)exp((double)q);
 
     double dNumerator = (double)q * ((double)kx * kx) * fScaleB;
@@ -50,7 +50,7 @@ float __stdcall ImageSpaceEffectWaterFFT_Phillips(float kx, float ky)
     fExpTerm = fExpResult;
     if (kx < 0.0f)
     {
-        q = (float)(q * DAT_010290b0);
+        q = (float)(q * kDouble_0p25_010290b0);
     }
     return fExpTerm * q;
 }
@@ -193,7 +193,7 @@ struct SkyEntry
     float unk14;
 };
 
-extern SkyEntry DAT_01269210[31];
+extern SkyEntry weldingEdgeAngleTable[31];
 
 inline float ClampMax(float afValue)
 {
@@ -211,37 +211,37 @@ void UpdateSkyEntries(float afA, float afB)
         {
             fAngleDifference = 3.1415927410125732 - fabs(fAngleDifference);
             float fDiff = fAngleDifference - afA;
-            DAT_01269210[i].unk00 = 1.0f;
-            DAT_01269210[i].unk04 = 0.0f;
+            weldingEdgeAngleTable[i].unk00 = 1.0f;
+            weldingEdgeAngleTable[i].unk04 = 0.0f;
             if (fDiff > afB)
             {
-                DAT_01269210[i].unk08 = cos(afB);
+                weldingEdgeAngleTable[i].unk08 = cos(afB);
             }
             else
             {
-                DAT_01269210[i].unk08 = cos(fDiff > 0.0f ? fDiff : 0.0f);
+                weldingEdgeAngleTable[i].unk08 = cos(fDiff > 0.0f ? fDiff : 0.0f);
             }
-            DAT_01269210[i].unk0C = cos(fDiff > 0.0f ? fDiff : 0.0f);
-            DAT_01269210[i].unk10 = cos(fAngleDifference);
-            DAT_01269210[i].unk14 = sin(fAngleDifference);
+            weldingEdgeAngleTable[i].unk0C = cos(fDiff > 0.0f ? fDiff : 0.0f);
+            weldingEdgeAngleTable[i].unk10 = cos(fAngleDifference);
+            weldingEdgeAngleTable[i].unk14 = sin(fAngleDifference);
         }
         else
         {
-            DAT_01269210[i].unk00 = cos(fAngleDifference);
-            DAT_01269210[i].unk04 = sin(fAngleDifference);
-            DAT_01269210[i].unk08 = cos(ClampMax((float)(fAngleDifference + afA)));
+            weldingEdgeAngleTable[i].unk00 = cos(fAngleDifference);
+            weldingEdgeAngleTable[i].unk04 = sin(fAngleDifference);
+            weldingEdgeAngleTable[i].unk08 = cos(ClampMax((float)(fAngleDifference + afA)));
             float fValue = fAngleDifference + afA;
             float fMin = 3.1415927410125732 - afB;
             if (fValue < fMin)
             {
-                DAT_01269210[i].unk0C = cos(fMin);
+                weldingEdgeAngleTable[i].unk0C = cos(fMin);
             }
             else
             {
-                DAT_01269210[i].unk0C = cos(fValue < 3.1415927410125732 ? fValue : 3.1415927f);
+                weldingEdgeAngleTable[i].unk0C = cos(fValue < 3.1415927410125732 ? fValue : 3.1415927f);
             }
-            DAT_01269210[i].unk10 = -1.0f;
-            DAT_01269210[i].unk14 = 0.0f;
+            weldingEdgeAngleTable[i].unk10 = -1.0f;
+            weldingEdgeAngleTable[i].unk14 = 0.0f;
         }
     }
 }

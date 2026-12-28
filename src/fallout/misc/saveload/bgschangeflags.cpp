@@ -7,6 +7,7 @@
 
 #include "bgschangeflags_decls.h"
 // @fnv 0x008c71b0
+// src: GUESS 0x008c71b0 (confidence: high)
 BGSChangeFlags::BGSChangeFlags(int initial)
 {
     iFlags = initial;
@@ -26,8 +27,8 @@ void BGSChangeFlagsState::CombineFlags(bool enabled)
 // pdb params: this
 LocalFormChangeMask LocalFormChangeMask::HasFormChanged(LocalFormChangeMask changes, LocalFormChangeMask forced, int type, bool enabled)
 {
-    ((FormChangeRecord*)&changes)->FUN_00562210(forced.Modelloader_GetReferencedThis());
-    ((FormChangeRecord*)&changes)->FUN_00562210(0xffff0000);
+    ((FormChangeRecord*)&changes)->Clear_00562210(forced.Modelloader_GetReferencedThis());
+    ((FormChangeRecord*)&changes)->Clear_00562210(0xffff0000);
     if (enabled)
     {
         int formType = type;
@@ -35,7 +36,7 @@ LocalFormChangeMask LocalFormChangeMask::HasFormChanged(LocalFormChangeMask chan
         {
         case 59:
         case 60:
-            ((FormChangeRecord*)&changes)->FUN_00562210(0x400);
+            ((FormChangeRecord*)&changes)->Clear_00562210(0x400);
             break;
         }
     }

@@ -66,7 +66,7 @@ struct hkxEnvironmentParser : public hkxEnvironment
 };
 
 // @fnv 0x00e3f520
-// src: XBOX_PDB 0x00e3f520
+// src: XBOX_RETAIL_PDB 0x00e3f520
 // pdb: hkxEnvironment::interpretString | hkxEnvironment.obj | retail, upstream name already matches, high
 // pdb params: str
 // pdb locals: currentName, currentValue, character, assertBuf, ostr

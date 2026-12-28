@@ -6,17 +6,17 @@
 #include "idvspline_decls.h"
 extern "C" int __cdecl _strlen(const char*);
 extern "C" int __cdecl _sscanf(const char*, const char*, ...);
-int __cdecl FUN_00ec8965(int);
-extern const char* const DAT_01019f08;
+int __cdecl IsSkippedCharacter(int);
+extern const char* const ammoStringFormat;
 const char* __cdecl NextToken(const char* pInput, char* pToken);
-unsigned int __cdecl FUN_00ec7c56(void);
-struct Host00b3b050
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
+struct ConstructCheckedIterator_Class_00b3b050
 {
     int m0;
     int m1;
-    Host00b3b050* UpdateState_00b3b050(int a, int* b);
+    ConstructCheckedIterator_Class_00b3b050* ConstructCheckedIterator(int a, int* b);
 };
-struct FUN_00b3c500
+struct ConstructSplinePoint_Class
 {
     float f00;
     float f04;
@@ -24,7 +24,7 @@ struct FUN_00b3c500
     float f0C;
     float f10;
     int i14;
-    FUN_00b3c500(float a, float b);
+    ConstructSplinePoint_Class(float a, float b);
 };
 struct Node0394
 {
@@ -37,7 +37,7 @@ struct Holder0394
     char _pad[0x18];
     Node0394* f18;
     int f1c;
-    void ProcessEntries_00b3a050(Node0394*);
+    void EraseTreeNodes(Node0394*);
     void ResetList();
 };
 struct NodeB
@@ -47,33 +47,33 @@ struct NodeB
     NodeB* f8;
     unsigned char f2d;
 };
-struct FUN_00b3b810_shell
+struct InitNode_Class
 {
     char _pad[0x18];
     NodeB* f18;
     int f1c;
-    NodeB* ReleaseStorage_00b3b880();
+    NodeB* AllocateHeadNode();
     void InitNode();
 };
-struct FUN_00b3b1d0_shell
+struct _Lrotate_Class
 {
     char _pad[0x18];
     NodeB* f18;
     int f1c;
-    void UpdateState_00b3b1d0(NodeB*);
+    void _Lrotate(NodeB*);
 };
-struct FUN_00b3b280_owner : FUN_00b3b810_shell
+struct _Rrotate_owner : InitNode_Class
 {
-    void UpdateFields_00b3b280(NodeB* pArg);
+    void _Rrotate(NodeB* pArg);
 };
-void __cdecl Object_AllocateElementStorage_00b3b540(int, int);
-struct FUN_00b3b9d0_shell
+void __cdecl AllocateNode_00b3b540(int, int);
+struct allocate_Class
 {
-    void ProcessState_00b3b9d0(int);
+    void allocate(int);
 };
-extern "C" char DAT_010a57e8;
-int __cdecl FUN_00ec6da0(const char*, const char*);
-long __cdecl FUN_00eca6d3(const char*);
+extern "C" char str_BezierSpline;
+int __cdecl CompareEvent(const char*, const char*);
+long __cdecl SLStrToLong(const char*);
 struct InputB37
 {
     int pad;
@@ -96,7 +96,7 @@ struct HostB37
     void CIdvBezierSpline_Parse(InputB37*);
 };
 
-unsigned int __cdecl FUN_00ec7c56(void);
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
 
 namespace std {
 template <class _Ty> __forceinline const _Ty& max(const _Ty& _Left, const _Ty& _Right)
@@ -109,7 +109,7 @@ template <class _Ty> __forceinline const _Ty& min(const _Ty& _Left, const _Ty& _
 }
 }
 
-struct FUN_00b3c4b0_class
+struct ResetSplinePoint_Class
 {
     float f00;
     float f04;
@@ -118,12 +118,12 @@ struct FUN_00b3c4b0_class
     float f10;
     int i14;
 
-    FUN_00b3c4b0_class* UpdateState_00b3c4b0(int);
-    __forceinline FUN_00b3c4b0_class(int a)
+    ResetSplinePoint_Class* ResetSplinePoint(int);
+    __forceinline ResetSplinePoint_Class(int a)
     {
-        UpdateState_00b3c4b0(a);
+        ResetSplinePoint(a);
     }
-    ~FUN_00b3c4b0_class();
+    ~ResetSplinePoint_Class();
 };
 
 struct SplinePointVector
@@ -131,19 +131,19 @@ struct SplinePointVector
     int unk00;
     int unk04;
     int unk08;
-    FUN_00b3c4b0_class* m_pHeadNode;
-    FUN_00b3c4b0_class* m_last;
-    FUN_00b3c4b0_class* m_kRayEnd;
+    ResetSplinePoint_Class* m_pHeadNode;
+    ResetSplinePoint_Class* m_last;
+    ResetSplinePoint_Class* m_kRayEnd;
 
     __forceinline int size() const
     {
         return m_last - m_pHeadNode;
     }
-    __forceinline FUN_00b3c4b0_class& at(unsigned int i)
+    __forceinline ResetSplinePoint_Class& at(unsigned int i)
     {
         if (i >= (unsigned int)size())
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         return m_pHeadNode[i];
     }
@@ -176,10 +176,10 @@ class IdvSpline
     int unk68;
     SplinePointVector m_tangents;  // 0x6c
 
-    FUN_00b3c4b0_class ProcessAndReturnValue_00b38f40(FUN_00b3c4b0_class* p0, FUN_00b3c4b0_class* p1, FUN_00b3c4b0_class* p2,
-                                    FUN_00b3c4b0_class* p3, float t);
+    ResetSplinePoint_Class EvaluateBezierPoint_00b38f40(ResetSplinePoint_Class* p0, ResetSplinePoint_Class* p1, ResetSplinePoint_Class* p2,
+                                    ResetSplinePoint_Class* p3, float t);
 
-    FUN_00b3c4b0_class CIdvBezierSpline_EvaluateRawPoint(float fPercent);
+    ResetSplinePoint_Class CIdvBezierSpline_EvaluateRawPoint(float fPercent);
 };
 
 // @fnv 0x00b38b50
@@ -187,9 +187,9 @@ class IdvSpline
 // pdb: CIdvBezierSpline::EvaluateRawPoint | IdvSpline.obj | debug, call graph, high
 // pdb params: fPercent
 // pdb locals: cValue, nSize, bDetermined, fFraction, i
-FUN_00b3c4b0_class IdvSpline::CIdvBezierSpline_EvaluateRawPoint(float fPercent)
+ResetSplinePoint_Class IdvSpline::CIdvBezierSpline_EvaluateRawPoint(float fPercent)
 {
-    FUN_00b3c4b0_class result(2);
+    ResetSplinePoint_Class result(2);
 
     int count = m_kPoints.size();
     if (count > 1)
@@ -208,7 +208,7 @@ FUN_00b3c4b0_class IdvSpline::CIdvBezierSpline_EvaluateRawPoint(float fPercent)
             }
             else if (fPercent >= (float)i && (float)(i + 1) > fPercent)
             {
-                result = ProcessAndReturnValue_00b38f40(&m_tangents.at(i * 3), &m_tangents.at(i * 3 + 1), &m_tangents.at(i * 3 + 2),
+                result = EvaluateBezierPoint_00b38f40(&m_tangents.at(i * 3), &m_tangents.at(i * 3 + 1), &m_tangents.at(i * 3 + 2),
                                       &m_tangents.at(i * 3 + 3), fract);
                 bFound = true;
             }
@@ -218,7 +218,7 @@ FUN_00b3c4b0_class IdvSpline::CIdvBezierSpline_EvaluateRawPoint(float fPercent)
     return result;
 }
 
-unsigned int __cdecl FUN_00ec7c56(void);
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
 
 struct TreeB3B;
 
@@ -265,7 +265,7 @@ struct TreeConstIterB3B : TreeIterBaseB3B
     bool operator==(const TreeConstIterB3B& right) const
     {
         if (!(IsContainerSet() && SameContainer(right)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return ptr == right.ptr;
     }
     bool operator!=(const TreeConstIterB3B& right) const
@@ -336,18 +336,18 @@ struct TreeB3B
         FreeNode(p);
     }
 // src: GUESS 0x00b3a050 (confidence: low)
-    void ProcessEntries_00b3a050(NodeT* rootnode)
+    void EraseTreeNodes(NodeT* rootnode)
     {
         for (NodeT* pnode = rootnode; !IsNil(pnode); rootnode = pnode)
         {
-            ProcessEntries_00b3a050(Right(pnode));
+            EraseTreeNodes(Right(pnode));
             pnode = Left(pnode);
             DestroyNode(rootnode);
         }
     }
     void ResetList()
     {
-        ProcessEntries_00b3a050(Root());
+        EraseTreeNodes(Root());
         Root() = head, count = 0;
         Lmost() = head, Rmost() = head;
     }
@@ -364,19 +364,19 @@ struct TreeB3B
         return TreeConstIterB3B(where.ptr, this);
     }
     TreeIterB3B EraseOne(TreeConstIterB3B where);
-    TreeIterB3B ProcessEntries_00b3bb90(TreeConstIterB3B first, TreeConstIterB3B last);
+    TreeIterB3B EraseRange(TreeConstIterB3B first, TreeConstIterB3B last);
 };
 
 inline void TreeIterBaseB3B::SetContainer(const TreeB3B* cont)
 {
     if (cont == 0)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     aux = cont->aux;
 }
 
 // @fnv 0x00b3bb90
-// src: GUESS 0x00b3bb90 (confidence: low)
-TreeIterB3B TreeB3B::ProcessEntries_00b3bb90(TreeConstIterB3B first, TreeConstIterB3B last)
+// src: GUESS 0x00b3bb90 (confidence: high)
+TreeIterB3B TreeB3B::EraseRange(TreeConstIterB3B first, TreeConstIterB3B last)
 {
     if (first == begin() && last == end())
     {
@@ -402,36 +402,36 @@ inline void Dead3()
     int d1;
     int d2;
 }
-unsigned int __cdecl FUN_00ec7c56();
-void __stdcall FUN_00ec7894(void* p, void* t);
-extern int DAT_010173dc;
-extern int DAT_01140cb0;
-struct FUN_0044a4c0
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
+void __stdcall __CxxThrowException_00ec7894(void* p, void* t);
+extern int length_error_std_vtable;
+extern int g_kLengthErrorThrowInfo;
+struct CIdvFilename
 {
     int m[7];
-    FUN_0044a4c0(const char* s);
-    void fopen_0044a730(bool b, unsigned int n);
-    ~FUN_0044a4c0()
+    CIdvFilename(const char* s);
+    void _Tidy_0044a730(bool b, unsigned int n);
+    ~CIdvFilename()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
 };
-struct FUN_0044a310
+struct ConstructExceptionWithMember_Class
 {
     void* vt;
     int m[9];
-    FUN_0044a310(const FUN_0044a4c0& s);
+    ConstructExceptionWithMember_Class(const CIdvFilename& s);
 };
-struct LenErrQ : FUN_0044a310
+struct LenErrQ : ConstructExceptionWithMember_Class
 {
-    LenErrQ(const FUN_0044a4c0& s) : FUN_0044a310(s)
+    LenErrQ(const CIdvFilename& s) : ConstructExceptionWithMember_Class(s)
     {
-        vt = &DAT_010173dc;
+        vt = &length_error_std_vtable;
     }
 };
 inline void ThrowLen(const LenErrQ& _Ex)
 {
-    FUN_00ec7894((void*)&_Ex, &DAT_01140cb0);
+    __CxxThrowException_00ec7894((void*)&_Ex, &g_kLengthErrorThrowInfo);
 }
 struct ValQ
 {
@@ -495,19 +495,19 @@ struct TreeQ
         return (0 < _Count ? _Count : 1);
     }
     NodeQ* CreateEntryInAllocatedStorage(NodeQ* _Larg, NodeQ* _Parg, NodeQ* _Rarg, const ValQ& _Val, char _Carg);
-    void UpdateFields_00ad1800(NodeQ* _Wherenode);
-    void UpdateState_00ad18b0(NodeQ* _Wherenode);
-    IterQ ProcessEntries_00acf120(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val);
+    void RotateTreeLeft(NodeQ* _Wherenode);
+    void RotateTreeRight(NodeQ* _Wherenode);
+    IterQ InsertTreeNode(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val);
 };
 inline IterQ::IterQ(NodeQ* p, const TreeQ* t) : _Myaux(0), _Ptr(p)
 {
     if (!(t != 0))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myaux = t->_Myownedaux;
 }
 // @fnv 0x00acf120
-// src: GUESS 0x00acf120 (confidence: low)
-IterQ TreeQ::ProcessEntries_00acf120(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val)
+// src: GUESS 0x00acf120 (confidence: high)
+IterQ TreeQ::InsertTreeNode(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val)
 {
     if (max_size() - 1 <= _Mysize)
     {
@@ -549,12 +549,12 @@ IterQ TreeQ::ProcessEntries_00acf120(bool _Addleft, NodeQ* _Wherenode, const Val
                 if (_Pnode == _Right(_Parent(_Pnode)))
                 {
                     _Pnode = _Parent(_Pnode);
-                    UpdateFields_00ad1800(_Pnode);
+                    RotateTreeLeft(_Pnode);
                 }
                 _Color(_Parent(_Pnode)) = 1;
                 Dead3();
                 _Color(_Parent(_Parent(_Pnode))) = 0;
-                UpdateState_00ad18b0(_Parent(_Parent(_Pnode)));
+                RotateTreeRight(_Parent(_Parent(_Pnode)));
             }
         }
         else
@@ -573,12 +573,12 @@ IterQ TreeQ::ProcessEntries_00acf120(bool _Addleft, NodeQ* _Wherenode, const Val
                 if (_Pnode == _Left(_Parent(_Pnode)))
                 {
                     _Pnode = _Parent(_Pnode);
-                    UpdateState_00ad18b0(_Pnode);
+                    RotateTreeRight(_Pnode);
                 }
                 _Color(_Parent(_Pnode)) = 1;
                 Dead2();
                 _Color(_Parent(_Parent(_Pnode))) = 0;
-                UpdateFields_00ad1800(_Parent(_Parent(_Pnode)));
+                RotateTreeLeft(_Parent(_Parent(_Pnode)));
             }
         }
     Dead3();
@@ -587,10 +587,10 @@ IterQ TreeQ::ProcessEntries_00acf120(bool _Addleft, NodeQ* _Wherenode, const Val
 }
 
 void* __cdecl FormHeap_Allocate(unsigned int size);
-struct FUN_00b31270
+struct ConstructEmptyIntVector_Class
 {
-    FUN_00b31270();
-    ~FUN_00b31270();
+    ConstructEmptyIntVector_Class();
+    ~ConstructEmptyIntVector_Class();
     int unk00;
     int unk04;
     int unk08;
@@ -598,10 +598,10 @@ struct FUN_00b31270
     int unk10;
     int unk14;
 };
-struct FUN_00449fd0
+struct std_vector_float_std_allocator_float_View
 {
-    FUN_00449fd0();
-    ~FUN_00449fd0();
+    std_vector_float_std_allocator_float_View();
+    ~std_vector_float_std_allocator_float_View();
     int unk00;
     int unk04;
     int unk08;
@@ -609,8 +609,8 @@ struct FUN_00449fd0
     int unk10;
     int unk14;
 };
-struct FUN_00b37660;
-struct FUN_00b377c0
+struct CIdvBezierSpline;
+struct CIdvBezierSpline_View
 {
     static void* operator new(unsigned int size)
     {
@@ -618,52 +618,53 @@ struct FUN_00b377c0
     }
     static void operator delete(void* p)
     {}
-    FUN_00b377c0(FUN_00b37660* src);
+    CIdvBezierSpline_View(CIdvBezierSpline* src);
     float x, y, z;
-    FUN_00b31270 unk0c;
-    FUN_00b31270 unk24;
-    FUN_00449fd0 unk3c;
-    FUN_00b31270 unk54;
-    FUN_00b31270 unk6c;
+    ConstructEmptyIntVector_Class unk0c;
+    ConstructEmptyIntVector_Class unk24;
+    std_vector_float_std_allocator_float_View unk3c;
+    ConstructEmptyIntVector_Class unk54;
+    ConstructEmptyIntVector_Class unk6c;
 };
-struct S00b37660_Cache
+struct CIdvBezierSpline_Cache
 {
-    FUN_00b377c0*& UpdateState_00b39210(InputB37* key);
+    CIdvBezierSpline_View*& GetOrInsertMapValue(InputB37* key);
 };
-extern S00b37660_Cache DAT_011f8e2c;
-struct FUN_00b37660
+extern CIdvBezierSpline_Cache g_kBezierSplineCache;
+struct CIdvBezierSpline
 {
     float x, y, z;
-    FUN_00b31270 unk0c;
-    FUN_00b31270 unk24;
-    FUN_00449fd0 unk3c;
-    FUN_00b31270 unk54;
-    FUN_00b31270 unk6c;
-    FUN_00b37660(InputB37* strInput);
+    ConstructEmptyIntVector_Class unk0c;
+    ConstructEmptyIntVector_Class unk24;
+    std_vector_float_std_allocator_float_View unk3c;
+    ConstructEmptyIntVector_Class unk54;
+    ConstructEmptyIntVector_Class unk6c;
+    CIdvBezierSpline(InputB37* strInput);
     void CIdvBezierSpline_Parse(InputB37* strInput);
     void CIdvBezierSpline_CreateEvenlySpacedPoints(int nNumPoints);
-    void ProcessAndReturnValue_00b1c7a0(FUN_00b377c0* src);
+    void AssignFrondData(CIdvBezierSpline_View* src);
 };
-inline void S00b37660_Pad()
+inline void CIdvBezierSpline_Construct_Pad()
 {
     int buf[65];
 }
 // @fnv 0x00b37660
+// src: XBOX_RETAIL_PDB 0x00b37660
 // pdb: CIdvBezierSpline::CIdvBezierSpline | IdvSpline.obj | retail, call graph (shared callers), high
-FUN_00b37660::FUN_00b37660(InputB37* strInput)
+CIdvBezierSpline::CIdvBezierSpline(InputB37* strInput)
 {
-    FUN_00b377c0* pCached = DAT_011f8e2c.UpdateState_00b39210(strInput);
+    CIdvBezierSpline_View* pCached = g_kBezierSplineCache.GetOrInsertMapValue(strInput);
     if (!pCached)
     {
         CIdvBezierSpline_Parse(strInput);
         CIdvBezierSpline_CreateEvenlySpacedPoints(500);
-        FUN_00b377c0* pNew = new FUN_00b377c0(this);
-        DAT_011f8e2c.UpdateState_00b39210(strInput) = pNew;
-        S00b37660_Pad();
+        CIdvBezierSpline_View* pNew = new CIdvBezierSpline_View(this);
+        g_kBezierSplineCache.GetOrInsertMapValue(strInput) = pNew;
+        CIdvBezierSpline_Construct_Pad();
     }
     else
     {
-        ProcessAndReturnValue_00b1c7a0(pCached);
+        AssignFrondData(pCached);
     }
 }
 
@@ -732,7 +733,7 @@ class ComplexVector : public ContainerBase
         DestroyRange(first, last, alloc);
     }
 // src: GUESS 0x00b397f0 (confidence: low)
-    void UpdateState_00b397f0()
+    void _Tidy()
     {
         if (first)
         {
@@ -745,7 +746,7 @@ class ComplexVector : public ContainerBase
     }
     ~ComplexVector()
     {
-        UpdateState_00b397f0();
+        _Tidy();
     }
 };
 class ScalarVector : public ContainerBase
@@ -759,7 +760,7 @@ class ScalarVector : public ContainerBase
     {
         DestroyRange(first, last, alloc);
     }
-    void FUN_0065f240()
+    void Tidy_Class_0065f240()
     {
         if (first)
         {
@@ -772,10 +773,10 @@ class ScalarVector : public ContainerBase
     }
     ~ScalarVector()
     {
-        FUN_0065f240();
+        Tidy_Class_0065f240();
     }
 };
-class FUN_00b37880_class
+class DestroyBezierSpline_Class_00b37880
 {
   public:
     int unk00, unk04, unk08;
@@ -784,26 +785,27 @@ class FUN_00b37880_class
     ScalarVector m3c;
     ComplexVector m54;
     ComplexVector m6c;
-    ~FUN_00b37880_class();
+    ~DestroyBezierSpline_Class_00b37880();
 };
 // @fnv 0x00b37880
+// src: GUESS 0x00b37880 (confidence: medium)
 // pdb: CIdvBezierSpline::~CIdvBezierSpline | IdvSpline.obj | retail, call graph (shared callers), low
-FUN_00b37880_class::~FUN_00b37880_class()
+DestroyBezierSpline_Class_00b37880::~DestroyBezierSpline_Class_00b37880()
 {}
 
-namespace fnv_00b37a00 {
-extern "C" void __cdecl FormHeapFreeAndLog_00401030(void* p);
+namespace fnv_ClearCache {
+extern "C" void __cdecl TESFile_FreeDecompressedBuffer(void* p);
 
 struct Sound_b37a
 {
-    void FUN_00b37880();
+    void DestroyBezierSpline_Class();
     ~Sound_b37a()
     {
-        FUN_00b37880();
+        DestroyBezierSpline_Class();
     }
     static void operator delete(void* p)
     {
-        FormHeapFreeAndLog_00401030(p);
+        TESFile_FreeDecompressedBuffer(p);
     }
 };
 
@@ -843,16 +845,16 @@ struct MapIter_b37a
     MapIter_b37a() : _Mycont(0), _Ptr(0)
     {}
     inline MapIter_b37a(Node_b37a* _Pnode, const Map_b37a* _Plist);
-    bool AreValuesEqual_00b16830(const MapIter_b37a& _Right) const;
-    Pair_b37a* EvaluateValue_00b3b090() const;
+    bool Compare_00b16830(const MapIter_b37a& _Right) const;
+    Pair_b37a* DereferenceMapIterator() const;
 // src: GUESS 0x00b3b100 (confidence: low)
-    MapIter_b37a& ProcessAndReturnValue_00b3b100()
+    MapIter_b37a& Increment_00b3b100()
     {
         if (_Mycont == 0)
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         if (_Ptr->_Isnil)
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         else if (!_Ptr->_Right->_Isnil)
         {
@@ -884,7 +886,7 @@ struct Map_b37a
     int _Mysize;
 
     MapIter_b37a GetVtblAndValue();
-    void ProcessEntries_00b3a050(Node_b37a* _Rootnode);
+    void EraseTreeNodes(Node_b37a* _Rootnode);
     MapIter_b37a end()
     {
         return MapIter_b37a(_Myhead, this);
@@ -892,7 +894,7 @@ struct Map_b37a
     void ResetList()
     {
         Node_b37a* pRoot = _Myhead->_Parent;
-        ProcessEntries_00b3a050(pRoot);
+        EraseTreeNodes(pRoot);
         Node_b37a* pHead = _Myhead;
         Node_b37a*& rRoot = pHead->_Parent;
         Node_b37a*& rLeftmost = pHead->_Left;
@@ -907,26 +909,26 @@ struct Map_b37a
 inline MapIter_b37a::MapIter_b37a(Node_b37a* _Pnode, const Map_b37a* _Plist) : _Mycont(0), _Ptr(_Pnode)
 {
     if (_Plist == 0)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Mycont = _Plist->_Myownedproxy;
 }
 
-extern Map_b37a DAT_011f8e2c;
+extern Map_b37a g_kBezierSplineCache;
 
 // @fnv 0x00b37a00
-// src: COMMUNITY 0x00b37a00
+// src: XBOX_RETAIL_PDB 0x00b37a00
 // pdb: CIdvBezierSpline::ClearCache | IdvSpline.obj | retail, upstream name already matches, high
 // pdb locals: i
 void __cdecl CIdvBezierSpline_ClearCache()
 {
-    for (MapIter_b37a it = DAT_011f8e2c.GetVtblAndValue(); it.AreValuesEqual_00b16830(DAT_011f8e2c.end()); it.ProcessAndReturnValue_00b3b100())
+    for (MapIter_b37a it = g_kBezierSplineCache.GetVtblAndValue(); it.Compare_00b16830(g_kBezierSplineCache.end()); it.Increment_00b3b100())
     {
-        delete it.EvaluateValue_00b3b090()->second;
-        it.EvaluateValue_00b3b090()->second = 0;
+        delete it.DereferenceMapIterator()->second;
+        it.DereferenceMapIterator()->second = 0;
     }
-    DAT_011f8e2c.ResetList();
+    g_kBezierSplineCache.ResetList();
 }
-}  // namespace fnv_00b37a00
+}  // namespace fnv_ClearCache
 
 struct ValueB380
 {
@@ -936,7 +938,7 @@ struct ValueB380
     ~ValueB380();
     void NormalizeData();
     ValueB380 ScaleData(float) const;
-    ValueB380 ProcessEntries_00b3c660(const ValueB380&) const;
+    ValueB380 AddSplinePoints(const ValueB380&) const;
     ValueB380 Subtract(const ValueB380&) const;
 };
 template <class T> struct VectorB380
@@ -956,10 +958,10 @@ template <class T> struct VectorB380
     T& at(unsigned index)
     {
         if (index >= unsigned(m10 - m0c))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return m0c[index];
     }
-    void UpdateFields_00b39100(const T&);
+    void PushBackElement(const T&);
     void PushBack(const T&);
 };
 struct OwnerB380
@@ -977,7 +979,7 @@ inline void FrameB380()
     (void)&unused;
 }
 // @fnv 0x00b380e0
-// src: COMMUNITY 0x00b380e0
+// src: XBOX_RETAIL_PDB 0x00b380e0
 // pdb: CIdvBezierSpline::AddControlPoint | IdvSpline.obj | retail, upstream name already matches, high
 // pdb params: afPoint, afTangent, fTangentLength
 // pdb locals: cTangent, cPoint, nLastEntry
@@ -989,67 +991,67 @@ void OwnerB380::CIdvBezierSpline_AddControlPoint(VecB37* afPoint, VecB37* afTang
     if (!m0c.empty())
     {
         unsigned index = m0c.size() - 1;
-        m6c.UpdateFields_00b39100(m0c.at(index).ProcessEntries_00b3c660(m24.at(index).ScaleData(m3c.at(index))));
-        m6c.UpdateFields_00b39100(a.Subtract(direction.ScaleData(fTangentLength)));
+        m6c.PushBackElement(m0c.at(index).AddSplinePoints(m24.at(index).ScaleData(m3c.at(index))));
+        m6c.PushBackElement(a.Subtract(direction.ScaleData(fTangentLength)));
     }
-    m0c.UpdateFields_00b39100(a);
-    m6c.UpdateFields_00b39100(a);
-    m24.UpdateFields_00b39100(direction);
+    m0c.PushBackElement(a);
+    m6c.PushBackElement(a);
+    m24.PushBackElement(direction);
     m3c.PushBack(fTangentLength);
     FrameB380();
 }
 
-inline float Lerp_b38f40(float a, float b, float t)
+inline float EvaluateBezierPoint(float a, float b, float t)
 {
     return a + (b - a) * t;
 }
 
-struct Pt_b38f40
+struct EvaluateBezierPoint_Pt
 {
     float x;
     float y;
 };
 
-struct Pos_b38f40 : public FUN_00b3c500
+struct EvaluateBezierPoint_Pos : public ConstructSplinePoint_Class
 {
-    Pos_b38f40(float a, float b) : FUN_00b3c500(a, b)
+    EvaluateBezierPoint_Pos(float a, float b) : ConstructSplinePoint_Class(a, b)
     {}
-    ~Pos_b38f40()
+    ~EvaluateBezierPoint_Pos()
     {}
 };
 
-class Spl_b38f40
+class EvaluateBezierPoint_Spl
 {
   public:
-    Pos_b38f40 ProcessAndReturnValue_00b38f40(Pt_b38f40* p0, Pt_b38f40* p1, Pt_b38f40* p2, Pt_b38f40* p3, float t);
+    EvaluateBezierPoint_Pos EvaluateBezierPoint_00b38f40(EvaluateBezierPoint_Pt* p0, EvaluateBezierPoint_Pt* p1, EvaluateBezierPoint_Pt* p2, EvaluateBezierPoint_Pt* p3, float t);
 };
 
 // @fnv 0x00b38f40
-// src: GUESS 0x00b38f40 (confidence: low)
+// src: GUESS 0x00b38f40 (confidence: high)
 // pdb: CIdvBezierSpline::SplineInterpolate | IdvSpline.obj | debug, object-file run extension, low
 // pdb params: cVec1, cVec2, cVec3, cVec4, x
 // pdb locals: c23, c34, c2334, c12, c1223
-Pos_b38f40 Spl_b38f40::ProcessAndReturnValue_00b38f40(Pt_b38f40* p0, Pt_b38f40* p1, Pt_b38f40* p2, Pt_b38f40* p3, float t)
+EvaluateBezierPoint_Pos EvaluateBezierPoint_Spl::EvaluateBezierPoint_00b38f40(EvaluateBezierPoint_Pt* p0, EvaluateBezierPoint_Pt* p1, EvaluateBezierPoint_Pt* p2, EvaluateBezierPoint_Pt* p3, float t)
 {
-    float g = Lerp_b38f40(p0->x, p1->x, t);
-    float bb = Lerp_b38f40(p0->y, p1->y, t);
-    float m = Lerp_b38f40(p1->x, p2->x, t);
-    float by = Lerp_b38f40(p1->y, p2->y, t);
-    float d = Lerp_b38f40(p2->x, p3->x, t);
-    float cy = Lerp_b38f40(p2->y, p3->y, t);
-    float ex = Lerp_b38f40(g, m, t);
-    float ax = Lerp_b38f40(bb, by, t);
-    float z = Lerp_b38f40(m, d, t);
-    float y4 = Lerp_b38f40(by, cy, t);
-    return Pos_b38f40(Lerp_b38f40(ex, z, t), Lerp_b38f40(ax, y4, t));
+    float g = EvaluateBezierPoint(p0->x, p1->x, t);
+    float bb = EvaluateBezierPoint(p0->y, p1->y, t);
+    float m = EvaluateBezierPoint(p1->x, p2->x, t);
+    float by = EvaluateBezierPoint(p1->y, p2->y, t);
+    float d = EvaluateBezierPoint(p2->x, p3->x, t);
+    float cy = EvaluateBezierPoint(p2->y, p3->y, t);
+    float ex = EvaluateBezierPoint(g, m, t);
+    float ax = EvaluateBezierPoint(bb, by, t);
+    float z = EvaluateBezierPoint(m, d, t);
+    float y4 = EvaluateBezierPoint(by, cy, t);
+    return EvaluateBezierPoint_Pos(EvaluateBezierPoint(ex, z, t), EvaluateBezierPoint(ax, y4, t));
 }
 
 // Reuses supplied independent string/error helper model with credit.
 // Supplied other-agent vector model reused withcredit; new swap/move helpers below.
 namespace asgnb36 {
 extern "C" size_t __cdecl strlen(const char* _Str);
-int FUN_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
-int FUN_00ec7c6b(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int acd100_memcpy_s_00ec7c66(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
+int CopyMemoryChecked(void* _Dst, unsigned int _Size, const void* _Src, unsigned int _Count);
 struct BxSecureTag
 {
 };
@@ -1057,12 +1059,12 @@ struct BxStrTraits
 {
     static char* _Copy_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c66(_First1, _Size, _First2, _Count);
+        acd100_memcpy_s_00ec7c66(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static char* _Move_s(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count)
     {
-        FUN_00ec7c6b(_First1, _Size, _First2, _Count);
+        CopyMemoryChecked(_First1, _Size, _First2, _Count);
         return _First1;
     }
     static unsigned int length(const char* _First)
@@ -1403,7 +1405,7 @@ struct TreeString
         return answer != 0 ? (int)answer : count < otherCount ? -1 : count == otherCount ? 0 : 1;
     }
 // src: GUESS 0x00ac9da0 (confidence: low)
-    int UpdateFields_00ac9da0(const TreeString& right) const
+    int compare_00ac9da0(const TreeString& right) const
     {
         const TreeString* receiver = this;
         return receiver->compare(0, receiver->length, right.data(), right.size());
@@ -1411,7 +1413,7 @@ struct TreeString
 };
 inline bool operator<(const TreeString& left, const TreeString& right)
 {
-    return left.UpdateFields_00ac9da0(right) < 0;
+    return left.compare_00ac9da0(right) < 0;
 }
 struct TreeValue
 {
@@ -1425,15 +1427,15 @@ struct TreeNode
     char color, nil;
 };
 struct HintTree;
-struct FUN_00b3b050
+struct ConstructCheckedIterator_Class
 {
     const HintTree* owner;
     TreeNode* node;
-    FUN_00b3b050() : owner(0), node(0)
+    ConstructCheckedIterator_Class() : owner(0), node(0)
     {}
-    FUN_00b3b050(TreeNode*, const HintTree*);
-    FUN_00b3b050& ProcessAndReturnValue_00b3b440();
-    FUN_00b3b050& ProcessAndReturnValue_00b3b100();
+    ConstructCheckedIterator_Class(TreeNode*, const HintTree*);
+    ConstructCheckedIterator_Class& DecrementIterator();
+    ConstructCheckedIterator_Class& Increment_00b3b100();
 
     TreeNode* _Mynode() const
     {
@@ -1443,35 +1445,35 @@ struct FUN_00b3b050
     {
         return owner != 0;
     }
-    bool sameContainer(const FUN_00b3b050& other) const
+    bool sameContainer(const ConstructCheckedIterator_Class& other) const
     {
         return owner == other.owner;
     }
-    bool equal(const FUN_00b3b050& other) const
+    bool equal(const ConstructCheckedIterator_Class& other) const
     {
         if (!(hasContainer() && sameContainer(other)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return node == other.node;
     }
 };
-struct TreeIterator : FUN_00b3b050
+struct TreeIterator : ConstructCheckedIterator_Class
 {
     TreeIterator()
     {}
-    bool EvaluateValue_00b2ac30(const TreeIterator&) const;
+    bool AreIteratorsEqual(const TreeIterator&) const;
 // src: GUESS 0x00b3b440 (confidence: low)
-    TreeIterator& ProcessAndReturnValue_00b3b440()
+    TreeIterator& DecrementIterator()
     {
-        FUN_00b3b050::ProcessAndReturnValue_00b3b440();
+        ConstructCheckedIterator_Class::DecrementIterator();
         return *this;
     }
 // src: GUESS 0x00b3b100 (confidence: low)
-    TreeIterator& ProcessAndReturnValue_00b3b100()
+    TreeIterator& Increment_00b3b100()
     {
-        FUN_00b3b050::ProcessAndReturnValue_00b3b100();
+        ConstructCheckedIterator_Class::Increment_00b3b100();
         return *this;
     }
-    TreeIterator(TreeNode* p, const HintTree* tree) : FUN_00b3b050(p, tree)
+    TreeIterator(TreeNode* p, const HintTree* tree) : ConstructCheckedIterator_Class(p, tree)
     {}
 };
 struct TreeInsertResult
@@ -1553,87 +1555,87 @@ struct HintTree
         unsigned maximum = (unsigned)-1 / sizeof(TreeValue);
         return maximum > 0 ? maximum : 1;
     }
-    TreeNode* AllocateStorage_00b3b330(TreeNode*, TreeNode*, TreeNode*, const TreeValue&, char);
-    void UpdateState_00b3b1d0(TreeNode*);
-    void UpdateFields_00b3b280(TreeNode*);
-    TreeIterator ProcessEntries_00b3ac00(bool, TreeNode*, const TreeValue&);
-    TreeInsertResult ProcessEntries_00b3a9b0(const TreeValue&);
-    TreeIterator ProcessAndReturnValue_00b398c0(TreeIterator where, const TreeValue& value);
+    TreeNode* CreateEntryInAllocatedStorage(TreeNode*, TreeNode*, TreeNode*, const TreeValue&, char);
+    void _Lrotate(TreeNode*);
+    void _Rrotate(TreeNode*);
+    TreeIterator InsertNodeAndRebalance(bool, TreeNode*, const TreeValue&);
+    TreeInsertResult InsertValue_00b3a9b0(const TreeValue&);
+    TreeIterator InsertWithHint(TreeIterator where, const TreeValue& value);
 };
 // @fnv 0x00b398c0
-// src: GUESS 0x00b398c0 (confidence: low)
-TreeIterator HintTree::ProcessAndReturnValue_00b398c0(TreeIterator where, const TreeValue& value)
+// src: GUESS 0x00b398c0 (confidence: high)
+TreeIterator HintTree::InsertWithHint(TreeIterator where, const TreeValue& value)
 {
     TreeIterator next;
     if (size() == 0)
-        return ProcessEntries_00b3ac00(true, head, value);
+        return InsertNodeAndRebalance(true, head, value);
     else if (false)
     {
         if (where.equal(begin()))
         {
             if (!(compare(_Key(where._Mynode()), _Kfn(value))))
-                return ProcessEntries_00b3ac00(true, where._Mynode(), value);
+                return InsertNodeAndRebalance(true, where._Mynode(), value);
         }
         else if (where.equal(end()))
         {
             if (!(compare(_Kfn(value), _Key(_Rmost()))))
-                return ProcessEntries_00b3ac00(false, _Rmost(), value);
+                return InsertNodeAndRebalance(false, _Rmost(), value);
         }
         else if (!(compare(_Key(where._Mynode()), _Kfn(value))) &&
-                 !(compare(_Kfn(value), _Key((next = where).ProcessAndReturnValue_00b3b440()._Mynode()))))
+                 !(compare(_Kfn(value), _Key((next = where).DecrementIterator()._Mynode()))))
         {
             if (_Isnil(_Right(next._Mynode())))
-                return ProcessEntries_00b3ac00(false, next._Mynode(), value);
+                return InsertNodeAndRebalance(false, next._Mynode(), value);
             else
-                return ProcessEntries_00b3ac00(true, where._Mynode(), value);
+                return InsertNodeAndRebalance(true, where._Mynode(), value);
         }
         else if (!(compare(_Kfn(value), _Key(where._Mynode()))) &&
-                 ((next = where).ProcessAndReturnValue_00b3b100().equal(end()) || !(compare(_Key(next._Mynode()), _Kfn(value)))))
+                 ((next = where).Increment_00b3b100().equal(end()) || !(compare(_Key(next._Mynode()), _Kfn(value)))))
         {
             if (_Isnil(_Right(where._Mynode())))
-                return ProcessEntries_00b3ac00(false, where._Mynode(), value);
+                return InsertNodeAndRebalance(false, where._Mynode(), value);
             else
-                return ProcessEntries_00b3ac00(true, next._Mynode(), value);
+                return InsertNodeAndRebalance(true, next._Mynode(), value);
         }
     }
     else
     {
-        if (where.EvaluateValue_00b2ac30(begin()))
+        if (where.AreIteratorsEqual(begin()))
         {
             if (compare(_Kfn(value), _Key(where._Mynode())))
-                return ProcessEntries_00b3ac00(true, where._Mynode(), value);
+                return InsertNodeAndRebalance(true, where._Mynode(), value);
         }
-        else if (where.EvaluateValue_00b2ac30(end()))
+        else if (where.AreIteratorsEqual(end()))
         {
             if (compare(_Key(_Rmost()), _Kfn(value)))
-                return ProcessEntries_00b3ac00(false, _Rmost(), value);
+                return InsertNodeAndRebalance(false, _Rmost(), value);
         }
         else if (compare(_Kfn(value), _Key(where._Mynode())) &&
-                 compare(_Key((next = where).ProcessAndReturnValue_00b3b440()._Mynode()), _Kfn(value)))
+                 compare(_Key((next = where).DecrementIterator()._Mynode()), _Kfn(value)))
         {
             if (_Isnil(_Right(next._Mynode())))
-                return ProcessEntries_00b3ac00(false, next._Mynode(), value);
+                return InsertNodeAndRebalance(false, next._Mynode(), value);
             else
-                return ProcessEntries_00b3ac00(true, where._Mynode(), value);
+                return InsertNodeAndRebalance(true, where._Mynode(), value);
         }
         else if (compare(_Key(where._Mynode()), _Kfn(value)) &&
-                 ((next = where).ProcessAndReturnValue_00b3b100().EvaluateValue_00b2ac30(end()) || compare(_Kfn(value), _Key(next._Mynode()))))
+                 ((next = where).Increment_00b3b100().AreIteratorsEqual(end()) || compare(_Kfn(value), _Key(next._Mynode()))))
         {
             if (_Isnil(_Right(where._Mynode())))
-                return ProcessEntries_00b3ac00(false, where._Mynode(), value);
+                return InsertNodeAndRebalance(false, where._Mynode(), value);
             else
-                return ProcessEntries_00b3ac00(true, next._Mynode(), value);
+                return InsertNodeAndRebalance(true, next._Mynode(), value);
         }
     }
-    return ProcessEntries_00b3a9b0(value).first;
+    return InsertValue_00b3a9b0(value).first;
 }
 
 // src: GUESS 0x00b3ac00 (confidence: low)
-inline TreeIterator HintTree::ProcessEntries_00b3ac00(bool addLeft, TreeNode* parent, const TreeValue& value)
+inline TreeIterator HintTree::InsertNodeAndRebalance(bool addLeft, TreeNode* parent, const TreeValue& value)
 {
     if (max_size() - 1 <= count)
         throw asgnb36::BxLengthError("map/set<T> too long");
-    TreeNode* added = AllocateStorage_00b3b330(head, parent, head, value, 0);
+    TreeNode* added = CreateEntryInAllocatedStorage(head, parent, head, value, 0);
     ++count;
     if (parent == head)
     {
@@ -1670,11 +1672,11 @@ inline TreeIterator HintTree::ProcessEntries_00b3ac00(bool addLeft, TreeNode* pa
                 if (node == _Right(_Parent(node)))
                 {
                     node = _Parent(node);
-                    UpdateState_00b3b1d0(node);
+                    _Lrotate(node);
                 }
                 _Color(_Parent(node)) = 1;
                 _Color(_Parent(_Parent(node))) = 0;
-                UpdateFields_00b3b280(_Parent(_Parent(node)));
+                _Rrotate(_Parent(_Parent(node)));
             }
         }
         else
@@ -1692,11 +1694,11 @@ inline TreeIterator HintTree::ProcessEntries_00b3ac00(bool addLeft, TreeNode* pa
                 if (node == _Left(_Parent(node)))
                 {
                     node = _Parent(node);
-                    UpdateFields_00b3b280(node);
+                    _Rrotate(node);
                 }
                 _Color(_Parent(node)) = 1;
                 _Color(_Parent(_Parent(node))) = 0;
-                UpdateState_00b3b1d0(_Parent(_Parent(node)));
+                _Lrotate(_Parent(_Parent(node)));
             }
         }
     }
@@ -1704,7 +1706,7 @@ inline TreeIterator HintTree::ProcessEntries_00b3ac00(bool addLeft, TreeNode* pa
     return TreeIterator(added, this);
 }
 
-namespace fnv_00b3a9b0 {
+namespace fnv_InsertValue {
 inline void Dead1()
 {
     int d0;
@@ -1757,15 +1759,15 @@ inline void Dead21()
     int d20;
 }
 
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 struct StrQ
 {
     int m[7];
-    int UpdateFields_00ac9da0(const StrQ& r) const;
+    int compare_00ac9da0(const StrQ& r) const;
 };
 inline bool operator<(const StrQ& l, const StrQ& r)
 {
-    return l.UpdateFields_00ac9da0(r) < 0;
+    return l.compare_00ac9da0(r) < 0;
 }
 struct ValQ
 {
@@ -1782,14 +1784,14 @@ struct NodeQ
     char _Isnil;
 };
 struct TreeQ;
-struct FUN_00b3b050
+struct ConstructCheckedIterator_Class
 {
     TreeQ* _Mycont;
     NodeQ* _Ptr;
-    FUN_00b3b050()
+    ConstructCheckedIterator_Class()
     {}
-    FUN_00b3b050(NodeQ* p, TreeQ* c);
-    FUN_00b3b050& ProcessAndReturnValue_00b3b440();
+    ConstructCheckedIterator_Class(NodeQ* p, TreeQ* c);
+    ConstructCheckedIterator_Class& DecrementIterator();
     NodeQ* _Mynode() const
     {
         return _Ptr;
@@ -1798,22 +1800,22 @@ struct FUN_00b3b050
     {
         return _Mycont != 0;
     }
-    bool _Same_container(const FUN_00b3b050& r) const
+    bool _Same_container(const ConstructCheckedIterator_Class& r) const
     {
         return _Mycont == r._Mycont;
     }
-    bool operator==(const FUN_00b3b050& r) const
+    bool operator==(const ConstructCheckedIterator_Class& r) const
     {
         if (!(_Has_container() && _Same_container(r)))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return _Ptr == r._Ptr;
     }
 };
 struct PairQ
 {
-    FUN_00b3b050 first;
+    ConstructCheckedIterator_Class first;
     bool second;
-    PairQ(const FUN_00b3b050& a, const bool& b) : first(a), second(b)
+    PairQ(const ConstructCheckedIterator_Class& a, const bool& b) : first(a), second(b)
     {}
 };
 struct TreeQ
@@ -1856,16 +1858,16 @@ struct TreeQ
     {
         return _Left(_Myhead);
     }
-    FUN_00b3b050 begin()
+    ConstructCheckedIterator_Class begin()
     {
-        return FUN_00b3b050(_Lmost(), this);
+        return ConstructCheckedIterator_Class(_Lmost(), this);
     }
-    FUN_00b3b050 ProcessEntries_00b3ac00(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val);
-    PairQ ProcessEntries_00b3a9b0(const ValQ& _Val);
+    ConstructCheckedIterator_Class InsertNodeAndRebalance(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val);
+    PairQ InsertValue_00b3a9b0(const ValQ& _Val);
 };
 // @fnv 0x00b3a9b0
-// src: GUESS 0x00b3a9b0 (confidence: low)
-PairQ TreeQ::ProcessEntries_00b3a9b0(const ValQ& _Val)
+// src: GUESS 0x00b3a9b0 (confidence: high)
+PairQ TreeQ::InsertValue_00b3a9b0(const ValQ& _Val)
 {
     NodeQ* _Trynode = _Root();
     NodeQ* _Wherenode = _Myhead;
@@ -1879,27 +1881,27 @@ PairQ TreeQ::ProcessEntries_00b3a9b0(const ValQ& _Val)
     if (_Multi)
     {
         Dead20();
-        return PairQ(ProcessEntries_00b3ac00(_Addleft, _Wherenode, _Val), true);
+        return PairQ(InsertNodeAndRebalance(_Addleft, _Wherenode, _Val), true);
     }
     else
     {
-        FUN_00b3b050 _Where = FUN_00b3b050(_Wherenode, this);
+        ConstructCheckedIterator_Class _Where = ConstructCheckedIterator_Class(_Wherenode, this);
         if (!_Addleft)
             ;
         else if (_Where == begin())
-            return PairQ(ProcessEntries_00b3ac00(true, _Wherenode, _Val), true);
+            return PairQ(InsertNodeAndRebalance(true, _Wherenode, _Val), true);
         else
-            _Where.ProcessAndReturnValue_00b3b440();
+            _Where.DecrementIterator();
         if (_Key(_Where._Mynode()) < _Kfn(_Val))
         {
             Dead1();
-            return PairQ(ProcessEntries_00b3ac00(_Addleft, _Wherenode, _Val), true);
+            return PairQ(InsertNodeAndRebalance(_Addleft, _Wherenode, _Val), true);
         }
         else
             return PairQ(_Where, false);
     }
 }
-}  // namespace fnv_00b3a9b0
+}  // namespace fnv_InsertValue
 
 // pdb: class Key, size 0x8 (here 0x1c), 2 members
 struct Key
@@ -1931,7 +1933,7 @@ struct Key
         return answer != 0 ? (int)answer : count < otherCount ? -1 : count == otherCount ? 0 : 1;
     }
 // src: GUESS 0x00ac9da0 (confidence: low)
-    int UpdateFields_00ac9da0(const Key& right) const
+    int compare_00ac9da0(const Key& right) const
     {
         const Key* receiver = this;
         return receiver->compare(0, receiver->length, right.data(), right.size());
@@ -1946,7 +1948,7 @@ struct Node
 };
 inline bool operator<(const Key& left, const Key& right)
 {
-    return left.UpdateFields_00ac9da0(right) < 0;
+    return left.compare_00ac9da0(right) < 0;
 }
 struct Less
 {
@@ -1960,11 +1962,11 @@ struct Tree
     Less compare;
     unsigned unk04, unk08, unk0c, unk10, unk14;
     Node* head;
-    Node* ProcessEntries_00b3afe0(const Key& key);
+    Node* FindLowerBoundNode(const Key& key);
 };
 // @fnv 0x00b3afe0
-// src: GUESS 0x00b3afe0 (confidence: low)
-Node* Tree::ProcessEntries_00b3afe0(const Key& key)
+// src: GUESS 0x00b3afe0 (confidence: high)
+Node* Tree::FindLowerBoundNode(const Key& key)
 {
     Node* node = head->parent;
     Node* lowerBound = head;
@@ -2406,16 +2408,16 @@ template <class _Ty> class _Tree_const_iteratorS : public _BiditS<_Ty>
     typedef typename _Myt::_Nodeptr _Nodeptr;
     _Nodeptr _Ptr;
 };
-class FUN_00b3b090_Iterator : public _Tree_const_iteratorS<ValT>
+class DereferenceMapIterator_Iterator : public _Tree_const_iteratorS<ValT>
 {
   public:
-    const ValT& EvaluateValue_00b3b090() const;
+    const ValT& DereferenceMapIterator() const;
 };
 
 // @fnv 0x00b3b090
-// src: GUESS 0x00b3b090 (confidence: low)
+// src: GUESS 0x00b3b090 (confidence: high)
 // pdb: std::_Tree_iterator<std::_Tree_val<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> >,0> > >::~_Tree_iterator<std::_Tree_val<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> >,0> > > | IdvSpline.obj | debug, call graph (shared callers), low
-const ValT& FUN_00b3b090_Iterator::EvaluateValue_00b3b090() const
+const ValT& DereferenceMapIterator_Iterator::DereferenceMapIterator() const
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoS();
@@ -2424,7 +2426,7 @@ const ValT& FUN_00b3b090_Iterator::EvaluateValue_00b3b090() const
     return (_Ptr->_Myval);
 }
 
-namespace fnv_00b3b440 {
+namespace fnv_DecrementIterator {
 struct input_iterator_tagS
 {
 };
@@ -2834,15 +2836,15 @@ template <class _Ty> class _Tree_const_iteratorS : public _BiditS<_Ty>
     typedef typename _Myt::_Nodeptr _Nodeptr;
     _Nodeptr _Ptr;
 };
-class FUN_00b3b440_Iterator : public _Tree_const_iteratorS<ValT>
+class DecrementIterator_Iterator : public _Tree_const_iteratorS<ValT>
 {
   public:
-    void ProcessAndReturnValue_00b3b440();
+    void DecrementIterator();
 };
 
 // @fnv 0x00b3b440
-// src: GUESS 0x00b3b440 (confidence: low)
-void FUN_00b3b440_Iterator::ProcessAndReturnValue_00b3b440()
+// src: GUESS 0x00b3b440 (confidence: high)
+void DecrementIterator_Iterator::DecrementIterator()
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoS();
@@ -2869,9 +2871,9 @@ void FUN_00b3b440_Iterator::ProcessAndReturnValue_00b3b440()
             _Ptr = _Pnode;
     }
 }
-}  // namespace fnv_00b3b440
+}  // namespace fnv_DecrementIterator
 
-namespace fnv_00b3b5a0 {
+namespace fnv_CopyConstructRange {
 struct input_iterator_tagS
 {
 };
@@ -3219,15 +3221,15 @@ _FwdIt _Uninit_copyS(_InIt _First, _InIt _Last, _FwdIt _Dest, _Alloc& _Al, _Nons
                      _Range_checked_iterator_tagS);
 
 // @fnv 0x00b3b5a0
-// src: GUESS 0x00b3b5a0 (confidence: low)
-ElemB5A0* __cdecl Object_ProcessAndReturnValue_00b3b5a0(ElemB5A0* _First, ElemB5A0* _Last, ElemB5A0* _Dest, allocatorS<ElemB5A0>& _Al)
+// src: GUESS 0x00b3b5a0 (confidence: medium)
+ElemB5A0* __cdecl CopyConstructRange(ElemB5A0* _First, ElemB5A0* _Last, ElemB5A0* _Dest, allocatorS<ElemB5A0>& _Al)
 {
     return (_Uninit_copyS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Ptr_catS(_First, _Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00b3b5a0
+}  // namespace fnv_CopyConstructRange
 
-void FormHeapFreeAndLog_00401030(void* p);
+void TESFile_FreeDecompressedBuffer(void* p);
 inline void* operator new(unsigned int, void* p)
 {
     return p;
@@ -3249,8 +3251,8 @@ inline void Construct(ElQ* p, const ElQ& v)
     ::new (vp) ElQ(v);
 }
 // @fnv 0x00b3b5f0
-// src: GUESS 0x00b3b5f0 (confidence: low)
-void Idvspline_ProcessEntries_00b3b5f0(ElQ* first, unsigned int n, const ElQ& val)
+// src: GUESS 0x00b3b5f0 (confidence: high)
+void FillConstructSplineElements(ElQ* first, unsigned int n, const ElQ& val)
 {
     ElQ* next = first;
     try
@@ -3266,7 +3268,7 @@ void Idvspline_ProcessEntries_00b3b5f0(ElQ* first, unsigned int n, const ElQ& va
     }
 }
 
-namespace fnv_00b3b6f0 {
+namespace fnv_UninitializedMoveSplineElements {
 struct input_iterator_tagS
 {
 };
@@ -3646,15 +3648,15 @@ struct ElemMOVE
     int unk04;
 };
 // @fnv 0x00b3b6f0
-// src: GUESS 0x00b3b6f0 (confidence: low)
-ElemMOVE* __cdecl Idvspline_EvaluateValue_00b3b6f0(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
+// src: GUESS 0x00b3b6f0 (confidence: medium)
+ElemMOVE* __cdecl UninitializedMoveSplineElements(ElemMOVE* _First, ElemMOVE* _Last, ElemMOVE* _Dest, allocatorS<ElemMOVE>& _Al)
 {
     return (_Uninit_moveS(_Checked_baseS(_First), _Checked_baseS(_Last), _Dest, _Al, _Move_catS(_Dest),
                           _Range_checked_iterator_tagS()));
 }
-}  // namespace fnv_00b3b6f0
+}  // namespace fnv_UninitializedMoveSplineElements
 
-namespace fnv_00b3b880 {
+namespace fnv_AllocateHeadNode {
 inline void* __cdecl operator new(unsigned int, void* where)
 {
     return where;
@@ -3816,12 +3818,12 @@ struct Tree
         return _Pnode->_Isnil;
     }
 
-    NodeX* ReleaseStorage_00b3b880();
+    NodeX* AllocateHeadNode();
 };
 
 // @fnv 0x00b3b880
-// src: GUESS 0x00b3b880 (confidence: low)
-NodeX* Tree::ReleaseStorage_00b3b880()
+// src: GUESS 0x00b3b880 (confidence: high)
+NodeX* Tree::AllocateHeadNode()
 {
     NodeX* _Wherenode = this->_Alnod.allocate(1);
     int _Linkcnt = 0;
@@ -3846,7 +3848,7 @@ NodeX* Tree::ReleaseStorage_00b3b880()
     _Isnil(_Wherenode) = 0;
     return _Wherenode;
 }
-}  // namespace fnv_00b3b880
+}  // namespace fnv_AllocateHeadNode
 
 void __cdecl operator delete(void*);
 void CopyStringStorage(char*, unsigned int, const char*, unsigned int);
@@ -4052,7 +4054,7 @@ template <class Value> struct EraseTree
         const_iterator(_Nodeptr _Pnode, const EraseTree* _Plist) : _Ptr(_Pnode)
         {
             if (_Plist == 0)
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             this->_Set_container(_Plist);
         }
         _Nodeptr _Mynode() const
@@ -4062,11 +4064,11 @@ template <class Value> struct EraseTree
         void Increment()
         {
             if (!_Has_container())
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             _Nodeptr _Node = _Ptr;
             if (_Isnil(_Node))
             {
-                FUN_00ec7c56();
+                InvalidParameterNoInfoS_00ec7c56();
             }
             else if (!_Isnil(_Right(_Ptr)))
             {
@@ -4140,13 +4142,13 @@ template <class Value> struct EraseTree
         _Parent(_Wherenode) = _Pnode;
     }
 
-    iterator ReleaseEntries_00b3bd80(const_iterator _Where);
+    iterator std__Tree_std__Tmap_traits_std_basic_string_char_std_char_traits_char_std_allocator_char_CIdvBezierSpline_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_CIdvBezierSpline_0_erase(const_iterator _Where);
 };
 // @fnv 0x00b3bd80
-// src: GUESS 0x00b3bd80 (confidence: low)
+// src: XBOX_RETAIL_PDB 0x00b3bd80
 // pdb: std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> >,0> >::erase | IdvSpline.obj | retail, unique string literal, high
 // pdb params: _First, _Last
-template <class Value> typename EraseTree<Value>::iterator EraseTree<Value>::ReleaseEntries_00b3bd80(const_iterator _Where)
+template <class Value> typename EraseTree<Value>::iterator EraseTree<Value>::std__Tree_std__Tmap_traits_std_basic_string_char_std_char_traits_char_std_allocator_char_CIdvBezierSpline_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_CIdvBezierSpline_0_erase(const_iterator _Where)
 
 {  // erase element at _Where
 
@@ -4303,9 +4305,9 @@ template <class Value> typename EraseTree<Value>::iterator EraseTree<Value>::Rel
     return (_Make_iter(_Where));  // return successor iterator
 }
 
-template EraseTree<int>::iterator EraseTree<int>::ReleaseEntries_00b3bd80(EraseTree<int>::const_iterator);
+template EraseTree<int>::iterator EraseTree<int>::std__Tree_std__Tmap_traits_std_basic_string_char_std_char_traits_char_std_allocator_char_CIdvBezierSpline_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_CIdvBezierSpline_0_erase(EraseTree<int>::const_iterator);
 
-unsigned int __cdecl FUN_00ec7c56(void);
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56(void);
 
 static const float kStep = 1.0f / 499.0f;
 
@@ -4314,16 +4316,16 @@ struct SplineVec
     int unk00;
     int unk04;
     int unk08;
-    FUN_00b3c500* m_kRayStart;
-    FUN_00b3c500* m_kRayEnd;
-    FUN_00b3c500* m_eos;
+    ConstructSplinePoint_Class* m_kRayStart;
+    ConstructSplinePoint_Class* m_kRayEnd;
+    ConstructSplinePoint_Class* m_eos;
 };
 
-struct GlobalObject_00b3f100
+struct CIdvRandom_GlobalObject
 {
-    GlobalObject_00b3f100();
-    ~GlobalObject_00b3f100();
-    float FUN_00b3f130(float, float);
+    CIdvRandom_GlobalObject();
+    ~CIdvRandom_GlobalObject();
+    float GetUniform(float, float);
 };
 
 inline float LerpF(float a, float b, float t)
@@ -4331,7 +4333,7 @@ inline float LerpF(float a, float b, float t)
     return a + (b - a) * t;
 }
 
-struct FUN_00b37ad0_class
+struct Evaluate_Class
 {
     float m_kMinimumCorner;
     float m_kMaximumCorner;
@@ -4360,11 +4362,11 @@ struct FUN_00b37ad0_class
 };
 
 // @fnv 0x00b37ad0
-// src: COMMUNITY 0x00b37ad0
+// src: XBOX_RETAIL_PDB 0x00b37ad0
 // pdb: CIdvBezierSpline::Evaluate | IdvSpline.obj | retail, upstream name already matches, high
 // pdb params: fPercent
 // pdb locals: fValue, nClosest, fInterpPercent
-float FUN_00b37ad0_class::CIdvBezierSpline_Evaluate(float fPercent)
+float Evaluate_Class::CIdvBezierSpline_Evaluate(float fPercent)
 {
     float pItem;
     pItem = 0.0f;
@@ -4381,8 +4383,8 @@ float FUN_00b37ad0_class::CIdvBezierSpline_Evaluate(float fPercent)
                 SplineVec* samples;
                 samples = &m_vec;
                 if ((unsigned int)idx >= (unsigned int)(samples->m_kRayEnd - samples->m_kRayStart))
-                    FUN_00ec7c56();
-                FUN_00b3c500* next;
+                    InvalidParameterNoInfoS_00ec7c56();
+                ConstructSplinePoint_Class* next;
                 next = &samples->m_kRayStart[idx];
                 pItem = next->f04;
             }
@@ -4392,27 +4394,27 @@ float FUN_00b37ad0_class::CIdvBezierSpline_Evaluate(float fPercent)
                 unsigned long pCurr = 1 + idx;
                 SplineVec* index = &m_vec;
                 if ((unsigned int)pCurr >= (unsigned int)(index->m_kRayEnd - index->m_kRayStart))
-                    FUN_00ec7c56();
-                FUN_00b3c500* nextIndex = &index->m_kRayStart[pCurr];
+                    InvalidParameterNoInfoS_00ec7c56();
+                ConstructSplinePoint_Class* nextIndex = &index->m_kRayStart[pCurr];
                 SplineVec* pVec4;
                 pVec4 = &m_vec;
                 if ((unsigned int)idx >= (unsigned int)(pVec4->m_kRayEnd - pVec4->m_kRayStart))
-                    FUN_00ec7c56();
-                FUN_00b3c500* v0 = &pVec4->m_kRayStart[idx];
+                    InvalidParameterNoInfoS_00ec7c56();
+                ConstructSplinePoint_Class* v0 = &pVec4->m_kRayStart[idx];
                 pItem = LerpF(v0->f04, nextIndex->f04, fraction);
             }
             pItem = (m_kMaximumCorner - m_kMinimumCorner) * pItem + m_kMinimumCorner;
-            static GlobalObject_00b3f100 s_noise;
-            pItem += s_noise.FUN_00b3f130(-m_noise, m_noise);
+            static CIdvRandom_GlobalObject s_noise;
+            pItem += s_noise.GetUniform(-m_noise, m_noise);
         }
     }
     return pItem;
 }
 
-namespace fnv_00b397f0 {
+namespace fnv__Tidy {
 void operator delete(void*);
 
-class GlobalObject_00b3f100
+class CIdvRandom_GlobalObject
 {
   public:
     int unk00;
@@ -4421,50 +4423,50 @@ class GlobalObject_00b3f100
     int unk0c;
     int unk10;
     int unk14;
-    ~GlobalObject_00b3f100();
+    ~CIdvRandom_GlobalObject();
 };
 
-class Cont_00b397f0
+class _Tidy_Cont
 {
   public:
     int unk00;
     int unk04;
     int unk08;
-    GlobalObject_00b3f100* myFirst;
-    GlobalObject_00b3f100* myLast;
-    GlobalObject_00b3f100* myEnd;
-    void UpdateState_00b397f0();
+    CIdvRandom_GlobalObject* myFirst;
+    CIdvRandom_GlobalObject* myLast;
+    CIdvRandom_GlobalObject* myEnd;
+    void _Tidy();
 };
 
 // @fnv 0x00b397f0
 // src: GUESS 0x00b397f0 (confidence: low)
-void Cont_00b397f0::UpdateState_00b397f0()
+void _Tidy_Cont::_Tidy()
 {
     if (this->myFirst != 0)
     {
-        GlobalObject_00b3f100* rangeLast5 = this->myLast;
-        GlobalObject_00b3f100* rangeFirst4 = this->myFirst;
-        GlobalObject_00b3f100* last2 = rangeLast5;
-        GlobalObject_00b3f100* first4 = rangeFirst4;
+        CIdvRandom_GlobalObject* rangeLast5 = this->myLast;
+        CIdvRandom_GlobalObject* rangeFirst4 = this->myFirst;
+        CIdvRandom_GlobalObject* last2 = rangeLast5;
+        CIdvRandom_GlobalObject* first4 = rangeFirst4;
         bool _tagSrc;
         bool tag = _tagSrc;
-        GlobalObject_00b3f100* lastIt2 = last2;
-        GlobalObject_00b3f100* it3 = first4;
+        CIdvRandom_GlobalObject* lastIt2 = last2;
+        CIdvRandom_GlobalObject* it3 = first4;
         for (; it3 != lastIt2; it3 = it3 + 1)
         {
-            it3->~GlobalObject_00b3f100();
+            it3->~CIdvRandom_GlobalObject();
         }
         int kCount = this->myEnd - this->myFirst;
-        GlobalObject_00b3f100* delPtr4 = this->myFirst;
+        CIdvRandom_GlobalObject* delPtr4 = this->myFirst;
         operator delete(delPtr4);
     }
     this->myFirst = 0;
     this->myLast = 0;
     this->myEnd = 0;
 }
-}  // namespace fnv_00b397f0
+}  // namespace fnv__Tidy
 
-namespace fnv_00b3ac00 {
+namespace fnv_InsertNodeAndRebalance {
 inline void Dead2()
 {
     int d0;
@@ -4476,36 +4478,36 @@ inline void Dead3()
     int d1;
     int d2;
 }
-unsigned int __cdecl FUN_00ec7c56();
-void __stdcall FUN_00ec7894(void* p, void* t);
-extern int DAT_010173dc;
-extern int DAT_01140cb0;
-struct FUN_0044a4c0
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
+void __stdcall __CxxThrowException_00ec7894(void* p, void* t);
+extern int length_error_std_vtable;
+extern int g_kLengthErrorThrowInfo;
+struct CIdvFilename
 {
     int m[7];
-    FUN_0044a4c0(const char* s);
-    void fopen_0044a730(bool b, unsigned int n);
-    ~FUN_0044a4c0()
+    CIdvFilename(const char* s);
+    void _Tidy_0044a730(bool b, unsigned int n);
+    ~CIdvFilename()
     {
-        fopen_0044a730(true, 0);
+        _Tidy_0044a730(true, 0);
     }
 };
-struct FUN_0044a310
+struct ConstructExceptionWithMember_Class
 {
     void* vt;
     int m[9];
-    FUN_0044a310(const FUN_0044a4c0& s);
+    ConstructExceptionWithMember_Class(const CIdvFilename& s);
 };
-struct LenErrQ : FUN_0044a310
+struct LenErrQ : ConstructExceptionWithMember_Class
 {
-    LenErrQ(const FUN_0044a4c0& s) : FUN_0044a310(s)
+    LenErrQ(const CIdvFilename& s) : ConstructExceptionWithMember_Class(s)
     {
-        vt = &DAT_010173dc;
+        vt = &length_error_std_vtable;
     }
 };
 inline void ThrowLen(const LenErrQ& _Ex)
 {
-    FUN_00ec7894((void*)&_Ex, &DAT_01140cb0);
+    __CxxThrowException_00ec7894((void*)&_Ex, &g_kLengthErrorThrowInfo);
 }
 struct ValQ
 {
@@ -4569,19 +4571,19 @@ struct TreeQ
         return (0 < _Count ? _Count : 1);
     }
     NodeQ* CreateEntryInAllocatedStorage(NodeQ* _Larg, NodeQ* _Parg, NodeQ* _Rarg, const ValQ& _Val, char _Carg);
-    void UpdateFields_00ad1800(NodeQ* _Wherenode);
-    void UpdateState_00ad18b0(NodeQ* _Wherenode);
-    IterQ ProcessEntries_00b3ac00(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val);
+    void RotateTreeLeft(NodeQ* _Wherenode);
+    void RotateTreeRight(NodeQ* _Wherenode);
+    IterQ InsertNodeAndRebalance(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val);
 };
 inline IterQ::IterQ(NodeQ* p, const TreeQ* t) : _Myaux(0), _Ptr(p)
 {
     if (!(t != 0))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     _Myaux = t->_Myownedaux;
 }
 // @fnv 0x00b3ac00
-// src: GUESS 0x00b3ac00 (confidence: low)
-IterQ TreeQ::ProcessEntries_00b3ac00(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val)
+// src: GUESS 0x00b3ac00 (confidence: high)
+IterQ TreeQ::InsertNodeAndRebalance(bool _Addleft, NodeQ* _Wherenode, const ValQ& _Val)
 {
     if (max_size() - 1 <= _Mysize)
     {
@@ -4623,12 +4625,12 @@ IterQ TreeQ::ProcessEntries_00b3ac00(bool _Addleft, NodeQ* _Wherenode, const Val
                 if (_Pnode == _Right(_Parent(_Pnode)))
                 {
                     _Pnode = _Parent(_Pnode);
-                    UpdateFields_00ad1800(_Pnode);
+                    RotateTreeLeft(_Pnode);
                 }
                 _Color(_Parent(_Pnode)) = 1;
                 Dead3();
                 _Color(_Parent(_Parent(_Pnode))) = 0;
-                UpdateState_00ad18b0(_Parent(_Parent(_Pnode)));
+                RotateTreeRight(_Parent(_Parent(_Pnode)));
             }
         }
         else
@@ -4647,21 +4649,21 @@ IterQ TreeQ::ProcessEntries_00b3ac00(bool _Addleft, NodeQ* _Wherenode, const Val
                 if (_Pnode == _Left(_Parent(_Pnode)))
                 {
                     _Pnode = _Parent(_Pnode);
-                    UpdateState_00ad18b0(_Pnode);
+                    RotateTreeRight(_Pnode);
                 }
                 _Color(_Parent(_Pnode)) = 1;
                 Dead2();
                 _Color(_Parent(_Parent(_Pnode))) = 0;
-                UpdateFields_00ad1800(_Parent(_Parent(_Pnode)));
+                RotateTreeLeft(_Parent(_Parent(_Pnode)));
             }
         }
     Dead3();
     _Color(_Root()) = 1;
     return (IterQ(_Newnode, this));
 }
-}  // namespace fnv_00b3ac00
+}  // namespace fnv_InsertNodeAndRebalance
 
-namespace fnv_00b3b100 {
+namespace fnv_Increment {
 struct input_iterator_tagS
 {
 };
@@ -5071,15 +5073,15 @@ template <class _Ty> class _Tree_const_iteratorS : public _BiditS<_Ty>
     typedef typename _Myt::_Nodeptr _Nodeptr;
     _Nodeptr _Ptr;
 };
-class FUN_00b3b100_Iterator : public _Tree_const_iteratorS<ValB100>
+class Increment_Iterator : public _Tree_const_iteratorS<ValB100>
 {
   public:
-    void ProcessAndReturnValue_00b3b100();
+    void Increment_00b3b100();
 };
 
 // @fnv 0x00b3b100
 // src: GUESS 0x00b3b100 (confidence: low)
-void FUN_00b3b100_Iterator::ProcessAndReturnValue_00b3b100()
+void Increment_Iterator::Increment_00b3b100()
 {
     if (!(this->_Has_container()))
         InvalidParameterNoInfoS();
@@ -5097,10 +5099,10 @@ void FUN_00b3b100_Iterator::ProcessAndReturnValue_00b3b100()
         _Ptr = _Pnode;
     }
 }
-}  // namespace fnv_00b3b100
+}  // namespace fnv_Increment
 
-namespace fnv_00b3b330 {
-extern const unsigned int DAT_010173f0;
+namespace fnv_CreateEntryInAllocatedStorage {
+extern const unsigned int npos_010173f0_2;
 extern void __cdecl operator delete(void*) throw();
 void __cdecl CopyChars(char*, unsigned int, const char*, unsigned int);
 void __cdecl MoveChars(char*, unsigned int, const char*, unsigned int);
@@ -5149,7 +5151,7 @@ struct string
         CharTraits::assign(_Myptr()[_Mysize = _Newsize], char());
     }
 // src: XBOX_PDB 0x0044a730
-    void fopen_0044a730(bool _Built = false, unsigned int _Newsize = 0)
+    void _Tidy_0044a730(bool _Built = false, unsigned int _Newsize = 0)
     {
         if (!_Built)
             ;
@@ -5167,7 +5169,7 @@ struct string
     {
         return _Mysize;
     }
-    string& erase(unsigned int _Off, unsigned int _Count = DAT_010173f0)
+    string& erase(unsigned int _Off, unsigned int _Count = npos_010173f0_2)
     {
         if (_Mysize < _Off)
             RangeError();
@@ -5194,7 +5196,7 @@ struct string
         if (_Myres < _Newsize)
             _Copy(_Newsize, _Mysize);
         else if (_Trim && _Newsize < 16)
-            fopen_0044a730(true, _Newsize < _Mysize ? _Newsize : _Mysize);
+            _Tidy_0044a730(true, _Newsize < _Mysize ? _Newsize : _Mysize);
         else if (_Newsize == 0)
             _Eos(0);
         return 0 < _Newsize;
@@ -5217,8 +5219,8 @@ struct string
     }
     string(const string& _Right)
     {
-        fopen_0044a730();
-        AssignSubstring(_Right, 0, DAT_010173f0);
+        _Tidy_0044a730();
+        AssignSubstring(_Right, 0, npos_010173f0_2);
     }
 };
 template <class T1, class T2> struct pair
@@ -5281,13 +5283,13 @@ inline TreeNode* __cdecl AllocateNode(unsigned int _Count, const void*)
 
 struct TreeClass
 {
-    TreeNode* AllocateStorage_00b3b330(TreeNode* _Larg, TreeNode* _Parg, TreeNode* _Rarg,
+    TreeNode* CreateEntryInAllocatedStorage(TreeNode* _Larg, TreeNode* _Parg, TreeNode* _Rarg,
                            const std::pair<const std::string, int>& _Val, char _Carg);
 };
 
 // @fnv 0x00b3b330
 // src: GUESS 0x00b3b330 (confidence: low)
-TreeNode* TreeClass::AllocateStorage_00b3b330(TreeNode* _Larg, TreeNode* _Parg, TreeNode* _Rarg,
+TreeNode* TreeClass::CreateEntryInAllocatedStorage(TreeNode* _Larg, TreeNode* _Parg, TreeNode* _Rarg,
                                   const std::pair<const std::string, int>& _Val, char _Carg)
 {
     TreeNode* _Warg = AllocateNode(1, 0);
@@ -5302,9 +5304,9 @@ TreeNode* TreeClass::AllocateStorage_00b3b330(TreeNode* _Larg, TreeNode* _Parg, 
     }
     return _Warg;
 }
-}  // namespace fnv_00b3b330
+}  // namespace fnv_CreateEntryInAllocatedStorage
 
-namespace fnv_00b38430 {
+namespace fnv_CreateEvenlySpacedPoints {
 struct SplinePoint
 {
     float x, y, z, w, weight;
@@ -5341,15 +5343,15 @@ struct SplinePointVector : SplineVecBase
     SplinePointVector();
     __forceinline ~SplinePointVector()
     {
-        UpdateState_00b397f0();
+        _Tidy();
     }
-    void UpdateState_00b397f0();
-    void ProcessState_00b39490(unsigned int, SplinePoint);
+    void _Tidy();
+    void ResizeElementVector(unsigned int, SplinePoint);
     __forceinline void resizeA(unsigned int n)
     {
         int ha0;
         int ha1;
-        ProcessState_00b39490(n, SplinePoint());
+        ResizeElementVector(n, SplinePoint());
     }
     __forceinline void resizeB(unsigned int n)
     {
@@ -5365,7 +5367,7 @@ struct SplinePointVector : SplineVecBase
         int hb9;
         int hb10;
         int hb11;
-        ProcessState_00b39490(n, SplinePoint());
+        ResizeElementVector(n, SplinePoint());
     }
     void ClearAllElements();
     __forceinline unsigned int size() const
@@ -5375,7 +5377,7 @@ struct SplinePointVector : SplineVecBase
     __forceinline SplinePoint& operator[](unsigned int index) throw()
     {
         if (!(index < size()))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return first[index];
     }
 };
@@ -5388,7 +5390,7 @@ struct SampledVector : SplinePointVector
     __forceinline SplinePoint& operator[](unsigned int index) throw()
     {
         if (!(index < size()))
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         return first[index];
     }
 };
@@ -5415,7 +5417,7 @@ __forceinline void padQ()
     int pq8;
 }
 // @fnv 0x00b38430
-// src: COMMUNITY 0x00b38430
+// src: XBOX_RETAIL_PDB 0x00b38430
 // pdb: CIdvBezierSpline::CreateEvenlySpacedPoints | IdvSpline.obj | retail, upstream name already matches, high
 // pdb params: nNumPoints
 // pdb locals: nIndex, vRawPoints, i, fPercent, cOut, j
@@ -5448,15 +5450,15 @@ void SplinePath::CIdvBezierSpline_CreateEvenlySpacedPoints(unsigned int nNumPoin
     samples[nNumPoints - 1] = controlPoints[controlPoints.size() - 1];
     padQ();
 }
-}  // namespace fnv_00b38430
+}  // namespace fnv_CreateEvenlySpacedPoints
 
-inline NodeB*& TreeLeftmost(FUN_00b3b810_shell* tree)
+inline NodeB*& TreeLeftmost(InitNode_Class* tree)
 {
     return tree->f18->f0;
 }
-inline void FUN_00b3b810_shell::InitNode()
+inline void InitNode_Class::InitNode()
 {
-    f18 = ReleaseStorage_00b3b880();
+    f18 = AllocateHeadNode();
     reinterpret_cast<NodeT*>(f18)->isnil = true;
     f18->f4 = f18;
     TreeLeftmost(this) = f18, f18->f8 = f18;
@@ -5476,17 +5478,17 @@ template <class T> class TreeAllocator : public TreeAllocatorBase<T>
     {}
 };
 
-struct FUN_00b3b9f0 : _Tmap_traitsS<ValT>
+struct ConstructTreeTraits_Class : _Tmap_traitsS<ValT>
 {
-    FUN_00b3b9f0(lessS compare, TreeAllocator<ValT> allocator);
-    ~FUN_00b3b9f0();
+    ConstructTreeTraits_Class(lessS compare, TreeAllocator<ValT> allocator);
+    ~ConstructTreeTraits_Class();
 };
 
-struct TreeNodeStorage : FUN_00b3b9f0
+struct TreeNodeStorage : ConstructTreeTraits_Class
 {
     TreeAllocator<_Tree_nodeS<ValT> > nodeAllocator;
     TreeNodeStorage(const lessS& compare, TreeAllocator<ValT> allocator)
-        : FUN_00b3b9f0(compare, allocator), nodeAllocator(allocator)
+        : ConstructTreeTraits_Class(compare, allocator), nodeAllocator(allocator)
     {}
 };
 
@@ -5506,21 +5508,22 @@ struct TreeValueStorage : TreePointerStorage
     {}
 };
 
-struct FUN_00b3b770 : TreeValueStorage
+struct ConstructTree_Class : TreeValueStorage
 {
     _Tree_nodeS<ValT>* head;
     unsigned int count;
-    FUN_00b3b770(const lessS& compare, const TreeAllocator<ValT>& allocator);
+    ConstructTree_Class(const lessS& compare, const TreeAllocator<ValT>& allocator);
 };
 
 // @fnv 0x00b3b770
-FUN_00b3b770::FUN_00b3b770(const lessS& compare, const TreeAllocator<ValT>& allocator)
+// src: GUESS 0x00b3b770 (confidence: medium)
+ConstructTree_Class::ConstructTree_Class(const lessS& compare, const TreeAllocator<ValT>& allocator)
     : TreeValueStorage(compare, allocator)
 {
-    reinterpret_cast<FUN_00b3b810_shell*>(this)->InitNode();
+    reinterpret_cast<InitNode_Class*>(this)->InitNode();
 }
 
-namespace fnv_00b3b9f0 {
+namespace fnv_ConstructTreeTraits {
 struct AuxContQ
 {
     const void* _Mycontainer;
@@ -5566,36 +5569,37 @@ template <class A> class AuxAllocRealQ : public AuxBaseQ
     }
     AllocQ<AuxContQ> _Alaux;
 };
-struct FUN_00b3b9f0 : public AuxAllocRealQ<asgnb36::BxAllocT<std::pair<const int, int> > >
+struct ConstructTreeTraits_Class : public AuxAllocRealQ<asgnb36::BxAllocT<std::pair<const int, int> > >
 {
     lessS comp;
-    FUN_00b3b9f0(lessS _Parg, asgnb36::BxAllocT<std::pair<const int, int> > _Al);
+    ConstructTreeTraits_Class(lessS _Parg, asgnb36::BxAllocT<std::pair<const int, int> > _Al);
 };
 // @fnv 0x00b3b9f0
-FUN_00b3b9f0::FUN_00b3b9f0(lessS _Parg, asgnb36::BxAllocT<std::pair<const int, int> > _Al)
+// src: GUESS 0x00b3b9f0 (confidence: medium)
+ConstructTreeTraits_Class::ConstructTreeTraits_Class(lessS _Parg, asgnb36::BxAllocT<std::pair<const int, int> > _Al)
     : AuxAllocRealQ<asgnb36::BxAllocT<std::pair<const int, int> > >(_Al), comp(_Parg)
 {}
-}  // namespace fnv_00b3b9f0
+}  // namespace fnv_ConstructTreeTraits
 
 struct CleanupCursor : TreeConstIterB3B
 {
-    void ProcessAndReturnValue_00b3b100();
+    void Increment_00b3b100();
     TreeConstIterB3B operator++(int)
     {
         TreeConstIterB3B old = *this;
-        ProcessAndReturnValue_00b3b100();
+        Increment_00b3b100();
         return old;
     }
 };
 
 struct TreeCleanup : TreeB3B
 {
-    TreeIterB3B ProcessEntries_00b3bb90(TreeConstIterB3B first, TreeConstIterB3B last);
-    void UpdateState_00b3ba90();
+    TreeIterB3B EraseRange(TreeConstIterB3B first, TreeConstIterB3B last);
+    void _Tidy();
 };
 
 // src: GUESS 0x00b3bb90 (confidence: low)
-inline TreeIterB3B TreeCleanup::ProcessEntries_00b3bb90(TreeConstIterB3B first, TreeConstIterB3B last)
+inline TreeIterB3B TreeCleanup::EraseRange(TreeConstIterB3B first, TreeConstIterB3B last)
 {
     TreeConstIterB3B& cursor = first;
     if (cursor == begin() && last == end())
@@ -5613,9 +5617,9 @@ inline TreeIterB3B TreeCleanup::ProcessEntries_00b3bb90(TreeConstIterB3B first, 
 
 // @fnv 0x00b3ba90
 // src: GUESS 0x00b3ba90 (confidence: low)
-void TreeCleanup::UpdateState_00b3ba90()
+void TreeCleanup::_Tidy()
 {
-    ProcessEntries_00b3bb90(begin(), end());
+    EraseRange(begin(), end());
     ((allocatorS<NodeT*>*)&unk10)->destroy(&Left(head));
     ((allocatorS<NodeT*>*)&unk10)->destroy(&Parent(head));
     ((allocatorS<NodeT*>*)&unk10)->destroy(&Right(head));

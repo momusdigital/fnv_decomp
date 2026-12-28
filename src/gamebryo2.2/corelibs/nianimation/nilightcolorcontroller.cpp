@@ -44,24 +44,24 @@ template <class T> __forceinline void NiBinaryStream::Read(T& value)
 // Functions missing from the shared classes use explicit-this adapters. The
 // unused EDX argument leaves original thiscall stack arguments in place.
 void __cdecl NiBoolInterpController_SaveBinary();
-void __cdecl FUN_00a6d290();
-void __cdecl FUN_00a38e00();
-void __cdecl FUN_00a57c70();
+void __cdecl NiTimeController_Class();
+void __cdecl NiSingleInterpController_View();
+void __cdecl NiFloatInterpController_LoadBinary();
 void __cdecl ReadLinkID();
 void __cdecl NiLight_SetAmbientColor();
-extern int DAT_0109ad74;
+extern int NiPoint3InterpController_vtable;
 __declspec(noinline) NiPoint3InterpController* __fastcall InitializePoint3Controller(NiPoint3InterpController* self);
 
-extern "C" bool __stdcall FUN_00a57780(void*);
+extern "C" bool __stdcall NiObject_RegisterStreamables(void*);
 
 // @fnv 0x00a461c0
-// src: XBOX_PDB 0x00a461c0
+// src: XBOX_RETAIL_PDB 0x00a461c0
 // pdb: NiLightColorController::RegisterStreamables | NiLightColorController.obj | retail, upstream name already matches, high
 // pdb params: kStream
 char __stdcall NiLightColorController_RegisterStreamables(void* kStream)
 {
     char result = 0;
-    result = FUN_00a57780(kStream) ? 1 : 0;
+    result = NiObject_RegisterStreamables(kStream) ? 1 : 0;
     return result;
 }
 
@@ -75,20 +75,20 @@ const char* __fastcall GetLightTypeName(NiLightColorController* self)
     return result;
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_011f3fa8;
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 g_kLightColorControllerRTTI;
 
 // @fnv 0x00a4d200
 // src: COMMUNITY 0x00a4d200
-GlobalObjectO2_00a7b610* __cdecl NiLightColorController_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiLightColorController_GetRTTI()
 {
-    return &g_011f3fa8;
+    return &g_kLightColorControllerRTTI;
 }
 
-extern int DAT_01098dd4;
+extern int NiLightColorController_vtable;
 
 // @fnv 0x00a4d500
-// src: EXE 0x00a4d500
+// src: XBOX_RETAIL_PDB 0x00a4d500
 // pdb: NiLightColorController::CreateObject | NiLightColorController.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiLightColorController_CreateObject()
@@ -99,7 +99,7 @@ void* __cdecl NiLightColorController_CreateObject()
         NiLightColorController* pController = (NiLightColorController*)p;
         ((void(__thiscall*)(NiLightColorController*))InitializePoint3Controller)(pController);
         *(short*)((char*)p + 0x38) = 0;
-        *(void**)p = &DAT_01098dd4;
+        *(void**)p = &NiLightColorController_vtable;
         return p;
     }
     return 0;
@@ -124,17 +124,17 @@ void __fastcall GetLightColor(NiLightColorController* self, void*, NiPoint3& kVa
     }
 }
 
-bool __stdcall FUN_00a57c10(void*);
-// Checks pkObject via FUN_00a57c10, then compares bit 0 of the inverted byte at offset 0x38 with the byte at this+0x38 and returns the result.
+bool __stdcall NiBoolInterpController_IsEqual(void*);
+// Checks pkObject via NiBoolInterpController_IsEqual, then compares bit 0 of the inverted byte at offset 0x38 with the byte at this+0x38 and returns the result.
 // @fnv 0x00a4d1d0
-// src: GAMEBRYO_LIB 0x00a4d1d0
+// src: XBOX_RETAIL_PDB 0x00a4d1d0
 // pdb: NiLightColorController::IsEqual | NiLightColorController.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkControl
 bool __fastcall NiLightColorController_IsEqual(NiLightColorController* self, void*, NiObject* pkObject)
 {
     NiLightColorController* pkControl = (NiLightColorController*)pkObject;
-    if (!FUN_00a57c10(pkControl))
+    if (!NiBoolInterpController_IsEqual(pkControl))
         return false;
     unsigned char v = *(unsigned char*)((char*)pkControl + 0x38);
     v = ~v;
@@ -143,10 +143,10 @@ bool __fastcall NiLightColorController_IsEqual(NiLightColorController* self, voi
     return v;
 }
 
-extern NiRTTI g_011f4a68_arg1;
-// Walks the RTTI chain of pkTarget and returns true if it reaches g_011f4a68_arg1, false if pkTarget is null or the chain ends.
+extern NiRTTI g_kDirLightRTTI_arg1;
+// Walks the RTTI chain of pkTarget and returns true if it reaches g_kDirLightRTTI_arg1, false if pkTarget is null or the chain ends.
 // @fnv 0x00a4d210
-// src: GUESS 0x00a4d210 (confidence: high)
+// src: XBOX_RETAIL_PDB 0x00a4d210
 // pdb: NiLightColorController::InterpTargetIsCorrectType | NiLightColorController.obj | debug, object-file run extension, low
 // pdb params: pkTarget
 bool __stdcall NiObjectNET_HasTargetRTTIInChain(NiObjectNET* pkTarget)
@@ -155,7 +155,7 @@ bool __stdcall NiObjectNET_HasTargetRTTIInChain(NiObjectNET* pkTarget)
         return false;
     for (const NiRTTI* p = pkTarget->GetRTTI(); p; p = p->m_pkBaseRTTI)
     {
-        if (p == &g_011f4a68_arg1)
+        if (p == &g_kDirLightRTTI_arg1)
             return true;
     }
     return false;
@@ -168,14 +168,14 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 // pdb note: debug build links it to NiLightColorController::GetCtlrID
 void* __fastcall DestroyAndFree(NiLightColorController* self, void*, unsigned int auiFlags)
 {
-    *(void* volatile*)self = (void*)&DAT_01098dd4;
+    *(void* volatile*)self = (void*)&NiLightColorController_vtable;
     void* p = *(void* volatile*)((char*)self + 0x34);
     if (p)
     {
         if (InterlockedDecrement((long volatile*)((char*)p + 4)) == 0)
             ((NiInterpolator*)p)->DeleteThis();
     }
-    ((void(__thiscall*)(NiLightColorController*))FUN_00a6d290)(self);
+    ((void(__thiscall*)(NiLightColorController*))NiTimeController_Class)(self);
     if (auiFlags & 1)
         _delete(self, 0x3c);
     return self;
@@ -186,7 +186,7 @@ struct CloningProcess
     void* m_pCloneMap;
 };
 // @fnv 0x00a4d4b0
-// src: XBOX_PDB 0x00a4d4b0
+// src: XBOX_RETAIL_PDB 0x00a4d4b0
 // pdb: NiLightColorController::CreateClone | NiLightColorController.obj | retail, upstream name already matches, high
 // pdb params: kCloning
 // pdb locals: pkObject
@@ -196,7 +196,7 @@ void* __fastcall NiLightColorController_CreateClone(NiLightColorController* self
     if (pkObject)
     {
         ((void(__thiscall*)(NiLightColorController*))InitializePoint3Controller)(pkObject);
-        *(void**)pkObject = (void*)&DAT_01098dd4;
+        *(void**)pkObject = (void*)&NiLightColorController_vtable;
         LightColorFlags(pkObject) = 0;
     }
     else
@@ -209,15 +209,15 @@ void* __fastcall NiLightColorController_CreateClone(NiLightColorController* self
 }
 
 void __stdcall NiPoint3InterpController_GetViewerStrings(StrArr*);
-char* __cdecl NiViewerStrings_NiGetViewerString_Title(GlobalObjectO2_00a7b610*);
+char* __cdecl NiViewerStrings_NiGetViewerString_Title(ConstructRtti_GlobalObjectO2*);
 // @fnv 0x00a4d5a0
-// src: XBOX_PDB 0x00a4d5a0
+// src: XBOX_RETAIL_PDB 0x00a4d5a0
 // pdb: NiLightColorController::GetViewerStrings | NiLightColorController.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
 void __stdcall NiLightColorController_GetViewerStrings(StrArr* pkStrings)
 {
     NiPoint3InterpController_GetViewerStrings(pkStrings);
-    char* p = NiViewerStrings_NiGetViewerString_Title(*(GlobalObjectO2_00a7b610**)&g_011f3fa8);
+    char* p = NiViewerStrings_NiGetViewerString_Title(*(ConstructRtti_GlobalObjectO2**)&g_kLightColorControllerRTTI);
     unsigned int uiIndex = ((unsigned short*)pkStrings)[5];
     if (uiIndex >= ((unsigned short*)pkStrings)[4])
         pkStrings->SetSize(((unsigned short*)pkStrings)[7] + uiIndex);
@@ -294,10 +294,10 @@ struct RefObject
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
-    RefObject* __thiscall FUN_00a495f0(RefObject* source);
+    RefObject* __thiscall ConstructPoint3Interpolator(RefObject* source);
 };
-void __stdcall FUN_00a57630(NiStream* stream);
-void __cdecl FUN_00a63430();
+void __stdcall NiFloatInterpController_LinkObject(NiStream* stream);
+void __cdecl GetLoadedObject_00a63430();
 // Reads a stream, and for older versions creates a RefObject from it, swaps it into activeObject with reference counting, then activates it.
 // @fnv 0x00a4d3a0
 // pdb: NiLightColorController::LinkObject | NiLightColorController.obj | retail, object-file run extension, low
@@ -306,14 +306,14 @@ void __cdecl FUN_00a63430();
 // pdb locals: spPosData
 void __fastcall LoadActiveObject(NiLightColorController* self, void*, NiStream* stream)
 {
-    FUN_00a57630(stream);
+    NiFloatInterpController_LinkObject(stream);
     if (stream->version() >= 0x0a010068)
         return;
-    RefObject* source = ((RefObject*(__thiscall*)(NiStream*))FUN_00a63430)(stream);
+    RefObject* source = ((RefObject*(__thiscall*)(NiStream*))GetLoadedObject_00a63430)(stream);
     if (source)
         InterlockedIncrement(&source->referenceCount);
     void* memory = Object_DispatchCommandFour(sizeof(RefObject));
-    RefObject* fresh = memory ? static_cast<RefObject*>(memory)->FUN_00a495f0(source) : 0;
+    RefObject* fresh = memory ? static_cast<RefObject*>(memory)->ConstructPoint3Interpolator(source) : 0;
     RefObject*& activeObject = *(RefObject**)&self->m_spInterpolator.m_pObject;
     RefObject* old = activeObject;
     if (old != fresh)
@@ -330,8 +330,8 @@ void __fastcall LoadActiveObject(NiLightColorController* self, void*, NiStream* 
 }
 
 extern float NiInterpController_INVALID_TIME; // src: XBOX_RETAIL_PDB 0x01096324 (old: DAT_01096324/INVALID_TIME_A4F/g_fInvalidTimeBC3/kInvalidTime)
-extern NiColor DAT_011f4998;
-extern NiRTTI g_011f4a28;
+extern NiColor g_kColorZero;
+extern NiRTTI NiLight_ms_RTTI;
 
 // Evaluates the controller output into a clamped 0..1 vector and writes it to the output object, swapping vector/color when the light channel flag is set.
 // @fnv 0x00a4d240
@@ -380,34 +380,36 @@ void NiTimeController::EvaluateAndApplyOutput(float& parameter)
 
     if (m_pkTarget == 0)
         return;
-    NiLight* pOutput = (NiLight*)m_pkTarget->DynamicCast(&g_011f4a28);
+    NiLight* pOutput = (NiLight*)m_pkTarget->DynamicCast(&NiLight_ms_RTTI);
     if ((LightColorFlags((NiLightColorController*)this) & 1) != 0)
     {
         ((void(__thiscall*)(NiLight*, const NiPoint3&))NiLight_SetAmbientColor)(pOutput, kClampedValues);
-        pOutput->SetEffectColor(DAT_011f4998);
+        pOutput->SetEffectColor(g_kColorZero);
     }
     else
     {
-        ((void(__thiscall*)(NiLight*, const NiPoint3&))NiLight_SetAmbientColor)(pOutput, (const NiPoint3&)DAT_011f4998);
+        ((void(__thiscall*)(NiLight*, const NiPoint3&))NiLight_SetAmbientColor)(pOutput, (const NiPoint3&)g_kColorZero);
         pOutput->SetEffectColor((const NiColor&)kClampedValues);
     }
 }
 
 // @fnv 0x00a57c80
+// src: XBOX_RETAIL_PDB 0x00a57c80
 // pdb: NiPoint3InterpController::NiPoint3InterpController | NiPoint3InterpController.obj | retail, call graph, medium
 __declspec(noinline) NiPoint3InterpController* __fastcall InitializePoint3Controller(NiPoint3InterpController* self)
 {
-    ((void(__thiscall*)(NiPoint3InterpController*))FUN_00a38e00)(self);
-    *(void**)self = &DAT_0109ad74;
+    ((void(__thiscall*)(NiPoint3InterpController*))NiSingleInterpController_View)(self);
+    *(void**)self = &NiPoint3InterpController_vtable;
     return self;
 }
 
 // @fnv 0x00a4d530
+// src: XBOX_RETAIL_PDB 0x00a4d530
 // pdb: NiLightColorController::LoadBinary | NiLightColorController.obj | retail, object-file gap fill, high
 // pdb params: kStream
 void __fastcall ReadFromStream(NiLightColorController* self, void*, NiStream& stream)
 {
-    ((void(__thiscall*)(NiLightColorController*, NiStream&))FUN_00a57c70)(self, stream);
+    ((void(__thiscall*)(NiLightColorController*, NiStream&))NiFloatInterpController_LoadBinary)(self, stream);
     if (stream.version() < 0x0a000102)
     {
         LightColorFlags(self) = (stream.savedFlags() >> 5) & 0x3f;

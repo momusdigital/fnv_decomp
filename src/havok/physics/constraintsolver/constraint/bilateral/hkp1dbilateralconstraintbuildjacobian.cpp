@@ -8,7 +8,7 @@
 // src/havok/physics/constraintsolver/constraint/bilateral/hkp1dbilateralconstraintbuildjacobian.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/bilateral/hkp1dbilateralconstraintbuildjacobian.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-// Exe 0x00dcee80 FUN_00dcee80: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00dcee80 hk1dAngularBilateralConstraintBuildJacobian: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -109,7 +109,7 @@ inline void SetRotatedDirection(hkVector4& out, const hkMatrix3& r, const hkVect
     out.m_vComponents = _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-struct Accum_dcf880
+struct hk1dLinearBilateralConstraintUserTauBuildJacobian_Accum
 {
     int unk00;
     int unk04;
@@ -122,7 +122,7 @@ struct Accum_dcf880
     hkMatrix3 m_rot;
 };
 
-struct Info_dcf880
+struct hk1dLinearBilateralConstraintUserTauBuildJacobian_Info
 {
     hkVector4 m_kPivotA;
     hkVector4 m_kPivotB;
@@ -131,7 +131,7 @@ struct Info_dcf880
     float m_34;
 };
 
-struct QueryIn_dcf880
+struct hk1dLinearBilateralConstraintUserTauBuildJacobian_QueryIn
 {
     int unk00;
     int unk04;
@@ -145,11 +145,11 @@ struct QueryIn_dcf880
     int unk24;
     int unk28;
     int unk2c;
-    Accum_dcf880* m_pBodyA;
-    Accum_dcf880* m_pBodyB;
+    hk1dLinearBilateralConstraintUserTauBuildJacobian_Accum* m_pBodyA;
+    hk1dLinearBilateralConstraintUserTauBuildJacobian_Accum* m_pBodyB;
 };
 
-struct Jac_dcf880
+struct hk1dLinearBilateralConstraintUserTauBuildJacobian_Jac
 {
     hkVector4 m_kLinearJacobian;
     hkVector4 m_angular0;
@@ -160,20 +160,21 @@ struct Jac_dcf880
     int unk3c;
 };
 
-struct QueryOut_dcf880
+struct hk1dLinearBilateralConstraintUserTauBuildJacobian_QueryOut
 {
-    Jac_dcf880* m_pJacobian;
+    hk1dLinearBilateralConstraintUserTauBuildJacobian_Jac* m_pJacobian;
 };
 
 // @fnv 0x00dcf880
+// src: XBOX_RETAIL_PDB 0x00dcf880
 // pdb: hk1dLinearBilateralConstraintUserTauBuildJacobian | hkp1dBilateralConstraintBuildJacobian.obj | retail, object-file gap fill, high
 // pdb params: info, in, out
-void __cdecl ComputeAngularJacobian(const Info_dcf880& info, const QueryIn_dcf880& aQueryIn, QueryOut_dcf880& aQueryOut)
+void __cdecl ComputeAngularJacobian(const hk1dLinearBilateralConstraintUserTauBuildJacobian_Info& info, const hk1dLinearBilateralConstraintUserTauBuildJacobian_QueryIn& aQueryIn, hk1dLinearBilateralConstraintUserTauBuildJacobian_QueryOut& aQueryOut)
 {
-    const Accum_dcf880* bodyA = aQueryIn.m_pBodyA;
+    const hk1dLinearBilateralConstraintUserTauBuildJacobian_Accum* bodyA = aQueryIn.m_pBodyA;
     float factor = aQueryIn.m_factor;
-    const Accum_dcf880* bodyB = aQueryIn.m_pBodyB;
-    Jac_dcf880* jac = aQueryOut.m_pJacobian;
+    const hk1dLinearBilateralConstraintUserTauBuildJacobian_Accum* bodyB = aQueryIn.m_pBodyB;
+    hk1dLinearBilateralConstraintUserTauBuildJacobian_Jac* jac = aQueryOut.m_pJacobian;
     jac->m_kLinearJacobian = info.m_dir;
     {
         hkVector4 vDeltaA;
@@ -215,7 +216,7 @@ void __cdecl ComputeAngularJacobian(const Info_dcf880& info, const QueryIn_dcf88
         d.setSub4(info.m_kPivotB, info.m_kPivotA);
         jac->m_kLinearJacobian.m_vComponents.m128_f32[3] = Dot3ScalarSIMD(d, info.m_dir) * factor;
     }
-    Jac_dcf880* pJacOut = aQueryOut.m_pJacobian;
+    hk1dLinearBilateralConstraintUserTauBuildJacobian_Jac* pJacOut = aQueryOut.m_pJacobian;
     float f34 = info.m_34;
     pJacOut->m_30 = info.m_30;
     pJacOut->m_34 = f34;
@@ -224,7 +225,7 @@ void __cdecl ComputeAngularJacobian(const Info_dcf880& info, const QueryIn_dcf88
     aQueryOut.m_pJacobian = pJacOut + 1;
 }
 
-struct __declspec(align(16)) S_00dcf100_Body
+struct __declspec(align(16)) hk1dLinearFrictionBuildJacobian_Body
 {
     int unk00;
     int unk04;
@@ -245,21 +246,21 @@ struct __declspec(align(16)) S_00dcf100_Body
     hkVector4 col2;
 };
 
-struct S_00dcf100_Ref
+struct hk1dLinearFrictionBuildJacobian_Ref
 {
     int unk00;
     float f04;
 };
 
-struct __declspec(align(16)) S_00dcf100_In
+struct __declspec(align(16)) hk1dLinearFrictionBuildJacobian_In
 {
     hkVector4 v0;
     hkVector4 v1;
     float f20;
-    S_00dcf100_Ref* p24;
+    hk1dLinearFrictionBuildJacobian_Ref* p24;
 };
 
-struct S_00dcf100_Cfg
+struct hk1dLinearFrictionBuildJacobian_Cfg
 {
     int unk00;
     float f04;
@@ -273,11 +274,11 @@ struct S_00dcf100_Cfg
     float f24;
     int unk28;
     int unk2c;
-    S_00dcf100_Body* b30;
-    S_00dcf100_Body* b34;
+    hk1dLinearFrictionBuildJacobian_Body* b30;
+    hk1dLinearFrictionBuildJacobian_Body* b34;
 };
 
-struct __declspec(align(16)) S_00dcf100_Out
+struct __declspec(align(16)) hk1dLinearFrictionBuildJacobian_Out
 {
     hkVector4 q0;
     hkVector4 t0;
@@ -299,7 +300,7 @@ static __forceinline LocalM128 S_Cross(LocalM128 a, LocalM128 b)
                       _mm_mul_ps(_mm_shuffle_ps(a, a, 0xd2), _mm_shuffle_ps(b, b, 0xc9)));
 }
 
-static __forceinline LocalM128 S_Rot(LocalM128 v, const S_00dcf100_Body* b)
+static __forceinline LocalM128 S_Rot(LocalM128 v, const hk1dLinearFrictionBuildJacobian_Body* b)
 {
     LocalM128 r = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), S_Ld(b->col1)),
                           _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), S_Ld(b->col0)));
@@ -307,14 +308,14 @@ static __forceinline LocalM128 S_Rot(LocalM128 v, const S_00dcf100_Body* b)
 }
 
 // @fnv 0x00dcf100
-// src: XBOX_PDB 0x00dcf100
+// src: XBOX_RETAIL_PDB 0x00dcf100
 // pdb: hk1dLinearFrictionBuildJacobian | hkp1dBilateralConstraintBuildJacobian.obj | retail, upstream name already matches, high
 // pdb params: info, in, out
-void __cdecl hk1dLinearFrictionBuildJacobian(S_00dcf100_In* info, S_00dcf100_Cfg* pConfig, S_00dcf100_Out** ppOut)
+void __cdecl hk1dLinearFrictionBuildJacobian(hk1dLinearFrictionBuildJacobian_In* info, hk1dLinearFrictionBuildJacobian_Cfg* pConfig, hk1dLinearFrictionBuildJacobian_Out** ppOut)
 {
-    S_00dcf100_Out* out = *ppOut;
-    S_00dcf100_Body* b0 = pConfig->b30;
-    S_00dcf100_Body* b1 = pConfig->b34;
+    hk1dLinearFrictionBuildJacobian_Out* out = *ppOut;
+    hk1dLinearFrictionBuildJacobian_Body* b0 = pConfig->b30;
+    hk1dLinearFrictionBuildJacobian_Body* b1 = pConfig->b34;
     float mass = pConfig->f24;
     *(LocalM128*)&out->q0 = S_Ld(info->v1);
     LocalM128 r0 = _mm_sub_ps(S_Ld(info->v0), S_Ld(b0->pos));
@@ -339,7 +340,7 @@ void __cdecl hk1dLinearFrictionBuildJacobian(S_00dcf100_In* info, S_00dcf100_Cfg
     out->t1.w = d;
     out->t0.w = mass / d;
     out->q0.w = info->p24->f04 * pConfig->f20;
-    S_00dcf100_Out* cur = *ppOut;
+    hk1dLinearFrictionBuildJacobian_Out* cur = *ppOut;
     *ppOut = cur + 1;
     cur->f30 = info->f20 * pConfig->f04;
     *(float*)cur = (float)(*(float*)cur + 1.1920928955078125e-07);
@@ -351,17 +352,17 @@ void __cdecl hk1dLinearFrictionBuildJacobian(S_00dcf100_In* info, S_00dcf100_Cfg
 void __cdecl hkLoadVelocityAccumulators()
 {}
 
-extern double DAT_010c9300;
+extern double g_dD6C180Offset_010c9300;
 // Fills out with info's direction as the linear term and two angular terms from the body pivot offsets, then sets w terms from inverse inertia, rhs and scale.
 // @fnv 0x00dcf460
 // src: XBOX_RETAIL_PDB 0x00dcf460
 // pdb: hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline | hkp1dBilateralConstraintBuildJacobian.obj | retail, object-file gap fill, high
 // pdb params: info, in, jac, customRhs
-static __declspec(noinline) void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(Jac_dcf880* apJacobian, const Info_dcf880* in,
-                                              const QueryIn_dcf880* jac, float customRhs)
+static __declspec(noinline) void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(hk1dLinearBilateralConstraintUserTauBuildJacobian_Jac* apJacobian, const hk1dLinearBilateralConstraintUserTauBuildJacobian_Info* in,
+                                              const hk1dLinearBilateralConstraintUserTauBuildJacobian_QueryIn* jac, float customRhs)
 {
-    const Accum_dcf880* bodyA = jac->m_pBodyA;
-    const Accum_dcf880* bodyB = jac->m_pBodyB;
+    const hk1dLinearBilateralConstraintUserTauBuildJacobian_Accum* bodyA = jac->m_pBodyA;
+    const hk1dLinearBilateralConstraintUserTauBuildJacobian_Accum* bodyB = jac->m_pBodyB;
     float rhs = *(const float*)&jac->unk24;
 
     apJacobian->m_kLinearJacobian = in->m_dir;
@@ -399,50 +400,50 @@ static __declspec(noinline) void hk1dLinearBilateralConstraintBuildJacobianWithC
     hkVector4 combined;
     combined.setXYZW(sumAB, invMassesSum);
 
-    float sum = HorizontalAdd4Scalar(combined) + DAT_010c9300;
+    float sum = HorizontalAdd4Scalar(combined) + g_dD6C180Offset_010c9300;
     apJacobian->m_angular1.m_vComponents.m128_f32[3] = sum;
     apJacobian->m_angular0.m_vComponents.m128_f32[3] = rhs / sum;
     apJacobian->m_kLinearJacobian.m_vComponents.m128_f32[3] = jac->m_factor * customRhs;
 }
-Jac_dcf880* volatile g_out_dcf460;
-const Info_dcf880* volatile g_info_dcf460;
-const QueryIn_dcf880* volatile g_in_dcf460;
-volatile float g_scale_dcf460;
-void CallTarget_dcf460()
+hk1dLinearBilateralConstraintUserTauBuildJacobian_Jac* volatile hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline_00dcf460_2;
+const hk1dLinearBilateralConstraintUserTauBuildJacobian_Info* volatile hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline_00dcf460_3;
+const hk1dLinearBilateralConstraintUserTauBuildJacobian_QueryIn* volatile hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline_00dcf460;
+volatile float hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline_00dcf460_4;
+void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline_00dcf460_5()
 {
-    Jac_dcf880* o = g_out_dcf460;
-    const Info_dcf880* i = g_info_dcf460;
-    const QueryIn_dcf880* n = g_in_dcf460;
-    hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(o, i, n, g_scale_dcf460);
-    hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(o, i, n, g_scale_dcf460);
+    hk1dLinearBilateralConstraintUserTauBuildJacobian_Jac* o = hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline_00dcf460_2;
+    const hk1dLinearBilateralConstraintUserTauBuildJacobian_Info* i = hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline_00dcf460_3;
+    const hk1dLinearBilateralConstraintUserTauBuildJacobian_QueryIn* n = hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline_00dcf460;
+    hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(o, i, n, hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline_00dcf460_4);
+    hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(o, i, n, hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline_00dcf460_4);
 }
 
-struct Input_dcf5b0
+struct hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_Input
 {
     LocalM128 pivot;
     LocalM128 unused10;
     LocalM128 direction;
 };
 
-struct Jacobian_dcf5b0
+struct hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_Jacobian
 {
     hkVector4 linear;
     hkVector4 angularA;
     hkVector4 angularB;
 };
-extern double DAT_010c9300;
+extern double g_dD6C180Offset_010c9300;
 
 // Builds a Jacobian from a pivot, direction and two body frames, writes it to the output slot, and advances the output pointer.
 // @fnv 0x00dcf5b0
 // src: XBOX_RETAIL_PDB 0x00dcf5b0
 // pdb: hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs | hkp1dBilateralConstraintBuildJacobian.obj | retail, object-file gap fill, high
 // pdb params: info, in, out, customRhs
-void __cdecl hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs(Input_dcf5b0* info, S_00dcf100_Cfg* apCfg, Jacobian_dcf5b0** ppJacobian, float customRhs)
+void __cdecl hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs(hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_Input* info, hk1dLinearFrictionBuildJacobian_Cfg* apCfg, hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_Jacobian** ppJacobian, float customRhs)
 {
-    S_00dcf100_Body* ecx = apCfg->b30;
+    hk1dLinearFrictionBuildJacobian_Body* ecx = apCfg->b30;
     float fa = apCfg->f24;
-    S_00dcf100_Body* edx = apCfg->b34;
-    Jacobian_dcf5b0* out = *ppJacobian;
+    hk1dLinearFrictionBuildJacobian_Body* edx = apCfg->b34;
+    hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_Jacobian* out = *ppJacobian;
     out->linear.quad = info->direction;
     LocalM128 p0 = info->pivot;
     LocalM128 a = _mm_sub_ps(p0, S_Ld(ecx->pos));
@@ -496,19 +497,19 @@ void __cdecl hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs(Input_dcf5b
     *ppJacobian = out;
 }
 
-extern double DAT_010c9300;
+extern double g_dD6C180Offset_010c9300;
 
 // @fnv 0x00dcfa30
-// src: XBOX_PDB 0x00dcfa30
+// src: XBOX_RETAIL_PDB 0x00dcfa30
 // pdb: hk1dLinearLimitBuildJacobian | hkp1dBilateralConstraintBuildJacobian.obj | retail, upstream name already matches, high
 // pdb params: info, in, out
-void __cdecl hk1dLinearLimitBuildJacobian(Info_dcf880* info, S_00dcf100_Cfg* apCfg, Jac_dcf880** ppJacobian)
+void __cdecl hk1dLinearLimitBuildJacobian(hk1dLinearBilateralConstraintUserTauBuildJacobian_Info* info, hk1dLinearFrictionBuildJacobian_Cfg* apCfg, hk1dLinearBilateralConstraintUserTauBuildJacobian_Jac** ppJacobian)
 {
     LocalM128 x = info->m_dir.m_vComponents;
-    Jac_dcf880* out = *ppJacobian;
+    hk1dLinearBilateralConstraintUserTauBuildJacobian_Jac* out = *ppJacobian;
     float fa = apCfg->f24;
-    S_00dcf100_Body* A = apCfg->b30;
-    S_00dcf100_Body* B = apCfg->b34;
+    hk1dLinearFrictionBuildJacobian_Body* A = apCfg->b30;
+    hk1dLinearFrictionBuildJacobian_Body* B = apCfg->b34;
     float fCfg20 = apCfg->f20;
     out->m_kLinearJacobian.m_vComponents = x;
 
@@ -549,8 +550,8 @@ void __cdecl hk1dLinearLimitBuildJacobian(Info_dcf880* info, S_00dcf100_Cfg* apC
     float sum;
     _mm_store_ss(&sum, g);
 
-    float tt = (float)((double)sum + DAT_010c9300);
-    double c = DAT_010c9300;
+    float tt = (float)((double)sum + g_dD6C180Offset_010c9300);
+    double c = g_dD6C180Offset_010c9300;
     out->m_angular1.m_vComponents.m128_f32[3] = tt;
     out->m_angular0.m_vComponents.m128_f32[3] = fa / tt;
 
@@ -565,7 +566,7 @@ void __cdecl hk1dLinearLimitBuildJacobian(Info_dcf880* info, S_00dcf100_Cfg* apC
     float nfb = -apCfg->f20;
     float t30 = info->m_30;
     float t34 = info->m_34;
-    Jac_dcf880* o = *ppJacobian;
+    hk1dLinearBilateralConstraintUserTauBuildJacobian_Jac* o = *ppJacobian;
     *ppJacobian = o + 1;
     o->m_30 = t30 * nfb;
     o->m_34 = t34 * nfb;
@@ -574,8 +575,8 @@ void __cdecl hk1dLinearLimitBuildJacobian(Info_dcf880* info, S_00dcf100_Cfg* apC
 }
 
 extern "C" LocalM128 _mm_xor_ps(LocalM128, LocalM128);
-extern double DAT_010c9300;
-extern LocalM128 DAT_010c44d0;
+extern double g_dD6C180Offset_010c9300;
+extern LocalM128 negateMask_010c44d0;
 struct Src
 {
     LocalM128* verts;
@@ -589,8 +590,8 @@ struct Cfg
     volatile float unk04;
     float unk08;
     int unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
-    S_00dcf100_Body* A;
-    S_00dcf100_Body* B;
+    hk1dLinearFrictionBuildJacobian_Body* A;
+    hk1dLinearFrictionBuildJacobian_Body* B;
 };
 
 struct JOut
@@ -601,7 +602,7 @@ struct JOut
 };
 // For each of s->count vertices, writes its A- and B-rotated vectors to the output array, with 1/(inertia-weighted squared sum + epsilon) in a.w.
 // @fnv 0x00dcefb0
-// src: GUESS 0x00dcefb0 (confidence: medium)
+// src: XBOX_RETAIL_PDB 0x00dcefb0
 // pdb: hk1dAngularFrictionBuildJacobian | hkp1dBilateralConstraintBuildJacobian.obj | retail, object-file gap fill, high
 // pdb params: info, in, out
 // pdb locals: i
@@ -614,13 +615,13 @@ void __cdecl Hkp1dbilateralconstraintbuildjacobian_BuildRotatedVertexJacobianPai
     int i = info->count - 1;
     if (i >= 0)
     {
-        double c = DAT_010c9300;
+        double c = g_dD6C180Offset_010c9300;
         float* pf = pFloats + 1;
         do
         {
-            S_00dcf100_Body* B = cfg->B;
-            S_00dcf100_Body* A = cfg->A;
-            LocalM128 neg = _mm_xor_ps((*pv), DAT_010c44d0);
+            hk1dLinearFrictionBuildJacobian_Body* B = cfg->B;
+            hk1dLinearFrictionBuildJacobian_Body* A = cfg->A;
+            LocalM128 neg = _mm_xor_ps((*pv), negateMask_010c44d0);
             LocalM128 r1 = _mm_mul_ps(_mm_shuffle_ps((*pv), (*pv), 0x55), S_Ld(A->col1));
             r1 = _mm_add_ps(r1, _mm_mul_ps(_mm_shuffle_ps((*pv), (*pv), 0), S_Ld(A->col0)));
             r1 = _mm_add_ps(r1, _mm_mul_ps(_mm_shuffle_ps((*pv), (*pv), 0xaa), S_Ld(A->col2)));
@@ -649,34 +650,34 @@ void __cdecl Hkp1dbilateralconstraintbuildjacobian_BuildRotatedVertexJacobianPai
     *appOut = out;
 }
 
-struct Input_dcf280
+struct hk1dLinearBilateralConstraintBuildJacobian_Input
 {
     LocalM128 pivot;
     LocalM128 pivotB;
     LocalM128 direction;
 };
 
-struct Jacobian_dcf280
+struct hk1dLinearBilateralConstraintBuildJacobian_Jacobian
 {
     hkVector4 linear;
     hkVector4 angularA;
     hkVector4 angularB;
 };
-extern double DAT_010c9300;
+extern double g_dD6C180Offset_010c9300;
 
 // Fills the Jacobian at *a3 with the direction as the linear term and two angular terms from pivot offsets of the two bodies in a2, then advances *a3.
 // @fnv 0x00dcf280
-// src: XBOX_PDB 0x00dcf280
+// src: XBOX_RETAIL_PDB 0x00dcf280
 // pdb: hk1dLinearBilateralConstraintBuildJacobian | hkp1dBilateralConstraintBuildJacobian.obj | retail, upstream name already matches, high
 // pdb params: info, in, out
-void __cdecl hk1dLinearBilateralConstraintBuildJacobian(Input_dcf280* info, S_00dcf100_Cfg* apCfg, Jacobian_dcf280** ppJacobian)
+void __cdecl hk1dLinearBilateralConstraintBuildJacobian(hk1dLinearBilateralConstraintBuildJacobian_Input* info, hk1dLinearFrictionBuildJacobian_Cfg* apCfg, hk1dLinearBilateralConstraintBuildJacobian_Jacobian** ppJacobian)
 {
     LocalM128 x0 = info->direction;
-    S_00dcf100_Body* ecx = apCfg->b30;
+    hk1dLinearFrictionBuildJacobian_Body* ecx = apCfg->b30;
     float fa = apCfg->f24;
-    S_00dcf100_Body* edx = apCfg->b34;
+    hk1dLinearFrictionBuildJacobian_Body* edx = apCfg->b34;
     float fa2 = apCfg->f20;
-    Jacobian_dcf280* out = *ppJacobian;
+    hk1dLinearBilateralConstraintBuildJacobian_Jacobian* out = *ppJacobian;
     out->linear.quad = x0;
 
     LocalM128 p0 = info->pivot;
@@ -761,7 +762,7 @@ void __cdecl hk1dLinearBilateralConstraintBuildJacobian(Input_dcf280* info, S_00
     *ppJacobian = out;
 }
 
-static __forceinline LocalM128 S_00dcf720_cross(const LocalM128& a, const LocalM128& b)
+static __forceinline LocalM128 hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_cross(const LocalM128& a, const LocalM128& b)
 {
     const LocalM128 cross0 = _mm_mul_ps(_mm_shuffle_ps(a, a, 0xc9), _mm_shuffle_ps(b, b, 0xd2));
     const LocalM128 cross1 = _mm_mul_ps(_mm_shuffle_ps(a, a, 0xd2), _mm_shuffle_ps(b, b, 0xc9));
@@ -771,7 +772,7 @@ static __forceinline LocalM128 S_00dcf720_cross(const LocalM128& a, const LocalM
 #include "../../../../../../include/hkRotation.h"
 
 
-static __forceinline LocalM128 S_00dcf720_rotate(const hkRotation& r, const LocalM128& v)
+static __forceinline LocalM128 hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_rotate(const hkRotation& r, const LocalM128& v)
 {
     const LocalM128 b0 = _mm_shuffle_ps(v, v, 0x0);
     const LocalM128 r0 = _mm_mul_ps(b0, r.m_kColumn0.q());
@@ -782,7 +783,7 @@ static __forceinline LocalM128 S_00dcf720_rotate(const hkRotation& r, const Loca
     return _mm_add_ps(_mm_add_ps(r0, r1), r2);
 }
 
-struct S_00dcf720_Accumulator
+struct hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_Accumulator
 {
     int unk00;
     int unk04;
@@ -795,7 +796,7 @@ struct S_00dcf720_Accumulator
     hkRotation m_coreFromWorld;
 };
 
-struct S_00dcf720_QueryIn
+struct hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_QueryIn
 {
     int unk00;
     int unk04;
@@ -809,23 +810,23 @@ struct S_00dcf720_QueryIn
     float m_fFourthQueryValue;
     int unk28;
     int unk2c;
-    const S_00dcf720_Accumulator* m_pBodyA;
-    const S_00dcf720_Accumulator* m_pBodyB;
+    const hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_Accumulator* m_pBodyA;
+    const hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_Accumulator* m_pBodyB;
 };
 
-struct S_00dcf720_Info
+struct hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_Info
 {
     hkVector4 m_kPivotVector;
     hkVector4 unk10;
     hkVector4 m_kAxisEndPoints;
 };
 
-struct S_00dcf720_Jacobian
+struct hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_Jacobian
 {
     hkVector4 m_kLinearJacobian;
     hkVector4 m_kAngularVelocity[2];
 
-    __forceinline float getDiag(const S_00dcf720_Accumulator& mA, const S_00dcf720_Accumulator& mB) const
+    __forceinline float getDiag(const hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_Accumulator& mA, const hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_Accumulator& mB) const
     {
         LocalM128 ang0 = _mm_mul_ps(m_kAngularVelocity[0].q(), m_kAngularVelocity[0].q());
         LocalM128 ang1 = _mm_mul_ps(m_kAngularVelocity[1].q(), m_kAngularVelocity[1].q());
@@ -844,23 +845,23 @@ struct S_00dcf720_Jacobian
 
 // Builds a Jacobian from info's axis and pivot for two bodies, storing diag in angular[1].w and the fourth query value divided by diag in angular[0].w.
 // @fnv 0x00dcf720
-// src: XBOX_PDB 0x00dcf720
+// src: XBOX_RETAIL_PDB 0x00dcf720
 // pdb: hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema | hkp1dBilateralConstraintBuildJacobian.obj | retail, upstream name already matches, high
 // pdb params: info, in, jac, customRhs
-void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema(const S_00dcf720_Info& info, const S_00dcf720_QueryIn& in, S_00dcf720_Jacobian* jac, float customRhs)
+void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema(const hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_Info& info, const hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_QueryIn& in, hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_Jacobian* jac, float customRhs)
 {
-    const S_00dcf720_Accumulator& bodyA = *in.m_pBodyA;
-    const S_00dcf720_Accumulator& bodyB = *in.m_pBodyB;
+    const hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_Accumulator& bodyA = *in.m_pBodyA;
+    const hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_Accumulator& bodyB = *in.m_pBodyB;
     float virtMassFactor = in.m_fFourthQueryValue;
 
     jac->m_kLinearJacobian.q() = info.m_kAxisEndPoints.q();
     LocalM128 rA = _mm_sub_ps(info.m_kPivotVector.q(), bodyA.m_kCenterOfMass1.q());
     LocalM128 rB = _mm_sub_ps(info.m_kPivotVector.q(), bodyB.m_kCenterOfMass1.q());
     const LocalM128 axis = info.m_kAxisEndPoints.q();
-    LocalM128 tA = S_00dcf720_cross(rA, axis);
-    LocalM128 tB = S_00dcf720_cross(axis, rB);
-    jac->m_kAngularVelocity[0].q() = S_00dcf720_rotate(bodyA.m_coreFromWorld, tA);
-    jac->m_kAngularVelocity[1].q() = S_00dcf720_rotate(bodyB.m_coreFromWorld, tB);
+    LocalM128 tA = hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_cross(rA, axis);
+    LocalM128 tB = hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_cross(axis, rB);
+    jac->m_kAngularVelocity[0].q() = hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_rotate(bodyA.m_coreFromWorld, tA);
+    jac->m_kAngularVelocity[1].q() = hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_rotate(bodyB.m_coreFromWorld, tB);
 
     float diag = jac->getDiag(bodyA, bodyB);
     diag = diag + 1.1920928955078125e-7;
@@ -873,7 +874,7 @@ void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema(const S_00
 
 extern "C" LocalM128 _mm_xor_ps(LocalM128 a, LocalM128 b);
 
-static const double S00dcee80_kEps = 1.1920928955078125e-07;
+static const double hk1dAngularBilateralConstraintBuildJacobian_kEps = 1.1920928955078125e-07;
 
 inline float hkVector4::dot3scalar(const hkVector4& a) const
 {
@@ -891,13 +892,13 @@ static inline float HorizontalAdd3Scalar(const hkVector4& vector)
 inline void hkVector4::setNeg4(const hkVector4& v)
 {
 
-    q() = _mm_xor_ps(v.q(), DAT_010c44d0);
+    q() = _mm_xor_ps(v.q(), negateMask_010c44d0);
 }
 
 #include "../../../../../../include/hkMatrix3.h"
 
 
-static inline void S_00dcee80_setRotatedDir(hkVector4& out, const hkMatrix3& a, const LocalM128 b)
+static inline void hk1dAngularBilateralConstraintBuildJacobian_setRotatedDir(hkVector4& out, const hkMatrix3& a, const LocalM128 b)
 {
 
     const LocalM128 r1 = _mm_mul_ps(_mm_shuffle_ps(b, b, 0x55), a.m_kColumn1.q());
@@ -909,7 +910,7 @@ static inline void S_00dcee80_setRotatedDir(hkVector4& out, const hkMatrix3& a, 
     out.q() = _mm_add_ps(_mm_add_ps(r1, r0), r2);
 }
 
-struct S_00dcee80_Accumulator
+struct hk1dAngularBilateralConstraintBuildJacobian_Accumulator
 {
 
     int unk0;
@@ -931,7 +932,7 @@ struct S_00dcee80_Accumulator
     hkMatrix3 m_kInverseInertiaMatrix;
 };
 
-struct S_00dcee80_QueryIn
+struct hk1dAngularBilateralConstraintBuildJacobian_QueryIn
 {
 
     int unk0;
@@ -948,22 +949,22 @@ struct S_00dcee80_QueryIn
     int unk28;
     int unk2c;
 
-    const S_00dcee80_Accumulator* m_pBodyA;
+    const hk1dAngularBilateralConstraintBuildJacobian_Accumulator* m_pBodyA;
 
-    const S_00dcee80_Accumulator* m_pBodyB;
+    const hk1dAngularBilateralConstraintBuildJacobian_Accumulator* m_pBodyB;
 };
 
-struct S_00dcee80_Info
+struct hk1dAngularBilateralConstraintBuildJacobian_Info
 {
     hkVector4 m_kPointA, m_kAxisEndPoints, m_kPointB;
 };
 
-struct __declspec(align(16)) S_00dcee80_Jacobian
+struct __declspec(align(16)) hk1dAngularBilateralConstraintBuildJacobian_Jacobian
 {
 
     hkVector4 m_kAngularVelocity[2];
 
-    __forceinline float getAngularDiag(const S_00dcee80_Accumulator& mA, const S_00dcee80_Accumulator& mB) const
+    __forceinline float getAngularDiag(const hk1dAngularBilateralConstraintBuildJacobian_Accumulator& mA, const hk1dAngularBilateralConstraintBuildJacobian_Accumulator& mB) const
     {
 
         hkVector4 dia;
@@ -982,22 +983,22 @@ struct __declspec(align(16)) S_00dcee80_Jacobian
     }
 };
 
-struct S_00dcee80_SchemaHeader
+struct hk1dAngularBilateralConstraintBuildJacobian_SchemaHeader
 {
     float m_uiFilterValue;
 };
 
-struct S_00dcee80_QueryOut
+struct hk1dAngularBilateralConstraintBuildJacobian_QueryOut
 {
-    S_00dcee80_Jacobian* m_jacobians;
+    hk1dAngularBilateralConstraintBuildJacobian_Jacobian* m_jacobians;
 };
 
 // Fills a Jacobian's two angular terms from info's axis end points and the bodies' inverse inertia matrices, sets their w terms, and advances out.m_jacobians.
 // @fnv 0x00dcee80
-// src: XBOX_PDB 0x00dcee80
+// src: XBOX_RETAIL_PDB 0x00dcee80
 // pdb: hk1dAngularBilateralConstraintBuildJacobian | hkp1dBilateralConstraintBuildJacobian.obj | retail, upstream name already matches, high
 // pdb params: info, in, out
-void hk1dAngularBilateralConstraintBuildJacobian(const S_00dcee80_Info& info, const S_00dcee80_QueryIn& in, S_00dcee80_QueryOut& out)
+void hk1dAngularBilateralConstraintBuildJacobian(const hk1dAngularBilateralConstraintBuildJacobian_Info& info, const hk1dAngularBilateralConstraintBuildJacobian_QueryIn& in, hk1dAngularBilateralConstraintBuildJacobian_QueryOut& out)
 {
 
     const LocalM128 axis = info.m_kAxisEndPoints.q();
@@ -1007,19 +1008,19 @@ void hk1dAngularBilateralConstraintBuildJacobian(const S_00dcee80_Info& info, co
 
     const LocalM128 negAxis = negAxisV.q();
 
-    S_00dcee80_Jacobian* jac = out.m_jacobians;
+    hk1dAngularBilateralConstraintBuildJacobian_Jacobian* jac = out.m_jacobians;
 
-    const S_00dcee80_Accumulator* mB = in.m_pBodyB;
+    const hk1dAngularBilateralConstraintBuildJacobian_Accumulator* mB = in.m_pBodyB;
 
-    const S_00dcee80_Accumulator* mA = in.m_pBodyA;
+    const hk1dAngularBilateralConstraintBuildJacobian_Accumulator* mA = in.m_pBodyA;
 
     const float virtMassFactor = in.m_fFourthQueryValue;
 
-    S_00dcee80_setRotatedDir(jac->m_kAngularVelocity[0], mA->m_kInverseInertiaMatrix, axis);
+    hk1dAngularBilateralConstraintBuildJacobian_setRotatedDir(jac->m_kAngularVelocity[0], mA->m_kInverseInertiaMatrix, axis);
 
-    S_00dcee80_setRotatedDir(jac->m_kAngularVelocity[1], mB->m_kInverseInertiaMatrix, negAxis);
+    hk1dAngularBilateralConstraintBuildJacobian_setRotatedDir(jac->m_kAngularVelocity[1], mB->m_kInverseInertiaMatrix, negAxis);
 
-    const float diag = jac->getAngularDiag(*mA, *mB) + S00dcee80_kEps;
+    const float diag = jac->getAngularDiag(*mA, *mB) + hk1dAngularBilateralConstraintBuildJacobian_kEps;
 
     jac->m_kAngularVelocity[0].w = virtMassFactor / diag;
 
@@ -1027,11 +1028,11 @@ void hk1dAngularBilateralConstraintBuildJacobian(const S_00dcee80_Info& info, co
 
     jac->m_kAngularVelocity[1].w = -dot * in.m_fThirdQueryValue;
 
-    S_00dcee80_SchemaHeader* head = reinterpret_cast<S_00dcee80_SchemaHeader*>(out.m_jacobians);
+    hk1dAngularBilateralConstraintBuildJacobian_SchemaHeader* head = reinterpret_cast<hk1dAngularBilateralConstraintBuildJacobian_SchemaHeader*>(out.m_jacobians);
 
     out.m_jacobians = out.m_jacobians + 1;
 
-    head->m_uiFilterValue = head->m_uiFilterValue + S00dcee80_kEps;
+    head->m_uiFilterValue = head->m_uiFilterValue + hk1dAngularBilateralConstraintBuildJacobian_kEps;
 
     *reinterpret_cast<unsigned char*>(head) = 0xc;
 }

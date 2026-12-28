@@ -260,8 +260,9 @@ struct D10800Listener
     void DispatchCollisionPair(D10800HandlePair& pair);
 };
 
-// Resolves both handles to collidables, looks up a quality index from the dispatcher grid, and if nonzero stores its data in input and calls FUN_00cc0f40.
+// Resolves both handles to collidables, looks up a quality index from the dispatcher grid, and if nonzero stores its data in input and calls addAgent.
 // @fnv 0x00d10800
+// src: XBOX_DEBUG_PDB 0x00d10800
 // pdb: hkpEntityEntityBroadPhaseListener::addCollisionPair | hkpEntityEntityBroadPhaseListener.obj | debug, vtable slot, medium
 // pdb params: pair
 // pdb locals: assertBuf, ostr
@@ -311,6 +312,7 @@ struct D10860Listener
 };
 
 // @fnv 0x00d10860
+// src: XBOX_RETAIL_PDB 0x00d10860
 // pdb: hkpEntityEntityBroadPhaseListener::removeCollisionPair | hkpEntityEntityBroadPhaseListener.obj | retail, vtable slot, high
 // pdb params: pair
 void D10860Listener::ProcessHandlePair(D10860HandlePair& pair)

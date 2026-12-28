@@ -43,7 +43,7 @@ void Obj::ComputeBufferLayout(char* base,int unused,Buffers* out) const {
 extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 #include <windows.h>
-extern unsigned long DAT_0126835c;
+extern unsigned long g_pMonitorStream_0126835c;
 struct TimerStream { void* start; hkMonitorStream::TimerCommand* current; void* unused; hkMonitorStream::TimerCommand* end; };
 struct WheelResult { hkVector4 position, normal, suspension, contact, friction, extra; };
 struct WheelCommand { hkVector4 position, direction, from, to; void* results; int count; int enabled; int state; };
@@ -109,15 +109,15 @@ struct RayBatchManager {
  void ComputeBufferLayout(WheelCommand*, void*, BatchOutputs*);
  void hkpVehicleRayCastBatchingManager_stepVehiclesUsingCastResults(void* stepInfo, void* numJobs, WheelCommand* buffer);
 };
-// Records timer entries TtDoVehicles and Et around a loop that casts or skips each wheel per vehicle via its caster and passes the results to FUN_00e39030.
+// Records timer entries TtDoVehicles and Et around a loop that casts or skips each wheel per vehicle via its caster and passes the results to stepVehicleUsingWheelCollideOutput.
 // @fnv 0x00e42da0
-// src: HAVOK_LIB 0x00e42da0
+// src: XBOX_RETAIL_PDB 0x00e42da0
 // pdb: hkpVehicleRayCastBatchingManager::stepVehiclesUsingCastResults | hkpVehicleRayCastBatchingManager.obj | retail, upstream name already matches, high
 // pdb params: stepInfo, numJobs, buffer
 // pdb locals: cdInfo, raycastBatch, assertBuf, ostr
 void RayBatchManager::hkpVehicleRayCastBatchingManager_stepVehiclesUsingCastResults(void* stepInfo, void* numJobs, WheelCommand* buffer)
 {
- TimerStream* timer = (TimerStream*)TlsGetValue(DAT_0126835c);
+ TimerStream* timer = (TimerStream*)TlsGetValue(g_pMonitorStream_0126835c);
  hkMonitorStream::TimerCommand* record = timer->current;
  if (record < timer->end) {
   record->m_commandAndMonitor = "TtDoVehicles";
@@ -149,7 +149,7 @@ void RayBatchManager::hkpVehicleRayCastBatchingManager_stepVehiclesUsingCastResu
   }
   vehicles[i]->hkpVehicleInstance_stepVehicleUsingWheelCollideOutput(stepInfo, results.m_data);
  }
- timer = (TimerStream*)TlsGetValue(DAT_0126835c);
+ timer = (TimerStream*)TlsGetValue(g_pMonitorStream_0126835c);
  record = timer->current;
  if (record < timer->end) {
   record->m_commandAndMonitor = "Et";
@@ -411,7 +411,7 @@ struct VehicleRayCastBatchingManager
 };
 
 // @fnv 0x00e42b50
-// src: HAVOK_LIB 0x00e42b50
+// src: XBOX_RETAIL_PDB 0x00e42b50
 // pdb: hkpVehicleRayCastBatchingManager::buildAndAddCastJobs | hkpVehicleRayCastBatchingManager.obj | retail, string-set bridge, high
 // pdb params: world, filterSize, numJobs, jobQueue, semaphore, buffer
 // pdb locals: raycastBatch, commandsPerJob, assertBuf, ostr, unevenOffset, commandPtr, headerPtr, i, shapeRayCastJob

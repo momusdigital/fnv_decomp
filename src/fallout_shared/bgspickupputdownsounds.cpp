@@ -11,14 +11,14 @@
 class CombatNode_bgspickupputdownsounds
 {
 public:
-    unsigned int FUN_00726070();
+    unsigned int BSstrcat_00726070();
     signed char GetByteAtOffset8C();
     bool HasCombatFlag(int);
-    signed char FUN_0073cb80();
+    signed char ReadState98();
     signed char TESCombatStyle_GetPowerAttackF();
     signed char GetByteAtOffset9A();
     signed char GetByteAtOffset9B();
-    signed char FUN_009e8670();
+    signed char GetMethod();
 };
 #include "../../include/TESFullName.h"
 #include "../../include/TESObjectREFR.h"
@@ -29,12 +29,14 @@ public:
 #include "bgspickupputdownsounds_decls.h"
 
 // @fnv 0x00402c20
+// src: XBOX_DEBUG_PDB 0x00402c20
 // pdb: TESIcon::TESIcon | AlchemyItem.obj | debug, upstream name already matches, high
 TESIcon::TESIcon() : TESTexture()
 {}
 
 // Resolves the pickup and putdown sound form IDs to TESSound objects, warning when either sound cannot be found.
 // @fnv 0x0047b6a0
+// src: XBOX_RETAIL_PDB 0x0047b6a0
 // pdb: BGSPickupPutdownSounds::InitItem | BGSPickupPutdownSounds.obj | retail, string-set bridge, high
 // pdb params: apOwner
 // pdb locals: itempInt, pownerFile
@@ -95,17 +97,17 @@ void BGSPickupPutdownSounds::InitItem(TESForm* apOwner)
     }
 }
 
-extern int DAT_0101abd8;
+extern int BGSPickupPutdownSounds_vtable;
 void __fastcall BGSPickupPutdownSounds_InitializeDataComponent(void* pThis);
 
-// Initialises the BaseFormComponent base, installs the vtable from DAT_0101abd8, calls FUN_0047b540, and returns pThis.
+// Initialises the BaseFormComponent base, installs the vtable from BGSPickupPutdownSounds_vtable, calls BaseFormComponent_v0, and returns pThis.
 // @fnv 0x0047b4f0
-// src: EXE 0x0047b4f0
+// src: XBOX_DEBUG_PDB 0x0047b4f0
 // pdb: BGSPickupPutdownSounds::BGSPickupPutdownSounds | BGSPickupPutdownSounds.obj | debug, upstream name already matches, high
 void* __fastcall BGSPickupPutdownSounds_BGSPickupPutdownSounds(BaseFormComponent* apComponent)
 {
     apComponent->BaseFormComponent::BaseFormComponent();
-    *(int**)apComponent = &DAT_0101abd8;
+    *(int**)apComponent = &BGSPickupPutdownSounds_vtable;
     BGSPickupPutdownSounds_InitializeDataComponent(apComponent);
     return apComponent;
 }
@@ -132,6 +134,7 @@ struct BgspickupputdownsoundsOffset08View
 };
 // Copies pickup and putdown sound references when the component has the matching type.
 // @fnv 0x0047b5d0
+// src: XBOX_RETAIL_PDB 0x0047b5d0
 // pdb: BGSPickupPutdownSounds::CopyComponent | BGSPickupPutdownSounds.obj | retail, vtable slot, high
 // pdb params: apCopyFC
 // pdb locals: pcopy
@@ -140,11 +143,11 @@ void __fastcall CopyPickupPutdownSounds(BGSPickupPutdownSounds* sounds, PickupPu
     BGSPickupPutdownSounds* source = dynamic_cast<BGSPickupPutdownSounds*>(argument.component);
     if (!source)
         return;
-    ((TESRaceForm*)sounds)->Initialize(((CombatNode_bgspickupputdownsounds*)source)->FUN_00726070());
+    ((TESRaceForm*)sounds)->Initialize(((CombatNode_bgspickupputdownsounds*)source)->BSstrcat_00726070());
     ((TESObjectREFR*)sounds)->SetFlags(((BgspickupputdownsoundsOffset08View*)source)->GetFlags());
 }
 
-namespace fnv_0047b560 {
+namespace fnv_Save {
 // Exe 0x0047b560: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct BgspickupputdownsoundsOffset08View
 {
@@ -154,7 +157,7 @@ struct ItemList
 {
     void* GetItem();
 };
-extern "C" void __cdecl TESForm_AddChunk_00485910(int, int);
+extern "C" void __cdecl AddChunk_00485910(int, int);
 // @fnv 0x0047b560
 // src: XBOX_RETAIL_PDB 0x0047b560
 // pdb: BGSPickupPutdownSounds::Save | BGSPickupPutdownSounds.obj | retail, call graph (shared callers), high
@@ -164,17 +167,17 @@ void __fastcall BGSPickupPutdownSounds_Save(BGSPickupPutdownSounds* sounds)
     if (((ItemList*)sounds)->GetItem())
     {
         unsigned int id = ((TESForm*)((ItemList*)sounds)->GetItem())->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e59, id);
+        AddChunk_00485910(0x4d414e59, id);
     }
     if (((BgspickupputdownsoundsOffset08View*)sounds)->GetFlags())
     {
         unsigned int id = ((TESForm*)((BgspickupputdownsoundsOffset08View*)sounds)->GetFlags())->GetFormID();
-        TESForm_AddChunk_00485910(0x4d414e5a, id);
+        AddChunk_00485910(0x4d414e5a, id);
     }
 }
-}  // namespace fnv_0047b560
+}  // namespace fnv_Save
 
-namespace fnv_0047b630 {
+namespace fnv_CompareComponent {
 // Exe 0x0047b630: local storage view; GetFlags binds the folded DWORD-at-+8 accessor 0x0044ddc0.
 struct BgspickupputdownsoundsOffset08View
 {
@@ -183,6 +186,7 @@ struct BgspickupputdownsoundsOffset08View
 
 // Returns false only when the component has the matching type and both sound references match.
 // @fnv 0x0047b630
+// src: XBOX_RETAIL_PDB 0x0047b630
 // pdb: BGSPickupPutdownSounds::CompareComponent | BGSPickupPutdownSounds.obj | retail, vtable slot, high
 // pdb params: apCompareFC
 // pdb locals: pcompare
@@ -191,19 +195,20 @@ bool __fastcall IsSamePickupPutdownSounds(BGSPickupPutdownSounds* sounds, Pickup
     BGSPickupPutdownSounds* pickup = dynamic_cast<BGSPickupPutdownSounds*>(argument.component);
     if (pickup == 0)
         return true;
-    if (reinterpret_cast<CombatNode_bgspickupputdownsounds*>(sounds)->FUN_00726070() != reinterpret_cast<CombatNode_bgspickupputdownsounds*>(pickup)->FUN_00726070() ||
+    if (reinterpret_cast<CombatNode_bgspickupputdownsounds*>(sounds)->BSstrcat_00726070() != reinterpret_cast<CombatNode_bgspickupputdownsounds*>(pickup)->BSstrcat_00726070() ||
         reinterpret_cast<BgspickupputdownsoundsOffset08View*>(sounds)->GetFlags() != reinterpret_cast<BgspickupputdownsoundsOffset08View*>(pickup)->GetFlags())
         return true;
     return false;
 }
-}  // namespace fnv_0047b630
+}  // namespace fnv_CompareComponent
 
-extern int DAT_0101abd8;
+extern int BGSPickupPutdownSounds_vtable;
 
 // @fnv 0x0047b520
+// src: XBOX_DEBUG_PDB 0x0047b520
 // pdb: BGSPickupPutdownSounds::~BGSPickupPutdownSounds | BGSPickupPutdownSounds.obj | debug, call graph, medium
 void __fastcall FreePickupPutdownSounds(BGSPickupPutdownSounds* sounds)
 {
-    *(int**)sounds = &DAT_0101abd8;
+    *(int**)sounds = &BGSPickupPutdownSounds_vtable;
     reinterpret_cast<TESForm*>(sounds)->TESForm::ClearData();
 }

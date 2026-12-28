@@ -3,6 +3,7 @@
 #include "ZeroOverheadHeap.h"
 
 // @fnv 0x00aa7530
+// src: XBOX_RETAIL_PDB 0x00aa7530
 // pdb: ZeroOverheadHeap::Allocate | ZeroOverheadHeap.obj | retail, upstream name already matches, high
 // pdb params: aiSize, __formal
 // pdb locals: pmem
@@ -35,12 +36,14 @@ void* ZeroOverheadHeap::Allocate(unsigned int aiSize, unsigned int alignment)
 }
 
 // @fnv 0x00aa75e0
+// src: XBOX_DEBUG_PDB 0x00aa75e0
 // pdb: ZeroOverheadHeap::Deallocate | ZeroOverheadHeap.obj | debug, upstream name already matches, high
 // pdb params: apMem, __formal
 void ZeroOverheadHeap::Deallocate(void* apMem, unsigned int alignment)
 {}
 
 // @fnv 0x00aa75f0
+// src: XBOX_DEBUG_PDB 0x00aa75f0
 // pdb: ZeroOverheadHeap::PointerInHeap | ZeroOverheadHeap.obj | debug, object-file gap fill, medium
 // pdb params: apPointer
 bool ZeroOverheadHeap::ContainsBlockImpl(const void* pointer)
@@ -66,7 +69,7 @@ struct MemoryHeapStats
     int m_iBlockOverhead;
     int m_iTotalFree;
 };
-struct FUN_00aa7630_t
+struct ZeroOverheadHeap_View
 {
     virtual void v0();
     virtual const char* GetName();
@@ -78,10 +81,10 @@ struct FUN_00aa7630_t
     void ZeroOverheadHeap_GetHeapStats(MemoryHeapStats* apStats, bool abFullBlockInfo);
 };
 // @fnv 0x00aa7630
-// src: XBOX_PDB 0x00aa7630
+// src: XBOX_RETAIL_PDB 0x00aa7630
 // pdb: ZeroOverheadHeap::GetHeapStats | ZeroOverheadHeap.obj | retail, upstream name already matches, high
 // pdb params: apStats, abFullBlockInfo
-void FUN_00aa7630_t::ZeroOverheadHeap_GetHeapStats(MemoryHeapStats* apStats, bool abFullBlockInfo)
+void ZeroOverheadHeap_View::ZeroOverheadHeap_GetHeapStats(MemoryHeapStats* apStats, bool abFullBlockInfo)
 {
     if (!apStats)
         return;
@@ -108,7 +111,7 @@ struct Reader
     virtual void v1();
     virtual int Read(void* buf, int size);
 };
-struct FUN_00aa7700_t
+struct ReadInt_Class
 {
     int ReadInt(Reader* reader);
 };
@@ -116,7 +119,7 @@ struct FUN_00aa7700_t
 // @fnv 0x00aa7700
 // pdb: ZeroOverheadHeap::TotalSize | ZeroOverheadHeap.obj | retail, object-file run extension, low
 // pdb params: apMem
-int FUN_00aa7700_t::ReadInt(Reader* reader)
+int ReadInt_Class::ReadInt(Reader* reader)
 {
     if (!reader)
         return 0;

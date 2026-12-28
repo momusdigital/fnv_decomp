@@ -32,8 +32,8 @@ public:
     }
     float Radius() const;
     float TESBoundObject_GetBoundSize();
-    float FUN_0084d030();
-    NiPoint3& FUN_006815c0();
+    float BSPerformanceTimer_Start();
+    NiPoint3& GetItem_Class_006815c0();
     void BSMultiBound_SetHalfExtents(const NiPoint3&);
     void BSMultiBoundAABB_SetAxis(const Matrix&);
     void BSMultiBoundAABB_GetVertices(NiPoint3* out);

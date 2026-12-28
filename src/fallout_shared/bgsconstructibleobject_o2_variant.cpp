@@ -9,7 +9,7 @@
 // sub ecx,0x3c; jmp target: MSVC adjustor thunk from multiple inheritance (Derived overrides a virtual both bases declare).
 struct PrimaryBase
 {
-    virtual void FUN_004f9cb0();
+    virtual void ForwardConstructibleModelSlot4();
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
@@ -28,14 +28,15 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_004f9cb0();
+    virtual void ForwardConstructibleModelSlot4();
 };
 
 struct AdjustedDerived : PrimaryBase, SecondaryBase
 {
     AdjustedDerived();
 // @fnv 0x004f9cb0
-    virtual void FUN_004f9cb0();
+// src: GUESS 0x004f9cb0 (confidence: low)
+    virtual void ForwardConstructibleModelSlot4();
 };
 
 AdjustedDerived::AdjustedDerived()

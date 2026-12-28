@@ -56,7 +56,7 @@ struct HostV
     void BSCullingProcess_Process(ObjV* apObject);
 };
 // @fnv 0x00c4ee90
-// src: XBOX_PDB 0x00c4ee90
+// src: XBOX_RETAIL_PDB 0x00c4ee90
 // pdb: BSCullingProcess::Process | BSCullingProcess.obj | retail, vtable slot, high
 // pdb params: apObject
 // pdb locals: pn, puiSaveActive
@@ -143,11 +143,11 @@ template <> __forceinline NiPointer<NiAccumulator>::operator NiAccumulator*() co
 
 // The shared declaration retains an opaque NiNodeX*: this parameter is a camera, while renderer +8 is an accumulator.
 // @fnv 0x00c4f070
-// src: XBOX_PDB 0x00c4f070
+// src: XBOX_RETAIL_PDB 0x00c4f070
 // pdb: BSCullingProcess::Process | BSCullingProcess.obj | retail, vtable slot, high
 // pdb params: apObject
 // pdb locals: pn, puiSaveActive
-void NiCullingProcess::BSCullingProcess_Process_00c4f070(NiNodeX* apCamera, NiAVObject* apScene, int apVisibleSet)
+void NiCullingProcess::BSCullingProcess_Process(NiNodeX* apCamera, NiAVObject* apScene, int apVisibleSet)
 {
     if (!apCamera || !apScene)
         return;
@@ -186,7 +186,7 @@ inline const char* NiGeometry::GetName() const
 }
 
 // @fnv 0x00c4f1d0
-// src: XBOX_PDB 0x00c4f1d0
+// src: XBOX_RETAIL_PDB 0x00c4f1d0
 // pdb: BSCullingProcess::AppendVirtual | BSCullingProcess.obj | retail, string-set bridge, high
 // pdb params: kVisible
 // pdb locals: bregistered

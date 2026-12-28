@@ -12,8 +12,8 @@
 
 #include <xmmintrin.h>
 
-extern float DAT_0104da4c;
-extern double DAT_01011598;
+extern float LC_EPS;
+extern double kDouble_m0p5;
 
 static __inline __m128 splat(const float* p)
 {
@@ -25,7 +25,7 @@ static __inline __m128 splat(const float* p)
 // src: XBOX_PDB 0x00e463d0
 void __cdecl hkpFirstPersonGun_calcVelocityToTarget(const hkVector4& from, const hkVector4& to, const hkVector4& dir, float t, hkVector4& out)
 {
-    float eps = DAT_0104da4c;
+    float eps = LC_EPS;
     float temp;
 
     __m128 a = *(const __m128*)&from;
@@ -45,7 +45,7 @@ void __cdecl hkpFirstPersonGun_calcVelocityToTarget(const hkVector4& from, const
     if (eps < dist)
     {
         float invRatio = dist / t;
-        float factor = (float)(invRatio * DAT_01011598);
+        float factor = (float)(invRatio * kDouble_m0p5);
         const __m128 c = *(const __m128*)&dir;
 
         temp = factor;

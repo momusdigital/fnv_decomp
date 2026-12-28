@@ -18,15 +18,15 @@
 #include "../../include/hkVector4.h"
 #include "../../include/hkBool.h"
 #include "../../include/hkReferencedObject.h"
-// hkRefPtrE_blk_00e20000_o2_gs_ehsc_nogs_noehsc_variant: local type (was include/hkRefPtrE.h, which had no evidence of one real class); no method of it is bound to a named game function
+// TestSoundStateFlagBit17_hkRefPtrE_blk_o2_gs_ehsc_nogs_noehsc_variant: local type (was include/hkRefPtrE.h, which had no evidence of one real class); no method of it is bound to a named game function
 #include "../../include/hkReferencedObject.h"
 
-class hkRefPtrE_blk_00e20000_o2_gs_ehsc_nogs_noehsc_variant
+class TestSoundStateFlagBit17_hkRefPtrE_blk_o2_gs_ehsc_nogs_noehsc_variant
 {
 public:
     hkReferencedObject* m_pRetainedObject;
 
-    ~hkRefPtrE_blk_00e20000_o2_gs_ehsc_nogs_noehsc_variant();
+    ~TestSoundStateFlagBit17_hkRefPtrE_blk_o2_gs_ehsc_nogs_noehsc_variant();
 };
 #include "../../include/hkTypeIsClass.h"
 #include "../../include/hkArray.h"
@@ -85,67 +85,67 @@ inline float hkCpuWorldRayCastCollector::GetHitFraction()
 }
 
 int __cdecl PackBitFields(int a, int b, int c);
-extern void* DAT_011be488[];
+extern void* g_apfnHandlerTable[];
 void __cdecl CallHandlerByIndex(int a, int b, int c);
-struct FUN_00e39e60_class
+struct ComputeIndex_Class
 {
     int ComputeIndex(int param);
 };
-struct FUN_00e3f340_Class
+struct getVariableValue_Class
 {
     int __thiscall FindEntryByKey(int arg);
     void* __thiscall hkxEnvironment_getVariableValue(int name);
 };
-struct FUN_00e3f900_class
+struct ConstructAndReturnSelf_Class
 {
     int __thiscall ReturnSelf(int a);
-    int __thiscall ProcessAndReturnValue_00e3f900(int a);
+    int __thiscall ConstructAndReturnSelf(int a);
 };
 int __cdecl hkaSplineCompressedAnimation_packMaskAndQuantizationType(int a, int floatQuatization);
-struct S_00df8990_Obj;
-extern void(__cdecl* DAT_0126ec04)(void*, void*, S_00df8990_Obj*);
-void __cdecl Runtime_ProcessEntries_00e2b9b0(void*, void*, S_00df8990_Obj*);
-void __cdecl Runtime_SetDAT0126ec04();
-extern int DAT_010eb3b8[];
-extern int DAT_010eb3d0[];
+struct hkpFixedBufferRayHitCollector_View;
+extern void(__cdecl* g_pFixedBufferRayHitCallback)(void*, void*, hkpFixedBufferRayHitCollector_View*);
+void __cdecl addRayHitImplementation_00e2b9b0(void*, void*, hkpFixedBufferRayHitCollector_View*);
+void __cdecl Runtime_Setg_pFixedBufferRayHitCallback();
+extern int kQuantizationAlignmentTable[];
+extern int kQuantizationByteSizeTable[];
 int __cdecl hkaSplineCompressedAnimation_handleEndianQuaternion(int type, int dataInOut);
 void __cdecl AlignAndAdvance(char flags, int a, int b, int* p);
-extern int DAT_010eb770;
-struct FUN_00e34800
+extern int hkaMeshBinding_vtable;
+struct ConstructMeshBindingOnLoad_Class
 {
     int vtbl;
     int a;
     int b;
     int c;
     void __thiscall m(int);
-    FUN_00e34800(int x);
+    ConstructMeshBindingOnLoad_Class(int x);
 };
 struct CB2FC0Object
 {
     void __thiscall hkRotation_set(void*);
 };
-struct FUN_00e3b4d0_Class
+struct ApplyToBothObjects_Class
 {
     void __thiscall ApplyToBothObjects(void* a, void* b);
 };
 int __cdecl CompareStringsCaseInsensitive(int, int);
-struct FUN_00e3ec30_Class
+struct FindEntryByName_Class
 {
-    int __thiscall ProcessEntries_00e3ec30(int arg);
+    int __thiscall FindEntryByName(int arg);
 };
 struct D481D0RefVariant
 {
     void set(void*, const void*);
 };
-struct FUN_00e3f8d0_class
+struct SetVariantAtOffset4_Class
 {
     void Set_Thunk(void* a, const void* b);
 };
-struct FUN_00e29620_class
+struct InvertMatrix6_Class
 {
-    void __thiscall ProcessEntries_00e29620(int param);
+    void __thiscall InvertMatrix6(int param);
 };
-void __cdecl Runtime_ForwardCall_00e298f0(FUN_00e29620_class* object, int param);
+void __cdecl InvertSixByMatrix(InvertMatrix6_Class* object, int param);
 struct SplitChunk
 {
     int unk00;
@@ -226,10 +226,10 @@ struct E2baaDst
     int unk54;
 };
 E2baaDst* __cdecl setCollector(E2baaDst* out, E2baaSrc* src, int flag);
-struct FUN_00e2d0d0_cls;
+struct TraverseNode_Class;
 struct E2d0Ref;
 struct E2d0Node;
-extern float DAT_0104da48;
+extern float g_D2E9B0MaxDistance_0104da48;
 struct E2d0Owner
 {
     unsigned int unk00;
@@ -269,9 +269,9 @@ struct E2d0Node
     unsigned int unk10;
     unsigned int unk14;
     E2d0Slot m_slots[3];
-    int Probe(int a, FUN_00e2d0d0_cls* self, int* out);
+    int Probe(int a, TraverseNode_Class* self, int* out);
 };
-struct FUN_00e2d0d0_cls
+struct TraverseNode_Class
 {
     unsigned int unk00;
     int m_04;
@@ -1224,32 +1224,32 @@ template <typename T, typename A> __forceinline hkArray<T, A>& hkArray<T, A>::op
     return *this;
 }
 
-struct FUN_00e2f680_Class
+struct CopyFrom_Class
 {
     RefHolderE2 m_ref;
     hkArray<KeyedEntryE2> m_entries;
 
-    FUN_00e2f680_Class& CopyFrom(const FUN_00e2f680_Class& other);
+    CopyFrom_Class& CopyFrom(const CopyFrom_Class& other);
 };
-class FUN_00e30f10
+class ConstructContactPointPair_Class
 {
   public:
     unsigned short m_kPointA;
     unsigned char m_kPointB;
-    FUN_00e30f10();
+    ConstructContactPointPair_Class();
 };
 unsigned short NormalizeToUShort(float fMin, float fScaledValue, float fValue);
 void __cdecl SwapBytesAndAdvance(int n, unsigned char** pp);
 void __cdecl FillInterpolatedValues(int count, float** array, float first, float last);
 unsigned int __cdecl hkaSplineCompressedAnimation_handleEndianKnots(unsigned char a1, unsigned int* a2);
 int __cdecl hkaSplineCompressedAnimation_handleEndianScalarControlPoints(unsigned char a1, unsigned int n, unsigned int type, unsigned int* dataInOut);
-void __cdecl Object_UpdateFields_00e31740(unsigned char flag, unsigned int a2, unsigned int* out);
+void __cdecl DecodeScalarSplineBlock(unsigned char flag, unsigned int a2, unsigned int* out);
 int __cdecl hkaSplineCompressedAnimation_handleEndianKnots(int a, int* c);
 void __cdecl AlignAndAdvance(int a, int result, int b, int* c);
-void __cdecl Object_UpdateFields_00e31780(int a, int b, int* c);
+void __cdecl DecodeKnotsAndAlignCursor(int a, int b, int* c);
 int __cdecl FindKeyInterval(int a, int b, unsigned char key, unsigned char* t);
 unsigned char* StoreBoolFlag(unsigned char* pDest, int value);
-struct FUN_00e33910_item
+struct hkaSplineCompressedAnimation_TrackCompressionParams_item
 {
     int unk00;
     int unk04;
@@ -1260,15 +1260,15 @@ struct FUN_00e33910_item
     int unk18;
     bool* Test(bool* result);
 };
-class FUN_00e33910_cls
+class AreAllItemsValid_Class
 {
   public:
-    FUN_00e33910_item* m_pItems;
+    hkaSplineCompressedAnimation_TrackCompressionParams_item* m_pItems;
     int m_uiItemCount;
     bool* AreAllItemsValid(bool* out);
 };
 extern "C" void _ReadWriteBarrier(void);
-extern int DAT_010eb770;
+extern int hkaMeshBinding_vtable;
 struct SubObj_b4888
 {
     SubObj_b4888();
@@ -1283,11 +1283,11 @@ struct Base_b4888
     Base_b4888()
     {
         m_06 = 1;
-        *(int**)this = &DAT_010eb770;
+        *(int**)this = &hkaMeshBinding_vtable;
         m_08 = 0;
     }
 };
-struct FUN_00e347c0 : Base_b4888
+struct ConstructTwoEmptyArrays_Class : Base_b4888
 {
     SubObj_b4888 m_0c;
     unsigned int m_10;
@@ -1298,9 +1298,9 @@ struct FUN_00e347c0 : Base_b4888
     unsigned int m_24;
     unsigned int m_28;
 
-    FUN_00e347c0();
+    ConstructTwoEmptyArrays_Class();
 };
-struct S_00e34950_Foo
+struct Init_Foo
 {
     unsigned short unk00;
     unsigned short unk02;
@@ -1310,10 +1310,10 @@ struct S_00e34950_Foo
     float unk10;
     float unk14;
 
-    S_00e34950_Foo* Init();
+    Init_Foo* Init();
 };
-extern int DAT_010df9f4;
-class FUN_00e39a80
+extern int hkpVehicleDefaultBrake_vtable;
+class ConstructVehicleDefaultBrake_Class
 {
   public:
     int m_vptr00;
@@ -1323,9 +1323,9 @@ class FUN_00e39a80
     int m_0c;
     int m_10;
     float m_14;
-    FUN_00e39a80();
+    ConstructVehicleDefaultBrake_Class();
 };
-struct FUN_00e3a270 : hkReferencedObject
+struct S__RefObj_Class : hkReferencedObject
 {
     int unk08;
     int unk0c;
@@ -1333,10 +1333,10 @@ struct FUN_00e3a270 : hkReferencedObject
     int m_iElementCount;
     int m_iCapacityState;
 
-    FUN_00e3a270();
+    S__RefObj_Class();
     virtual void FUN_vfn0();
 };
-struct S_00e3ae70_Alloc
+struct SetItemValues_Alloc
 {
     virtual void v00();
     virtual void v04();
@@ -1344,16 +1344,16 @@ struct S_00e3ae70_Alloc
     virtual void v0c();
     virtual void FreeArray(void* apMemory, unsigned int auiSize) throw();
 };
-struct S_00e3ae70_Holder
+struct SetItemValues_Holder
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    S_00e3ae70_Alloc* m_pAllocator;
+    SetItemValues_Alloc* m_pAllocator;
 };
-S_00e3ae70_Holder* __cdecl hkMemoryRouter_getInstance() throw();
-struct S_00e3ae70_Item
+SetItemValues_Holder* __cdecl hkMemoryRouter_getInstance() throw();
+struct SetItemValues_Item
 {
     int unk00;
     int unk04;
@@ -1361,18 +1361,18 @@ struct S_00e3ae70_Item
     float m_0c;
     float m_10;
 };
-struct S_00e3ae70_Array
+struct SetItemValues_Array
 {
-    S_00e3ae70_Item** pBuffer;
+    SetItemValues_Item** pBuffer;
     int iSize;
     unsigned int SimpleArrayStorage;
 };
-struct S_00e3ae70_cls
+struct SetItemValues_Class
 {
-    void CollectSlotValues(unsigned int a1, unsigned int a2, S_00e3ae70_Array* pOut);
+    void CollectSlotValues(unsigned int a1, unsigned int a2, SetItemValues_Array* pOut);
     void SetItemValues(unsigned int a1, unsigned int a2, float a3, float a4);
 };
-extern void* DAT_010eb98c;
+extern void* hkpStiffSpringChainData_vtable;
 union ReleaseFlags
 {
     int releaseHandle;
@@ -1385,58 +1385,58 @@ struct LinkOwner
     void* unk08;
     void __thiscall hkpBridgeConstraintAtom_init(void*);
 };
-struct FUN_00e3b060_Class
+struct ReleaseLinks_Class
 {
     void* vtable;
     int unk04;
     int unk08;
     LinkOwner links;
-    FUN_00e3b060_Class* __thiscall ReleaseLinks(ReleaseFlags flags);
+    ReleaseLinks_Class* __thiscall ReleaseLinks(ReleaseFlags flags);
 };
-struct S_00e3c5b0_Obj
+struct ConstructSimpleMeshShape_Class
 {
     int unk04;
     int unk08;
     int unk0c;
     virtual void vf0();
 };
-struct S_00e3c5b0_Act
+struct ConstructSimpleMeshShape_Act
 {
     int unk14;
     virtual void vf1();
 };
-struct S_00e3c5b0_Base : S_00e3c5b0_Obj, S_00e3c5b0_Act
+struct ConstructSimpleMeshShape_Base : ConstructSimpleMeshShape_Class, ConstructSimpleMeshShape_Act
 {
-    S_00e3c5b0_Base(int type, int flag) throw();
+    ConstructSimpleMeshShape_Base(int type, int flag) throw();
 };
-struct S_00e3c5b0_Arr
+struct ConstructSimpleMeshShape_Arr
 {
     int* data;
     int size;
     int cap;
-    S_00e3c5b0_Arr()
+    ConstructSimpleMeshShape_Arr()
     {
         data = 0;
         size = 0;
         cap = (int)0x80000000;
     }
 };
-struct FUN_00e3c5b0 : S_00e3c5b0_Base
+struct hkpSimpleMeshShape : ConstructSimpleMeshShape_Base
 {
-    S_00e3c5b0_Arr a;
-    S_00e3c5b0_Arr b;
-    S_00e3c5b0_Arr c;
+    ConstructSimpleMeshShape_Arr a;
+    ConstructSimpleMeshShape_Arr b;
+    ConstructSimpleMeshShape_Arr c;
     float unk3c;
     unsigned char unk40;
-    FUN_00e3c5b0(float f);
+    hkpSimpleMeshShape(float f);
 };
-struct FUN_00e3dfb0_arg
+struct hkxVertexBuffer_arg
 {
     int value;
     unsigned short m_type;
     unsigned short unk06;
 };
-class FUN_00e3dfb0_cls
+class hkxVertexBuffer
 {
   public:
     int unk00;
@@ -1455,9 +1455,9 @@ class FUN_00e3dfb0_cls
     int unk34;
     int m_38;
 
-    int hkxVertexBuffer_getVertexDataPtr(FUN_00e3dfb0_arg* elem);
+    int hkxVertexBuffer_getVertexDataPtr(hkxVertexBuffer_arg* elem);
 };
-struct FUN_00e3ec00_Class
+struct GetTotal_Class
 {
     void* unk00;
     void* unk04;
@@ -1469,13 +1469,13 @@ struct FUN_00e3ec00_Class
     void* unk1c;
     void* unk20;
     void* unk24;
-    FUN_00e3ec00_Class** unk28;
+    GetTotal_Class** unk28;
     int unk2c;
 
     int __thiscall GetTotal();
 };
-struct S_00e3ed00_Foo;
-struct S_00e3ed00_Result
+struct AppendToTraversalList_Foo;
+struct AppendToTraversalList_Result
 {
     int unk00;
     int unk04;
@@ -1483,13 +1483,13 @@ struct S_00e3ed00_Result
     int unk0c;
     int unk10;
 };
-struct S_00e3ed00_List
+struct AppendToTraversalList_List
 {
-    S_00e3ed00_Foo** elements;
+    AppendToTraversalList_Foo** elements;
     int count;
     int capacity;
 };
-struct S_00e3ed00_Foo
+struct AppendToTraversalList_Foo
 {
     int unk00;
     int unk04;
@@ -1501,15 +1501,15 @@ struct S_00e3ed00_Foo
     int unk1c;
     int unk20;
     int unk24;
-    S_00e3ed00_Foo** children;
+    AppendToTraversalList_Foo** children;
     int childCount;
 
-    S_00e3ed00_Result* __thiscall hkMemoryRouter_getInstance();
-    int __thiscall AppendToTraversalList(S_00e3ed00_Foo* param1, S_00e3ed00_List* param2);
+    AppendToTraversalList_Result* __thiscall hkMemoryRouter_getInstance();
+    int __thiscall AppendToTraversalList(AppendToTraversalList_Foo* param1, AppendToTraversalList_List* param2);
 };
-void __cdecl ResizeAudioStream(int mem, S_00e3ed00_List* array, int sizeElem);
+void __cdecl ResizeAudioStream(int mem, AppendToTraversalList_List* array, int sizeElem);
 hkMemoryRouter& GetMemoryRouter();
-inline hkRefPtrE_blk_00e20000_o2_gs_ehsc_nogs_noehsc_variant::~hkRefPtrE_blk_00e20000_o2_gs_ehsc_nogs_noehsc_variant()
+inline TestSoundStateFlagBit17_hkRefPtrE_blk_o2_gs_ehsc_nogs_noehsc_variant::~TestSoundStateFlagBit17_hkRefPtrE_blk_o2_gs_ehsc_nogs_noehsc_variant()
 {
     if (m_pRetainedObject)
         m_pRetainedObject->removeReference();
@@ -1571,15 +1571,15 @@ struct BaseE3EAA0
     virtual void vf0();
     void Shutdown();
 };
-struct FUN_00e3ed80 : BaseE3EAA0
+struct hkxNode : BaseE3EAA0
 {
     hkStringPtr m_14;
     ReferenceCountedPointer m_18;
     hkArray<Elem40> m_1c;
-    hkArray<hkRefPtrE_blk_00e20000_o2_gs_ehsc_nogs_noehsc_variant> m_28;
+    hkArray<TestSoundStateFlagBit17_hkRefPtrE_blk_o2_gs_ehsc_nogs_noehsc_variant> m_28;
     hkArray<Pair8> m_34;
     hkStringPtr m_40;
-    virtual ~FUN_00e3ed80();
+    virtual ~hkxNode();
 };
 struct E3F0F0Less
 {
@@ -1596,24 +1596,24 @@ struct E3F0F0Owner
     int* m_piFirst;
     int* m_piLast;
 
-    void ProcessState_00e3f0f0();
+    void SortElementRange();
 };
-struct FUN_00e3f210_cls
+struct HasDelimiter_Class
 {
     char m_buf[2];
     unsigned char HasDelimiter();
 };
 int __cdecl CompareStringsCaseInsensitive(unsigned int a, int b);
-struct FUN_00e3f230_Entry
+struct hkxEnvironment_Entry
 {
     unsigned int m_flagged;
     unsigned int unk04;
 };
-struct FUN_00e3f230_cls
+struct hkxEnvironment
 {
     int unk00;
     int unk04;
-    FUN_00e3f230_Entry* m_pEntries;
+    hkxEnvironment_Entry* m_pEntries;
     int m_uiItemCount;
     int FindEntryByKey(int arg);
 };
@@ -1642,7 +1642,7 @@ class BE3E7E0Table
 };
 void __cdecl SetEntity();
 void __cdecl Object_SetEntity_Thunk();
-struct FUN_00e39e80_class
+struct GetUnk1C_Class
 {
     int unk00;
     int unk04;
@@ -1652,11 +1652,11 @@ struct FUN_00e39e80_class
     int unk14;
     int unk18;
     float unk1C;
-    float GetUnk1C_00e39e80();
+    float GetUnk1C();
 };
-struct FUN_00e3df50_Class
+struct ReturnSelf_Class
 {
-    FUN_00e3df50_Class* __thiscall ReturnSelf(int param);
+    ReturnSelf_Class* __thiscall ReturnSelf(int param);
 };
 int __cdecl hkxVertexBuffer_getVertexDataPtr(int elem, int* param_2);
 int __cdecl Object_HkxVertexBuffer_getVertexDataPtr_Thunk(int param_1, int* param_2);
@@ -1686,7 +1686,7 @@ class Base
     int unk0C;
     int GetUnk0C();
 };
-struct FUN_00e31080
+struct ConstructToleranceSettings_Class
 {
     float f0;
     float f4;
@@ -1700,7 +1700,7 @@ struct FUN_00e31080
     unsigned char b19;
     unsigned char b1a;
     unsigned char b1b;
-    FUN_00e31080();
+    ConstructToleranceSettings_Class();
 };
 bool* IsValidMode(bool* out, unsigned int mode);
 struct E3F290Entry
@@ -1715,21 +1715,21 @@ struct E3F290Class
     E3F290Entry* unk08;
     int __thiscall GetEntryValue(int index);
 };
-struct FUN_00e3f370_handle
+struct hkxEnvironment_handle
 {
     int unk00;
     void Release();
 };
-struct FUN_00e3f370_pair
+struct hkxEnvironment_pair
 {
-    FUN_00e3f370_handle first;
-    FUN_00e3f370_handle second;
+    hkxEnvironment_handle first;
+    hkxEnvironment_handle second;
 };
-struct FUN_00e3f370_cls
+struct hkxEnvironment_View
 {
     int unk00;
     int unk04;
-    FUN_00e3f370_pair* m_pItems;
+    hkxEnvironment_pair* m_pItems;
     int m_iArrayLength;
     void hkxEnvironment_clear();
 };
@@ -1740,8 +1740,8 @@ struct Mat34
 };
 
 // @fnv 0x00e310c0
-// src: GUESS 0x00e310c0 (confidence: low)
-void hkVector4_ProcessEntries_00e310c0(const Mat34* src, int stride, int n, int row, int col, hkVector4** outA, hkVector4** outB,
+// src: GUESS 0x00e310c0 (confidence: medium)
+void SplitTransformTrack(const Mat34* src, int stride, int n, int row, int col, hkVector4** outA, hkVector4** outB,
                   hkVector4** outC)
 {
     for (int i = 0; i < n; i++)
@@ -1796,22 +1796,22 @@ struct Input
     int unk00, unk04, unk08, unk0c;
     void* data10;
 };
-extern int DAT_011b3830[];
-Task __cdecl Runtime_UpdateState_00d1bb50(const hkVector4&, const hkVector4&, const hkVector4&, const hkVector4&, const hkVector4&,
+extern int g_aiActiveRayMaskTable[];
+Task __cdecl BundleRays(const hkVector4&, const hkVector4&, const hkVector4&, const hkVector4&, const hkVector4&,
                           const hkVector4&, const hkVector4&, const hkVector4&, int);
-void __cdecl AabbTree_ForwardCall_00d1d530(const Input*, void*, int, const Task&,
+void __cdecl ForwardAabbTreeCastQuery(const Input*, void*, int, const Task&,
                           hkAabbTreeQueryUtils<hkAabbTreeData::RayQueryAabb>::Collector**, float*);
 // @fnv 0x00e2b070
-// src: GUESS 0x00e2b070 (confidence: low)
+// src: GUESS 0x00e2b070 (confidence: medium)
 // pdb: hkTreeRayCastJobUtil::castRayBundleAabbTree<hkAabbTreeData::hkAabbTreeAabb> | hkpRayCastQueryJobUtils.obj | retail, object-file run extension, low
 // pdb params: aabbTree, command, filter, earlyHitFractionInOut, collidableCache, shapeCache, transformCache, resultLocalArray, numResultsOut
 // pdb locals: bundleInput, collector, earlyHitFractions, treeCollectors, singleCommands
-void hkVector4_ProcessEntries_00e2b070(const Input* input, BundleCommand* src, void* filter, hkVector4& fractions, void*, void*, void*,
+void CastRayBundleAabbTree(const Input* input, BundleCommand* src, void* filter, hkVector4& fractions, void*, void*, void*,
                   void*, int*)
 {
     if (!input)
         return;
-    Task task = Runtime_UpdateState_00d1bb50(src->input[0].from, src->input[0].to, src->input[1].from, src->input[1].to,
+    Task task = BundleRays(src->input[0].from, src->input[0].to, src->input[1].from, src->input[1].to,
                              src->input[2].from, src->input[2].to, src->input[3].from, src->input[3].to, 15);
     hkpWorldRayCastCommand commands[4];
     hkCpuWorldRayCastCollector collectors[4];
@@ -1832,8 +1832,8 @@ void hkVector4_ProcessEntries_00e2b070(const Input* input, BundleCommand* src, v
         limits[i] = fractions(i);
         ptrs[i] = &collectors[i];
     }
-    task.mask = DAT_011b3830[src->active];
-    AabbTree_ForwardCall_00d1d530(input, input->data10, 0, task, ptrs, limits);
+    task.mask = g_aiActiveRayMaskTable[src->active];
+    ForwardAabbTreeCastQuery(input, input->data10, 0, task, ptrs, limits);
     for (int i = 0; i < 4; ++i)
         src->counts[i] = commands[i].m_numResultsOut;
     fractions.set(limits[0], limits[1], limits[2], limits[3]);
@@ -1852,8 +1852,8 @@ struct RayQuerySet
     int m_uiMask;
 };
 // @fnv 0x00e2baf0
-// src: GUESS 0x00e2baf0 (confidence: low)
-RayQuerySet __cdecl hkVector4_UpdateState_00e2baf0(const hkVector4& from0, const hkVector4& invDir0, const hkVector4& from1, const hkVector4& invDir1,
+// src: GUESS 0x00e2baf0 (confidence: high)
+RayQuerySet __cdecl BuildRayQueryBundle(const hkVector4& from0, const hkVector4& invDir0, const hkVector4& from1, const hkVector4& invDir1,
                                  const hkVector4& from2, const hkVector4& invDir2, const hkVector4& from3, const hkVector4& invDir3,
                                  int mask)
 {
@@ -1902,8 +1902,8 @@ RayQuerySet __cdecl hkVector4_UpdateState_00e2baf0(const hkVector4& from0, const
     return bundle;
 }
 
-namespace fnv_00e2c100 {
-extern float DAT_01011d78;
+namespace fnv_CastRayBundleAgainstQuantizedTree {
+extern float g_fZeroE36120_01011d78;
 struct QuantizedNode
 {
     unsigned short maxX, maxY, maxZ, minX, minY, minZ, child0, child1, flags, metadata;
@@ -1975,7 +1975,7 @@ struct Query : QueryHeader, Collector
 struct Filter
 {
     virtual void InvokeCallback();
-    virtual void FUN_00df8960();
+    virtual void ScalarDeletingDestructor();
     float fraction;
     void* body;
     void* object;
@@ -2004,15 +2004,15 @@ __declspec(noinline) Query* __cdecl setCollector(Query* q, Shape* s, void* f)
     q->filter = active ? &active->data : 0;
     return q;
 }
-extern void __cdecl hkVector4_UpdateState_00e2baf0(void*, __m128*, __m128*, __m128*, __m128*, __m128*, __m128*, __m128*, __m128*, int);
+extern void __cdecl BuildRayQueryBundle(void*, __m128*, __m128*, __m128*, __m128*, __m128*, __m128*, __m128*, __m128*, int);
 extern void __cdecl Object_CollectRayTreeHits(Tree*, QuantizedNode*, void*, void*, Collector**, float*);
-extern int DAT_011b3830[];
-extern float DAT_01267e30;
+extern int g_aiActiveRayMaskTable[];
+extern float g_vZero_01267e30;
 __forceinline void restore(QuantizedNode* n, const hkVector4& scale, const hkVector4& offset, hkAabb& out)
 {
 
-    reinterpret_cast<hkVector4&>(out.m_kMaximumCorner.x).set(float(n->maxX << 15), float(n->maxY << 15), float(n->maxZ << 15), DAT_01011d78);
-    reinterpret_cast<hkVector4&>(out.m_kMinimumCorner.x).set(float(n->minX << 15), float(n->minY << 15), float(n->minZ << 15), DAT_01011d78);
+    reinterpret_cast<hkVector4&>(out.m_kMaximumCorner.x).set(float(n->maxX << 15), float(n->maxY << 15), float(n->maxZ << 15), g_fZeroE36120_01011d78);
+    reinterpret_cast<hkVector4&>(out.m_kMinimumCorner.x).set(float(n->minX << 15), float(n->minY << 15), float(n->minZ << 15), g_fZeroE36120_01011d78);
     __m128 factor = scale.v;
     reinterpret_cast<hkVector4&>(out.m_kMinimumCorner.x).v = _mm_mul_ps(reinterpret_cast<hkVector4&>(out.m_kMinimumCorner.x).v, factor);
     reinterpret_cast<hkVector4&>(out.m_kMaximumCorner.x).v = _mm_mul_ps(factor, reinterpret_cast<hkVector4&>(out.m_kMaximumCorner.x).v);
@@ -2022,7 +2022,7 @@ __forceinline void restore(QuantizedNode* n, const hkVector4& scale, const hkVec
 __forceinline __m128 reduceNear(const __m128& mn)
 {
     __m128 y = _mm_shuffle_ps(mn, mn, 0x55), z = _mm_shuffle_ps(mn, mn, 0xaa);
-    return _mm_max_ps(_mm_max_ps(mn, *(__m128*)&DAT_01267e30), _mm_max_ps(y, z));
+    return _mm_max_ps(_mm_max_ps(mn, *(__m128*)&g_vZero_01267e30), _mm_max_ps(y, z));
 }
 __forceinline __m128 reduceFar(const __m128& mx, const hkVector4& limit)
 {
@@ -2049,8 +2049,8 @@ __forceinline bool intersects(const hkAabb& bounds, Ray* r, const hkVector4& lim
     return (_mm_movemask_ps(_mm_cmplt_ps(nearValue.v, farValue.v)) & 1) != 0;
 }
 // @fnv 0x00e2c100
-// src: GUESS 0x00e2c100 (confidence: low)
-void __cdecl Object_ProcessEntries_00e2c100(Tree* tree, QuantizedNode* node, void* arg3, Ray* rays, Query* queries, Filter* filters,
+// src: GUESS 0x00e2c100 (confidence: medium)
+void __cdecl CastRayBundleAgainstQuantizedTree(Tree* tree, QuantizedNode* node, void* arg3, Ray* rays, Query* queries, Filter* filters,
                           Shape* shapes, void* arg8, float* fractions, int* indices, int count, int depth,
                           int capacity0, int capacity1, int* out0, int* num0, int* out1, int* num1,
                           QuantizedNode* child0, QuantizedNode* child1)
@@ -2128,7 +2128,7 @@ void __cdecl Object_ProcessEntries_00e2c100(Tree* tree, QuantizedNode* node, voi
             if (shape->hasFilter)
             {
                 query->callback = new (filters + i) Filter(shape->object, shape->filter);
-                DAT_0126ec04 = Runtime_ProcessEntries_00e2b9b0;
+                g_pFixedBufferRayHitCallback = addRayHitImplementation_00e2b9b0;
             }
             else
                 query->callback = 0;
@@ -2138,13 +2138,13 @@ void __cdecl Object_ProcessEntries_00e2c100(Tree* tree, QuantizedNode* node, voi
             __m128 originX, originY, originZ, inverseX, inverseY, inverseZ;
             int mask;
         } batch;
-        hkVector4_UpdateState_00e2baf0(&batch, &rays[index4[0]].origin.v, &rays[index4[0]].invDirection.v, &rays[index4[1]].origin.v,
+        BuildRayQueryBundle(&batch, &rays[index4[0]].origin.v, &rays[index4[0]].invDirection.v, &rays[index4[1]].origin.v,
                      &rays[index4[1]].invDirection.v, &rays[index4[2]].origin.v, &rays[index4[2]].invDirection.v,
-                     &rays[index4[3]].origin.v, &rays[index4[3]].invDirection.v, DAT_011b3830[n]);
+                     &rays[index4[3]].origin.v, &rays[index4[3]].invDirection.v, g_aiActiveRayMaskTable[n]);
         Collector* collectors[4] = {queries, queries + 1, queries + 2, 3 + queries};
         Object_CollectRayTreeHits(tree, node, arg3, &batch, collectors, oldFraction);
         for (int i = 0; i < n; ++i)
             fractions[index4[i]] = queries[i].maxFraction.v.m128_f32[0];
     }
 }
-}  // namespace fnv_00e2c100
+}  // namespace fnv_CastRayBundleAgainstQuantizedTree

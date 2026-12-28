@@ -126,7 +126,7 @@ __forceinline void hkMatrix4::setMulAffine(const hkMatrix4& a, const hkMatrix4& 
 }
 
 // src: GUESS 0x00de88a0 (confidence: low)
-__declspec(noinline) void hkMatrix4::ProcessAndReturnValue_00de88a0(const hkSimdReal& s, const hkMatrix4& m)
+__declspec(noinline) void hkMatrix4::SetScaledMatrix(const hkSimdReal& s, const hkMatrix4& m)
 {
     m_col0.setMul4(s, m.m_col0);
     m_col1.setMul4(s, m.m_col1);
@@ -135,7 +135,7 @@ __declspec(noinline) void hkMatrix4::ProcessAndReturnValue_00de88a0(const hkSimd
 }
 
 // src: GUESS 0x00de8910 (confidence: low)
-int hkMatrix4::UpdateState_00de8910(float epsilon)
+int hkMatrix4::InvertMatrix4(float epsilon)
 {
     hkMatrix4& m = *this;
 
@@ -178,15 +178,15 @@ int hkMatrix4::UpdateState_00de8910(float epsilon)
     inv(3, 3) = m(2, 0) * a3 - m(2, 1) * a1 + m(2, 2) * a0;
 
     hkSimdReal invDet(1.0f / det);
-    ProcessAndReturnValue_00de88a0(invDet, inv);
+    SetScaledMatrix(invDet, inv);
     return 0;
 }
 
 // @fnv 0x00de9140
-// src: GUESS 0x00de9140 (confidence: low)
-void hkMatrix4::UpdateFields_00de9140(const hkMatrix4& a, const hkMatrix4& b)
+// src: GUESS 0x00de9140 (confidence: high)
+void hkMatrix4::SetMulAffineByInverse(const hkMatrix4& a, const hkMatrix4& b)
 {
     hkMatrix4 bInv = b;
-    bInv.UpdateState_00de8910(1.192092896e-07f);
+    bInv.InvertMatrix4(1.192092896e-07f);
     setMulAffine(a, bInv);
 }

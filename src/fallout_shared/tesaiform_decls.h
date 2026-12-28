@@ -31,16 +31,16 @@ class PerkEntryConditionSet;
 #include "../../include/SettingT_GameSettingCollection_.h"
 class GameSettingCollection;
 #include "../../include/SettingT.h"
-class GlobalObject_0040e0b0
+class ConstructGameFloatSetting_GlobalObject
 {
   public:
     char opaque[16];
 };
-extern SettingT<GameSettingCollection> originalRuntimeFloatSetting26, originalRuntimeFloatSetting27,
-    originalRuntimeFloatSetting28;
-extern GlobalObject_0040e0b0 g_011c52e4, g_011c52fc;
-extern float DAT_011c52a8, DAT_011c52ac, DAT_011c52b0, DAT_011c52b4, DAT_011c52b8;
-extern bool DAT_011c52c0;
+extern SettingT<GameSettingCollection> fConfidenceBrave, fConfidenceCautious,
+    fConfidenceCowardly;
+extern ConstructGameFloatSetting_GlobalObject fConfidenceFoolhardy, fConfidenceAverage;
+extern float g_fConfidenceCowardly, g_fConfidenceCautious, g_fConfidenceAverage, g_fConfidenceBrave, g_fConfidenceFoolhardy;
+extern bool g_bAIFormSettingsLoaded;
 class TimeGlobal
 {
   public:

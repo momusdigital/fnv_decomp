@@ -8,7 +8,7 @@
 #include "../../../../../../include/hkReferencedObject.h"
 #include "../../../../../../include/hkpCharacterContext.h"
 
-// FUN_00716440 (11 bytes)
+// GetReferenceTimeStep_00716440 (11 bytes)
 //
 //   push ebp / mov ebp,esp / fld dword ptr [0x11ac3a0] / pop ebp / ret
 //
@@ -23,15 +23,15 @@
 // would create a data symbol that the checker's literal-content check compares
 // against the original image.
 //
-extern float g_fvalue_00716440;
+extern float GetReferenceTimeStep_00716440;
 
 // @fnv 0x00716440
 float __cdecl hkpCharacterContext::GetReferenceTimeStep()
 {
-    return g_fvalue_00716440;
+    return GetReferenceTimeStep_00716440;
 }
 
-namespace s008e2680 {
+namespace bhkCharacterController_SetTrueState_Class {
 
 struct Owner
 {

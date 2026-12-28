@@ -9,8 +9,8 @@
 #include "../../../../../../../include/hkReferencedObject.h"
 #include "../../../../../../../include/Vec4.h"
 #include <xmmintrin.h>
-extern __m128 DAT_010ec7f0;
-extern __m128 DAT_01017d10;
+extern __m128 ones_010ec7f0;
+extern __m128 absMask_01017d10;
 
 struct SimdReal
 {
@@ -55,7 +55,7 @@ inline SimdReal Vec4::dot4xyz1(const Vec4& x) const
 inline void Vec4::setInterpolate4(const Vec4& a, const Vec4& b, float t)
 {
     __m128 tt = _mm_set1_ps(t);
-    getQuad() = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(DAT_010ec7f0, tt), a.getQuad()), _mm_mul_ps(b.getQuad(), tt));
+    getQuad() = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(ones_010ec7f0, tt), a.getQuad()), _mm_mul_ps(b.getQuad(), tt));
 }
 
 inline void Vec4::sub4(const Vec4& a)
@@ -65,7 +65,7 @@ inline void Vec4::sub4(const Vec4& a)
 
 inline void Vec4::setAbs4(const Vec4& a)
 {
-    getQuad() = _mm_and_ps(a.getQuad(), DAT_01017d10);
+    getQuad() = _mm_and_ps(a.getQuad(), absMask_01017d10);
 }
 
 inline VecCompare Vec4::compareLessThanEqual4(const Vec4& a) const
@@ -143,7 +143,7 @@ struct PlaneShapeStandIn
 };
 
 // @fnv 0x00d55000
-// src: XBOX_PDB 0x00d55000
+// src: XBOX_RETAIL_PDB 0x00d55000
 // pdb: hkpPlaneShape::castSphere | hkpPlaneShape.obj | retail, upstream name already matches, high
 // pdb params: inputLocal, cdBody, collector
 // pdb locals: hitFraction, output
@@ -172,19 +172,19 @@ void PlaneShapeStandIn::hkpPlaneShape_castSphere(const RayInput& inputLocal, con
     }
 }
 
-struct FUN_00d55160_Source
+struct hkpPlaneShape_collideSpheres_Source
 {
     float* points;
     int count;
 };
-class FUN_00d55160_StandIn : public hkpPlaneShape
+class hkpPlaneShape_collideSpheres_Class : public hkpPlaneShape
 {
   public:
-    void __thiscall hkpPlaneShape_collideSpheres(FUN_00d55160_Source* source, float* destination);
+    void __thiscall hkpPlaneShape_collideSpheres(hkpPlaneShape_collideSpheres_Source* source, float* destination);
 };
 // @fnv 0x00d55160
 // src: XBOX_PDB 0x00d55160
-void __thiscall FUN_00d55160_StandIn::hkpPlaneShape_collideSpheres(FUN_00d55160_Source* source, float* destination)
+void __thiscall hkpPlaneShape_collideSpheres_Class::hkpPlaneShape_collideSpheres(hkpPlaneShape_collideSpheres_Source* source, float* destination)
 {
     float* output = destination;
     float* points = source->points;

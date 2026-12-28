@@ -10,27 +10,27 @@
 // src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/hkgeometryprocessing.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 extern "C" void __cdecl Deallocate(void*);
-extern int DAT_010d9fc4;
-struct FUN_00dee620
+extern int IFunction_VhkVector4_vtable;
+struct hkGeometryProcessing_IFunction_hkVector4_float
 {
     void* m_pVTable;
-    __thiscall FUN_00dee620(int testFlag);
+    __thiscall hkGeometryProcessing_IFunction_hkVector4_float(int testFlag);
 };
-extern "C" void __cdecl hkVector4_ProcessEntries_00dedf10(void*, void*, void*, void*, int, int);
+extern "C" void __cdecl S_generateRandomDistribution(void*, void*, void*, void*, int, int);
 void __cdecl hkGeometryProcessing_generateRandomDistribution(void* first, void* second, void* third, void* fourth);
-struct FUN_00dee6b0_Class
+struct GetUnk04_Class
 {
     int unk00;
     float unk04;
     float GetUnk04(int testFlag);
 };
-extern int DAT_010cd664;
+extern int Collector_vtable;
 hkMemoryRouter* __cdecl hkMemoryRouter_getInstance() throw();
-struct FUN_00dee6c0_cls
+struct hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector
 {
     int m_vptr;
 
-    FUN_00dee6c0_cls* FUN_00dee6c0(unsigned char acFlags);
+    hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector* ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 #include <xmmintrin.h>
@@ -151,8 +151,8 @@ struct Vec4Array
 
 struct Owner
 {
-    void ProcessEntries_00e11530(Vec4Pair* out);
-    float ProcessAndReturnValue_00e13660(Vec4* p, Vec4* q, unsigned char* ok);
+    void S__Owner(Vec4Pair* out);
+    float GetSquaredDistanceToPoint(Vec4* p, Vec4* q, unsigned char* ok);
 };
 
 struct Obj
@@ -162,10 +162,10 @@ struct Obj
 
 void __cdecl ResizeAudioStream(void* mem, Vec4Array* array, int sizeElem);
 
-extern Vec4 DAT_01267e30;
+extern Vec4 g_vZero_01267e30;
 
 // @fnv 0x00dedbb0
-// src: XBOX_PDB 0x00dedbb0
+// src: XBOX_RETAIL_PDB 0x00dedbb0
 // pdb: hkGeometryProcessingInternals::generateRandomDistribution | hkGeometryProcessing.obj | retail, upstream name already matches, high
 // pdb params: mesh, numPoints, points, rndGenerator
 // pdb locals: boundingBox, normal, inside, location
@@ -186,7 +186,7 @@ bool __cdecl hkGeometryProcessingInternals_generateRandomDistribution(Owner* mes
     unsigned char flag;
     int tries;
 
-    mesh->ProcessEntries_00e11530(&pair);
+    mesh->S__Owner(&pair);
     base = pair.a;
     _mm_store_ps((float*)(void*)&delta,
                  _mm_sub_ps(pairStorage[1], pairStorage[0]));
@@ -194,11 +194,11 @@ bool __cdecl hkGeometryProcessingInternals_generateRandomDistribution(Owner* mes
     limit = numPoints * 8;
     while (numPoints != 0)
     {
-        cur = DAT_01267e30;
+        cur = g_vZero_01267e30;
         flag = 1;
         rndGenerator->NextFloat4(&cur);
         _mm_store_ps((float*)(void*)&cur, _mm_add_ps(_mm_mul_ps(*(__m128*)&cur, *(__m128*)&delta), *(__m128*)&base));
-        mesh->ProcessAndReturnValue_00e13660(&cur, &scratch, &flag);
+        mesh->GetSquaredDistanceToPoint(&cur, &scratch, &flag);
         if (flag != 0)
         {
             cur.w = 1.0f;

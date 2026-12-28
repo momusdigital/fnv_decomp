@@ -8,13 +8,13 @@
 #include "../../include/layout_support.h"
 
 #include <xmmintrin.h>
-extern double DAT_01011598;
-extern double DAT_01011588;
-struct S_00c90db0_V
+extern double kDouble_m0p5;
+extern double kDouble_0p5_01011588;
+struct hkpWorldCinfo_setBroadPhaseWorldSize_V
 {
     float x, y, z, w;
 };
-struct S_00c90db0_Foo
+struct hkpWorldCinfo_setBroadPhaseWorldSize_Foo
 {
     int unk00[12];
     __m128 unk30;
@@ -27,7 +27,7 @@ static inline __m128 SplatC90(float x)
 }
 // @fnv 0x00c90db0
 // src: XBOX_PDB 0x00c90db0
-void __thiscall S_00c90db0_Foo::hkpWorldCinfo_setBroadPhaseWorldSize(float f)
+void __thiscall hkpWorldCinfo_setBroadPhaseWorldSize_Foo::hkpWorldCinfo_setBroadPhaseWorldSize(float f)
 {
     unk30 = SplatC90(f * -0.5);
     unk40 = SplatC90(f * 0.5);

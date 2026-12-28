@@ -26,11 +26,11 @@
 
 #include <string.h>
 // @fnv 0x005f9b90
-// src: XBOX_PDB 0x005f9b90
+// src: XBOX_RETAIL_PDB 0x005f9b90
 // pdb: TESCreature::Compare | TESCreature.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp, pcompsounds, psounds
-bool TESCreature::Compare_005f9b90(TESForm* apCompare)
+bool TESCreature::TESCreature_Compare(TESForm* apCompare)
 {
     TESCreature* other = dynamic_cast<TESCreature*>(apCompare);
     if (!other)
@@ -56,9 +56,9 @@ bool TESCreature::Compare_005f9b90(TESForm* apCompare)
     if (static_cast<const TESCreature*>(this)->GetBodyPartData() !=
         static_cast<const TESCreature*>(other)->GetBodyPartData())
         return true;
-    if (FUN_009c0070() != other->FUN_009c0070())
+    if (GetFilePosition() != other->GetFilePosition())
         return true;
-    if (FUN_00461580(0x100))
+    if (TESForm_LoadGameDataOLD(0x100))
     {
         CreatureSounds* sounds = GetCreatureSounds();
         CreatureSounds* otherSounds5 = other->GetCreatureSounds();

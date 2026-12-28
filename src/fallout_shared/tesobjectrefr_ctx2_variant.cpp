@@ -175,7 +175,7 @@ struct RefLoad
     bool TESObjectREFR_Load(LoadFile* apFile);
 };
 // @fnv 0x0055af90
-// src: XBOX_PDB 0x0055af90
+// src: XBOX_RETAIL_PDB 0x0055af90
 // pdb: TESObjectREFR::Load | TESObjectREFR.obj | retail, string-set bridge, high
 // pdb params: apFile
 // pdb locals: bGoodRef, iRefID, chunkid, bErrorFix, bBadRef, ppatrolData, posRot, ppercell, pMessage, breplaceObjectReference, pbobj, pBaseObj, refposrot, pscript, warning

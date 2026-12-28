@@ -11,19 +11,19 @@
 #include "../../../../include/NiMemObject.h"
 #include "../../../../include/NiMatrix3.h"
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 NiParticleMeshesData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5f0c (old: DAT_011f5f0c/g_011f5f0c)
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 NiParticleMeshesData_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5f0c (old: DAT_011f5f0c/g_011f5f0c)
 
 // @fnv 0x00a98b00
 // src: COMMUNITY 0x00a98b00
-GlobalObjectO2_00a7b610* __cdecl NiParticleMeshesData_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiParticleMeshesData_GetRTTI()
 {
     return &NiParticleMeshesData_ms_RTTI;
 }
 
 // @fnv 0x00a98a10
-// src: XBOX_PDB 0x00a98a10
-void NiParticleMeshesData::LoadBinary_00a98a10(NiStream& stream)
+// src: XBOX_RETAIL_PDB 0x00a98a10
+void NiParticleMeshesData::NiObject_LoadBinary(NiStream& stream)
 {
     NiParticlesData::LoadBinary(stream);
     stream.ResetStreamState();
@@ -31,7 +31,7 @@ void NiParticleMeshesData::LoadBinary_00a98a10(NiStream& stream)
 
 // Removes node children from usActive up to m_usActive, then clamps m_usActive to m_usVertices.
 // @fnv 0x00a98a30
-// src: XBOX_PDB 0x00a98a30
+// src: XBOX_RETAIL_PDB 0x00a98a30
 // pdb: NiParticleMeshesData::SetActiveVertexCount | NiParticleMeshesData.obj | retail, upstream name already matches, high
 // pdb params: usActive
 // pdb locals: i
@@ -48,7 +48,7 @@ void NiParticleMeshesData::SetActiveVertexCount(unsigned short usActive)
 
 // Registers the base NiLinesData streamables, then registers the streamables of the node at offset 0x70; returns false if the base call fails.
 // @fnv 0x00a98a80
-// src: XBOX_PDB 0x00a98a80
+// src: XBOX_RETAIL_PDB 0x00a98a80
 bool NiParticleMeshesData::RegisterStreamables_00a98a80(NiStream& kStream)
 {
     if (!((NiLinesData*)this)->NiLinesData::RegisterStreamables(kStream))
@@ -58,8 +58,8 @@ bool NiParticleMeshesData::RegisterStreamables_00a98a80(NiStream& kStream)
 }
 
 // @fnv 0x00a98ab0
-// src: XBOX_PDB 0x00a98ab0
-void NiParticleMeshesData::SaveBinary_00a98ab0(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x00a98ab0
+void NiParticleMeshesData::NiObject_SaveBinary(NiStream& kStream)
 {
     NiNode* pkNode;
     NiParticlesData::SaveBinary(kStream);
@@ -86,10 +86,10 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 
 // Links the object to kStream, then swaps m_spRootNode to the stream's object, releasing the old one and retaining the new one.
 // @fnv 0x00a98d60
-// src: XBOX_PDB 0x00a98d60
+// src: XBOX_RETAIL_PDB 0x00a98d60
 // pdb: NiParticleMeshesData::LinkObject | NiParticleMeshesData.obj | retail, object-file gap fill, high
 // pdb params: kStream
-void NiParticleMeshesData::LinkObject_00a98d60(NiStream& kStream)
+void NiParticleMeshesData::NiParticleMeshesData_LinkObject(NiStream& kStream)
 {
     ((NiLinesData*)this)->NiLinesData::LinkObject(kStream);
     NiObject* pkNew = kStream.GetLoadedObject();
@@ -152,6 +152,7 @@ template <> inline NiPointer<NiNode>& NiPointer<NiNode>::operator=(NiNode* objec
 
 // Initializes the object by allocating a new NiNode with zero children and setting the flag to false.
 // @fnv 0x00a98b10
+// src: XBOX_RETAIL_PDB 0x00a98b10
 // pdb: NiParticleMeshesData::NiParticleMeshesData | NiParticleMeshesData.obj | retail, upstream name already matches, high
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkRots
 NiParticleMeshesData::NiParticleMeshesData() throw()
@@ -165,7 +166,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 // The shared base has no declaration for its particle-removal implementation.
 struct ParticleRemoval : NiParticlesData
 {
-    void FUN_00a964c0(unsigned short usParticle);
+    void RemoveParticle(unsigned short usParticle);
 };
 
 // @fnv 0x00a98bf0
@@ -185,7 +186,7 @@ void NiParticleMeshesData::RemoveParticleMesh(unsigned short usParticle)
         if (pkFinal)
             pkFinal->DecRefCount();
     }
-    ((ParticleRemoval*)this)->FUN_00a964c0(usParticle);
+    ((ParticleRemoval*)this)->RemoveParticle(usParticle);
 }
 
 extern "C" double __cdecl fabs(double);
@@ -223,7 +224,7 @@ inline void* __cdecl operator new(unsigned int, void* where)
 }
 // Allocates a 0x78-byte object, constructs it, sets the bool at offset 0x40 to true, and returns it.
 // @fnv 0x00a98d30
-// src: EXE 0x00a98d30
+// src: XBOX_RETAIL_PDB 0x00a98d30
 // pdb: NiParticleMeshesData::CreateObject | NiParticleMeshesData.obj | retail, upstream name already matches, high
 // pdb locals: pkData
 NiParticleMeshesData* __cdecl NiParticleMeshesData_CreateObject()
@@ -233,7 +234,7 @@ NiParticleMeshesData* __cdecl NiParticleMeshesData_CreateObject()
     return pObject;
 }
 
-struct FUN_0096ad30_This
+struct NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR
 {
     int unk00;
     int unk04;
@@ -241,30 +242,30 @@ struct FUN_0096ad30_This
     unsigned short m_uiItemCount;
     unsigned short m_unk0C;
     unsigned short m_growth;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, void*);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int);
+    void SetAt_0096ae90(unsigned int, void*);
 };
-void __stdcall FUN_00a97420(void*);
+void __stdcall NiParticlesData_GetViewerStrings(void*);
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void*);
-// Calls FUN_00a97420 on p, fetches an item via FUN_00a7d330, grows the container if count reaches capacity, then stores the item at index count.
+// Calls NiParticlesData_GetViewerStrings on p, fetches an item via NiGetViewerString, grows the container if count reaches capacity, then stores the item at index count.
 // @fnv 0x00a98de0
-// src: XBOX_PDB 0x00a98de0
+// src: XBOX_RETAIL_PDB 0x00a98de0
 // pdb: NiParticleMeshesData::GetViewerStrings | NiParticleMeshesData.obj | retail, upstream name already matches, high
 // pdb params: pkStrings
-void __stdcall NiParticleMeshesData_GetViewerStrings(FUN_0096ad30_This* pkStrings)
+void __stdcall NiParticleMeshesData_GetViewerStrings(NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR* pkStrings)
 {
-    FUN_00a97420(pkStrings);
+    NiParticlesData_GetViewerStrings(pkStrings);
     void* item = NiViewerStrings_NiGetViewerString_Title(*(void**)&NiParticleMeshesData_ms_RTTI);
     unsigned int count = pkStrings->m_uiItemCount;
     unsigned int capacity = pkStrings->m_pRayCursor;
     if (count >= capacity)
-        pkStrings->FUN_0096ad30((unsigned int)pkStrings->m_growth + count);
-    pkStrings->FUN_0096ae90(count, &item);
+        pkStrings->NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize((unsigned int)pkStrings->m_growth + count);
+    pkStrings->SetAt_0096ae90(count, &item);
 }
 
 #include <windows.h>
 
-// Calls FUN_00a98b90 on this, frees this with _delete when flags has bit 1 set, and returns this.
+// Calls NiParticleMeshesData::~NiParticleMeshesData on this, frees this with _delete when flags has bit 1 set, and returns this.
 // @fnv 0x00a98dc0
 // pdb: NiParticleMeshesData::`scalar deleting destructor' | NiParticleMeshesData.obj | retail, object-file gap fill, high
 void* __fastcall DestroyIfFlagged(NiParticleMeshesData* self, void*, unsigned int flags)
@@ -276,6 +277,7 @@ void* __fastcall DestroyIfFlagged(NiParticleMeshesData* self, void*, unsigned in
 }
 
 // @fnv 0x00a98b90
+// src: XBOX_RETAIL_PDB 0x00a98b90
 // pdb: NiParticleMeshesData::~NiParticleMeshesData | NiParticleMeshesData.obj | retail, upstream name already matches, high
 NiParticleMeshesData::~NiParticleMeshesData() throw()
 {

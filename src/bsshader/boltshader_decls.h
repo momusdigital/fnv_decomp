@@ -11,5 +11,5 @@ class NiRenderer;
 
 void* __cdecl operator new(unsigned int size);
 
-extern NiRenderer* DAT_011f9508;
+extern NiRenderer* g_pkRenderer_011f9508;
 #endif

@@ -36,17 +36,17 @@ struct SeqObj
 };
 struct NodeTmp
 {
-    TESRegionData*& _ref_006815c0();
-    BSSimpleList<TESRegionData*>* _ref_00726070();
+    TESRegionData*& GetItem_ref_006815c0();
+    BSSimpleList<TESRegionData*>* BSstrcat_00726070_2();
 };
 void __cdecl TESRegionDataImposter_SetImposterVisible(TESRegionData*, unsigned char, unsigned char);
 struct Dummy
 {
     void TESRegionDataImposter_SetImpostersVisible(unsigned char, unsigned char);
 };
-// Walks the region data list from GetName and calls FUN_004f24e0 on each non-null entry with a1 and a2.
+// Walks the region data list from GetName and calls SetImposterVisible on each non-null entry with a1 and a2.
 // @fnv 0x004f2480
-// src: COMMUNITY 0x004f2480
+// src: XBOX_RETAIL_PDB 0x004f2480
 // pdb: TESRegionDataImposter::SetImpostersVisible | TESRegionDataImposter.obj | retail, upstream name already matches, high
 // pdb params: abVisible, abInstantly
 // pdb locals: pList
@@ -55,9 +55,9 @@ void Dummy::TESRegionDataImposter_SetImpostersVisible(unsigned char abVisible, u
     BSSimpleList<TESRegionData*>* pcurrent = ((SeqObj*)this)->GetName();
     while (pcurrent)
     {
-        if (((NodeTmp*)pcurrent)->_ref_006815c0())
-            TESRegionDataImposter_SetImposterVisible(((NodeTmp*)pcurrent)->_ref_006815c0(), abVisible, abInstantly);
-        pcurrent = ((NodeTmp*)pcurrent)->_ref_00726070();
+        if (((NodeTmp*)pcurrent)->GetItem_ref_006815c0())
+            TESRegionDataImposter_SetImposterVisible(((NodeTmp*)pcurrent)->GetItem_ref_006815c0(), abVisible, abInstantly);
+        pcurrent = ((NodeTmp*)pcurrent)->BSstrcat_00726070_2();
     }
 }
 
@@ -65,12 +65,13 @@ struct ListX
 {
     ~ListX();
 };
-struct FUN_004f3360 : ListX
+struct DestroyRegionDataList_Class : ListX
 {
-    ~FUN_004f3360();
+    ~DestroyRegionDataList_Class();
 };
 // @fnv 0x004f3360
-FUN_004f3360::~FUN_004f3360()
+// src: GUESS 0x004f3360 (confidence: high)
+DestroyRegionDataList_Class::~DestroyRegionDataList_Class()
 {
     ((RegionDataList*)(void*)this)->Clear();
 }
@@ -84,25 +85,25 @@ struct ProbeBase
     virtual unsigned int v10();
 };
 
-class FUN_004f33c0_cls
+class TESRegionDataList
 {
   public:
     int TESRegionDataList_Find(unsigned int aFind);
-    void FUN_005ae3d0(ProbeBase** appProbe);
+    void AddHead_005ae3d0(ProbeBase** appProbe);
 
     bool TESRegionDataList_Add(ProbeBase* apData);
 };
 
 // @fnv 0x004f33c0
-// src: COMMUNITY 0x004f33c0
+// src: XBOX_DEBUG_PDB 0x004f33c0
 // pdb: TESRegionDataList::Add | TESRegionDataList.obj | debug, upstream name already matches, high
 // pdb params: apData
-bool FUN_004f33c0_cls::TESRegionDataList_Add(ProbeBase* apData)
+bool TESRegionDataList::TESRegionDataList_Add(ProbeBase* apData)
 {
     if (apData == 0 || TESRegionDataList_Find(apData->v10()))
     {
         return false;
     }
-    FUN_005ae3d0(&apData);
+    AddHead_005ae3d0(&apData);
     return true;
 }

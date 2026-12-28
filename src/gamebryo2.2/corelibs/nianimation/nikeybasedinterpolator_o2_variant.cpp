@@ -17,18 +17,19 @@ bool NiQuaternion::operator!=(const NiQuaternion& kOther) const
 }
 
 // @fnv 0x00a3ca10
+// src: XBOX_RETAIL_PDB 0x00a3ca10
 // pdb: NiKeyBasedInterpolator::NiKeyBasedInterpolator | NiKeyBasedInterpolator.obj | retail, upstream name already matches, high
 NiKeyBasedInterpolator::NiKeyBasedInterpolator() throw()
 {
 }
 
 extern "C" void __cdecl operator delete(void*, unsigned int);
-extern "C" void* DAT_01097054;
+extern "C" void* NiKeyBasedInterpolator_vtable;
 
 // @fnv 0x00a3ca50
 NiKeyBasedInterpolator* __fastcall DeleteKeyBasedInterpolator(NiKeyBasedInterpolator* self, void*, unsigned int flags)
 {
-    *reinterpret_cast<void**>(self) = &DAT_01097054;
+    *reinterpret_cast<void**>(self) = &NiKeyBasedInterpolator_vtable;
     self->NiInterpolator::~NiInterpolator();
     if (flags & 1)
         ::operator delete(self, 0xc);
@@ -47,26 +48,27 @@ NiAnimationKey* __fastcall GetInterpolatorKey(NiKeyBasedInterpolator* self, void
     return (NiAnimationKey*)((char*)keys + uiWhichKey * stride);
 }
 
-namespace fnv_00a3cbf0 {
+namespace fnv_GetViewerStrings {
 extern "C" void NiInterpolator_GetViewerStrings();
-char* _FUN_00a7d330(const char*);
-extern const char* _DAT_011f3740;
+char* NiGetViewerString_00a7d330(const char*);
+extern const char* NiKeyBasedInterpolator_ms_RTTI_011f3740;
 
 // The StrArr viewer-string overload is not declared by the shared class.
 // @fnv 0x00a3cbf0
+// src: XBOX_RETAIL_PDB 0x00a3cbf0
 // pdb: NiKeyBasedInterpolator::GetViewerStrings | NiKeyBasedInterpolator.obj | retail, call graph, high
 // pdb params: pkStrings
 void __fastcall GetKeyBasedViewerStrings(NiKeyBasedInterpolator* self, void*, StrArr* pkStrings)
 {
     typedef void(__thiscall * GetBaseViewerStrings)(NiInterpolator*, StrArr*);
     reinterpret_cast<GetBaseViewerStrings>(NiInterpolator_GetViewerStrings)(self, pkStrings);
-    char* pcStr = _FUN_00a7d330(_DAT_011f3740);
+    char* pcStr = NiGetViewerString_00a7d330(NiKeyBasedInterpolator_ms_RTTI_011f3740);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
     pkStrings->SetAt(uiSize, pcStr);
 }
-}  // namespace fnv_00a3cbf0
+}  // namespace fnv_GetViewerStrings
 
 #include "../../../../include/NiAnimationKey.h"
 
@@ -75,8 +77,8 @@ static NiAnimationKey* KeyAt(NiAnimationKey* pkKeys, unsigned int uiIndex, unsig
     return (NiAnimationKey*)((char*)pkKeys + uiIndex * ucSize);
 }
 
-extern float DAT_0109704c;
-extern float DAT_01015f5c;
+extern float kFloat_3p40282e38_0109704c;
+extern float g_fMaxFallDistance80F_01015f5c;
 
 // @fnv 0x00a3cac0
 // pdb: NiKeyBasedInterpolator::GetActiveTimeRange | NiKeyBasedInterpolator.obj | retail, object-file run extension, low
@@ -84,8 +86,8 @@ extern float DAT_01015f5c;
 // pdb locals: ui, pkEndKey, pkBeginKey
 void NiKeyBasedInterpolator::GetInterpolatorTimeRange(float& fBeginKeyTime, float& fEndKeyTime) const
 {
-    fBeginKeyTime = DAT_0109704c;
-    fEndKeyTime = DAT_01015f5c;
+    fBeginKeyTime = kFloat_3p40282e38_0109704c;
+    fEndKeyTime = g_fMaxFallDistance80F_01015f5c;
     for (unsigned int us = 0; us < GetKeyChannelCount(); us++)
     {
         NiAnimationKey* pkBeginKey = KeyAt(GetChannelKeys(us), 0, GetColorKeySize(us));

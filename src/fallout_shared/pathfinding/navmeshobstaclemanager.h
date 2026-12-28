@@ -14,6 +14,7 @@ const char kGetProcessedTaskCountLabel[] = "NavMeshObstacleManager::GetProcessed
 const char kGetBackgroundTaskCountLabel[] = "NavMeshObstacleManager::GetBackgroundTaskCount()";
 
 // @fnv 0x006c3920
+// src: XBOX_RETAIL_PDB 0x006c3920
 // pdb: NavMeshObstacleManager::GetProcessedTaskCount | NavMeshObstacleManager.obj | retail, string-set bridge, high
 // pdb locals: iret
 unsigned int NavMeshObstacleManager::GetProcessedTaskCount()
@@ -25,6 +26,7 @@ unsigned int NavMeshObstacleManager::GetProcessedTaskCount()
 }
 
 // @fnv 0x006c3970
+// src: XBOX_RETAIL_PDB 0x006c3970
 // pdb: NavMeshObstacleManager::GetBackgroundTaskCount | NavMeshObstacleManager.obj | retail, string-set bridge, high
 // pdb locals: iret
 unsigned int NavMeshObstacleManager::GetBackgroundTaskCount()

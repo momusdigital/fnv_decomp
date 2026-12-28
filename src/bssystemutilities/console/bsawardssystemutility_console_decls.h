@@ -61,8 +61,8 @@ FNV_STATIC_ASSERT(sizeof(IdleSystem) == 8);
 #endif
 #line 59
 
-extern DownloadableContentManager* DAT_011f7244;
-extern IdleSystem* DAT_011f7178;
+extern DownloadableContentManager* g_pDownloadableContentManager;
+extern IdleSystem* g_pIdleSystem;
 
 template <> __forceinline bool BSSimpleList<unsigned char*>::IsEmpty()
 {

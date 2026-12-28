@@ -2,9 +2,9 @@
 // src/fallout/magic/commandcreatureeffect.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/commandcreatureeffect.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_0080b3a0_Obj
+struct CommandCreatureEffect_View
 {
-    S_0080b3a0_Obj(int apCaster, int apSpell, int apEffect);
+    CommandCreatureEffect_View(int apCaster, int apSpell, int apEffect);
     int unk0;
     int unk4;
     int unk8;
@@ -25,7 +25,7 @@ struct S_0080b3a0_Obj
     int unk44;
 };
 
-struct S_0080b3a0
+struct CommandCreatureEffect
 {
     virtual void vf00();
     virtual void vf01();
@@ -44,7 +44,7 @@ struct S_0080b3a0
     virtual void vf0E();
     virtual void vf0F();
     virtual void vf10();
-    virtual void vf44(S_0080b3a0_Obj* obj);
+    virtual void vf44(CommandCreatureEffect_View* obj);
     int unk4;
     int unk8;
     int unkC;
@@ -55,16 +55,17 @@ struct S_0080b3a0
     int unk20;
     int unk24;
     int unk28;
-    S_0080b3a0_Obj* CreateObject();
+    CommandCreatureEffect_View* CreateObject();
 };
 
-// Allocates an S_0080b3a0_Obj from unk28, unk8 and unkC, passes it to vf44, and returns it.
+// Allocates an CommandCreatureEffect_View from unk28, unk8 and unkC, passes it to vf44, and returns it.
 // @fnv 0x0080b3a0
+// src: XBOX_RETAIL_PDB 0x0080b3a0
 // pdb: CommandCreatureEffect::Copy | CommandCreatureEffect.obj | retail, vtable slot, high
 // pdb locals: presult
-S_0080b3a0_Obj* S_0080b3a0::CreateObject()
+CommandCreatureEffect_View* CommandCreatureEffect::CreateObject()
 {
-    S_0080b3a0_Obj* obj = new S_0080b3a0_Obj(unk28, unk8, unkC);
+    CommandCreatureEffect_View* obj = new CommandCreatureEffect_View(unk28, unk8, unkC);
     vf44(obj);
     return obj;
 }
@@ -210,29 +211,29 @@ struct SpawnedObject
     int unk4;
 };
 
-SpawnedObject* __fastcall FUN_00822b40(int p);
+SpawnedObject* __fastcall GetOwnerActor_00822b40(int p);
 float __fastcall GetFloatAtOffset1C(void* self);
-unsigned short __fastcall GetLevel_0087f9f0(SpawnedObject* obj);
+unsigned short __fastcall Actor_GetLevel(SpawnedObject* obj);
 bool __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned short a, float b);
 
-struct FUN_0080b450_cls
+struct CheckTarget_Class
 {
     bool CommandCreatureEffect_CheckTarget(int apTarget);
     int unk0;
 };
 
 // @fnv 0x0080b450
-// src: XBOX_PDB 0x0080b450
+// src: XBOX_RETAIL_PDB 0x0080b450
 // pdb: CommandCreatureEffect::CheckTarget | CommandCreatureEffect.obj | retail, upstream name already matches, high
 // pdb params: apTarget
 // pdb locals: ptargetActor, pactor
-bool FUN_0080b450_cls::CommandCreatureEffect_CheckTarget(int apTarget)
+bool CheckTarget_Class::CommandCreatureEffect_CheckTarget(int apTarget)
 {
-    SpawnedObject* a = apTarget != 0 ? FUN_00822b40(apTarget) : 0;
+    SpawnedObject* a = apTarget != 0 ? GetOwnerActor_00822b40(apTarget) : 0;
     SpawnedObject* b = (a != 0 && a->vf87()) ? a : 0;
     if (b == 0)
     {
         return false;
     }
-    return MagicFormulas_CheckTargetLevelMagnitude(GetLevel_0087f9f0(b), GetFloatAtOffset1C(this));
+    return MagicFormulas_CheckTargetLevelMagnitude(Actor_GetLevel(b), GetFloatAtOffset1C(this));
 }

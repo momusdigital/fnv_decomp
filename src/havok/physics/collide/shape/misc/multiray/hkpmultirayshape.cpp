@@ -40,7 +40,7 @@ extern "C"
 #include "../../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../../include/hkMemoryRouter.h"
 
-// FUN_00e3c610: stores zero byte through first stdcall argument and returns it.
+// hkpMultiRayShape_castRayImpl: stores zero byte through first stdcall argument and returns it.
 
 // @fnv 0x00e3c610
 // src: XBOX_PDB 0x00e3c610
@@ -55,7 +55,7 @@ unsigned char* __stdcall hkpMultiRayShape_castRayImpl(unsigned char* out, int a1
 void __stdcall nullsub_86(int a1, int a2, int a3)
 {}
 
-extern const hkClass DAT_01268910;
+extern const hkClass hkpShapeClass;
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size) throw();
 
@@ -79,16 +79,17 @@ template <class T> static __forceinline void addArray(hkStatisticsCollector* col
 
 // Adds the Rays array to the statistics collector, then reports the base shape's statistics with the class descriptor.
 // @fnv 0x00e3c620
+// src: XBOX_RETAIL_PDB 0x00e3c620
 // pdb: hkpMultiRayShape::calcContentStatistics | hkpMultiRayShape.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void MultiRayShapeOperations::calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const
 {
     addArray(collector, "Rays", m_rays);
-    hkReferencedObject::calcContentStatistics(collector, &DAT_01268910);
+    hkReferencedObject::calcContentStatistics(collector, &hkpShapeClass);
 }
 
-extern float DAT_0104da48;
-extern float DAT_0104e148;
+extern float g_D2E9B0MaxDistance_0104da48;
+extern float emptyMaximum_0104e148;
 
 
 
@@ -183,6 +184,7 @@ static __forceinline void TransformPointArray(const hkTransform& t, const LocalM
 
 // Transforms the shape's rays into world space and computes their combined axis-aligned bounding box into out.
 // @fnv 0x00e3c800
+// src: XBOX_RETAIL_PDB 0x00e3c800
 // pdb: hkpMultiRayShape::getAabbImpl | hkpMultiRayShape.obj | retail, vtable slot, high
 // pdb params: localToWorld, tolerance, out
 // pdb locals: absMin, absMax, worldRays
@@ -193,8 +195,8 @@ void MultiRayShapeOperations::CalculateAabb(const hkTransform& localToWorld, hkR
     TransformPointArray(localToWorld, reinterpret_cast<const LocalM128*>(m_rays.m_data), m_rays.m_iElementCount * 2,
                         &worldRays.m_data[0].start);
 
-    LocalM128 mn = _mm_set_ps1(DAT_0104da48);
-    LocalM128 mx = _mm_set_ps1(DAT_0104e148);
+    LocalM128 mn = _mm_set_ps1(g_D2E9B0MaxDistance_0104da48);
+    LocalM128 mx = _mm_set_ps1(emptyMaximum_0104e148);
     const WorldRayRegisters* ray = worldRays.m_data;
     for (int i = 0; i < worldRays.m_iElementCount; i++, ray++)
     {
@@ -228,6 +230,7 @@ static inline LocalM128 dot3(LocalM128 a)
 
 // Copies rays, computes their length, normalizes the direction, and extends the end by m_fRayRadius.
 // @fnv 0x00e3c680
+// src: XBOX_RETAIL_PDB 0x00e3c680
 // pdb: hkpMultiRayShape::hkpMultiRayShape | hkpMultiRayShape.obj | retail, upstream name already matches, high
 // pdb params: Rays, nRays, rayPenetrationDistance
 hkpMultiRayShape::hkpMultiRayShape(const Ray* Rays, int nRays, float rayPenetrationDistance) : hkpShape(static_cast<hkpShapeType>(0x18))

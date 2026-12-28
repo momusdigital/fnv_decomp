@@ -1,49 +1,50 @@
 
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern void* DAT_010173f0;
-struct FUN_0044a500_s
+extern void* npos_010173f0_2;
+struct ConstructStringException_Class
 {
-    FUN_0044a500_s* CallAndReturnSelf(int);
-    void fopen_0044a730(char, int);
+    ConstructStringException_Class* CallAndReturnSelf(int);
+    void _Tidy_0044a730(char, int);
     int AssignSubstring(int, int, void*);
-    FUN_0044a500_s* InitializeFields_0044a500(int);
+    ConstructStringException_Class* ConstructStringException(int);
 };
 // @fnv 0x0044a500
-// src: GUESS 0x0044a500 (confidence: low)
-FUN_0044a500_s* FUN_0044a500_s::InitializeFields_0044a500(int a)
+// src: GUESS 0x0044a500 (confidence: medium)
+ConstructStringException_Class* ConstructStringException_Class::ConstructStringException(int a)
 {
     CallAndReturnSelf(a);
-    fopen_0044a730(0, 0);
-    AssignSubstring(a, 0, DAT_010173f0);
+    _Tidy_0044a730(0, 0);
+    AssignSubstring(a, 0, npos_010173f0_2);
     return this;
 }
 
-class FUN_00ec78e0
+class ConstructExceptionBase_Class_00ec78e0
 {
   public:
-    FUN_00ec78e0();
-    virtual ~FUN_00ec78e0();
+    ConstructExceptionBase_Class_00ec78e0();
+    virtual ~ConstructExceptionBase_Class_00ec78e0();
     int unk04[2];
 };
 
-class FUN_0044a500
+class CIdvFilename_View
 {
   public:
-    FUN_0044a500(void* pArg);
+    CIdvFilename_View(void* pArg);
     int unk00;
 };
 
-class FUN_0044a310 : public FUN_00ec78e0
+class ConstructExceptionWithMember_Class : public ConstructExceptionBase_Class_00ec78e0
 {
   public:
-    FUN_0044a500 m_kMember;
+    CIdvFilename_View m_kMember;
 
-    FUN_0044a310(void* pArg);
-    virtual ~FUN_0044a310();
+    ConstructExceptionWithMember_Class(void* pArg);
+    virtual ~ConstructExceptionWithMember_Class();
 };
 
 // Initializes the m_kMember field with the provided pArg pointer.
 // @fnv 0x0044a310
-FUN_0044a310::FUN_0044a310(void* pArg) : m_kMember(pArg)
+// src: GUESS 0x0044a310 (confidence: medium)
+ConstructExceptionWithMember_Class::ConstructExceptionWithMember_Class(void* pArg) : m_kMember(pArg)
 {}

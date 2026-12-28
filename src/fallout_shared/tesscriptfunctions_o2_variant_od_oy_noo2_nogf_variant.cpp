@@ -41,12 +41,12 @@ struct StrArrP : StrArr
     {}
     virtual void V0();
 };
-struct FUN_00a6aa40 : NiProperty
+struct NiTexturingProperty_View : NiProperty
 {
     unsigned short m_uiObjectFlags;
     StrArrP m_kStringArray;
     int m_iArrayLength;
-    FUN_00a6aa40();
+    NiTexturingProperty_View();
     virtual void V0();
 };
 
@@ -82,8 +82,8 @@ class NodeC4
     const NiPoint3C4& GetWorldTranslate();
 };
 
-float __cdecl FUN_005c5420();
-float __cdecl NiSin_005c53d0(float fAngleDifference);
+float __cdecl RandomFloat0To1_005c5420();
+float __cdecl NiSin(float fAngleDifference);
 float __cdecl NiCos(float fAngleDifference);
 
 class HitFlagC4
@@ -656,11 +656,11 @@ RefC4* __cdecl PlaceAtMe(RefC4* pkRef, TESForm* pkForm, int iCount, int iDistanc
         int iIndex = 0;
         akPos[iIndex] = kPos;
         iIndex++;
-        float fAngleDifference = FUN_005c5420() * 0.785398185253143310546875;
+        float fAngleDifference = RandomFloat0To1_005c5420() * 0.785398185253143310546875;
         for (int i = 0; i < 8; i++)
         {
             akPos[iIndex] =
-                kPos + NiPoint3C4(NiCos(fAngleDifference), NiSin_005c53d0(fAngleDifference), 0.0f) * 100.0f;
+                kPos + NiPoint3C4(NiCos(fAngleDifference), NiSin(fAngleDifference), 0.0f) * 100.0f;
             iIndex++;
             fAngleDifference += 0.785398185253143310546875;
         }
@@ -807,7 +807,7 @@ class HitDB
     HitFlagDB GetFlag();
     __m128 m_kData[2];
 };
-void __cdecl FUN_00458620(NiPoint3DB& kOut, const HitDB& kHit);
+void __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3DB& kOut, const HitDB& kHit);
 
 class ShapeDB;
 class ContainerDB
@@ -897,7 +897,7 @@ class SurfaceDB
     char m_acData[0x28];
 };
 void __cdecl GetPathingLocationNormal(SurfaceDB& kSurface, NiPoint3DB& kNormal);
-void __cdecl FUN_00c82870(int iLayer, unsigned __int64 ulMask);
+void __cdecl SetTargetMaskForSelection(int iLayer, unsigned __int64 ulMask);
 
 class RefDB
 {
@@ -1064,7 +1064,7 @@ bool __cdecl Cmd_AttachAshPile_Execute(const ScriptParameter* paramInfo, const c
         NiPoint3DB kAngle(0.0f, 0.0f, thisObj->GetAngle().z);
         bool bAligned = false;
         unsigned int uiMask = 0x8022802;
-        FUN_00c82870(0x27, uiMask);
+        SetTargetMaskForSelection(0x27, uiMask);
         PickQueryDB kQuery;
         PickFlagsDB kFlags(0);
         kFlags.SetType(0x27);
@@ -1113,7 +1113,7 @@ bool __cdecl Cmd_AttachAshPile_Execute(const ScriptParameter* paramInfo, const c
             }
             else
             {
-                FUN_00458620(kNormal, kQuery.m_kHit);
+                SetNiPoint3FromHkVector4_00458620(kNormal, kQuery.m_kHit);
             }
             NiMatrix3DB kRotate = BSUtilities_GetRotationZToVectorTranspose(kNormal);
             kRotate.ExtractEulerAnglesXYZ(kAngle.x, kAngle.y, kAngle.z);
@@ -1342,7 +1342,7 @@ class RefDF
 };
 RefDF* __cdecl TESObjectREFR_FindReferenceFor3D(void* pvHit);
 float __cdecl BSMIN(float fA, float fB);
-void __cdecl FUN_005acc70(unsigned int* puiID, double& rdResult);
+void __cdecl PutNumericIDInDouble(unsigned int* puiID, double& rdResult);
 
 // @fnv 0x005df5d0
 // src: EXE 0x005df5d0
@@ -1389,7 +1389,7 @@ bool __cdecl Cmd_ObjectUnderReticle_Execute(const ScriptParameter* paramInfo, co
     if (pkRef)
     {
         unsigned int uiID = pkRef->GetRefID();
-        FUN_005acc70(&uiID, result);
+        PutNumericIDInDouble(&uiID, result);
     }
     return true;
 }

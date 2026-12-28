@@ -1,5 +1,5 @@
 class NiPoint3;
-extern "C" const NiPoint3 DAT_011f426c;
+extern "C" const NiPoint3 ZERO_011f426c;
 
 // src/fallout/ai/playercharacter_rtti2_variant.cpp - RTTI variant unit created 2026-11-01 by rtti_variants.py for paused functions whose original code needs
 // polymorphic classes (MagicItem, SpellItem). Unused skeleton declarations have been removed so this unit can use
@@ -995,13 +995,13 @@ struct IRContainer
 namespace RockItAmmoCountDetail {
 struct ItemCountView
 {
-    int FUN_00726070();
+    int BSstrcat_00726070();
 };
 
 struct EntryArrayView
 {
-    unsigned int FUN_0044ddc0();
-    ItemCountView*& FUN_00877a30(unsigned int index);
+    unsigned int GetFlags_0044ddc0_2();
+    ItemCountView*& NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(unsigned int index);
 };
 
 struct PlayerView : IRContainer
@@ -1010,16 +1010,16 @@ struct PlayerView : IRContainer
 };
 
 // @fnv 0x00969040
-// src: XBOX_PDB 0x00969040
+// src: XBOX_RETAIL_PDB 0x00969040
 // pdb: PlayerCharacter::GetNumRockItAmmo | PlayerCharacter.obj | retail, upstream name already matches, high
 // pdb locals: iammoCt, iitemCt
 int PlayerView::PlayerCharacter_GetNumRockItAmmo()
 {
     int iitemCt = 0;
     int iammoCt = 0;
-    for (; iammoCt < reinterpret_cast<EntryArrayView*>(&kEntries)->FUN_0044ddc0(); ++iammoCt)
+    for (; iammoCt < reinterpret_cast<EntryArrayView*>(&kEntries)->GetFlags_0044ddc0_2(); ++iammoCt)
     {
-        iitemCt += reinterpret_cast<EntryArrayView*>(&kEntries)->FUN_00877a30(iammoCt)->FUN_00726070();
+        iitemCt += reinterpret_cast<EntryArrayView*>(&kEntries)->NiTArray_NiTexturingProperty_Map_NiTMallocInterface_NiTexturingProperty_Map_GetAt(iammoCt)->BSstrcat_00726070();
     }
     return iitemCt;
 }
@@ -1031,31 +1031,31 @@ struct Data451;
 extern Data451* g_dataHandler;
 void FNV_Warning(const char* fmt, ...);
 TESForm* TESForm_GetFormByNumericID(unsigned int id);
-struct GlobalObject2_0096a2d0;
-extern GlobalObject2_0096a2d0 g_011e0ae8;
+struct BSSimpleList_VATS_COMMAND_GlobalObject2;
+extern BSSimpleList_VATS_COMMAND_GlobalObject2 g_kConflictingObjectList;
 
 struct SaveStream
 {
-    unsigned char* FUN_00825c00();
+    unsigned char* GetSection_00825c00();
     bool TESSaveLoadGame_UseSaveGameBlocks();
     void TESSaveLoadGame_SaveGameDataOLD(void*, int);
-    unsigned char FUN_008df040();
+    unsigned char Version();
 };
 
 struct SaveOption
 {
     bool* Bool();
 };
-extern SaveOption g_011de4e8;
+extern SaveOption bDebugSaveBuffer;
 struct FormRecord;
 // Exe 0x00955620: unit-local ListNode view; declarations and layout are preserved.
 struct PlayercharacterListNodeView
 {
     FormRecord* data;
     PlayercharacterListNodeView* next;
-    bool FUN_008256d0();
-    FormRecord** FUN_006815c0();
-    PlayercharacterListNodeView* FUN_00726070();
+    bool IsEmpty_Class_008256d0();
+    FormRecord** GetItem_Class_006815c0();
+    PlayercharacterListNodeView* BSstrcat_00726070();
     int GetSize();
 };
 
@@ -1064,20 +1064,20 @@ struct FormRecord
     unsigned int unk00;
     unsigned int unk04;
     unsigned short unk08;
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    unsigned int FUN_0040a1e0();
+    unsigned int GetFormID_0084e3a0_2();
+    unsigned int GetMagicItemFormID();
     unsigned int RefreshItem();
     FormRecord* TESObjectREFR_GetWorldSpace();
-    FormRecord* FUN_008d6f30();
-    FormRecord* FUN_0059bb30();
-    FormRecord* FUN_005e3fa0();
+    FormRecord* GetParentCell_008d6f30_2();
+    FormRecord* GetThreadID_0059bb30();
+    FormRecord* GetProgressValue_005e3fa0();
     bool BGSBodyPart_GetToHitChance();
     PlayercharacterListNodeView* BSFile_GetDevice();
     FormRecord* FindItemByDoneFlag(bool);
     bool TESTextureList_GetTextureCount();
     FormRecord* TESMain_GetThread();
-    unsigned int FUN_00726070();
-    FormRecord* FUN_00502430();
+    unsigned int BSstrcat_00726070();
+    FormRecord* GetClass();
     void TESClass_SaveGameTES();
     void SerializeFaceGenData(void*);
 };
@@ -1085,7 +1085,7 @@ struct FormRecord
 struct SaveMap
 {
     unsigned int count;
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     void* GetFirstPos();
     void GetNextEntry(void*&, unsigned int&, unsigned char&);
 };
@@ -1110,15 +1110,15 @@ void __cdecl SaveLog(const char*, ...);
 void __cdecl Animation_SaveAnimation(void*, unsigned int);
 void __cdecl CopyEntrySecondFields(void*);
 void __cdecl ActiveEffect_SaveActiveEffectList(FormRecord*, void*);
-extern unsigned int g_011e0b5c;
-extern FormRecord* g_011e0784;
-extern FormRecord* g_011e078c;
+extern unsigned int g_fVanityModeWheelDistance;
+extern FormRecord* g_pPlayerSavedRefA;
+extern FormRecord* g_pPlayerSavedRefB;
 
 struct IntegerOption
 {
     int* Int();
 };
-extern IntegerOption g_011d0a9c;
+extern IntegerOption iPlayerCustomClass;
 struct DataLookup
 {
     FormRecord* GetTESClassByID(int);
@@ -1844,24 +1844,24 @@ struct PlayerSave
     PlayercharacterListNodeView* GetSelfOffset6A8();
     FormRecord* BGSSaveFormBuffer_GetForm();
     const char* TESObjectREFR_GetFullName();
-    FormRecord* FUN_004181e0();
+    FormRecord* Actor_GetActorBase();
     void PlayerCharacter_SaveGame(unsigned int aiFlags);
 };
 
 // Read-only strings shared with the original save logging code.
 namespace PlayerSaveStrings
 {
-    extern "C" const char DAT_010153a0[];
-    extern "C" const char DAT_0101536c[];
-    extern "C" const char DAT_01015318[];
-    extern "C" const char DAT_0108a8e0[];
+    extern "C" const char str_SaveGameForFormWithFlagsEndingAtLine[];
+    extern "C" const char str_SaveGameEndingAtLineInFile[];
+    extern "C" const char str_SAVELOADSaveGameBlockInFileOnLineIs[];
+    extern "C" const char str_DFallout3PlatformsCommonCodeFallout_0108a8e0[];
 }
 
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 #pragma intrinsic(memcpy)
 
 // @fnv 0x00955620
-// src: XBOX_PDB 0x00955620
+// src: XBOX_RETAIL_PDB 0x00955620
 // pdb: PlayerCharacter::SaveGame | PlayerCharacter.obj | retail, string-set bridge, high
 // pdb params: aiFlags
 // pdb locals: itempStartPosition, iblockSize, pblockSize, iblockHeader, icurrentBufferPosition, pheader, pform, istartBufferPosition, playerMarkerLoc, pMiscStats, bironSights, sizeoflist, icasinochipID, cdl, icardID, iprisonMarkerID, idesiredTargetID, iselectedSpellID, iconversationID, ioccupiedRegionID, icurrentSpellID, iselectedScrollID, idefaultClassID, ipendingPoisonID ...
@@ -1870,44 +1870,44 @@ void PlayerSave::PlayerCharacter_SaveGame(unsigned int aiFlags)
     {
         unsigned short blockSize3 = 0;
         unsigned char* blockStart9 = 0;
-        unsigned char* initialPosition3 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
-        if (*g_011de4e8.Bool())
-            initialPosition3 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+        unsigned char* initialPosition3 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
+        if (*bDebugSaveBuffer.Bool())
+            initialPosition3 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
         if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->TESSaveLoadGame_UseSaveGameBlocks())
         {
             unsigned int marker = 0x424c4f4b;
             reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->TESSaveLoadGame_SaveGameDataOLD(&marker, 4);
-            blockStart9 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+            blockStart9 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
             reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->TESSaveLoadGame_SaveGameDataOLD(&blockSize3, 2);
         }
         TESForm_SaveGameDataOLD(&unk244, 0x134);
         TESForm_SaveGameDataOLD(&unk378, 0x134);
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x31)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x31)
             TESForm_SaveGameDataOLD(&unk4b0, 0x134);
         TESForm_SaveGameDataOLD(&unk4ac, 4);
-        if (*g_011de4e8.Bool())
+        if (*bDebugSaveBuffer.Bool())
         {
-            unsigned char* endPosition4 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+            unsigned char* endPosition4 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
             SaveReference* reference = ((StreamView*)g_TESSaveLoadGame)->GetHitSound();
             if (reference)
             {
                 TESForm* form = TESForm_GetFormByNumericID(reference->formID);
-                SaveLog(reinterpret_cast<const char*>(PlayerSaveStrings::DAT_010153a0),
+                SaveLog(reinterpret_cast<const char*>(PlayerSaveStrings::str_SaveGameForFormWithFlagsEndingAtLine),
                         endPosition4 - initialPosition3, reference->formID, form->GetName(),
                         *(unsigned int*)&reference->detail0, 0x3378,
-                        reinterpret_cast<const char*>(PlayerSaveStrings::DAT_0108a8e0));
+                        reinterpret_cast<const char*>(PlayerSaveStrings::str_DFallout3PlatformsCommonCodeFallout_0108a8e0));
             }
             else
-                SaveLog(reinterpret_cast<const char*>(PlayerSaveStrings::DAT_0101536c), endPosition4 - initialPosition3, 0x3378,
-                        reinterpret_cast<const char*>(PlayerSaveStrings::DAT_0108a8e0));
+                SaveLog(reinterpret_cast<const char*>(PlayerSaveStrings::str_SaveGameEndingAtLineInFile), endPosition4 - initialPosition3, 0x3378,
+                        reinterpret_cast<const char*>(PlayerSaveStrings::str_DFallout3PlatformsCommonCodeFallout_0108a8e0));
         }
         if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->TESSaveLoadGame_UseSaveGameBlocks())
         {
-            unsigned char* endPositionA = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+            unsigned char* endPositionA = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
             unsigned char* sizePosition = blockStart9;
             if (endPositionA > sizePosition + 0xffff)
-                FNV_Warning(reinterpret_cast<const char*>(PlayerSaveStrings::DAT_01015318),
-                            reinterpret_cast<const char*>(PlayerSaveStrings::DAT_0108a8e0), 0x3378);
+                FNV_Warning(reinterpret_cast<const char*>(PlayerSaveStrings::str_SAVELOADSaveGameBlockInFileOnLineIs),
+                            reinterpret_cast<const char*>(PlayerSaveStrings::str_DFallout3PlatformsCommonCodeFallout_0108a8e0), 0x3378);
             *(unsigned short*)blockStart9 = (unsigned short)(endPositionA - sizePosition);
         }
     }
@@ -1915,14 +1915,14 @@ void PlayerSave::PlayerCharacter_SaveGame(unsigned int aiFlags)
     {
         unsigned short blockSize3 = 0;
         unsigned char* blockStart9 = 0;
-        unsigned char* initialPosition3 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
-        if (*g_011de4e8.Bool())
-            initialPosition3 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+        unsigned char* initialPosition3 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
+        if (*bDebugSaveBuffer.Bool())
+            initialPosition3 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
         if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->TESSaveLoadGame_UseSaveGameBlocks())
         {
             unsigned int marker2 = 0x424c4f4b;
             reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->TESSaveLoadGame_SaveGameDataOLD(&marker2, 4);
-            blockStart9 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+            blockStart9 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
             reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->TESSaveLoadGame_SaveGameDataOLD(&blockSize3, 2);
         }
         {
@@ -1930,7 +1930,7 @@ void PlayerSave::PlayerCharacter_SaveGame(unsigned int aiFlags)
                 Animation_SaveAnimation(this, unk690);
             // Serialize the original raw vector copy without calling the shared NiPoint3 copy constructor.
             unsigned int position[3];
-            memcpy(position, &(unk6f4 ? unk6f4->GetPosition() : DAT_011f426c), 12);
+            memcpy(position, &(unk6f4 ? unk6f4->GetPosition() : ZERO_011f426c), 12);
             TESForm_SaveGameDataOLD(&unk64a, 1);
             TESForm_SaveGameDataOLD(&unk64d, 1);
             TESForm_SaveGameDataOLD(&unk651, 1);
@@ -1959,85 +1959,85 @@ void PlayerSave::PlayerCharacter_SaveGame(unsigned int aiFlags)
             TESForm_SaveGameDataOLD(&unk730, 4);
             TESForm_SaveGameDataOLD(&unk790, 4);
             TESForm_SaveGameDataOLD(&unk680, 1);
-            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x28 &&
-                reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() < 0x2d)
+            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x28 &&
+                reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() < 0x2d)
             {
                 TESForm_SaveGameDataOLD(&unk7a0, 12);
                 TESForm_SaveGameDataOLD(&unk7a0, 12);
             }
-            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x39)
+            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x39)
             {
                 unsigned int statistics[43];
                 CopyEntrySecondFields(statistics);
                 TESForm_SaveGameDataOLD(statistics, 0xac);
                 TESForm_SaveGameDataOLD(&unk744, 0x14);
             }
-            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x3f)
+            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x3f)
                 TESForm_SaveGameDataOLD(&unk7c4, 1);
-            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x40)
+            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x40)
             {
                 reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->TESSaveLoadGame_SaveGameDataOLD(&unk63c, 4);
                 TESForm_SaveGameDataOLD(&unk640, 4);
                 TESForm_SaveGameDataOLD(&unk644, 4);
             }
-            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x49)
+            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x49)
             {
                 TESForm_SaveGameDataOLD(&unk200, 4);
                 TESForm_SaveGameDataOLD(&unk240, 1);
             }
-            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x70)
+            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x70)
             {
             }
-            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x71)
+            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x71)
             {
                 TESForm_SaveGameDataOLD(&unk64e, 1);
                 TESForm_SaveGameDataOLD(&unk66d, 1);
                 TESForm_SaveGameDataOLD(&unk794, 4);
                 ForwardToSaveLoadGame(&unk7f4, 4);
             }
-            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x78)
+            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x78)
             {
                 bool flagValue = Actor_GetIronSights();
                 TESForm_SaveGameDataOLD(&flagValue, 1);
             }
-            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x7a)
-                TESForm_SaveGameDataOLD(&g_011e0b5c, 4);
+            if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x7a)
+                TESForm_SaveGameDataOLD(&g_fVanityModeWheelDistance, 4);
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x7a)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x7a)
         {
             unsigned int entryID4 = 0;
             PlayercharacterListNodeView* entries6 = PlayerCharacter_GetCasinoDataList();
             int entryCount = entries6->GetSize();
             TESForm_SaveGameDataOLD(&entryCount, 4);
-            while (entries6 && *entries6->FUN_006815c0())
+            while (entries6 && *entries6->GetItem_Class_006815c0())
             {
-                entryID4 = (*entries6->FUN_006815c0())->unk00;
+                entryID4 = (*entries6->GetItem_Class_006815c0())->unk00;
                 TESForm_SaveGameDataOLD(&entryID4, 4);
-                TESForm_SaveGameDataOLD(&(*entries6->FUN_006815c0())->unk04, 4);
-                TESForm_SaveGameDataOLD(&(*entries6->FUN_006815c0())->unk08, 2);
-                entries6 = entries6->FUN_00726070();
+                TESForm_SaveGameDataOLD(&(*entries6->GetItem_Class_006815c0())->unk04, 4);
+                TESForm_SaveGameDataOLD(&(*entries6->GetItem_Class_006815c0())->unk08, 2);
+                entries6 = entries6->BSstrcat_00726070();
             }
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x7a)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x7a)
         {
             unsigned int entryID4 = 0;
             PlayercharacterListNodeView* entries2 = GetField614();
             int entryCount2 = entries2->GetSize();
             TESForm_SaveGameDataOLD(&entryCount2, 4);
-            while (entries2 && *entries2->FUN_006815c0())
+            while (entries2 && *entries2->GetItem_Class_006815c0())
             {
-                entryID4 = (*entries2->FUN_006815c0())->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                entryID4 = (*entries2->GetItem_Class_006815c0())->GetFormID_0084e3a0_2();
                 TESForm_SaveGameDataOLD(&entryID4, 4);
-                entries2 = entries2->FUN_00726070();
+                entries2 = entries2->BSstrcat_00726070();
             }
             entries2 = GetField618();
             entryCount2 = entries2->GetSize();
             TESForm_SaveGameDataOLD(&entryCount2, 4);
-            while (entries2 && *entries2->FUN_006815c0())
+            while (entries2 && *entries2->GetItem_Class_006815c0())
             {
-                entryID4 = (*entries2->FUN_006815c0())->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                entryID4 = (*entries2->GetItem_Class_006815c0())->GetFormID_0084e3a0_2();
                 TESForm_SaveGameDataOLD(&entryID4, 4);
-                entries2 = entries2->FUN_00726070();
+                entries2 = entries2->BSstrcat_00726070();
             }
             TESForm_SaveGameDataOLD(&unk61c, 4);
             TESForm_SaveGameDataOLD(&unk620, 4);
@@ -2048,23 +2048,23 @@ void PlayerSave::PlayerCharacter_SaveGame(unsigned int aiFlags)
         {
             unsigned int id5 = 0;
             if (unk208)
-                id5 = unk208->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                id5 = unk208->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&id5, 4);
             unsigned int globalID3 = 0;
-            if (g_011e0784)
-                globalID3 = g_011e0784->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            if (g_pPlayerSavedRefA)
+                globalID3 = g_pPlayerSavedRefA->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&globalID3, 4);
             unsigned int spellID = 0;
             if (unk6ec)
             {
                 SpellItem* spell = dynamic_cast<SpellItem*>(unk6ec);
                 if (spell)
-                    spellID = reinterpret_cast<FormRecord*>(spell)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                    spellID = reinterpret_cast<FormRecord*>(spell)->GetFormID_0084e3a0_2();
             }
             ForwardToSaveLoadGame(&spellID, 4);
             unsigned int id4 = 0;
             if (unk214)
-                id4 = unk214->FUN_0040a1e0();
+                id4 = unk214->GetMagicItemFormID();
             ForwardToSaveLoadGame(&id4, 4);
             unsigned int id8 = 0;
             if (unk218)
@@ -2072,91 +2072,91 @@ void PlayerSave::PlayerCharacter_SaveGame(unsigned int aiFlags)
             ForwardToSaveLoadGame(&id8, 4);
             unsigned int id760_2 = 0;
             if (unk760)
-                id760_2 = unk760->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                id760_2 = unk760->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&id760_2, 4);
             unsigned int id6f4 = 0;
             if (unk6f0)
-                id6f4 = unk6f0->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                id6f4 = unk6f0->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&id6f4, 4);
             unsigned int id73c4 = 0;
             if (unk73c)
-                id73c4 = unk73c->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                id73c4 = unk73c->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&id73c4, 4);
             unsigned int id_ = 0;
             if (unk758)
-                id_ = ((FormRecord*)unk758)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                id_ = ((FormRecord*)unk758)->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&id_, 4);
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x28 &&
-            reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() < 0x2d)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x28 &&
+            reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() < 0x2d)
         {
             unsigned int id7ac = 0;
             if (unk7ac)
-                id7ac = unk7ac->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                id7ac = unk7ac->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&id7ac, 4);
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x40)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x40)
         {
             unsigned int id638 = 0;
             if (unk638)
-                id638 = unk638->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                id638 = unk638->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&id638, 4);
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x42)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x42)
         {
             unsigned int globalID2 = 0;
-            if (g_011e078c)
-                globalID2 = g_011e078c->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            if (g_pPlayerSavedRefB)
+                globalID2 = g_pPlayerSavedRefB->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&globalID2, 4);
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x57)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x57)
         {
             unsigned int id604 = 0;
             if (unk604)
-                id604 = unk604->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                id604 = unk604->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&id604, 4);
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x60)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x60)
         {
             unsigned int worldID = 0;
             if (unk6f4)
             {
                 FormRecord* world = ((FormRecord*)unk6f4)->TESObjectREFR_GetWorldSpace();
                 if (!world)
-                    world = ((FormRecord*)unk6f4)->FUN_008d6f30();
+                    world = ((FormRecord*)unk6f4)->GetParentCell_008d6f30_2();
                 if (world)
-                    worldID = world->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                    worldID = world->GetFormID_0084e3a0_2();
             }
             ForwardToSaveLoadGame(&worldID, 4);
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x63)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x63)
         {
             unsigned short count63 = 0;
-            unsigned char* countPos63 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+            unsigned char* countPos63 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
             TESForm_SaveGameDataOLD(&count63, 2);
             PlayercharacterListNodeView* list9 = 0;
-            while (list9 && !list9->FUN_008256d0())
+            while (list9 && !list9->IsEmpty_Class_008256d0())
             {
-                FormRecord* item63 = *list9->FUN_006815c0();
+                FormRecord* item63 = *list9->GetItem_Class_006815c0();
                 unsigned int id63 = 0;
                 if (item63)
-                    id63 = item63->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                    id63 = item63->GetFormID_0084e3a0_2();
                 ForwardToSaveLoadGame(&id63, 4);
                 ++count63;
-                list9 = list9->FUN_00726070();
+                list9 = list9->BSstrcat_00726070();
             }
             *(unsigned short*)countPos63 = count63;
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x6c)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x6c)
         {
             unsigned int parentID = 0;
-            if (unk760 && unk760->FUN_0059bb30())
-                parentID = unk760->FUN_0059bb30()->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            if (unk760 && unk760->GetThreadID_0059bb30())
+                parentID = unk760->GetThreadID_0059bb30()->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&parentID, 4);
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x6f)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x6f)
         {
-            unsigned short mapCount = (unsigned short)unk854.GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+            unsigned short mapCount = (unsigned short)unk854.GetFormID_0084e3a0_2();
             TESForm_SaveGameDataOLD(&mapCount, 2);
             unsigned short savedCount = 0;
             void* mapPosition = unk854.GetFirstPos();
@@ -2170,21 +2170,21 @@ void PlayerSave::PlayerCharacter_SaveGame(unsigned int aiFlags)
                 ++savedCount;
             }
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x73)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x73)
         {
             unsigned short count73 = 0;
-            unsigned char* countPos8 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+            unsigned char* countPos8 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
             TESForm_SaveGameDataOLD(&count73, 2);
-            PlayercharacterListNodeView* list73 = reinterpret_cast<PlayercharacterListNodeView*>(&g_011e0ae8);
-            while (list73 && !list73->FUN_008256d0())
+            PlayercharacterListNodeView* list73 = reinterpret_cast<PlayercharacterListNodeView*>(&g_kConflictingObjectList);
+            while (list73 && !list73->IsEmpty_Class_008256d0())
             {
-                FormRecord* item73 = *list73->FUN_006815c0();
+                FormRecord* item73 = *list73->GetItem_Class_006815c0();
                 unsigned int id_ = 0;
                 if (item73)
-                    id_ = item73->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                    id_ = item73->GetFormID_0084e3a0_2();
                 ForwardToSaveLoadGame(&id_, 4);
                 ++count73;
-                list73 = list73->FUN_00726070();
+                list73 = list73->BSstrcat_00726070();
             }
             *(unsigned short*)countPos8 = count73;
         }
@@ -2193,70 +2193,70 @@ void PlayerSave::PlayerCharacter_SaveGame(unsigned int aiFlags)
         {
             unsigned int activeQuestID = 0;
             if (unk6b8)
-                activeQuestID = unk6b8->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                activeQuestID = unk6b8->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&activeQuestID, 4);
         }
         {
             unsigned short topicCount5 = 0;
-            unsigned char* topicCountPos = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+            unsigned char* topicCountPos = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
             TESForm_SaveGameDataOLD(&topicCount5, 2);
             PlayercharacterListNodeView* topics9 = GetSelfOffset6A8();
-            while (topics9 && !topics9->FUN_008256d0())
+            while (topics9 && !topics9->IsEmpty_Class_008256d0())
             {
-                FormRecord* topic = *topics9->FUN_006815c0();
-                unsigned int topicID = topic->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                FormRecord* topic = *topics9->GetItem_Class_006815c0();
+                unsigned int topicID = topic->GetFormID_0084e3a0_2();
                 ForwardToSaveLoadGame(&topicID, 4);
                 ++topicCount5;
-                topics9 = topics9->FUN_00726070();
+                topics9 = topics9->BSstrcat_00726070();
             }
             *(unsigned short*)topicCountPos = topicCount5;
         }
         {
             unsigned short questCount3 = 0;
-            unsigned char* questCountPos = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+            unsigned char* questCountPos = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
             TESForm_SaveGameDataOLD(&questCount3, 2);
             PlayercharacterListNodeView* quests2 = &unk6b0;
-            while (quests2 && !quests2->FUN_008256d0())
+            while (quests2 && !quests2->IsEmpty_Class_008256d0())
             {
-                FormRecord* quest = *quests2->FUN_006815c0();
-                FormRecord* questForm = quest->FUN_005e3fa0();
-                unsigned int questID3 = questForm->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                FormRecord* quest = *quests2->GetItem_Class_006815c0();
+                FormRecord* questForm = quest->GetProgressValue_005e3fa0();
+                unsigned int questID3 = questForm->GetFormID_0084e3a0_2();
                 bool completed = false;
                 bool questFlag = quest->BGSBodyPart_GetToHitChance();
                 PlayercharacterListNodeView* questEntries3 = questForm->BSFile_GetDevice();
-                while (questEntries3 && !questEntries3->FUN_008256d0())
+                while (questEntries3 && !questEntries3->IsEmpty_Class_008256d0())
                 {
-                    FormRecord* questEntry = *questEntries3->FUN_006815c0();
+                    FormRecord* questEntry = *questEntries3->GetItem_Class_006815c0();
                     if (quest == questEntry->FindItemByDoneFlag(questFlag))
                     {
                         completed = questEntry->TESTextureList_GetTextureCount();
                         break;
                     }
-                    questEntries3 = questEntries3->FUN_00726070();
+                    questEntries3 = questEntries3->BSstrcat_00726070();
                 }
                 ForwardToSaveLoadGame(&questID3, 4);
                 TESForm_SaveGameDataOLD(&completed, 1);
                 TESForm_SaveGameDataOLD(&questFlag, 1);
                 ++questCount3;
-                quests2 = quests2->FUN_00726070();
+                quests2 = quests2->BSstrcat_00726070();
             }
             *(unsigned short*)questCountPos = questCount3;
         }
         {
             unsigned short objectiveCount = 0;
-            unsigned char* objectiveCountPos2 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+            unsigned char* objectiveCountPos2 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
             TESForm_SaveGameDataOLD(&objectiveCount, 2);
             PlayercharacterListNodeView* objectives = &unk6bc;
-            while (objectives && !objectives->FUN_008256d0())
+            while (objectives && !objectives->IsEmpty_Class_008256d0())
             {
-                FormRecord* objectiveA = *objectives->FUN_006815c0();
+                FormRecord* objectiveA = *objectives->GetItem_Class_006815c0();
                 FormRecord* objectiveQuest = objectiveA->TESMain_GetThread();
-                unsigned int objectiveQuestID = objectiveQuest->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-                unsigned int objectiveID2 = objectiveA->FUN_00726070();
+                unsigned int objectiveQuestID = objectiveQuest->GetFormID_0084e3a0_2();
+                unsigned int objectiveID2 = objectiveA->BSstrcat_00726070();
                 ForwardToSaveLoadGame(&objectiveQuestID, 4);
                 TESForm_SaveGameDataOLD(&objectiveID2, 4);
                 ++objectiveCount;
-                objectives = objectives->FUN_00726070();
+                objectives = objectives->BSstrcat_00726070();
             }
             *(unsigned short*)objectiveCountPos2 = objectiveCount;
         }
@@ -2268,48 +2268,48 @@ void PlayerSave::PlayerCharacter_SaveGame(unsigned int aiFlags)
             TESForm_SaveGameDataOLD(&nameSize, 1);
             TESForm_SaveGameDataOLD((void*)playerName3, nameSize);
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x2c)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x2c)
         {
-            FormRecord* actorBase = FUN_004181e0();
-            FormRecord* actorClass5 = actorBase->FUN_00502430();
-            FormRecord* defaultClass = reinterpret_cast<DataLookup*>(g_dataHandler)->GetTESClassByID(*g_011d0a9c.Int());
+            FormRecord* actorBase = Actor_GetActorBase();
+            FormRecord* actorClass5 = actorBase->GetClass();
+            FormRecord* defaultClass = reinterpret_cast<DataLookup*>(g_dataHandler)->GetTESClassByID(*iPlayerCustomClass.Int());
             unsigned int classID2 = 0;
             if (actorClass5)
-                classID2 = actorClass5->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                classID2 = actorClass5->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&classID2, 4);
             if (actorClass5 && actorClass5 == defaultClass)
                 actorClass5->TESClass_SaveGameTES();
         }
-        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_008df040() >= 0x45)
+        if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->Version() >= 0x45)
         {
             unsigned int id740 = 0;
             if (unk740)
-                id740 = unk740->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+                id740 = unk740->GetFormID_0084e3a0_2();
             ForwardToSaveLoadGame(&id740, 4);
         }
-        if (*g_011de4e8.Bool())
+        if (*bDebugSaveBuffer.Bool())
         {
-            unsigned char* endPosition2 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+            unsigned char* endPosition2 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
             SaveReference* reference4 = ((StreamView*)g_TESSaveLoadGame)->GetHitSound();
             if (reference4)
             {
                 TESForm* form2 = TESForm_GetFormByNumericID(reference4->formID);
-                SaveLog(reinterpret_cast<const char*>(PlayerSaveStrings::DAT_010153a0),
+                SaveLog(reinterpret_cast<const char*>(PlayerSaveStrings::str_SaveGameForFormWithFlagsEndingAtLine),
                         endPosition2 - initialPosition3, reference4->formID, form2->GetName(),
                         *(unsigned int*)&reference4->detail0, 0x3592,
-                        reinterpret_cast<const char*>(PlayerSaveStrings::DAT_0108a8e0));
+                        reinterpret_cast<const char*>(PlayerSaveStrings::str_DFallout3PlatformsCommonCodeFallout_0108a8e0));
             }
             else
-                SaveLog(reinterpret_cast<const char*>(PlayerSaveStrings::DAT_0101536c), endPosition2 - initialPosition3, 0x3592,
-                        reinterpret_cast<const char*>(PlayerSaveStrings::DAT_0108a8e0));
+                SaveLog(reinterpret_cast<const char*>(PlayerSaveStrings::str_SaveGameEndingAtLineInFile), endPosition2 - initialPosition3, 0x3592,
+                        reinterpret_cast<const char*>(PlayerSaveStrings::str_DFallout3PlatformsCommonCodeFallout_0108a8e0));
         }
         if (reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->TESSaveLoadGame_UseSaveGameBlocks())
         {
-            unsigned char* endPosition5 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->FUN_00825c00();
+            unsigned char* endPosition5 = reinterpret_cast<SaveStream*>(g_TESSaveLoadGame)->GetSection_00825c00();
             unsigned char* sizePosition2 = blockStart9;
             if (endPosition5 > sizePosition2 + 0xffff)
-                FNV_Warning(reinterpret_cast<const char*>(PlayerSaveStrings::DAT_01015318),
-                            reinterpret_cast<const char*>(PlayerSaveStrings::DAT_0108a8e0), 0x3592);
+                FNV_Warning(reinterpret_cast<const char*>(PlayerSaveStrings::str_SAVELOADSaveGameBlockInFileOnLineIs),
+                            reinterpret_cast<const char*>(PlayerSaveStrings::str_DFallout3PlatformsCommonCodeFallout_0108a8e0), 0x3592);
             *(unsigned short*)blockStart9 = (unsigned short)(endPosition5 - sizePosition2);
         }
     }

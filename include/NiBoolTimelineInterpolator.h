@@ -33,10 +33,10 @@ class NiBoolTimelineInterpolator : public NiBoolInterpolator
     void* ReleaseRef(unsigned int flags);
     void AppendString(StrArr* pkStrings);
     void CloneTo(NiBoolTimelineInterpolator* dest, CloningProcess& cloning);
-    NiBoolTimelineInterpolator* CreateClone_00a52f80(CloningProcess& cloning);
+    NiBoolTimelineInterpolator* CreateClone(CloningProcess& cloning);
     bool EvaluateBoolAtTime(float time, void* target, bool& out);
     bool Update(float time, NiObjectNET* target, bool& out);
-    bool IsEqual_00a52d10();
+    bool NiObject_IsEqual();
 
     unsigned int m_uiPreviousIdx; // src: XBOX_RETAIL_PDB +0x18 (old: m_uiLastIndex)
     bool m_bPreviousValue; // src: XBOX_RETAIL_PDB +0x1c (old: m_bBoolValue)

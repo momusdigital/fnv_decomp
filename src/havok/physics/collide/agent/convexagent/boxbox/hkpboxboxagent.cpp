@@ -4,10 +4,10 @@
 
 extern "C" void* __cdecl hkpBoxBoxAgent_createBoxBoxAgent(void);
 extern "C" void* __cdecl hkpBoxBoxAgent_staticGetPenetrations(void);
-extern "C" void* __cdecl FUN_00dac450(void);
-extern "C" void* __cdecl Object_ProcessEntries_00daf8e0(void);
+extern "C" void* __cdecl staticGetClosestPoints(void);
+extern "C" void* __cdecl D41FD0StaticLinearCast_00daf8e0(void);
 
-struct FUN_00d408e0_1
+struct InitBoxBoxAgentFunctions_1
 {
     void* p1;
     void* p2;
@@ -19,18 +19,18 @@ struct FUN_00d408e0_1
 
 // Fills the struct with four function pointers and clears two byte flags.
 // @fnv 0x00d408e0
-// src: GUESS 0x00d408e0 (confidence: medium)
-void __cdecl Object_InitializeAgentFunctionTable_00d408e0(FUN_00d408e0_1* a)
+// src: GUESS 0x00d408e0 (confidence: high)
+void __cdecl InitBoxBoxAgentFunctions(InitBoxBoxAgentFunctions_1* a)
 {
     a->p1 = (void*)&hkpBoxBoxAgent_createBoxBoxAgent;
     a->p2 = (void*)&hkpBoxBoxAgent_staticGetPenetrations;
-    a->p3 = (void*)&FUN_00dac450;
-    a->p4 = (void*)&Object_ProcessEntries_00daf8e0;
+    a->p3 = (void*)&staticGetClosestPoints;
+    a->p4 = (void*)&D41FD0StaticLinearCast_00daf8e0;
     a->b1 = 0;
     a->b2 = 0;
 }
 
-struct S_00d40180_Target
+struct hkpBoxBoxAgent_Target
 {
     virtual void vfn_00();
     virtual void vfn_04();
@@ -39,26 +39,27 @@ struct S_00d40180_Target
     virtual void vfn_10();
     virtual void vfn_14(unsigned short id, void* p);
 };
-struct S_00d40180_Entry
+struct hkpBoxBoxAgent_Entry
 {
     unsigned short unk0;
     unsigned short m_iOwnerObjectOffset;
 };
-struct S_00d40180
+struct hkpBoxBoxAgent
 {
-    virtual ~S_00d40180();
+    virtual ~hkpBoxBoxAgent();
     int unk4;
-    S_00d40180_Target* m_target;
+    hkpBoxBoxAgent_Target* m_target;
     int unkC;
-    S_00d40180_Entry m_entries[8];
+    hkpBoxBoxAgent_Entry m_entries[8];
     unsigned char unk30;
     unsigned char m_uiItemCount;
     void DispatchAndDelete(void* constraintOwner);
 };
 // @fnv 0x00d40180
+// src: XBOX_RETAIL_PDB 0x00d40180
 // pdb: hkpBoxBoxAgent::cleanup | hkpBoxBoxAgent.obj | retail, vtable slot, high
 // pdb params: constraintOwner
-void S_00d40180::DispatchAndDelete(void* constraintOwner)
+void hkpBoxBoxAgent::DispatchAndDelete(void* constraintOwner)
 {
     for (int i = 0; i < m_uiItemCount; i++)
         m_target->vfn_14(m_entries[i].m_iOwnerObjectOffset, constraintOwner);
@@ -105,9 +106,9 @@ void __cdecl hkpPredGskfAgent_registerAgent(D41FD0CollisionDispatcher* dispatche
     dispatcher->registerCollisionAgent(agentFuncs, 0x12, 0x12);
 }
 
-extern "C" const double DAT_010cf200;
-extern "C" char DAT_010cf1c4;
-extern "C" void* __cdecl FUN_00dacc00(void* a1, void* a2, void* a3, void* a4);
+extern "C" const double kBoxRadiusScale;
+extern "C" char hkpBoxBoxAgent_vtable;
+extern "C" void* __cdecl m_pVirtualFunction0(void* a1, void* a2, void* a3, void* a4);
 extern "C" void* __cdecl hkMemoryRouter_getInstance(void);
 
 class Allocator
@@ -151,19 +152,19 @@ class SpawnedObject
 };
 
 // @fnv 0x00d401d0
-// src: HAVOK_LIB 0x00d401d0
+// src: XBOX_RETAIL_PDB 0x00d401d0
 // pdb: hkpBoxBoxAgent::createBoxBoxAgent | hkpBoxBoxAgent.obj | retail, upstream name already matches, high
 // pdb params: bodyA, bodyB, input, contactMgr
 void* hkpBoxBoxAgent_createBoxBoxAgent(void* bodyA, void* bodyB, void* input, void* contactMgr)
 {
     SrcObj* src = (SrcObj*)input;
     float fSrcValue = src->m_08;
-    float fLimit = (float)(*(float*)((char*)*(void**)bodyA + 0x2c) * DAT_010cf200);
+    float fLimit = (float)(*(float*)((char*)*(void**)bodyA + 0x2c) * kBoxRadiusScale);
     if (fSrcValue >= fLimit)
     {
         goto callPath;
     }
-    fLimit = (float)(*(float*)((char*)*(void**)bodyB + 0x2c) * DAT_010cf200);
+    fLimit = (float)(*(float*)((char*)*(void**)bodyB + 0x2c) * kBoxRadiusScale);
     if (src->m_08 >= fLimit)
     {
         goto callPath;
@@ -174,23 +175,23 @@ void* hkpBoxBoxAgent_createBoxBoxAgent(void* bodyA, void* bodyB, void* input, vo
     pSpawned->m_04 = 0x50;
     pSpawned->m_06 = 1;
     pSpawned->m_08 = contactMgr;
-    pSpawned->vptr = &DAT_010cf1c4;
+    pSpawned->vptr = &hkpBoxBoxAgent_vtable;
     ((SubStub*)((char*)pSpawned + 0x10))->InitializeEmptyEntries();
     return pSpawned;
 callPath:
-    return FUN_00dacc00(bodyA, bodyB, input, contactMgr);
+    return m_pVirtualFunction0(bodyA, bodyB, input, contactMgr);
 }
 
 extern "C" void __cdecl hkpBoxBoxAgent_staticGetClosestPoints(void* bodyA, void* bodyB, void* input, void* collector);
 
 // @fnv 0x00d406a0
-// src: HAVOK_SRC 0x00d406a0
+// src: XBOX_RETAIL_PDB 0x00d406a0
 extern "C" void __stdcall hkpBoxBoxAgent_getClosestPoints(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     hkpBoxBoxAgent_staticGetClosestPoints(apArg1, apArg2, apArg3, apArg4);
 }
 
-typedef void(__cdecl* FUN_00d406c0_fn4)(void*, void*, void*, void*);
+typedef void(__cdecl* staticGetPenetrations_fn4)(void*, void*, void*, void*);
 
 extern "C" void* __cdecl hkpBoxBoxAgent_staticGetPenetrations(void);
 
@@ -198,27 +199,27 @@ extern "C" void* __cdecl hkpBoxBoxAgent_staticGetPenetrations(void);
 // src: HAVOK_SRC 0x00d408c0
 void __stdcall hkpBoxBoxAgent_getPenetrations(void* a1, void* a2, void* a3, void* a4)
 {
-    ((FUN_00d406c0_fn4)hkpBoxBoxAgent_staticGetPenetrations)(a1, a2, a3, a4);
+    ((staticGetPenetrations_fn4)hkpBoxBoxAgent_staticGetPenetrations)(a1, a2, a3, a4);
 }
 
-__declspec(noinline) void __cdecl Object_InitializeAgentFunctionTable_00d408e0(FUN_00d408e0_1*);
+__declspec(noinline) void __cdecl InitBoxBoxAgentFunctions(InitBoxBoxAgentFunctions_1*);
 
 struct BoxAgentRegistry
 {
-    void __thiscall AppendRecordAndRegisterAgents(const FUN_00d408e0_1& f, int typeA, int typeB);
+    void __thiscall AppendRecordAndRegisterAgents(const InitBoxBoxAgentFunctions_1& f, int typeA, int typeB);
 };
 
-// Initializes a FUN_00d408e0_1 struct with zeroed fields, calls FUN_00d408e0 to populate it, and registers it with pkObj via FUN_00cfbbe0.
+// Initializes a InitBoxBoxAgentFunctions_1 struct with zeroed fields, calls InitBoxBoxAgentFunctions to populate it, and registers it with pkObj via hkpCollisionDispatcher.
 // @fnv 0x00d40910
-// src: HAVOK_LIB 0x00d40910
+// src: XBOX_RETAIL_PDB 0x00d40910
 // pdb: hkpBoxBoxAgent::registerAgent | hkpBoxBoxAgent.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: af
 void __cdecl hkpBoxBoxAgent_registerAgent(BoxAgentRegistry* dispatcher)
 {
-    FUN_00d408e0_1 kFuncs;
+    InitBoxBoxAgentFunctions_1 kFuncs;
     kFuncs.b1 = 0;
     kFuncs.b2 = 0;
-    Object_InitializeAgentFunctionTable_00d408e0(&kFuncs);
+    InitBoxBoxAgentFunctions(&kFuncs);
     dispatcher->AppendRecordAndRegisterAgents(kFuncs, 4, 4);
 }

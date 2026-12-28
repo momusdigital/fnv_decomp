@@ -47,9 +47,9 @@ static __forceinline void AddFwd(int a, const volatile int& y, CommandObject* x)
 {
     SetOwnerStateFlags(a, x, y);
 }
-// Iterates a range of CommandRecord entries and dispatches each by tag to AddFwd or FUN_00cb3da0, stopping on an unknown tag.
+// Iterates a range of CommandRecord entries and dispatches each by tag to AddFwd or hkpWorldOperationUtil, stopping on an unknown tag.
 // @fnv 0x00df25f0
-// src: HAVOK_LIB 0x00df25f0
+// src: XBOX_RETAIL_PDB 0x00df25f0
 // pdb: hkPhysicsCommandMachineProcess | hkpPhysicsCommandMachine.obj | retail, upstream name already matches, high
 // pdb params: world, begin, size
 // pdb locals: assertBuf, ostr

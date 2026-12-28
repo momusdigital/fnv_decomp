@@ -6,70 +6,70 @@
 #include "../../include/NiPoint3.h"
 #include "../../include/Random.h"
 
-extern "C" void __cdecl FUN_00b02c90();
+extern "C" void __cdecl ConstructGeometryRotationRecord();
 
-struct FUN_00b274a0_class
+struct ResetState_Class
 {
-    void __thiscall FUN_00b02c90();
-    FUN_00b274a0_class* __thiscall ResetState();
+    void __thiscall ConstructGeometryRotationRecord();
+    ResetState_Class* __thiscall ResetState();
 };
 
-// Calls FUN_00b02c90, clears the byte at offset 0x3c and the int at offset 0x40, and returns this.
+// Calls ConstructGeometryRotationRecord, clears the byte at offset 0x3c and the int at offset 0x40, and returns this.
 // @fnv 0x00b274a0
 // pdb: CLeafGeometry::SLodGeometry::SLodGeometry | LeafGeometry.obj | debug, object-file run extension, low
-FUN_00b274a0_class* __thiscall FUN_00b274a0_class::ResetState()
+ResetState_Class* __thiscall ResetState_Class::ResetState()
 {
-    FUN_00b02c90();
+    ConstructGeometryRotationRecord();
     *reinterpret_cast<char*>(reinterpret_cast<char*>(this) + 0x3c) = 0;
     *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x40) = 0;
     return this;
 }
 
-extern "C" void FUN_0044a450(int);
-extern int DAT_010a57fc;
+extern "C" void CopyConstructException_Class(int);
+extern int out_of_range_vtable;
 
-struct FUN_00b3c440_class
+struct std_out_of_range_out_of_range_Class
 {
     int* vtbl;
     int std_out_of_range_out_of_range(int a);
 };
 
-// Calls FUN_0044a450 on this and a, installs the DAT_010a57fc vtable pointer, and returns this.
+// Calls CopyConstructException_Class on this and a, installs the out_of_range_vtable vtable pointer, and returns this.
 // @fnv 0x00b3c440
 // src: EXE 0x00b3c440
-int FUN_00b3c440_class::std_out_of_range_out_of_range(int aiValue)
+int std_out_of_range_out_of_range_Class::std_out_of_range_out_of_range(int aiValue)
 {
     int pad[24];
-    reinterpret_cast<void(__thiscall*)(FUN_00b3c440_class*, int)>(FUN_0044a450)(this, aiValue);
-    *reinterpret_cast<int**>(this) = &DAT_010a57fc;
+    reinterpret_cast<void(__thiscall*)(std_out_of_range_out_of_range_Class*, int)>(CopyConstructException_Class)(this, aiValue);
+    *reinterpret_cast<int**>(this) = &out_of_range_vtable;
     return reinterpret_cast<int>(this);
 }
 
-extern int DAT_010a31fc;
+extern int facet_locale_std_vtable;
 
-struct FUN_00b3c910_class
+struct InitVTable_Class
 {
     void InitVTable();
 };
 
 // @fnv 0x00b3c910
-void FUN_00b3c910_class::InitVTable()
+void InitVTable_Class::InitVTable()
 {
-    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_010a31fc);
+    *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&facet_locale_std_vtable);
 }
 
-extern int DAT_010a5890;
+extern int CIdvCamera_vtable;
 
-struct FUN_00b3f0a0_Class
+struct SetCameraVtable_Class_00b3f0a0
 {
-    void __thiscall SetVirtualTable_00b3f0a0();
+    void __thiscall SetCameraVtable();
 };
 
 // @fnv 0x00b3f0a0
-// src: GUESS 0x00b3f0a0 (confidence: low)
-void __thiscall FUN_00b3f0a0_Class::SetVirtualTable_00b3f0a0()
+// src: GUESS 0x00b3f0a0 (confidence: high)
+void __thiscall SetCameraVtable_Class_00b3f0a0::SetCameraVtable()
 {
-    *(int*)this = (int)&DAT_010a5890;
+    *(int*)this = (int)&CIdvCamera_vtable;
 }
 
 // Adds other's x, y and z to this point's components and returns this point.
@@ -83,9 +83,9 @@ NiPoint3& NiPoint3::AddComponents(const NiPoint3& other)
     return *this;
 }
 
-unsigned int __cdecl FUN_00ec7c56();
+unsigned int __cdecl InvalidParameterNoInfoS_00ec7c56();
 
-struct FUN_00b393b0_Class
+struct GetVtblAndValue_Class
 {
     int* vtbl;
     int __thiscall GetVtblAndValue(int a);
@@ -93,27 +93,27 @@ struct FUN_00b393b0_Class
 
 // @fnv 0x00b393b0
 // pdb: std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> >,0> >::begin | IdvSpline.obj | debug, object-file run extension, low
-int FUN_00b393b0_Class::GetVtblAndValue(int pOut)
+int GetVtblAndValue_Class::GetVtblAndValue(int pOut)
 {
     int* p = *(int**)((char*)this + 0x18);
     int v = *p;
     *(int*)pOut = 0;
     *(int*)((char*)pOut + 4) = v;
     if (!this)
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     *(int*)pOut = *(int*)this;
     return pOut;
 }
 
-struct FUN_00b3c4b0_class
+struct ResetSplinePoint_Class
 {
-    FUN_00b3c4b0_class* __thiscall UpdateState_00b3c4b0(int a);
+    ResetSplinePoint_Class* __thiscall ResetSplinePoint(int a);
 };
 
 // Zeroes five floats at offsets 0x0-0x10, clamps a to at most 5, stores it at 0x14, and returns this.
 // @fnv 0x00b3c4b0
-// src: GUESS 0x00b3c4b0 (confidence: low)
-FUN_00b3c4b0_class* __thiscall FUN_00b3c4b0_class::UpdateState_00b3c4b0(int a)
+// src: GUESS 0x00b3c4b0 (confidence: medium)
+ResetSplinePoint_Class* __thiscall ResetSplinePoint_Class::ResetSplinePoint(int a)
 {
     *(float*)(this + 0x10) = 0.0f;
     *(float*)(this + 0xc) = 0.0f;
@@ -126,9 +126,9 @@ FUN_00b3c4b0_class* __thiscall FUN_00b3c4b0_class::UpdateState_00b3c4b0(int a)
     return this;
 }
 
-double __cdecl FUN_00ec6054(double);
+double __cdecl SquareRoot(double);
 
-struct FUN_00b3c5a0_class
+struct ComputeRootOfSumSquares_Class
 {
     float data[0x14 / 4];
     int count;
@@ -137,15 +137,15 @@ struct FUN_00b3c5a0_class
 
 // @fnv 0x00b3c5a0
 // src: GUESS 0x00b3c5a0 (confidence: medium)
-float FUN_00b3c5a0_class::ComputeRootOfSumSquares()
+float ComputeRootOfSumSquares_Class::ComputeRootOfSumSquares()
 {
     float fSumSquares = 0.0f;
     for (int i = 0; i < count; ++i)
         fSumSquares += data[i] * data[i];
-    return FUN_00ec6054(fSumSquares);
+    return SquareRoot(fSumSquares);
 }
 
-struct FUN_00b3c600_class
+struct NormalizeData_Class
 {
     float* pData;
     int* pCount;
@@ -153,7 +153,7 @@ struct FUN_00b3c600_class
     void NormalizeData();
 };
 // @fnv 0x00b3c600
-void FUN_00b3c600_class::NormalizeData()
+void NormalizeData_Class::NormalizeData()
 {
     float fDivisor = ComputeRootOfSumSquares();
     if (fDivisor != 0.0)
@@ -165,7 +165,7 @@ void FUN_00b3c600_class::NormalizeData()
     }
 }
 
-struct FUN_00b27660_class
+struct ConstructLeafGeometry_Class
 {
     unsigned char b0;
     unsigned char b1;
@@ -180,14 +180,15 @@ struct FUN_00b27660_class
     int c24;
     unsigned short w28;
     int c2c;
-    FUN_00b27660_class(int a);
+    ConstructLeafGeometry_Class(int a);
 };
 
 // Initializes the object's fields: stores the argument in i4, sets w8 to 3, and zeroes the remaining members.
 // @fnv 0x00b27660
+// src: GUESS 0x00b27660 (confidence: medium)
 // pdb: CLeafGeometry::CLeafGeometry | LeafGeometry.obj | debug, object-file run extension, low
 // pdb params: pWindEngine
-FUN_00b27660_class::FUN_00b27660_class(int aiValue)
+ConstructLeafGeometry_Class::ConstructLeafGeometry_Class(int aiValue)
 {
     b0 = 0;
     b1 = 0;
@@ -204,7 +205,7 @@ FUN_00b27660_class::FUN_00b27660_class(int aiValue)
     c2c = 0;
 }
 
-struct FUN_00b373c0_class
+struct ConstructDefaultParameters_Class
 {
     float f0;
     float f4;
@@ -223,10 +224,11 @@ struct FUN_00b373c0_class
     int i38;
     float f3C;
     float f40;
-    FUN_00b373c0_class();
+    ConstructDefaultParameters_Class();
 };
 // @fnv 0x00b373c0
-FUN_00b373c0_class::FUN_00b373c0_class()
+// src: GUESS 0x00b373c0 (confidence: low)
+ConstructDefaultParameters_Class::ConstructDefaultParameters_Class()
 {
     f0 = 0.0f;
     f4 = 0.25f;
@@ -247,7 +249,7 @@ FUN_00b373c0_class::FUN_00b373c0_class()
     f18 = 1.0f;
 }
 
-struct FUN_00b3c550_class
+struct ConstructSplinePointFromValues_Class
 {
     float f0;
     float f4;
@@ -255,12 +257,13 @@ struct FUN_00b3c550_class
     float fC;
     float f10;
     int i14;
-    FUN_00b3c550_class(float a, float b, float c, float d, float e);
+    ConstructSplinePointFromValues_Class(float a, float b, float c, float d, float e);
 };
 
 // Stores the five float arguments into f0..f10 and sets i14 to 5.
 // @fnv 0x00b3c550
-FUN_00b3c550_class::FUN_00b3c550_class(float af0, float af4, float af8, float afC, float af10)
+// src: GUESS 0x00b3c550 (confidence: medium)
+ConstructSplinePointFromValues_Class::ConstructSplinePointFromValues_Class(float af0, float af4, float af8, float afC, float af10)
 {
     f0 = af0;
     f4 = af4;
@@ -270,7 +273,7 @@ FUN_00b3c550_class::FUN_00b3c550_class(float af0, float af4, float af8, float af
     i14 = 5;
 }
 
-struct FUN_00b2e1b0_class
+struct FreeBuffer_Class
 {
     unsigned char _unused[0x0c];
     unsigned char* m_data;
@@ -283,7 +286,7 @@ struct FUN_00b2e1b0_class
 void _Deallocate(void*);
 
 // @fnv 0x00b2e1b0
-void __thiscall FUN_00b2e1b0_class::FreeBuffer()
+void __thiscall FreeBuffer_Class::FreeBuffer()
 {
     struct State
     {
@@ -324,7 +327,7 @@ void __thiscall FUN_00b2e1b0_class::FreeBuffer()
 
 void _Deallocate(void*);
 
-struct FUN_00b34d90_class
+struct FreeBufferAndClearRange_Class
 {
     unsigned char padding[0x0c];
     char* begin;
@@ -337,7 +340,7 @@ struct FUN_00b34d90_class
 // Frees the buffer at begin if set, then resets begin, value and end to zero.
 // @fnv 0x00b34d90
 // src: GUESS 0x00b34d90 (confidence: medium)
-void FUN_00b34d90_class::FreeBufferAndClearRange()
+void FreeBufferAndClearRange_Class::FreeBufferAndClearRange()
 {
     {
         bool flagCopy;
@@ -379,7 +382,7 @@ void FUN_00b34d90_class::FreeBufferAndClearRange()
     }
 }
 
-struct FUN_00b3c470_class
+struct ConstructDefaultSplinePoint_Class
 {
     float f0;
     float f4;
@@ -387,12 +390,13 @@ struct FUN_00b3c470_class
     float fc;
     float f10;
     int i14;
-    FUN_00b3c470_class();
+    ConstructDefaultSplinePoint_Class();
 };
 
 // Initializes the five floats f0 through f10 to 0.0 and sets i14 to 3.
 // @fnv 0x00b3c470
-FUN_00b3c470_class::FUN_00b3c470_class()
+// src: GUESS 0x00b3c470 (confidence: medium)
+ConstructDefaultSplinePoint_Class::ConstructDefaultSplinePoint_Class()
 {
     f10 = 0.0f;
     fc = 0.0f;
@@ -402,18 +406,19 @@ FUN_00b3c470_class::FUN_00b3c470_class()
     i14 = 3;
 }
 
-struct FUN_00b3f030_Class
+struct ConstructCamera_Class
 {
     int* vtbl;
-    FUN_00b3f030_Class();
+    ConstructCamera_Class();
 };
 
-// Constructor: sets vtbl to DAT_010a5890 and zeroes three floats stored after the object.
+// Constructor: sets vtbl to CIdvCamera_vtable and zeroes three floats stored after the object.
 // @fnv 0x00b3f030
+// src: GUESS 0x00b3f030 (confidence: high)
 // pdb: CIdvCamera::CIdvCamera | Camera.obj | debug, call graph, low
-FUN_00b3f030_Class::FUN_00b3f030_Class()
+ConstructCamera_Class::ConstructCamera_Class()
 {
-    vtbl = &DAT_010a5890;
+    vtbl = &CIdvCamera_vtable;
     float* p = (float*)(this + 1);
     p[0] = 0.0f;
     p[1] = 0.0f;
@@ -435,7 +440,7 @@ void* __thiscall Random::DestroyRandom(unsigned int flags)
     return this;
 }
 
-struct FUN_00b27060_cls
+struct CSimpleBillboard_CSimpleBillboard_Class
 {
     int unk00;
     int unk04;
@@ -450,12 +455,12 @@ struct FUN_00b27060_cls
     int unk28;
     int unk2C;
     unsigned char unk30;
-    FUN_00b27060_cls* CSimpleBillboard_CSimpleBillboard();
+    CSimpleBillboard_CSimpleBillboard_Class* CSimpleBillboard_CSimpleBillboard();
 };
 
 // @fnv 0x00b27060
 // src: COMMUNITY 0x00b27060
-FUN_00b27060_cls* FUN_00b27060_cls::CSimpleBillboard_CSimpleBillboard()
+CSimpleBillboard_CSimpleBillboard_Class* CSimpleBillboard_CSimpleBillboard_Class::CSimpleBillboard_CSimpleBillboard()
 {
     unk30 = 0;
     return this;
@@ -519,13 +524,13 @@ void ResourceBufferOwner::FreeBuffers()
     ClearFields();
 }
 
-class FUN_00b276f0_sub
+class Reset_sub
 {
   public:
     void* Destroy(int kind);
 };
 
-class FUN_00b276f0_cls
+class Reset_Class
 {
   public:
     unsigned int unk00;
@@ -544,22 +549,22 @@ class FUN_00b276f0_cls
     void Reset();
 };
 
-extern void __cdecl FormHeapFreeAndLog_00401030(void* p);
+extern void __cdecl TESFile_FreeDecompressedBuffer(void* p);
 
 // Releases the objects held in m_20, m_24, m_2c and m_18, calls Destroy(3) on m_2c, then zeroes m_0c, m_14, m_20, m_24, m_2c and m_18.
 // @fnv 0x00b276f0
 // pdb: CLeafGeometry::~CLeafGeometry | LeafGeometry.obj | debug, object-file run extension, low
-void FUN_00b276f0_cls::Reset()
+void Reset_Class::Reset()
 {
     void* a = (void*)m_20;
-    FormHeapFreeAndLog_00401030(a);
+    TESFile_FreeDecompressedBuffer(a);
     void* b = (void*)m_24;
-    FormHeapFreeAndLog_00401030(b);
+    TESFile_FreeDecompressedBuffer(b);
     void* t = (void*)m_2c;
-    FUN_00b276f0_sub* c = (FUN_00b276f0_sub*)t;
+    Reset_sub* c = (Reset_sub*)t;
     c != 0 ? c->Destroy(3) : 0;
     void* d7 = (void*)m_18;
-    FormHeapFreeAndLog_00401030(d7);
+    TESFile_FreeDecompressedBuffer(d7);
     m_0c = 0;
     m_14 = 0;
     m_20 = 0;
@@ -568,28 +573,28 @@ void FUN_00b276f0_cls::Reset()
     m_18 = 0;
 }
 
-namespace fnv_00b277b0 {
-struct FUN_00b277b0_cls
+namespace fnv_Destroy {
+struct Destroy_Class
 {
     void FreeBuffers();
     void* Destroy(unsigned int flags);
 };
 
-extern "C" void __stdcall FUN_00ec5fce(void* object, int elementSize, int count, void (FUN_00b277b0_cls::*callback)());
+extern "C" void __stdcall DestroyArrayElements(void* object, int elementSize, int count, void (Destroy_Class::*callback)());
 
-extern "C" void __cdecl FormHeapFreeAndLog_00401030(void* apMemory);
+extern "C" void __cdecl TESFile_FreeDecompressedBuffer(void* apMemory);
 
 // @fnv 0x00b277b0
 // pdb: CLeafGeometry::SLodGeometry::`vector deleting destructor' | LeafGeometry.obj | debug, object-file run extension, low
-void* FUN_00b277b0_cls::Destroy(unsigned int flags)
+void* Destroy_Class::Destroy(unsigned int flags)
 {
     if (flags & 2)
     {
-        FUN_00ec5fce(this, 0x44, reinterpret_cast<int*>(this)[-1], &FUN_00b277b0_cls::FreeBuffers);
+        DestroyArrayElements(this, 0x44, reinterpret_cast<int*>(this)[-1], &Destroy_Class::FreeBuffers);
 
         if (flags & 1)
         {
-            FormHeapFreeAndLog_00401030(reinterpret_cast<char*>(this) - 4);
+            TESFile_FreeDecompressedBuffer(reinterpret_cast<char*>(this) - 4);
         }
 
         return reinterpret_cast<char*>(this) - 4;
@@ -599,15 +604,15 @@ void* FUN_00b277b0_cls::Destroy(unsigned int flags)
 
     if (flags & 1)
     {
-        FormHeapFreeAndLog_00401030(this);
+        TESFile_FreeDecompressedBuffer(this);
     }
 
     return this;
 }
-}  // namespace fnv_00b277b0
+}  // namespace fnv_Destroy
 
 // InitBuffer
-extern "C" int __cdecl Object_AllocateElementStorage_00b2e4a0(unsigned int count, int flag);
+extern "C" int __cdecl AllocateArrayOf84ByteItems(unsigned int count, int flag);
 extern "C" void __cdecl BxLengthError_Thunk();
 
 struct FnvB2e080
@@ -643,7 +648,7 @@ bool __thiscall FnvB2e080::InitBuffer(unsigned int count)
         }
         else
         {
-            this->f0c = Object_AllocateElementStorage_00b2e4a0(count, 0);
+            this->f0c = AllocateArrayOf84ByteItems(count, 0);
             this->f10 = this->f0c;
             this->f14 = count * 0x54 + this->f0c;
         }
@@ -658,7 +663,7 @@ struct SpanPair
     bool Compare(SpanPair& other);
 };
 
-struct FUN_00b2e250_cls
+struct erase_Class
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -666,14 +671,14 @@ struct FUN_00b2e250_cls
     unsigned int m_0c;
     unsigned int m_10;
     void Update(int newValue, int oldValue);
-    SpanPair* UpdateState_00b2e250(SpanPair* out, int unk04, unsigned int idx1, int unk14, unsigned int idx2);
+    SpanPair* erase_00b2e250(SpanPair* out, int unk04, unsigned int idx1, int unk14, unsigned int idx2);
 };
 
-extern "C" int __cdecl Runtime_EvaluateValue_00b2e3f0(int, int, int);
+extern "C" int __cdecl CopyRecordRangeForward(int, int, int);
 
 // @fnv 0x00b2e250
 // src: GUESS 0x00b2e250 (confidence: low)
-SpanPair* FUN_00b2e250_cls::UpdateState_00b2e250(SpanPair* out, int iUnused, unsigned int uiIndex1, int iUnused2,
+SpanPair* erase_Class::erase_00b2e250(SpanPair* out, int iUnused, unsigned int uiIndex1, int iUnused2,
                                          unsigned int uiIndex2)
 {
     SpanPair a;
@@ -684,20 +689,20 @@ SpanPair* FUN_00b2e250_cls::UpdateState_00b2e250(SpanPair* out, int iUnused, uns
     a.a = 0;
     if (this == 0 || m_0c > uiIndex1 || uiIndex1 > m_10)
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     a.a = m_00;
     a.b = uiIndex1;
     b.a = 0;
     if (this == 0 || m_0c > uiIndex2 || uiIndex2 > m_10)
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     b.a = m_00;
     b.b = uiIndex2;
     if (a.Compare(b))
     {
-        r = Runtime_EvaluateValue_00b2e3f0(b.b, m_10, a.b);
+        r = CopyRecordRangeForward(b.b, m_10, a.b);
         Update(r, m_10);
         m_10 = r;
     }
@@ -709,10 +714,10 @@ struct ProbePair
 {
     unsigned int m_00;
     unsigned int m_04;
-    bool AreValuesEqual_00b16830(const ProbePair* key);
+    bool Compare_00b16830(const ProbePair* key);
 };
 
-struct FUN_00b335c0_tmp
+struct erase_tmp
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -731,14 +736,14 @@ struct FUN_00b335c0_tmp
 
 unsigned int __cdecl std__Move(unsigned int a, unsigned int b, unsigned int c);
 
-struct FUN_00b335c0_cls
+struct erase_Class_00b335c0
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int m_0c;
     unsigned int m_10;
-    ProbePair ProcessAndReturnValue_00b335c0(unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5);
+    ProbePair erase_00b335c0(unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5);
 };
 
 // @fnv 0x00b335c0
@@ -746,7 +751,7 @@ struct FUN_00b335c0_cls
 // pdb: std::vector<unsigned short,std::allocator<unsigned short> >::push_back | IndexedGeometry.obj | retail, object-file run extension, low
 // pdb params: _Val
 // pdb locals: _Idx
-ProbePair FUN_00b335c0_cls::ProcessAndReturnValue_00b335c0(unsigned int auiUnused, unsigned int a3, unsigned int auiUnused2,
+ProbePair erase_Class_00b335c0::erase_00b335c0(unsigned int auiUnused, unsigned int a3, unsigned int auiUnused2,
                                          unsigned int a5)
 {
     ProbePair result;
@@ -756,22 +761,22 @@ ProbePair FUN_00b335c0_cls::ProcessAndReturnValue_00b335c0(unsigned int auiUnuse
         result.m_00 = 0;
         if (this == 0 || this->m_0c > a3 || a3 > this->m_10)
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         result.m_00 = this->unk00;
         result.m_04 = a3;
         key.m_00 = 0;
         if (this == 0 || this->m_0c > a5 || a5 > this->m_10)
         {
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         }
         key.m_00 = this->unk00;
         key.m_04 = a5;
-        if (result.AreValuesEqual_00b16830(&key))
+        if (result.Compare_00b16830(&key))
         {
             r = std__Move(key.m_04, this->m_10, result.m_04);
             {
-                FUN_00b335c0_tmp tmp;
+                erase_tmp tmp;
                 tmp.unk00 = this->m_10;
                 tmp.unk04 = tmp.unk00;
                 tmp.unk08 = r;
@@ -783,14 +788,14 @@ ProbePair FUN_00b335c0_cls::ProcessAndReturnValue_00b335c0(unsigned int auiUnuse
     return result;
 }
 
-struct FUN_00b33af0_pair
+struct erase_pair
 {
     unsigned int a;
     unsigned int b;
-    bool CompareTo(FUN_00b33af0_pair* other);
+    bool CompareTo(erase_pair* other);
 };
 
-struct FUN_00b33af0_iter
+struct erase_iter
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -808,7 +813,7 @@ struct FUN_00b33af0_iter
     unsigned int unk2c;
 };
 
-struct FUN_00b33af0_cls
+struct erase_Class_00b33af0
 {
     unsigned int m_00;
     unsigned int m_04;
@@ -816,41 +821,41 @@ struct FUN_00b33af0_cls
     unsigned int m_0c;
     unsigned int m_10;
     unsigned int m_14;
-    FUN_00b33af0_pair* UpdateState_00b33af0(FUN_00b33af0_pair* out, unsigned int unk0c, unsigned int a, unsigned int unk14,
+    erase_pair* erase_00b33af0(erase_pair* out, unsigned int unk0c, unsigned int a, unsigned int unk14,
                                     unsigned int b);
 };
 
-extern "C" unsigned int __cdecl Runtime_EvaluateValue_00b35c30(unsigned int, unsigned int, unsigned int);
+extern "C" unsigned int __cdecl CopyUShortsForward(unsigned int, unsigned int, unsigned int);
 
 // @fnv 0x00b33af0
 // src: GUESS 0x00b33af0 (confidence: low)
 // pdb: std::_Copy<std::vector<unsigned short *,std::allocator<unsigned short *> > *,std::vector<unsigned short *,std::allocator<unsigned short *> > *> | IndexedGeometry.obj | retail, object-file run extension, low
 // pdb params: _First, _Last, _Dest
-FUN_00b33af0_pair* FUN_00b33af0_cls::UpdateState_00b33af0(FUN_00b33af0_pair* out, unsigned int unk0c, unsigned int a,
+erase_pair* erase_Class_00b33af0::erase_00b33af0(erase_pair* out, unsigned int unk0c, unsigned int a,
                                                   unsigned int unk14, unsigned int b)
 {
-    FUN_00b33af0_pair p9;
-    FUN_00b33af0_pair p2;
+    erase_pair p9;
+    erase_pair p2;
     unsigned int r;
-    FUN_00b33af0_iter it9;
+    erase_iter it9;
 
     p9.a = 0;
     if (this == 0 || this->m_0c > a || a > this->m_10)
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     p9.a = this->m_00;
     p9.b = a;
     p2.a = 0;
     if (this == 0 || this->m_0c > b || b > this->m_10)
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     p2.a = this->m_00;
     p2.b = b;
     if (p9.CompareTo(&p2))
     {
-        r = Runtime_EvaluateValue_00b35c30(p2.b, this->m_10, p9.b);
+        r = CopyUShortsForward(p2.b, this->m_10, p9.b);
         it9.m_00 = this->m_10;
         it9.m_04 = it9.m_00;
         it9.m_08 = r;
@@ -869,14 +874,14 @@ struct Hldr0044
     void Init(unsigned int* p);
 };
 
-extern "C" void __stdcall FUN_00ec7894(Hldr0044* p, void* dat);
+extern "C" void __stdcall __CxxThrowException_00ec7894(Hldr0044* p, void* dat);
 extern "C" void __cdecl FormHeap_Allocate(unsigned int scaled);
-extern "C" int DAT_01140ef8;
-extern "C" int DAT_010176f8;
+extern "C" int g_kBadAllocThrowInfo;
+extern "C" int bad_alloc_std_vtable;
 
 // @fnv 0x00b35f00
-// src: GUESS 0x00b35f00 (confidence: low)
-extern "C" void __cdecl Object_UpdateFields_00b35f00(unsigned int n)
+// src: GUESS 0x00b35f00 (confidence: high)
+extern "C" void __cdecl AllocateUShortArray(unsigned int n)
 {
     Hldr0044 h;
     unsigned int tmp;
@@ -891,15 +896,15 @@ extern "C" void __cdecl Object_UpdateFields_00b35f00(unsigned int n)
         {
             tmp = 0;
             h.Init(&tmp);
-            h.m_iWordAt00 = (int)&DAT_010176f8;
-            FUN_00ec7894(&h, &DAT_01140ef8);
+            h.m_iWordAt00 = (int)&bad_alloc_std_vtable;
+            __CxxThrowException_00ec7894(&h, &g_kBadAllocThrowInfo);
         }
     }
 
     FormHeap_Allocate(n * 2);
 }
 
-struct FUN_00b31270
+struct ConstructEmptyIntVector_Class
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -907,10 +912,10 @@ struct FUN_00b31270
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    FUN_00b31270();
-    ~FUN_00b31270();
+    ConstructEmptyIntVector_Class();
+    ~ConstructEmptyIntVector_Class();
 };
-struct FUN_00449fd0
+struct std_vector_float_std_allocator_float_View
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -918,20 +923,20 @@ struct FUN_00449fd0
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    FUN_00449fd0();
-    ~FUN_00449fd0();
+    std_vector_float_std_allocator_float_View();
+    ~std_vector_float_std_allocator_float_View();
 };
-struct FUN_00b37590
+struct ConstructBezierSpline_Class
 {
     float m_00;
     float m_04;
     float m_08;
-    FUN_00b31270 m_0c;
-    FUN_00b31270 m_24;
-    FUN_00449fd0 m_3c;
-    FUN_00b31270 m_54;
-    FUN_00b31270 m_6c;
-    FUN_00b37590();
+    ConstructEmptyIntVector_Class m_0c;
+    ConstructEmptyIntVector_Class m_24;
+    std_vector_float_std_allocator_float_View m_3c;
+    ConstructEmptyIntVector_Class m_54;
+    ConstructEmptyIntVector_Class m_6c;
+    ConstructBezierSpline_Class();
 };
 struct LocalScratch
 {
@@ -1032,31 +1037,32 @@ struct LocalScratch
 };
 // Constructs the object, initializing m_00 to 0.0f, m_04 to 1.0f, m_08 to 0.0f and default-constructing m_0c, m_24, m_3c, m_54 and m_6c.
 // @fnv 0x00b37590
+// src: GUESS 0x00b37590 (confidence: medium)
 // pdb: std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CIdvBezierSpline *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> > >::operator[] | IdvSpline.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CIdvBezierSpline::CIdvBezierSpline
 // pdb params: _Keyval
 // pdb locals: _Where
-FUN_00b37590::FUN_00b37590() : m_00(0.0f), m_04(1.0f), m_08(0.0f), m_0c(), m_24(), m_3c(), m_54(), m_6c()
+ConstructBezierSpline_Class::ConstructBezierSpline_Class() : m_00(0.0f), m_04(1.0f), m_08(0.0f), m_0c(), m_24(), m_3c(), m_54(), m_6c()
 {
     LocalScratch scratch;
 }
-FUN_00449fd0::FUN_00449fd0()
+std_vector_float_std_allocator_float_View::std_vector_float_std_allocator_float_View()
 {}
-FUN_00449fd0::~FUN_00449fd0()
+std_vector_float_std_allocator_float_View::~std_vector_float_std_allocator_float_View()
 {}
 
-struct FUN_00b3c660_cls
+struct AddSplinePoints_Class
 {
     float data[5];
     int count;
-    FUN_00b3c660_cls(int n);
-    ~FUN_00b3c660_cls();
-    FUN_00b3c660_cls ProcessEntries_00b3c660(FUN_00b3c660_cls* other);
+    AddSplinePoints_Class(int n);
+    ~AddSplinePoints_Class();
+    AddSplinePoints_Class AddSplinePoints(AddSplinePoints_Class* other);
 };
 
 // @fnv 0x00b3c660
-// src: GUESS 0x00b3c660 (confidence: low)
-FUN_00b3c660_cls FUN_00b3c660_cls::ProcessEntries_00b3c660(FUN_00b3c660_cls* other)
+// src: GUESS 0x00b3c660 (confidence: medium)
+AddSplinePoints_Class AddSplinePoints_Class::AddSplinePoints(AddSplinePoints_Class* other)
 {
     int n = -1;
     if (count < other->count)
@@ -1067,7 +1073,7 @@ FUN_00b3c660_cls FUN_00b3c660_cls::ProcessEntries_00b3c660(FUN_00b3c660_cls* oth
     {
         n = other->count;
     }
-    FUN_00b3c660_cls tmp3(n);
+    AddSplinePoints_Class tmp3(n);
     for (int i2 = 0; i2 < count; ++i2)
     {
         tmp3.data[i2] = data[i2] + other->data[i2];
@@ -1075,23 +1081,23 @@ FUN_00b3c660_cls FUN_00b3c660_cls::ProcessEntries_00b3c660(FUN_00b3c660_cls* oth
     return tmp3;
 }
 
-struct FUN_00aa7830_cls
+struct ScalarDeletingDestructor_Class
 {
     float data[5];
     int count;
-    FUN_00aa7830_cls(int n);
-    ~FUN_00aa7830_cls();
+    ScalarDeletingDestructor_Class(int n);
+    ~ScalarDeletingDestructor_Class();
 };
 
-struct FUN_00b3c750_cls
+struct Subtract_Class
 {
     float data[5];
     int count;
-    FUN_00aa7830_cls __thiscall Subtract(const FUN_00b3c5a0_class* other);
+    ScalarDeletingDestructor_Class __thiscall Subtract(const ComputeRootOfSumSquares_Class* other);
 };
 
 // @fnv 0x00b3c750
-FUN_00aa7830_cls __thiscall FUN_00b3c750_cls::Subtract(const FUN_00b3c5a0_class* other)
+ScalarDeletingDestructor_Class __thiscall Subtract_Class::Subtract(const ComputeRootOfSumSquares_Class* other)
 {
     int n = -1;
     if (count < other->count)
@@ -1102,7 +1108,7 @@ FUN_00aa7830_cls __thiscall FUN_00b3c750_cls::Subtract(const FUN_00b3c5a0_class*
     {
         n = other->count;
     }
-    FUN_00aa7830_cls tmp3(n);
+    ScalarDeletingDestructor_Class tmp3(n);
     for (int i2 = 0; i2 < count; ++i2)
     {
         tmp3.data[i2] = data[i2] - other->data[i2];
@@ -1110,9 +1116,9 @@ FUN_00aa7830_cls __thiscall FUN_00b3c750_cls::Subtract(const FUN_00b3c5a0_class*
     return tmp3;
 }
 
-struct FUN_00aa7830_holder
+struct IMemoryHeap_holder
 {
-    void FUN_00aa7830();
+    void IMemoryHeap_View();
 };
 
 struct ScaledVec6
@@ -1120,16 +1126,16 @@ struct ScaledVec6
     float m_v[6];
     ScaledVec6(int n)
     {
-        FUN_00b3c4b0_class* p = reinterpret_cast<FUN_00b3c4b0_class*>(this);
-        p->UpdateState_00b3c4b0(n);
+        ResetSplinePoint_Class* p = reinterpret_cast<ResetSplinePoint_Class*>(this);
+        p->ResetSplinePoint(n);
     }
     ~ScaledVec6()
     {
-        reinterpret_cast<FUN_00aa7830_holder*>(this)->FUN_00aa7830();
+        reinterpret_cast<IMemoryHeap_holder*>(this)->IMemoryHeap_View();
     }
 };
 
-struct FUN_00b3c840_cls
+struct ScaleData_Class
 {
     float m_data[5];
     int m_uiItemCount;
@@ -1137,7 +1143,7 @@ struct FUN_00b3c840_cls
 };
 
 // @fnv 0x00b3c840
-ScaledVec6 FUN_00b3c840_cls::ScaleData(float scale)
+ScaledVec6 ScaleData_Class::ScaleData(float scale)
 {
     ScaledVec6 tmp(m_uiItemCount);
     for (int i = 0; i < m_uiItemCount; i++)
@@ -1147,7 +1153,7 @@ ScaledVec6 FUN_00b3c840_cls::ScaleData(float scale)
     return tmp;
 }
 
-// Stand-in for the game object behind FUN_00b3c930.
+// Stand-in for the game object behind CRegion::CRegion.
 //
 // The original is an /Od constructor:
 //   * it has an EH frame - the scope-state variable is the ExceptionState
@@ -1158,7 +1164,7 @@ ScaledVec6 FUN_00b3c840_cls::ScaleData(float scale)
 //   * it then calls one more member function on `this`.
 // The `this` home is at [ebp-0x10] and the saved fs:[0] at [ebp-0xc].
 
-struct FNV_00b3c930_Member
+struct CRegion_FNV_Member
 {
     float f00;
     float f04;
@@ -1166,24 +1172,25 @@ struct FNV_00b3c930_Member
     float f0c;
     float f10;
     int i14;
-    FNV_00b3c930_Member();
-    ~FNV_00b3c930_Member();
+    CRegion_FNV_Member();
+    ~CRegion_FNV_Member();
 };
 
-struct FUN_00b3c930_Obj
+struct CRegion
 {
-    FNV_00b3c930_Member m00;  // +0x00
-    FNV_00b3c930_Member m18;  // +0x18
-    void FNV_00b3cc30();
-    FUN_00b3c930_Obj();
-    ~FUN_00b3c930_Obj();
+    CRegion_FNV_Member m00;  // +0x00
+    CRegion_FNV_Member m18;  // +0x18
+    void ResetBoundsExtents();
+    CRegion();
+    ~CRegion();
 };
 
 // @fnv 0x00b3c930
+// src: XBOX_RETAIL_PDB 0x00b3c930
 // pdb: CRegion::CRegion | Region.obj | retail, call graph (shared callers), high
-FUN_00b3c930_Obj::FUN_00b3c930_Obj()
+CRegion::CRegion()
 {
-    FNV_00b3cc30();
+    ResetBoundsExtents();
 }
 
 struct SubB3
@@ -1192,7 +1199,7 @@ struct SubB3
     SubB3();
 };
 
-struct FUN_00b3cd60
+struct ConstructLeafInfo_Class
 {
     bool m_b00;
     float m_f04;
@@ -1212,13 +1219,14 @@ struct FUN_00b3cd60
     int m_i50;
     int m_i54;
 
-    FUN_00b3cd60();
+    ConstructLeafInfo_Class();
 };
 
 // Constructor initializing flags, floats and integer fields to their default values.
 // @fnv 0x00b3cd60
+// src: GUESS 0x00b3cd60 (confidence: medium)
 // pdb: SIdvLeafInfo::SIdvLeafInfo | LeafInfo.obj | debug, object-file run extension, low
-FUN_00b3cd60::FUN_00b3cd60()
+ConstructLeafInfo_Class::ConstructLeafInfo_Class()
     : m_b00(true), m_f04(1.0f), m_i0c(2), m_f28(0.5f), m_f2c(0.75f), m_f30(0.8f), m_i34(1), m_i40(3), m_i44(4),
       m_i48(0), m_i4c(0), m_i50(0), m_i54(0)
 {
@@ -1238,7 +1246,7 @@ struct StringLike
     void __thiscall Clear(bool flag, unsigned int count);
 };
 
-struct FUN_00b3d800_cls
+struct ClearString_Class
 {
     int unk00;
     int unk04;
@@ -1251,7 +1259,7 @@ struct FUN_00b3d800_cls
 
 // Calls Clear(true, 0) on the embedded StringLike member m_str.
 // @fnv 0x00b3d800
-void FUN_00b3d800_cls::ClearString()
+void ClearString_Class::ClearString()
 {
     int unusedA;
     int unusedB;
@@ -1270,7 +1278,7 @@ void FUN_00b3d800_cls::ClearString()
 // (base/end) out of the sub-structure at +0x04, and returns the 32-bit word
 // that lives at (base + offset).
 
-struct FNV_00b3efe0_Buffer
+struct GetElementAtOffset_FNV_Buffer
 {
     int unk00;
     int unk04;
@@ -1279,33 +1287,33 @@ struct FNV_00b3efe0_Buffer
     unsigned int unk10;  // end address
 };
 
-struct FNV_00b3efe0_Obj
+struct GetElementAtOffset_FNV_Obj
 {
     unsigned int unk00;  // current byte offset
-    FNV_00b3efe0_Buffer unk04;
+    GetElementAtOffset_FNV_Buffer unk04;
     unsigned int GetElementAtOffset();
 };
 
-// Reads an element at offset unk00 within the buffer, calling FUN_00ec7c56 if the offset is out of range.
+// Reads an element at offset unk00 within the buffer, calling InvalidParameterNoInfoS_00ec7c56 if the offset is out of range.
 // @fnv 0x00b3efe0
-unsigned int FNV_00b3efe0_Obj::GetElementAtOffset()
+unsigned int GetElementAtOffset_FNV_Obj::GetElementAtOffset()
 {
     unsigned int off = unk00;
-    FNV_00b3efe0_Buffer* base = &unk04;
+    GetElementAtOffset_FNV_Buffer* base = &unk04;
     if (off >= (base->unk10 - base->unk0c))
     {
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     }
     unsigned int* elem = (unsigned int*)(base->unk0c + off);
     return *elem;
 }
 
 void __cdecl _Deallocate(void*);
-struct FUN_00b37880_class
+struct DestroyBezierSpline_Class_00b37880
 {
-    void __thiscall FUN_00b37880();
+    void __thiscall DestroyBezierSpline_Class();
 };
-struct FUN_00b3fdd0_class
+struct SIdvBranchInfo
 {
     int unk00;
     int unk04;
@@ -1330,45 +1338,45 @@ struct FUN_00b3fdd0_class
     int unk50;
     int unk54;
     int unk58;
-    FUN_00b37880_class* unk5c;
-    void __thiscall SIdvBranchInfo_SetFlexibilityScale(FUN_00b37880_class* pSpline);
+    DestroyBezierSpline_Class_00b37880* unk5c;
+    void __thiscall SIdvBranchInfo_SetFlexibilityScale(DestroyBezierSpline_Class_00b37880* pSpline);
 };
 // @fnv 0x00b3fdd0
 // src: XBOX_DEBUG_PDB 0x00b3fdd0
 // pdb: SIdvBranchInfo::SetFlexibilityScale | BranchInfo.obj | debug, call graph, high
 // pdb params: pSpline
-void __thiscall FUN_00b3fdd0_class::SIdvBranchInfo_SetFlexibilityScale(FUN_00b37880_class* pSpline)
+void __thiscall SIdvBranchInfo::SIdvBranchInfo_SetFlexibilityScale(DestroyBezierSpline_Class_00b37880* pSpline)
 {
     if (unk5c != pSpline)
     {
-        FUN_00b37880_class* ptr = unk5c;
-        FUN_00b37880_class* old = ptr;
-        old ? ((((old->FUN_00b37880(), 1) & 1) ? _Deallocate(old) : (void)0), old) : 0;
+        DestroyBezierSpline_Class_00b37880* ptr = unk5c;
+        DestroyBezierSpline_Class_00b37880* old = ptr;
+        old ? ((((old->DestroyBezierSpline_Class(), 1) & 1) ? _Deallocate(old) : (void)0), old) : 0;
         unk5c = pSpline;
     }
 }
 
-extern int DAT_010173e8;
+extern int logic_error_std_vtable;
 
-struct FUN_00b3c3b0_Sub
+struct Initialize_Sub
 {
-    void __thiscall fopen_0044a730(int a, int b);
+    void __thiscall _Tidy_0044a730(int a, int b);
 };
 
-struct FUN_00b3c3b0_Class
+struct Initialize_Class
 {
     int* unk00;
     int unk04;
     int unk08;
-    FUN_00b3c3b0_Sub unk0c;
+    Initialize_Sub unk0c;
 
-    void __thiscall FUN_00ec79a1();
+    void __thiscall DestroyExceptionBase();
     void __thiscall Initialize();
 };
 
-// Sets unk00 to DAT_010173e8, calls FUN_0044a730(1, 0) on unk0c, then calls FUN_00ec79a1.
+// Sets unk00 to logic_error_std_vtable, calls _Tidy(1, 0) on unk0c, then calls DestroyExceptionBase.
 // @fnv 0x00b3c3b0
-void FUN_00b3c3b0_Class::Initialize()
+void Initialize_Class::Initialize()
 {
     int unused04;
     int unused08;
@@ -1376,10 +1384,10 @@ void FUN_00b3c3b0_Class::Initialize()
     int unused10;
     int unused14;
 
-    this->unk00 = &DAT_010a57fc;
-    this->unk00 = &DAT_010173e8;
-    this->unk0c.fopen_0044a730(1, 0);
-    this->FUN_00ec79a1();
+    this->unk00 = &out_of_range_vtable;
+    this->unk00 = &logic_error_std_vtable;
+    this->unk0c._Tidy_0044a730(1, 0);
+    this->DestroyExceptionBase();
 }
 
 struct PtrVector
@@ -1389,40 +1397,40 @@ struct PtrVector
     void** m_ppLast;   // +0x10
     void** m_ppEnd;    // +0x14
 
-    void*& EvaluateValue_00b31230(unsigned int uiPos);
+    void*& GetPointerElementAt(unsigned int uiPos);
 };
 
 // @fnv 0x00b31230
-// src: GUESS 0x00b31230 (confidence: low)
-void*& PtrVector::EvaluateValue_00b31230(unsigned int uiPos)
+// src: GUESS 0x00b31230 (confidence: high)
+void*& PtrVector::GetPointerElementAt(unsigned int uiPos)
 {
     if (uiPos >= (unsigned int)(m_ppLast - m_ppFirst))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     return m_ppFirst[uiPos];
 }
 
-unsigned int FUN_00ec7c56();
+unsigned int InvalidParameterNoInfoS_00ec7c56();
 
-struct FUN_00b2ac30_t
+struct AreIteratorsEqual_Class
 {
     int* m_00;
     int m_04;
-    bool EvaluateValue_00b2ac30(FUN_00b2ac30_t* other);
+    bool AreIteratorsEqual(AreIteratorsEqual_Class* other);
 };
 
 // @fnv 0x00b2ac30
-// src: GUESS 0x00b2ac30 (confidence: low)
-bool FUN_00b2ac30_t::EvaluateValue_00b2ac30(FUN_00b2ac30_t* other)
+// src: GUESS 0x00b2ac30 (confidence: high)
+bool AreIteratorsEqual_Class::AreIteratorsEqual(AreIteratorsEqual_Class* other)
 {
     if (!(static_cast<bool>(static_cast<int>(m_00 != 0)) && static_cast<bool>(static_cast<int>(m_00 == other->m_00))))
-        FUN_00ec7c56();
+        InvalidParameterNoInfoS_00ec7c56();
     return static_cast<bool>(static_cast<int>(m_04 == other->m_04));
 }
 
-extern const double DAT_010a4d90;
+extern const double kDouble_57p2958;
 
-double __cdecl FUN_00ec9f30(double value);
-double __cdecl FUN_00eca060(double value);
+double __cdecl Cosine(double value);
+double __cdecl Sine(double value);
 
 struct Mat
 {
@@ -1442,7 +1450,7 @@ struct Mat
 
 // Builds a 2D rotation matrix from angle and multiplies it into the current matrix.
 // @fnv 0x00b273d0
-// src: COMMUNITY 0x00b273d0
+// src: XBOX_RETAIL_PDB 0x00b273d0
 // pdb: CRotTransform::RotateY | Branch.obj | retail, upstream name already matches, high
 // pdb params: fAngle
 // pdb locals: cRotMatrix, fCosine, fSine
@@ -1454,8 +1462,8 @@ void __thiscall Mat::CRotTransform_RotateY(float fAngle)
     float fCos;
     float fSin;
     rot.CRotTransform_CRotTransform();
-    fCos = (float)(double)(float)FUN_00ec9f30((double)(float)(fAngle / DAT_010a4d90));
-    fSin = (float)(double)(float)FUN_00eca060((double)(float)(fAngle / DAT_010a4d90));
+    fCos = (float)(double)(float)Cosine((double)(float)(fAngle / kDouble_57p2958));
+    fSin = (float)(double)(float)Sine((double)(float)(fAngle / kDouble_57p2958));
     rot.m00 = fCos;
     rot.m01 = fSin;
     rot.m02 = 0.0f;
@@ -1473,7 +1481,7 @@ struct ElemAlloc
     char c;
 };
 
-void __cdecl Object_ProcessState_00b35ca0(int* pFirst, unsigned int ItemUpdateArray, const int& kVal, ElemAlloc& kAl);
+void __cdecl FillUninitializedDwordsChecked(int* pFirst, unsigned int ItemUpdateArray, const int& kVal, ElemAlloc& kAl);
 
 class IntVector
 {
@@ -1486,15 +1494,15 @@ class IntVector
     int* m_pRecordEnd;
 
     bool ResizeArray(unsigned int ItemUpdateArray);
-    void UpdateState_00b17f50();
-    void UpdateFields_00b32600(unsigned int ItemUpdateArray, const int& kVal);
+    void Tidy();
+    void ConstructFilledIntVector(unsigned int ItemUpdateArray, const int& kVal);
 };
 
 // @fnv 0x00b32600
-// src: GUESS 0x00b32600 (confidence: low)
+// src: GUESS 0x00b32600 (confidence: medium)
 // pdb: std::vector<unsigned short *,std::allocator<unsigned short *> >::operator[] | IndexedGeometry.obj | debug, object-file run extension, low
 // pdb params: _Pos
-void IntVector::UpdateFields_00b32600(unsigned int ItemUpdateArray, const int& kVal)
+void IntVector::ConstructFilledIntVector(unsigned int ItemUpdateArray, const int& kVal)
 {
     int aiUnused[0x26];
     if (ResizeArray(ItemUpdateArray))
@@ -1503,18 +1511,18 @@ void IntVector::UpdateFields_00b32600(unsigned int ItemUpdateArray, const int& k
         {
             int* pPtr = m_pFirst;
             int aiMore[7];
-            Object_ProcessState_00b35ca0(pPtr, ItemUpdateArray, kVal, m_kAl);
+            FillUninitializedDwordsChecked(pPtr, ItemUpdateArray, kVal, m_kAl);
             m_pLast = pPtr + ItemUpdateArray;
         }
         catch (...)
         {
-            UpdateState_00b17f50();
+            Tidy();
             throw;
         }
     }
 }
 
-struct S_00b3db50
+struct ClearElementVector_Class
 {
     int m0;
     int m4;
@@ -1522,17 +1530,17 @@ struct S_00b3db50
     int mC;
     int m10;
     int m14;
-    void UpdateState_00b3db50();
+    void ClearElementVector();
 };
 // Frees the mC buffer via _Deallocate after calling Update, then zeroes mC, m10, and m14.
 // @fnv 0x00b3db50
-// src: GUESS 0x00b3db50 (confidence: low)
-void S_00b3db50::UpdateState_00b3db50()
+// src: GUESS 0x00b3db50 (confidence: medium)
+void ClearElementVector_Class::ClearElementVector()
 {
     int p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10;
     if (mC)
     {
-        ((FUN_00b2e250_cls*)this)->Update(mC, m10);
+        ((erase_Class*)this)->Update(mC, m10);
         int a = (m14 - mC) / 0x54;
         int b5 = mC;
         _Deallocate((void*)b5);
@@ -1556,19 +1564,19 @@ struct RecordSequence
     int m_00, m_04, m_08;
     SequenceRecord* m_0c;
     SequenceRecord* m_10;
-    bool UpdateState_00b1f590(int n);
-    void UpdateFields_00b32c60();
-    void InitializeFilledElements_00b32780(int n, const SequenceRecord* value);
+    bool Buy(int n);
+    void _Tidy();
+    void InitializeFilledElements(int n, const SequenceRecord* value);
 };
-extern void __cdecl Object_ProcessEntries_00b360a0(SequenceRecord*, int, const SequenceRecord*, void*, unsigned char, unsigned char);
-// If FUN_00b1f590(n) succeeds, calls FUN_00b360a0 on m_0c with n and value and sets m_10 to m_0c + n; on exception calls FUN_00b32c60 and rethrows.
+extern void __cdecl S_Reserve(SequenceRecord*, int, const SequenceRecord*, void*, unsigned char, unsigned char);
+// If Buy(n) succeeds, calls S_Reserve on m_0c with n and value and sets m_10 to m_0c + n; on exception calls _Tidy_Class and rethrows.
 // @fnv 0x00b32780
 // src: GUESS 0x00b32780 (confidence: medium)
 // pdb: std::vector<unsigned short *,std::allocator<unsigned short *> >::clear | IndexedGeometry.obj | debug, object-file run extension, low
-void RecordSequence::InitializeFilledElements_00b32780(int n, const SequenceRecord* value)
+void RecordSequence::InitializeFilledElements(int n, const SequenceRecord* value)
 {
     int filler[25];
-    if (UpdateState_00b1f590(n))
+    if (Buy(n))
     {
         try
         {
@@ -1580,7 +1588,7 @@ void RecordSequence::InitializeFilledElements_00b32780(int n, const SequenceReco
             b = c;
             SequenceCopyTag p = {};
             h = a;
-            Object_ProcessEntries_00b360a0(b, n, value, &m_08, h, p.v);
+            S_Reserve(b, n, value, &m_08, h, p.v);
             m_10 = c + n;
             {
                 int tail[14];
@@ -1588,13 +1596,13 @@ void RecordSequence::InitializeFilledElements_00b32780(int n, const SequenceReco
         }
         catch (...)
         {
-            UpdateFields_00b32c60();
+            _Tidy();
             throw;
         }
     }
 }
 
-extern "C" void* __cdecl Object_ProcessAndReturnValue_00b35b60(unsigned int, unsigned int, unsigned int);
+extern "C" void* __cdecl CopyVectorRangeForward(unsigned int, unsigned int, unsigned int);
 
 struct S_B33030
 {
@@ -1603,15 +1611,15 @@ struct S_B33030
     unsigned int m_last;
     unsigned int m_kRayEnd;
 
-    void __thiscall ForwardCall_00b33110(unsigned int, unsigned int);
+    void __thiscall DestroyElementRange_00b33110_3(unsigned int, unsigned int);
 
-    ProbePair UpdateState_00b33030(ProbePair first, ProbePair last);
+    ProbePair EraseElementRange(ProbePair first, ProbePair last);
 };
 
-// If _First.FUN_00b16830(&_Last) is true, calls FUN_00b35b60 and FUN_00b33110 and sets m_last to the new value; returns the first iterator.
+// If _First.Compare(&_Last) is true, calls CopyVectorRangeForward and DestroyElementRange and sets m_last to the new value; returns the first iterator.
 // @fnv 0x00b33030
-// src: GUESS 0x00b33030 (confidence: low)
-ProbePair S_B33030::UpdateState_00b33030(ProbePair first, ProbePair last)
+// src: GUESS 0x00b33030 (confidence: high)
+ProbePair S_B33030::EraseElementRange(ProbePair first, ProbePair last)
 {
     ProbePair _First;
     ProbePair _Last;
@@ -1622,20 +1630,20 @@ ProbePair S_B33030::UpdateState_00b33030(ProbePair first, ProbePair last)
 
         _First.m_00 = 0;
         if (this == 0 || this->m_pHeadNode > first.m_04 || first.m_04 > this->m_last)
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         _First.m_00 = this->unk00[0];
         _First.m_04 = first.m_04;
 
         _Last.m_00 = 0;
         if (this == 0 || this->m_pHeadNode > last.m_04 || last.m_04 > this->m_last)
-            FUN_00ec7c56();
+            InvalidParameterNoInfoS_00ec7c56();
         _Last.m_00 = this->unk00[0];
         _Last.m_04 = last.m_04;
 
-        if (_First.AreValuesEqual_00b16830(&_Last))
+        if (_First.Compare_00b16830(&_Last))
         {
-            new_last = (unsigned int)Object_ProcessAndReturnValue_00b35b60(_Last.m_04, this->m_last, _First.m_04);
-            this->ForwardCall_00b33110(new_last, this->m_last);
+            new_last = (unsigned int)CopyVectorRangeForward(_Last.m_04, this->m_last, _First.m_04);
+            this->DestroyElementRange_00b33110_3(new_last, this->m_last);
             this->m_last = new_last;
         }
     }
@@ -1677,7 +1685,7 @@ void Object_FillUInt16Range(unsigned short* dst, unsigned int count, const unsig
 }
 
 #include <string.h>
-struct FUN_00b29fd0_Params
+struct CLightingEngine_Params
 {
     float f00;
     float f04;
@@ -1694,25 +1702,25 @@ struct FUN_00b29fd0_Params
     float f30;
 };
 
-struct FUN_00b29fd0_cls
+struct CLightingEngine
 {
     int unk00;
-    FUN_00b29fd0_Params m_04;
+    CLightingEngine_Params m_04;
     int unk38;
-    FUN_00b29fd0_Params m_3c;
+    CLightingEngine_Params m_3c;
     float unk70;
     int unk74;
     int unk78;
-    FUN_00b29fd0_Params m_7c;
-    FUN_00b29fd0_cls* CLightingEngine_CLightingEngine();
+    CLightingEngine_Params m_7c;
+    CLightingEngine* CLightingEngine_CLightingEngine();
 };
 
 // Initializes the object's fields and copies three default parameter blocks into m_04, m_3c, and m_7c.
 // @fnv 0x00b29fd0
-// src: XBOX_PDB 0x00b29fd0
+// src: XBOX_RETAIL_PDB 0x00b29fd0
 // pdb: CLightingEngine::CLightingEngine | LightingEngine.obj | retail, upstream name already matches, high
 // pdb locals: afDefaultLeafMaterial, afDefaultFrondMaterial, afDefaultBranchMaterial
-FUN_00b29fd0_cls* FUN_00b29fd0_cls::CLightingEngine_CLightingEngine()
+CLightingEngine* CLightingEngine::CLightingEngine_CLightingEngine()
 {
     unk00 = 0;
     unk38 = 0;
@@ -1720,7 +1728,7 @@ FUN_00b29fd0_cls* FUN_00b29fd0_cls::CLightingEngine_CLightingEngine()
     unk74 = 0;
     unk78 = 0;
 
-    FUN_00b29fd0_Params first;
+    CLightingEngine_Params first;
     first.f00 = 0.8f;
     first.f04 = 0.8f;
     first.f08 = 0.8f;
@@ -1735,7 +1743,7 @@ FUN_00b29fd0_cls* FUN_00b29fd0_cls::CLightingEngine_CLightingEngine()
     first.f2c = 0.0f;
     first.f30 = 0.0f;
 
-    FUN_00b29fd0_Params second;
+    CLightingEngine_Params second;
     second.f00 = 1.0f;
     second.f04 = 1.0f;
     second.f08 = 1.0f;
@@ -1750,7 +1758,7 @@ FUN_00b29fd0_cls* FUN_00b29fd0_cls::CLightingEngine_CLightingEngine()
     second.f2c = 0.0f;
     second.f30 = 0.0f;
 
-    FUN_00b29fd0_Params third;
+    CLightingEngine_Params third;
     third.f00 = 1.0f;
     third.f04 = 1.0f;
     third.f08 = 1.0f;
@@ -1771,18 +1779,19 @@ FUN_00b29fd0_cls* FUN_00b29fd0_cls::CLightingEngine_CLightingEngine()
     return this;
 }
 
-struct FUN_00b3f070 : FUN_00b3f0a0_Class
+struct CIdvCamera : SetCameraVtable_Class_00b3f0a0
 {
-    void SetVirtualTable_00b3f0a0();
-    virtual ~FUN_00b3f070();
+    void SetCameraVtable();
+    virtual ~CIdvCamera();
 };
 
-// Empty destructor for FUN_00b3f070, inheriting from FUN_00b3f0a0_Class.
+// Empty destructor for CIdvCamera, inheriting from SetCameraVtable_Class_00b3f0a0.
 // @fnv 0x00b3f070
-FUN_00b3f070::~FUN_00b3f070()
+// src: EXE 0x00b3f070
+CIdvCamera::~CIdvCamera()
 {}
 
-namespace fnv_00b2e810 {
+namespace fnv_ConstructIndexedGeometry {
 struct MemberA
 {
     int a0;
@@ -1805,6 +1814,18 @@ struct MemberB
     MemberB();
     ~MemberB();
 };
+struct MemberB_MemberB
+{
+    int b0;
+    int b4;
+    int b8;
+    int bC;
+    int b10;
+    int b14;
+    MemberB_MemberB();
+    ~MemberB_MemberB();
+};
+
 struct MemberC
 {
     int c0;
@@ -1839,7 +1860,7 @@ struct MemberE
     ~MemberE();
 };
 
-class FUN_00b2e810
+class ConstructIndexedGeometry_Class
 {
   public:
     unsigned char flag00;
@@ -1858,7 +1879,7 @@ class FUN_00b2e810
     unsigned short unk26;
     MemberA list28;
     MemberB list40;
-    MemberB list58;
+    MemberB_MemberB list58;
     MemberC list70;
     MemberD list88;
     MemberD listA0;
@@ -1872,7 +1893,7 @@ class FUN_00b2e810
     MemberD list160;
     MemberE list178;
 
-    FUN_00b2e810(int value, unsigned char flag);
+    ConstructIndexedGeometry_Class(int value, unsigned char flag);
 };
 
 struct Scratch60
@@ -1883,17 +1904,18 @@ struct Scratch60
 
 // Sets flag00 and value04 from its arguments, initializes the listed scalar fields, and default-constructs the list members; the Scratch60 local is unused.
 // @fnv 0x00b2e810
+// src: GUESS 0x00b2e810 (confidence: medium)
 // pdb: std::vector<std::vector<unsigned short *,std::allocator<unsigned short *> >,std::allocator<std::vector<unsigned short *,std::allocator<unsigned short *> > > >::operator= | IndexedGeometry.obj | retail, object-file run extension, low
 // pdb note: debug build links it to CIndexedGeometry::CIndexedGeometry
 // pdb params: _Right
 // pdb locals: _Ptr
-FUN_00b2e810::FUN_00b2e810(int value, unsigned char flag)
+ConstructIndexedGeometry_Class::ConstructIndexedGeometry_Class(int value, unsigned char flag)
     : flag00(flag), value04(value), flag08(false), flag09(false), unk0C(0), unk10(0), flag12(true), unk14(2), unk20(0),
       unk22(0), unk24(0), unk26(0)
 {
     Scratch60 scratch;
 }
-}  // namespace fnv_00b2e810
+}  // namespace fnv_ConstructIndexedGeometry
 
 class OwnerB3ff90
 {
@@ -1925,22 +1947,22 @@ class OwnerB3ff90
     unsigned int unk0060;
     unsigned int unk0064;
     unsigned int unk0068;
-    FUN_00b37880_class* m_6c;
-    void SIdvBranchInfo_SetStartAngle(FUN_00b37880_class* pSpline);
+    DestroyBezierSpline_Class_00b37880* m_6c;
+    void SIdvBranchInfo_SetStartAngle(DestroyBezierSpline_Class_00b37880* pSpline);
 };
 
-// If a differs from m_6c, calls FUN_00b37880 then FUN_00401030 on the old m_6c, and stores a in m_6c.
+// If a differs from m_6c, calls DestroyBezierSpline_Class then FreeDecompressedBuffer on the old m_6c, and stores a in m_6c.
 // @fnv 0x00b3ff90
 // src: XBOX_DEBUG_PDB 0x00b3ff90
 // pdb: SIdvBranchInfo::SetStartAngle | BranchInfo.obj | debug, call graph, high
 // pdb params: pSpline
-void OwnerB3ff90::SIdvBranchInfo_SetStartAngle(FUN_00b37880_class* pSpline)
+void OwnerB3ff90::SIdvBranchInfo_SetStartAngle(DestroyBezierSpline_Class_00b37880* pSpline)
 {
     if (m_6c != pSpline)
     {
-        FUN_00b37880_class* saved = m_6c;
-        FUN_00b37880_class* old = saved;
-        old ? ((((old->FUN_00b37880(), 1) & 1) ? FormHeapFreeAndLog_00401030(old) : (void)0), old) : 0;
+        DestroyBezierSpline_Class_00b37880* saved = m_6c;
+        DestroyBezierSpline_Class_00b37880* old = saved;
+        old ? ((((old->DestroyBezierSpline_Class(), 1) & 1) ? TESFile_FreeDecompressedBuffer(old) : (void)0), old) : 0;
         m_6c = pSpline;
     }
 }

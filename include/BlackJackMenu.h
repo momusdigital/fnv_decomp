@@ -153,7 +153,7 @@ public:
     virtual int GetClass();
 
     void SetTile(int aiID, Tile* apTile);
-    int __thiscall GetMenuID_00731790();
+    int __thiscall ScalarDeletingDestructor();
     void ClearField();
     int __thiscall HasFlag(int flag);
     bool HasFlag(unsigned int flag);
@@ -190,6 +190,6 @@ public:
     NiNode* BlackJackMenu_SetupCamera();
     void BlackJackMenu_DoIdle();
     int GetID();
-    int FUN_0059bb30();
-    void FUN_00a1d910();
+    int GetThreadID_0059bb30();
+    void StartFadeOut();
 };

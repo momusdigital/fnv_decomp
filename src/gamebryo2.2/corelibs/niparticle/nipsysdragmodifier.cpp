@@ -86,7 +86,7 @@ void NiPSysDragModifier::LoadBinary(NiStream& kStream)
 
 
 // @fnv 0x00c2c080
-// src: EXE 0x00c2c080
+// src: XBOX_RETAIL_PDB 0x00c2c080
 // pdb: NiPSysDragModifier::CreateObject | NiPSysDragModifier.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiPSysDragModifier_CreateObject()
@@ -94,13 +94,13 @@ void* __cdecl NiPSysDragModifier_CreateObject()
     return new NiPSysDragModifier;
 }
 
-struct GlobalObjectO2_00a7b610;
-extern GlobalObjectO2_00a7b610 g_01202768;
+struct ConstructRtti_GlobalObjectO2;
+extern ConstructRtti_GlobalObjectO2 g_kNiPSysDragModifierRTTI;
 // @fnv 0x00c2c0a0
 // src: COMMUNITY 0x00c2c0a0
 void* __cdecl NiPSysDragModifier_GetRTTI()
 {
-    return &g_01202768;
+    return &g_kNiPSysDragModifierRTTI;
 }
 
 // @fnv 0x00c2c0b0
@@ -119,6 +119,7 @@ extern const NiPoint3 g_UNIT_X;
 static const float s_fInfinity = 3.402823466e+38F;
 
 // @fnv 0x00c2c030
+// src: XBOX_RETAIL_PDB 0x00c2c030
 // pdb: NiPSysDragModifier::NiPSysDragModifier | NiPSysDragModifier.obj | retail, upstream name already matches, high
 // pdb params: pcName, pkDragObj, kDragAxis, fPercentage, fRange, fFalloff
 NiPSysDragModifier::NiPSysDragModifier()
@@ -140,11 +141,12 @@ struct ParticleViewerStringsCall
 };
 
 // @fnv 0x00c2c4f0
+// src: XBOX_RETAIL_PDB 0x00c2c4f0
 // pdb: NiPSysDragModifier::SaveBinary | NiPSysDragModifier.obj | retail, upstream name already matches, high
 // pdb params: kStream
 void NiPSysDragModifier::SaveBinary(NiStream& kStream)
 {
-    NiPSysModifier::FUN_00c31950(kStream);
+    NiPSysModifier::NiPSysModifier_SaveBinary(kStream);
     kStream.SaveLinkID(reinterpret_cast<const NiObject*>(m_pkDragObj));
     m_kDragDirection.SaveBinary(&kStream);
     // NiStream keeps this output-stream field opaque in the shared declaration.
@@ -154,6 +156,7 @@ void NiPSysDragModifier::SaveBinary(NiStream& kStream)
 }
 
 // @fnv 0x00c2c590
+// src: XBOX_RETAIL_PDB 0x00c2c590
 // pdb: NiPSysDragModifier::IsEqual | NiPSysDragModifier.obj | retail, upstream name already matches, high
 // pdb params: pkObject
 // pdb locals: pkDest
@@ -185,27 +188,28 @@ struct StreamArray
     unsigned short size;
     unsigned short activeSize;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int newCapacity);
-    void FUN_0096ae90(unsigned int index, void* const* value);
+    void NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(unsigned int newCapacity);
+    void SetAt_0096ae90(unsigned int index, void* const* value);
     __forceinline void Append(void* value)
     {
         unsigned int index = size;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
-        FUN_0096ae90(index, &value);
+            NiTArray_TESObjectREFR_NiTMallocInterface_TESObjectREFR_SetSize(index + growBy);
+        SetAt_0096ae90(index, &value);
     }
 };
-extern char DAT_0102909c;
-extern char DAT_010bff18;
-extern char DAT_010bff0c;
-extern char DAT_010bff00;
-extern char DAT_01062600;
-extern char DAT_010bfef0;
+extern char str_None;
+extern char str_DragObject;
+extern char str_DragAxis;
+extern char str_Percentage;
+extern char str_Range;
+extern char str_RangeFalloff;
 void* __cdecl NiViewerStrings_NiGetViewerString_Title(void* object);
 void* __cdecl NiGetViewerString_00a7d5e0(const void* pcPrefix, const void* pcValue);
 void* __cdecl NiGetViewerString_00a7d550(const void* typeName, float value);
 // Appends the base modifier strings, drag object name, drag axis, percentage, range and falloff to the viewer array.
 // @fnv 0x00c2c620
+// src: XBOX_RETAIL_PDB 0x00c2c620
 // pdb: NiPSysDragModifier::GetViewerStrings | NiPSysDragModifier.obj | retail, string-set bridge, high
 // pdb params: pkStrings
 // pdb locals: pcDragObj
@@ -213,11 +217,11 @@ void NiPSysDragModifier::GetDragViewerStrings(StreamArray& pkStrings)
 {
     // NiPSysModifier does not yet declare its viewer-string override in the shared header.
     reinterpret_cast<ParticleViewerStringsCall*>(this)->GetViewerStrings(pkStrings);
-    pkStrings.Append(NiViewerStrings_NiGetViewerString_Title(*reinterpret_cast<void**>(&g_01202768)));
-    const char* name = m_pkDragObj ? m_pkDragObj->m_kName.m_kHandle : &DAT_0102909c;
-    pkStrings.Append(NiGetViewerString_00a7d5e0(&DAT_010bff18, name));
-    pkStrings.Append(m_kDragDirection.GetViewerString_00a59af0(&DAT_010bff0c));
-    pkStrings.Append(NiGetViewerString_00a7d550(&DAT_010bff00, m_fDragStrength));
-    pkStrings.Append(NiGetViewerString_00a7d550(&DAT_01062600, m_fFirstLightParameter));
-    pkStrings.Append(NiGetViewerString_00a7d550(&DAT_010bfef0, m_fSecondLightParameter));
+    pkStrings.Append(NiViewerStrings_NiGetViewerString_Title(*reinterpret_cast<void**>(&g_kNiPSysDragModifierRTTI)));
+    const char* name = m_pkDragObj ? m_pkDragObj->m_kName.m_kHandle : &str_None;
+    pkStrings.Append(NiGetViewerString_00a7d5e0(&str_DragObject, name));
+    pkStrings.Append(m_kDragDirection.NiPoint3_GetViewerString(&str_DragAxis));
+    pkStrings.Append(NiGetViewerString_00a7d550(&str_Percentage, m_fDragStrength));
+    pkStrings.Append(NiGetViewerString_00a7d550(&str_Range, m_fFirstLightParameter));
+    pkStrings.Append(NiGetViewerString_00a7d550(&str_RangeFalloff, m_fSecondLightParameter));
 }

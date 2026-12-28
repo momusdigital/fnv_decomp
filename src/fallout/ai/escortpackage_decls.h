@@ -8,7 +8,7 @@ class EscortActorPackageData
 {
   public:
     EscortActorPackageData();
-    void FUN_0067d920();
+    void ConstructActorPackageData();
     void** m_ppVirtualMethodTable;
     Actor* pActor;
 };

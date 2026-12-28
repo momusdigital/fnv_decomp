@@ -22,10 +22,10 @@
 
 // src/fallout_shared/speedtree/bstreenode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
 };
-extern GlobalObjectO2_00a7b610 g_012681b4;
+extern ConstructRtti_GlobalObjectO2 g_kBhkShapeRTTI;
 
 #include <xmmintrin.h>
 extern __declspec(thread) unsigned int t_uiMemContextC8C;
@@ -64,12 +64,12 @@ inline void hkTransform::operator=(const hkTransform& transform)
 
 extern hkTransform g_kIdentityTransformC8C;
 
-extern "C" void __cdecl HK2NI_00624b10(NiMatrix3* pOut, const hkRotation* pIn);
-extern "C" void __cdecl FUN_00458620(NiPoint3* pOut, const hkVector4* pIn);
+extern "C" void __cdecl GethkTransform(NiMatrix3* pOut, const hkRotation* pIn);
+extern "C" void __cdecl SetNiPoint3FromHkVector4_00458620(NiPoint3* pOut, const hkVector4* pIn);
 
 
 __declspec(restrict) void* __cdecl Object_DispatchCommandFour(unsigned int uiSize);
-void __cdecl FUN_00aa1460(void* p);
+void __cdecl _delete_00aa1460(void* p);
 
 
 
@@ -99,7 +99,7 @@ class SceneObjectC8C
 };
 
 // @fnv 0x00c8c860
-// src: XBOX_PDB 0x00c8c860
+// src: XBOX_RETAIL_PDB 0x00c8c860
 // pdb: bhkTransformShape::BuildDisplayGeometry | bhkTransformShape.obj | retail, upstream name already matches, high
 // pdb params: apNode, arDefColor
 // pdb locals: trn, tempMemContext, nit, pnode, ps
@@ -111,8 +111,8 @@ void SceneObjectC8C::bhkTransformShape_BuildDisplayGeometry(NiNode* apNode, ArgC
     kXform = (this && m_pkBody) ? m_pkBody->m_kTransform : g_kIdentityTransformC8C;
 
     NiTransform kLocal;
-    HK2NI_00624b10(&kLocal.m_Rotate, &kXform.m_rotation);
-    FUN_00458620(&kLocal.m_Translate, &kXform.position);
+    GethkTransform(&kLocal.m_Rotate, &kXform.m_rotation);
+    SetNiPoint3FromHkVector4_00458620(&kLocal.m_Translate, &kXform.position);
 
     NiNode* __restrict pkNode = new NiNode(0);
     pkNode->SetName(NiFixedString("bhkTransformShape"));

@@ -2,7 +2,7 @@
 #include "../../include/NiTArray.h"
 
 // src/fallout_shared/tesnpc_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x006047c0: the skeleton of src/fallout_shared/tesnpc.cpp
-// with declarations corrected to what the original code does (TESNPC += void FUN_006047c0(TESObjectREFR* pRef, bool b1, bool b2, bool b3, bool b4);). Move the function to its real unit once
+// with declarations corrected to what the original code does (TESNPC += void InitDefaultWorn(TESObjectREFR* pRef, bool b1, bool b2, bool b3, bool b4);). Move the function to its real unit once
 // that unit declares it this way.
 
 // Shared headers use the Windows types.
@@ -64,7 +64,7 @@
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 // @fnv 0x006047c0
-// src: XBOX_PDB 0x006047c0
+// src: XBOX_RETAIL_PDB 0x006047c0
 // pdb: TESNPC::InitDefaultWorn | TESNPC.obj | retail, upstream name already matches, high
 // pdb params: apRef, abArmor, abWeapon, abOnlyifClothes, abAllowChanges
 // pdb locals: pinv, brestoreAllowChanges, pitemChange, pextra, pactor, pupperModel, n, bwear, pobj, pmodel, pweapon, fval, bdelete, pact
@@ -80,7 +80,7 @@ void TESNPC::InitDefaultWorn(TESObjectREFR* apRef, bool a3, bool a4, bool a5, bo
     }
     if (apRef->IsActor())
     {
-        apRef->FUN_00571b50();
+        apRef->TESObjectREFR_RemoveWeapon();
     }
     j = InventoryChanges::GetOrAddInventoryChanges(apRef);
     j->RemoveWornItems(true, apRef);
@@ -102,7 +102,7 @@ void TESNPC::InitDefaultWorn(TESObjectREFR* apRef, bool a3, bool a4, bool a5, bo
         {
             bool val = true;
             TESBoundObject* p;
-            p = item->FUN_0044ddc0();
+            p = item->GetFlags_0044ddc0_2();
             if ((!res || !res->HasBipedModel(i, false, NULL)) && !apRef->TESObjectREFR_WearingObject(p))
             {
                 if (item->Modelloader_GetReferencedThis())
@@ -144,7 +144,7 @@ void TESNPC::InitDefaultWorn(TESObjectREFR* apRef, bool a3, bool a4, bool a5, bo
         if (pWeaponExtra)
         {
             bool pItem = true;
-            if (!apRef->TESObjectREFR_WearingObject(pWeaponExtra->FUN_0044ddc0()))
+            if (!apRef->TESObjectREFR_WearingObject(pWeaponExtra->GetFlags_0044ddc0_2()))
             {
                 ExtraDataList* fWeight;
                 fWeight = NULL;
@@ -159,7 +159,7 @@ void TESNPC::InitDefaultWorn(TESObjectREFR* apRef, bool a3, bool a4, bool a5, bo
                 }
                 TESObjectREFR* bEquipWeapon;
                 bEquipWeapon = apRef;
-                bEquipWeapon->EquipObject(pWeaponExtra->FUN_0044ddc0(), pWeaponExtra->FUN_00726070(), fWeight, true,
+                bEquipWeapon->EquipObject(pWeaponExtra->GetFlags_0044ddc0_2(), pWeaponExtra->BSstrcat_00726070(), fWeight, true,
                                           false, true);
                 if (pItem)
                 {
@@ -168,7 +168,7 @@ void TESNPC::InitDefaultWorn(TESObjectREFR* apRef, bool a3, bool a4, bool a5, bo
             }
             else if (((Actor*)apRef)->GetProcess())
             {
-                if (pWeaponExtra->FUN_0044ddc0() != ((Actor*)apRef)->GetActiveWeapon())
+                if (pWeaponExtra->GetFlags_0044ddc0_2() != ((Actor*)apRef)->GetActiveWeapon())
                 {
                     ((Actor*)apRef)->GetProcess()->SetCurrentArmor(pWeaponExtra, apRef->GetNiNode(), false);
                 }

@@ -15,24 +15,24 @@ class BSShaderProperty__RenderPassArray
 
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
 
-extern const char DAT_01019f08[];
-extern const char DAT_010250cc[];
-extern const char DAT_010bc580[];
-extern const char DAT_010bc5e8[];
-extern const char DAT_010bc5f4[];
+extern const char ammoStringFormat[];
+extern const char str_None[];
+extern const char str_SHADERERRORNoShaderToHandleTEXTURE[];
+extern const char str_Parent[];
+extern const char str_ParentChild[];
 
-struct FUN_00bdac00_t : BSShaderPPLightingProperty
+struct BSShaderPPLightingProperty_View : BSShaderPPLightingProperty
 {
     void* BSShaderPPLightingProperty_AddTexturePass_1x(NiGeometry*, ShadowSceneLight*, unsigned short*, bool, bool*, bool, bool, bool, bool, bool,
                        bool);
 };
 
 // @fnv 0x00bdac00
-// src: XBOX_PDB 0x00bdac00
+// src: XBOX_RETAIL_PDB 0x00bdac00
 // pdb: BSShaderPPLightingProperty::AddTexturePass_1x | BSShaderPPLightingProperty_Passes_1x.obj | retail, string-set bridge, high
 // pdb params: apGeom, apLight, asCount, abUpdateList, abFirst, abSkinned, abMultitexture, abFacegenBlend, abVertexColors, abTreeBranch, abHair
 // pdb locals: ppass, pname, perror
-void* FUN_00bdac00_t::BSShaderPPLightingProperty_AddTexturePass_1x(NiGeometry* apGeom, ShadowSceneLight* apLight, unsigned short* asCount,
+void* BSShaderPPLightingProperty_View::BSShaderPPLightingProperty_AddTexturePass_1x(NiGeometry* apGeom, ShadowSceneLight* apLight, unsigned short* asCount,
                                    bool abUpdateList, bool* abFirst, bool abSkinned, bool abMultitexture,
                                    bool abFacegenBlend, bool abVertexColors, bool abTreeBranch, bool abHair)
 {
@@ -121,25 +121,25 @@ void* FUN_00bdac00_t::BSShaderPPLightingProperty_AddTexturePass_1x(NiGeometry* a
                 if (apGeom->m_pkParent && apGeom->m_pkParent->m_kName.m_kHandle)
                 {
                     if (apGeom->m_kName.m_kHandle)
-                        _sprintf_s(szName, 128, DAT_010bc5f4, apGeom->m_pkParent->m_kName.m_kHandle, apGeom->m_kName.m_kHandle);
+                        _sprintf_s(szName, 128, str_ParentChild, apGeom->m_pkParent->m_kName.m_kHandle, apGeom->m_kName.m_kHandle);
                     else
-                        _sprintf_s(szName, 128, DAT_010bc5e8, apGeom->m_pkParent->m_kName.m_kHandle);
+                        _sprintf_s(szName, 128, str_Parent, apGeom->m_pkParent->m_kName.m_kHandle);
                 }
                 else if (apGeom->m_kName.m_kHandle)
                 {
-                    _sprintf_s(szName, 128, DAT_01019f08, apGeom->m_kName.m_kHandle);
+                    _sprintf_s(szName, 128, ammoStringFormat, apGeom->m_kName.m_kHandle);
                 }
                 else
                 {
-                    _sprintf_s(szName, 128, DAT_010250cc);
+                    _sprintf_s(szName, 128, str_None);
                 }
             }
             else
             {
-                _sprintf_s(szName, 128, DAT_010250cc);
+                _sprintf_s(szName, 128, str_None);
             }
             char szError[255];
-            _sprintf_s(szError, 255, DAT_010bc580, szName, apGeom);
+            _sprintf_s(szError, 255, str_SHADERERRORNoShaderToHandleTEXTURE, szName, apGeom);
         }
     }
     *abFirst = false;

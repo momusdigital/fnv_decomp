@@ -48,26 +48,26 @@ public:
     Actor* GetAVEffect(); // 0x004fd400
     bool GetByteAt94(); // 0x008df020
     bool GetField0xA8(); // 0x008b6240
-    bool FUN_008df040(); // 0x008df040
-    void FUN_00994ef0(Actor*); // 0x00994ef0
+    bool Version(); // 0x008df040
+    void SetFieldAtA4(Actor*); // 0x00994ef0
     void BGSTerminal_SetPassword(Actor*); // 0x00500a20
     void AddAvoidedReference(Actor* actor);
     void AddAvoidedRef(TESObjectREFR* reference);
     void AddAvoidedRef(Actor* target);
     void AddAvoidedRef(A* target);
-    PackageTargetD09* FUN_0055b980();
+    PackageTargetD09* GetText_0055b980();
     void SetEvaluatePoint(int iArg);
 
     void RemoveInvalidAvoidedReferences(FleeUpdate::Process* process);
-    FleeUpdate::Target* FUN_00671d10();
+    FleeUpdate::Target* GetData_00671d10();
     float GetField90Float();
     Actor* FindNearestRef(Actor* actor);
     void bhkCharacterControllerCinfo_SetAvoidBox(int state);
     void FleePackage_ModFleeTimer(float elapsed);
-    Actor* FUN_005e3fc0();
+    Actor* GetInterfaceAuxiliaryNode();
     void FindTeleportDoor(Actor* apActor, Actor* apThreat);
-    using TESPackage::FUN_00676280;
-    unsigned int FUN_00676280(Actor* apActor);
+    using TESPackage::GetLocationRadius;
+    unsigned int GetLocationRadius(Actor* apActor);
     PathingAvoidNodeArray* BuildAvoidNodeArray();
 
     using TESPackage::LoadGame;
@@ -79,6 +79,6 @@ public:
     void SaveExtraData(BGSSaveFormBuffer* buffer);
     void LoadGame_009f24d0(BGSLoadFormBuffer* buffer);
     void SaveFleePackage();
-    void LoadGame_009f1e80();
-    void InitLoadGame_009f25f0(void* apLoadGameBuffer);
+    void FleePackage_LoadGame();
+    void InitLoadGame(void* apLoadGameBuffer);
 };

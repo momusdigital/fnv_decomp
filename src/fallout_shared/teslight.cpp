@@ -60,13 +60,13 @@ struct LightRecordAccess : TESObjectLIGH
 
 template <class T> unsigned int __cdecl BSStringLength(const T* string);
 bool __cdecl NiObject_IsKindOf(const NiRTTI* type, NiAVObject* object);
-extern NiRTTI DAT_011f4a28;
+extern NiRTTI NiLight_ms_RTTI;
 extern "C" void* __cdecl _alloca(size_t);
 
 extern "C" void* __cdecl memset(void* destination, int value, size_t size);
-extern "C" const char DAT_01029064[];
+extern "C" const char str_MASTERFILEUnableToFindSoundOnObject[];
 extern int __cdecl Warning(const char* format, ...);
-extern float DAT_010249d8;
+extern float kFloat_90_010249d8;
 
 // These nonvirtual TESForm record helpers are defined in tesform.cpp at the
 // listed addresses; the shared header lacks their exact signatures. No layout is copied.
@@ -81,6 +81,7 @@ struct FormRecordAccess : TESForm
 
 // Returns the reference's model node, or a new NiSortAdjustNode when the model name is empty or the node has no children.
 // @fnv 0x0050d4c0
+// src: XBOX_RETAIL_PDB 0x0050d4c0
 // pdb: TESObjectLIGH::LoadGraphics | TESLight.obj | retail, vtable slot, high
 // pdb params: apRef
 // pdb locals: pData3D, pnode
@@ -101,8 +102,9 @@ NiAVObject* TESObjectLIGH::Get3DObject(TESObjectREFR* apRef)
     return result;
 }
 
-// Recursively searches a NiNode's children for the first NiAVObject matching DAT_011f4a28 and returns it as a NiLight, or null.
+// Recursively searches a NiNode's children for the first NiAVObject matching NiLight_ms_RTTI and returns it as a NiLight, or null.
 // @fnv 0x0050d6d0
+// src: XBOX_RETAIL_PDB 0x0050d6d0
 // pdb: FindLight | TESLight.obj | retail, object-file gap fill, high
 // pdb params: apNode
 // pdb locals: plight, n, spchild
@@ -123,7 +125,7 @@ NiLight* FindLightInNode(NiNode* apNode)
                 if (result)
                     return result;
             }
-            else if (NiObject_IsKindOf(&DAT_011f4a28, static_cast<NiAVObject*>(child)))
+            else if (NiObject_IsKindOf(&NiLight_ms_RTTI, static_cast<NiAVObject*>(child)))
             {
                 return static_cast<NiLight*>(static_cast<NiAVObject*>(child));
             }
@@ -133,6 +135,7 @@ NiLight* FindLightInNode(NiNode* apNode)
 }
 
 // @fnv 0x00489100
+// src: XBOX_DEBUG_PDB 0x00489100
 // pdb: TESFullName::SetFullName | EffectSetting.obj | debug, upstream name already matches, high
 // pdb params: apFullName
 void TESFullName::SetFullName(const char* apFullName)
@@ -141,16 +144,18 @@ void TESFullName::SetFullName(const char* apFullName)
 }
 
 // @fnv 0x0050c990
+// src: XBOX_RETAIL_PDB 0x0050c990
 // pdb: TESObjectLIGH::InitializeData | TESLight.obj | retail, vtable slot, high
 void TESObjectLIGH::ResetFormData()
 {
-    FUN_0050c9e0(0);
+    SetSound_0050c9e0(0);
     memset(&data, 0, 0x18);
     fFade = 1.0f;
-    data.fFOV = DAT_010249d8;
+    data.fFOV = kFloat_90_010249d8;
 }
 
 // @fnv 0x0050ca00
+// src: XBOX_RETAIL_PDB 0x0050ca00
 // pdb: TESObjectLIGH::InitItem | TESLight.obj | retail, string-set bridge, high
 // pdb locals: tempint
 void TESObjectLIGH::InitItem()
@@ -168,7 +173,7 @@ void TESObjectLIGH::InitItem()
         TESForm::RemapFormIDForFile(formID, GetFile(-1));
         m_pSound = dynamic_cast<TESSound*>(TESForm::GetFormByID(formID));
         if (!m_pSound)
-            Warning(DAT_01029064, formID, GetName());
+            Warning(str_MASTERFILEUnableToFindSoundOnObject, formID, GetName());
     }
     SetInitializationState(true);
 }
@@ -180,6 +185,7 @@ void TESObjectLIGH::SetSound(TESSound* sound)
 }
 
 // @fnv 0x0050c630
+// src: XBOX_DEBUG_PDB 0x0050c630
 // pdb: NiPointLight::SetConstantAttenuation | TESLight.obj | debug, upstream name already matches, high
 // pdb params: fC
 void NiPointLight::SetConstantAttenuation(float fC)
@@ -189,6 +195,7 @@ void NiPointLight::SetConstantAttenuation(float fC)
 }
 
 // @fnv 0x0050c660
+// src: XBOX_DEBUG_PDB 0x0050c660
 // pdb: NiPointLight::SetLinearAttenuation | TESLight.obj | debug, upstream name already matches, high
 // pdb params: fL
 void NiPointLight::SetLinearAttenuation(float fL)
@@ -212,6 +219,7 @@ bool TESObjectLIGH::GetDynamic()
 
 // Stores fQ at offset 0xf8 of the object and increments its revision ID.
 // @fnv 0x0050c690
+// src: XBOX_DEBUG_PDB 0x0050c690
 // pdb: NiPointLight::SetQuadraticAttenuation | TESLight.obj | debug, upstream name already matches, high
 // pdb params: fQ
 void NiPointLight::SetQuadraticAttenuation(float fQ)
@@ -221,6 +229,7 @@ void NiPointLight::SetQuadraticAttenuation(float fQ)
 }
 
 // @fnv 0x0050dd50
+// src: XBOX_DEBUG_PDB 0x0050dd50
 // pdb: NiLight::SetSpecularColor | TESLight.obj | debug, call graph, high
 // pdb params: color
 void NiPointLight::SetSpecularColor(const NiPoint3& color)
@@ -241,8 +250,9 @@ LightSourceData* LightRecordAccess::GetLightData()
     return &data;
 }
 
-// Returns the sum of the sizes reported by FUN_00484bf0 on this and FUN_0048e9b0 on the object at offset 0x8c, both called with aiFlags.
+// Returns the sum of the sizes reported by TESForm_View on this and GetFlaggedDataSize_Class on the object at offset 0x8c, both called with aiFlags.
 // @fnv 0x0050e4f0
+// src: XBOX_RETAIL_PDB 0x0050e4f0
 // pdb: TESObjectLIGH::GetSaveSize | TESLight.obj | retail, vtable slot, high
 // pdb params: aiFlags
 // pdb locals: isize
@@ -254,36 +264,40 @@ unsigned short __thiscall LightRecordAccess::GetSize(unsigned int aiFlags)
     return isize;
 }
 
-// Forwards aiFlags to FUN_00484c20 on this and to FUN_0048e9e0 on the object at offset 0x8c.
+// Forwards aiFlags to SaveGame on this and to SaveGame on the object at offset 0x8c.
 // @fnv 0x0050e550
+// src: XBOX_RETAIL_PDB 0x0050e550
 // pdb: TESObjectLIGH::SaveGame | TESLight.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void LightRecordAccess::MarkChanged(unsigned int aiFlags)
 {
     reinterpret_cast<FormRecordAccess*>(this)->BeginRecordSave(aiFlags);
-    reinterpret_cast<TESValueForm*>(reinterpret_cast<char*>(this) + 0x8c)->SaveGame_0048e9e0(aiFlags);
+    reinterpret_cast<TESValueForm*>(reinterpret_cast<char*>(this) + 0x8c)->TESValueForm_SaveGame(aiFlags);
 }
 
 // @fnv 0x0050e580
+// src: XBOX_RETAIL_PDB 0x0050e580
 // pdb: TESObjectLIGH::LoadGame | TESLight.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void LightRecordAccess::MarkUnchanged(unsigned int aiFlags, unsigned int aiCurrentFlags)
 {
     reinterpret_cast<FormRecordAccess*>(this)->LoadRecordArguments(aiFlags, aiCurrentFlags);
-    ((TESValueForm*)((char*)this + 0x8c))->LoadGame_0048ea10(aiFlags, aiCurrentFlags);
+    ((TESValueForm*)((char*)this + 0x8c))->TESValueForm_LoadGame(aiFlags, aiCurrentFlags);
 }
 
 // @fnv 0x0050e5c0
+// src: XBOX_RETAIL_PDB 0x0050e5c0
 // pdb: TESObjectLIGH::SaveGame | TESLight.obj | retail, vtable slot, high
 // pdb params: aiFlags
 void LightRecordAccess::SaveChanged(unsigned int apSaveGameBuffer)
 {
     reinterpret_cast<FormRecordAccess*>(this)->SaveIfChanged(apSaveGameBuffer);
-    reinterpret_cast<TESValueForm*>(reinterpret_cast<char*>(this) + 0x8c)->SaveGameBGS_0048ea40(reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer));
+    reinterpret_cast<TESValueForm*>(reinterpret_cast<char*>(this) + 0x8c)->SaveGame_0048ea40(reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer));
 }
 
 // Loads the TESForm base and the TESValueForm subobject at offset 0x8c from the buffer.
 // @fnv 0x0050e5f0
+// src: XBOX_RETAIL_PDB 0x0050e5f0
 // pdb: TESObjectLIGH::LoadGame | TESLight.obj | retail, vtable slot, high
 // pdb params: aiFlags, aiCurrentFlags
 void LightRecordAccess::LoadLightGame(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -305,6 +319,7 @@ void* LightRecordAccess::DestroyIfFlagged(unsigned int flags)
 }
 
 // @fnv 0x0050c6c0
+// src: XBOX_RETAIL_PDB 0x0050c6c0
 // pdb: TESObjectLIGH::TESObjectLIGH | TESLight.obj | retail, upstream name already matches, high
 TESObjectLIGH::TESObjectLIGH() : EmittanceColor(0.0f, 0.0f, 0.0f)
 {
@@ -324,7 +339,7 @@ struct GetNextObj
 {
     unsigned int GetNext();
 };
-struct FUN_00510130_shell
+struct RemoveNode_Class
 {
     void RemoveNode(NiNode* pNode);
 };
@@ -332,7 +347,7 @@ struct FUN_00510130_shell
 // pdb: TESObjectList::lnk_Remove | TESObject.obj | debug, object-file run extension, low
 // pdb params: lpNode
 // pdb locals: pSelect
-void FUN_00510130_shell::RemoveNode(NiNode* pNode)
+void RemoveNode_Class::RemoveNode(NiNode* pNode)
 {
     if (pNode == *(NiNode**)((char*)this + 4))
     {
@@ -350,7 +365,7 @@ void FUN_00510130_shell::RemoveNode(NiNode* pNode)
     n = (unsigned int)((GetNextObj*)pNode)->GetNext();
     if (n)
     {
-        ((TESActorBaseData*)n)->FUN_0050f9a0((TESLevItem*)((BGSTerrainManager*)pNode)->GetMinLevel());
+        ((TESActorBaseData*)n)->SetSpell_0050f9a0((TESLevItem*)((BGSTerrainManager*)pNode)->GetMinLevel());
     }
     ((CGBase*)pNode)->SetProcedureType(0);
     *(unsigned int*)this -= 1;
@@ -360,6 +375,7 @@ float __fastcall GetFieldB4Float(char* value);
 
 // Copies light data from apCopy after casting it to TESObjectLIGH, then sets a float value and the sound from the source light.
 // @fnv 0x0050d060
+// src: XBOX_RETAIL_PDB 0x0050d060
 // pdb: TESObjectLIGH::Copy | TESLight.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: ligh
@@ -380,12 +396,13 @@ void LightRecordAccess::CopyFromLight(TESForm* apCopy)
         reinterpret_cast<LightRecordAccess*>(ligh)->GetSound());
 }
 
-bool _FUN_00401500();
-void _FUN_00485910(unsigned int, float);
-void _FUN_00485910(unsigned int, unsigned int);
+bool TESForm_QEndianSwapOnSave_00401500();
+void AddChunk(unsigned int, float);
+void AddChunk(unsigned int, unsigned int);
 void __fastcall SwapEndian(void*);
 
 // @fnv 0x0050cf20
+// src: XBOX_RETAIL_PDB 0x0050cf20
 // pdb: TESObjectLIGH::Save | TESLight.obj | retail, vtable slot, high
 // pdb locals: tempint
 void LightRecordAccess::SaveLight()
@@ -393,12 +410,12 @@ void LightRecordAccess::SaveLight()
     TESForm::BeginFormRecord();
 
     TESModelTextureSwap::ProcessAndFreeData(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    TESScriptableForm::Save_0048cca0();
+    TESScriptableForm::TESScriptableForm_Save();
     BGSDestructibleObjectForm::Save();
 
     if (data.flags & 2)
     {
-        TESFullName::Save_00487010();
+        TESFullName::SaveName_00487010();
         TESIcon::Save(0x4e4f4349);
         BGSMessageIcon::Save(0x4f43494d);
     }
@@ -408,31 +425,33 @@ void LightRecordAccess::SaveLight()
         data.time = 0xffffffff;
     }
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         SwapEndian(&data.time);
 
     TESForm::TESForm___SaveData(&data.time, 0x18);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         SwapEndian(&data.time);
 
-    _FUN_00485910(0x4d414e46, fFade);
+    AddChunk(0x4d414e46, fFade);
 
     if (m_pSound)
     {
         unsigned int formID = m_pSound->GetFormID();
-        _FUN_00485910(0x4d414e53, formID);
+        AddChunk(0x4d414e53, formID);
     }
 
     TESForm::FinishFormRecord();
 }
 
 // @fnv 0x0050c870
+// src: XBOX_RETAIL_PDB 0x0050c870
 // pdb: TESObjectLIGH::~TESObjectLIGH | TESLight.obj | retail, upstream name already matches, high
 TESObjectLIGH::~TESObjectLIGH()
 {}
 
 // @fnv 0x0050caf0
+// src: XBOX_RETAIL_PDB 0x0050caf0
 // pdb: TESObjectLIGH::Load | TESLight.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: chunkid, formid, pMessage, isize, pdata, tempint
@@ -484,7 +503,7 @@ bool LightRecordAccess::LoadLight(TESFile* apFile)
         case 0x49524353: {
             unsigned int scriptID = 0;
             apFile->GetChunkData(&scriptID);
-            TESScriptableForm::FUN_006ecd40(scriptID);
+            TESScriptableForm::Initialize_006ecd40(scriptID);
             TESScriptableForm::InitItem(this);
             break;
         }
@@ -510,7 +529,7 @@ bool LightRecordAccess::LoadLight(TESFile* apFile)
             if (apFile->IsEndianConversionRequired())
                 SwapEndian(&data);
             if (data.fFOV == 0.0)
-                data.fFOV = DAT_010249d8;
+                data.fFOV = kFloat_90_010249d8;
             if (data.m_fLightFalloff == 0.0)
                 data.m_fLightFalloff = 1.0f;
         }
@@ -651,7 +670,7 @@ struct Position
 };
 struct EntryListNode
 {
-    bool FUN_008256d0();
+    bool IsEmpty_Class_008256d0();
 };
 struct ObjectPointerProvider
 {
@@ -786,7 +805,7 @@ struct Reference
     virtual void slot1f0();
     virtual Position* GetPosition();
     TESForm* BGSSaveFormBuffer_GetForm();
-    int FUN_008d6f30();
+    int GetParentCell_008d6f30_2();
     float TESObjectREFR_GetRelevantWaterHeight();
     void TESForm_SetFireOff(bool);
     void TESObjectREFR_SetLight(Light*);
@@ -795,18 +814,18 @@ struct Reference
 };
 struct Manager
 {
-    void FUN_00b5c940(Light*, bool);
+    void AddLight(Light*, bool);
 };
-Manager* __cdecl FUN_00450b80(int);
+Manager* __cdecl GetShadowSceneNodeForIndex_00450b80(int);
 bool __cdecl TESObjectREFR_HasAddonNodes(Scene*);
 void __cdecl TESObjectLIGH_StopParticlesRecursive(Scene*);
 const char* __cdecl FixedStrings_GetAttachLight();
-Light* __cdecl FUN_0050d6d0(Scene*);
+Light* __cdecl FindLight(Scene*);
 void __cdecl BSsprintf(char*, unsigned int, const char*, ...);
 void __cdecl SetLightAttenuation(Light*, unsigned int);
-extern const char DAT_010290a4[];
-extern const Color DAT_011f4998;
-extern const double DAT_0101e568;
+extern const char str_PtLight[];
+extern const Color g_kColorZero;
+extern const double g_d255;
 }  // namespace LightCreation
 
 // @fnv 0x0050d810
@@ -823,7 +842,7 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* pRequester, NiAVObject* pModel
     if (reinterpret_cast<Reference*>(pRequester))
     {
         base = reinterpret_cast<Reference*>(pRequester)->BGSSaveFormBuffer_GetForm();
-        if ((data.flags & 0x20) || (reinterpret_cast<Reference*>(pRequester)->FUN_008d6f30() && reinterpret_cast<Reference*>(pRequester)->GetPosition()->z < reinterpret_cast<Reference*>(pRequester)->TESObjectREFR_GetRelevantWaterHeight()))
+        if ((data.flags & 0x20) || (reinterpret_cast<Reference*>(pRequester)->GetParentCell_008d6f30_2() && reinterpret_cast<Reference*>(pRequester)->GetPosition()->z < reinterpret_cast<Reference*>(pRequester)->TESObjectREFR_GetRelevantWaterHeight()))
         {
             if (base->GetFormType() == 30 && TESObjectREFR_HasAddonNodes(reinterpret_cast<Scene*>(pModel)))
             {
@@ -836,9 +855,9 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* pRequester, NiAVObject* pModel
     }
     Light* lightSlot12 = 0;
     Color tintSlot1(0.0f, 0.0f, 0.0f);
-    tintSlot1.r = (unsigned char)(data.color & 0xff) / DAT_0101e568;
-    tintSlot1.g = (unsigned char)(((unsigned short)data.color >> 8) & 0xff) / DAT_0101e568;
-    tintSlot1.b = (unsigned char)((data.color >> 16) & 0xff) / DAT_0101e568;
+    tintSlot1.r = (unsigned char)(data.color & 0xff) / g_d255;
+    tintSlot1.g = (unsigned char)(((unsigned short)data.color >> 8) & 0xff) / g_d255;
+    tintSlot1.b = (unsigned char)((data.color >> 16) & 0xff) / g_d255;
     if (data.flags & 4)
         tintSlot1 = tintSlot1.GetNegatedVector();
     Scene* rootSlot19 = 0;
@@ -847,19 +866,19 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* pRequester, NiAVObject* pModel
         rootSlot19 = extra->GetScene();
     if (!rootSlot19)
         rootSlot19 = reinterpret_cast<Scene*>(pModel);
-    lightSlot12 = FUN_0050d6d0(rootSlot19);
+    lightSlot12 = FindLight(rootSlot19);
     if (!lightSlot12)
     {
         char name[260];
-        BSsprintf(name, 260, DAT_010290a4, GetName());
+        BSsprintf(name, 260, str_PtLight, GetName());
         lightSlot12 = new Light;
         lightSlot12->SetName(NiFixedString(static_cast<const char*>(name)));
         rootSlot19->Attach(lightSlot12, true);
     }
     if (reinterpret_cast<Reference*>(pRequester))
         reinterpret_cast<Reference*>(pRequester)->TESObjectREFR_SetLight(lightSlot12);
-    reinterpret_cast<AmbientLightColorAccess*>(lightSlot12)->SetAmbientColor(DAT_011f4998);
-    lightSlot12->SetSpecularColor(reinterpret_cast<const NiPoint3&>(DAT_011f4998));
+    reinterpret_cast<AmbientLightColorAccess*>(lightSlot12)->SetAmbientColor(g_kColorZero);
+    lightSlot12->SetSpecularColor(reinterpret_cast<const NiPoint3&>(g_kColorZero));
     float radiusValueSlot21 = (float)data.radius;
     if (reinterpret_cast<Reference*>(pRequester))
         radiusValueSlot21 = reinterpret_cast<Reference*>(pRequester)->TESObjectREFR_GetRadius();
@@ -876,8 +895,8 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* pRequester, NiAVObject* pModel
     }
     if (!(reinterpret_cast<Reference*>(pRequester) && reinterpret_cast<Reference*>(pRequester)->BSFile_GetDevice()->ExtraDataList_GetLitWaterRefs()) ||
         (reinterpret_cast<Reference*>(pRequester) && reinterpret_cast<Reference*>(pRequester)->BSFile_GetDevice()->ExtraDataList_GetLitWaterRefs() &&
-         reinterpret_cast<Reference*>(pRequester)->BSFile_GetDevice()->ExtraDataList_GetLitWaterRefs()->FUN_008256d0()))
-        FUN_00450b80(0)->FUN_00b5c940(lightSlot12, abForceDynamic ? true : GetDynamic());
+         reinterpret_cast<Reference*>(pRequester)->BSFile_GetDevice()->ExtraDataList_GetLitWaterRefs()->IsEmpty_Class_008256d0()))
+        GetShadowSceneNodeForIndex_00450b80(0)->AddLight(lightSlot12, abForceDynamic ? true : GetDynamic());
     if (lightSlot12)
     {
         SetLightAttenuation(lightSlot12, (unsigned int)radiusValueSlot21);
@@ -888,33 +907,33 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* pRequester, NiAVObject* pModel
 
 // 0x0050c350  unit_0e65a86e7dd7.cpp  /MT /Od /Oy- /GS /EHsc /Gy
 
-class GlobalObject_0044f440
+class ConstructRegisteredFloatSetting_GlobalObject
 {
   public:
     float* Float();
-    float FUN_00450410();
+    float real_00450410();
 };
-class GlobalObject_0045cfe0
+class ConstructIntSetting_GlobalObject
 {
   public:
     int* Int();
 };
-class GlobalObject_0045cf30
+class ConstructBoolSetting_GlobalObject
 {
   public:
     bool IOTask_SetPriority_Thunk(bool abRef);
 };
 
-extern GlobalObject_0044f440 g_011c8fb0;
-extern GlobalObject_0044f440 g_011c9000;
-extern GlobalObject_0044f440 g_011c9040;
-extern GlobalObject_0044f440 g_011c906c;
-extern GlobalObject_0044f440 g_011c908c;
-extern GlobalObject_0045cfe0 g_011c9054;
-extern GlobalObject_0045cfe0 g_011c907c;
-extern GlobalObject_0045cf30 g_011c8fc0;
-extern unsigned char DAT_011c8fa0;
-extern NiRTTI DAT_011f4a98;
+extern ConstructRegisteredFloatSetting_GlobalObject fLinearRadiusMult;
+extern ConstructRegisteredFloatSetting_GlobalObject fConstantValue;
+extern ConstructRegisteredFloatSetting_GlobalObject fQuadraticValue;
+extern ConstructRegisteredFloatSetting_GlobalObject fQuadraticRadiusMult;
+extern ConstructRegisteredFloatSetting_GlobalObject fLinearValue;
+extern ConstructIntSetting_GlobalObject uLinearMethod;
+extern ConstructIntSetting_GlobalObject uQuadraticMethod;
+extern ConstructBoolSetting_GlobalObject bOutQuadInLin;
+extern unsigned char g_uiLightAttenuationFlags;
+extern NiRTTI g_kPointLightRTTI_011f4a98;
 
 extern TES* g_TES;
 
@@ -927,43 +946,43 @@ NiAVObject* NiDynamicCast(const NiRTTI* type, NiAVObject* object);
 // pdb locals: ppointLight, useRadius
 void SetLightAttenuation(NiAVObject* apLight, unsigned int aiRadius)
 {
-    NiPointLight* light = (NiPointLight*)NiDynamicCast(&DAT_011f4a98, apLight);
+    NiPointLight* light = (NiPointLight*)NiDynamicCast(&g_kPointLightRTTI_011f4a98, apLight);
     if (light)
     {
-        light->SetConstantAttenuation((DAT_011c8fa0 & 1) ? *g_011c9000.Float() : 0.0f);
+        light->SetConstantAttenuation((g_uiLightAttenuationFlags & 1) ? *fConstantValue.Float() : 0.0f);
         light->SetLinearAttenuation(0.0f);
         light->SetQuadraticAttenuation(0.0f);
 
-        if ((DAT_011c8fa0 & 2) || (g_TES->GetPrevPath() != 0 && g_011c8fc0.IOTask_SetPriority_Thunk(true)))
+        if ((g_uiLightAttenuationFlags & 2) || (g_TES->GetPrevPath() != 0 && bOutQuadInLin.IOTask_SetPriority_Thunk(true)))
         {
-            float a = (double)aiRadius * *g_011c8fb0.Float();
-            switch (*g_011c9054.Int())
+            float a = (double)aiRadius * *fLinearRadiusMult.Float();
+            switch (*uLinearMethod.Int())
             {
             case 0:
-                light->SetLinearAttenuation(*g_011c908c.Float());
+                light->SetLinearAttenuation(*fLinearValue.Float());
                 break;
             default:
-                light->SetLinearAttenuation((a != 0.0) ? ((1.0 / a) * *g_011c908c.Float()) : 0.01f);
+                light->SetLinearAttenuation((a != 0.0) ? ((1.0 / a) * *fLinearValue.Float()) : 0.01f);
                 break;
             case 2:
-                light->SetLinearAttenuation((a != 0.0) ? (*g_011c908c.Float() / (a * a)) : 0.01f);
+                light->SetLinearAttenuation((a != 0.0) ? (*fLinearValue.Float() / (a * a)) : 0.01f);
                 break;
             }
         }
 
-        if ((DAT_011c8fa0 & 4) || (g_TES->GetPrevPath() == 0 && g_011c8fc0.IOTask_SetPriority_Thunk(true)))
+        if ((g_uiLightAttenuationFlags & 4) || (g_TES->GetPrevPath() == 0 && bOutQuadInLin.IOTask_SetPriority_Thunk(true)))
         {
-            float b = (double)aiRadius * *g_011c906c.Float();
-            switch (*g_011c907c.Int())
+            float b = (double)aiRadius * *fQuadraticRadiusMult.Float();
+            switch (*uQuadraticMethod.Int())
             {
             case 0:
-                light->SetQuadraticAttenuation(*g_011c9040.Float());
+                light->SetQuadraticAttenuation(*fQuadraticValue.Float());
                 break;
             case 1:
-                light->SetQuadraticAttenuation((b != 0.0) ? ((1.0 / (double)aiRadius) * g_011c9040.FUN_00450410()) : 0.01f);
+                light->SetQuadraticAttenuation((b != 0.0) ? ((1.0 / (double)aiRadius) * fQuadraticValue.real_00450410()) : 0.01f);
                 break;
             default:
-                light->SetQuadraticAttenuation((b != 0.0) ? (g_011c9040.FUN_00450410() / (b * b)) : 0.01f);
+                light->SetQuadraticAttenuation((b != 0.0) ? (fQuadraticValue.real_00450410() / (b * b)) : 0.01f);
                 break;
             }
         }
@@ -975,6 +994,7 @@ extern float __fastcall GetFieldB4Float(char*);
 
 // Returns true if this light fails the component, sound, data, or computed-value comparisons.
 // @fnv 0x0050d120
+// src: XBOX_RETAIL_PDB 0x0050d120
 // pdb: TESObjectLIGH::Compare | TESLight.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pComp

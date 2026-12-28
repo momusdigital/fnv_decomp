@@ -9,48 +9,49 @@
 // src/gamebryo2.2/corelibs/nimain/nispotlight.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nispotlight.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct GlobalObjectO2_00a7b610
+struct ConstructRtti_GlobalObjectO2
 {
 };
-extern GlobalObjectO2_00a7b610 NiSpotLight_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5ec4 (old: g_011f5ec4)
+extern ConstructRtti_GlobalObjectO2 NiSpotLight_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f5ec4 (old: g_011f5ec4)
 
 // @fnv 0x00a94d50
 // src: COMMUNITY 0x00a94d50
-GlobalObjectO2_00a7b610* __cdecl NiSpotLight_GetRTTI()
+ConstructRtti_GlobalObjectO2* __cdecl NiSpotLight_GetRTTI()
 {
     return &NiSpotLight_ms_RTTI;
 }
 
 struct NiSpotLight;
 
-extern "C" void __cdecl _FUN_00a72010();
-extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
+extern "C" void __cdecl DestroyMembers();
+extern "C" void __cdecl BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(void*, unsigned int);
 
 struct NiSpotLightShell
 {
-    NiSpotLightShell* __thiscall FUN_00a94d60(unsigned int flags);
+    NiSpotLightShell* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls _FUN_00a72010, then if flags has bit 1 set calls __Dummy_00b6fef0 on this with size 0x114, and returns this.
+// Calls DestroyMembers, then if flags has bit 1 set calls BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2 on this with size 0x114, and returns this.
 // @fnv 0x00a94d60
-NiSpotLightShell* __thiscall NiSpotLightShell::FUN_00a94d60(unsigned int flags)
+// src: EXE 0x00a94d60
+NiSpotLightShell* __thiscall NiSpotLightShell::ScalarDeletingDestructor(unsigned int flags)
 {
-    _FUN_00a72010();
+    DestroyMembers();
     if (flags & 1)
-        __Dummy_00b6fef0(this, 0x114);
+        BSShaderNoLightingProperty_ScalarDtor_00b6fef0_2(this, 0x114);
     return this;
 }
 
 
 // @fnv 0x00a94e20
-// src: EXE 0x00a94e20
+// src: XBOX_RETAIL_PDB 0x00a94e20
 // pdb: NiSpotLight::CreateObject | NiSpotLight.obj | retail, upstream name already matches, high
 // pdb locals: pkObject
 void* __cdecl NiSpotLight_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x114);
     if (p)
-        return ((BSFadeNode*)p)->FUN_00a94ce0();
+        return ((BSFadeNode*)p)->NiSpotLight_Class();
     return 0;
 }
 
@@ -58,13 +59,14 @@ void* __cdecl NiSpotLight_CreateObject()
 
 // Calls the base NiPointLight comparison, then checks that the spot light's three float fields match the other object's.
 // @fnv 0x00a94c80
+// src: XBOX_RETAIL_PDB 0x00a94c80
 // pdb: NiSpotLight::IsEqual | NiSpotLight.obj | retail, upstream name already matches, high
 // pdb params: pObject
 // pdb locals: pLight
 bool NiSpotLight::IsEqual(NiObject* pObject) const
 {
     NiSpotLight* pOther = (NiSpotLight*)pObject;
-    if (((NiPointLight*)this)->IsEqual_00a7d730(pObject))
+    if (((NiPointLight*)this)->NiObject_IsEqual(pObject))
     {
         if (m_f0108 == pOther->m_f0108 && m_f0110 == pOther->m_f0110 && m_f010c == pOther->m_f010c)
             return true;
@@ -72,22 +74,22 @@ bool NiSpotLight::IsEqual(NiObject* pObject) const
     return false;
 }
 
-struct C_00a7d7a0
+struct NiAVObject_View
 {
     void __thiscall UpdateWorldData_00a7d7a0(NiUpdateData&);
 };
-struct S_00a94d90
+struct NiSpotLight_View
 {
     void __thiscall NiSpotLight_UpdateWorldData(NiUpdateData&);
 };
 // Calls the base update, copies three floats from offsets 0x68/0x74/0x80 to 0xFC/0x100/0x104, and increments the counter at 0xA8.
 // @fnv 0x00a94d90
-// src: XBOX_PDB 0x00a94d90
+// src: XBOX_RETAIL_PDB 0x00a94d90
 // pdb: NiSpotLight::UpdateWorldData | NiSpotLight.obj | retail, upstream name already matches, high
 // pdb params: UpdateData
-void __thiscall S_00a94d90::NiSpotLight_UpdateWorldData(NiUpdateData& UpdateData)
+void __thiscall NiSpotLight_View::NiSpotLight_UpdateWorldData(NiUpdateData& UpdateData)
 {
-    ((C_00a7d7a0*)this)->UpdateWorldData_00a7d7a0(UpdateData);
+    ((NiAVObject_View*)this)->UpdateWorldData_00a7d7a0(UpdateData);
     *(volatile float*)((char*)this + 0xFC) = *(volatile float*)((char*)this + 0x68);
     *(volatile float*)((char*)this + 0x100) = *(volatile float*)((char*)this + 0x74);
     *(volatile float*)((char*)this + 0x104) = *(volatile float*)((char*)this + 0x80);
@@ -98,36 +100,37 @@ void __thiscall S_00a94d90::NiSpotLight_UpdateWorldData(NiUpdateData& UpdateData
 
 struct NiPointLightViewerStrings
 {
-    void __thiscall FUN_00a7d960(StrArr* pStrings);
+    void __thiscall GetViewerStrings(StrArr* pStrings);
 };
 
-char* __cdecl _FUN_00a7d330(void* object);
+char* __cdecl NiGetViewerString_00a7d330(void* object);
 char* __cdecl NiGetViewerString_00a7d550(char const* name, float value);
 
-struct FUN_00a94f70_shell : NiSpotLightShell
+struct GetViewerStrings_Class : NiSpotLightShell
 {
     void __thiscall AppendViewerStrings(StrArr* pStrings);
 };
 
 // Appends the spot light's base viewer strings plus m_kWorldDir, m_fOuterSpotAngle, m_fInnerSpotAngle and m_fSpotExponent entries to the string array.
 // @fnv 0x00a94f70
+// src: XBOX_RETAIL_PDB 0x00a94f70
 // pdb: NiSpotLight::GetViewerStrings | NiSpotLight.obj | retail, string-set bridge, high
 // pdb params: pStrings
-void FUN_00a94f70_shell::AppendViewerStrings(StrArr* pStrings)
+void GetViewerStrings_Class::AppendViewerStrings(StrArr* pStrings)
 {
     char* value;
     unsigned int index;
 
-    reinterpret_cast<NiPointLightViewerStrings*>(this)->FUN_00a7d960(pStrings);
+    reinterpret_cast<NiPointLightViewerStrings*>(this)->GetViewerStrings(pStrings);
 
-    value = _FUN_00a7d330(*reinterpret_cast<void**>(&NiSpotLight_ms_RTTI));
+    value = NiGetViewerString_00a7d330(*reinterpret_cast<void**>(&NiSpotLight_ms_RTTI));
 
     index = pStrings->m_usSize;
     if (index >= pStrings->m_usMaxSize)
         pStrings->SetSize(index + pStrings->m_usGrowBy);
     pStrings->SetAt(index, value);
 
-    value = reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(this) + 0xfc)->GetViewerString_00a59af0("m_kWorldDir");
+    value = reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(this) + 0xfc)->NiPoint3_GetViewerString("m_kWorldDir");
 
     index = pStrings->m_usSize;
     if (index >= pStrings->m_usMaxSize)
@@ -156,10 +159,10 @@ void FUN_00a94f70_shell::AppendViewerStrings(StrArr* pStrings)
     pStrings->SetAt(index, value);
 }
 
-struct S_00a94ce0_Base
+struct NiSpotLight_Base
 {
     virtual void vf0();
-    S_00a94ce0_Base();
+    NiSpotLight_Base();
     int unk04;
     int unk08;
     int unk0c;
@@ -226,36 +229,37 @@ struct S_00a94ce0_Base
     int unkf4;
     int unkf8;
 };
-struct S_00a94ce0_V3
+struct NiSpotLight_V3
 {
     float a;
     float b;
     float c;
 };
-struct S_00a94ce0_Mid : S_00a94ce0_Base
+struct NiSpotLight_Mid : NiSpotLight_Base
 {
-    S_00a94ce0_V3 unkfc;
-    __forceinline S_00a94ce0_Mid()
+    NiSpotLight_V3 unkfc;
+    __forceinline NiSpotLight_Mid()
     {
-        S_00a94ce0_V3 t;
+        NiSpotLight_V3 t;
         t.a = 1.0f;
         t.b = 0.0f;
         t.c = 0.0f;
         unkfc = t;
     }
 };
-struct FUN_00a94ce0 : S_00a94ce0_Mid
+struct NiSpotLight_Class : NiSpotLight_Mid
 {
     float unk108;
     float unk10c;
     float unk110;
-    FUN_00a94ce0();
+    NiSpotLight_Class();
     virtual void vf0();
 };
 // Initializes the object: sets unk9d to 4, unk110 to 1.0f, and unk108 and unk10c to 0.0f.
 // @fnv 0x00a94ce0
+// src: XBOX_RETAIL_PDB 0x00a94ce0
 // pdb: NiSpotLight::NiSpotLight | NiSpotLight.obj | retail, call graph, high
-FUN_00a94ce0::FUN_00a94ce0()
+NiSpotLight_Class::NiSpotLight_Class()
 {
     unk9d = 4;
     unk110 = 1.0f;
@@ -263,9 +267,9 @@ FUN_00a94ce0::FUN_00a94ce0()
     unk10c = 0.0f;
 }
 
-struct FUN_00a94e40_arg;
+struct NiSpotLight_arg;
 struct StreamCb;
-struct FUN_00a94e40_cls
+struct NiPointLight_View
 {
     int unk00;
     int unk04;
@@ -336,8 +340,8 @@ struct FUN_00a94e40_cls
     float m_f0108;
     float m_f010c;
     float m_f0110;
-    void __thiscall SaveToStream(FUN_00a94e40_arg* a);
-    void __thiscall NiSpotLight_LoadBinary(FUN_00a94e40_arg* stream);
+    void __thiscall SaveToStream(NiSpotLight_arg* a);
+    void __thiscall NiSpotLight_LoadBinary(NiSpotLight_arg* stream);
 };
 
 struct StreamCb
@@ -347,7 +351,7 @@ struct StreamCb
     int(__cdecl* m_08)(StreamCb*, void*, unsigned int, unsigned int*, unsigned int);
 };
 
-struct FUN_00a94e40_arg
+struct NiSpotLight_arg
 {
     int unk00;
     int unk04;
@@ -500,10 +504,10 @@ struct FUN_00a94e40_arg
 };
 
 // @fnv 0x00a94e40
-// src: XBOX_PDB 0x00a94e40
+// src: XBOX_RETAIL_PDB 0x00a94e40
 // pdb: NiSpotLight::LoadBinary | NiSpotLight.obj | retail, upstream name already matches, high
 // pdb params: stream
-void __thiscall FUN_00a94e40_cls::NiSpotLight_LoadBinary(FUN_00a94e40_arg* stream)
+void __thiscall NiPointLight_View::NiSpotLight_LoadBinary(NiSpotLight_arg* stream)
 {
     SaveToStream(stream);
     StreamCb* s = stream->m_024c;
@@ -557,6 +561,7 @@ struct LightSerialization
 };
 // Calls the base light serialization, then writes m_f0108, m_f010c and m_f0110 to the stream's writer, accumulating byte counts.
 // @fnv 0x00a94ee0
+// src: XBOX_RETAIL_PDB 0x00a94ee0
 // pdb: NiSpotLight::SaveBinary | NiSpotLight.obj | retail, object-file gap fill, high
 // pdb params: stream
 void LightSerialization::WriteSpotLightData(NiStreamArg* stream)
@@ -671,7 +676,7 @@ class NiStream;
 extern "C" void __cdecl NiAmbientLight_LinkObject(void* thisPtr, NiStream& stream);
 
 // @fnv 0x00a94c60
-// src: XBOX_PDB 0x00a94c60
+// src: XBOX_DEBUG_PDB 0x00a94c60
 // pdb: NiSpotLight::LinkObject | NiSpotLight.obj | debug, upstream name already matches, high
 // pdb params: stream
 void __cdecl NiSpotLight_LinkObject(void* thisPtr, NiStream& stream)
@@ -679,13 +684,13 @@ void __cdecl NiSpotLight_LinkObject(void* thisPtr, NiStream& stream)
     NiAmbientLight_LinkObject(thisPtr, stream);
 }
 
-extern "C" void __cdecl _FUN_00a75c10();
+extern "C" void __cdecl NiAmbientLight_RegisterStreamables();
 
 // @fnv 0x00a94c70
-// src: XBOX_PDB 0x00a94c70
+// src: XBOX_DEBUG_PDB 0x00a94c70
 // pdb: NiSpotLight::RegisterStreamables | NiSpotLight.obj | debug, upstream name already matches, high
 // pdb params: stream
 void __cdecl NiSpotLight_RegisterStreamables()
 {
-    _FUN_00a75c10();
+    NiAmbientLight_RegisterStreamables();
 }

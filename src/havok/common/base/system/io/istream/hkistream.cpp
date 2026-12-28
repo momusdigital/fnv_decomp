@@ -20,15 +20,16 @@ struct Record
 {
     void* vtable00;
     unsigned short unk04;
-    void SetVirtualTable_00dcc160();
-    Record* FUN_00dcca30(unsigned int flags);
+    void hkIstream_Destruct();
+    Record* ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00dcc160, then if bit 0 of flags is set frees this through the manager's allocator using unk04 as size, and returns this.
+// Calls hkIstream::~hkIstream, then if bit 0 of flags is set frees this through the manager's allocator using unk04 as size, and returns this.
 // @fnv 0x00dcca30
+// src: EXE 0x00dcca30
 // pdb: hkIstream::`scalar deleting destructor' | hkIStream.obj | retail, vtable slot, high
-Record* Record::FUN_00dcca30(unsigned int flags)
+Record* Record::ScalarDeletingDestructor(unsigned int flags)
 {
-    SetVirtualTable_00dcc160();
+    hkIstream_Destruct();
     if (flags & 1)
     {
         Manager* manager = hkMemoryRouter_getInstance();

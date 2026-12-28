@@ -23,62 +23,62 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 int __cdecl RouletteMenu_GetMenuID_();
 extern unsigned int __cdecl GetRandomNumberInRange(int, int);
-struct B006815c0
+struct NiMatrix3_View
 {
-    B006815c0();
+    NiMatrix3_View();
 };
-struct FUN_007b8fa0
+struct ConstructBetTileInfo_Class
 {
     SL s;
-    B006815c0 b;
-    FUN_007b8fa0();
+    NiMatrix3_View b;
+    ConstructBetTileInfo_Class();
 };
 struct ListX
 {
     ~ListX();
 };
-extern double DAT_01076340;
+extern double kDouble_m3;
 struct Proc_S
 {
     void* GetNext();
 };
-Proc_S* __cdecl _FUN_004b7210();
-extern RouletteMenu* DAT_011da878;
+Proc_S* __cdecl GetMaximumDepth();
+extern RouletteMenu* g_pRouletteMenu;
 void RouletteMenu_Close();
 struct SceneObjectLookup
 {
     static NiAVObject* __cdecl GetObjectByName(NiAVObject*, const char*);
 };
-extern double const DAT_01023128;
-extern double DAT_01076360;
-extern char DAT_011a9448;
-extern double DAT_01070e78;
-extern GO g_011da8a0;
-extern int DAT_011da86c;
+extern double const kDouble_0p0174533;
+extern double kDouble_9p47368;
+extern char IDENTITY_011a9448_2;
+extern double kDouble_0p18;
+extern GO g_spRouletteRootNode;
+extern int g_iRouletteXTraitID;
 struct BSSimpleListTESRaceSize
 {
     int GetSize();
     bool IsEmpty();
 };
-void __cdecl FUN_004d5c60(int);
-struct FUN_00559450_shell
+void __cdecl IncrementMiscStat_004d5c60(int);
+struct RenderEffect_Class
 {
     void* Modelloader_GetReferencedThis();
 };
-struct FUN_0073ac90_shell
+struct NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead_Class
 {
     int* NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead();
 };
-struct FUN_006317a0_shell
+struct AddEight_Class
 {
     void** AddEight(void* a, int b, float c, int d);
 };
-struct FUN_007b52d0_shell
+struct DereferenceIfNotNull_Class
 {
     void* DereferenceIfNotNull(void* a);
 };
-extern float DAT_0102caf8;
-struct S_007bf7a0_Val
+extern float kFloat_m5_0102caf8;
+struct RouletteMenu_Val
 {
     float f;
     char a;
@@ -86,22 +86,22 @@ struct S_007bf7a0_Val
     char c;
     char d;
     char e;
-    S_007bf7a0_Val(float f, char a, char b);
+    RouletteMenu_Val(float f, char a, char b);
 };
-struct S_007bf7a0_Inner
+struct RouletteMenu_Inner
 {
-    void NiAVObject_Update(S_007bf7a0_Val* v);
+    void NiAVObject_Update(RouletteMenu_Val* v);
 };
-struct S_007bf7a0_Holder
+struct ImageSpaceManager_Holder
 {
-    S_007bf7a0_Inner* Modelloader_GetReferencedThis();
+    RouletteMenu_Inner* Modelloader_GetReferencedThis();
 };
-extern S_007bf7a0_Holder DAT_011da8a0;
+extern ImageSpaceManager_Holder g_spRouletteRootNode_011da8a0;
 struct SettingString
 {
     const char* String();
 };
-extern SettingString g_011d3e08;
+extern SettingString sCasinoEarningsText;
 struct NamedForm
 {
     const char* GetFullName();
@@ -121,9 +121,9 @@ struct RouletteBetStandIn
     int unk00;
     int iAmount;
 };
-extern RouletteBetStandIn* DAT_011da87c;
-extern RoulettePlayerStandIn* DAT_011da880;
-extern int DAT_011da870;
+extern RouletteBetStandIn* g_pRouletteCurrentBet;
+extern RoulettePlayerStandIn* g_pRouletteCasino;
+extern int g_iRouletteValueTraitID;
 int __cdecl BSsprintf(char* buffer, int size, const char* format, ...);
 static const char kNameFormat[] = "%s %s";
 namespace RouletteCleanup {
@@ -142,13 +142,13 @@ struct Player
 };
 struct Scene
 {
-    void DetachAllChildren_00572160();
+    void NiNode_DetachAllChildren();
 };
 struct Pointer
 {
     Scene* value;
     Scene* Modelloader_GetReferencedThis();
-    void FUN_0066b0d0(Scene*);
+    void Reset_Class_0066b0d0(Scene*);
     ~Pointer();
 };
 struct Renderer
@@ -214,11 +214,11 @@ struct Renderer
     virtual void Detach(Scene*);
     void RemoveAllLights();
 };
-Renderer* FUN_00450b80(int);
+Renderer* GetShadowSceneNodeForIndex_00450b80(int);
 struct Animation
 {
-    bool FUN_008256d0();
-    void FUN_00470470();
+    bool IsEmpty_Class_008256d0();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
     ~Animation();
 };
 struct Base
@@ -254,18 +254,18 @@ struct Entry
     unsigned int unk60;
     ~Entry();
 };
-extern Player* DAT_011dea3c;
-extern MenuRef* DAT_011da880;
-extern Cache* DAT_011c3b3c;
-extern Pointer DAT_011da8d0, DAT_011da8a0;
-extern void* DAT_011da87c;
-extern void* DAT_011da878;
-extern const char DAT_01075ff8[], DAT_01075fc4[], DAT_01070944[];
-void FUN_00406d30(char*, unsigned int, const char*);
+extern Player* g_thePlayer_011dea3c_2;
+extern MenuRef* g_pRouletteCasino;
+extern Cache* g_modelLoader_011c3b3c;
+extern Pointer g_spRouletteCamera_011da8d0, g_spRouletteRootNode_011da8a0;
+extern void* g_pRouletteCurrentBet;
+extern void* g_pRouletteMenu;
+extern const char str_MeshesTerminalsNVRouletteNVRoulette_01075ff8[], str_MeshesTerminalsNVRouletteNVRoulette[], str_ShadowNIF[];
+void BSstrcpy(char*, unsigned int, const char*);
 unsigned int BSstrlen(const char*);
 // The shared BetSlot lacks the nontrivial destructor required by this cleanup
 // function, so retain its local layout until the shared header supports it.
-struct FUN_007b9020 : Base
+struct RouletteMenu_View : Base
 {
     unsigned int unk4;
     unsigned int unk8;
@@ -340,21 +340,22 @@ struct FUN_007b9020 : Base
     Pointer pointer;
     Scene* group;
     Scene* markers[3];
-    virtual ~FUN_007b9020();
+    virtual ~RouletteMenu_View();
 };
 // @fnv 0x007b9020
+// src: XBOX_RETAIL_PDB 0x007b9020
 // pdb: RouletteMenu::~RouletteMenu | RouletteMenu.obj | retail, string-set bridge, high
 // pdb locals: shadowname, tempstr, j, i
-FUN_007b9020::~FUN_007b9020()
+RouletteMenu_View::~RouletteMenu_View()
 {
-    DAT_011dea3c->SetLastAntiCheatTime();
-    DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_011da880->TESCasino_GetModel(9)->Name());
-    DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_01075ff8);
-    DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_01075fc4);
-    DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_011da880->TESCasino_GetModel(6)->Name());
+    g_thePlayer_011dea3c_2->SetLastAntiCheatTime();
+    g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(g_pRouletteCasino->TESCasino_GetModel(9)->Name());
+    g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(str_MeshesTerminalsNVRouletteNVRoulette_01075ff8);
+    g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(str_MeshesTerminalsNVRouletteNVRoulette);
+    g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(g_pRouletteCasino->TESCasino_GetModel(6)->Name());
     char* extension = 0;
     char path[260];
-    FUN_00406d30(path, 260, DAT_011da880->TESCasino_GetModel(6)->Name());
+    BSstrcpy(path, 260, g_pRouletteCasino->TESCasino_GetModel(6)->Name());
     for (unsigned int index = 0; index < BSstrlen(path); index++)
     {
         if (path[index] == '.')
@@ -365,24 +366,24 @@ FUN_007b9020::~FUN_007b9020()
     }
     if (extension)
     {
-        FUN_00406d30(extension, 15, DAT_01070944);
-        DAT_011c3b3c->ModelLoader_ReleaseFile(path);
+        BSstrcpy(extension, 15, str_ShadowNIF);
+        g_modelLoader_011c3b3c->ModelLoader_ReleaseFile(path);
     }
-    DAT_011da8d0.FUN_0066b0d0(0);
-    FUN_00450b80(1)->Detach(DAT_011da8a0.Modelloader_GetReferencedThis());
-    FUN_00450b80(1)->RemoveAllLights();
-    DAT_011da8a0.Modelloader_GetReferencedThis()->DetachAllChildren_00572160();
-    DAT_011da8a0.FUN_0066b0d0(0);
+    g_spRouletteCamera_011da8d0.Reset_Class_0066b0d0(0);
+    GetShadowSceneNodeForIndex_00450b80(1)->Detach(g_spRouletteRootNode_011da8a0.Modelloader_GetReferencedThis());
+    GetShadowSceneNodeForIndex_00450b80(1)->RemoveAllLights();
+    g_spRouletteRootNode_011da8a0.Modelloader_GetReferencedThis()->NiNode_DetachAllChildren();
+    g_spRouletteRootNode_011da8a0.Reset_Class_0066b0d0(0);
     table = 0;
     wheel = 0;
     ball = 0;
-    DAT_011da8d0.FUN_0066b0d0(0);
+    g_spRouletteCamera_011da8d0.Reset_Class_0066b0d0(0);
     camera = 0;
     light = 0;
     target = 0;
-    pointer.FUN_0066b0d0(0);
-    if (animation && !animation->FUN_008256d0())
-        animation->FUN_00470470();
+    pointer.Reset_Class_0066b0d0(0);
+    if (animation && !animation->IsEmpty_Class_008256d0())
+        animation->BSSimpleList_VATS_COMMAND_RemoveAll();
     delete animation;
     group = 0;
     for (int marker = 0; marker < 3; marker++)
@@ -392,12 +393,12 @@ FUN_007b9020::~FUN_007b9020()
         nodes[element] = 0;
         materials[element] = 0;
     }
-    if (!animation->FUN_008256d0())
-        animation->FUN_00470470();
+    if (!animation->IsEmpty_Class_008256d0())
+        animation->BSSimpleList_VATS_COMMAND_RemoveAll();
     animation = 0;
-    DAT_011da87c = 0;
-    DAT_011da880 = 0;
-    DAT_011da878 = 0;
+    g_pRouletteCurrentBet = 0;
+    g_pRouletteCasino = 0;
+    g_pRouletteMenu = 0;
 }
 }
 struct ModelPath
@@ -422,26 +423,26 @@ extern ModelLoader* g_modelLoader;
 struct Controller
 {
     void* NiControllerManager_GetSequenceByName(const NiFixedString&);
-    void FUN_0048fef0(float);
+    void DeactivateAll(float);
 };
 struct NiRTTI;
-extern NiRTTI DAT_011f36ac;
+extern NiRTTI controllerType_011f36ac;
 struct SceneHolder
 {
     SceneHolder& operator=(NiNode*);
     NiNode* Modelloader_GetReferencedThis();
 };
-extern SceneHolder g_011da8d0;
+extern SceneHolder g_spRouletteCamera;
 NiNode* __cdecl BSUtilities_GetObjectByName(NiNode*, const char*);
-NiNode* __cdecl FUN_00450b80(int);
+NiNode* __cdecl GetShadowSceneNodeForIndex_00450b80(int);
 void __cdecl NiTimeController_StartAnimations(NiNode*);
 int __cdecl strcpy_s(char*, unsigned int, const char*);
-struct FUN_00733f50
+struct ClearFields_Class
 {
     int formID;
     int amount;
     int unk08;
-    FUN_00733f50();
+    ClearFields_Class();
 };
 struct RouletteBetEntry
 {
@@ -451,11 +452,11 @@ struct RouletteBetEntry
 };
 struct BetList
 {
-    RouletteBetEntry** FUN_006815c0();
-    BetList* FUN_00726070();
-    bool FUN_008256d0();
-    void FUN_00726c60(RouletteBetEntry*&);
-    void FUN_005ae3d0(RouletteBetEntry*&);
+    RouletteBetEntry** GetItem_Class_006815c0();
+    BetList* BSstrcat_00726070();
+    bool IsEmpty_Class_008256d0();
+    void SetItem(RouletteBetEntry*&);
+    void AddHead_005ae3d0(RouletteBetEntry*&);
 };
 struct BetGeometry
 {
@@ -512,9 +513,9 @@ struct PlayerForRoulette
     BetList* PlayerCharacter_GetCasinoDataList();
     bool IsCasinoAntiCheat();
     int GetAntiCheatTimeRemaining();
-    int FUN_00575610(void*);
+    int GetInventoryItemCount_00575610(void*);
 };
-extern PlayerForRoulette* DAT_011dea3c;
+extern PlayerForRoulette* g_thePlayer_011dea3c_2;
 // pdb: structure CasinoData, size 0xc (here 0x2c), 3 members
 struct CasinoData
 {
@@ -532,7 +533,7 @@ struct CasinoData
 };
 struct CasinoForRoulette
 {
-    int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    int GetFormID_0084e3a0_2();
     CasinoData* TESCasino_GetData();
     void* TESCasino_GetChipType();
 };
@@ -621,15 +622,15 @@ struct InterfaceRoulette
 {
     Tile* CombatController_GetCombatState(const char*);
 };
-extern SettingString g_011d2274, g_011d2d24, g_011d3abc, g_011d2424, g_011d3594, g_011d3804, g_011d3168, g_011d3300,
-    g_011d41e0, g_011d2c1c, g_011d2820, g_011d3354, g_011d487c, g_011d33fc;
-extern const char DAT_01076274[], DAT_01049638[], DAT_01025cc4[], DAT_01076254[], DAT_01076200[], DAT_010761e4[];
-extern float DAT_010162c0, DAT_0101e704;
-extern double DAT_010704f0, DAT_010704e8;
+extern SettingString sAntiCheatTimeRemainingText, sRouletteAntiCheatText, sGamblingBannedText, sGamblingBrokeText, sGamblingMinWinText, sCurrentBetText, sTotalBetText, sChipCountText,
+    sPlaceBetText, sRemoveBetText, sFinsihBetText, sIncreaseBetText, sDecreaseBetText, sExit;
+extern const char kRouletteAntiCheatFormat[], str_InterfaceIconsMessageIconsGlow_01049638[], str_UIPopUpMessageGeneral[], str_DataMenusRouletteMenuXml[], str_MENUSRouletteMenuCreationFailedAre[], str_ROMTotalEarningsValue[];
+extern float kFloat_2_010162c0, kFloat_128_0101e704;
+extern double kDouble_6006, kDouble_102;
 Menu* __cdecl Tile_GetMenuByClass(int);
 bool __cdecl QueueUIMessage(const char*, int, const char*, const char*, float, bool);
 void __cdecl Warning_005b5e40(const char*);
-float __stdcall FUN_00a01530(int);
+float __stdcall GetInterfaceScale_00a01530(int);
 Tile* __cdecl Tile_GetTileByName(Tile*, const char*);
 Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int arg3, int exchange);
 struct RouletteEntry
@@ -640,9 +641,9 @@ struct RouletteEntry
 };
 struct RouletteEntryNode
 {
-    RouletteEntry** FUN_006815c0();
-    void FUN_0063f7b0();
-    RouletteEntryNode* FUN_00726070();
+    RouletteEntry** GetItem_Class_006815c0();
+    void RemoveHead();
+    RouletteEntryNode* BSstrcat_00726070();
 };
 
 struct Member08
@@ -669,28 +670,28 @@ struct List08
     ~List08();
 };
 int __cdecl Tile_AddUserTrait(const char*, int);
-extern const char DAT_01071ba0[];
-extern const char DAT_01071b94[];
-extern const char DAT_01071b88[];
-extern const char DAT_01071b7c[];
-extern const char DAT_01071b70[];
-extern const char DAT_01073cc0[];
-extern const char DAT_01071b64[];
-extern const char DAT_01073cb4[];
-extern int DAT_011daf6c;
-extern int DAT_011daf60;
-extern int DAT_011daf58;
-extern int DAT_011daf64;
-extern int DAT_011daf68;
-extern int DAT_011daf78;
-extern int DAT_011daf5c;
-extern int DAT_011daf70;
-struct FUN_007e6780 : Menu
+extern const char str_BaseValue[];
+extern const char str_ExtraValue[];
+extern const char str_AddedValue[];
+extern const char str_CurrPoints[];
+extern const char str_MaxPoints[];
+extern const char str_Rank[];
+extern const char str_Selected[];
+extern const char str_TextAlpha[];
+extern int g_iBaseValueTraitID;
+extern int g_iExtraValueTraitID;
+extern int g_iAddedValueTraitID;
+extern int g_iCurrPointsTraitID;
+extern int g_iMaxPointsTraitID;
+extern int g_iRankTraitID;
+extern int g_iSelectedTraitID;
+extern int g_iTextAlphaTraitID;
+struct TraitMenu : Menu
 {
     Member08 member54;
     List08 list84;
-    FUN_007e6780();
-    virtual ~FUN_007e6780();
+    TraitMenu();
+    virtual ~TraitMenu();
 };
 int __fastcall NiAVObject_GetWorldTranslate(int);
 namespace bf {
@@ -726,30 +727,30 @@ int RouletteMenu::GetBetIndex()
     }
     return i;
 }
-extern unsigned char DAT_011f426c;
-extern double DAT_0106b168;
-extern SettingT_GameSettingCollection_ DAT_011d3f4c;
-extern SettingT_GameSettingCollection_ DAT_011d4dbc;
-extern SettingT_GameSettingCollection_ DAT_011d4b88;
-extern SettingT_GameSettingCollection_ DAT_011d264c;
-extern SettingT_GameSettingCollection_ DAT_011d2dcc;
-extern SettingT_GameSettingCollection_ DAT_011d32f4;
-extern SettingT_GameSettingCollection_ DAT_011d2694;
-extern SettingT_GameSettingCollection_ DAT_011d1df0;
-extern SettingT_GameSettingCollection_ DAT_011d40c0;
-extern SettingT_GameSettingCollection_ DAT_011d2d30;
-int __cdecl FUN_00406d30(char*, unsigned int, const char*);
+extern unsigned char ZERO_011f426c;
+extern double kDouble_0p49;
+extern SettingT_GameSettingCollection_ sPayoutText;
+extern SettingT_GameSettingCollection_ sBetText;
+extern SettingT_GameSettingCollection_ sFirstDozenText;
+extern SettingT_GameSettingCollection_ sSecondDozenText;
+extern SettingT_GameSettingCollection_ sThirdDozenText;
+extern SettingT_GameSettingCollection_ sTwoToOneText;
+extern SettingT_GameSettingCollection_ sEvenText;
+extern SettingT_GameSettingCollection_ sRedText;
+extern SettingT_GameSettingCollection_ sBlacktext;
+extern SettingT_GameSettingCollection_ sOddtext;
+int __cdecl BSstrcpy(char*, unsigned int, const char*);
 extern "C" void* __cdecl memcpy(void*, const void*, size_t);
 struct BoundRes
 {
-    NiPoint3* FUN_006815c0();
+    NiPoint3* GetItem_Class_006815c0();
 };
 NiAVObject* __cdecl BSUtilities_GetObjectByName(NiAVObject*, char*);
 struct SubObj
 {
     int unk00;
     int unk04;
-    void FUN_005ae3d0(const int&);
+    void AddHead_005ae3d0(const int&);
 };
 struct Entry
 {
@@ -763,9 +764,9 @@ struct Entry
 
 void* __cdecl fnv_zlib_memset(void*, int, int);
 
-extern float DAT_0101e704;
+extern float kFloat_128_0101e704;
 // @fnv 0x007bed70
-// src: XBOX_PDB 0x007bed70
+// src: XBOX_RETAIL_PDB 0x007bed70
 // pdb: RouletteMenu::SetBet | RouletteMenu.obj | retail, string-set bridge, high
 // pdb params: aiIndex
 // pdb locals: fLoc, bl, newBet, update1, loc
@@ -774,11 +775,11 @@ bool RouletteMenu::SetBet(int aiIndex)
     if (unk3fe4 >= 10 || aiIndex >= 159 || aiIndex < 0 || !unk3fe8)
         return false;
     BetList* k = reinterpret_cast<BetList*>(unk3e78);
-    while (k && *k->FUN_006815c0())
+    while (k && *k->GetItem_Class_006815c0())
     {
-        if ((*k->FUN_006815c0())->number == aiIndex)
+        if ((*k->GetItem_Class_006815c0())->number == aiIndex)
             return false;
-        k = k->FUN_00726070();
+        k = k->BSstrcat_00726070();
     }
     NiUpdateData b(0.0f, false, false);
     // Raw storage avoids the shared NiPoint3 constructors in this unoptimized context.
@@ -790,10 +791,10 @@ bool RouletteMenu::SetBet(int aiIndex)
     ba->amount = unk3fe8;
     ba->number = aiIndex;
     ba->strip = unk3fe0;
-    if (!unk3e78 || reinterpret_cast<BetList*>(unk3e78)->FUN_008256d0())
-        reinterpret_cast<BetList*>(unk3e78)->FUN_00726c60(ba);
+    if (!unk3e78 || reinterpret_cast<BetList*>(unk3e78)->IsEmpty_Class_008256d0())
+        reinterpret_cast<BetList*>(unk3e78)->SetItem(ba);
     else
-        reinterpret_cast<BetList*>(unk3e78)->FUN_005ae3d0(ba);
+        reinterpret_cast<BetList*>(unk3e78)->AddHead_005ae3d0(ba);
     SetBetChip();
     ++unk3fe4;
     ++unk3fe0;
@@ -810,21 +811,21 @@ bool RouletteMenu::SetBet(int aiIndex)
     float c[3];
     if (unk3fe4 < 10 && unk3fec < unk4000)
     {
-        *reinterpret_cast<NiPoint3*>(c) = reinterpret_cast<NiNode*>(static_cast<unsigned int>(g_011da8a0))->FUN_0043b4a0(2)->GetTranslate_0043c490();
-        reinterpret_cast<NiNode*>(static_cast<unsigned int>(g_011da8a0))
-            ->FUN_0043b4a0(unk3fe0)
-            ->NiAVObject_SetTranslate_004bc1f0(c[0], c[1], 0.0f);
-        reinterpret_cast<NiNode*>(static_cast<unsigned int>(g_011da8a0))
-            ->FUN_0043b4a0(unk3fe0 + 10)
-            ->NiAVObject_SetTranslate_004bc1f0(c[0], c[1], 0.0f);
+        *reinterpret_cast<NiPoint3*>(c) = reinterpret_cast<NiNode*>(static_cast<unsigned int>(g_spRouletteRootNode))->NiNode_GetAt(2)->NiAVObject_GetTranslate();
+        reinterpret_cast<NiNode*>(static_cast<unsigned int>(g_spRouletteRootNode))
+            ->NiNode_GetAt(unk3fe0)
+            ->SetTranslate_004bc1f0(c[0], c[1], 0.0f);
+        reinterpret_cast<NiNode*>(static_cast<unsigned int>(g_spRouletteRootNode))
+            ->NiNode_GetAt(unk3fe0 + 10)
+            ->SetTranslate_004bc1f0(c[0], c[1], 0.0f);
         SetBetChip();
     }
     if (unk3fec + unk3fe8 > unk3ff0)
     {
         unk3fe8 = unk3ff0 - unk3fec;
-        reinterpret_cast<Tile*>(DAT_011da878->m_pMaxBetTile)->SetTraitFloat(DAT_011da86c, 1.0f);
-        reinterpret_cast<Tile*>(DAT_011da878->m_pMaxBetTile)->FUN_00700320(DAT_011da86c, unk3fe8);
-        DAT_011da878->SetTileTextAlpha(6, DAT_0101e704);
+        reinterpret_cast<Tile*>(g_pRouletteMenu->m_pMaxBetTile)->SetTraitFloat(g_iRouletteXTraitID, 1.0f);
+        reinterpret_cast<Tile*>(g_pRouletteMenu->m_pMaxBetTile)->Set_00700320(g_iRouletteXTraitID, unk3fe8);
+        g_pRouletteMenu->SetTileTextAlpha(6, kFloat_128_0101e704);
     }
     return true;
 }

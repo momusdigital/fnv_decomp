@@ -33,7 +33,7 @@ struct Mgr20
 };
 
 // @fnv 0x00720aa0
-// src: XBOX_PDB 0x00720aa0
+// src: XBOX_RETAIL_PDB 0x00720aa0
 // pdb: MenuManager::ReloadMenu | MenuManager.obj | retail, upstream name already matches, high
 // pdb params: aiMenuClass
 // pdb locals: pmenu, bpausemenu, pcontainer, pbookmenu, pRef, pbook
@@ -50,32 +50,32 @@ void* Mgr20::MenuManager_ReloadMenu(int aiMenuClass)
     if (MapMenu_GetClassStatic() == aiMenuClass)
     {
         pMenu = Interface_CreateMapMenu();
-        InterfaceManager_NewTimer(((Tile*)pMenu->Tile_GetMenu()), pMenu->FUN_00a011b0(0xfc1));
-        ((Tile*)pMenu->Tile_GetMenu())->FUN_007037c0(8);
+        InterfaceManager_NewTimer(((Tile*)pMenu->Tile_GetMenu()), pMenu->GetFloat_00a011b0(0xfc1));
+        ((Tile*)pMenu->Tile_GetMenu())->BGSMenuPacker_RecomputePacking(8);
     }
     else if (aiMenuClass == 0x40b)
     {
         pMenu = Interface_CreateRepairMenu();
-        InterfaceManager_NewTimer(((Tile*)pMenu->Tile_GetMenu()), pMenu->FUN_00a011b0(0xfc1));
-        ((Tile*)pMenu->Tile_GetMenu())->FUN_007037c0(8);
+        InterfaceManager_NewTimer(((Tile*)pMenu->Tile_GetMenu()), pMenu->GetFloat_00a011b0(0xfc1));
+        ((Tile*)pMenu->Tile_GetMenu())->BGSMenuPacker_RecomputePacking(8);
     }
     else if (aiMenuClass == 0x425)
     {
         pMenu = Interface_CreateItemModMenu();
-        InterfaceManager_NewTimer(((Tile*)pMenu->Tile_GetMenu()), pMenu->FUN_00a011b0(0xfc1));
-        ((Tile*)pMenu->Tile_GetMenu())->FUN_007037c0(8);
+        InterfaceManager_NewTimer(((Tile*)pMenu->Tile_GetMenu()), pMenu->GetFloat_00a011b0(0xfc1));
+        ((Tile*)pMenu->Tile_GetMenu())->BGSMenuPacker_RecomputePacking(8);
     }
     else if (aiMenuClass == 0x3ea)
     {
         pMenu = CreateInventoryMenuIfModifierKey();
-        InterfaceManager_NewTimer(((Tile*)pMenu->Tile_GetMenu()), pMenu->FUN_00a011b0(0xfc1));
-        ((Tile*)pMenu->Tile_GetMenu())->FUN_007037c0(8);
+        InterfaceManager_NewTimer(((Tile*)pMenu->Tile_GetMenu()), pMenu->GetFloat_00a011b0(0xfc1));
+        ((Tile*)pMenu->Tile_GetMenu())->BGSMenuPacker_RecomputePacking(8);
     }
     else if (aiMenuClass == 0x3eb)
     {
         pMenu = Interface_CreateStatsMenu();
-        InterfaceManager_NewTimer(((Tile*)pMenu->Tile_GetMenu()), pMenu->FUN_00a011b0(0xfc1));
-        ((Tile*)pMenu->Tile_GetMenu())->FUN_007037c0(8);
+        InterfaceManager_NewTimer(((Tile*)pMenu->Tile_GetMenu()), pMenu->GetFloat_00a011b0(0xfc1));
+        ((Tile*)pMenu->Tile_GetMenu())->BGSMenuPacker_RecomputePacking(8);
     }
     else if (aiMenuClass == 0x3ec)
     {
@@ -106,7 +106,7 @@ void* Mgr20::MenuManager_ReloadMenu(int aiMenuClass)
         BookMenu* pBookMenu = dynamic_cast<BookMenu*>(Tile_GetMenuByClass(0x3f0));
         if (pBookMenu)
         {
-            char* data = ((Tile*)pBookMenu)->FUN_00671d10();
+            char* data = ((Tile*)pBookMenu)->GetData_00671d10();
             TESObjectBOOK* pBookForm = dynamic_cast<TESObjectBOOK*>(((TESBoundObject*)data)->BGSSaveFormBuffer_GetForm());
             delete (Tile*)pBookMenu;
             pMenu = BookMenu_Create(pBookForm, data);

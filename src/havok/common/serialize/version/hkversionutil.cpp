@@ -12,7 +12,7 @@
 
 extern "C" void __cdecl VisitObjectList(int, int);
 
-struct FUN_00db7a80_Class
+struct EnsureInitialized_Class
 {
     int __pad0;
     int __pad1;
@@ -24,7 +24,7 @@ struct FUN_00db7a80_Class
 };
 
 // @fnv 0x00db7a80
-void FUN_00db7a80_Class::EnsureInitialized()
+void EnsureInitialized_Class::EnsureInitialized()
 {
     if (!m_iFourthElementInteger)
     {
@@ -37,21 +37,22 @@ hkMemoryRouter* _D1A0E0GetMemoryRouter();
 
 struct Object
 {
-    void SetVirtualTable_00e03160();
+    void ConstructHavokBaseObject();
 };
 
-struct FUN_00e049d0_Class : Object
+struct hkBaseObject : Object
 {
     unsigned int m_auiShapeKeys;
     unsigned short m_type;
 
-    FUN_00e049d0_Class* FUN_00e049d0(int flags);
+    hkBaseObject* hkBaseObject_ScalarDeletingDestructor(int flags);
 };
 
 // @fnv 0x00e049d0
-FUN_00e049d0_Class* FUN_00e049d0_Class::FUN_00e049d0(int flags)
+// src: EXE 0x00e049d0
+hkBaseObject* hkBaseObject::hkBaseObject_ScalarDeletingDestructor(int flags)
 {
-    Object::SetVirtualTable_00e03160();
+    Object::ConstructHavokBaseObject();
 
     if (flags & 1)
     {
@@ -63,13 +64,13 @@ FUN_00e049d0_Class* FUN_00e049d0_Class::FUN_00e049d0(int flags)
     return this;
 }
 
-extern "C" char str_010cf830[];
+extern "C" char str_Havok710R1[];
 
 // @fnv 0x00dc0fb0
 // src: XBOX_PDB 0x00dc0fb0
 void* __cdecl hkVersionUtil_getCurrentVersion()
 {
-    return &str_010cf830;
+    return &str_Havok710R1;
 }
 
 // These getters are absent from the shared headers; a single fastcall argument
@@ -78,13 +79,13 @@ int __fastcall GetMemberSize(const hkClassMember* member);
 const hkClass* __fastcall GetMemberClass(const hkClassMember* member) throw();
 const char* __fastcall GetClassName(const hkClass* klass) throw();
 
-struct FUN_00d871a0
+struct hkClassMemberAccessor_View
 {
     int m_00;
     int m_04;
 
-    FUN_00d871a0(void*, int);
-    bool& ComputeValue_00d871e0(bool&);
+    hkClassMemberAccessor_View(void*, int);
+    bool& GetIsPointerSet(bool&);
     void* GetValue();
     hkClassMember* hkClassMemberAccessor_getClassMember();
 };
@@ -92,22 +93,22 @@ struct FUN_00d871a0
 extern "C" void* __cdecl hkString_memCpy(void*, const void*, unsigned int);
 
 // @fnv 0x00dc0fc0
-// src: XBOX_PDB 0x00dc0fc0
+// src: XBOX_RETAIL_PDB 0x00dc0fc0
 // pdb: hkVersionUtil::renameMember | hkVersionUtil.obj | retail, upstream name already matches, high
 // pdb params: oldObj, oldName, newObj, newName
 // pdb locals: newMember, oldMember
 void __cdecl hkVersionUtil_renameMember(void* oldObj, int oldName, void* newObj, int newName)
 {
-    FUN_00d871a0 obj1(oldObj, oldName);
-    FUN_00d871a0 obj2(newObj, newName);
+    hkClassMemberAccessor_View obj1(oldObj, oldName);
+    hkClassMemberAccessor_View obj2(newObj, newName);
     bool b;
-    if (obj1.ComputeValue_00d871e0(b) && obj2.ComputeValue_00d871e0(b))
+    if (obj1.GetIsPointerSet(b) && obj2.GetIsPointerSet(b))
     {
         hkString_memCpy(obj2.GetValue(), obj1.GetValue(), GetMemberSize(obj2.hkClassMemberAccessor_getClassMember()));
     }
 }
 
-extern hkClass g_01268748;
+extern hkClass g_kDefaultStatisticsObject;
 
 int __cdecl hkString_strCmp(const char* pcA, const char* pcB) throw();
 
@@ -131,13 +132,13 @@ int hkVersionCheckDC11::IsMemberCompatible(const hkClassMember* src, const hkCla
     bool bVariantToPtr =
         (src->m_type == hkClassMember::TYPE_VARIANT && dst->m_type == hkClassMember::TYPE_POINTER &&
          dst->m_subtype == hkClassMember::TYPE_STRUCT && GetMemberClass(dst) &&
-         hkString_strCmp(GetClassName(&g_01268748), GetClassName(dst->GetClass())) == 0);
+         hkString_strCmp(GetClassName(&g_kDefaultStatisticsObject), GetClassName(dst->GetClass())) == 0);
     bool bSubTypeCompatible =
         (src->m_subtype == dst->m_subtype) || (src->m_subtype == hkClassMember::TYPE_CSTRING &&
                                                      dst->m_subtype == hkClassMember::TYPE_STRINGPTR);
     bool bSubVariantToPtr =
         (src->m_subtype == hkClassMember::TYPE_VARIANT && dst->m_subtype == hkClassMember::TYPE_POINTER &&
-         GetMemberClass(dst) && hkString_strCmp(GetClassName(&g_01268748), GetClassName(dst->GetClass())) == 0);
+         GetMemberClass(dst) && hkString_strCmp(GetClassName(&g_kDefaultStatisticsObject), GetClassName(dst->GetClass())) == 0);
 
     if (hkObjectCopier_areMembersCompatible(src, dst) || bCStringToStringPtr || bVariantToPtr ||
         (bTypeCompatible && (bSubTypeCompatible || bSubVariantToPtr)))
@@ -199,10 +200,10 @@ extern "C" void __cdecl VisitObjectList(int apvList, int iFlags)
     kDone.ProcessArgument(reinterpret_cast<hkMemoryAllocatorDC12&>(hkMemoryRouter_getInstance().heap()));
 }
 
-class FUN_00d27520
+class hkBufferedStreamWriter_View
 {
   public:
-    void FUN_00d27520_dtor() throw();
+    void hkBufferedStreamWriter_Destruct_dtor() throw();
     int unk00;
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
@@ -213,10 +214,10 @@ class FUN_00d27520
     char m_overflowed;
 };
 
-class FUN_00d274c0 : public FUN_00d27520
+class hkBufferedStreamWriter : public hkBufferedStreamWriter_View
 {
   public:
-    FUN_00d274c0(void* pvMem, int m_uiSizeAndFlags, hkBool bMemoryIsString) throw();
+    hkBufferedStreamWriter(void* pvMem, int m_uiSizeAndFlags, hkBool bMemoryIsString) throw();
     int hkBufferedStreamWriter_seek(int relOffset, int whence) throw();
 };
 
@@ -229,22 +230,22 @@ class SetDC10
 class SectionsDC10
 {
   public:
-    int FUN_00d470d0() throw();
-    int FUN_00d46f00() throw();
+    int GetObjectSize() throw();
+    int GetNumMembers() throw();
     hkClassMember* getMember(int memberIndex) throw();
-    void InvokeTarget(int i, FUN_00d27520* pkWriter) throw();
+    void InvokeTarget(int i, hkBufferedStreamWriter_View* pkWriter) throw();
 };
 
-// Writes entries from pkSections whose key is not in pkSet to pvBuf via a FUN_00d274c0 writer.
+// Writes entries from pkSections whose key is not in pkSet to pvBuf via a hkBufferedStreamWriter writer.
 // @fnv 0x00dc1070
-// src: XBOX_PDB 0x00dc1070
+// src: XBOX_RETAIL_PDB 0x00dc1070
 // pdb: hkVersionUtil::copyDefaults | hkVersionUtil.obj | retail, upstream name already matches, high
 // pdb params: obj, oldClass, newClass
 // pdb locals: writer
 void __cdecl hkVersionUtil_copyDefaults(void* obj, SetDC10* oldClass, SectionsDC10* newClass)
 {
-    FUN_00d274c0 kWriter(obj, newClass->FUN_00d470d0(), false);
-    for (int i = 0; i < newClass->FUN_00d46f00(); i++)
+    hkBufferedStreamWriter kWriter(obj, newClass->GetObjectSize(), false);
+    for (int i = 0; i < newClass->GetNumMembers(); i++)
     {
         hkClassMember* pkEntry = newClass->getMember(i);
         int key = reinterpret_cast<int>(pkEntry->m_name);
@@ -255,10 +256,10 @@ void __cdecl hkVersionUtil_copyDefaults(void* obj, SetDC10* oldClass, SectionsDC
             newClass->InvokeTarget(i, &kWriter);
         }
     }
-    kWriter.FUN_00d27520_dtor();
+    kWriter.hkBufferedStreamWriter_Destruct_dtor();
 }
 
-struct S00dc15a0_Buffer
+struct Object_BuildIndexArrayAndDispatch_Buffer
 {
     virtual void vf00();
     virtual void vf04();
@@ -267,13 +268,13 @@ struct S00dc15a0_Buffer
     virtual void vf10(int* indices, unsigned int size);
 };
 
-struct S00dc15a0_Params
+struct Object_BuildIndexArrayAndDispatch_Params
 {
     void* unk00;
     int unk04;
 };
 
-struct S00dc15a0_Array
+struct Object_BuildIndexArrayAndDispatch_Array
 {
     int* m_data;
     int m_iElementCount;
@@ -283,31 +284,31 @@ struct S00dc15a0_Array
 namespace fnvc_adapt {
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 }
-extern "C" void __cdecl hkArrayUtil__reserve(S00dc15a0_Buffer* mem, int** array, int numElem, int sizeElem);
+extern "C" void __cdecl hkArrayUtil__reserve(Object_BuildIndexArrayAndDispatch_Buffer* mem, int** array, int numElem, int sizeElem);
 
 // src: GUESS 0x00dc12c0 (confidence: low)
-static __declspec(noinline) int Object_ComputeValue_00dc12c0(S00dc15a0_Params* params, int value, int flags, S00dc15a0_Array* arr)
+static __declspec(noinline) int CopySelectedObjects(Object_BuildIndexArrayAndDispatch_Params* params, int value, int flags, Object_BuildIndexArrayAndDispatch_Array* arr)
 {
     arr->m_iElementCount = (int)&params + (int)&value + (int)&flags;
     return arr->m_capFlags;
 }
 
-// Builds an array containing 0..count-1, passes it to FUN_00dc12c0, and returns that call's result.
+// Builds an array containing 0..count-1, passes it to CopySelectedObjects, and returns that call's result.
 // @fnv 0x00dc15a0
 // src: GUESS 0x00dc15a0 (confidence: medium)
 // pdb: hkVersionUtil::copyObjects | hkVersionUtil.obj | retail, object-file run extension, low
 // pdb params: objectsIn, objectsOut, tracker
 // pdb locals: objectIndices
-int __cdecl Object_BuildIndexArrayAndDispatch(S00dc15a0_Params* params, int value, int flags)
+int __cdecl Object_BuildIndexArrayAndDispatch(Object_BuildIndexArrayAndDispatch_Params* params, int value, int flags)
 {
-    S00dc15a0_Array arr;
+    Object_BuildIndexArrayAndDispatch_Array arr;
     int count = params->unk04;
     arr.m_data = 0;
     arr.m_iElementCount = 0;
     arr.m_capFlags = 0x80000000;
 
     hkMemoryRouter* router = fnvc_adapt::hkMemoryRouter_getInstance();
-    S00dc15a0_Buffer* heap = reinterpret_cast<S00dc15a0_Buffer*>(router->m_temp);
+    Object_BuildIndexArrayAndDispatch_Buffer* heap = reinterpret_cast<Object_BuildIndexArrayAndDispatch_Buffer*>(router->m_temp);
     int iCurrentCap = arr.m_capFlags & 0x3fffffff;
     if (iCurrentCap < count)
     {
@@ -328,10 +329,10 @@ int __cdecl Object_BuildIndexArrayAndDispatch(S00dc15a0_Params* params, int valu
         } while (index < params->unk04);
     }
 
-    int result = Object_ComputeValue_00dc12c0(params, value, flags, &arr);
+    int result = CopySelectedObjects(params, value, flags, &arr);
 
     router = fnvc_adapt::hkMemoryRouter_getInstance();
-    S00dc15a0_Buffer* heap2 = reinterpret_cast<S00dc15a0_Buffer*>(router->m_temp);
+    Object_BuildIndexArrayAndDispatch_Buffer* heap2 = reinterpret_cast<Object_BuildIndexArrayAndDispatch_Buffer*>(router->m_temp);
     arr.m_iElementCount = 0;
     if ((arr.m_capFlags & 0x80000000) == 0)
     {
@@ -357,7 +358,7 @@ struct hkFlagsDC10
     {}
 };
 
-namespace FUN_00e03120 {
+namespace hkObjectCopier_View {
 class hkObjectCopier
 {
   public:
@@ -367,8 +368,8 @@ class hkObjectCopier
 };
 }
 
-namespace FUN_00dc1040 {
-class PackfileObjectCopier : public FUN_00e03120::hkObjectCopier
+namespace ConstructPackfileObjectCopier_Class {
+class PackfileObjectCopier : public hkObjectCopier_View::hkObjectCopier
 {
   public:
     PackfileObjectCopier(const StructureLayoutRules& layoutIn, const StructureLayoutRules& layoutOut);
@@ -376,9 +377,10 @@ class PackfileObjectCopier : public FUN_00e03120::hkObjectCopier
 };
 
 // @fnv 0x00dc1040
+// src: GUESS 0x00dc1040 (confidence: high)
 // pdb: `anonymous namespace'::PackfileObjectCopier::PackfileObjectCopier | hkVersionUtil.obj | retail, object-file gap fill, high
 // pdb params: layoutIn, layoutOut
 PackfileObjectCopier::PackfileObjectCopier(const StructureLayoutRules& layoutIn, const StructureLayoutRules& layoutOut)
-    : FUN_00e03120::hkObjectCopier(layoutIn, layoutOut, 0)
+    : hkObjectCopier_View::hkObjectCopier(layoutIn, layoutOut, 0)
 {}
 }

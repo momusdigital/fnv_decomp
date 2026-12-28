@@ -3,7 +3,7 @@
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include <math.h>
-namespace fnv_00a813c0 {
+namespace fnv_CreateSinTable {
 // 512-entry sine/cosine lookup tables (filled at start-up).
 extern float g_fSinTable[512];
 extern float g_fCosTable[512];
@@ -14,6 +14,7 @@ extern double g_fAngleStep;
 
 // Fills both tables with 512 sine and cosine values of an angle difference that increases by g_fTwoPi multiplied by g_fAngleStep.
 // @fnv 0x00a813c0
+// src: XBOX_RETAIL_PDB 0x00a813c0
 // pdb: CreateSinTable | NiMath.obj | retail, call graph, high
 // pdb locals: fangle, I
 void InitTrigTables()
@@ -28,4 +29,4 @@ void InitTrigTables()
         fAngleDifference = (float)(fAngleDifference + fStep);
     }
 }
-}  // namespace fnv_00a813c0
+}  // namespace fnv_CreateSinTable

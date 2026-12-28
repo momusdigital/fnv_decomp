@@ -53,6 +53,7 @@ void ActorValueModifierList::AddFastModifier(char key, Modifier* modifier)
 }
 
 // @fnv 0x00937760
+// src: XBOX_DEBUG_PDB 0x00937760
 // pdb: ModifierList::GetModifierItem | ModifierList.obj | debug, call graph, high
 // pdb params: acKey
 // pdb locals: presult, plist, pitem
@@ -84,6 +85,7 @@ Modifier* ActorValueModifierList::GetModifierItem(char acKey)
 
 // Calls the two-argument overload with a fresh found flag and returns its float result for the given key.
 // @fnv 0x00937730
+// src: XBOX_RETAIL_PDB 0x00937730
 // pdb: ModifierList::GetModifier | ModifierList.obj | retail, object-file run extension, high
 // pdb params: acKey, abExists
 // pdb locals: pModifier
@@ -95,6 +97,7 @@ float ActorValueModifierList::GetActorValueModifierAmount(char acKey)
 
 // Looks up the modifier for key, sets found based on whether it exists, and returns its value or 0.0f.
 // @fnv 0x009376e0
+// src: XBOX_RETAIL_PDB 0x009376e0
 // pdb: ModifierList::GetModifier | ModifierList.obj | retail, object-file run extension, high
 // pdb params: acKey, abExists
 // pdb locals: pModifier
@@ -127,6 +130,7 @@ void ActorValueModifierList::SetAllModifiers(ActorValueModifierList* apSource)
 }
 
 // @fnv 0x00937480
+// src: XBOX_DEBUG_PDB 0x00937480
 // pdb: ModifierList::AdjustModifier | ModifierList.obj | debug, call graph, high
 // pdb params: acKey, afValue, aeClampStyle
 // pdb locals: pModifier, fnewValue
@@ -150,7 +154,7 @@ void ActorValueModifierList::ModifyModifier(char acKey, float afValue, ClampStyl
     }
 }
 
-struct FUN_009375b0_shell : Modifier
+struct Modifier_View : Modifier
 {
     Modifier* Modifier_ctor(char acKey, float afValue);
 };
@@ -160,7 +164,7 @@ struct FUN_009375b0_shell : Modifier
 // src: XBOX_DEBUG_PDB 0x009375b0
 // pdb: Modifier::Modifier | ModifierList.obj | debug, call graph, high
 // pdb params: acKey, afValue
-Modifier* FUN_009375b0_shell::Modifier_ctor(char acKey, float afValue)
+Modifier* Modifier_View::Modifier_ctor(char acKey, float afValue)
 {
     cKey = acKey;
     SetValue(afValue);
@@ -169,9 +173,9 @@ Modifier* FUN_009375b0_shell::Modifier_ctor(char acKey, float afValue)
 
 void* __cdecl operator new(unsigned int);
 void __cdecl FastModifierCollection_CheckInitializeMapping();
-extern int DAT_011e0750;
+extern int g_iModifierArrayCount;
 
-// Calls FUN_00937fd0, then allocates an int array of DAT_011e0750 elements, zeroes it, and stores the pointer through pThis.
+// Calls CheckInitializeMapping, then allocates an int array of g_iModifierArrayCount elements, zeroes it, and stores the pointer through pThis.
 // @fnv 0x00937d70
 // src: XBOX_PDB 0x00937d70
 // pdb: FastModifierCollection::FastModifierCollection | ModifierList.obj | debug, object-file run extension, low
@@ -179,10 +183,10 @@ extern int DAT_011e0750;
 int** __fastcall FastModifierCollection_FastModifierCollection(int** apArrayOut)
 {
     FastModifierCollection_CheckInitializeMapping();
-    if (DAT_011e0750)
+    if (g_iModifierArrayCount)
     {
-        *apArrayOut = DAT_011e0750 ? new int[DAT_011e0750] : 0;
-        for (int i = 0; i < DAT_011e0750; ++i)
+        *apArrayOut = g_iModifierArrayCount ? new int[g_iModifierArrayCount] : 0;
+        for (int i = 0; i < g_iModifierArrayCount; ++i)
         {
             (*apArrayOut)[i] = 0;
         }
@@ -195,7 +199,7 @@ int** __fastcall FastModifierCollection_FastModifierCollection(int** apArrayOut)
 }
 
 // @fnv 0x009375e0
-// src: COMMUNITY 0x009375e0
+// src: XBOX_RETAIL_PDB 0x009375e0
 // pdb: ModifierList::SetModifier | ModifierList.obj | retail, upstream name already matches, high
 // pdb params: acKey, afValue
 // pdb locals: pModifier
@@ -244,22 +248,23 @@ float __cdecl ClampSumByMode(float afValueA, float afValueB, int aiMode)
 }
 
 // @fnv 0x00937b30
+// src: XBOX_DEBUG_PDB 0x00937b30
 // pdb: ModifierList::Revert | ModifierList.obj | debug, call graph, medium
 void ActorValueModifierList::Revert()
 {
     DeleteAllModifiers();
 }
 
-struct FUN_00936fd0_shell
+struct CopyFrom_Class
 {
     char cKey;
-    FUN_00936fd0_shell* CopyFrom(Modifier*);
+    CopyFrom_Class* CopyFrom(Modifier*);
 };
 // Copies the key and value from another Modifier into this one and returns this.
 // @fnv 0x00936fd0
 // pdb: Modifier::Modifier | ModifierList.obj | debug, object-file run extension, low
 // pdb params: apSource
-FUN_00936fd0_shell* FUN_00936fd0_shell::CopyFrom(Modifier* other)
+CopyFrom_Class* CopyFrom_Class::CopyFrom(Modifier* other)
 {
     cKey = other->cKey;
     ((Modifier*)this)->SetValue(other->GetValue());
@@ -288,7 +293,7 @@ struct Host37870
     bool ModifierList_WriteModifier(Modifier* p);
 };
 // @fnv 0x00937870
-// src: COMMUNITY 0x00937870
+// src: XBOX_DEBUG_PDB 0x00937870
 // pdb: ModifierList::WriteModifier | ModifierList.obj | debug, upstream name already matches, high
 // pdb params: apModifier
 // pdb locals: ckey, fvalue
@@ -303,7 +308,7 @@ bool Host37870::ModifierList_WriteModifier(Modifier* apModifier)
     return true;
 }
 
-namespace fnv_009379c0 {
+namespace fnv_LoadGame {
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 // @fnv 0x009379c0
 // src: XBOX_RETAIL_PDB 0x009379c0
@@ -324,14 +329,14 @@ void __fastcall ModifierList_LoadGame(ActorValueModifierList* apLoadGameBuffer)
         apLoadGameBuffer->AppendModifier(modifier);
     }
 }
-}  // namespace fnv_009379c0
+}  // namespace fnv_LoadGame
 
-namespace fnv_009378d0 {
+namespace fnv_SaveGame {
 struct Modifier;
 
 struct BSSimpleList_helper
 {
-    Modifier** _ref_006815c0();
+    Modifier** GetItem_ref_006815c0();
 };
 
 extern TESSaveLoadGame* g_TESSaveLoadGame;
@@ -341,7 +346,7 @@ struct Host37870
     bool ModifierList_WriteModifier(Modifier*);
 };
 
-extern int DAT_011e0750;
+extern int g_iModifierArrayCount;
 
 // @fnv 0x009378d0
 // src: XBOX_RETAIL_PDB 0x009378d0
@@ -354,15 +359,15 @@ void __fastcall ModifierList_SaveGame(ActorValueModifierList* apSaveGameBuffer)
     g_TESSaveLoadGame->TESSaveLoadGame_SaveGameDataOLD(&icount, 2);
 
     BSSimpleList<Modifier*>* pmodlist = (BSSimpleList<Modifier*>*)apSaveGameBuffer;
-    while (pmodlist && *((BSSimpleList_helper*)pmodlist)->_ref_006815c0())
+    while (pmodlist && *((BSSimpleList_helper*)pmodlist)->GetItem_ref_006815c0())
     {
-        Modifier* pmod = *((BSSimpleList_helper*)pmodlist)->_ref_006815c0();
+        Modifier* pmod = *((BSSimpleList_helper*)pmodlist)->GetItem_ref_006815c0();
         if (((Host37870*)apSaveGameBuffer)->ModifierList_WriteModifier(pmod))
             icount++;
         pmodlist = pmodlist->GetNext();
     }
 
-    int ifastCount = apSaveGameBuffer->pFastModifiers ? DAT_011e0750 : 0;
+    int ifastCount = apSaveGameBuffer->pFastModifiers ? g_iModifierArrayCount : 0;
     if (ifastCount)
     {
         for (int i = 0; i < ifastCount; i++)
@@ -374,10 +379,10 @@ void __fastcall ModifierList_SaveGame(ActorValueModifierList* apSaveGameBuffer)
 
     *pusCount = icount;
 }
-}  // namespace fnv_009378d0
+}  // namespace fnv_SaveGame
 
-namespace fnv_00938060 {
-struct FUN_00938060_s
+namespace fnv_FreeModifierEntry {
+struct FreeModifierEntry_Class
 {
     void** m_pEntries;
     void FreeModifierEntry(int aiIndex);
@@ -389,7 +394,7 @@ extern "C" int gModifierListIndex[];
 // @fnv 0x00938060
 // pdb: FastModifierCollection::DeleteFastModifier | ModifierList.obj | debug, object-file run extension, low
 // pdb params: aiIndex
-void FUN_00938060_s::FreeModifierEntry(int aiIndex)
+void FreeModifierEntry_Class::FreeModifierEntry(int aiIndex)
 {
     if (aiIndex >= 0 && aiIndex < 77 && m_pEntries)
     {
@@ -401,30 +406,31 @@ void FUN_00938060_s::FreeModifierEntry(int aiIndex)
         }
     }
 }
-}  // namespace fnv_00938060
+}  // namespace fnv_FreeModifierEntry
 
-extern unsigned int _data_011c16bc;
-extern int DAT_011e0750;
+extern unsigned int g_uiSharedDword;
+extern int g_iModifierArrayCount;
 
-struct FUN_00937e10
+struct ConstructModifierListCopy_Class
 {
     Modifier** m_ppModifiers;
 
-    FUN_00937e10(FUN_00937e10* other);
+    ConstructModifierListCopy_Class(ConstructModifierListCopy_Class* other);
 };
 
-// Copy constructor: allocates an array of DAT_011e0750 Modifier pointers and deep-copies each non-null element from other, or stores null.
+// Copy constructor: allocates an array of g_iModifierArrayCount Modifier pointers and deep-copies each non-null element from other, or stores null.
 // @fnv 0x00937e10
+// src: GUESS 0x00937e10 (confidence: medium)
 // pdb: FastModifierCollection::FastModifierCollection | ModifierList.obj | debug, object-file run extension, low
 // pdb params: apSource
 // pdb locals: i
-FUN_00937e10::FUN_00937e10(FUN_00937e10* other)
+ConstructModifierListCopy_Class::ConstructModifierListCopy_Class(ConstructModifierListCopy_Class* other)
 {
     if (other->m_ppModifiers)
     {
-        m_ppModifiers = DAT_011e0750 ? new Modifier*[DAT_011e0750] : 0;
+        m_ppModifiers = g_iModifierArrayCount ? new Modifier*[g_iModifierArrayCount] : 0;
 
-        for (int i = 0; i < DAT_011e0750; ++i)
+        for (int i = 0; i < g_iModifierArrayCount; ++i)
         {
             if (other->m_ppModifiers[i])
             {
@@ -442,7 +448,7 @@ FUN_00937e10::FUN_00937e10(FUN_00937e10* other)
     }
 }
 
-extern int DAT_011e0750;
+extern int g_iModifierArrayCount;
 
 struct ModifierListCalc : public ActorValueModifierList
 {
@@ -450,7 +456,7 @@ struct ModifierListCalc : public ActorValueModifierList
     unsigned short ModifierList_GetSaveSize();
 };
 
-// Computes a total from key4 times GetSlotCount() plus 2, plus key4 times a mask derived from DAT_011e0750, and returns it.
+// Computes a total from key4 times GetSlotCount() plus 2, plus key4 times a mask derived from g_iModifierArrayCount, and returns it.
 // @fnv 0x00937ab0
 // src: COMMUNITY 0x00937ab0
 // pdb: ModifierList::LoadGame | ModifierList.obj | retail, object-file run extension, low
@@ -467,7 +473,7 @@ unsigned short ModifierListCalc::ModifierList_GetSaveSize()
         return 0;
     }
     total += key4 * GetSlotCount() + 2;
-    mask = ((pFastModifiers != 0) ? -1 : 0) & DAT_011e0750;
+    mask = ((pFastModifiers != 0) ? -1 : 0) & g_iModifierArrayCount;
     total += key4 * mask;
     return total;
 }

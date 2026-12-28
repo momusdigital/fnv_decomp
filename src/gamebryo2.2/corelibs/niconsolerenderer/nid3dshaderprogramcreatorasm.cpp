@@ -80,7 +80,7 @@ bool PixelShaderCreator::CreateShaderProgram(PixelShaderInterface* shader)
     return true;
 }
 
-extern void* DAT_0126fa2c;
+extern void* g_pkD3DRenderer_0126fa2c_2;
 
 int NiShaderFactory_ReportError(int, int, const char*, long);
 
@@ -113,7 +113,7 @@ struct VertexShaderCreatorAsm
 };
 
 // @fnv 0x00e97980
-// src: XBOX_PDB 0x00e97980
+// src: XBOX_RETAIL_PDB 0x00e97980
 // pdb: NiD3DShaderProgramCreatorAsm::CreateVertexShaderFromFile | NiD3DShaderProgramCreatorAsm.obj | retail, upstream name already matches, high
 // pdb params: pcFileName, pcShaderName, __formal, __formal, hDecl, uiUsage, bSoftwareVP, bRecoverable
 // pdb locals: uiConstantSize, hShader, pkVertexShader, pvCode, uiCodeSize, pvConstantData
@@ -121,7 +121,7 @@ NiD3DVertexShader* VertexShaderCreatorAsm::NiD3DShaderProgramCreatorAsm_CreateVe
                                                         const char* pcEntryPoint, int iArg, void* hDecl,
                                                         unsigned int uiUsage, bool bSoftwareVP, int bRecoverable)
 {
-    NiD3DVertexShader* pkVertexShader = new NiD3DVertexShader(DAT_0126fa2c);
+    NiD3DVertexShader* pkVertexShader = new NiD3DVertexShader(g_pkD3DRenderer_0126fa2c_2);
     if (!pkVertexShader)
         return 0;
 
@@ -158,8 +158,8 @@ inline NiD3DPixelShader::NiD3DPixelShader(NiD3DRenderer* pkRenderer)
     : NiD3DShaderProgram(pkRenderer, 2), m_hShader(0)
 {}
 
-namespace fnv_00e97c60 {
-extern void* DAT_0126fa2c;
+namespace fnv_CreatePixelShaderFromFile {
+extern void* g_pkD3DRenderer_0126fa2c_2;
 int NiShaderFactory_ReportError(int, int, const char*, long);
 
 struct ShaderCreatorAsmStub
@@ -183,7 +183,7 @@ struct ShaderCreatorAsmStub
 
 // Creates a NiD3DPixelShader, loads its shader code, creates the handle, sets name/file/code/creator/handle, and returns it or 0 on failure.
 // @fnv 0x00e97c60
-// src: XBOX_PDB 0x00e97c60
+// src: XBOX_RETAIL_PDB 0x00e97c60
 // pdb: NiD3DShaderProgramCreatorAsm::CreatePixelShaderFromFile | NiD3DShaderProgramCreatorAsm.obj | retail, upstream name already matches, high
 // pdb params: pcFileName, pcShaderName, __formal, __formal, bRecoverable
 // pdb locals: uiConstantSize, hShader, pkPixelShader, pvCode, uiCodeSize, pvConstantData
@@ -191,7 +191,7 @@ NiD3DPixelShader* ShaderCreatorAsmStub::NiD3DShaderProgramCreatorAsm_CreatePixel
                                                          const char* pcEntryPoint, const char* pcShaderTarget,
                                                          int bRecoverable)
 {
-    NiD3DPixelShader* pkShader = new NiD3DPixelShader(static_cast<NiD3DRenderer*>(DAT_0126fa2c));
+    NiD3DPixelShader* pkShader = new NiD3DPixelShader(static_cast<NiD3DRenderer*>(g_pkD3DRenderer_0126fa2c_2));
     if (!pkShader)
         return 0;
 
@@ -220,9 +220,9 @@ NiD3DPixelShader* ShaderCreatorAsmStub::NiD3DShaderProgramCreatorAsm_CreatePixel
     pkShader->SetD3DPixelShader(hShader);
     return pkShader;
 }
-}  // namespace fnv_00e97c60
+}  // namespace fnv_CreatePixelShaderFromFile
 
-extern void* DAT_0126fa2c;
+extern void* g_pkD3DRenderer_0126fa2c_2;
 int NiShaderFactory_ReportError(int, int, const char*, long);
 struct Creator
 {
@@ -240,13 +240,13 @@ struct Creator
     NiD3DPixelShader* NiD3DShaderProgramCreatorAsm_CreatePixelShaderFromBuffer(void*, void*, void*, int, int, int);
 };
 // @fnv 0x00e97d80
-// src: XBOX_PDB 0x00e97d80
+// src: XBOX_RETAIL_PDB 0x00e97d80
 // pdb: NiD3DShaderProgramCreatorAsm::CreatePixelShaderFromBuffer | NiD3DShaderProgramCreatorAsm.obj | retail, upstream name already matches, high
 // pdb params: pvBuffer, uiBufferSize, pcShaderName, __formal, __formal, bRecoverable
 // pdb locals: uiConstantSize, hShader, pkPixelShader, pvCode, uiCodeSize, pvConstantData
 NiD3DPixelShader* Creator::NiD3DShaderProgramCreatorAsm_CreatePixelShaderFromBuffer(void* pvBuffer, void* uiBufferSize, void* pcShaderName, int d, int e, int bRecoverable)
 {
-    NiD3DPixelShader* shader = new NiD3DPixelShader(static_cast<NiD3DRenderer*>(DAT_0126fa2c));
+    NiD3DPixelShader* shader = new NiD3DPixelShader(static_cast<NiD3DRenderer*>(g_pkD3DRenderer_0126fa2c_2));
     if (!shader)
         return 0;
     GeometryRelatedType* first;
@@ -301,7 +301,7 @@ struct VertexShaderCreatorHLSL
 
 // Creates a NiD3DVertexShader, loads its shader code, builds the shader handle, and sets its name, code, creator, usage and declaration.
 // @fnv 0x00e97af0
-// src: XBOX_PDB 0x00e97af0
+// src: XBOX_RETAIL_PDB 0x00e97af0
 // pdb: NiD3DShaderProgramCreatorAsm::CreateVertexShaderFromBuffer | NiD3DShaderProgramCreatorAsm.obj | retail, upstream name already matches, high
 // pdb params: pvBuffer, uiBufferSize, pcShaderName, __formal, __formal, hDecl, uiUsage, bSoftwareVP, bRecoverable
 // pdb locals: uiConstantSize, hShader, pkVertexShader, pvCode, uiCodeSize, pvConstantData
@@ -310,7 +310,7 @@ NiD3DVertexShader* VertexShaderCreatorHLSL::NiD3DShaderProgramCreatorAsm_CreateV
                                                          const char* pcDefines, void* hDecl, unsigned int uiUsage,
                                                          bool bSoftwareVP, int bRecoverable)
 {
-    NiD3DVertexShader* pkVertexShader = new NiD3DVertexShader(DAT_0126fa2c);
+    NiD3DVertexShader* pkVertexShader = new NiD3DVertexShader(g_pkD3DRenderer_0126fa2c_2);
     if (!pkVertexShader)
         return 0;
 

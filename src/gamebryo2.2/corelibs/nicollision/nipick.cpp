@@ -55,6 +55,7 @@ bool NiPick::PerformPick(const NiPoint3& origin, const NiPoint3& direction, bool
 
 // Destructor for NiPick that calls Clear on the object's member.
 // @fnv 0x00e98fa0
+// src: XBOX_RETAIL_PDB 0x00e98fa0
 // pdb: NiPick::~NiPick | NiPick.obj | retail, upstream name already matches, high
 NiPick::~NiPick()
 {
@@ -69,7 +70,7 @@ NiPick::~NiPick()
 // pdb locals: ui
 void NiPick::Results::Clear() throw()
 {
-    m_ppVirtualMethodTable = DAT_010f16ec;
+    m_ppVirtualMethodTable = Results_vtable;
     for (unsigned int i = 0; i < m_usSize; ++i)
     {
         Record* record = m_pBase[i];
@@ -82,7 +83,7 @@ void NiPick::Results::Clear() throw()
             g_memoryManager.Deallocate(record);
         }
     }
-    m_ppVirtualMethodTable = DAT_010f16dc;
+    m_ppVirtualMethodTable = NiTArray_PAVRecord_NiPick_vtable;
     NiFree(m_pBase);
 }
 
@@ -98,25 +99,25 @@ void* __fastcall DestroyPickResults(NiPick::Results* results, void*, bool free)
     return results;
 }
 
-extern int DAT_0126fa60;
+extern int g_iCollisionSDMRefCount;
 void __cdecl InitNiStreamCallbacks();
 void __cdecl NiCollisionSDM_Shutdown();
 void __cdecl NiStaticDataManager_AddLibrary(void*, void*);
 
-struct FUN_00e99300_shell
+struct NiCollisionSDM
 {
     void* __thiscall NiCollisionSDM_NiCollisionSDM();
 };
 
-// Increments DAT_0126fa60 and, when the previous value was zero, registers InitNiStreamCallbacks and FUN_00e99260 via FUN_00aa2080; returns this.
+// Increments g_iCollisionSDMRefCount and, when the previous value was zero, registers InitNiStreamCallbacks and Shutdown via AddLibrary; returns this.
 // @fnv 0x00e99300
-// src: COMMUNITY 0x00e99300
+// src: XBOX_RETAIL_PDB 0x00e99300
 // pdb: NiCollisionSDM::NiCollisionSDM | NiCollisionSDM.obj | retail, upstream name already matches, high
-void* __thiscall FUN_00e99300_shell::NiCollisionSDM_NiCollisionSDM()
+void* __thiscall NiCollisionSDM::NiCollisionSDM_NiCollisionSDM()
 {
     void* result = this;
-    int iPreviousCount = DAT_0126fa60;
-    DAT_0126fa60 = DAT_0126fa60 + 1;
+    int iPreviousCount = g_iCollisionSDMRefCount;
+    g_iCollisionSDMRefCount = g_iCollisionSDMRefCount + 1;
     if (iPreviousCount == 0)
         NiStaticDataManager_AddLibrary((void*)InitNiStreamCallbacks, (void*)NiCollisionSDM_Shutdown);
     return result;
@@ -124,7 +125,7 @@ void* __thiscall FUN_00e99300_shell::NiCollisionSDM_NiCollisionSDM()
 
 void* __cdecl _NiMalloc(unsigned int);
 typedef void(__cdecl* PFN)();
-extern const char g_0126fab4_arg0[];
+extern const char NiCollisionData_ms_RTTI_arg0[];
 NiObject* __cdecl Runtime_CreateNode();
 void __cdecl NiRegisterBVStream();
 int* __cdecl NiCollisionConvert_ConvertToSphereBV_Fast(float, int*);
@@ -142,8 +143,8 @@ void __cdecl NiHalfSpaceBV_HalfSpaceCapsuleFindIntersect();
 void __cdecl IntersectPlanes();
 void __cdecl NiHalfSpaceBV_HalfSpaceTriFindIntersect();
 void __cdecl NiHalfSpaceBV_CreateFromStream();
-struct D_00e9e980;
-bool __cdecl NiUnionBV_UnionOtherTestIntersect(float, D_00e9e980*, void*, void*, void*);
+struct NiUnionBV_D;
+bool __cdecl NiUnionBV_UnionOtherTestIntersect(float, NiUnionBV_D*, void*, void*, void*);
 void __cdecl NiUnionBV_UnionUnionTestIntersect();
 void __cdecl NiUnionBV_UnionTriTestIntersect();
 void __cdecl NiUnionBV_UnionOtherFindIntersect();
@@ -167,41 +168,41 @@ void __cdecl IntersectsSphereAndBox();
 void __cdecl NiBoxBV_BoxBoxFindIntersect();
 void __cdecl CheckSweptSphereOverlap();
 void __cdecl IntersectSpheres();
-struct FUN_00eac170_Ret;
-FUN_00eac170_Ret* __cdecl NiSphereBV_CreateFromStream(NiStream&);
+struct NiSphereBV_Ret;
+NiSphereBV_Ret* __cdecl NiSphereBV_CreateFromStream(NiStream&);
 void __cdecl SphereTriangleSweepTest();
 void __cdecl SphereTriangleCollision();
 void __cdecl ReadObjB0();
-extern bool DAT_0126fa5c;
-extern PFN DAT_0126fa7c;
-extern PFN DAT_0126fa80;
-extern PFN DAT_0126fa84;
-extern PFN DAT_0126fa88;
-extern PFN DAT_0126fa8c;
-extern PFN DAT_0126fa90;
-extern PFN* DAT_0126fa94;
+extern bool g_bNiStreamCallbacksRegistered;
+extern PFN g_apfnBoundingVolumeLoaders;
+extern PFN g_pfnLoadBoxBV;
+extern PFN g_pfnLoadCapsuleBV;
+extern PFN g_pfnLoadFourthBVType;
+extern PFN g_pfnLoadUnionBV;
+extern PFN g_pfnLoadHalfSpaceBV;
+extern PFN* g_apfnTestIntersectTable;
 extern PFN* NiBoundingVolume_ms_pfnFindFuncTable; // src: XBOX_RETAIL_PDB 0x0126fa98 (old: DAT_0126fa98)
 extern PFN* NiBoundingVolume_ms_pfnTriTestFuncTable; // src: XBOX_RETAIL_PDB 0x0126fa9c (old: DAT_0126fa9c)
 extern PFN* NiBoundingVolume_ms_pfnTriFindFuncTable; // src: XBOX_RETAIL_PDB 0x0126faa0 (old: DAT_0126faa0)
-extern PFN DAT_0126faa4;
-extern PFN DAT_0126faa8;
-extern PFN DAT_0126faac;
+extern PFN g_pfnConvertToSphereBVFast;
+extern PFN g_pfnConvertToSphereBVSafe;
+extern PFN g_pfnConvertToBoxBV;
 
 // @fnv 0x00e98ff0
 // pdb: NiCollisionSDM::Init | NiCollisionSDM.obj | retail, object-file run extension, low
 // pdb locals: pFTF, uiSize, pFIF, pTIF, pTTF, uiSizeSqr
 void __cdecl InitNiStreamCallbacks()
 {
-    if (DAT_0126fa5c)
+    if (g_bNiStreamCallbacksRegistered)
         return;
-    DAT_0126fa5c = true;
-    NiStream::RegisterObjectLoader(g_0126fab4_arg0, Runtime_CreateNode);
-    DAT_0126fa80 = NiRegisterBVStream;
-    DAT_0126fa84 = NiCapsuleBV_CreateFromStream;
-    DAT_0126fa90 = NiHalfSpaceBV_CreateFromStream;
-    DAT_0126fa88 = ReadObjB0;
-    DAT_0126fa7c = (PFN)NiSphereBV_CreateFromStream;
-    DAT_0126fa8c = NiUnionBV_CreateFromStream;
+    g_bNiStreamCallbacksRegistered = true;
+    NiStream::RegisterObjectLoader(NiCollisionData_ms_RTTI_arg0, Runtime_CreateNode);
+    g_pfnLoadBoxBV = NiRegisterBVStream;
+    g_pfnLoadCapsuleBV = NiCapsuleBV_CreateFromStream;
+    g_pfnLoadHalfSpaceBV = NiHalfSpaceBV_CreateFromStream;
+    g_pfnLoadFourthBVType = ReadObjB0;
+    g_apfnBoundingVolumeLoaders = (PFN)NiSphereBV_CreateFromStream;
+    g_pfnLoadUnionBV = NiUnionBV_CreateFromStream;
 
     PFN* a = (PFN*)_NiMalloc(0x90);
     a[0] = CheckSweptSphereOverlap;
@@ -295,13 +296,13 @@ void __cdecl InitNiStreamCallbacks()
     pTableD[4] = NiUnionBV_UnionTriFindIntersect;
     pTableD[5] = NiHalfSpaceBV_HalfSpaceTriFindIntersect;
 
-    DAT_0126fa94 = a;
+    g_apfnTestIntersectTable = a;
     NiBoundingVolume_ms_pfnFindFuncTable = b;
     NiBoundingVolume_ms_pfnTriTestFuncTable = pTableC;
     NiBoundingVolume_ms_pfnTriFindFuncTable = pTableD;
-    DAT_0126faa4 = (PFN)NiCollisionConvert_ConvertToSphereBV_Fast;
-    DAT_0126faa8 = (PFN)NiCollisionConvert_ConvertToSphereBV_Safe;
-    DAT_0126faac = NiCollisionConvert_ConvertToBoxBV;
+    g_pfnConvertToSphereBVFast = (PFN)NiCollisionConvert_ConvertToSphereBV_Fast;
+    g_pfnConvertToSphereBVSafe = (PFN)NiCollisionConvert_ConvertToSphereBV_Safe;
+    g_pfnConvertToBoxBV = NiCollisionConvert_ConvertToBoxBV;
 }
 
 struct NiStreamUnreg
@@ -309,31 +310,31 @@ struct NiStreamUnreg
     static void UnregisterObjectLoader(const char*);
 };
 // @fnv 0x00e99260
-// src: COMMUNITY 0x00e99260
+// src: XBOX_RETAIL_PDB 0x00e99260
 // pdb: NiCollisionSDM::Shutdown | NiCollisionSDM.obj | retail, upstream name already matches, high
 void __cdecl NiCollisionSDM_Shutdown()
 {
-    if (DAT_0126fa5c)
+    if (g_bNiStreamCallbacksRegistered)
     {
-        DAT_0126fa5c = false;
-        NiStreamUnreg::UnregisterObjectLoader(g_0126fab4_arg0);
-        DAT_0126fa80 = 0;
-        DAT_0126fa84 = 0;
-        DAT_0126fa90 = 0;
-        DAT_0126fa88 = 0;
-        DAT_0126fa7c = 0;
-        DAT_0126fa8c = 0;
-        NiFree(DAT_0126fa94);
+        g_bNiStreamCallbacksRegistered = false;
+        NiStreamUnreg::UnregisterObjectLoader(NiCollisionData_ms_RTTI_arg0);
+        g_pfnLoadBoxBV = 0;
+        g_pfnLoadCapsuleBV = 0;
+        g_pfnLoadHalfSpaceBV = 0;
+        g_pfnLoadFourthBVType = 0;
+        g_apfnBoundingVolumeLoaders = 0;
+        g_pfnLoadUnionBV = 0;
+        NiFree(g_apfnTestIntersectTable);
         NiFree(NiBoundingVolume_ms_pfnFindFuncTable);
         NiFree(NiBoundingVolume_ms_pfnTriTestFuncTable);
         NiFree(NiBoundingVolume_ms_pfnTriFindFuncTable);
-        DAT_0126fa94 = 0;
+        g_apfnTestIntersectTable = 0;
         NiBoundingVolume_ms_pfnFindFuncTable = 0;
         NiBoundingVolume_ms_pfnTriTestFuncTable = 0;
         NiBoundingVolume_ms_pfnTriFindFuncTable = 0;
-        DAT_0126faa4 = 0;
-        DAT_0126faa8 = 0;
-        DAT_0126faac = 0;
+        g_pfnConvertToSphereBVFast = 0;
+        g_pfnConvertToSphereBVSafe = 0;
+        g_pfnConvertToBoxBV = 0;
     }
 }
 
@@ -403,15 +404,15 @@ class PickRecordPool
     unsigned short m_usGrowBy;
     unsigned int m_uiNext;
 
-    void FUN_00a90180(unsigned int uiMaxSize);
-    void FUN_00ba3aa0(unsigned int uiIndex, PooledPickRecord* const& pkElement);
+    void SetSize_00a90180(unsigned int uiMaxSize);
+    void SetAt(unsigned int uiIndex, PooledPickRecord* const& pkElement);
 
     unsigned int Add(PooledPickRecord* pkElement)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_00a90180(uiIndex + m_usGrowBy);
-        FUN_00ba3aa0(uiIndex, pkElement);
+            SetSize_00a90180(uiIndex + m_usGrowBy);
+        SetAt(uiIndex, pkElement);
         return uiIndex;
     }
 
@@ -420,6 +421,7 @@ class PickRecordPool
 
 // Returns the next PooledPickRecord from the pool, reusing an existing slot or allocating a new one when the pool is exhausted.
 // @fnv 0x00e99330
+// src: XBOX_RETAIL_PDB 0x00e99330
 // pdb: NiPick::Results::AddNew | NiCollisionTraversals.obj | retail, call graph (shared callers), high
 // pdb params: pObject
 // pdb locals: pkRecord

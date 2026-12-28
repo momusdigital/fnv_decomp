@@ -50,7 +50,7 @@ class hkObjE39E
 
 // For each point set in the array, adds its ray array to the statistics collector under the name "Points".
 // @fnv 0x00e39ee0
-// src: HAVOK_LIB 0x00e39ee0
+// src: XBOX_RETAIL_PDB 0x00e39ee0
 // pdb: hkpTyremarksInfo::calcContentStatistics | hkpTyremarksInfo.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void hkObjE39E::hkpTyremarksInfo_calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const throw()
@@ -64,11 +64,11 @@ struct hkSampleE39F
     hkVector4 m_vContactPosition;
     hkVector4 m_fVelocity;
 
-    float GetUnk1C_00e39e80() const;
+    float GetUnk1C() const;
 };
 
 // src: GUESS 0x00e39e80 (confidence: low)
-__declspec(noinline) float hkSampleE39F::GetUnk1C_00e39e80() const
+__declspec(noinline) float hkSampleE39F::GetUnk1C() const
 {
     return m_fVelocity.m_vComponents.m128_f32[3];
 }
@@ -85,14 +85,14 @@ class hkSampleRingE39F
     void addTyremarkPoint(const hkSampleE39F& sample);
 };
 
-// Copies sample into the slot at m_pFirstNode and advances it with wraparound, unless the sample and the previous slot both give 0 from FUN_00e39e80.
+// Copies sample into the slot at m_pFirstNode and advances it with wraparound, unless the sample and the previous slot both give 0 from GetUnk1C.
 // @fnv 0x00e39f50
 // src: XBOX_PDB 0x00e39f50
 // pdb: hkpTyremarksWheel::getTyremarkPoint | hkpTyremarksInfo.obj | debug, object-file run extension, low
 // pdb params: point
 void hkSampleRingE39F::addTyremarkPoint(const hkSampleE39F& sample)
 {
-    if (sample.GetUnk1C_00e39e80() == 0.0f && m_samples[(m_pFirstNode + m_pRayCursor - 1) % m_pRayCursor].GetUnk1C_00e39e80() == 0.0f)
+    if (sample.GetUnk1C() == 0.0f && m_samples[(m_pFirstNode + m_pRayCursor - 1) % m_pRayCursor].GetUnk1C() == 0.0f)
         return;
     hkSampleE39F& dst = m_samples[m_pFirstNode];
     dst.m_vContactPosition = sample.m_vContactPosition;

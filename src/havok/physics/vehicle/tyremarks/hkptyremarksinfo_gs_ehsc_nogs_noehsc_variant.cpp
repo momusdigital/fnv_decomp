@@ -20,7 +20,7 @@ __declspec(noinline) hkpTyremark* __thiscall hkpTyremarksWheel::ComputeIndex(int
     return &m_data[(m_iMaxNumTyremarks + index) % m_numTyremarks];
 }
 
-struct S00e39e90_Info
+struct hkpTyremarksInfo_Info
 {
     int unk00;
     int unk04;
@@ -32,10 +32,10 @@ struct S00e39e90_Info
 };
 
 // @fnv 0x00e39e90
-// src: HAVOK_SRC 0x00e39e90
+// src: XBOX_DEBUG_PDB 0x00e39e90
 // pdb: hkpTyremarksInfo::getWheelTyremarksStrips | hkpTyremarksInfo.obj | debug, upstream name already matches, high
 // pdb params: vehicle, wheel, strips_out
-void __thiscall S00e39e90_Info::hkpTyremarksInfo_getWheelTyremarksStrips(int vehicle, int wheelIndex, hkpTyremark* strips_out)
+void __thiscall hkpTyremarksInfo_Info::hkpTyremarksInfo_getWheelTyremarksStrips(int vehicle, int wheelIndex, hkpTyremark* strips_out)
 {
     hkpTyremarksWheel* wheel = m_kTyremarksWheels.m_data[wheelIndex];
     int n = wheel->m_numTyremarks;

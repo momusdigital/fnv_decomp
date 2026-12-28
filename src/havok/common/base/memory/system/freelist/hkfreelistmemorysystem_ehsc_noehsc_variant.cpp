@@ -8,17 +8,17 @@
 
 // src/havok/common/base/memory/system/freelist/hkfreelistmemorysystem.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/system/freelist/hkfreelistmemorysystem.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00cd06c0_t
+struct hkFreeListMemorySystem_View
 {
     void __thiscall hkFreeListMemorySystem_setAllocator(int a);
 };
-extern int DAT_010cacd0;
-struct FUN_00cd06a0
+extern int hkThreadMemory_vtable;
+struct hkThreadMemory
 {
     void* m_p00;
-    FUN_00cd06a0(int aiArg);
+    hkThreadMemory(int aiArg);
     void hkThreadMemory_releaseCachedMemory();
-    void UpdateFields_00cbf1a0();
+    void ConstructMemoryAllocator();
 };
 struct Inner
 {
@@ -47,7 +47,7 @@ struct Outer
     void hkFreeListMemorySystem_garbageCollect();
 };
 void __cdecl hkMemUtil_memSet(void*, int, unsigned int);
-struct FUN_00cd0940_record
+struct hkFreeListMemorySystem_record
 {
     virtual void slot00() = 0;
     virtual void slot01() = 0;
@@ -64,13 +64,13 @@ struct FUN_00cd0940_record
     virtual void slot12() = 0;
     virtual void slot13() = 0;
 };
-struct FUN_00cd0940_iface
+struct hkFreeListMemorySystem_iface
 {
     virtual void slot00() = 0;
     virtual void slot01() = 0;
     virtual void slot02(int, int) = 0;
 };
-struct FUN_00cd0940_shell
+struct threadQuit_Class
 {
     void __thiscall ResetRecordState(int* router, unsigned char flags);
 };
@@ -93,15 +93,15 @@ struct PtrArrayMember
         m_uCapacity = 0x80000000;
     }
 };
-struct FUN_00cd0c80
+struct hkMemorySystem__PrintStatisticsInput
 {
     int unk00;
     PtrArrayMember m_kFirst;
     PtrArrayMember m_kSecond;
 
-    ~FUN_00cd0c80() throw();
+    ~hkMemorySystem__PrintStatisticsInput() throw();
 };
-struct CallTarget_00cd1d80
+struct hkArrayBase__spliceInto_CallTarget
 {
     int hkArrayBase__spliceInto(int, int, int, int, int);
 };
@@ -113,7 +113,7 @@ struct SpawnedSub
 {
     int Compute();
 };
-struct FUN_00cd06f0_cls
+struct getMemoryStatistics_Class
 {
     void AccumulateSpawnedSubTotals(int* out);
 };
@@ -121,7 +121,7 @@ struct CD0730Object
 {
     virtual int hkFreeListMemorySystem_Func010(const void* info) const;
 };
-extern const char str_01094d90[];
+extern const char str_Main[];
 struct Gap040
 {
     int unk00;
@@ -190,7 +190,7 @@ struct Sub0b0c
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
 };
-struct FUN_00d5e960_t
+struct hkSolverAllocator
 {
     void __thiscall hkSolverAllocator_setBuffer(int vbuffer);
 };
@@ -219,24 +219,24 @@ struct Owner
     int f0b04;
     int unk0b08;
     Sub0b0c sub0b0c;
-    FUN_00d5e960_t cnt0b30;
+    hkSolverAllocator cnt0b30;
     Sub0b0c* hkFreeListMemorySystem_mainInit(const Pair* info, Flags flags);
 };
-extern "C" unsigned int DAT_012686cc;
-struct S_00cd0a60_sub8
+extern "C" unsigned int g_pFreeListMemorySystemInstance;
+struct hkFreeListMemorySystem_sub8
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
     int unk10;
-    void FUN_00d60500(int a1, int a2);
-    __forceinline S_00cd0a60_sub8()
+    void hkSystemMemoryBlockServer(int a1, int a2);
+    __forceinline hkFreeListMemorySystem_sub8()
     {
-        FUN_00d60500(0, 0);
+        hkSystemMemoryBlockServer(0, 0);
     }
 };
-struct S_00cd0a60_sub1c
+struct hkFreeListAllocator_sub1c
 {
     int unk00;
     int unk04;
@@ -917,35 +917,35 @@ struct S_00cd0a60_sub1c
     int unka90;
     int unka94;
     int unka98;
-    void hkFreeListAllocator_00d60270(S_00cd0a60_sub8* server);
-    __forceinline S_00cd0a60_sub1c(S_00cd0a60_sub8* a1)
+    void hkFreeListAllocator_Construct(hkFreeListMemorySystem_sub8* server);
+    __forceinline hkFreeListAllocator_sub1c(hkFreeListMemorySystem_sub8* a1)
     {
-        hkFreeListAllocator_00d60270(a1);
+        hkFreeListAllocator_Construct(a1);
     }
 };
-struct S_00cd0a60_VtBase
+struct hkMemoryAllocator_VtBase
 {
     virtual void v0();
     int unk04;
-    __forceinline S_00cd0a60_VtBase()
+    __forceinline hkMemoryAllocator_VtBase()
     {}
 };
-struct S_00cd0a60_Arr
+struct hkFreeListMemorySystem_Arr
 {
     int m_data;
     int m_iElementCount;
     unsigned int m_cap;
     int m_pTrailingData;
-    __forceinline S_00cd0a60_Arr() : m_data(0), m_iElementCount(0), m_cap(0x80000000u), m_pTrailingData(0)
+    __forceinline hkFreeListMemorySystem_Arr() : m_data(0), m_iElementCount(0), m_cap(0x80000000u), m_pTrailingData(0)
     {}
 };
-struct S_00cd0a60_Vt : S_00cd0a60_VtBase
+struct hkLeakDetectAllocator_Vt : hkMemoryAllocator_VtBase
 {
-    S_00cd0a60_Arr arr;
-    __forceinline S_00cd0a60_Vt()
+    hkFreeListMemorySystem_Arr arr;
+    __forceinline hkLeakDetectAllocator_Vt()
     {}
 };
-struct S_00cd0a60_sub0ad0
+struct hkCriticalSection_sub0ad0
 {
     int unk00;
     int unk04;
@@ -960,23 +960,23 @@ struct S_00cd0a60_sub0ad0
     int unk28;
     int unk2c;
     void hkCriticalSection_ctor(int a1);
-    __forceinline S_00cd0a60_sub0ad0()
+    __forceinline hkCriticalSection_sub0ad0()
     {
         hkCriticalSection_ctor(0);
     }
 };
-struct S_00cd0a60_sub0b00
+struct hkFreeListMemorySystem_sub0b00
 {
     int unk00;
     int unk04;
     int unk08;
-    void FUN_00cbbfa0();
-    __forceinline S_00cd0a60_sub0b00()
+    void ConstructSizeLimitPair();
+    __forceinline hkFreeListMemorySystem_sub0b00()
     {
-        FUN_00cbbfa0();
+        ConstructSizeLimitPair();
     }
 };
-struct S_00cd0a60_sub0b0c
+struct hkFreeListMemorySystem_sub0b0c
 {
     int unk00;
     int unk04;
@@ -988,12 +988,12 @@ struct S_00cd0a60_sub0b0c
     int unk1c;
     int unk20;
     void Clear();
-    __forceinline S_00cd0a60_sub0b0c()
+    __forceinline hkFreeListMemorySystem_sub0b0c()
     {
         Clear();
     }
 };
-struct S_00cd0a60_sub0b30
+struct hkFreeListMemorySystem_sub0b30
 {
     int unk00;
     int unk04;
@@ -1074,13 +1074,13 @@ struct S_00cd0a60_sub0b30
     int unk130;
     int unk134;
     int unk138;
-    void FUN_00d5e900();
-    __forceinline S_00cd0a60_sub0b30()
+    void hkSolverAllocator_View();
+    __forceinline hkFreeListMemorySystem_sub0b30()
     {
-        FUN_00d5e900();
+        hkSolverAllocator_View();
     }
 };
-struct S_00cd0a60_elem
+struct hkThreadMemory_elem
 {
     int unk00;
     int unk04;
@@ -1162,12 +1162,12 @@ struct S_00cd0a60_elem
     int unk134;
     void hkThreadMemory_hkThreadMemory();
 };
-struct S_00cd0a60_arr
+struct hkFreeListMemorySystem_arr
 {
-    S_00cd0a60_elem e[32];
-    __forceinline S_00cd0a60_arr()
+    hkThreadMemory_elem e[32];
+    __forceinline hkFreeListMemorySystem_arr()
     {
-        S_00cd0a60_elem* p = e;
+        hkThreadMemory_elem* p = e;
         for (int i = 31; i >= 0; --i)
         {
             p->hkThreadMemory_hkThreadMemory();
@@ -1178,30 +1178,30 @@ struct S_00cd0a60_arr
         }
     }
 };
-struct FUN_00cd0a60
+struct hkFreeListMemorySystem
 {
     virtual void v0();
     int unk04;
-    S_00cd0a60_sub8 m08;
-    S_00cd0a60_sub1c m1c;
-    S_00cd0a60_Vt vt;
-    S_00cd0a60_sub0ad0 m0ad0;
-    S_00cd0a60_sub0b00 m0b00;
-    S_00cd0a60_sub0b0c m0b0c;
-    S_00cd0a60_sub0b30 m0b30;
-    S_00cd0a60_arr arr;
-    S_00cd0a60_sub0ad0 m336c;
-    FUN_00cd0a60();
+    hkFreeListMemorySystem_sub8 m08;
+    hkFreeListAllocator_sub1c m1c;
+    hkLeakDetectAllocator_Vt vt;
+    hkCriticalSection_sub0ad0 m0ad0;
+    hkFreeListMemorySystem_sub0b00 m0b00;
+    hkFreeListMemorySystem_sub0b0c m0b0c;
+    hkFreeListMemorySystem_sub0b30 m0b30;
+    hkFreeListMemorySystem_arr arr;
+    hkCriticalSection_sub0ad0 m336c;
+    hkFreeListMemorySystem();
 };
 struct Helper
 {
-    void FUN_00cd09d0();
+    void hkFreeListMemorySystem_Destruct();
 };
-struct FUN_00cd0c70_cls
+struct DeleteFreeListMemorySystem_Class
 {
     int unk00;
 
-    FUN_00cd0c70_cls* EvaluateValue_00cd0c70(int aiUnused);
+    DeleteFreeListMemorySystem_Class* DeleteFreeListMemorySystem(int aiUnused);
 };
 struct CD07B0_Allocator
 {
@@ -1240,7 +1240,7 @@ struct CD07B0_Buffer
     }
     void hkSolverAllocator_setBuffer(int vbuffer, int bufferSize);
 };
-struct FUN_00cd07b0_cls
+struct mainQuit_Class
 {
     virtual void v00();
     virtual void v04();
@@ -1284,29 +1284,29 @@ struct FUN_00cd07b0_cls
 };
 
 #include <windows.h>
-extern int DAT_010cad74;
-extern int DAT_010cad0c;
-extern int DAT_010cacd0;
+extern int hkFreeListMemorySystem_vtable;
+extern int hkMemoryBlockServer_vtable;
+extern int hkThreadMemory_vtable;
 
 void __fastcall hkThreadMemory_releaseCachedMemory(void* self);
-void __fastcall UpdateFields_00cbf1a0(void* self);
+void __fastcall ConstructMemoryAllocator(void* self);
 void __fastcall ResetVftableAndDeleteCriticalSection(void* self);
 void __fastcall hkFreeListAllocator_dtor(void* self);
-void __fastcall SetVirtualTable_00cbbfe0(void* self);
+void __fastcall ConstructMemorySystem(void* self);
 
-struct Base_cd09d0
+struct hkFreeListMemorySystem_Base
 {
     void* m_vptr;
     int unk04;
     void* m_08;
     int unk0c, unk10, unk14, unk18;
-    ~Base_cd09d0()
+    ~hkFreeListMemorySystem_Base()
     {
-        m_08 = &DAT_010cad0c;
-        SetVirtualTable_00cbbfe0(this);
+        m_08 = &hkMemoryBlockServer_vtable;
+        ConstructMemorySystem(this);
     }
 };
-struct Mem1c_cd09d0
+struct hkFreeListMemorySystem_Mem1c
 {
     int unk0000, unk0004, unk0008, unk000c, unk0010, unk0014, unk0018, unk001c;
     int unk0020, unk0024, unk0028, unk002c, unk0030, unk0034, unk0038, unk003c;
@@ -1393,25 +1393,25 @@ struct Mem1c_cd09d0
     int unk0a40, unk0a44, unk0a48, unk0a4c, unk0a50, unk0a54, unk0a58, unk0a5c;
     int unk0a60, unk0a64, unk0a68, unk0a6c, unk0a70, unk0a74, unk0a78, unk0a7c;
     int unk0a80, unk0a84, unk0a88, unk0a8c, unk0a90, unk0a94, unk0a98;
-    ~Mem1c_cd09d0()
+    ~hkFreeListMemorySystem_Mem1c()
     {
         hkFreeListAllocator_dtor(this);
     }
 };
-struct MemAB8_cd09d0
+struct hkFreeListMemorySystem_MemAB8
 {
     int unk0000, unk0004, unk0008, unk000c, unk0010, unk0014;
     CRITICAL_SECTION m_kLock;
     int unk0030, unk0034, unk0038, unk003c, unk0040, unk0044, unk0048, unk004c;
     int unk0050, unk0054, unk0058, unk005c, unk0060, unk0064, unk0068, unk006c;
     int unk0070, unk0074;
-    ~MemAB8_cd09d0()
+    ~hkFreeListMemorySystem_MemAB8()
     {
         DeleteCriticalSection(&m_kLock);
-        UpdateFields_00cbf1a0(this);
+        ConstructMemoryAllocator(this);
     }
 };
-struct MemB30_cd09d0
+struct hkFreeListMemorySystem_MemB30
 {
     int unk0000, unk0004, unk0008, unk000c, unk0010, unk0014, unk0018, unk001c;
     int unk0020, unk0024, unk0028, unk002c, unk0030, unk0034, unk0038, unk003c;
@@ -1423,12 +1423,12 @@ struct MemB30_cd09d0
     int unk00e0, unk00e4, unk00e8, unk00ec, unk00f0, unk00f4, unk00f8, unk00fc;
     int unk0100, unk0104, unk0108, unk010c, unk0110, unk0114, unk0118, unk011c;
     int unk0120, unk0124, unk0128, unk012c, unk0130, unk0134, unk0138;
-    ~MemB30_cd09d0()
+    ~hkFreeListMemorySystem_MemB30()
     {
         ResetVftableAndDeleteCriticalSection(this);
     }
 };
-struct Block_cd09d0
+struct hkFreeListMemorySystem_Block
 {
     void* m_vptr;
     int unk0004, unk0008, unk000c, unk0010, unk0014, unk0018, unk001c, unk0020;
@@ -1441,29 +1441,30 @@ struct Block_cd09d0
     int unk00e4, unk00e8, unk00ec, unk00f0, unk00f4, unk00f8, unk00fc, unk0100;
     int unk0104, unk0108, unk010c, unk0110, unk0114, unk0118, unk011c, unk0120;
     int unk0124, unk0128, unk012c, unk0130, unk0134;
-    ~Block_cd09d0()
+    ~hkFreeListMemorySystem_Block()
     {
-        m_vptr = &DAT_010cacd0;
+        m_vptr = &hkThreadMemory_vtable;
         hkThreadMemory_releaseCachedMemory(this);
-        UpdateFields_00cbf1a0(this);
+        ConstructMemoryAllocator(this);
     }
 };
-class Pool_cd09d0 : public Base_cd09d0
+class hkFreeListMemorySystem_Pool : public hkFreeListMemorySystem_Base
 {
   public:
-    Mem1c_cd09d0 m_k1c;
-    MemAB8_cd09d0 m_kAB8;
-    MemB30_cd09d0 m_kB30;
-    Block_cd09d0 m_akBlocks[32];
+    hkFreeListMemorySystem_Mem1c m_k1c;
+    hkFreeListMemorySystem_MemAB8 m_kAB8;
+    hkFreeListMemorySystem_MemB30 m_kB30;
+    hkFreeListMemorySystem_Block m_akBlocks[32];
     CRITICAL_SECTION m_kLock;
-    ~Pool_cd09d0();
+    ~hkFreeListMemorySystem_Pool();
 };
 
 // @fnv 0x00cd09d0
+// src: XBOX_RETAIL_PDB 0x00cd09d0
 // pdb: hkFreeListMemorySystem::~hkFreeListMemorySystem | hkFreeListMemorySystem.obj | retail, object-file gap fill, high
-Pool_cd09d0::~Pool_cd09d0()
+hkFreeListMemorySystem_Pool::~hkFreeListMemorySystem_Pool()
 {
-    m_vptr = (void*)&DAT_010cad74;
-    *(volatile int*)&DAT_012686cc = 0;
+    m_vptr = (void*)&hkFreeListMemorySystem_vtable;
+    *(volatile int*)&g_pFreeListMemorySystemInstance = 0;
     DeleteCriticalSection(&m_kLock);
 }

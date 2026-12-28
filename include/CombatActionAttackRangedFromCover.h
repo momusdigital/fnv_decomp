@@ -10,6 +10,6 @@ class CombatActionAttackRangedFromCover : public CombatAction
 public:
     CombatActionAttackRangedFromCover(COMBAT_ACTION aeType);
 
-    void Execute_0097af70(CombatController* apCombatController, int aiActionValue);
-    float GetCost_0097b070(CombatController* apCombatController, int aiActionValue);
+    void Execute(CombatController* apCombatController, int aiActionValue);
+    float CombatActionAttackRangedFromCover_GetCost(CombatController* apCombatController, int aiActionValue);
 };

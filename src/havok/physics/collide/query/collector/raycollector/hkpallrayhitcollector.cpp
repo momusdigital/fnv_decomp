@@ -7,7 +7,7 @@
 
 void __cdecl hkAlgorithm_quickSortRecursive_hknpCollisionResult_hkAlgorithm_less_hknpCollisionResult(void* owner, int a2, int a3, int a4);
 
-class FUN_00c855f0_cls
+class hkpAllRayHitCollector_View
 {
   public:
     int unk00;
@@ -20,11 +20,11 @@ class FUN_00c855f0_cls
     void hknpAllHitsCollector_sortHits();
 };
 
-// If m_14 exceeds 1, calls FUN_00c852c0 on m_10 with 0 and m_14 - 1.
+// If m_14 exceeds 1, calls hkAlgorithm_quickSortRecursive_hknpCollisionResult_hkAlgorithm_less_hknpCollisionResult on m_10 with 0 and m_14 - 1.
 // @fnv 0x00c855f0
-// src: COMMUNITY 0x00c855f0
+// src: XBOX_RETAIL_PDB 0x00c855f0
 // pdb: hkpAllRayHitCollector::sortHits | hkpAllRayHitCollector.obj | retail, object-file run extension, high
-void FUN_00c855f0_cls::hknpAllHitsCollector_sortHits()
+void hkpAllRayHitCollector_View::hknpAllHitsCollector_sortHits()
 {
     union
     {
@@ -101,7 +101,7 @@ struct EntryListNode
     unsigned int m_uCapFlags;
 };
 
-struct FUN_00c85520_cls
+struct hkpAllRayHitCollector
 {
     int unk00;
     int unk04;
@@ -114,9 +114,10 @@ struct FUN_00c85520_cls
 
 // Grows the SpawnedEntry list if full, appends a new entry copying fields from apSource, and links it to the last ChainNode in apOwner.
 // @fnv 0x00c85520
+// src: XBOX_RETAIL_PDB 0x00c85520
 // pdb: hkpAllRayHitCollector::addRayHit | hkpAllRayHitCollector.obj | retail, vtable slot, high
 // pdb params: cdBody, hitInfo
-void FUN_00c85520_cls::AddEntry(ChainOwner* cdBody, SourceEntry* hitInfo)
+void hkpAllRayHitCollector::AddEntry(ChainOwner* cdBody, SourceEntry* hitInfo)
 {
     EntryListNode* pList = &m_kNode;
     hkMemoryRouter* pHolder = hkMemoryRouter_getInstance();

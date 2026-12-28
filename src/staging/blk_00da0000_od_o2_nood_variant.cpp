@@ -40,7 +40,7 @@ class ScratchOwner
 };
 
 // @fnv 0x00da7020
-// src: HAVOK_LIB 0x00da7020
+// src: XBOX_RETAIL_PDB 0x00da7020
 // pdb: hkListAgent3::registerAgent3 | hkpListAgent3.obj | retail, upstream name already matches, high
 // pdb params: dispatcher
 // pdb locals: f
@@ -59,46 +59,46 @@ void __cdecl hkListAgent3_registerAgent3(ScratchOwner* dispatcher)
     dispatcher->hkpCollisionDispatcher_registerAgent3(&s, -1, 9);
 }
 
-struct S00da0780_Member
+struct getVtablehkLocalFrameGroup_Member
 {
-    S00da0780_Member(FinishingFlag flag);  // FUN_00cb0a70
+    getVtablehkLocalFrameGroup_Member(FinishingFlag flag);  // ReturnSelf_Class
     int m_iWordAt00;
 };
 
-class __declspec(align(16)) S00da0780_Object
+class __declspec(align(16)) hkLocalFrameGroup
 {
   public:
-    S00da0780_Object(FinishingFlag flag) : m_kMember(flag)
+    hkLocalFrameGroup(FinishingFlag flag) : m_kMember(flag)
     {}
     virtual void vf00();
     int unk04;
-    S00da0780_Member m_kMember;
+    getVtablehkLocalFrameGroup_Member m_kMember;
     int unk0C;
 };
 
 // @fnv 0x00da0780
-// src: HAVOK_LIB 0x00da0780
+// src: HAVOK_SRC 0x00da0780
 // pdb: getVtablehkLocalFrameGroup | hkLocalFrameClass.obj | retail, upstream name already matches, high
 // pdb locals: u
 const void* __cdecl getVtablehkLocalFrameGroup()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00da0780_Object kObject(flag);
+    hkLocalFrameGroup kObject(flag);
     return *reinterpret_cast<const void**>(&kObject);
 }
 
-namespace fnv_00da07d0 {
-struct S00da07d0_Member
+namespace fnv_getVtablehkSimpleLocalFrame {
+struct getVtablehkSimpleLocalFrame_Member
 {
-    S00da07d0_Member(FinishingFlag flag);  // FUN_00cb0a70
+    getVtablehkSimpleLocalFrame_Member(FinishingFlag flag);  // ReturnSelf_Class
     int m_iWordAt00;
 };
 
-class __declspec(align(16)) S00da07d0_Object
+class __declspec(align(16)) hkSimpleLocalFrame
 {
   public:
-    S00da07d0_Object(FinishingFlag flag) : m_kMember(flag)
+    hkSimpleLocalFrame(FinishingFlag flag) : m_kMember(flag)
     {}
     virtual void vf00();
     int unk04;
@@ -125,26 +125,26 @@ class __declspec(align(16)) S00da07d0_Object
     int unk58;
     int unk5C;
     int unk60;
-    S00da07d0_Member m_kMember;
+    getVtablehkSimpleLocalFrame_Member m_kMember;
     int unk68;
     int unk6C;
 };
 
 // @fnv 0x00da07d0
-// src: HAVOK_LIB 0x00da07d0
+// src: HAVOK_SRC 0x00da07d0
 // pdb: getVtablehkSimpleLocalFrame | hkLocalFrameClass.obj | retail, upstream name already matches, high
 // pdb locals: u
 const void* __cdecl getVtablehkSimpleLocalFrame()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00da07d0_Object kObject(flag);
+    hkSimpleLocalFrame kObject(flag);
     return *reinterpret_cast<const void**>(&kObject);
 }
-}  // namespace fnv_00da07d0
+}  // namespace fnv_getVtablehkSimpleLocalFrame
 
 #include <xmmintrin.h>
-__declspec(align(16)) struct FUN_00da7180_cls
+__declspec(align(16)) struct AssignFields_Class
 {
     __m128 m_v00;
     __m128 m_v10;
@@ -154,12 +154,12 @@ __declspec(align(16)) struct FUN_00da7180_cls
     unsigned int m_i2C;
     unsigned int m_i30;
 
-    FUN_00da7180_cls* AssignFields_00da7180(const FUN_00da7180_cls* src);
+    AssignFields_Class* AssignFields(const AssignFields_Class* src);
 };
 
 // @fnv 0x00da7180
 // src: GUESS 0x00da7180 (confidence: low)
-FUN_00da7180_cls* FUN_00da7180_cls::AssignFields_00da7180(const FUN_00da7180_cls* src)
+AssignFields_Class* AssignFields_Class::AssignFields(const AssignFields_Class* src)
 {
     _mm_store_ps((float*)&m_v00, _mm_load_ps((const float*)&src->m_v00));
     _mm_store_ps((float*)&m_v10, _mm_load_ps((const float*)&src->m_v10));
@@ -171,17 +171,17 @@ FUN_00da7180_cls* FUN_00da7180_cls::AssignFields_00da7180(const FUN_00da7180_cls
     return this;
 }
 
-namespace fnv_00db7c40 {
-struct S00db7c40_Member
+namespace fnv_getVtablehkpPhysicsSystem {
+struct getVtablehkpPhysicsSystem_Member
 {
-    S00db7c40_Member(FinishingFlag flag);  // FUN_00cb0a70
+    getVtablehkpPhysicsSystem_Member(FinishingFlag flag);  // ReturnSelf_Class
     int m_iWordAt00;
 };
 
-class __declspec(align(16)) S00db7c40_Object
+class __declspec(align(16)) hkpPhysicsSystem
 {
   public:
-    S00db7c40_Object(FinishingFlag flag) : m_kMember(flag)
+    hkpPhysicsSystem(FinishingFlag flag) : m_kMember(flag)
     {}
     virtual void vf00();
     int unk04;
@@ -197,7 +197,7 @@ class __declspec(align(16)) S00db7c40_Object
     int unk2C;
     int unk30;
     int unk34;
-    S00db7c40_Member m_kMember;
+    getVtablehkpPhysicsSystem_Member m_kMember;
     int unk3C;
     int unk40;
     int unk44;
@@ -206,14 +206,14 @@ class __declspec(align(16)) S00db7c40_Object
 };
 
 // @fnv 0x00db7c40
-// src: HAVOK_LIB 0x00db7c40
+// src: HAVOK_SRC 0x00db7c40
 // pdb: getVtablehkpPhysicsSystem | hkpPhysicsSystemClass.obj | retail, upstream name already matches, high
 // pdb locals: u
 const void* __cdecl getVtablehkpPhysicsSystem()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
-    S00db7c40_Object kObject(flag);
+    hkpPhysicsSystem kObject(flag);
     return *reinterpret_cast<const void**>(&kObject);
 }
-}  // namespace fnv_00db7c40
+}  // namespace fnv_getVtablehkpPhysicsSystem

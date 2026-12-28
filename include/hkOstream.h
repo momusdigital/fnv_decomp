@@ -31,7 +31,7 @@ public:
     __declspec(nothrow) hkOstream& WriteName(const hkStringPtr& str) throw();
     void InvokeFromRequest(const InlineStorageString& str);
 
-    hkOstream* FUN_00cb1600(void* buf, int bufSize);
-    void FUN_00cc00e0();
-    __declspec(nothrow) hkOstream& ProcessAndReturnValue_00cc01c0(const char* str) throw();
+    hkOstream* hkErrStream_View(void* buf, int bufSize);
+    void hkOstream_View();
+    __declspec(nothrow) hkOstream& Append(const char* str) throw();
 };

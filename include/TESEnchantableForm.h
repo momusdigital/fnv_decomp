@@ -44,8 +44,8 @@ public:
     static unsigned short GetFormEnchantmentAmount(TESForm* form);
     unsigned short GetFormEnchantmentAmount();
     void SetFormEnchantmentAmount(unsigned short amount);
-    void FUN_00483170(unsigned short amount);
-    EnchantmentItem* FUN_00726070();
+    void SetFormEnchantmentAmount_00483170(unsigned short amount);
+    EnchantmentItem* BSstrcat_00726070();
 
     EnchantmentItem* pFormEnchanting; // src: XBOX_RETAIL_PDB +0x4 (old: m_pEnchantment)
     unsigned short iAmountofEnchantment; // src: XBOX_RETAIL_PDB +0x8 (old: m_usEnchantmentAmount)

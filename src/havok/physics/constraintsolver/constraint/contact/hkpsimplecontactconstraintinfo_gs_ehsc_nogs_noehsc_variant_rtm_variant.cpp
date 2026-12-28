@@ -81,7 +81,7 @@ extern "C" void __cdecl _hkSimpleContactConstraintDataAddALittleSurfaceViscosity
 extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleContactConstraintAtom*, Buffer*, int, int*);
 extern "C" void __cdecl hkSolverBuildJacobianFromAtomsNotContact(hkpSimpleContactConstraintAtom*, unsigned short, Buffer*, int*);
 extern "C" Buffer* __cdecl GetSharedBuffer();
-static void __cdecl Object_CopyData_00d6c5a0(hkpSimpleContactConstraintAtom* self, int* counter, Buffer* source);
+static void __cdecl AddViscosityAndBuildJacobian(hkpSimpleContactConstraintAtom* self, int* counter, Buffer* source);
 void __cdecl Caller(hkpSimpleContactConstraintAtom* self, int* counter);
 
 #include <xmmintrin.h>
@@ -118,8 +118,8 @@ template <typename T> __forceinline T min2(T x, T y)
 
 typedef const hkSimdReal& hkSimdRealParameter;
 
-extern const hkQuadReal DAT_010c44d0;
-extern const hkReal DAT_010c7948[];
+extern const hkQuadReal negateMask_010c44d0;
+extern const hkReal g_afByteToFloatTable[];
 
 
 
@@ -199,7 +199,7 @@ __forceinline void hkVector4::setCross(const hkVector4& v0, const hkVector4& v1)
 
 __forceinline void hkVector4::setNeg4(const hkVector4& v)
 {
-    m_vComponents = _mm_xor_ps(v.m_vComponents, DAT_010c44d0);
+    m_vComponents = _mm_xor_ps(v.m_vComponents, negateMask_010c44d0);
 }
 
 __forceinline void hkVector4::setAbs4(const hkVector4& v)
@@ -334,7 +334,7 @@ __forceinline hkReal hkContactPoint::getDistance() const
 __forceinline QuantizedFloat8::operator hkReal() const
 {
     // QuantizedFloat8 exposes its byte storage only through the conversion operator.
-    return DAT_010c7948[*reinterpret_cast<const hkUint8*>(this)];
+    return g_afByteToFloatTable[*reinterpret_cast<const hkUint8*>(this)];
 }
 
 __forceinline hkReal hkContactPointMaterial::getFriction() const
@@ -342,10 +342,10 @@ __forceinline hkReal hkContactPointMaterial::getFriction() const
     return m_friction;
 }
 
-extern const hkTransform DAT_01268370;
+extern const hkTransform g_kIdentityTransformC8C;
 __forceinline const hkTransform& __cdecl hkTransform::GetIdentityTransform()
 {
-    return DAT_01268370;
+    return g_kIdentityTransformC8C;
 }
 
 __forceinline void hkVector4::_setMul3(const hkRotation& a, const hkVector4& b)
@@ -808,8 +808,8 @@ __forceinline void addLastPosition(const hkVector4& pos, const hkVector4& dir, h
 }
 }
 
-extern hkReal DAT_011b6924;
-extern hkReal DAT_011b6928;
+extern hkReal g_fMaxDistanceRelaxRate;
+extern hkReal g_fDistanceOffsetRelaxFactor;
 
 __forceinline hkReal calculateRhs(const hkContactPoint* ccp, PhysicsMaterial& sr, hkReal distance, hkReal dt,
                                   int& solverResultsModified)
@@ -818,8 +818,8 @@ __forceinline hkReal calculateRhs(const hkContactPoint* ccp, PhysicsMaterial& sr
     hkReal RHS = distance - distanceOffset;
     const hkReal estimatedRHS = -sr.m_fImpulseLimit;
     const hkReal secondOrderError = estimatedRHS - RHS;
-    const hkReal maxDiff = dt * DAT_011b6924;
-    hkReal distanceOffsetRelaxation = MathUtilities::min2(-DAT_011b6928 * distanceOffset, maxDiff);
+    const hkReal maxDiff = dt * g_fMaxDistanceRelaxRate;
+    hkReal distanceOffsetRelaxation = MathUtilities::min2(-g_fDistanceOffsetRelaxFactor * distanceOffset, maxDiff);
     distanceOffset += distanceOffsetRelaxation;
     RHS -= distanceOffsetRelaxation;
     if (secondOrderError > 2.0 * distanceOffsetRelaxation + maxDiff)
@@ -832,7 +832,7 @@ __forceinline hkReal calculateRhs(const hkContactPoint* ccp, PhysicsMaterial& sr
 }
 
 // @fnv 0x00d72190
-// src: XBOX_PDB 0x00d72190
+// src: XBOX_RETAIL_PDB 0x00d72190
 // pdb: hkSimpleContactConstraintDataBuildJacobian | hkpSimpleContactConstraintInfo.obj | retail, upstream name already matches, high
 // pdb params: atom, in, writeHeaderSchemas, out
 // pdb locals: info, avgNormal, invNum, contacts, numContacts, assertBuf, ostr, jac0Initialized, prevRequestAccessorCheck, i, absNormal
@@ -917,7 +917,7 @@ extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian(hkpSimpleCont
                 {
                     const int typeAddon = 2;
                     sc->initSingleContact(*jac1Lin2Ang, typeAddon);
-                    jac1Lin2Ang->setUserValue(DAT_010c7948[maxImpulse]);
+                    jac1Lin2Ang->setUserValue(g_afByteToFloatTable[maxImpulse]);
                 }
             }
             else

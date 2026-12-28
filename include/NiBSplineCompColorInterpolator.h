@@ -24,7 +24,7 @@ public:
     void LoadFromStream(NiStream& stream);
     void* Destroy(unsigned int flags);
     void GetViewerStrings_00a519b0(NiTPrimitiveArray<char*>* strings);
-    NiBSplineCompColorInterpolator* CreateClone_00a51890(CloningProcess& cloning);
+    NiBSplineCompColorInterpolator* CreateClone(CloningProcess& cloning);
     char EvaluateColor(float time, void* unused, NiColorA* output);
 
     union

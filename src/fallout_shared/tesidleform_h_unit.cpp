@@ -5,6 +5,7 @@ void* __cdecl operator new(unsigned int);
 void __cdecl operator delete(void*);
 
 // @fnv 0x005fe770
+// src: XBOX_RETAIL_PDB 0x005fe770
 // pdb: TESIdleForm::CreateChildArray | TESIdleForm.obj | retail, call graph (shared callers), high
 NiFormArray* TESIdleForm::AssignParentPath()
 {

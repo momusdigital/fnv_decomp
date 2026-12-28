@@ -1,13 +1,13 @@
 // src/havok/physics/collide/shape/heightfield/storagesampledheightfield/hkpstoragesampledheightfieldshapeclass.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/storagesampledheightfield/hkpstoragesampledheightfieldshapeclass.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-struct S_00d49600_Vec
+struct hkpStorageSampledHeightFieldShape_getHeightAtImpl_Vec
 {
     float x;
     float y;
     float z;
 };
-struct S_00d49600
+struct hkpStorageSampledHeightFieldShape_getHeightAtImpl_Class
 {
     int unk00;
     int unk04;
@@ -33,7 +33,7 @@ struct S_00d49600
     int unk54;
     int unk58;
     int unk5C;
-    S_00d49600_Vec* unk60;
+    hkpStorageSampledHeightFieldShape_getHeightAtImpl_Vec* unk60;
     int unk64;
     int unk68;
     float unk6C;
@@ -42,7 +42,7 @@ struct S_00d49600
 // Returns the z component of the vector at unk60 indexed by (unk68 - z) * unk10 + x, plus unk6C.
 // @fnv 0x00d49600
 // src: XBOX_PDB 0x00d49600
-float S_00d49600::hkpStorageSampledHeightFieldShape_getHeightAtImpl(int x, int z)
+float hkpStorageSampledHeightFieldShape_getHeightAtImpl_Class::hkpStorageSampledHeightFieldShape_getHeightAtImpl(int x, int z)
 {
     return unk60[(unk68 - z) * unk10 + x].z + unk6C;
 }
@@ -66,14 +66,15 @@ struct CpuObject
 {
     unsigned int unk00;
     unsigned short size;
-    void FUN_00d496d0();
-    CpuObject* FUN_00d49630(unsigned int flags);
+    void hkBaseObject_View();
+    CpuObject* ScalarDeletingDestructor(unsigned int flags);
 };
 // @fnv 0x00d49630
+// src: EXE 0x00d49630
 // pdb: hkpStorageSampledHeightFieldShape::`scalar deleting destructor' | hkpStorageSampledHeightFieldShapeClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00d49630(unsigned int flags)
+CpuObject* CpuObject::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00d496d0();
+    hkBaseObject_View();
     if (flags & 1)
     {
         CpuAllocatorHolder* holder = hkMemoryRouter_getInstance();

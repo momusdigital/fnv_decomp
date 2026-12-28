@@ -32,11 +32,11 @@ static inline LocalM128 Dot3v(LocalM128 a, LocalM128 b)
     LocalM128 p = _mm_mul_ps(a, b);
     return _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p));
 }
-static inline LocalM128 Dot3_e4b570(LocalM128 p)
+static inline LocalM128 FindFacingTetraEdge(LocalM128 p)
 {
     return _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p));
 }
-int __cdecl Runtime_ProcessEntries_00e4b570(const LocalM128* point, const LocalM128* verts, float* out);
+int __cdecl FindFacingTetraEdge_00e4b570(const LocalM128* point, const LocalM128* verts, float* out);
 
 extern "C" double __cdecl sqrt(double);
 
@@ -48,8 +48,8 @@ struct Quaternion81
     float x, y, z, w;
 };
 // @fnv 0x00e52590
-// src: GUESS 0x00e52590 (confidence: low)
-void __cdecl Runtime_ComputeValues_00e52590(const Quaternion81* quaternion, unsigned char* packed)
+// src: GUESS 0x00e52590 (confidence: high)
+void __cdecl PackQuaternion40(const Quaternion81* quaternion, unsigned char* packed)
 {
     static float scale = static_cast<float>(sqrt(2.0)) * 2047.0;
     const float* components = &quaternion->x;

@@ -8,7 +8,7 @@ public:
     PkgObj* ExtraDataList_GetPackageExtra();
     FormObj* ExtraDataList_GetScript();
     short ExtraDataList_GetCount();
-    void* FUN_004459e0(unsigned int flags);
+    void* ItemChange_View(unsigned int flags);
 };
 #include "../../../include/BSSimpleArray.h"
 #include "../../../include/Tile.h"
@@ -31,48 +31,48 @@ struct G2
 {
     void AddHead(int**);
 };
-extern G2 g_011d8b54;
+extern G2 g_kInterfaceGlobalList;
 void AddToHeadList(int* arg);
-struct GlobalObject_00869f00
+struct ConstructNavMeshArray_GlobalObject
 {
     void Clear(bool bClear);
 };
-extern int DAT_010703b4;
-struct FUN_00723f30_shell : GlobalObject_00869f00
+extern int BSSimpleArray_PAVSpecialBookTextItem_SPECIALBookMenu_vtable;
+struct DestroySpecialBookTextItemArray_Class : ConstructNavMeshArray_GlobalObject
 {
-    void SetVtableAndProcessState_00723f30();
+    void DestroySpecialBookTextItemArray();
 };
 struct AX
 {
     void BSSimpleArray_float_1024_InitialSetup(unsigned int, unsigned int);
 };
-extern int DAT_010703c8;
-struct FUN_00723f50_shell : AX
+extern int BSSimpleArray_PAVSpecialBookButton_SPECIALBookMenu_vtable;
+struct InitializeArrayView_Class : AX
 {
     int* vtable;
     AX* InitializeArrayView();
 };
 void __cdecl _Deallocate(void*);
-struct FUN_00724140_shell
+struct Destroy_Class
 {
-    void __thiscall FUN_00722880();
+    void __thiscall DestroyListBoxRemovingAll_Class();
     void* __thiscall Destroy(unsigned int flags);
 };
-struct FUN_007a51c0_shell
+struct ListBox_TESChallenge_Class
 {
-    void FUN_007a51c0();
+    void ListBox_TESChallenge_Destruct();
 };
 void _Deallocate(void* p);
-struct FUN_007a61f0_shell
+struct ScalarDeletingDestructor_Class_007a61f0
 {
-    void* FUN_007a61f0(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_007a62e0_shell
+struct InitializeListBoxItem_Class_007a62e0
 {
     int a;
     int b;
     char c;
-    FUN_007a62e0_shell* __thiscall InitializeFields_007a62e0(int param2, int* param3);
+    InitializeListBoxItem_Class_007a62e0* __thiscall InitializeListBoxItem(int param2, int* param3);
 };
 struct RecursiveLock;
 struct NiAVObject;
@@ -86,68 +86,68 @@ struct ListboxSelectionCallView
     bool SetSelection(Tile* apItem, int apSelect);
     bool SetSelection_Thunk(Tile* apSelectItem);
 };
-struct FUN_007d8e80_shell
+struct ScalarDeletingDestructor_Class_007d8e80
 {
-    void* FUN_007d8e80(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
-void __fastcall FUN_007d6f80(void*);
+void __fastcall ListBox_StartMenu_Option(void*);
 void __cdecl _Deallocate(void*);
-struct FUN_007d8eb0_shell
+struct ScalarDeletingDestructor_Class_007d8eb0
 {
-    void __thiscall FUN_007d7d30();
-    void* __thiscall FUN_007d8eb0(unsigned int flags);
+    void __thiscall ListBox_BGSSaveLoadFileEntry_View();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
 void __cdecl _Deallocate(void*);
 struct ListBoxSortList
 {
     void __thiscall Sort(int(__cdecl* cmp)(void*, void*));
 };
-struct FUN_00721410_class
+struct Sort_Class
 {
     ListBoxSortList list;
     void __thiscall ListBox_enum_ActorValue_Index_Synchronize();
     void __thiscall ListBox_enum_ActorValue_Index_Sort(void* apCompareFn);
 };
-extern "C" char str_010703dc[];
-struct FUN_00723fa0_shell : AX
+extern "C" char str_0Br[];
+struct BSSimpleArray_LoveTesterMenu_LoveTesterTextItem_1024 : AX
 {
     int* vtable;
-    FUN_00723fa0_shell* __thiscall SetVirtualTableAndProcessState_00723fa0();
+    BSSimpleArray_LoveTesterMenu_LoveTesterTextItem_1024* __thiscall BSSimpleArray_LoveTesterMenu_LoveTesterTextItem_1024_Construct();
 };
-struct FUN_00723ff0_shell : AX
+struct Constructor_Class : AX
 {
     int* vtable;
-    FUN_00723ff0_shell* Constructor();
+    Constructor_Class* Constructor();
 };
-extern int DAT_01070404;
-struct FUN_00724070_shell : GlobalObject_00869f00
+extern int BSSimpleArray_PAVLoveTesterButton_LoveTesterMenu_vtable;
+struct DestroyLoveTesterButtonArray_Class : ConstructNavMeshArray_GlobalObject
 {
-    void SetVtableAndProcessState_00724070();
+    void DestroyLoveTesterButtonArray();
 };
-struct FUN_007241d0_shell : FUN_00723f30_shell
+struct BSSimpleArray_SPECIALBookMenu_SpecialBookTextItem_1024_View : DestroySpecialBookTextItemArray_Class
 {
-    void* __thiscall FUN_007241d0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00724290_shell
+struct BSSimpleArray_LoveTesterMenu_LoveTesterButton_1024
 {
-    void __thiscall SetVtableAndProcessState_00724070();
-    void* __thiscall FUN_00724290(unsigned int flags);
+    void __thiscall DestroyLoveTesterButtonArray();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_007242c0_shell
+struct ListBox_unsigned_int_GetFlag_Class
 {
     bool __thiscall ListBox_unsigned_int_GetFlag(unsigned int flags);
 };
 int GetTileValueID(const char*, int);
-extern int DAT_011d8cd8;
-extern int DAT_011d8cdc;
-void __cdecl ProcessEntries_00724930();
-struct FUN_00721bc0_shell
+extern int numFiltered_011d8cd8;
+extern int g_iListBoxReservedValue;
+void __cdecl Synchronize();
+struct Sort_Class_00721bc0
 {
     int x;
     void __thiscall SortEntriesAndRefresh(int(__cdecl* apCompareFn)(void*, void*));
-    void __thiscall ProcessEntries_00724930();
+    void __thiscall Synchronize();
 };
-struct FUN_00723030_Holder
+struct ListBox_StartMenu_Option_Holder
 {
     int _p0;
     int _p1;
@@ -155,160 +155,160 @@ struct FUN_00723030_Holder
     Tile* _t;
     bool IsTileMenu(Menu* p);
 };
-struct FUN_00725aa0_shell
+struct Synchronize_Class_00725aa0
 {
     void __thiscall ProcessSlots();
 };
-struct FUN_00723310_shell
+struct Sort_Class_00723310
 {
     ListBoxSortList list;
     void __thiscall SortListAndProcessSlots(int(__cdecl* apCompareFn)(void*, void*));
 };
-struct FUN_00723ac0_shell
+struct Sort_Class_00723ac0
 {
     void __thiscall ListBox_unsigned_int_Synchronize();
     void __thiscall ListBox_unsigned_int_Sort(void* apCompareFn);
 };
-struct FUN_00723f00_shell : AX
+struct BSSimpleArray_SPECIALBookMenu_SpecialBookTextItem_1024 : AX
 {
     int* vtable;
-    FUN_00723f00_shell* __thiscall SetVirtualTableAndProcessState_00723f00();
+    BSSimpleArray_SPECIALBookMenu_SpecialBookTextItem_1024* __thiscall BSSimpleArray_SPECIALBookMenu_SpecialBookTextItem_1024_Construct();
 };
-struct FUN_00723fd0_shell : GlobalObject_00869f00
+struct DestroyLoveTesterTextItemArray_Class : ConstructNavMeshArray_GlobalObject
 {
-    void __thiscall UpdateState_00723fd0();
+    void __thiscall DestroyLoveTesterTextItemArray();
 };
-struct FUN_00724090_shell
+struct ScalarDeletingDestructor_Class_00724090
 {
-    void __thiscall FUN_00721150();
-    void* __thiscall FUN_00724090(unsigned int flags);
+    void __thiscall ListBox_enum_ActorValue_Index_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00721920_shell
+struct CleanupMember_Class
 {
-    void __thiscall FUN_00721920();
+    void __thiscall ListBox_PerkRankData();
 };
-struct FUN_007240e0_shell
+struct ScalarDeletingDestructor_Class_007240e0
 {
-    void* __thiscall FUN_007240e0(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00724110_This
+struct ListBox_MiscStatManager_MiscStatID
 {
-    void __thiscall FUN_007220d0();
-    void* __thiscall FUN_00724110(unsigned int flags);
+    void __thiscall DestroyListBoxWithCleanup();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct S_00724170
+struct ListBox_TESReputation
 {
-    void __thiscall FUN_00723070();
-    void* __thiscall FUN_00724170(unsigned int flags);
+    void __thiscall DestroyReputationListBox_Class();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_007241a0_shell
+struct ScalarDeletingDestructor_Class_007241a0
 {
-    void __thiscall FUN_00723820();
-    void* __thiscall FUN_007241a0(unsigned int flags);
+    void __thiscall BelongsTo();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct Helper_00723fd0
+struct DestroyLoveTesterTextItemArray_Helper
 {
-    void __thiscall UpdateState_00723fd0();
+    void __thiscall DestroyLoveTesterTextItemArray();
 };
-struct FUN_00724230_shell
+struct BSSimpleArray_LoveTesterMenu_LoveTesterTextItem_1024_View
 {
-    void* __thiscall FUN_00724230(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_00724260_shell
+struct BSSimpleArray_LoveTesterMenu_LoveTesterLightBulbGlows_1024
 {
-    void __thiscall ResetVirtualTableAndClear_00724020();
-    void* __thiscall FUN_00724260(unsigned int flags);
+    void __thiscall ResetVirtualTableAndClear();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct Member_007a8b10
+struct MessageMenu_Member
 {
-    ~Member_007a8b10();
+    ~MessageMenu_Member();
 };
-struct FUN_007643c0_p07 : Member_007a8b10
+struct ListBox_int_p07 : MessageMenu_Member
 {
-    Member_007a8b10* __thiscall DestroySelf(unsigned int flags);
+    MessageMenu_Member* __thiscall DestroySelf(unsigned int flags);
 };
 struct ListBoxSortList;
-struct FUN_007a6480_shell
+struct Synchronize_Class_007a6480
 {
     void __thiscall ListBox_TESQuest_Synchronize();
 };
-struct FUN_007a22a0_shell
+struct Sort_Class_007a22a0
 {
-    void __thiscall SortEntriesAndRefresh_007a22a0(int(__cdecl* apCompareFn)(void*, void*));
+    void __thiscall Sort(int(__cdecl* apCompareFn)(void*, void*));
 };
-struct FUN_007a30a0_Holder
+struct GetTileAt_Holder
 {
     int* __thiscall FindNodeValue(int, unsigned char);
     int __thiscall ListBox_ItemChange_GetTileAt(int, unsigned char);
 };
-struct FUN_007a80e0_shell
+struct Synchronize_Class_007a80e0
 {
     int* __thiscall ListBox_TESChallenge_Synchronize();
 };
-struct FUN_007a5700_shell
+struct Sort_Class_007a5700
 {
     int* __thiscall SortEntriesAndInitializeSceneNodes(int(__cdecl* apCompareFn)(void*, void*));
 };
-struct FUN_007a1aa0_shell
+struct BSSimpleArray_BSStringT_char_1024
 {
     void BSSimpleArray_BSStringT_char_1024_dtor();
 };
-struct FUN_007a6100_shell : FUN_007a1aa0_shell
+struct BSSimpleArray_BSStringT_char_1024_View : BSSimpleArray_BSStringT_char_1024
 {
-    void* __thiscall FUN_007a6100(unsigned int flags);
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_007a6130_This
+struct ScalarDeletingDestructor_Class
 {
-    void __thiscall FUN_007a1d60();
-    void* __thiscall FUN_007a6130(unsigned int flags);
+    void __thiscall ListBox_TESQuest_Destruct();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_007a6190Owner
+struct ListBox_TESObjectREFR_Owner
 {
-    void __thiscall FUN_007a37b0();
-    void* __thiscall FUN_007a6190(unsigned int flags);
+    void __thiscall ListBox_TESObjectREFR();
+    void* __thiscall ScalarDeletingDestructor(unsigned int flags);
 };
-struct FUN_007a86b0_Item
+struct DeleteString_Item
 {
     int a;
     int b;
-    void __thiscall FUN_007a86b0(int);
+    void __thiscall DeleteString_007a86b0(int);
 };
-struct FUN_007a63b0_holder
+struct BSSimpleArray_BSStringT_char_1024_DestructItems_holder
 {
-    void __thiscall BSSimpleArray_BSStringT_char_1024_DestructItems(FUN_007a86b0_Item*, unsigned int);
+    void __thiscall BSSimpleArray_BSStringT_char_1024_DestructItems(DeleteString_Item*, unsigned int);
 };
-struct FUN_007a63f0_shell
+struct AllocateArrayStorage_Class
 {
-    void __thiscall UpdateState_007a63f0(unsigned int requested, unsigned int savedSize);
+    void __thiscall AllocateArrayStorage(unsigned int requested, unsigned int savedSize);
     void __thiscall ConstructElements(int, unsigned int);
 };
-struct FUN_007d9000_shell
+struct SetSelection_Class
 {
     void __thiscall ApplySelectionAction(int a, int b);
 };
-struct FUN_007d7a80_shell
+struct ListBox_StartMenu_Option_Select_Class
 {
     void __thiscall ListBox_StartMenu_Option_Select(int a);
 };
 void __cdecl UpdateSaveLoadList();
-struct FUN_007d8420_shell
+struct Sort_Class_007d8420
 {
     ListBoxSortList list;
     void __thiscall SortList(int(__cdecl* apCompareFn)(void*, void*));
     void __thiscall UpdateSaveLoadList();
 };
-struct FUN_007a6fa0_shell
+struct FindNodeValue_Class
 {
     int* __thiscall FindNodeValue(int* a, unsigned char b);
 };
-struct FUN_007d86c0_shell
+struct GetDataAt_Class
 {
     int* __thiscall ListBox_BGSSaveLoadFileEntry_GetDataAt(int* apItem, unsigned char apSelect);
 };
-float __cdecl FUN_004e4430(float);
-int __cdecl BSMAX_00647b70(int, int);
+float __cdecl RoundScaledValue_004e4430(float);
+int __cdecl MaxI_00647b70(int, int);
 int Tile_TextToTrait(const char*);
-struct ListBox_71ad30 : ListBoxBase
+struct ListBox_ItemChange_ListBox : ListBoxBase
 {
     void* pListItem;
     void* pListNext;
@@ -320,7 +320,7 @@ struct ListBox_71ad30 : ListBoxBase
     float m_fFirstListValue;
     void UpdateScrollPages();
 };
-struct FUN_007d8810_shell
+struct SetEnabled_Class_007d8810
 {
     void* m0;
     void* m4;
@@ -328,22 +328,22 @@ struct FUN_007d8810_shell
     Tile* mC;
     void __thiscall ListBox_BGSSaveLoadFileEntry_SetEnabled(bool abVal);
 };
-extern int DAT_011d95ac;
-extern int DAT_011d95b0;
-extern int DAT_011dac94;
-extern int DAT_011dac98;
-struct FUN_007240c0
+extern int numFiltered_011d95ac;
+extern int g_iInterfaceReservedValueA;
+extern int numFiltered_011dac94;
+extern int g_iInterfaceReservedValueC;
+struct ListBoxBase_View
 {
     int* vptr;
-    FUN_007240c0();
+    ListBoxBase_View();
 };
 struct ListBox_SetSelectedTile_shell
 {
     void __thiscall SetSelectedTile(Tile* apItem, bool apSelect);
 };
-extern int DAT_01070220;
-extern unsigned int _data_011c16bc;
-struct FUN_00721060 : FUN_007240c0
+extern int _ListBox_W4Index_ActorValue_vtable;
+extern unsigned int g_uiSharedDword;
+struct ListBox_enum_ActorValue_Index : ListBoxBase_View
 {
     SL sl;
     Tile* m_pListTile;
@@ -356,18 +356,18 @@ struct FUN_00721060 : FUN_007240c0
     float m_fThirdListValue;
     unsigned short usFlags;
 
-    FUN_00721060();
+    ListBox_enum_ActorValue_Index();
 };
 struct TileValue;
 Tile* __cdecl FindNamedTile(Tile* apTarget, const char* apName);
-extern "C" char str_0106f87c[];
-extern "C" char str_0106f884[];
-extern "C" char str_0106f88c[];
-extern "C" char str_0106f894[];
-extern "C" char str_0106f898[];
-extern "C" char str_0106f8ac[];
-extern "C" char str_0106f8c0[];
-struct FUN_00725c20_shell
+extern "C" char str_Right[];
+extern "C" char str_Left[];
+extern "C" char str_Bottom[];
+extern "C" char str_Top[];
+extern "C" char str_LbHighlightBox[];
+extern "C" char str_SelectedHeight[];
+extern "C" char str_HighlightY[];
+struct UpdateHighlightBoxPos_Class
 {
     char padding_000[0x0c];
     Tile* highlightTile;
@@ -375,13 +375,13 @@ struct FUN_00725c20_shell
 
     void __thiscall UpdateHighlightTiles();
 };
-struct FUN_007a6bd0_shell
+struct ListBox_BGSNote
 {
     char _base[0x0c];
     Tile* m_pListTile;
     bool __thiscall HasEnabledTrait();
 };
-struct FUN_007a79b0_shell
+struct ListBox_BGSQuestObjective
 {
     char _pad[12];
     Tile* m_pListTile;
@@ -389,7 +389,7 @@ struct FUN_007a79b0_shell
 };
 struct EntryProperty
 {
-    int FUN_0044ddc0();
+    int GetFlags_0044ddc0_2();
 };
 struct Entry
 {
@@ -401,15 +401,15 @@ struct ListboxListNodeView
 {
     Entry* item;
     ListboxListNodeView* next;
-    Entry** FUN_006815c0();
-    ListboxListNodeView* FUN_00726070();
+    Entry** GetItem_Class_006815c0();
+    ListboxListNodeView* BSstrcat_00726070();
 };
 struct TemporaryList : ListboxListNodeView
 {
     TemporaryList();
     ~TemporaryList();
-    void FUN_005ae3d0(Entry** item);
-    void FUN_00470470();
+    void AddHead_005ae3d0(Entry** item);
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
 };
 struct FunctionOwner
 {
@@ -419,20 +419,20 @@ struct FunctionOwner
     void ListBox_ItemChange_RemoveItemGroup(int entryType);
 };
 void __cdecl InterfaceManager_UnregisterListBox(void* apLB);
-struct SubObject_00721150
+struct ListBox_enum_ActorValue_Index_SubObject
 {
-    ~SubObject_00721150();
+    ~ListBox_enum_ActorValue_Index_SubObject();
 };
-struct FUN_00721150_cls
+struct ListBox_enum_ActorValue_Index_View
 {
-    virtual ~FUN_00721150_cls();
-    SubObject_00721150 m_04;
+    virtual ~ListBox_enum_ActorValue_Index_View();
+    ListBox_enum_ActorValue_Index_SubObject m_04;
 
     void __thiscall ListBox_enum_ActorValue_Index_RemoveAll();
 };
-extern "C" char str_01070244[];
+extern "C" char str_Enabled_01070244[];
 int __cdecl Tile_AddUserTrait(const char*, int);
-struct FUN_00721440_class
+struct Highlight_Class_00721440
 {
     int unk00;
     int unk04;
@@ -445,12 +445,12 @@ struct FUN_00721440_class
     void __thiscall ListBox_enum_ActorValue_Index_UpdateHighlightBoxPos();
     bool __thiscall SelectObject(Tile* apHighlightItem);
 };
-extern int DAT_010702ec;
-struct FUN_00721850_shell
+extern int _ListBox_PAUPerkRankData_vtable;
+struct ListBox_PerkRankData_Class_00721850
 {
     void __thiscall ListBox_ItemChange_SetFlag(int a, int b);
 };
-struct FUN_00721850_cls : FUN_007240c0
+struct ListBox_PerkRankData_Class : ListBoxBase_View
 {
     SL sl;
     Tile* m_pListTile;
@@ -463,34 +463,34 @@ struct FUN_00721850_cls : FUN_007240c0
     float m_fThirdListValue;
     unsigned short usFlags;
 
-    FUN_00721850_cls();
+    ListBox_PerkRankData_Class();
 };
-struct CleanupMember_00721920
+struct CleanupMember_CleanupMember
 {
-    ~CleanupMember_00721920();
+    ~CleanupMember_CleanupMember();
 };
-struct FUN_00721920
+struct ListBox_PerkRankData
 {
-    virtual ~FUN_00721920();
-    CleanupMember_00721920 cleanup;
-    void __thiscall ReleaseStorage_00721990();
+    virtual ~ListBox_PerkRankData();
+    CleanupMember_CleanupMember cleanup;
+    void __thiscall RemoveAll();
 };
 void __cdecl InterfaceManager_UnregisterListBox(void* apLB);
 void __cdecl InterfaceManager_UnregisterListBox(void* apLB);
-struct SubObj_007220d0
+struct DestroyListBoxWithCleanup_SubObj
 {
     int unk00;
-    ~SubObj_007220d0();
+    ~DestroyListBoxWithCleanup_SubObj();
 };
-class FUN_007220d0_cls
+class ListBox_enum_MiscStatManager_MiscStatID_View
 {
   public:
-    SubObj_007220d0 m_sub04;
+    DestroyListBoxWithCleanup_SubObj m_sub04;
 
     void Cleanup();
-    virtual ~FUN_007220d0_cls();
+    virtual ~ListBox_enum_MiscStatManager_MiscStatID_View();
 };
-extern bool DAT_011d8909;
+extern bool _s_bAllowDetach_011d8909;
 struct LBExtraObj
 {
     ~LBExtraObj();
@@ -503,10 +503,10 @@ struct LBItem
 struct LBNode
 {
     LBItem** GetItem();
-    void FUN_006ecd40(unsigned int flags);
+    void Initialize_006ecd40(unsigned int flags);
     ~LBNode();
 };
-LBNode* __fastcall FUN_00726070(LBNode* node);
+LBNode* __fastcall BSstrcat_00726070(LBNode* node);
 struct LBListBox
 {
     void* vtbl;
@@ -523,9 +523,9 @@ struct LBListBox
     unsigned short usItemCount;
     float m_fFirstListValue;
 };
-extern "C" char _DAT_01070244[];
+extern "C" char str_Enabled_01070244_2[];
 int __cdecl Tile_AddUserTrait(const char*, int);
-struct ListBox_7223a0
+struct ListBox_enum_MiscStatManager_MiscStatID_ListBox
 {
     int unk00;
     int unk04;
@@ -537,23 +537,23 @@ struct ListBox_7223a0
     void ListBox_enum_MiscStatManager_MiscStatID_UpdateHighlightBoxPos();
     bool ListBox_enum_MiscStatManager_MiscStatID_Highlight(Tile* apHighlightItem);
 };
-// FUN_007227b0: constructor of a object with a base (vptr), a member sub-object
+// ListBox_StatsMenu_StatusEffect::ListBox_StatsMenu_StatusEffect: constructor of a object with a base (vptr), a member sub-object
 // with its own ctor/dtor (state -1..0 EH frame), a few int/word/float fields and
 // a post-init call on this followed by a cdecl call with this.
-struct FUN_007227b0_sub
+struct ListBox_StatsMenu_StatusEffect_sub
 {
     int unk00;
     int unk04;
-    FUN_007227b0_sub();
-    ~FUN_007227b0_sub();
+    ListBox_StatsMenu_StatusEffect_sub();
+    ~ListBox_StatsMenu_StatusEffect_sub();
 };
-struct FUN_007227b0_target
+struct ListBox_StatsMenu_StatusEffect_target
 {
     void __thiscall ListBox_ItemChange_SetFlag(int, int);
 };
-struct FUN_007227b0_cls : FUN_007240c0
+struct ListBox_StatsMenu_StatusEffect_Class : ListBoxBase_View
 {
-    FUN_007227b0_sub sub;
+    ListBox_StatsMenu_StatusEffect_sub sub;
     int unk0c;
     int unk10;
     int unk14;
@@ -564,39 +564,39 @@ struct FUN_007227b0_cls : FUN_007240c0
     float f28;
     unsigned short w2c;
 
-    FUN_007227b0_cls();
+    ListBox_StatsMenu_StatusEffect_Class();
 };
-struct Member_00722880
+struct DestroyListBoxRemovingAll_Member
 {
-    ~Member_00722880();
+    ~DestroyListBoxRemovingAll_Member();
 };
-Member_00722880::~Member_00722880()
+DestroyListBoxRemovingAll_Member::~DestroyListBoxRemovingAll_Member()
 {}
-struct Helper_007228f0
+struct ListBox_StatsMenu_StatusEffect_Helper
 {
     void __thiscall Call();
 };
-void Helper_007228f0::Call()
+void ListBox_StatsMenu_StatusEffect_Helper::Call()
 {}
 void __cdecl InterfaceManager_UnregisterListBox(void*);
-struct FUN_00722880
+struct DestroyListBoxRemovingAll_Class
 {
-    virtual ~FUN_00722880();
-    Member_00722880 member4;
+    virtual ~DestroyListBoxRemovingAll_Class();
+    DestroyListBoxRemovingAll_Member member4;
 };
-struct FUN_0046ffb0
+struct DestroySimpleList_Class
 {
-    ~FUN_0046ffb0();
+    ~DestroySimpleList_Class();
 };
-struct FUN_00723070
+struct DestroyReputationListBox_Class
 {
-    virtual ~FUN_00723070();
-    FUN_0046ffb0 cleanupMember;
-    void ProcessEntries_007230e0();
+    virtual ~DestroyReputationListBox_Class();
+    DestroySimpleList_Class cleanupMember;
+    void RemoveAll();
 };
-void __cdecl InterfaceManager_UnregisterListBox(FUN_00723070* apLB);
-extern char DAT_0107038c;
-struct FUN_00723750 : FUN_007240c0, SL
+void __cdecl InterfaceManager_UnregisterListBox(DestroyReputationListBox_Class* apLB);
+extern char _ListBox_I_vtable;
+struct ListBox_unsigned_int : ListBoxBase_View, SL
 {
     int m_0c;
     int m_10;
@@ -608,21 +608,21 @@ struct FUN_00723750 : FUN_007240c0, SL
     float m_28;
     short m_2c;
 
-    FUN_00723750();
+    ListBox_unsigned_int();
     void ListBox_ItemChange_SetFlag(int a, int b);
 };
 void __cdecl InterfaceManager_UnregisterListBox(void* apLB);
-class Member_00723820
+class ListBox_unsigned_int_Member
 {
   public:
-    ~Member_00723820();
+    ~ListBox_unsigned_int_Member();
 };
-class FUN_00723820_cls
+class ListBox_unsigned_int_View
 {
   public:
-    virtual ~FUN_00723820_cls();
+    virtual ~ListBox_unsigned_int_View();
     void Reset();
-    Member_00723820 m_04;
+    ListBox_unsigned_int_Member m_04;
 };
 extern "C" const char kListBoxEnabled[];
 int __cdecl Tile_AddUserTrait(const char* pcTrait, int iIndex);
@@ -648,8 +648,8 @@ struct ListLink
 {
     ListItem* item;
     ListLink* next;
-    ListItem** FUN_006815c0();
-    ListLink* FUN_00726070();
+    ListItem** GetItem_Class_006815c0();
+    ListLink* BSstrcat_00726070();
 };
 struct ListOwner
 {
@@ -657,12 +657,12 @@ struct ListOwner
     ListLink head;
     bool ContainsKey(int key);
 };
-struct FUN_00724360_Item
+struct ListBox_enum_ActorValue_Index_Item
 {
-    int** FUN_006815c0();
-    void* FUN_00726070();
+    int** GetItem_Class_006815c0();
+    void* BSstrcat_00726070();
 };
-struct FUN_00724360_cls
+struct Synchronize_Class
 {
     int unk00;
     int unk04;
@@ -679,9 +679,9 @@ struct FUN_00724360_cls
     void ListBox_enum_ActorValue_Index_SetTotalListHeight();
     void ListBox_enum_ActorValue_Index_UpdateHighlightBoxPos();
 };
-extern "C" char str_01070244[];
+extern "C" char str_Enabled_01070244[];
 int __cdecl Tile_AddUserTrait(const char* name, int value);
-struct Owner_00724430
+struct ListBox_enum_ActorValue_Index_Owner
 {
     int unk00;
     int unk04;
@@ -689,18 +689,18 @@ struct Owner_00724430
     Tile* item;
     bool __thiscall ListBox_enum_ActorValue_Index_IsEnabled();
 };
-struct Item00724930
+struct ListBox_PerkRankData_Item
 {
     Tile* unk00;
     int unk04;
     unsigned char flag08;
 };
-struct Node00724930
+struct ListBox_PerkRankData_Node
 {
-    Item00724930** __thiscall FUN_006815c0();
-    Node00724930* __thiscall FUN_00726070();
+    ListBox_PerkRankData_Item** __thiscall GetItem_Class_006815c0();
+    ListBox_PerkRankData_Node* __thiscall BSstrcat_00726070();
 };
-struct FUN_00724930_cls
+struct Synchronize_Class_00724930
 {
     int unk00;
     int unk04;
@@ -714,12 +714,12 @@ struct FUN_00724930_cls
     float m_20;
 
     void __thiscall AccumulateTileHeight(Tile* apNewTile);
-    void __thiscall UpdateState_00724dd0();
+    void __thiscall SetTotalListHeight();
     void __thiscall UpdateTraitDisplay();
-    void ProcessEntries_00724930();
+    void Synchronize();
 };
-float __cdecl FUN_004e4430(float);
-int __cdecl BSMAX_00647b70(int, int);
+float __cdecl RoundScaledValue_004e4430(float);
+int __cdecl MaxI_00647b70(int, int);
 int Tile_TextToTrait(const char*);
 // 0x00726710 counts list entries at +0x04 using a tile at +0x0c; these are list-box scroll fields, not the VATSMenu layout.
 struct ScrollPageList
@@ -734,7 +734,7 @@ struct ScrollPageList
     int unk1C;
     float fTotal;
     unsigned int GetUnfilteredRaceCount();
-    void UpdateState_00724dd0();
+    void SetTotalListHeight();
 };
 struct OwnerProxy
 {
@@ -747,7 +747,7 @@ struct OwnerProxy
     unsigned int ListBox_enum_MiscStatManager_MiscStatID_NumUnfiltered();
     void ListBox_enum_MiscStatManager_MiscStatID_SetTotalListHeight();
 };
-struct FUN_007255a0_cls
+struct IsEnabled_Class
 {
     int unk00;
     int unk04;
@@ -756,9 +756,9 @@ struct FUN_007255a0_cls
     unsigned char HasEnabledTrait();
 };
 int __cdecl Tile_AddUserTrait(const char* name, int len);
-extern "C" char str_0106f90c[];
-extern "C" char str_0106f8f8[];
-struct S725970
+extern "C" char str_ScrollDelta[];
+extern "C" char str_NumberOfItems[];
+struct ListBox_StatsMenu_StatusEffect
 {
     int unk00;
     int unk04;
@@ -770,11 +770,11 @@ struct S725970
     int unk1C;
     float fVal;
     unsigned int GetUnfilteredRaceCount();
-    void UpdateState_00725970();
+    void ListBox_StatsMenu_StatusEffect_SetTotalListHeight();
 };
 extern "C" const char kListBoxEnabled[];
 int __cdecl Tile_AddUserTrait(const char* pcTrait, int iIndex);
-class B726160Menu
+class ListBox_unsigned_int_Menu
 {
   public:
     int unk00;
@@ -795,7 +795,7 @@ struct Section
     Section();
     ~Section();
 };
-struct FUN_00730810 : Parent
+struct ListBox_ItemChange : Parent
 {
     Section section;
     void* container;
@@ -807,27 +807,27 @@ struct FUN_00730810 : Parent
     float lastSelection;
     float lastScrollbar;
     unsigned short flags;
-    FUN_00730810();
+    ListBox_ItemChange();
     void __thiscall ListBox_ItemChange_SetFlag(int, int);
 };
-extern void* DAT_01070890;
-void __cdecl AddToHeadList(FUN_00730810*);
-struct FUN_00730e20_inner
+extern void* _ListBox_PAVItemChange_vtable;
+void __cdecl AddToHeadList(ListBox_ItemChange*);
+struct Tile_inner
 {
     bool IsTraitNonZero(void* apKey);
 };
-struct FUN_00730e20_cls
+struct ListBox_ItemChange_View
 {
     int m_00;
     int m_04;
     int m_08;
-    FUN_00730e20_inner* m_0c;
+    Tile_inner* m_0c;
     bool ListBox_ItemChange_IsEnabled();
 };
 int __cdecl Tile_AddUserTrait(const char* s, int n);
-extern "C" char _DAT_01070244[];
+extern "C" char str_Enabled_01070244_2[];
 int __cdecl Tile_AddUserTrait(const char*, int);
-struct Cls_764e40
+struct ListBox_int
 {
     int unk00;
     int unk04;
@@ -842,8 +842,8 @@ struct Item
 };
 struct Node
 {
-    Item** __thiscall FUN_006815c0();
-    Node* __thiscall FUN_00726070();
+    Item** __thiscall GetItem_Class_006815c0();
+    Node* __thiscall BSstrcat_00726070();
 };
 struct Owner
 {
@@ -851,14 +851,14 @@ struct Owner
     Node head;
     int* __thiscall FindItemData(int* key);
 };
-extern "C" char str_01070244[];
-struct FUN_007a23e0_cls
+extern "C" char str_Enabled_01070244[];
+struct ListBox_TESQuest
 {
     int unk00[4];
     Tile* m_10;
     bool HasEnabledTrait();
     bool __thiscall ContainsKey(Tile* arg);
-    void UpdateHighlightTraits_007a6600();
+    void UpdateHighlightBoxPos();
     bool ListBox_TESQuest_Destroy(Tile* apHighlightItem);
 };
 int __cdecl Tile_AddUserTrait(const char* name, int len);
@@ -878,10 +878,10 @@ class B7A27F0List
     B7A27F0List* m_pkNext;
 };
 void __cdecl AddToHeadList(void* pvListBox);
-class FUN_007a27f0_cls : public B7A27F0Base, public B7A27F0List
+class ConstructListBox_Class : public B7A27F0Base, public B7A27F0List
 {
   public:
-    FUN_007a27f0_cls();
+    ConstructListBox_Class();
     virtual void VFunc00();
 
     void SetSelectedTile(Tile* pkTile, bool bFlag);
@@ -897,16 +897,16 @@ class FUN_007a27f0_cls : public B7A27F0Base, public B7A27F0List
     float m_fItemHeight;
     short m_sFlags;
 };
-extern int DAT_01075594;
-struct FUN_007a36e0_m4
+extern int _ListBox_PAVTESObjectREFR_vtable;
+struct ListBox_TESObjectREFR_m4
 {
     int m_00;
-    FUN_007a36e0_m4();
-    ~FUN_007a36e0_m4();
+    ListBox_TESObjectREFR_m4();
+    ~ListBox_TESObjectREFR_m4();
 };
-struct FUN_007a36e0_cls : FUN_007240c0
+struct ListBox_TESObjectREFR_View : ListBoxBase_View
 {
-    FUN_007a36e0_m4 m_04;
+    ListBox_TESObjectREFR_m4 m_04;
     int m_08;
     int m_0c;
     int m_10;
@@ -920,17 +920,17 @@ struct FUN_007a36e0_cls : FUN_007240c0
 
     void ListBox_ItemChange_SetFlag(int a, int b);
 
-    FUN_007a36e0_cls();
+    ListBox_TESObjectREFR_View();
 };
-struct FUN_007a6310_Elem8
+struct ConstructElements_Elem8
 {
     int a;
     int b;
-    FUN_007a6310_Elem8();
+    ConstructElements_Elem8();
 };
 void* __cdecl operator new(unsigned int size, void* where);
 void __cdecl operator delete(void* p, void* where);
-struct FUN_007a6310_cls
+struct ConstructElements_Class
 {
     int unk00;
     int unk04;
@@ -938,9 +938,9 @@ struct FUN_007a6310_cls
     int unk0C;
     void __thiscall ConstructElements(int arr, unsigned int count);
 };
-extern "C" char str_01070244[];
+extern "C" char str_Enabled_01070244[];
 int __cdecl Tile_AddUserTrait(const char*, int);
-struct FUN_007a6550_shell
+struct IsEnabled_Class_007a6550
 {
     int unk00;
     int unk04;
@@ -950,7 +950,7 @@ struct FUN_007a6550_shell
     bool __thiscall HasEnabledTrait();
 };
 int Tile_AddUserTrait(const char* name, int len);
-struct FUN_007a7330_cls
+struct IsEnabled_Class_007a7330
 {
     int unk00;
     int unk04;
@@ -959,7 +959,7 @@ struct FUN_007a7330_cls
 
     unsigned char IsEnabled();
 };
-struct FUN_007a81b0_cls
+struct ListBox_TESChallenge_View
 {
     int m_00;
     int m_04;
@@ -968,24 +968,24 @@ struct FUN_007a81b0_cls
     bool IsEnabled();
 };
 int __cdecl Tile_AddUserTrait(const char* s, int n);
-extern int DAT_01077094;
-struct FUN_007240c0_Base
+extern int _ListBox_PAVBGSSaveLoadFileEntry_vtable;
+struct ConstructListBoxBase_Base
 {
     const void* vtbl00;
-    FUN_007240c0_Base();
+    ConstructListBoxBase_Base();
 };
-struct FUN_0096a2d0_List
+struct Init_List
 {
     int unk00;
     int unk04;
-    FUN_0096a2d0_List();
-    ~FUN_0096a2d0_List()
+    Init_List();
+    ~Init_List()
     {}
 };
 void __cdecl AddToHeadList(void* p);
-struct FUN_007d7c60 : FUN_007240c0_Base
+struct ListBox_BGSSaveLoadFileEntry : ConstructListBoxBase_Base
 {
-    FUN_0096a2d0_List list04;
+    Init_List list04;
     int unk0C;
     int unk10;
     int unk14;
@@ -995,25 +995,25 @@ struct FUN_007d7c60 : FUN_007240c0_Base
     float unk24;
     float unk28;
     short unk2C;
-    FUN_007d7c60();
+    ListBox_BGSSaveLoadFileEntry();
     void ListBox_ItemChange_SetFlag(void* tile, bool flag);
 };
-struct Member_0046ffb0
+struct DestroySimpleList_Member
 {
-    ~Member_0046ffb0();
+    ~DestroySimpleList_Member();
 };
-Member_0046ffb0::~Member_0046ffb0()
+DestroySimpleList_Member::~DestroySimpleList_Member()
 {}
 void __cdecl InterfaceManager_UnregisterListBox(void*);
-struct FUN_007d7d30
+struct ListBox_BGSSaveLoadFileEntry_View
 {
-    Member_0046ffb0 m;
+    DestroySimpleList_Member m;
     void ListBox_BGSSaveLoadFileEntry_RemoveAll();
-    virtual ~FUN_007d7d30();
+    virtual ~ListBox_BGSSaveLoadFileEntry_View();
 };
-void** __fastcall FUN_006815c0(void* node);
-void* __fastcall FUN_00726070(void* node);
-struct FUN_007d8da0_cls
+void** __fastcall GetItem_Class_006815c0(void* node);
+void* __fastcall BSstrcat_00726070(void* node);
+struct DeselectAll_Class
 {
     void ListBox_BGSSaveLoadFileEntry_DeselectAll(bool abUnfilteredOnly);
 };
@@ -1024,8 +1024,8 @@ struct SelectionList
     bool ContainsKey(Tile*);
     bool ApplySelectionAction(Tile* item, int action);
 };
-extern "C" char str_0106f90c[];
-extern "C" char str_0106f8f8[];
+extern "C" char str_ScrollDelta[];
+extern "C" char str_NumberOfItems[];
 struct HeightList
 {
     int unk00;
@@ -1037,11 +1037,11 @@ struct HeightList
     int unk18;
     int unk1c;
     float totalHeight;
-    unsigned int __thiscall FUN_007d9ee0();
+    unsigned int __thiscall CountUnfilteredItems();
     void __thiscall ListBox_StartMenu_Option_SetTotalListHeight();
 };
-float __cdecl FUN_004e4430(float);
-int __cdecl BSMAX_00647b70(int, int);
+float __cdecl RoundScaledValue_004e4430(float);
+int __cdecl MaxI_00647b70(int, int);
 int Tile_TextToTrait(const char*);
 struct ListBoxScrollBase
 {
@@ -1067,9 +1067,9 @@ struct OwnedRecord
 };
 struct OwnedRecordList
 {
-    OwnedRecord** FUN_006815c0();
-    OwnedRecordList* FUN_00726070();
-    void FUN_00470470();
+    OwnedRecord** GetItem_Class_006815c0();
+    OwnedRecordList* BSstrcat_00726070();
+    void BSSimpleList_VATS_COMMAND_RemoveAll();
     ~OwnedRecordList();
 };
 struct RecordList
@@ -1087,11 +1087,11 @@ struct InventoryEntry
     int count;
     void* extra;
     InventoryEntry();
-    int FUN_00726070();
+    int BSstrcat_00726070();
     TESBoundObject* GetObject();
     bool ItemChange_GetModSlots();
     void ItemChange_Copy2(InventoryEntry*);
-    void FUN_006ecd40(int);
+    void Initialize_006ecd40(int);
 };
 // pdb: class InventoryList, size 0x18 (here 0x1), bases: BSSimpleList<ItemChange *>, 3 members
 struct InventoryList
@@ -1136,8 +1136,8 @@ struct RemovalNode
     RemovalItem* item;
     RemovalNode* next;
     RemovalItem** GetItem();
-    RemovalNode* FUN_00726070();
-    void FUN_006ecd40(RemovalNode* next);
+    RemovalNode* BSstrcat_00726070();
+    void Initialize_006ecd40(RemovalNode* next);
     ~RemovalNode();
 };
 struct RemovalHeader
@@ -1157,10 +1157,10 @@ struct RemovalInterface
     void InterfaceManager_SetCurrentFocusTarget(Tile*, int, int);
 };
 RemovalInterface* InterfaceManager_GetSingleton();
-extern "C" char str_0106f8d0[];
-struct MenuBase_71f700
+extern "C" char str_NumFiltered[];
+struct Menu_MenuBase
 {
-    virtual ~MenuBase_71f700();
+    virtual ~Menu_MenuBase();
     int unk04;
     int unk08;
     int unk0c;
@@ -1171,27 +1171,27 @@ struct MenuBase_71f700
     int unk20;
     int unk24;
 };
-struct Elem_71f700
+struct ListBoxA_Elem
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    ~Elem_71f700();
+    ~ListBoxA_Elem();
 };
-struct List68_71f700
+struct ListBoxA_List68
 {
     int unk00;
     int unk04;
     int unk08;
-    ~List68_71f700();
+    ~ListBoxA_List68();
 };
-struct Owned_71f700
+struct ListBoxA_Owned
 {
     int unk00;
-    ~Owned_71f700();
+    ~ListBoxA_Owned();
 };
-struct Effects_71f700
+struct ListBoxA_Effects
 {
     int unk00;
     int unk04;
@@ -1256,9 +1256,9 @@ struct Effects_71f700
     int unkf0;
     int unkf4;
     int unkf8;
-    ~Effects_71f700();
+    ~ListBoxA_Effects();
 };
-struct ListBoxA_71f700
+struct ListBoxA_ListBoxA
 {
     int unk00;
     int unk04;
@@ -1272,9 +1272,9 @@ struct ListBoxA_71f700
     int unk24;
     int unk28;
     int unk2c;
-    ~ListBoxA_71f700();
+    ~ListBoxA_ListBoxA();
 };
-struct ListBoxB_71f700
+struct ListBoxA_ListBoxB
 {
     int unk00;
     int unk04;
@@ -1288,9 +1288,9 @@ struct ListBoxB_71f700
     int unk24;
     int unk28;
     int unk2c;
-    ~ListBoxB_71f700();
+    ~ListBoxA_ListBoxB();
 };
-struct ListBoxC_71f700
+struct ListBoxA_ListBoxC
 {
     int unk00;
     int unk04;
@@ -1304,9 +1304,9 @@ struct ListBoxC_71f700
     int unk24;
     int unk28;
     int unk2c;
-    ~ListBoxC_71f700();
+    ~ListBoxA_ListBoxC();
 };
-struct ListBoxD_71f700
+struct ListBoxA_ListBoxD
 {
     int unk00;
     int unk04;
@@ -1320,30 +1320,30 @@ struct ListBoxD_71f700
     int unk24;
     int unk28;
     int unk2c;
-    ~ListBoxD_71f700();
+    ~ListBoxA_ListBoxD();
 };
-struct ListBoxE_71f700
+struct ListBoxA_ListBoxE
 {
-    ~ListBoxE_71f700();
+    ~ListBoxA_ListBoxE();
 };
-extern int DAT_011dace0;
-void Object_UpdateFields_0071f8c0();
-struct FUN_0071f700 : MenuBase_71f700
+extern int ms_pInventoryMenu_011dace0;
+void DestroyBodyPartControllerInstance();
+struct StatsMenu_View : Menu_MenuBase
 {
-    Elem_71f700 elems[4];
-    List68_71f700 list68;
-    Owned_71f700* p74;
-    Owned_71f700* p78;
-    Owned_71f700* p7c;
-    Owned_71f700* p80;
-    Effects_71f700 effects;
-    ListBoxA_71f700 list180;
-    ListBoxA_71f700 list1b0;
-    ListBoxB_71f700 list1e0;
-    ListBoxC_71f700 list210;
-    ListBoxD_71f700 list240;
-    ListBoxE_71f700 list270;
-    virtual ~FUN_0071f700();
+    ListBoxA_Elem elems[4];
+    ListBoxA_List68 list68;
+    ListBoxA_Owned* p74;
+    ListBoxA_Owned* p78;
+    ListBoxA_Owned* p7c;
+    ListBoxA_Owned* p80;
+    ListBoxA_Effects effects;
+    ListBoxA_ListBoxA list180;
+    ListBoxA_ListBoxA list1b0;
+    ListBoxA_ListBoxB list1e0;
+    ListBoxA_ListBoxC list210;
+    ListBoxA_ListBoxD list240;
+    ListBoxA_ListBoxE list270;
+    virtual ~StatsMenu_View();
 };
 struct ItemS
 {
@@ -1352,10 +1352,10 @@ struct ItemS
 };
 struct NodeS
 {
-    ItemS** FUN_006815c0();
-    NodeS* FUN_00726070();
-    void FUN_006ecd40(unsigned int flags);
-    void* FUN_004702f0(unsigned int flags);
+    ItemS** GetItem_Class_006815c0();
+    NodeS* BSstrcat_00726070();
+    void Initialize_006ecd40(unsigned int flags);
+    void* scalar_deleting_dtor_Class(unsigned int flags);
 };
 struct OwnerS
 {
@@ -1382,8 +1382,8 @@ struct NavigationNode
 {
     NavigationItem* item;
     NavigationNode* next;
-    NavigationItem** FUN_006815c0();
-    NavigationNode* FUN_00726070();
+    NavigationItem** GetItem_Class_006815c0();
+    NavigationNode* BSstrcat_00726070();
 };
 struct NavigationBase
 {
@@ -1404,27 +1404,27 @@ struct NavigationList : NavigationBase, NavigationNode
     bool ListBox_enum_ActorValue_Index_IsEnabled();
     Tile* ListBox_enum_ActorValue_Index_GetHighlightTarget(unsigned int aeButton);
 };
-float __cdecl FUN_004bd510(float value, float step);
+float __cdecl RoundToNearestStep_004bd510(float value, float step);
 int __cdecl LBGetTraitID(const char* apName);
 struct LBClearList : LBListBox
 {
-    void UpdateState_00724dd0();
+    void SetTotalListHeight();
     void UpdateTraitDisplay();
-    void ReleaseStorage_00721990();
+    void RemoveAll();
 };
-float __cdecl FUN_004bd510(float a, float b);
-struct Item_721c60
+float __cdecl RoundToNearestStep_004bd510(float a, float b);
+struct GetHighlightTarget_Item
 {
     Tile* tile;
 };
-struct Node_721c60
+struct GetHighlightTarget_Node
 {
-    Item_721c60* item;
-    Node_721c60* next;
-    Item_721c60** FUN_006815c0();
-    Node_721c60* FUN_00726070();
+    GetHighlightTarget_Item* item;
+    GetHighlightTarget_Node* next;
+    GetHighlightTarget_Item** GetItem_Class_006815c0();
+    GetHighlightTarget_Node* BSstrcat_00726070();
 };
-struct Base_721c60
+struct ListBox_PerkRankData_Base
 {
     virtual void VFunc00();
     virtual void VFunc04();
@@ -1433,7 +1433,7 @@ struct Base_721c60
     virtual void VFunc10();
     virtual Tile* VFunc14(int index, bool flag);
 };
-struct Class_721c60 : Base_721c60, Node_721c60
+struct ListBox_PerkRankData_View : ListBox_PerkRankData_Base, GetHighlightTarget_Node
 {
     Tile* m_pScrollBar;
     Tile* m_pSelected;
@@ -1444,8 +1444,8 @@ struct Class_721c60 : Base_721c60, Node_721c60
     bool IsScrollBarTraitEnabled();
     Tile* ListBox_PerkRankData_HandleKeyboardInput(int aeButton);
 };
-extern int DAT_01070314;
-struct FUN_00722000 : FUN_007240c0
+extern int _ListBox_W4MiscStatID_MiscStatManager_vtable;
+struct ListBox_enum_MiscStatManager_MiscStatID : ListBoxBase_View
 {
     SL sl;
     Tile* m_pListTile;
@@ -1460,11 +1460,11 @@ struct FUN_00722000 : FUN_007240c0
 
     void ListBox_ItemChange_SetFlag(int, int);
 
-    FUN_00722000();
+    ListBox_enum_MiscStatManager_MiscStatID();
 };
-struct ListBox_007228f0 : LBListBox
+struct ListBox_StatsMenu_StatusEffect_ListBox : LBListBox
 {
-    void UpdateState_00725970();
+    void ListBox_StatsMenu_StatusEffect_SetTotalListHeight();
     void UpdateSpeechChallengeTrait();
     void ListBox_StatsMenu_StatusEffect_FreeAllTiles();
 };
@@ -1483,9 +1483,9 @@ struct ListBoxClear
     bool ListBox_unsigned_int_GetFlag(unsigned int flags);
     void UpdateScrollTraits();
     void UpdateHighlightTiles();
-    void ProcessEntries_007230e0();
+    void RemoveAll();
 };
-float __cdecl FUN_004bd510(float afValue, float afMin);
+float __cdecl RoundToNearestStep_004bd510(float afValue, float afMin);
 struct LBKItem
 {
     Tile* pTile;
@@ -1517,7 +1517,7 @@ struct LBKListBox : LBKBase, LBKNode
     bool IsEnabled();
     Tile* GetTileByKey(int aeButton);
 };
-float __cdecl FUN_004bd510(float value, float one);
+float __cdecl RoundToNearestStep_004bd510(float value, float one);
 struct ListBoxHelper
 {
     virtual void unk00();
@@ -1536,8 +1536,8 @@ struct ListBoxHelper
     Tile* ListBox_unsigned_int_GetHighlightTarget(int aeButton);
 };
 int __cdecl Tile_AddUserTrait(const char*, int);
-extern "C" char str_0106f87c[], str_0106f884[], str_0106f88c[], str_0106f894[], str_0106f898[], str_0106f8ac[],
-    str_0106f8c0[];
+extern "C" char str_Right[], str_Left[], str_Bottom[], str_Top[], str_LbHighlightBox[], str_SelectedHeight[],
+    str_HighlightY[];
 Tile* __cdecl FindNamedTile(Tile*, const char*);
 struct Item724
 {
@@ -1587,7 +1587,7 @@ class C4FD0ListBox
 
     bool ListBox_enum_MiscStatManager_MiscStatID_IsEnabled();
 };
-struct FUN_007254d0_t
+struct ListBox_StatsMenu_StatusEffect_View
 {
     int unk00;
     int unk04;
@@ -1596,7 +1596,7 @@ struct FUN_007254d0_t
     Tile* selected;
     void UpdateSpeechChallengeTrait();
 };
-struct FUN_00725b70_cls
+struct IsEnabled_Class_00725b70
 {
     int m_00;
     int m_04;
@@ -1645,19 +1645,19 @@ struct Value050
     void AppendFloatAction(int, float);
     void Tile_Value_SetFloat(int);
 };
-struct FUN_007a62e0
+struct InitializeListBoxItem_Class
 {
     Tile* tile;
     int data;
     bool flag;
-    FUN_007a62e0(Tile*, int*);
+    InitializeListBoxItem_Class(Tile*, int*);
 };
 struct List050
 {
-    FUN_007a62e0* item;
+    InitializeListBoxItem_Class* item;
     List050* next;
-    void BSSimpleList_ActiveEffect_Insert(FUN_007a62e0*, int);
-    void FUN_00905820(FUN_007a62e0* const&);
+    void BSSimpleList_ActiveEffect_Insert(InitializeListBoxItem_Class*, int);
+    void AddTail_00905820(InitializeListBoxItem_Class* const&);
 };
 struct Owner050
 {
@@ -1701,7 +1701,7 @@ struct ItemList
     void InsertSorted(BoxItem*, int(__cdecl*)(BoxItem*, BoxItem*));
     void AppendItem(BoxItem* const&);
 };
-extern "C" char str_0106f860[];
+extern "C" char _kListBoxNumFiltered[];
 int Tile_AddUserTrait(const char*, int);
 struct IntListBox
 {
@@ -1719,8 +1719,8 @@ struct IntListBox
     int __thiscall Count();
     Tile* ListBox_int_AddItem(int, const char*, int(__cdecl*)(BoxItem*, BoxItem*), const char*);
 };
-extern bool DAT_011d8909;
-extern "C" char str_0106f8d0[];
+extern bool _s_bAllowDetach_011d8909;
+extern "C" char str_NumFiltered[];
 int Tile_TextToTrait(const char*);
 struct ClearExtra
 {
@@ -1733,9 +1733,9 @@ struct ClearTileExtraPair
 };
 struct ClearNode
 {
-    ClearTileExtraPair** FUN_006815c0();
-    ClearNode* FUN_00726070();
-    void FUN_006ecd40(unsigned int);
+    ClearTileExtraPair** GetItem_Class_006815c0();
+    ClearNode* BSstrcat_00726070();
+    void Initialize_006ecd40(unsigned int);
     ~ClearNode();
 };
 struct ClearOwner
@@ -1754,27 +1754,27 @@ struct ClearOwner
     void Refresh();
     void ListBox_int_RemoveAll();
 };
-struct C764930Item
+struct ListBox_int_Item
 {
     Tile* m_pkTile;
     int unk04;
     bool m_bHidden;
 };
-class C764930ListNode
+class ListBox_int_ListNode
 {
   public:
-    C764930Item*& GetItem();
-    C764930ListNode* GetNext();
+    ListBox_int_Item*& GetItem();
+    ListBox_int_ListNode* GetNext();
 
-    C764930Item* m_pkItem;
-    C764930ListNode* m_pkNext;
+    ListBox_int_Item* m_pkItem;
+    ListBox_int_ListNode* m_pkNext;
 };
-class C764930MenuBase
+class ListBox_int_MenuBase
 {
   public:
-    virtual ~C764930MenuBase();
+    virtual ~ListBox_int_MenuBase();
 };
-class C764930ListMenu : public C764930MenuBase, public C764930ListNode
+class ListBox_int_ListMenu : public ListBox_int_MenuBase, public ListBox_int_ListNode
 {
   public:
     void AddTile(Tile* pkTile);
@@ -1791,7 +1791,7 @@ class C764930ListMenu : public C764930MenuBase, public C764930ListNode
     unsigned short unk1E;
     float m_fScroll;
 };
-struct Cls_764ef0
+struct ListBox_int_View
 {
     int unk00;
     int unk04;
@@ -1815,7 +1815,7 @@ struct ScrollList
     unsigned int GetUnfilteredCount();
     void ListBox_int_SetTotalListHeight();
 };
-class FUN_007a3ac0_ListBox
+class ListBox_TESObjectREFR_ListBox
 {
   public:
     void* vtbl;
@@ -1830,8 +1830,8 @@ class FUN_007a3ac0_ListBox
 
     bool ListBox_unsigned_int_GetFlag(unsigned int flags);
     void ListBox_TESObjectREFR_SetTotalListHeight();
-    void UpdateHighlightTraits_007a73e0();
-    void ProcessEntries_007a3ac0();
+    void ListBox_TESObjectREFR_UpdateHighlightBoxPos();
+    void RemoveAll();
 };
 struct NavItem
 {
@@ -1862,9 +1862,9 @@ struct Navigation
     int unk18;
     unsigned short count;
     bool Active();
-    Tile* ProcessEntries_007a4000(int aeButton);
+    Tile* GetHighlightTarget(int aeButton);
 };
-struct ListBox_7a6600
+struct ListBox_TESQuest_ListBox
 {
     int unk00;
     int unk04;
@@ -1872,7 +1872,7 @@ struct ListBox_7a6600
     Tile* highlightTile;
     Tile* selectedTile;
 
-    void __thiscall UpdateHighlightTraits_007a6600();
+    void __thiscall UpdateHighlightBoxPos();
 };
 // Whether the list box tile is enabled (trait id resolved once and cached).
 int __cdecl D7580TraitNameToID(const char* pcName, int iDefault);
@@ -1886,7 +1886,7 @@ class D7580ListBox
 
     bool ListBox_StartMenu_Option_IsEnabled();
 };
-extern "C" char str_0106f8d0[];
+extern "C" char str_NumFiltered[];
 struct P240Item
 {
     Tile* tile;
@@ -1897,8 +1897,8 @@ struct P240List
 {
     P240Item* item;
     P240List* next;
-    P240Item** FUN_006815c0();
-    P240List* FUN_00726070();
+    P240Item** GetItem_Class_006815c0();
+    P240List* BSstrcat_00726070();
 };
 struct P240Base
 {
@@ -1964,10 +1964,10 @@ struct ListBoxX
     void ListBox_BGSSaveLoadFileEntry_UpdateHighlightBoxPos();
 };
 struct ContNode;
-bool __fastcall FUN_008256d0(ContNode*);
-struct N6815c0
+bool __fastcall IsEmpty_Class_008256d0(ContNode*);
+struct GetItem_Class
 {
-    RemovalItem** FUN_006815c0();
+    RemovalItem** GetItem_Class_006815c0();
 };
 struct RList71a5 : RemovalList
 {
@@ -1981,10 +1981,10 @@ struct Node118
 {
     Item118* item;
     Node118* next;
-    Item118*& FUN_006815c0();
-    Node118* FUN_00726070();
+    Item118*& GetItem_Class_006815c0();
+    Node118* BSstrcat_00726070();
 };
-float FUN_004bd510(float, float);
+float RoundToNearestStep_004bd510(float, float);
 int Tile_TextToTrait(const char*);
 struct Box118
 {
@@ -2004,7 +2004,7 @@ struct Box118
 };
 
 
-extern MemoryManager DAT_011f6238;
+extern MemoryManager g_memoryManager_011f6238_2;
 class AGListItem
 {
   public:
@@ -2015,7 +2015,7 @@ class AGListItem
     {}
     static void* operator new(unsigned int uiSize)
     {
-        return DAT_011f6238.Game_DoHeapAlloc(uiSize);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(uiSize);
     }
     static void operator delete(void* p);
 };
@@ -2040,7 +2040,7 @@ class AGOwner
 };
 
 // @fnv 0x00a09130
-// src: COMMUNITY 0x00a09130
+// src: XBOX_RETAIL_PDB 0x00a09130
 // pdb: Tile::Value::AddAction | Tile.obj | retail, call graph, high
 // pdb params: aiActionType, afActionVal
 // pdb locals: ptail, pnewAction

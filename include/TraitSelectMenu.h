@@ -18,13 +18,13 @@ public:
 
     void __thiscall HandleTraitSelection(int, int);
     void __thiscall ClearTraitSelection();
-    int __thiscall GetMenuID_007e7ac0();
-    void __thiscall FUN_007e7b30();
-    bool __thiscall HasTiles_007e7da0();
+    int __thiscall ScalarDeletingDestructor();
+    void __thiscall TraitSelectMenu_Destruct();
+    bool __thiscall Init_007e7da0();
     void __thiscall SetTileByID(int, Tile*);
-    void __thiscall DoClick_007e7e30(int, Tile*);
-    void __thiscall DoEnter_007e8280(int, Tile*);
-    void __thiscall DoWheelMove_007e82b0(int, int);
+    void __thiscall DoClick(int, Tile*);
+    void __thiscall DoEnter(int, Tile*);
+    void __thiscall DoWheelMove(int, int);
     void __thiscall ScrollForm(float);
     void __thiscall SetScroll(int, bool);
     void __thiscall ClearCheckBox();

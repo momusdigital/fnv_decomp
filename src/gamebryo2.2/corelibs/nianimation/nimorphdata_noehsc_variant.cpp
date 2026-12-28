@@ -104,18 +104,19 @@ inline void* NiMemObject::operator new[](size_t size)
 
 typedef void*(__cdecl* KeyCreateFn)(NiStream& kStream, unsigned int uiNumKeys);
 typedef void(__cdecl* KeyFillFn)(void* pkKeys, unsigned int uiNumKeys, unsigned char ucSize);
-extern unsigned char DAT_011f3758[];
-extern KeyCreateFn DAT_011f3db0[];
-extern KeyFillFn DAT_011f3780[];
-int __cdecl FUN_00a305b0(char*, unsigned int, const char*, ...);
+extern unsigned char g_aucAnimationKeySizeTable[];
+extern KeyCreateFn g_apfnA26E20Create[];
+extern KeyFillFn g_apfnA26E20IsPosed[];
+int __cdecl NiSprintf_00a305b0(char*, unsigned int, const char*, ...);
 struct MorphKeyHelpers
 {
-    static unsigned char GetKeySize(unsigned int type) { return DAT_011f3758[type]; }
-    static KeyCreateFn GetCreate(unsigned int type) { return DAT_011f3db0[type]; }
-    static KeyFillFn GetFill(unsigned int type) { return DAT_011f3780[type]; }
+    static unsigned char GetKeySize(unsigned int type) { return g_aucAnimationKeySizeTable[type]; }
+    static KeyCreateFn GetCreate(unsigned int type) { return g_apfnA26E20Create[type]; }
+    static KeyFillFn GetFill(unsigned int type) { return g_apfnA26E20IsPosed[type]; }
 };
 
 // @fnv 0x00a41a40
+// src: XBOX_RETAIL_PDB 0x00a41a40
 // pdb: NiMorphData::LoadBinary | NiMorphData.obj | retail, string-set bridge, high
 // pdb params: stream
 // pdb locals: bRelativeTargets, uiI, uiNumKeys, aTargetVerts, acString, eType, pkMorphKeys, cf, ucSize, pkInterp, derived, uiJ
@@ -144,7 +145,7 @@ void __fastcall LoadMorphData(NiMorphData* self, int, NiStream& kStream)
                 pkInterp->Collapse();
             }
             char acName[256];
-            FUN_00a305b0(acName, 256, "MT %d", i);
+            NiSprintf_00a305b0(acName, 256, "MT %d", i);
             SetMorphTargetName(&self->m_aMorphTargets[i], static_cast<const char*>(acName));
             NiPoint3* pkVerts = new NiPoint3[self->m_uiNumVertsPerTarget];
             for (unsigned int j = 0; j < self->m_uiNumVertsPerTarget; ++j)

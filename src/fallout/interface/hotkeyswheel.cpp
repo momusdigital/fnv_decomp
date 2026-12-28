@@ -8,6 +8,7 @@
 #include "../../../include/ActorValueOwner.h" // the player's ActorValueOwner at +0xa4 (slots 2 and 7)
 
 // @fnv 0x00701740
+// src: XBOX_DEBUG_PDB 0x00701740
 // pdb: HotKeysWheel::GetVisible | HotKeysWheel.obj | debug, object-file gap fill, medium
 bool HotkeyWheelDisplay::GetVisible()
 {
@@ -15,6 +16,7 @@ bool HotkeyWheelDisplay::GetVisible()
 }
 
 // @fnv 0x00701760
+// src: XBOX_RETAIL_PDB 0x00701760
 // pdb: HotKeysWheel::SetVisible | HotKeysWheel.obj | retail, call graph, high
 // pdb params: abVisible
 void HotkeyWheelDisplay::SetVisible(bool abVisible)
@@ -29,6 +31,7 @@ void HotkeyWheelDisplay::SetVisible(bool abVisible)
 }
 
 // @fnv 0x00701610
+// src: XBOX_RETAIL_PDB 0x00701610
 // pdb: HotKeysWheel::Initialize | HotKeysWheel.obj | retail, unique string literal, high
 // pdb params: apWheel
 // pdb locals: strtemp, ihotkeyCt
@@ -37,26 +40,26 @@ void HotkeyWheelDisplay::Initialize(Tile* apWheel)
     BSStringT<char> itemName;
     if (!apWheel)
     {
-        Warning(DAT_0106eaa0);
+        Warning(str_HotKeyWheelHotKeyWheelBeing);
         return;
     }
 
     pWheel = apWheel;
     for (int i = 0; i < 8; ++i)
     {
-        itemName.PrintfString(DAT_0106ea94, i);
+        itemName.PrintfString(str_HKItem, i);
         pHotkeyTilesA[i] = pWheel->GetNamedChild(itemName.String());
     }
 
-    iUT_HighlightedHotkey = GetTileValueID(DAT_0106ea84, -1);
-    iUT_HighlightedText = GetTileValueID(DAT_0106ea74, -1);
+    iUT_HighlightedHotkey = GetTileValueID(str_SelectedHotkey, -1);
+    iUT_HighlightedText = GetTileValueID(str_SelectedText, -1);
     bSelectingHotkey = false;
     pWheel->Set(iUT_HighlightedHotkey, -1);
     pWheel->Set(iUT_HighlightedText, g_emptyTopicInfoPrompt, true);
 }
 
 // @fnv 0x00a24660
-// src: XBOX_PDB 0x00a24660
+// src: XBOX_RETAIL_PDB 0x00a24660
 // pdb: Controls::GetUserAction | XControls.obj | retail, upstream name already matches, high
 // pdb params: eAction, toggleFlags
 // pdb locals: iRetVal, uistateMask, MotionVec, imotion, fMotionMagnitude, fForward, fLateral
@@ -65,7 +68,7 @@ int InputManager::Controls_GetUserAction(int eAction, int toggleFlags)
     if (eAction < 28)
     {
         int result = 0;
-        if (DAT_011f35c8)
+        if (g_bPadInputActive)
             result = Controls_GetButtonState(3, controller[eAction], toggleFlags);
         else
         {
@@ -94,7 +97,7 @@ int InputManager::Controls_GetUserAction(int eAction, int toggleFlags)
         }
         return result;
     }
-    if (!DAT_011f35c8)
+    if (!g_bPadInputActive)
     {
         switch (eAction)
         {
@@ -117,9 +120,9 @@ int InputManager::Controls_GetUserAction(int eAction, int toggleFlags)
     return 0;
 }
 
-extern char DAT_01011584;
+extern char g_emptyTopicInfoPrompt_01011584;
 
-struct S_00701e00_Class
+struct HotKeysWheel
 {
     Tile* unk00;
     Tile* unk04[7];
@@ -134,14 +137,14 @@ struct S_00701e00_Class
 
 // Updates the owner with unk2c and a per-index item pointer (or a default), then stores index in unk28 and sets unk24 to 1 when index is non-negative.
 // @fnv 0x00701e00
-// src: XBOX_PDB 0x00701e00
+// src: XBOX_RETAIL_PDB 0x00701e00
 // pdb: HotKeysWheel::HighlightHotkey | HotKeysWheel.obj | retail, upstream name already matches, high
 // pdb params: aiIndex
-void S_00701e00_Class::HotKeysWheel_HighlightHotkey(int aiIndex)
+void HotKeysWheel::HotKeysWheel_HighlightHotkey(int aiIndex)
 {
-    unk00->FUN_00700320(unk2c, aiIndex);
+    unk00->Set_00700320(unk2c, aiIndex);
 
-    unk00->Tile_Set_00a01350(unk30, (aiIndex >= 0 && aiIndex != 1) ? unk04[aiIndex]->Tile_GetString(0xfc4) : &DAT_01011584,
+    unk00->Set_00a01350(unk30, (aiIndex >= 0 && aiIndex != 1) ? unk04[aiIndex]->Tile_GetString(0xfc4) : &g_emptyTopicInfoPrompt_01011584,
                         1);
 
     if (aiIndex >= 0)
@@ -156,7 +159,7 @@ int __cdecl HotkeyWheelProbeB(int, int);
 
 // Returns 1 if HotkeyWheelProbeA succeeds and any of HotkeyWheelProbeB(2/1/4/3, 0) is not -1, otherwise 0.
 // @fnv 0x00702140
-// src: XBOX_PDB 0x00702140
+// src: XBOX_RETAIL_PDB 0x00702140
 // pdb: HotKeysWheel::IsDPadPressed | HotKeysWheel.obj | retail, upstream name already matches, high
 unsigned char HotKeysWheel_IsDPadPressed()
 {
@@ -171,21 +174,21 @@ unsigned char HotKeysWheel_IsDPadPressed()
 
 struct Form
 {
-    int FUN_00401170();
+    int GetFormType_00401170();
     bool TESObjectWEAP_IsThrownWeapon();
 };
-// InventoryChanges EntryData::extendData list (BSSimpleList<ExtraDataList*>): FUN_00559450 returns field 0, FUN_006815c0 = GetItem
+// InventoryChanges EntryData::extendData list (BSSimpleList<ExtraDataList*>): ImageSpaceManager returns field 0, GetItem_Class_006815c0 = GetItem
 struct EntryExtendList
 {
-    void** FUN_006815c0();
+    void** GetItem_Class_006815c0();
 };
 struct Entry
 {
     EntryExtendList* Modelloader_GetReferencedThis();
-    Form* FUN_0044ddc0();
-    int FUN_00726070();
+    Form* GetFlags_0044ddc0_2();
+    int BSstrcat_00726070();
     bool ItemChange_GetWorn(bool);
-    Entry* FUN_004459e0(bool);
+    Entry* ItemChange_View(bool);
 };
 struct Inventory
 {
@@ -791,17 +794,17 @@ struct Player
     virtual void v3bc();
     virtual void v3c0();
     virtual void v3c4();
-    int GetAnimAction_008a7570();
+    int Actor_GetAnimAction();
     void Actor_QueueEquipObject(Form*, int, void*, int, int, int);
     void QueueUnEquipObject(Form*, int, void*, int, int, int);
     void PlayerCharacter_UpdatePlayer3d();
-    Process* FUN_008d8520();
+    Process* BSShaderNoLightingProperty_GetBaseTexture();
 };
-extern Player* DAT_011dea3c;
-Inventory* __cdecl FUN_004bf220(Player*);
-Form* __cdecl FUN_0058db10(int);
-extern Setting DAT_011d2af0;
-extern float DAT_010162c0;
+extern Player* g_thePlayer_011dea3c_2;
+Inventory* __cdecl GetInventoryChanges(Player*);
+Form* __cdecl GetDefaultObject(int);
+extern Setting sFullHealth;
+extern float kFloat_2_010162c0;
 bool __cdecl DispatchMessageToSink(const char*, int, const char*, const char*, float, bool);
 
 struct Wheel
@@ -809,49 +812,49 @@ struct Wheel
     void HotKeysWheel_UseHotkeyItem();
 };
 // @fnv 0x00701e80
-// src: XBOX_PDB 0x00701e80
+// src: XBOX_RETAIL_PDB 0x00701e80
 // pdb: HotKeysWheel::UseHotkeyItem | HotKeysWheel.obj | retail, upstream name already matches, high
 // pdb locals: pinventory, pitem, bisThrownWeap, pextra
 void Wheel::HotKeysWheel_UseHotkeyItem()
 {
-    Inventory* inv3 = FUN_004bf220(DAT_011dea3c);
+    Inventory* inv3 = GetInventoryChanges(g_thePlayer_011dea3c_2);
     Entry* entry5 = inv3 ? inv3->InventoryChanges_GetHotKeyItem(*(int*)((char*)this + 0x28)) : 0;
-    void* extra = entry5 && entry5->Modelloader_GetReferencedThis() ? *entry5->Modelloader_GetReferencedThis()->FUN_006815c0() : 0;
+    void* extra = entry5 && entry5->Modelloader_GetReferencedThis() ? *entry5->Modelloader_GetReferencedThis()->GetItem_Class_006815c0() : 0;
     bool ammo4 =
-        (entry5 && entry5->FUN_0044ddc0()->FUN_00401170() == 0x28 && entry5->FUN_0044ddc0()->TESObjectWEAP_IsThrownWeapon()) ? 1 : 0;
+        (entry5 && entry5->GetFlags_0044ddc0_2()->GetFormType_00401170() == 0x28 && entry5->GetFlags_0044ddc0_2()->TESObjectWEAP_IsThrownWeapon()) ? 1 : 0;
     if (!*((unsigned char*)this + 0x24) || !inv3 || !entry5)
         return;
-    if (DAT_011dea3c->GetAnimAction_008a7570() != -1 && entry5->FUN_0044ddc0()->FUN_00401170() == 0x18)
+    if (g_thePlayer_011dea3c_2->Actor_GetAnimAction() != -1 && entry5->GetFlags_0044ddc0_2()->GetFormType_00401170() == 0x18)
         return;
-    if (DAT_011dea3c->GetAnimAction_008a7570() != -1 && entry5->FUN_0044ddc0()->FUN_00401170() == 0x28)
+    if (g_thePlayer_011dea3c_2->Actor_GetAnimAction() != -1 && entry5->GetFlags_0044ddc0_2()->GetFormType_00401170() == 0x28)
         return;
-    if (entry5->FUN_0044ddc0() == FUN_0058db10(0) && ((ActorValueOwner*)((char*)DAT_011dea3c + 0xa4))->GetActorValue((ActorValue::Index)0x10) ==
-                                                         ((ActorValueOwner*)((char*)DAT_011dea3c + 0xa4))->GetPermanentActorValue((ActorValue::Index)0x10))
+    if (entry5->GetFlags_0044ddc0_2() == GetDefaultObject(0) && ((ActorValueOwner*)((char*)g_thePlayer_011dea3c_2 + 0xa4))->GetActorValue((ActorValue::Index)0x10) ==
+                                                         ((ActorValueOwner*)((char*)g_thePlayer_011dea3c_2 + 0xa4))->GetPermanentActorValue((ActorValue::Index)0x10))
     {
-        DispatchMessageToSink(DAT_011d2af0.FUN_004c69f0(), 0, 0, 0, DAT_010162c0, false);
+        DispatchMessageToSink(sFullHealth.GetString_004c69f0(), 0, 0, 0, kFloat_2_010162c0, false);
         return;
     }
     else
     {
         if (!entry5->ItemChange_GetWorn(false))
-            DAT_011dea3c->Actor_QueueEquipObject(entry5->FUN_0044ddc0(), ammo4 ? entry5->FUN_00726070() : 1, extra, 0, 0, 1);
+            g_thePlayer_011dea3c_2->Actor_QueueEquipObject(entry5->GetFlags_0044ddc0_2(), ammo4 ? entry5->BSstrcat_00726070() : 1, extra, 0, 0, 1);
         else
-            DAT_011dea3c->QueueUnEquipObject(entry5->FUN_0044ddc0(), ammo4 ? entry5->FUN_00726070() : 1, extra, 0, 0, 1);
+            g_thePlayer_011dea3c_2->QueueUnEquipObject(entry5->GetFlags_0044ddc0_2(), ammo4 ? entry5->BSstrcat_00726070() : 1, extra, 0, 0, 1);
     }
-    DAT_011dea3c->PlayerCharacter_UpdatePlayer3d();
-    DAT_011dea3c->FUN_008d8520()->v580(1, 0, 0);
-    DAT_011dea3c->v3c4();
+    g_thePlayer_011dea3c_2->PlayerCharacter_UpdatePlayer3d();
+    g_thePlayer_011dea3c_2->BSShaderNoLightingProperty_GetBaseTexture()->v580(1, 0, 0);
+    g_thePlayer_011dea3c_2->v3c4();
     Entry* cleanup4 = entry5;
     Entry* target = cleanup4;
-    target ? target->FUN_004459e0(true) : 0;
+    target ? target->ItemChange_View(true) : 0;
 }
 
 class InventoryItem
 {
   public:
-    void* FUN_004459e0(int);
+    void* ItemChange_View(int);
     TESBoundObject* GetObject();
-    int FUN_00726070();
+    int BSstrcat_00726070();
     const char* GetTargetFullName();
 };
 
@@ -877,7 +880,7 @@ struct HotkeyWheelUpdate : HotkeyWheelDisplay
 
 // Updates hotkey slot tiles with item icons, assigned state, and count labels from the player's inventory changes.
 // @fnv 0x007017b0
-// src: XBOX_PDB 0x007017b0
+// src: XBOX_RETAIL_PDB 0x007017b0
 // pdb: HotKeysWheel::UpdateHotkeyList | HotKeysWheel.obj | retail, string-set bridge, high
 // pdb locals: pinventory, strtemp, ihotkeyCt, pcurrHotkeyedItem
 void HotkeyWheelUpdate::HotKeysWheel_UpdateHotkeyList()
@@ -898,9 +901,9 @@ void HotkeyWheelUpdate::HotKeysWheel_UpdateHotkeyList()
                 str3 += GetEquipTypeIconFilename(BGSEquipType::GetEquipType(item3->GetObject()));
                 this->pHotkeyTilesA[i]->Set(Tile_TextToTrait(str_HotKeyIcon), str3.String(), true);
                 this->pHotkeyTilesA[i]->Set(Tile_TextToTrait(str_HotKeyAssigned), 1);
-                if (item3->FUN_00726070() > 1)
+                if (item3->BSstrcat_00726070() > 1)
                 {
-                    str3.PrintfString(str_FormatCount, item3->GetTargetFullName(), item3->FUN_00726070());
+                    str3.PrintfString(str_FormatCount, item3->GetTargetFullName(), item3->BSstrcat_00726070());
                 }
                 else
                 {
@@ -918,7 +921,7 @@ void HotkeyWheelUpdate::HotKeysWheel_UpdateHotkeyList()
         {
             InventoryItem* t3 = items7[j_];
             InventoryItem* t2 = t3;
-            t2 ? t2->FUN_004459e0(1) : 0;
+            t2 ? t2->ItemChange_View(1) : 0;
         }
         delete items7;
     }
@@ -937,13 +940,13 @@ struct HWShell : HotkeyWheelDisplay
 bool __cdecl InterfaceManager_Has360Controller();
 
 extern TimeGlobal g_timeGlobal;
-extern float DAT_0101b268;
-extern "C" int DAT_0119f33c;
-extern "C" unsigned int DAT_011d88f4;
+extern float kFloat_50_0101b268;
+extern "C" int g_iHotKeyWheelHighlight;
+extern "C" unsigned int g_uiHotKeyWheelHighlightTime;
 
 // Determines the active hotkey wheel slot from probe states or a direct index, updates the stored selection and timestamp, and triggers a tile change when needed.
 // @fnv 0x00701bd0
-// src: XBOX_PDB 0x00701bd0
+// src: XBOX_RETAIL_PDB 0x00701bd0
 // pdb: HotKeysWheel::MoveHighlight | HotKeysWheel.obj | retail, upstream name already matches, high
 // pdb params: aiNewIndex
 // pdb locals: iresult, icurrHighlightIndex, bup, bright, bdown, ileftState, bleft, idownState, irightState, iupState
@@ -956,7 +959,7 @@ int HWShell::HotKeysWheel_MoveHighlight(int aiNewIndex)
     {
         if (aiNewIndex >= 0)
             result5 = aiNewIndex;
-        ((S_00701e00_Class*)this)->HotKeysWheel_HighlightHotkey(result5);
+        ((HotKeysWheel*)this)->HotKeysWheel_HighlightHotkey(result5);
     }
     else
     {
@@ -991,16 +994,16 @@ int HWShell::HotKeysWheel_MoveHighlight(int aiNewIndex)
             else if (bD_)
                 result5 = 4;
         }
-        int cur = (int)this->pWheel->FUN_00a011b0(this->iUT_HighlightedHotkey);
+        int cur = (int)this->pWheel->GetFloat_00a011b0(this->iUT_HighlightedHotkey);
         if (result5 != cur)
         {
-            if (result5 != DAT_0119f33c)
+            if (result5 != g_iHotKeyWheelHighlight)
             {
-                DAT_0119f33c = result5;
-                DAT_011d88f4 = g_timeGlobal.GetTimeStamp();
+                g_iHotKeyWheelHighlight = result5;
+                g_uiHotKeyWheelHighlightTime = g_timeGlobal.GetTimeStamp();
             }
-            if (g_timeGlobal.GetTimeStamp() - DAT_011d88f4 > DAT_0101b268 || result5 == -1 || cur == -1)
-                ((S_00701e00_Class*)this)->HotKeysWheel_HighlightHotkey(result5);
+            if (g_timeGlobal.GetTimeStamp() - g_uiHotKeyWheelHighlightTime > kFloat_50_0101b268 || result5 == -1 || cur == -1)
+                ((HotKeysWheel*)this)->HotKeysWheel_HighlightHotkey(result5);
         }
     }
     return result5;

@@ -8,12 +8,12 @@
 #include "NiRefObject_inline.h"
 #include "nigeommorphercontroller.h"
 
-namespace fnv_00a3b150 {
+namespace fnv_LoadBinary {
 struct MorphMemoryManager
 {
     void* Game_DoHeapAlloc(unsigned int size);
 };
-extern MorphMemoryManager DAT_011f6238;
+extern MorphMemoryManager g_memoryManager_011f6238_2;
 struct BinaryReader
 {
     unsigned int unk00;
@@ -192,7 +192,7 @@ struct MorphStream
     unsigned short legacyFlags;
     void ReadLinkID();
     void NiStream_ReadMultipleLinkIDs();
-    NiInterpolator* FUN_00a64620();
+    NiInterpolator* NiStream_ResolveLinkID();
 };
 struct LoadBase : NiInterpController
 {
@@ -208,7 +208,7 @@ struct LoadItem
     {}
     static void* operator new[](unsigned int size) throw()
     {
-        return DAT_011f6238.Game_DoHeapAlloc(size);
+        return g_memoryManager_011f6238_2.Game_DoHeapAlloc(size);
     }
 };
 struct MorphLoad : LoadBase
@@ -224,7 +224,7 @@ struct MorphLoad : LoadBase
     void NiGeomMorpherController_LoadBinary(MorphStream& kStream);
 };
 // @fnv 0x00a3b150
-// src: XBOX_PDB 0x00a3b150
+// src: XBOX_RETAIL_PDB 0x00a3b150
 // pdb: NiGeomMorpherController::LoadBinary | NiGeomMorpherController.obj | retail, upstream name already matches, high
 // pdb params: kStream
 // pdb locals: bAlwaysUpdate, uiArraySize, ui
@@ -255,10 +255,10 @@ void MorphLoad::NiGeomMorpherController_LoadBinary(MorphStream& kStream)
             m_pInterpolatorItems = new LoadItem[count];
             for (unsigned short index = 0; index < count; ++index)
             {
-                m_pInterpolatorItems[index].interpolator = kStream.FUN_00a64620();
+                m_pInterpolatorItems[index].interpolator = kStream.NiStream_ResolveLinkID();
                 kStream.reader->Read(&m_pInterpolatorItems[index].weight, 4);
             }
         }
     }
 }
-}  // namespace fnv_00a3b150
+}  // namespace fnv_LoadBinary

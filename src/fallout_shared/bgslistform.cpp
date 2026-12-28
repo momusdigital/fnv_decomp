@@ -44,12 +44,13 @@ void BGSListForm::AddScriptAddedForm(TESForm* apAddedForm)
 // pdb: BGSRadiationStage::BGSRadiationStage | BGSRadiation.obj | retail, upstream name already matches, high
 BGSRadiationStage::BGSRadiationStage()
 {
-    reinterpret_cast<BSSimpleList<TESForm*>*>(reinterpret_cast<unsigned char*>(this) + 0x18)->FUN_004019f0();
+    reinterpret_cast<BSSimpleList<TESForm*>*>(reinterpret_cast<unsigned char*>(this) + 0x18)->Initialize_004019f0();
     SetFormType((ENUM_FORM_ID)0x5A);
     ResetFormData();
 }
 
 // @fnv 0x00590120
+// src: XBOX_RETAIL_PDB 0x00590120
 // pdb: BGSListForm::LoadGame | BGSListForm.obj | retail, upstream name already matches, high
 // pdb params: apLoadGameBuffer
 // pdb locals: iscriptAddedFormCount, i, pform
@@ -161,12 +162,12 @@ void BGSListForm::RemoveAllScriptAddedForms()
     }
 }
 
-void _FUN_00485910(unsigned int, unsigned int);
+void AddChunk(unsigned int, unsigned int);
 // @fnv 0x0058fcc0
-// src: XBOX_PDB 0x0058fcc0
+// src: XBOX_RETAIL_PDB 0x0058fcc0
 // pdb: BGSListForm::Save | BGSListForm.obj | retail, vtable slot, high
 // pdb locals: plist, tempint, pform
-void BGSListForm::Save_0058fcc0()
+void BGSListForm::BGSListForm_Save()
 {
     reinterpret_cast<TESForm*>(this)->BeginFormRecord();
     BSSimpleList<TESForm*>* pCondition = GetList();
@@ -174,13 +175,14 @@ void BGSListForm::Save_0058fcc0()
     {
         TESForm* pForm = pCondition->GetItem();
         unsigned int formID6 = pForm->GetFormID();
-        _FUN_00485910(0x4d414e4c, formID6);
+        AddChunk(0x4d414e4c, formID6);
         pCondition = pCondition->GetNext();
     }
     reinterpret_cast<TESForm*>(this)->FinishFormRecord();
 }
 
 // @fnv 0x0058fbc0
+// src: XBOX_RETAIL_PDB 0x0058fbc0
 // pdb: BGSListForm::Compare | BGSListForm.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: plist, pcomplist, pcompare
@@ -208,6 +210,7 @@ bool BGSListForm::IsNotEqual(TESForm* apCompare)
 
 // Appends the source list entries, then copies the common form data.
 // @fnv 0x0058fb30
+// src: XBOX_RETAIL_PDB 0x0058fb30
 // pdb: BGSListForm::Copy | BGSListForm.obj | retail, vtable slot, high
 // pdb params: apCopy
 // pdb locals: plist, pcopy, pform
@@ -227,6 +230,7 @@ void BGSListForm::CopyConditionsFromListForm(TESForm* apCopy)
 }
 
 // @fnv 0x0058ff60
+// src: XBOX_DEBUG_PDB 0x0058ff60
 // pdb: BGSListForm::GetItemIndex | BGSListForm.obj | debug, call graph, high
 // pdb params: apForm
 // pdb locals: plist, iindex
@@ -247,6 +251,7 @@ int BGSListForm::GetConditionIndex(TESForm* apForm)
 }
 
 // @fnv 0x00590080
+// src: XBOX_RETAIL_PDB 0x00590080
 // pdb: BGSListForm::SaveGame | BGSListForm.obj | retail, vtable slot, high
 // pdb params: apSaveGameBuffer
 // pdb locals: plist, i, pform
@@ -268,6 +273,7 @@ void BGSListForm::SaveFormList(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // Initializes the list form and clears its added-form count.
 // @fnv 0x0058f9d0
+// src: XBOX_RETAIL_PDB 0x0058f9d0
 // pdb: BGSListForm::BGSListForm | BGSListForm.obj | retail, upstream name already matches, high
 BGSListForm::BGSListForm()
 {
@@ -277,35 +283,37 @@ BGSListForm::BGSListForm()
 }
 
 // @fnv 0x0058fa90
+// src: XBOX_DEBUG_PDB 0x0058fa90
 // pdb: BGSListForm::~BGSListForm | BGSListForm.obj | debug, upstream name already matches, high
 BGSListForm::~BGSListForm()
 {
     BGSListForm::ClearData();
 }
 
-class Member_5effc0
+class BGSVoiceType_Member
 {
   public:
     int unk00;
 
-    Member_5effc0();
-    ~Member_5effc0();
+    BGSVoiceType_Member();
+    ~BGSVoiceType_Member();
 };
 
-class FUN_005effc0 : public TESForm
+class BGSVoiceType : public TESForm
 {
   public:
     virtual void v00();
     unsigned char m_18;
-    Member_5effc0 m_1c;
+    BGSVoiceType_Member m_1c;
 
-    FUN_005effc0();
+    BGSVoiceType();
 };
 
 // Initializes the form type and clears its flag.
 // @fnv 0x005effc0
+// src: XBOX_RETAIL_PDB 0x005effc0
 // pdb: BGSVoiceType::BGSVoiceType | BGSVoiceType.obj | retail, call graph, high
-FUN_005effc0::FUN_005effc0()
+BGSVoiceType::BGSVoiceType()
 {
     SetFormType((ENUM_FORM_ID)0x5d);
     m_18 = 0;

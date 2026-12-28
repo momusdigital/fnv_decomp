@@ -89,21 +89,21 @@ struct E01D40Object : E01D40Base
     E01D40RefPtrArray m_kTrackedObjects;
     E01D40StringPtr m_name;
 
-    void ProcessState_00e01d40();
+    void DestroyNodeSelectionSet();
 };
 
 // Releases m_name, clears the reference array through the global allocator's heap, then calls E01D40Base::release.
 // @fnv 0x00e01d40
-// src: GUESS 0x00e01d40 (confidence: low)
+// src: GUESS 0x00e01d40 (confidence: medium)
 // pdb: hkxNodeSelectionSet::~hkxNodeSelectionSet | hkxNodeSelectionSetClass.obj | retail, object-file run extension, low
-void E01D40Object::ProcessState_00e01d40()
+void E01D40Object::DestroyNodeSelectionSet()
 {
     m_name.release();
     m_kTrackedObjects._clearAndDeallocate(reinterpret_cast<hkMemoryAllocator&>(hkMemoryRouter_getInstance().heap()));
     E01D40Base::release();
 }
 
-namespace fnv_00e01dd0 {
+namespace fnv_ScalarDeletingDestructor {
 struct CpuObject;
 struct AudioInterface
 {
@@ -124,15 +124,16 @@ struct CpuObject
 {
     int unk00;
     unsigned short unk04;
-    void ProcessState_00e01d40();
-    CpuObject* FUN_00e01dd0(bool enabled);
+    void DestroyNodeSelectionSet();
+    CpuObject* ScalarDeletingDestructor(bool enabled);
 };
-// Calls FUN_00e01d40, and if enabled dispatches this object with unk04 through the audio system's interface, then returns this.
+// Calls DestroyNodeSelectionSet, and if enabled dispatches this object with unk04 through the audio system's interface, then returns this.
 // @fnv 0x00e01dd0
+// src: EXE 0x00e01dd0
 // pdb: hkxNodeSelectionSet::`scalar deleting destructor' | hkxNodeSelectionSetClass.obj | retail, vtable slot, high
-CpuObject* CpuObject::FUN_00e01dd0(bool enabled)
+CpuObject* CpuObject::ScalarDeletingDestructor(bool enabled)
 {
-    ProcessState_00e01d40();
+    DestroyNodeSelectionSet();
     if (enabled & 1)
     {
         AudioSystem* system = static_cast<AudioSystem*>(hkMemoryRouter_getInstance());
@@ -140,4 +141,4 @@ CpuObject* CpuObject::FUN_00e01dd0(bool enabled)
     }
     return this;
 }
-}  // namespace fnv_00e01dd0
+}  // namespace fnv_ScalarDeletingDestructor

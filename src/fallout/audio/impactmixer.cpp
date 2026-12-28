@@ -33,16 +33,16 @@ inline NiPoint3 operator*(float scalar, const NiPoint3& point)
 // src/fallout/audio/impactmixer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/audio/impactmixer.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern int DAT_011dd878;
+extern int g_uiImpactMixerInitFlags;
 
 // @fnv 0x00839da0
 // src: COMMUNITY 0x00839da0
 bool ImpactMixer_GetGunshotsInitialized()
 {
-    return (DAT_011dd878 & 2) != 0;
+    return (g_uiImpactMixerInitFlags & 2) != 0;
 }
 
-extern int DAT_011dd878;
+extern int g_uiImpactMixerInitFlags;
 
 // @fnv 0x00839dc0
 // src: COMMUNITY 0x00839dc0
@@ -50,15 +50,16 @@ void ImpactMixer_SetGunshotsInitialized(bool abSet)
 {
     int tmp;
     if (abSet)
-        tmp = DAT_011dd878 | 2;
+        tmp = g_uiImpactMixerInitFlags | 2;
     else
-        tmp = DAT_011dd878 & 0xfffffffd;
-    DAT_011dd878 = tmp;
+        tmp = g_uiImpactMixerInitFlags & 0xfffffffd;
+    g_uiImpactMixerInitFlags = tmp;
 }
 
-extern int DAT_011a17f8[0x24];
+extern int g_aiTypeValueTable[0x24];
 
 // @fnv 0x0083a910
+// src: XBOX_RETAIL_PDB 0x0083a910
 // pdb: BSAudio::GetSoundHandleByNumericID | BSAudio.obj | retail, call graph (shared callers), medium
 // pdb params: aiFormID, aiTypeFlags
 // pdb locals: tempMemContext
@@ -66,29 +67,29 @@ int GetTypeValue(int aiType)
 {
     if (aiType <= 0 || aiType >= 0x24)
         return 0;
-    return DAT_011a17f8[aiType];
+    return g_aiTypeValueTable[aiType];
 }
 
 // @fnv 0x00acbb70
-// src: COMMUNITY 0x00acbb70
+// src: GUESS 0x00acbb70 (confidence: high)
 void* __thiscall TESCreature::Return_0()
 {
     return 0;
 }
 
-struct FUN_008397d0_shell
+struct GetByteAt7C6_Class
 {
     unsigned char GetByteAt7C6();
 };
 
 // @fnv 0x008397d0
-unsigned char FUN_008397d0_shell::GetByteAt7C6()
+unsigned char GetByteAt7C6_Class::GetByteAt7C6()
 {
     return ((unsigned char*)this)[0x7c6];
 }
 
 // @fnv 0x00837520
-// src: XBOX_PDB 0x00837520
+// src: XBOX_DEBUG_PDB 0x00837520
 // pdb: ImpactMixer::PlayHitSound | ImpactMixer.obj | debug, upstream name already matches, high
 // pdb params: apAttacker, afDamage, afDefDamage, apTarget, aiWeaponType, aiArmorType, aiShieldType, abFakeHit, abEnchantedWeapon
 // pdb locals: tempMemContext
@@ -98,39 +99,38 @@ void ImpactMixer_PlayHitSound()
                                  0x10F);
 }
 
-extern int DAT_01000000;
 struct DummyFlags
 {
-    int FUN_00621270(int);
+    int GetFlags(int);
 };
-struct FUN_00838750_shell
+struct bhkCharacterController_View
 {
     bool bhkCharacterController_QOnStairs();
 };
-// Calls FUN_00621270 on the DummyFlags sub-object at offset 0x410 with DAT_01000000 and returns whether the result is non-zero.
+// Calls GetFlags on the DummyFlags sub-object at offset 0x410 with 0x1000000 and returns whether the result is non-zero.
 // @fnv 0x00838750
-// src: XBOX_DEBUG_PDB 0x00838750 (was COMMUNITY)
+// src: XBOX_DEBUG_PDB 0x00838750
 // pdb: bhkCharacterController::QOnStairs | ImpactMixer.obj | debug, call graph (shared callers), high
-bool FUN_00838750_shell::bhkCharacterController_QOnStairs()
+bool bhkCharacterController_View::bhkCharacterController_QOnStairs()
 {
-    return ((DummyFlags*)((char*)this + 0x410))->FUN_00621270((int)&DAT_01000000) != 0;
+    return ((DummyFlags*)((char*)this + 0x410))->GetFlags(0x1000000) != 0;
 }
 
-struct FUN_00541570_shell
+struct GetField1C_Class
 {
     char _pad[0x1c];
     unsigned char m_0x1c;
     unsigned int GetField1C();
 };
 // @fnv 0x00541570
-unsigned int FUN_00541570_shell::GetField1C()
+unsigned int GetField1C_Class::GetField1C()
 {
     return m_0x1c;
 }
 
 void __cdecl ImpactMixer_SetGunshotsInitialized(bool b);
-extern float DAT_01016970;
-// If the init check fails, calls FUN_00839dc0(true), then zeroes two ints and sets a float from DAT_01016970 for each of 20 slots.
+extern float g_fPrjMaxDistance_01016970;
+// If the init check fails, calls ImpactMixer_SetGunshotsInitialized(true), then zeroes two ints and sets a float from g_fPrjMaxDistance_01016970 for each of 20 slots.
 // @fnv 0x00839d30
 // pdb: ImpactMixer::InitGunshots | ImpactMixer.obj | debug, object-file run extension, low
 // pdb locals: i
@@ -145,19 +145,19 @@ void __cdecl InitializeSlots()
 initialize:
     for (int i = 0; i < 20; ++i)
     {
-        *(int*)((char*)&DAT_011dd878 + 0x188 + i * 0x24) = 0;
-        *(int*)((char*)&DAT_011dd878 + 0x18c + i * 0x24) = 0;
-        *(float*)((char*)&DAT_011dd878 + 0x190 + i * 0x24) = DAT_01016970;
+        *(int*)((char*)&g_uiImpactMixerInitFlags + 0x188 + i * 0x24) = 0;
+        *(int*)((char*)&g_uiImpactMixerInitFlags + 0x18c + i * 0x24) = 0;
+        *(float*)((char*)&g_uiImpactMixerInitFlags + 0x190 + i * 0x24) = g_fPrjMaxDistance_01016970;
     }
 }
 
-struct FUN_0063a3c0_cls
+struct BGSStaticCollection
 {
     int unk00;
     int unk04;
 
     void BaseRelease();
-    FUN_0063a3c0_cls* SkySound_ScalarDtor(unsigned int auiFlags);
+    BGSStaticCollection* SkySound_ScalarDtor(unsigned int auiFlags);
     static void operator delete(void* apMemory) throw();
 };
 
@@ -165,7 +165,7 @@ struct FUN_0063a3c0_cls
 // @fnv 0x0063a3c0
 // src: XBOX_DEBUG_PDB 0x0063a3c0
 // pdb: SkySound::`scalar deleting destructor' | Sky.obj | debug, call graph (shared callers), high
-FUN_0063a3c0_cls* FUN_0063a3c0_cls::SkySound_ScalarDtor(unsigned int auiFlags)
+BGSStaticCollection* BGSStaticCollection::SkySound_ScalarDtor(unsigned int auiFlags)
 {
     BaseRelease();
     if (auiFlags & 1)
@@ -180,7 +180,7 @@ struct BGSImpactDataEntry
     BGSImpactData* pkImpact;
     int unk04[9];
 };
-extern BGSImpactDataEntry g_akImpactData_011dd670[];
+extern BGSImpactDataEntry g_akJumpLandImpactData[];
 
 struct TESWorldSpace;
 struct FootstepActor
@@ -312,12 +312,12 @@ struct FootstepActor
     virtual void v124();
     virtual const NiPoint3& GetPos();
 
-    bool IsSwimming_005a2030();
+    bool IsMovingAtRunSpeed_005a2030();
     float TESObjectREFR_GetRelevantWaterHeight();
     bool GetByteAt7C6();
     bool PlayerCharacter_IsActually3rdPerson();
 };
-extern FootstepActor* g_player_011dea3c;
+extern FootstepActor* g_player_g_thePlayer;
 
 struct MaterialRecord
 {
@@ -340,36 +340,36 @@ struct NavQueryResult
 struct CellNavInfo
 {
     void TESObjectLAND_GetCoordData(NavQueryResult* cdata, NiPoint3* coord, int forcetovertex);
-    MaterialRecord* TESObjectLAND_GetMainTexture_0053a630(unsigned char acBlock, unsigned short asVertIndex);
+    MaterialRecord* GetMainTexture(unsigned char acBlock, unsigned short asVertIndex);
 };
 
 struct FootstepCell
 {
-    bool FUN_00425fd0();
-    bool FUN_004518e0();
+    bool GetSeenData();
+    bool HasWater_004518e0();
     CellNavInfo* TESObjectCELL_GetLand();
     bool TESObjectCELL_GetLandHeight(NiPoint3* arPos, float* arHeight);
 };
 
 struct TESStandIn
 {
-    FootstepCell* FUN_005f36f0();
-    TESWorldSpace* FUN_004fd3e0(int iUnk);
+    FootstepCell* GetPrevPath_005f36f0();
+    TESWorldSpace* GetHitSound_004fd3e0(int iUnk);
 };
-extern TESStandIn* g_TES_011dea10;
+extern TESStandIn* g_TES_g_TES;
 
 struct DataHandlerStandIn
 {
-    FootstepCell* FUN_00461bc0(float fX, float fY, TESWorldSpace* pkWorld);
+    FootstepCell* GetCellFromWorldCoord(float fX, float fY, TESWorldSpace* pkWorld);
     BGSImpactData* GetSound(const char* soundID);
 };
-extern DataHandlerStandIn* g_dataHandler_011c3f2c;
+extern DataHandlerStandIn* g_dataHandler_g_dataHandler;
 
 int __cdecl GetTypeValue(int iMaterial);
-float __cdecl FUN_00476b70(float afMin, float afMax);
+float __cdecl RandomFloat_00476b70(float afMin, float afMax);
 // NiPoint3 preserves the trivial copies used for this unit's by-value positions.
 bool __cdecl SoundDistanceTest(BGSImpactData* apSound, NiPoint3 aLoc, float aMod);
-extern float g_fFootstepRand_0101e2bc;
+extern float g_fFootstepRand_kFloat_0p1_0101e2bc;
 
 static const char s_szBabyLand[] = "FSTBabyLand";
 __declspec(selectany) extern const char g_szFootstepEnd[] = "";
@@ -386,7 +386,7 @@ void __cdecl ImpactMixer_PlayJumpLand(FootstepActor* apRef, int aiMaterial)
     BGSImpactData* pImpactX = 0;
     BGSImpactData* pImpact_ = 0;
     NiPoint3 kPosOut = reinterpret_cast<const NiPoint3&>(apRef->GetPos());
-    FootstepCell* pCell_ = g_TES_011dea10->FUN_005f36f0();
+    FootstepCell* pCell_ = g_TES_g_TES->GetPrevPath_005f36f0();
     FootstepActor* pActorRef4 = 0;
     if (apRef->IsActor())
         pActorRef4 = apRef;
@@ -394,22 +394,22 @@ void __cdecl ImpactMixer_PlayJumpLand(FootstepActor* apRef, int aiMaterial)
         return;
 
     if (!pCell_)
-        pCell_ = g_dataHandler_011c3f2c->FUN_00461bc0(kPosOut.x, kPosOut.y, g_TES_011dea10->FUN_004fd3e0(0));
+        pCell_ = g_dataHandler_g_dataHandler->GetCellFromWorldCoord(kPosOut.x, kPosOut.y, g_TES_g_TES->GetHitSound_004fd3e0(0));
 
     if (apRef->IsActor() && pCell_)
     {
-        if ((pCell_->FUN_00425fd0() && pCell_->FUN_004518e0()) || !pCell_->FUN_00425fd0())
+        if ((pCell_->GetSeenData() && pCell_->HasWater_004518e0()) || !pCell_->GetSeenData())
         {
-            if (!pActorRef4->IsSwimming_005a2030() && pActorRef4->TESObjectREFR_GetRelevantWaterHeight() > kPosOut.z)
+            if (!pActorRef4->IsMovingAtRunSpeed_005a2030() && pActorRef4->TESObjectREFR_GetRelevantWaterHeight() > kPosOut.z)
                 aiMaterial = 8;
         }
     }
 
-    if (aiMaterial == 0x24 && !pCell_->FUN_00425fd0() && pCell_->TESObjectCELL_GetLand())
+    if (aiMaterial == 0x24 && !pCell_->GetSeenData() && pCell_->TESObjectCELL_GetLand())
     {
         NavQueryResult kResult_2;
         pCell_->TESObjectCELL_GetLand()->TESObjectLAND_GetCoordData(&kResult_2, reinterpret_cast<NiPoint3*>(&kPosOut), 1);
-        MaterialRecord* pMaterialTmp = pCell_->TESObjectCELL_GetLand()->TESObjectLAND_GetMainTexture_0053a630(kResult_2.unk18, kResult_2.unk3c);
+        MaterialRecord* pMaterialTmp = pCell_->TESObjectCELL_GetLand()->GetMainTexture(kResult_2.unk18, kResult_2.unk3c);
         if (pMaterialTmp)
         {
             float m_fGlyphExtent = 0.0f;
@@ -420,12 +420,12 @@ void __cdecl ImpactMixer_PlayJumpLand(FootstepActor* apRef, int aiMaterial)
     }
 
     int iIndexZ = GetTypeValue(aiMaterial);
-    pImpactX = g_akImpactData_011dd670[iIndexZ].pkImpact;
-    if (apRef == g_player_011dea3c && g_player_011dea3c->GetByteAt7C6())
-        pImpactX = g_dataHandler_011c3f2c->GetSound(s_szBabyLand);
+    pImpactX = g_akJumpLandImpactData[iIndexZ].pkImpact;
+    if (apRef == g_player_g_thePlayer && g_player_g_thePlayer->GetByteAt7C6())
+        pImpactX = g_dataHandler_g_dataHandler->GetSound(s_szBabyLand);
 
     bool bPlayerFirstPerson7 = false;
-    if (apRef == g_player_011dea3c && !g_player_011dea3c->PlayerCharacter_IsActually3rdPerson())
+    if (apRef == g_player_g_thePlayer && !g_player_g_thePlayer->PlayerCharacter_IsActually3rdPerson())
         bPlayerFirstPerson7 = true;
 
     if (bPlayerFirstPerson7)
@@ -433,14 +433,14 @@ void __cdecl ImpactMixer_PlayJumpLand(FootstepActor* apRef, int aiMaterial)
         int iSound = 0x4109;
         if (pImpactX)
         {
-            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpactX->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound)));
-            kHandle_.SetVolume(0.95f - FUN_00476b70(0.0f, g_fFootstepRand_0101e2bc));
+            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->BSAudio_GetSoundHandleByNumericID(pImpactX->GetFormID_0084e3a0_2(), static_cast<unsigned int>(iSound)));
+            kHandle_.SetVolume(0.95f - RandomFloat_00476b70(0.0f, g_fFootstepRand_kFloat_0p1_0101e2bc));
             kHandle_.Play(0);
         }
         if (pImpact_)
         {
-            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpact_->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound)));
-            kHandle_.SetVolume(0.95f - FUN_00476b70(0.0f, g_fFootstepRand_0101e2bc));
+            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->BSAudio_GetSoundHandleByNumericID(pImpact_->GetFormID_0084e3a0_2(), static_cast<unsigned int>(iSound)));
+            kHandle_.SetVolume(0.95f - RandomFloat_00476b70(0.0f, g_fFootstepRand_kFloat_0p1_0101e2bc));
             kHandle_.Play(0);
         }
     }
@@ -451,35 +451,35 @@ void __cdecl ImpactMixer_PlayJumpLand(FootstepActor* apRef, int aiMaterial)
         int iSound2 = 0x410a;
         if (pImpactX)
         {
-            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpactX->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound2)));
+            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->BSAudio_GetSoundHandleByNumericID(pImpactX->GetFormID_0084e3a0_2(), static_cast<unsigned int>(iSound2)));
             kHandle_.SetPosition(kPosOut.x, kPosOut.y, kPosOut.z);
             kHandle_.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRef->Get3D()));
-            kHandle_.SetVolume(0.95f - FUN_00476b70(0.0f, g_fFootstepRand_0101e2bc));
+            kHandle_.SetVolume(0.95f - RandomFloat_00476b70(0.0f, g_fFootstepRand_kFloat_0p1_0101e2bc));
             kHandle_.Play(0);
         }
         if (pImpact_)
         {
-            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(pImpact_->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(iSound2)));
+            kHandle_ = *reinterpret_cast<BSSoundHandle*>(&BSAudio::GetSingleton()->BSAudio_GetSoundHandleByNumericID(pImpact_->GetFormID_0084e3a0_2(), static_cast<unsigned int>(iSound2)));
             kHandle_.SetPosition(kPosOut.x, kPosOut.y, kPosOut.z);
             kHandle_.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRef->Get3D()));
-            kHandle_.SetVolume(0.95f - FUN_00476b70(0.0f, g_fFootstepRand_0101e2bc));
+            kHandle_.SetVolume(0.95f - RandomFloat_00476b70(0.0f, g_fFootstepRand_kFloat_0p1_0101e2bc));
             kHandle_.Play(0);
         }
     }
 }
 
-namespace fnv_00839ab0 {
+namespace fnv_InitFootsteps {
 
 struct DataHandlerFootstep
 {
     BGSImpactData* GetSound(const char* soundID);
 };
-extern DataHandlerFootstep* g_dataHandler_011c3f2c;
+extern DataHandlerFootstep* g_dataHandler_g_dataHandler;
 
-extern unsigned char g_bFootstepsInit_011dd85c;
-extern BGSImpactData* g_aapkFootstepImpacts_011dd650[13][10];
-extern const char* g_apszFootstepTypes_011a18bc[10];
-extern int g_aiMaterialFallback_011a17c4[13];
+extern unsigned char g_bFootstepSoundsInitialized;
+extern BGSImpactData* g_aapkFootstepImpactSounds_011dd650[13][10];
+extern const char* g_apszFootstepTypeNames[10];
+extern int g_aiMaterialFallbackTable[13];
 
 const char* __cdecl ImpactMixer_GetMaterialSoundName(int iMaterial);
 int __cdecl BSsprintf(char* pBuffer, unsigned int uiSize, const char* pFormat, ...);
@@ -488,17 +488,17 @@ static const char s_szFootstepFormat[] = "FST%s%s";
 static const char s_szDefaultFootstep[] = "FSTConcSolidWalkR";
 extern const char g_szFootstepInitEnd[] = "";
 
-// Builds each material/type footstep impact name, looks it up via the data handler with fallbacks, and stores the result in g_aapkFootstepImpacts_011dd650.
+// Builds each material/type footstep impact name, looks it up via the data handler with fallbacks, and stores the result in g_aapkFootstepImpactSounds_011dd650.
 // @fnv 0x00839ab0
 // src: XBOX_RETAIL_PDB 0x00839ab0
 // pdb: ImpactMixer::InitFootsteps | ImpactMixer.obj | retail, string-set bridge, high
 // pdb locals: stepSoundPtr, soundName, iMat, iStep
 void __cdecl ImpactMixer_InitFootsteps()
 {
-    if (g_bFootstepsInit_011dd85c)
+    if (g_bFootstepSoundsInitialized)
         return;
     else
-        g_bFootstepsInit_011dd85c = 1;
+        g_bFootstepSoundsInitialized = 1;
 
     char acNameLoc[0x104];
     int iUnusedLoc = 0;
@@ -506,54 +506,54 @@ void __cdecl ImpactMixer_InitFootsteps()
     {
         for (int j = 0; j < 10; j++)
         {
-            BSsprintf(acNameLoc, 0x103, s_szFootstepFormat, ImpactMixer_GetMaterialSoundName(i), g_apszFootstepTypes_011a18bc[j]);
-            g_aapkFootstepImpacts_011dd650[i][j] = g_dataHandler_011c3f2c->GetSound(acNameLoc);
-            if (!g_aapkFootstepImpacts_011dd650[i][j] && g_aiMaterialFallback_011a17c4[i] != 13)
+            BSsprintf(acNameLoc, 0x103, s_szFootstepFormat, ImpactMixer_GetMaterialSoundName(i), g_apszFootstepTypeNames[j]);
+            g_aapkFootstepImpactSounds_011dd650[i][j] = g_dataHandler_g_dataHandler->GetSound(acNameLoc);
+            if (!g_aapkFootstepImpactSounds_011dd650[i][j] && g_aiMaterialFallbackTable[i] != 13)
             {
-                BSsprintf(acNameLoc, 0x103, s_szFootstepFormat, ImpactMixer_GetMaterialSoundName(g_aiMaterialFallback_011a17c4[i]),
-                             g_apszFootstepTypes_011a18bc[j]);
-                g_aapkFootstepImpacts_011dd650[i][j] = g_dataHandler_011c3f2c->GetSound(acNameLoc);
-                if (!g_aapkFootstepImpacts_011dd650[i][j] &&
-                    g_aiMaterialFallback_011a17c4[g_aiMaterialFallback_011a17c4[i]] != 13)
+                BSsprintf(acNameLoc, 0x103, s_szFootstepFormat, ImpactMixer_GetMaterialSoundName(g_aiMaterialFallbackTable[i]),
+                             g_apszFootstepTypeNames[j]);
+                g_aapkFootstepImpactSounds_011dd650[i][j] = g_dataHandler_g_dataHandler->GetSound(acNameLoc);
+                if (!g_aapkFootstepImpactSounds_011dd650[i][j] &&
+                    g_aiMaterialFallbackTable[g_aiMaterialFallbackTable[i]] != 13)
                 {
                     BSsprintf(acNameLoc, 0x103, s_szFootstepFormat,
-                                 ImpactMixer_GetMaterialSoundName(g_aiMaterialFallback_011a17c4[g_aiMaterialFallback_011a17c4[i]]),
-                                 g_apszFootstepTypes_011a18bc[j]);
-                    g_aapkFootstepImpacts_011dd650[i][j] = g_dataHandler_011c3f2c->GetSound(acNameLoc);
+                                 ImpactMixer_GetMaterialSoundName(g_aiMaterialFallbackTable[g_aiMaterialFallbackTable[i]]),
+                                 g_apszFootstepTypeNames[j]);
+                    g_aapkFootstepImpactSounds_011dd650[i][j] = g_dataHandler_g_dataHandler->GetSound(acNameLoc);
                 }
             }
-            if (!g_aapkFootstepImpacts_011dd650[i][j])
-                g_aapkFootstepImpacts_011dd650[i][j] = g_dataHandler_011c3f2c->GetSound(s_szDefaultFootstep);
+            if (!g_aapkFootstepImpactSounds_011dd650[i][j])
+                g_aapkFootstepImpactSounds_011dd650[i][j] = g_dataHandler_g_dataHandler->GetSound(s_szDefaultFootstep);
         }
     }
 }
-}  // namespace fnv_00839ab0
+}  // namespace fnv_InitFootsteps
 
 struct SetObj
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 struct StrObj
 {
     int GetSound(const char* soundID);
 };
 
-extern SetObj DAT_011dd9c8;
-extern SetObj DAT_011dd9b0;
-extern SetObj DAT_011dd918;
-extern SetObj DAT_011dd9bc;
-extern SetObj DAT_011dd8e8;
-extern SetObj DAT_011dd8f4;
-extern SetObj DAT_011dd8cc;
-extern SetObj DAT_011dd930;
-extern SetObj DAT_011dd9d8;
-extern SetObj DAT_011dd9a0;
-extern SetObj DAT_011dd924;
-extern StrObj* DAT_011c3f2c;
-extern double DAT_01032980;
-extern double DAT_01034208;
-extern double DAT_01015a38;
-extern double DAT_01073568;
+extern SetObj fStoneMediumMassMin;
+extern SetObj fStoneLargeMassMin;
+extern SetObj fEarthMediumMassMin;
+extern SetObj fEarthLargeMassMin;
+extern SetObj fCollisionSoundHeavyThreshold;
+extern SetObj fMetalMediumMassMin;
+extern SetObj fMetalLargeMassMin;
+extern SetObj fWoodMediumMassMin;
+extern SetObj fWoodLargeMassMin;
+extern SetObj fSkinMediumMassMin;
+extern SetObj fSkinLargeMassMin;
+extern StrObj* g_dataHandler_011c3f2c_2;
+extern double kDouble_0p0001;
+extern double kDouble_6;
+extern double kDouble_15_01015a38;
+extern double kDouble_70;
 
 static const char kStr_CStoneStatic[] = "CStoneStatic";
 static const char kStr_CStoneSmall[] = "CStoneSmall";
@@ -629,9 +629,9 @@ static const char kStr_PHYTile[] = "PHYTile";
 static const char kStr_PHYCarpet[] = "PHYCarpet";
 static const char kStr_PHYTumbleweed[] = "PHYTumbleweed";
 
-// Maps a material type and two size values to a material name string via DAT_011c3f2c->FUN_004616c0, returning the resulting id.
+// Maps a material type and two size values to a material name string via g_dataHandler_011c3f2c_2->GetSound, returning the resulting id.
 // @fnv 0x00839e00
-// src: XBOX_PDB 0x00839e00
+// src: XBOX_DEBUG_PDB 0x00839e00
 // pdb: ImpactMixer::GetSoundForType | ImpactMixer.obj | debug, upstream name already matches, high
 // pdb params: aiType, afMass, afVelocity
 // pdb locals: info
@@ -643,228 +643,228 @@ int __cdecl ImpactMixer_GetSoundForType(int aiType, float afMass, float afVeloci
     {
     case 0:
     case 15:
-        if (afMass < DAT_01032980)
+        if (afMass < kDouble_0p0001)
         {
-            result = DAT_011c3f2c->GetSound(kStr_CStoneStatic);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CStoneStatic);
         }
-        else if (afMass < *DAT_011dd9c8.Setting_Float_00403e20())
+        else if (afMass < *fStoneMediumMassMin.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_CStoneSmall);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CStoneSmall);
         }
-        else if (afMass < *DAT_011dd9b0.Setting_Float_00403e20())
+        else if (afMass < *fStoneLargeMassMin.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_CStoneMedium);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CStoneMedium);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_CStoneLarge);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CStoneLarge);
         }
         break;
     case 2:
-        if (afMass < *DAT_011dd918.Setting_Float_00403e20())
+        if (afMass < *fEarthMediumMassMin.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_CEarthSmall);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CEarthSmall);
         }
-        else if (afMass < *DAT_011dd9bc.Setting_Float_00403e20())
+        else if (afMass < *fEarthLargeMassMin.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_CEarthMedium);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CEarthMedium);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_CEarthLarge);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CEarthLarge);
         }
         break;
     case 4:
-        if (afMass < DAT_01034208)
+        if (afMass < kDouble_6)
         {
-            result = DAT_011c3f2c->GetSound(kStr_CGrassSmall);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CGrassSmall);
         }
-        else if (afMass < DAT_01073568)
+        else if (afMass < kDouble_70)
         {
-            result = DAT_011c3f2c->GetSound(kStr_CGrassMedium);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CGrassMedium);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_CGrassLarge);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CGrassLarge);
         }
         break;
     case 5:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            if (afMass < DAT_01032980)
+            if (afMass < kDouble_0p0001)
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalStaticL);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalStaticL);
             }
-            else if (afMass < *DAT_011dd8f4.Setting_Float_00403e20())
+            else if (afMass < *fMetalMediumMassMin.Float_00403e20())
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalSmallL);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalSmallL);
             }
-            else if (afMass < *DAT_011dd8cc.Setting_Float_00403e20())
+            else if (afMass < *fMetalLargeMassMin.Float_00403e20())
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalMediumL);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalMediumL);
             }
             else
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalLargeL);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalLargeL);
             }
         }
         else
         {
-            if (afMass < DAT_01032980)
+            if (afMass < kDouble_0p0001)
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalStaticH);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalStaticH);
             }
-            else if (afMass < *DAT_011dd8f4.Setting_Float_00403e20())
+            else if (afMass < *fMetalMediumMassMin.Float_00403e20())
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalSmallH);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalSmallH);
             }
-            else if (afMass < *DAT_011dd8cc.Setting_Float_00403e20())
+            else if (afMass < *fMetalLargeMassMin.Float_00403e20())
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalMediumH);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalMediumH);
             }
             else
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalLargeH);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalLargeH);
             }
         }
         break;
     case 9:
-        if (afMass < DAT_01032980)
+        if (afMass < kDouble_0p0001)
         {
-            result = DAT_011c3f2c->GetSound(kStr_CWoodStatic);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CWoodStatic);
         }
-        else if (afMass < *DAT_011dd930.Setting_Float_00403e20())
+        else if (afMass < *fWoodMediumMassMin.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_CWoodSmall);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CWoodSmall);
         }
-        else if (afMass < *DAT_011dd9d8.Setting_Float_00403e20())
+        else if (afMass < *fWoodLargeMassMin.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_CWoodMedium);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CWoodMedium);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_CWoodLarge);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CWoodLarge);
         }
         break;
     case 1:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYGenericClothL);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericClothL);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYGenericClothH);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericClothH);
         }
         break;
     case 6:
-        result = DAT_011c3f2c->GetSound(kStr_COrganicSmall);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_COrganicSmall);
         break;
     case 7:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            if (afMass < *DAT_011dd9a0.Setting_Float_00403e20())
+            if (afMass < *fSkinMediumMassMin.Float_00403e20())
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYSkinSmallL);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYSkinSmallL);
             }
-            else if (afMass < *DAT_011dd924.Setting_Float_00403e20())
+            else if (afMass < *fSkinLargeMassMin.Float_00403e20())
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYSkinMediumL);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYSkinMediumL);
             }
             else
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYSkinLargeL);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYSkinLargeL);
             }
         }
         else
         {
-            if (afMass < *DAT_011dd9a0.Setting_Float_00403e20())
+            if (afMass < *fSkinMediumMassMin.Float_00403e20())
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYSkinSmallH);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYSkinSmallH);
             }
-            else if (afMass < *DAT_011dd924.Setting_Float_00403e20())
+            else if (afMass < *fSkinLargeMassMin.Float_00403e20())
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYSkinMediumH);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYSkinMediumH);
             }
             else
             {
-                result = DAT_011c3f2c->GetSound(kStr_PHYSkinLargeH);
+                result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYSkinLargeH);
             }
         }
         break;
     case 3:
-        if (afMass < DAT_01034208)
+        if (afMass < kDouble_6)
         {
-            result = DAT_011c3f2c->GetSound(kStr_CGlassSmall);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CGlassSmall);
         }
-        else if (afMass < DAT_01015a38)
+        else if (afMass < kDouble_15_01015a38)
         {
-            result = DAT_011c3f2c->GetSound(kStr_CGlassMedium);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CGlassMedium);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_CGlassLarge);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CGlassLarge);
         }
         break;
     case 8:
-        if (afMass < DAT_01034208)
+        if (afMass < kDouble_6)
         {
-            result = DAT_011c3f2c->GetSound(kStr_CWoodSmall);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CWoodSmall);
         }
-        else if (afMass < DAT_01015a38)
+        else if (afMass < kDouble_15_01015a38)
         {
-            result = DAT_011c3f2c->GetSound(kStr_CWoodMedium);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CWoodMedium);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_CWoodLarge);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_CWoodLarge);
         }
         break;
     case 13:
-        result = DAT_011c3f2c->GetSound(kStr_PHYChain);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYChain);
         break;
     case 10:
-        result = DAT_011c3f2c->GetSound(kStr_CSpecialHeavyStone);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_CSpecialHeavyStone);
         break;
     case 11:
-        result = DAT_011c3f2c->GetSound(kStr_CSpecialHeavyMetal);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_CSpecialHeavyMetal);
         break;
     case 12:
-        result = DAT_011c3f2c->GetSound(kStr_CSpecialHeavyWood);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_CSpecialHeavyWood);
         break;
     case 16:
-        if (afMass < DAT_01032980)
+        if (afMass < kDouble_0p0001)
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalHollowStatic);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalHollowStatic);
         }
-        else if (afMass < *DAT_011dd8f4.Setting_Float_00403e20())
+        else if (afMass < *fMetalMediumMassMin.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalHollowSmall);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalHollowSmall);
         }
-        else if (afMass < *DAT_011dd8cc.Setting_Float_00403e20())
+        else if (afMass < *fMetalLargeMassMin.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalHollowMedium);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalHollowMedium);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalHollowLarge);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalHollowLarge);
         }
         break;
     case 17:
-        if (afMass < DAT_01032980)
+        if (afMass < kDouble_0p0001)
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalSheetStatic);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalSheetStatic);
         }
-        else if (afMass < *DAT_011dd8f4.Setting_Float_00403e20())
+        else if (afMass < *fMetalMediumMassMin.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalSheetSmall);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalSheetSmall);
         }
-        else if (afMass < *DAT_011dd8cc.Setting_Float_00403e20())
+        else if (afMass < *fMetalLargeMassMin.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalSheetMedium);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalSheetMedium);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYGenericMetalSheetLarge);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYGenericMetalSheetLarge);
         }
         break;
     case 18:
@@ -873,137 +873,137 @@ int __cdecl ImpactMixer_GetSoundForType(int aiType, float afMass, float afVeloci
         result = 0;
         break;
     case 20:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYVehicleMetalBodyL);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYVehicleMetalBodyL);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYVehicleMetalBodyH);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYVehicleMetalBodyH);
         }
         break;
     case 21:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYVehicleMetalSolidL);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYVehicleMetalSolidL);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYVehicleMetalSolidH);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYVehicleMetalSolidH);
         }
         break;
     case 22:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYVehicleMetalHollowL);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYVehicleMetalHollowL);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYVehicleMetalHollowH);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYVehicleMetalHollowH);
         }
         break;
     case 23:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYBarrelL);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYBarrelL);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYBarrelH);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYBarrelH);
         }
         break;
     case 24:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYBottleL);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYBottleL);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYBottleH);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYBottleH);
         }
         break;
     case 25:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYCanSodaL);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYCanSodaL);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYCanSodaH);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYCanSodaH);
         }
         break;
     case 26:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYWeaponPistolL);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYWeaponPistolL);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYWeaponPistolH);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYWeaponPistolH);
         }
         break;
     case 27:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYWeaponRifleL);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYWeaponRifleL);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYWeaponRifleH);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYWeaponRifleH);
         }
         break;
     case 28:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYShoppingCartL);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYShoppingCartL);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYShoppingCartH);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYShoppingCartH);
         }
         break;
     case 29:
-        if (afVelocity < *DAT_011dd8e8.Setting_Float_00403e20())
+        if (afVelocity < *fCollisionSoundHeavyThreshold.Float_00403e20())
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYLunchboxL);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYLunchboxL);
         }
         else
         {
-            result = DAT_011c3f2c->GetSound(kStr_PHYLunchboxH);
+            result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYLunchboxH);
         }
         break;
     case 30:
-        result = DAT_011c3f2c->GetSound(kStr_PHYBabyRattle);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYBabyRattle);
         break;
     case 31:
-        result = DAT_011c3f2c->GetSound(kStr_PHYRubberBall);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYRubberBall);
         break;
     case 14:
-        result = DAT_011c3f2c->GetSound(kStr_PHYBottlecaps);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYBottlecaps);
         break;
     case 32:
-        result = DAT_011c3f2c->GetSound(kStr_PHYChainlink);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYChainlink);
         break;
     case 33:
-        result = DAT_011c3f2c->GetSound(kStr_PHYTile);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYTile);
         break;
     case 34:
-        result = DAT_011c3f2c->GetSound(kStr_PHYCarpet);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYCarpet);
         break;
     case 35:
-        result = DAT_011c3f2c->GetSound(kStr_PHYTumbleweed);
+        result = g_dataHandler_011c3f2c_2->GetSound(kStr_PHYTumbleweed);
         break;
     }
     return result;
 }
 
 
-struct S_0083a930_EntryData
+struct ImpactMixer_EntryData
 {
-    TESBoundObject* FUN_0044ddc0();
+    TESBoundObject* GetFlags_0044ddc0_2();
 };
 
-struct S_0083a930_Process
+struct ImpactMixer_Process
 {
     virtual void v000();
     virtual void v004();
@@ -1087,19 +1087,19 @@ struct S_0083a930_Process
     virtual void v13c();
     virtual void v140();
     virtual void v144();
-    virtual S_0083a930_EntryData* GetWeaponInfo();  // +0x148
+    virtual ImpactMixer_EntryData* GetWeaponInfo();  // +0x148
 };
 
 
 
-struct S_0083a930_Setting
+struct ImpactMixer_Setting
 {
-    float* Setting_Float_00403e20();
+    float* Float_00403e20();
 };
 
-extern S_0083a930_Setting DAT_011dd900;
-extern Actor* DAT_011dea3c;
-extern const float DAT_010231a8;
+extern ImpactMixer_Setting fMaxFootstepDistance;
+extern Actor* g_thePlayer_011dea3c_2;
+extern const float kFloat_0p4_010231a8;
 bool SoundDistanceTest(TESSound* apSound, NiPoint3 aLoc, float aMod);
 
 // @fnv 0x0083a930
@@ -1111,14 +1111,14 @@ void ImpactMixer_PlayEquipSound(TESObjectREFR* apRef, int aiType)
 {
     AutoMemHelper ctx(0xb, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\Audio\\ImpactMixer.cpp", 0x6a3);
     NiPoint3 pos = reinterpret_cast<const NiPoint3&>(*static_cast<const TESObjectREFR*>(apRef)->GetPos());
-    float value = *DAT_011dd900.Setting_Float_00403e20();
+    float value = *fMaxFootstepDistance.Float_00403e20();
     bool bUnused = false;
     Actor* actor = dynamic_cast<Actor*>(apRef);
-    if (actor && actor->FUN_008d8520())
+    if (actor && actor->BSShaderNoLightingProperty_GetBaseTexture())
     {
         BSSoundHandle sound;
-        S_0083a930_EntryData* entry = reinterpret_cast<S_0083a930_Process*>(actor->FUN_008d8520())->GetWeaponInfo();
-        TESBoundObject* invObject = entry ? entry->FUN_0044ddc0() : 0;
+        ImpactMixer_EntryData* entry = reinterpret_cast<ImpactMixer_Process*>(actor->BSShaderNoLightingProperty_GetBaseTexture())->GetWeaponInfo();
+        TESBoundObject* invObject = entry ? entry->GetFlags_0044ddc0_2() : 0;
         TESObjectWEAP* weapon = invObject ? dynamic_cast<TESObjectWEAP*>(invObject) : 0;
         if (weapon)
         {
@@ -1134,8 +1134,8 @@ void ImpactMixer_PlayEquipSound(TESObjectREFR* apRef, int aiType)
             }
             if (!snd || !SoundDistanceTest(snd, pos, 1.0f))
                 return;
-            bool sneaking = actor->FUN_004997b0();
-            if (actor == DAT_011dea3c)
+            bool sneaking = actor->Actor_IsSneaking();
+            if (actor == g_thePlayer_011dea3c_2)
             {
                 sound = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(snd->TESSound_GetFilename(), 0x80004101, reinterpret_cast<unsigned int>(snd)));
             }
@@ -1146,7 +1146,7 @@ void ImpactMixer_PlayEquipSound(TESObjectREFR* apRef, int aiType)
                 sound.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRef->GetNiNode()));
             }
             if (sneaking)
-                sound.SetVolume(DAT_010231a8);
+                sound.SetVolume(kFloat_0p4_010231a8);
             else
                 sound.SetVolume(1.0f);
             sound.Play(false);
@@ -1205,13 +1205,13 @@ ListenerOps* __fastcall GetAudioListener(BSAudio* audio);
 struct SoundOps
 {
     unsigned char GetField45();
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
     const char* TESSound_GetFilename();
 };
 
 struct MaterialOps
 {
-    int FUN_0059bb30();
+    int GetThreadID_0059bb30();
 };
 struct SkinOps
 {
@@ -1485,16 +1485,16 @@ bool __fastcall HasPowerArmorFootsteps(Actor* actor);
 bool __fastcall Actor_IsHeavyBodyArmorWorn(Actor* actor);
 
 
-extern S_0083a930_Setting DAT_011dd988;
-extern SoundOps* DAT_011dd860;
-extern SoundOps* DAT_011dd864;
-extern SoundOps* DAT_011dd868;
-extern SoundOps* DAT_011dd86c;
+extern ImpactMixer_Setting fPlayerFootVolume;
+extern SoundOps* g_pFootstepSoundNonZeroType;
+extern SoundOps* g_pFootstepSoundZeroType;
+extern SoundOps* g_pArmorFootstepSoundLeft;
+extern SoundOps* g_pFootstepRightArmorSound;
 struct FootstepEntry
 {
     SoundOps* sounds[10];
 };
-extern FootstepEntry DAT_011dd650[];
+extern FootstepEntry g_aapkFootstepImpactSounds[];
 // Selects a footstep sound for the given foot from the cell material and actor state, then plays it at the actor position or in first person.
 // @fnv 0x00837cc0
 // src: XBOX_RETAIL_PDB 0x00837cc0
@@ -1515,7 +1515,7 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
     memory = 0;
     SoundOps* sound = 0;
     pos = false;
-    float distance = *DAT_011dd900.Setting_Float_00403e20();
+    float distance = *fMaxFootstepDistance.Float_00403e20();
     if (Main_GetSceneIsComplex())
         distance /= 2.0;
     armor = 0.0f;
@@ -1523,8 +1523,8 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
     {
         NiPoint3 delta = reinterpret_cast<const NiPoint3&>(GetAudioListener(BSAudio::BSAudio_QInstance())->GetPosition());
         delta.Subtract(firstPerson);
-        armor = delta.FUN_00457990();
-        if (delta.FUN_00457990() > distance)
+        armor = delta.Length_00457990();
+        if (delta.Length_00457990() > distance)
             return;
     }
     if (apRef->IsActor())
@@ -1541,7 +1541,7 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
             memory = creatureSound;
             if (memory && armor <= memory->GetField45() * 100)
             {
-                primary = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(memory->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(266)));
+                primary = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID(memory->GetFormID_0084e3a0_2(), static_cast<unsigned int>(266)));
             }
             primary.SetPosition(firstPerson.x, firstPerson.y, firstPerson.z);
             if (creature->Return_0())
@@ -1552,31 +1552,31 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
         else
         {
             int materialIndex = 0;
-            FootstepCell* cell = g_TES_011dea10->FUN_005f36f0();
+            FootstepCell* cell = g_TES_g_TES->GetPrevPath_005f36f0();
             if (!cell)
                 cell =
-                    g_dataHandler_011c3f2c->FUN_00461bc0(firstPerson.x, firstPerson.y, g_TES_011dea10->FUN_004fd3e0(0));
+                    g_dataHandler_g_dataHandler->GetCellFromWorldCoord(firstPerson.x, firstPerson.y, g_TES_g_TES->GetHitSound_004fd3e0(0));
             bool soundType = false;
             bool movingActor = false;
-            if (!actorOps->IsSwimming_005a2030() && cell && firstPerson.z < actorOps->GetRelevantWaterHeight() &&
-                ((cell->FUN_00425fd0() && cell->FUN_004518e0()) || !cell->FUN_00425fd0()))
+            if (!actorOps->IsMovingAtRunSpeed_005a2030() && cell && firstPerson.z < actorOps->GetRelevantWaterHeight() &&
+                ((cell->GetSeenData() && cell->HasWater_004518e0()) || !cell->GetSeenData()))
                 soundType = true;
             Actor* material = actorOps;
-            if (reinterpret_cast<SkinOps*>(material->FUN_009306d0())->bhkCharacterController_QOnStairs())
+            if (reinterpret_cast<SkinOps*>(material->GetCharController_009306d0())->bhkCharacterController_QOnStairs())
                 movingActor = true;
-            if (!g_TES_011dea10->FUN_005f36f0() && cell && cell->TESObjectCELL_GetLand())
+            if (!g_TES_g_TES->GetPrevPath_005f36f0() && cell && cell->TESObjectCELL_GetLand())
             {
                 MaterialRecord* result;
                 FootstepQuery height;
                 reinterpret_cast<NavOps*>(cell->TESObjectCELL_GetLand())->TESObjectLAND_GetCoordData(&height, reinterpret_cast<NiPoint3*>(&firstPerson), 1);
-                result = cell->TESObjectCELL_GetLand()->TESObjectLAND_GetMainTexture_0053a630(height.materialKind, height.triangle);
+                result = cell->TESObjectCELL_GetLand()->GetMainTexture(height.materialKind, height.triangle);
                 float record = 0.0f;
                 materialIndex = 0;
                 if (soundType)
                     materialIndex = 8;
-                else if (material && reinterpret_cast<SkinOps*>(material->FUN_009306d0()) &&
-                         reinterpret_cast<SkinOps*>(material->FUN_009306d0())->material.FUN_0059bb30() != 36)
-                    materialIndex = reinterpret_cast<SkinOps*>(material->FUN_009306d0())->material.FUN_0059bb30();
+                else if (material && reinterpret_cast<SkinOps*>(material->GetCharController_009306d0()) &&
+                         reinterpret_cast<SkinOps*>(material->GetCharController_009306d0())->material.GetThreadID_0059bb30() != 36)
+                    materialIndex = reinterpret_cast<SkinOps*>(material->GetCharController_009306d0())->material.GetThreadID_0059bb30();
                 else if (result)
                 {
                     materialIndex = result->GetField1C();
@@ -1588,42 +1588,42 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
             {
                 if (soundType)
                     materialIndex = 8;
-                else if (material && reinterpret_cast<SkinOps*>(material->FUN_009306d0()))
-                    materialIndex = reinterpret_cast<SkinOps*>(material->FUN_009306d0())->material.FUN_0059bb30();
+                else if (material && reinterpret_cast<SkinOps*>(material->GetCharController_009306d0()))
+                    materialIndex = reinterpret_cast<SkinOps*>(material->GetCharController_009306d0())->material.GetThreadID_0059bb30();
             }
             if (aiFootType > 1)
                 aiFootType -= 2;
             int special = aiFootType == 0;
             int water = 0;
-            if (actorOps->FUN_004997b0())
+            if (actorOps->Actor_IsSneaking())
                 special = aiFootType ? 4 : 5;
             else if (movingActor)
                 special = aiFootType ? 6 : 7;
             else if (IsFootstepRunning(actorOps))
                 special = aiFootType ? 2 : 3;
             water = GetTypeValue(materialIndex);
-            memory = DAT_011dd650[water].sounds[special];
+            memory = g_aapkFootstepImpactSounds[water].sounds[special];
             if (HasPowerArmorFootsteps(actorOps))
             {
-                if (!DAT_011dd860 || !DAT_011dd864)
+                if (!g_pFootstepSoundNonZeroType || !g_pFootstepSoundZeroType)
                 {
-                    DAT_011dd864 =
-                        reinterpret_cast<SoundOps*>(g_dataHandler_011c3f2c->GetSound(armorPowerRightName));
-                    DAT_011dd860 =
-                        reinterpret_cast<SoundOps*>(g_dataHandler_011c3f2c->GetSound(armorPowerLeftName));
+                    g_pFootstepSoundZeroType =
+                        reinterpret_cast<SoundOps*>(g_dataHandler_g_dataHandler->GetSound(armorPowerRightName));
+                    g_pFootstepSoundNonZeroType =
+                        reinterpret_cast<SoundOps*>(g_dataHandler_g_dataHandler->GetSound(armorPowerLeftName));
                 }
-                sound = aiFootType ? DAT_011dd860 : DAT_011dd864;
+                sound = aiFootType ? g_pFootstepSoundNonZeroType : g_pFootstepSoundZeroType;
             }
             else if (Actor_IsHeavyBodyArmorWorn(actorOps))
             {
-                if (!DAT_011dd868 || !DAT_011dd86c)
+                if (!g_pArmorFootstepSoundLeft || !g_pFootstepRightArmorSound)
                 {
-                    DAT_011dd86c = reinterpret_cast<SoundOps*>(g_dataHandler_011c3f2c->GetSound(armorRightName));
-                    DAT_011dd868 = reinterpret_cast<SoundOps*>(g_dataHandler_011c3f2c->GetSound(armorLeftName));
+                    g_pFootstepRightArmorSound = reinterpret_cast<SoundOps*>(g_dataHandler_g_dataHandler->GetSound(armorRightName));
+                    g_pArmorFootstepSoundLeft = reinterpret_cast<SoundOps*>(g_dataHandler_g_dataHandler->GetSound(armorLeftName));
                 }
-                sound = aiFootType ? DAT_011dd868 : DAT_011dd86c;
+                sound = aiFootType ? g_pArmorFootstepSoundLeft : g_pFootstepRightArmorSound;
             }
-            if (apRef == g_player_011dea3c && !g_player_011dea3c->PlayerCharacter_IsActually3rdPerson())
+            if (apRef == g_player_g_thePlayer && !g_player_g_thePlayer->PlayerCharacter_IsActually3rdPerson())
                 pos = true;
             if (pos)
             {
@@ -1631,13 +1631,13 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
                 if (memory)
                 {
                     primary = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(memory->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(memory)));
-                    primary.SetVolume(*DAT_011dd988.Setting_Float_00403e20());
+                    primary.SetVolume(*fPlayerFootVolume.Float_00403e20());
                     primary.Play(0);
                 }
                 if (sound)
                 {
                     secondary = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(sound->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(sound)));
-                    secondary.SetVolume(*DAT_011dd988.Setting_Float_00403e20());
+                    secondary.SetVolume(*fPlayerFootVolume.Float_00403e20());
                     secondary.Play(0);
                 }
             }
@@ -1650,7 +1650,7 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
                     primary.SetPosition(firstPerson.x, firstPerson.y, firstPerson.z - 128.0);
                     if (apRef->Get3D())
                         primary.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRef->Get3D()));
-                    primary.SetVolume(FUN_00476b70(0.9f, 1.0f));
+                    primary.SetVolume(RandomFloat_00476b70(0.9f, 1.0f));
                     primary.Play(0);
                 }
                 if (sound && armor <= sound->GetField45() * 100)
@@ -1659,7 +1659,7 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
                     secondary.SetPosition(firstPerson.x, firstPerson.y, firstPerson.z - 128.0);
                     if (apRef->Get3D())
                         secondary.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRef->Get3D()));
-                    secondary.SetVolume(1.0 - FUN_00476b70(0.0f, g_fFootstepRand_0101e2bc));
+                    secondary.SetVolume(1.0 - RandomFloat_00476b70(0.0f, g_fFootstepRand_kFloat_0p1_0101e2bc));
                     secondary.Play(0);
                 }
             }
@@ -1675,7 +1675,7 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
 unsigned int __fastcall GetWeaponBlockSound(TESObjectWEAP* weapon);
 
 float BSMIN(float a, float b);
-float BSMAX_00404010(float a, float b);
+float PrjMax_00404010(float a, float b);
 
 // @fnv 0x008397f0
 // src: XBOX_RETAIL_PDB 0x008397f0
@@ -1693,7 +1693,7 @@ void ImpactMixer_PlayWeaponBlock(int aUnused, TESObjectWEAP* pObject, float x0, 
     }
     else
     {
-        int weaponType = (pObject != 0) ? pObject->FUN_00446390() : -1;
+        int weaponType = (pObject != 0) ? pObject->GetWeaponType_00446390() : -1;
         switch (weaponType)
         {
         case -1:
@@ -1705,18 +1705,18 @@ void ImpactMixer_PlayWeaponBlock(int aUnused, TESObjectWEAP* pObject, float x0, 
         }
     }
     NiPoint3 v;
-    v.x = (float)(BSMIN(x0, x1) + (BSMAX_00404010(x0, x1) - BSMIN(x0, x1)) / 2.0);
-    v.y = (float)(BSMIN(y0, y1) + (BSMAX_00404010(y0, y1) - BSMIN(y0, y1)) / 2.0);
-    v.z = (float)(BSMIN(z0, z1) + (BSMAX_00404010(z0, z1) - BSMIN(z0, z1)) / 2.0);
+    v.x = (float)(BSMIN(x0, x1) + (PrjMax_00404010(x0, x1) - BSMIN(x0, x1)) / 2.0);
+    v.y = (float)(BSMIN(y0, y1) + (PrjMax_00404010(y0, y1) - BSMIN(y0, y1)) / 2.0);
+    v.z = (float)(BSMIN(z0, z1) + (PrjMax_00404010(z0, z1) - BSMIN(z0, z1)) / 2.0);
     p.SetPosition(v.x, v.y, v.z);
     p.Play(false);
 }
 
-extern SoundOps* DAT_011dd870;
-extern SoundOps* DAT_011dd874;
+extern SoundOps* g_pJumpArmorSound;
+extern SoundOps* g_pJumpPowerArmorSound;
 // Plays a footstep or jump sound for ref, choosing the material sound and optional armor/jump sound based on the surface and actor state.
 // @fnv 0x00838780
-// src: XBOX_PDB 0x00838780
+// src: XBOX_RETAIL_PDB 0x00838780
 // pdb: ImpactMixer::PlayJump | ImpactMixer.obj | retail, upstream name already matches, high
 // pdb params: apRef, aiFootType
 // pdb locals: b1stPersonPlayerFoot, loc, infoGround, SoundHand2, fdistance, tempMemContext, infoShoe, ftestDistance, SoundHand, listenPt, pActor, pcreature, pcreatureSound, pobj, pcell, matType, bWaterStep, pmob, groundType, bStairs, stepType, plandTex, cdata, fheight ...
@@ -1731,7 +1731,7 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
     SoundOps* impact1 = 0;
     SoundOps* second9 = 0;
     bool isBaby9 = false;
-    float scale2 = *DAT_011dd900.Setting_Float_00403e20();
+    float scale2 = *fMaxFootstepDistance.Float_00403e20();
     if (Main_GetSceneIsComplex())
         scale2 /= 2.0;
     float distBX = 0.0f;
@@ -1739,8 +1739,8 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
     {
         NiPoint3 vec = reinterpret_cast<const NiPoint3&>(GetAudioListener(BSAudio::BSAudio_QInstance())->GetPosition());
         vec.Subtract(pos20);
-        distBX = vec.FUN_00457990();
-        if (scale2 < vec.FUN_00457990())
+        distBX = vec.Length_00457990();
+        if (scale2 < vec.Length_00457990())
             return;
     }
     if (((FootstepActor*)apRefr)->IsActor())
@@ -1758,7 +1758,7 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
             {
                 if ((float)(impact1->GetField45() * 100) >= distBX)
                 {
-                    handle12 = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(impact1->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), static_cast<unsigned int>(0x10a)));
+                    handle12 = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID(impact1->GetFormID_0084e3a0_2(), static_cast<unsigned int>(0x10a)));
                 }
             }
             handle12.SetPosition(pos20.x, pos20.y, pos20.z);
@@ -1770,33 +1770,33 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
         else
         {
             int material6 = 0;
-            FootstepCell* cell8 = g_TES_011dea10->FUN_005f36f0();
+            FootstepCell* cell8 = g_TES_g_TES->GetPrevPath_005f36f0();
             if (!cell8)
-                cell8 = g_dataHandler_011c3f2c->FUN_00461bc0(pos20.x, pos20.y, g_TES_011dea10->FUN_004fd3e0(0));
+                cell8 = g_dataHandler_g_dataHandler->GetCellFromWorldCoord(pos20.x, pos20.y, g_TES_g_TES->GetHitSound_004fd3e0(0));
             bool flagWater6 = false;
             bool local2 = false;
-            if (!pActor->IsSwimming_005a2030())
+            if (!pActor->IsMovingAtRunSpeed_005a2030())
             {
                 if (cell8 && pos20.z < pActor->GetRelevantWaterHeight())
                 {
-                    if ((cell8->FUN_00425fd0() && cell8->FUN_004518e0()) || !cell8->FUN_00425fd0())
+                    if ((cell8->GetSeenData() && cell8->HasWater_004518e0()) || !cell8->GetSeenData())
                         flagWater6 = true;
                 }
             }
             Actor* pq = pActor;
-            if (reinterpret_cast<SkinOps*>(pq->FUN_009306d0())->bhkCharacterController_QOnStairs())
+            if (reinterpret_cast<SkinOps*>(pq->GetCharController_009306d0())->bhkCharacterController_QOnStairs())
                 local2 = true;
-            if (!g_TES_011dea10->FUN_005f36f0() && cell8 && cell8->TESObjectCELL_GetLand())
+            if (!g_TES_g_TES->GetPrevPath_005f36f0() && cell8 && cell8->TESObjectCELL_GetLand())
             {
                 FootstepQuery query4;
                 cell8->TESObjectCELL_GetLand()->TESObjectLAND_GetCoordData((NavQueryResult*)&query4, (NiPoint3*)&pos20, 1);
-                MaterialRecord* localA = cell8->TESObjectCELL_GetLand()->TESObjectLAND_GetMainTexture_0053a630(query4.materialKind, query4.triangle);
+                MaterialRecord* localA = cell8->TESObjectCELL_GetLand()->GetMainTexture(query4.materialKind, query4.triangle);
                 float heightStepB = 0.0f;
                 material6 = 0;
                 if (flagWater6)
                     material6 = 8;
-                else if (pq && reinterpret_cast<SkinOps*>(pq->FUN_009306d0()) && reinterpret_cast<SkinOps*>(pq->FUN_009306d0())->material.FUN_0059bb30() != 0x24)
-                    material6 = reinterpret_cast<SkinOps*>(pq->FUN_009306d0())->material.FUN_0059bb30();
+                else if (pq && reinterpret_cast<SkinOps*>(pq->GetCharController_009306d0()) && reinterpret_cast<SkinOps*>(pq->GetCharController_009306d0())->material.GetThreadID_0059bb30() != 0x24)
+                    material6 = reinterpret_cast<SkinOps*>(pq->GetCharController_009306d0())->material.GetThreadID_0059bb30();
                 else if (localA)
                 {
                     material6 = localA->GetField1C();
@@ -1808,28 +1808,28 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
             {
                 if (flagWater6)
                     material6 = 8;
-                else if (pq && reinterpret_cast<SkinOps*>(pq->FUN_009306d0()))
-                    material6 = reinterpret_cast<SkinOps*>(pq->FUN_009306d0())->material.FUN_0059bb30();
+                else if (pq && reinterpret_cast<SkinOps*>(pq->GetCharController_009306d0()))
+                    material6 = reinterpret_cast<SkinOps*>(pq->GetCharController_009306d0())->material.GetThreadID_0059bb30();
             }
             int idx11 = 9;
             int typeY = 0;
             typeY = GetTypeValue(material6);
-            impact1 = DAT_011dd650[typeY].sounds[idx11];
+            impact1 = g_aapkFootstepImpactSounds[typeY].sounds[idx11];
             if (HasPowerArmorFootsteps(pActor))
             {
-                if (!DAT_011dd874)
-                    DAT_011dd874 = (SoundOps*)g_dataHandler_011c3f2c->GetSound("FSTJumpPower");
-                second9 = DAT_011dd870;
+                if (!g_pJumpPowerArmorSound)
+                    g_pJumpPowerArmorSound = (SoundOps*)g_dataHandler_g_dataHandler->GetSound("FSTJumpPower");
+                second9 = g_pJumpArmorSound;
             }
             else if (Actor_IsHeavyBodyArmorWorn(pActor))
             {
-                if (!DAT_011dd870)
-                    DAT_011dd870 = (SoundOps*)g_dataHandler_011c3f2c->GetSound("FSTJumpArmor");
-                second9 = DAT_011dd870;
+                if (!g_pJumpArmorSound)
+                    g_pJumpArmorSound = (SoundOps*)g_dataHandler_g_dataHandler->GetSound("FSTJumpArmor");
+                second9 = g_pJumpArmorSound;
             }
-            if (apRefr == (TESObjectREFR*)g_player_011dea3c)
+            if (apRefr == (TESObjectREFR*)g_player_g_thePlayer)
             {
-                if (!g_player_011dea3c->PlayerCharacter_IsActually3rdPerson())
+                if (!g_player_g_thePlayer->PlayerCharacter_IsActually3rdPerson())
                     isBaby9 = true;
             }
             if (isBaby9)
@@ -1838,13 +1838,13 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
                 if (impact1)
                 {
                     handle12 = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(impact1->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(impact1)));
-                    handle12.SetVolume(*DAT_011dd988.Setting_Float_00403e20());
+                    handle12.SetVolume(*fPlayerFootVolume.Float_00403e20());
                     handle12.Play(0);
                 }
                 if (second9)
                 {
                     handle6 = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(second9->TESSound_GetFilename(), flags, reinterpret_cast<unsigned int>(second9)));
-                    handle6.SetVolume(*DAT_011dd988.Setting_Float_00403e20());
+                    handle6.SetVolume(*fPlayerFootVolume.Float_00403e20());
                     handle6.Play(0);
                 }
             }
@@ -1861,7 +1861,7 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
                         handle12.SetPosition(pos20.x, pos20.y, (float)(pos20.z - 128.0));
                         if (apRefr->GetNiNode())
                             handle12.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRefr->GetNiNode()));
-                        handle12.SetVolume(FUN_00476b70(0.9f, 1.0f));
+                        handle12.SetVolume(RandomFloat_00476b70(0.9f, 1.0f));
                         handle12.Play(0);
                     }
                 }
@@ -1873,7 +1873,7 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
                         handle6.SetPosition(pos20.x, pos20.y, (float)(pos20.z - 128.0));
                         if (apRefr->GetNiNode())
                             handle6.SetObjectToFollow(reinterpret_cast<NiAVObject*>(apRefr->GetNiNode()));
-                        handle6.SetVolume(1.0f - FUN_00476b70(0.0f, g_fFootstepRand_0101e2bc));
+                        handle6.SetVolume(1.0f - RandomFloat_00476b70(0.0f, g_fFootstepRand_kFloat_0p1_0101e2bc));
                         handle6.Play(0);
                     }
                 }
@@ -1899,7 +1899,7 @@ struct ImpactTimer
     ImpactTimer();
     ~ImpactTimer();
     void BSCriticalSection_Enter(const char* apName);
-    void FUN_004538c0();
+    void Leave();
 };
 
 struct ImpactFormType
@@ -1911,7 +1911,7 @@ struct ImpactFormType
 
 struct ImpactObject
 {
-    float FUN_0062ab20();
+    float GetDynamicMass();
     ImpactFormType bhkWorldObject_GetCollisionFilter();
 };
 
@@ -1930,7 +1930,7 @@ struct ImpactData
 
 struct ImpactSoundForm
 {
-    unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    unsigned int GetFormID_0084e3a0_2();
 };
 
 struct ImpactDataHandler
@@ -1941,12 +1941,12 @@ struct ImpactDataHandler
 
 struct ImpactHistory
 {
-    bool FUN_00853130(unsigned int auiKey, unsigned int& arTime);
-    void FUN_00844700(unsigned int auiKey, unsigned int auiTime);
-    void* FUN_004b9ba0();
-    void FUN_006b7f20(void*& arIter, unsigned int& arKey, int& arTime);
+    bool GetAt_00853130(unsigned int auiKey, unsigned int& arTime);
+    void NiTMapBase_DFALL_NiTMapItem_unsigned_int_CombatThreat_unsigned_int_CombatThreat_SetAt(unsigned int auiKey, unsigned int auiTime);
+    void* GetFirstPos_004b9ba0();
+    void AddSwappedImpactData(void*& arIter, unsigned int& arKey, int& arTime);
     bool RemoveKey(unsigned int auiKey);
-    void FUN_00438af0();
+    void RemoveAll_00438af0();
 };
 
 struct ImpactIntSetting
@@ -1956,15 +1956,15 @@ struct ImpactIntSetting
 
 struct ImpactClock
 {
-    unsigned int FUN_00825c00();
+    unsigned int GetSection_00825c00();
 };
 
-extern ImpactHistory DAT_011dd948;
-extern ImpactIntSetting DAT_011dd968;
-extern ImpactClock DAT_011f6394;
-extern ImpactPoint DAT_011dd958;
-extern ImpactDataHandler* DAT_011c3f2c;
-extern const double DAT_010179e0;
+extern ImpactHistory g_kCollisionSoundHistory;
+extern ImpactIntSetting iCollisionSoundTimeDelta;
+extern ImpactClock g_timeGlobal_011f6394_2;
+extern ImpactPoint g_kLastCollisionSoundPos;
+extern ImpactDataHandler* g_dataHandler_011c3f2c_2;
+extern const double g_dMaxDeathPushBackT8;
 
 ImpactSoundForm* __cdecl ImpactMixer_GetSoundForType(int aiType, float afMass, float afVelocity);
 bool __cdecl FloatEQ(float afValue, float afTarget, float afRange);
@@ -1978,7 +1978,7 @@ static const char s_szRifle[] = "PHYCasingRifle";
 
 // Selects impact sounds from collision materials and object masses, adjusts frequency and volume from impulse, and prunes impact history.
 // @fnv 0x00837550
-// src: XBOX_PDB 0x00837550
+// src: XBOX_RETAIL_PDB 0x00837550
 // pdb: ImpactMixer::PlayCollisionSound | ImpactMixer.obj | retail, upstream name already matches, high
 // pdb params: arDataIn
 // pdb locals: pos, itime, fratio, tempMemContext, iloopcount, ibattleFlag, fmeterspersec, itimeOut, info, SoundHand2, bshellCasing, uiCurrentTime, info2, fmass1, uiSinceLastPlayed, fmass2, velVol, SoundHand, velFreq, fcasingMass, val, key
@@ -1990,13 +1990,13 @@ void ImpactMixer_PlayCollisionSound(ImpactData* arDataIn)
     static ImpactTimer s_kTimer;
     s_kTimer.BSCriticalSection_Enter(s_szTimerName);
     float fScaledImpulseRes = arDataIn->fImpulse * 0.014287499710917473;
-    float fWaterLevelItem = arDataIn->fImpulse / DAT_010179e0;
+    float fWaterLevelItem = arDataIn->fImpulse / g_dMaxDeathPushBackT8;
     unsigned int uiFlagsTmp = 0;
     if (arDataIn->cMaterialA == 0x24 && arDataIn->cMaterialB == 6)
         fWaterLevelItem *= 4.0;
     {
-        float fMassASample = arDataIn->pObjectA ? arDataIn->pObjectA->FUN_0062ab20() : 5.0f;
-        float fMassOfB = arDataIn->pObjectB ? arDataIn->pObjectB->FUN_0062ab20() : 5.0f;
+        float fMassASample = arDataIn->pObjectA ? arDataIn->pObjectA->GetDynamicMass() : 5.0f;
+        float fMassOfB = arDataIn->pObjectB ? arDataIn->pObjectB->GetDynamicMass() : 5.0f;
         bool bCasingVal = false;
         ImpactSoundForm* pSoundA = 0;
         ImpactSoundForm* pSoundBNew = 0;
@@ -2013,38 +2013,38 @@ void ImpactMixer_PlayCollisionSound(ImpactData* arDataIn)
             uiFlagsTmp = 0x80;
             float fMass = fMassASample > fMassOfB ? fMassASample : fMassOfB;
             if (fMass < 1.0)
-                pSoundA = DAT_011c3f2c->GetSound(s_szShotgun);
+                pSoundA = g_dataHandler_011c3f2c_2->GetSound(s_szShotgun);
             else if (FloatEQ(fMass, 2.0f, 0.25f))
-                pSoundA = DAT_011c3f2c->GetSound(s_szPistol);
+                pSoundA = g_dataHandler_011c3f2c_2->GetSound(s_szPistol);
             else
-                pSoundA = DAT_011c3f2c->GetSound(s_szRifle);
+                pSoundA = g_dataHandler_011c3f2c_2->GetSound(s_szRifle);
             pSoundBNew = 0;
         }
         if (!SoundDistanceTest(pSoundA, arDataIn->kPos, 1.0f) && !SoundDistanceTest(pSoundBNew, arDataIn->kPos, 1.0f))
         {
-            s_kTimer.FUN_004538c0();
+            s_kTimer.Leave();
             return;
         }
         BSSoundHandle kHandleAResult;
         BSSoundHandle kHandleB;
-        unsigned int uiNow = DAT_011f6394.FUN_00825c00();
+        unsigned int uiNow = g_timeGlobal_011f6394_2.GetSection_00825c00();
         unsigned int uiLastTime = 0;
-        if (DAT_011dd948.FUN_00853130(arDataIn->uiKey, uiLastTime) &&
-            uiNow - uiLastTime < (unsigned int)*DAT_011dd968.Setting_Int())
+        if (g_kCollisionSoundHistory.GetAt_00853130(arDataIn->uiKey, uiLastTime) &&
+            uiNow - uiLastTime < (unsigned int)*iCollisionSoundTimeDelta.Setting_Int())
         {
-            s_kTimer.FUN_004538c0();
+            s_kTimer.Leave();
             return;
         }
         else
         {
-            DAT_011dd948.FUN_00844700(arDataIn->uiKey, uiNow);
+            g_kCollisionSoundHistory.NiTMapBase_DFALL_NiTMapItem_unsigned_int_CombatThreat_unsigned_int_CombatThreat_SetAt(arDataIn->uiKey, uiNow);
         }
         if (pSoundA && !(arDataIn->cMaterialA == 7 && arDataIn->cMaterialB == 7))
             kHandleAResult =
-                *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(pSoundA->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), uiFlagsTmp | 2 | 0x100 | 0x4000));
+                *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID(pSoundA->GetFormID_0084e3a0_2(), uiFlagsTmp | 2 | 0x100 | 0x4000));
         if (pSoundBNew && !(arDataIn->cMaterialA == 7 && arDataIn->cMaterialB == 7))
             kHandleB =
-                *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(pSoundBNew->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), uiFlagsTmp | 2 | 0x100 | 0x4000));
+                *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByNumericID(pSoundBNew->GetFormID_0084e3a0_2(), uiFlagsTmp | 2 | 0x100 | 0x4000));
         unsigned int uiFrequencyVal =
             (unsigned int)((1.0 - (arDataIn->fImpulse / 400.0 > 1.0 ? 1.0 : arDataIn->fImpulse / 400.0)) * 3000.0);
         float fVolumeLoc = uiFrequencyVal < 0x5dc ? 1.0 : (uiFrequencyVal - 4500.0) / -3000.0;
@@ -2064,30 +2064,30 @@ void ImpactMixer_PlayCollisionSound(ImpactData* arDataIn)
             kHandleB.SetModFrequency(fVolumeLoc);
             kHandleB.Play(false);
         }
-        DAT_011dd958 = arDataIn->kPos;
+        g_kLastCollisionSoundPos = arDataIn->kPos;
     }
-    int iMaxAge = *DAT_011dd968.Setting_Int() * 4;
-    void* pIter = DAT_011dd948.FUN_004b9ba0();
-    int iNowCur = DAT_011f6394.FUN_00825c00();
+    int iMaxAge = *iCollisionSoundTimeDelta.Setting_Int() * 4;
+    void* pIter = g_kCollisionSoundHistory.GetFirstPos_004b9ba0();
+    int iNowCur = g_timeGlobal_011f6394_2.GetSection_00825c00();
     unsigned int uiVisited = 0;
     while (pIter)
     {
         uiVisited++;
         unsigned int uiEntryKeyVal;
         int iEntryTime;
-        DAT_011dd948.FUN_006b7f20(pIter, uiEntryKeyVal, iEntryTime);
+        g_kCollisionSoundHistory.AddSwappedImpactData(pIter, uiEntryKeyVal, iEntryTime);
         if (iNowCur - iEntryTime > iMaxAge)
         {
-            DAT_011dd948.RemoveKey(uiEntryKeyVal);
-            pIter = DAT_011dd948.FUN_004b9ba0();
+            g_kCollisionSoundHistory.RemoveKey(uiEntryKeyVal);
+            pIter = g_kCollisionSoundHistory.GetFirstPos_004b9ba0();
         }
         if (uiVisited > 0x100)
         {
-            DAT_011dd948.FUN_00438af0();
+            g_kCollisionSoundHistory.RemoveAll_00438af0();
             pIter = 0;
         }
     }
-    s_kTimer.FUN_004538c0();
+    s_kTimer.Leave();
 }
 
 }

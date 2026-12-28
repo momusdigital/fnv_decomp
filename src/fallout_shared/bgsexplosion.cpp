@@ -6,26 +6,28 @@
 #include "bgsexplosion_types_BGSExplosion.h"
 #include "bgsexplosion_decls.h"
 
-// Clears the explosion's field to 0 and calls InitExplosionData on the object returned by GetData_004fadc0.
+// Clears the explosion's field to 0 and calls InitExplosionData on the object returned by GetOwnerQuests.
 // @fnv 0x004fade0
 // pdb: BGSExplosion::InitializeData | BGSExplosion.obj | debug, object-file run extension, low
 void BGSExplosion::ResetFormData()
 {
     pImpactPlacedObject = 0;
-    GetData_004fadc0()->InitExplosionData();
+    GetOwnerQuests()->InitExplosionData();
 }
 
 // @fnv 0x004fabf0
+// src: XBOX_RETAIL_PDB 0x004fabf0
 // pdb: BGSExplosion::BGSExplosion | BGSExplosion.obj | retail, upstream name already matches, high
 BGSExplosion::BGSExplosion()
     : TESBoundObject(), TESFullName(), TESModel(), TESEnchantableForm(), BGSPreloadable(), TESImageSpaceModifiableForm()
 {
-    Data.Object_ProcessAndReturnValue_004faa00();
+    Data.InitExplosionSettings();
     SetFormType((ENUM_FORM_ID)0x51);
     ResetFormData();
     TESEnchantableForm::SetCastingType((MagicSystem__CastingType)2);
 }
 // @fnv 0x004fae10
+// src: XBOX_RETAIL_PDB 0x004fae10
 // pdb: BGSExplosion::InitItem | BGSExplosion.obj | retail, string-set bridge, high
 // pdb locals: itempInt
 void BGSExplosion::InitItem()
@@ -53,7 +55,7 @@ void BGSExplosion::InitItem()
     if (formID)
     {
         TESForm::RemapFormIDForFile(formID, GetFile(-1));
-        FUN_004febf0(dynamic_cast<TESSound*>(TESFormInitFlag::GetFormByID(formID)));
+        SetVoiceType(dynamic_cast<TESSound*>(TESFormInitFlag::GetFormByID(formID)));
     }
 
     formID = reinterpret_cast<unsigned int>(BGSExplosion_GetImpactDataSet());
@@ -63,7 +65,7 @@ void BGSExplosion::InitItem()
         SetImpactDataSet_004fb0b0(dynamic_cast<BGSImpactDataSet*>(TESFormInitFlag::GetFormByID(formID)));
         if (!BGSExplosion_GetImpactDataSet())
             Warning("MASTERFILE: Could not find impact data set (%08X) for explosion '%s' (%08X).", formID, GetName(),
-                    static_cast<TESForm*>(this)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                    static_cast<TESForm*>(this)->GetFormID_0084e3a0_2());
     }
 
     formID = reinterpret_cast<unsigned int>(pImpactPlacedObject);
@@ -74,7 +76,7 @@ void BGSExplosion::InitItem()
         if (!pImpactPlacedObject)
             Warning("MASTERFILE: Could not find impact placed object (%08X) for explosion '%s' (%08X).", formID,
                     GetName(),
-                    static_cast<TESForm*>(this)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
+                    static_cast<TESForm*>(this)->GetFormID_0084e3a0_2());
     }
 
     TESImageSpaceModifiableForm::InitItem(this);
@@ -83,6 +85,7 @@ void BGSExplosion::InitItem()
 }
 
 // @fnv 0x004fb0d0
+// src: XBOX_RETAIL_PDB 0x004fb0d0
 // pdb: BGSExplosion::Load | BGSExplosion.obj | retail, vtable slot, high
 // pdb params: apFile
 // pdb locals: echunkid, formid, pMessage, tempint, stempval, uitemp, itempint
@@ -129,7 +132,7 @@ bool BGSExplosion::LoadForm(TESFile* apFile)
         case 0x544d4145: {
             unsigned short amount = 0;
             reinterpret_cast<TESFileChunkData16*>(apFile)->GetChunkData(&amount);
-            TESEnchantableForm::FUN_00483170(amount);
+            TESEnchantableForm::SetFormEnchantmentAmount_00483170(amount);
             break;
         }
         case 0x41544144:
@@ -174,6 +177,7 @@ void BGSExplosion::SetImpactDataSet_004fb0b0(BGSImpactDataSet* apImpactDataSet)
 }
 
 // @fnv 0x004fb070
+// src: XBOX_DEBUG_PDB 0x004fb070
 // pdb: bhkWorld::UnMarkForRead | CameraCaster.obj | debug, call graph, medium
 // pdb locals: pw
 TESSound* EffectSetting::GetCastSound()
@@ -183,14 +187,14 @@ TESSound* EffectSetting::GetCastSound()
 
 // @fnv 0x004fadc0
 // src: XBOX_PDB 0x004fadc0
-ExplosionEffectSettings* BGSExplosion::GetData_004fadc0()
+ExplosionEffectSettings* BGSExplosion::GetOwnerQuests()
 {
     return &Data;
 }
 
 // @fnv 0x004faa00
-// src: GUESS 0x004faa00 (confidence: low)
-ExplosionEffectSettings* __fastcall Object_ProcessAndReturnValue_004faa00(ExplosionEffectSettings* pThis)
+// src: GUESS 0x004faa00 (confidence: medium)
+ExplosionEffectSettings* __fastcall InitExplosionSettings(ExplosionEffectSettings* pThis)
 {
     pThis->InitExplosionData();
     return pThis;
@@ -235,15 +239,16 @@ void __fastcall InitExplosionData(BGSExplosionData_init* pThis)
 void _Deallocate(void*);
 struct ScalarHelper
 {
-    void FUN_004fad20();
-    void* FUN_004facf0(unsigned int);
+    void DestroyExplosion();
+    void* ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_004fad20, then deallocates this if bit 0 of flags is set, and returns this.
+// Calls DestroyExplosion, then deallocates this if bit 0 of flags is set, and returns this.
 // @fnv 0x004facf0
+// src: EXE 0x004facf0
 // pdb: BGSExplosion::`scalar deleting destructor' | BGSExplosion.obj | retail, vtable slot, high
-void* ScalarHelper::FUN_004facf0(unsigned int flags)
+void* ScalarHelper::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_004fad20();
+    DestroyExplosion();
     if (flags & 1)
         _Deallocate(this);
     return this;
@@ -256,7 +261,7 @@ struct Proxy804
     BGSImpactData* BGSImpactDataSet_GetImpactData(int);
 };
 // @fnv 0x004fb7a0
-// src: XBOX_PDB 0x004fb7a0
+// src: XBOX_RETAIL_PDB 0x004fb7a0
 // pdb: BGSImpactDataSet::GetImpactData | BGSImpactDataSet.obj | retail, upstream name already matches, high
 // pdb params: aeType
 BGSImpactData* Proxy804::BGSImpactDataSet_GetImpactData(int aeType)
@@ -264,42 +269,43 @@ BGSImpactData* Proxy804::BGSImpactDataSet_GetImpactData(int aeType)
     return GetImpactDataForMaterial(BGSImpactDataSet_GetImpactMaterialType(aeType));
 }
 
-struct FUN_004fb7a0_obj
+struct BGSImpactDataSet_View
 {
     int BGSImpactDataSet_GetImpactData(int);
 };
-struct FUN_004fb7d0_shell
+struct GetImpactData_Class
 {
     int BGSExplosion_GetImpactData(int);
 };
-// If the explosion object returned by FUN_00516bf0 exists, forwards a to its FUN_004fb7a0 and returns the result; otherwise returns 0.
+// If the explosion object returned by GetTempRef exists, forwards a to its GetImpactData and returns the result; otherwise returns 0.
 // @fnv 0x004fb7d0
-// src: XBOX_PDB 0x004fb7d0
+// src: XBOX_RETAIL_PDB 0x004fb7d0
 // pdb: BGSExplosion::GetImpactData | BGSExplosion.obj | retail, upstream name already matches, high
 // pdb params: aehkMatType
 // pdb locals: pimpactData
-int FUN_004fb7d0_shell::BGSExplosion_GetImpactData(int aehkMatType)
+int GetImpactData_Class::BGSExplosion_GetImpactData(int aehkMatType)
 {
     int result = 0;
     if (((BGSExplosion*)this)->BGSExplosion_GetImpactDataSet())
-        result = ((FUN_004fb7a0_obj*)((BGSExplosion*)this)->BGSExplosion_GetImpactDataSet())->BGSImpactDataSet_GetImpactData(aehkMatType);
+        result = ((BGSImpactDataSet_View*)((BGSExplosion*)this)->BGSExplosion_GetImpactDataSet())->BGSImpactDataSet_GetImpactData(aehkMatType);
     return result;
 }
 
-struct FUN_00477950_shell : public BGSExplosion
+struct IsFlagSet_Class : public BGSExplosion
 {
     bool HasAnyFlags(unsigned int aeFlag);
 };
 
 // @fnv 0x00477950
+// src: XBOX_DEBUG_PDB 0x00477950
 // pdb: BGSExplosion::IsFlagSet | BGSDestructibleObjectForm.obj | debug, call graph, high
 // pdb params: aeFlag
-bool FUN_00477950_shell::HasAnyFlags(unsigned int aeFlag)
+bool IsFlagSet_Class::HasAnyFlags(unsigned int aeFlag)
 {
-    return (GetData_004fadc0()->iFlags & aeFlag) ? true : false;
+    return (GetOwnerQuests()->iFlags & aeFlag) ? true : false;
 }
 
-struct FUN_005e79a0_t
+struct Compare_Class
 {
     bool TESForm_CompareAllComponents(TESForm* apCompare);
 };
@@ -317,6 +323,7 @@ struct BGSExplosionCompare : BGSExplosion
 };
 
 // @fnv 0x004fb610
+// src: XBOX_RETAIL_PDB 0x004fb610
 // pdb: BGSExplosion::Compare | BGSExplosion.obj | retail, vtable slot, high
 // pdb params: apCompare
 // pdb locals: pcomp
@@ -325,9 +332,9 @@ bool BGSExplosionCompare::CompareTo(TESForm* apCompare)
     BGSExplosion* pOther = dynamic_cast<BGSExplosion*>(apCompare);
     if (!pOther)
         return true;
-    if (((FUN_005e79a0_t*)this)->TESForm_CompareAllComponents(pOther))
+    if (((Compare_Class*)this)->TESForm_CompareAllComponents(pOther))
         return true;
-    if (memcmp((char*)this + 0x74, pOther->GetData_004fadc0(), 0x34))
+    if (memcmp((char*)this + 0x74, pOther->GetOwnerQuests(), 0x34))
         return true;
     if (reinterpret_cast<EffectSettingShell*>(this)->GetLight() !=
         reinterpret_cast<EffectSettingShell*>(pOther)->GetLight())
@@ -335,18 +342,18 @@ bool BGSExplosionCompare::CompareTo(TESForm* apCompare)
     return false;
 }
 
-struct GlobalObject_0045cfe0
+struct ConstructIntSetting_GlobalObject
 {
     int* Int();
 };
-struct GlobalObject2_0040c150
+struct SettingT_GameSettingCollection_GlobalObject2
 {
     int* Int();
 };
-GlobalObject2_0040c150 g_011cd3b4;
-GlobalObject2_0040c150 g_011cd538;
-GlobalObject2_0040c150 g_011cdde0;
-struct FUN_004fb810_shell
+SettingT_GameSettingCollection_GlobalObject2 iSoundLevelSilent;
+SettingT_GameSettingCollection_GlobalObject2 iSoundLevelNormal;
+SettingT_GameSettingCollection_GlobalObject2 iSoundLevelLoud;
+struct BGSExplosion_GetSoundLevelValue_Class
 {
     int m_00a4;
     int* BGSExplosion_GetSoundLevelValue();
@@ -355,77 +362,77 @@ struct FUN_004fb810_shell
 // src: XBOX_PDB 0x004fb810
 // pdb: BGSExplosion::~BGSExplosion | BGSExplosion.obj | retail, object-file run extension, low
 // pdb note: debug build links it to BGSExplosion::GetSoundLevelValue
-int* FUN_004fb810_shell::BGSExplosion_GetSoundLevelValue()
+int* BGSExplosion_GetSoundLevelValue_Class::BGSExplosion_GetSoundLevelValue()
 {
     int result = 0;
     switch (*reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xa4))
     {
     case 2:
-        result = ((GlobalObject_0045cfe0*)&g_011cd3b4)->Int()[0];
+        result = ((ConstructIntSetting_GlobalObject*)&iSoundLevelSilent)->Int()[0];
         break;
     case 1:
-        result = ((GlobalObject_0045cfe0*)&g_011cd538)->Int()[0];
+        result = ((ConstructIntSetting_GlobalObject*)&iSoundLevelNormal)->Int()[0];
         break;
     case 0:
-        result = ((GlobalObject_0045cfe0*)&g_011cdde0)->Int()[0];
+        result = ((ConstructIntSetting_GlobalObject*)&iSoundLevelLoud)->Int()[0];
         break;
     }
     return (int*)result;
 }
 
-struct FUN_004855a0
+struct StartForm_Class
 {
     void M();
 };
 
 struct DoorPart30
 {
-    void Save_00487010();
+    void SaveName_00487010();
 };
 
-struct FUN_004891d0_obj
+struct BSSendSceneGraphCommand
 {
     void WriteToBuffer(unsigned int, unsigned int);
 };
 
-struct FUN_0047bd70_shell
+struct TESEnchantableForm_View
 {
-    void FUN_0047bd70();
+    void TESEnchantableForm_Save();
 };
 
-struct FUN_00487450_shell
+struct TESImageSpaceModifiableForm_View
 {
-    void FUN_00487450();
+    void TESImageSpaceModifiableForm_Save();
 };
 
-struct FUN_00485680
+struct CloseForm_Class
 {
     void M();
 };
 
-struct FUN_00485e00_shell
+struct SaveData_Class
 {
     void TESForm___SaveData(EndianConvertibleData*, int);
 };
 
-struct FUN_004fd380_shell
+struct EffectSetting_GetLight_Class
 {
     TESObjectLIGH* EffectSetting_GetLight();
 };
 
-bool _FUN_00401500();
-void _FUN_00485910(unsigned int, unsigned int);
+bool TESForm_QEndianSwapOnSave_00401500();
+void AddChunk(unsigned int, unsigned int);
 
-struct FUN_004fb3b0_shell
+struct Save_Class
 {
     void BGSExplosion_SaveAlt();
 };
 
 // @fnv 0x004fb3b0
-// src: COMMUNITY 0x004fb3b0
+// src: XBOX_RETAIL_PDB 0x004fb3b0
 // pdb: BGSExplosion::Save | BGSExplosion.obj | retail, vtable slot, high
 // pdb locals: psaveSound1, psaveSound2, psaveImpact, psaveLight, itempint
-void FUN_004fb3b0_shell::BGSExplosion_SaveAlt()
+void Save_Class::BGSExplosion_SaveAlt()
 {
     TESSound* psaveLight;
     TESSound* psaveSound2;
@@ -433,12 +440,12 @@ void FUN_004fb3b0_shell::BGSExplosion_SaveAlt()
     BGSImpactDataSet* psaveImpact;
     unsigned int psaveSound1;
 
-    reinterpret_cast<FUN_004855a0*>(this)->M();
-    reinterpret_cast<DoorPart30*>(reinterpret_cast<unsigned char*>(this) + 0x30)->Save_00487010();
-    reinterpret_cast<FUN_004891d0_obj*>(reinterpret_cast<unsigned char*>(this) + 0x3C)
+    reinterpret_cast<StartForm_Class*>(this)->M();
+    reinterpret_cast<DoorPart30*>(reinterpret_cast<unsigned char*>(this) + 0x30)->SaveName_00487010();
+    reinterpret_cast<BSSendSceneGraphCommand*>(reinterpret_cast<unsigned char*>(this) + 0x3C)
         ->WriteToBuffer(0x4C444F4D, 0x54444F4D);
-    reinterpret_cast<FUN_0047bd70_shell*>(reinterpret_cast<unsigned char*>(this) + 0x54)->FUN_0047bd70();
-    reinterpret_cast<FUN_00487450_shell*>(reinterpret_cast<unsigned char*>(this) + 0x68)->FUN_00487450();
+    reinterpret_cast<TESEnchantableForm_View*>(reinterpret_cast<unsigned char*>(this) + 0x54)->TESEnchantableForm_Save();
+    reinterpret_cast<TESImageSpaceModifiableForm_View*>(reinterpret_cast<unsigned char*>(this) + 0x68)->TESImageSpaceModifiableForm_Save();
 
     psaveLight = reinterpret_cast<EffectSetting*>(this)->GetCastSound();
     reinterpret_cast<EffectSetting*>(this)->SetCastSound(
@@ -453,7 +460,7 @@ void FUN_004fb3b0_shell::BGSExplosion_SaveAlt()
                                         : 0));
 
     itempint = reinterpret_cast<PlayerMover*>(this)->GetActorStateFlags();
-    reinterpret_cast<BGSExplosion*>(this)->FUN_004febf0(reinterpret_cast<TESSound*>(
+    reinterpret_cast<BGSExplosion*>(this)->SetVoiceType(reinterpret_cast<TESSound*>(
         reinterpret_cast<PlayerMover*>(this)->GetActorStateFlags()
             ? reinterpret_cast<TESForm*>(reinterpret_cast<PlayerMover*>(this)->GetActorStateFlags())->GetFormID()
             : 0));
@@ -464,30 +471,30 @@ void FUN_004fb3b0_shell::BGSExplosion_SaveAlt()
                                                 ? reinterpret_cast<BGSExplosion*>(this)->BGSExplosion_GetImpactDataSet()->GetFormID()
                                                 : 0));
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         reinterpret_cast<EndianConvertibleData*>(reinterpret_cast<unsigned char*>(this) + 0x74)->Endian();
 
-    reinterpret_cast<FUN_00485e00_shell*>(this)->TESForm___SaveData(
+    reinterpret_cast<SaveData_Class*>(this)->TESForm___SaveData(
         reinterpret_cast<EndianConvertibleData*>(reinterpret_cast<unsigned char*>(this) + 0x74), 0x34);
 
-    if (_FUN_00401500())
+    if (TESForm_QEndianSwapOnSave_00401500())
         reinterpret_cast<EndianConvertibleData*>(reinterpret_cast<unsigned char*>(this) + 0x74)->Endian();
 
     reinterpret_cast<EffectSetting*>(this)->SetCastSound(psaveLight);
     reinterpret_cast<EffectSetting*>(this)->SetBoltSound(psaveSound2);
-    reinterpret_cast<BGSExplosion*>(this)->FUN_004febf0(reinterpret_cast<TESSound*>(itempint));
+    reinterpret_cast<BGSExplosion*>(this)->SetVoiceType(reinterpret_cast<TESSound*>(itempint));
     reinterpret_cast<BGSExplosion*>(this)->SetImpactDataSet_004fb0b0(psaveImpact);
 
-    if (reinterpret_cast<FUN_004fd380_shell*>(this)->EffectSetting_GetLight())
+    if (reinterpret_cast<EffectSetting_GetLight_Class*>(this)->EffectSetting_GetLight())
     {
-        psaveSound1 = reinterpret_cast<FUN_004fd380_shell*>(this)->EffectSetting_GetLight()->GetFormID();
-        _FUN_00485910(0x4D414E49, psaveSound1);
+        psaveSound1 = reinterpret_cast<EffectSetting_GetLight_Class*>(this)->EffectSetting_GetLight()->GetFormID();
+        AddChunk(0x4D414E49, psaveSound1);
     }
 
-    reinterpret_cast<FUN_00485680*>(this)->M();
+    reinterpret_cast<CloseForm_Class*>(this)->M();
 }
 
-class FUN_004fad20_cls : public TESBoundObject,
+class BGSExplosion_View : public TESBoundObject,
                          public TESFullName,
                          public TESModel,
                          public TESEnchantableForm,
@@ -495,13 +502,14 @@ class FUN_004fad20_cls : public TESBoundObject,
                          public TESImageSpaceModifiableForm
 {
   public:
-    virtual ~FUN_004fad20_cls();
+    virtual ~BGSExplosion_View();
 };
 
 // Empty destructor for a class deriving from TESBoundObject, TESFullName, TESModel, TESEnchantableForm, BGSPreloadable and TESImageSpaceModifiableForm.
 // @fnv 0x004fad20
+// src: GUESS 0x004fad20 (confidence: medium)
 // pdb: BGSExplosion::~BGSExplosion | BGSExplosion.obj | debug, object-file run extension, low
-FUN_004fad20_cls::~FUN_004fad20_cls()
+BGSExplosion_View::~BGSExplosion_View()
 {}
 
 // 0x00443d30 is ModelLoader::ProcessModelRequest in bgsdestructibleobjectform.cpp;
@@ -534,6 +542,7 @@ struct PreloadableFormView : TESForm, BGSPreloadable
 
 // Queues the explosion model, impact dataset, and default explosion model.
 // @fnv 0x004fb6a0
+// src: XBOX_RETAIL_PDB 0x004fb6a0
 // pdb: BGSExplosion::QueueFiles | BGSExplosion.obj | retail, vtable slot, high
 // pdb params: aePriority, apParent
 void ExplosionResourceQueue::QueueResourceLoad(IO_TASK_PRIORITY aePriority, QueuedFile* apParent)
@@ -614,7 +623,7 @@ class FNVGuard
 extern FNVGlobal* g_pGlobal;
 extern FNVFactory* g_pFactory;
 
-struct FUN_004fb880_cls
+struct Clone3D_Class
 {
     int Helper(FNVArg* pRequester, unsigned char deepCopy);
     int ApplyOrCreateResult(FNVArg* pRequester, unsigned char deepCopy);
@@ -622,10 +631,11 @@ struct FUN_004fb880_cls
 
 // If the argument is not flagged, delegates to Helper; otherwise creates a result via g_pFactory and applies it with a guard, returning the result.
 // @fnv 0x004fb880
+// src: XBOX_RETAIL_PDB 0x004fb880
 // pdb: BGSExplosion::Clone3D | BGSExplosion.obj | retail, vtable slot, high
 // pdb params: pRequester, deepCopy
 // pdb locals: pexplosion, pav, bunderWater, cloneData, pfilename, ploadedArt
-int FUN_004fb880_cls::ApplyOrCreateResult(FNVArg* pRequester, unsigned char deepCopy)
+int Clone3D_Class::ApplyOrCreateResult(FNVArg* pRequester, unsigned char deepCopy)
 {
     int iResult = 0;
     unsigned char flagTmp = 0;
@@ -673,20 +683,21 @@ struct MemberDtor_b4673
     ~MemberDtor_b4673();
 };
 
-struct FUN_004fc270 : BaseDtor_b4673, MemberDtor_b4673
+struct BGSPlaceableWater : BaseDtor_b4673, MemberDtor_b4673
 {
     virtual void unk30();
-    ~FUN_004fc270();
+    ~BGSPlaceableWater();
 };
 
-// Destructor of FUN_004fc270; the body is empty and the base and member destructors run implicitly.
+// Destructor of BGSPlaceableWater; the body is empty and the base and member destructors run implicitly.
 // @fnv 0x004fc270
+// src: XBOX_DEBUG_PDB 0x004fc270
 // pdb: BGSPlaceableWater::~BGSPlaceableWater | BGSPlaceableWater.obj | debug, object-file gap fill, medium
-FUN_004fc270::~FUN_004fc270()
+BGSPlaceableWater::~BGSPlaceableWater()
 {}
 
 #include <string.h>
-struct FUN_005e78f0_t
+struct Copy_Class_005e78f0
 {
     void TESForm_CopyAllComponents(TESForm*);
 };
@@ -701,7 +712,7 @@ struct BGSExplosion_shell : BGSExplosion
 };
 // Copies explosion data from apCopy into this, including base fields, a 0x34-byte block, and the associated light.
 // @fnv 0x004fb5a0
-// src: XBOX_PDB 0x004fb5a0
+// src: XBOX_RETAIL_PDB 0x004fb5a0
 // pdb: BGSExplosion::Copy | BGSExplosion.obj | retail, upstream name already matches, high
 // pdb params: apCopy
 // pdb locals: pcopy
@@ -710,7 +721,7 @@ void __thiscall BGSExplosion_shell::BGSExplosion_Copy(TESForm* apCopy)
     BGSExplosion* pcopy = dynamic_cast<BGSExplosion*>(apCopy);
     if (!pcopy)
         return;
-    ((FUN_005e78f0_t*)this)->TESForm_CopyAllComponents(pcopy);
-    memcpy(GetData_004fadc0(), pcopy->GetData_004fadc0(), 0x34);
+    ((Copy_Class_005e78f0*)this)->TESForm_CopyAllComponents(pcopy);
+    memcpy(GetOwnerQuests(), pcopy->GetOwnerQuests(), 0x34);
     ((EffectSetting_shell*)this)->SetLight(((EffectSetting_shell*)pcopy)->GetLight());
 }

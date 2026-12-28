@@ -330,7 +330,7 @@ class ConstructibleExtraSpecialRenderFlags : public ExtraSpecialRenderFlags
 #include "../../include/ExtraDataList.h"
 
 // @fnv 0x004103d0
-// src: XBOX_PDB 0x004103d0
+// src: XBOX_RETAIL_PDB 0x004103d0
 // pdb: ExtraDataList::AddExtraCopy | ExtraDataList.obj | retail, string-set bridge, high
 // pdb params: apCopy
 // pdb locals: plist, pextra, pcopyextra, pcopy, pLock, pTel, pmapdata, paudiodata, pintcell, pworld, pactor, prect, pswap, pRun, cday, pPack, pdata, pcopydata, pext, pfac, pprimitive, pdataCopy, pcopyData, i ...
@@ -769,7 +769,7 @@ void ExtraDataList::AddExtraCopy(BSExtraData* apCopy)
             pRenderFlags = new ConstructibleExtraSpecialRenderFlags;
             AddExtra((BSExtraData*)pRenderFlags);
         }
-        pRenderFlags->Copy_00438330(apCopy);
+        pRenderFlags->Copy(apCopy);
         break;
     }
     default:

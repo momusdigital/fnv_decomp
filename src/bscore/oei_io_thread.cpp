@@ -16,6 +16,7 @@ __forceinline void CountingSemaphore::Signal()
 }
 
 // @fnv 0x00aa8430
+// src: XBOX_RETAIL_PDB 0x00aa8430
 // pdb: OEI::IO::IO_Thread::ThreadProc | oei_io_thread.obj | retail, upstream name already matches, high
 // pdb locals: next_request, need_to_quit
 unsigned int OEI::IO::IO_Thread::ThreadProc()
@@ -57,17 +58,17 @@ unsigned int OEI::IO::IO_Thread::ThreadProc()
 
 extern MemoryManager g_memoryManager;
 
-struct FUN_00aa89d0_holder
+struct BSThread_holder
 {
-    void FUN_00aa63c0();
-    FUN_00aa89d0_holder* Destroy(unsigned int flags);
+    void BSThread_View();
+    BSThread_holder* Destroy(unsigned int flags);
 };
 
-// Calls FUN_00aa63c0, then frees this via g_memoryManager.Deallocate when flags has bit 0 set, and returns this.
+// Calls BSThread_View, then frees this via g_memoryManager.Deallocate when flags has bit 0 set, and returns this.
 // @fnv 0x00aa89d0
-FUN_00aa89d0_holder* FUN_00aa89d0_holder::Destroy(unsigned int flags)
+BSThread_holder* BSThread_holder::Destroy(unsigned int flags)
 {
-    FUN_00aa63c0();
+    BSThread_View();
     if (flags & 1)
         g_memoryManager.Deallocate(this);
     return this;

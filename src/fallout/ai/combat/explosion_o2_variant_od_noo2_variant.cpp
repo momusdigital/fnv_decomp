@@ -32,28 +32,28 @@ public:
 // src/fallout/ai/combat/explosion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/explosion.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 void __cdecl _Deallocate(void*);
-extern NiRTTI g_01268420;
-struct FUN_009afc30_shell
+extern NiRTTI g_kBhkLiquidActionRTTI;
+struct getHits_Class
 {
     NavMeshPtr m_navMeshPtr;
     NavMesh* hkpFixedBufferCdPointCollector_getHits();
 };
-struct FUN_009afbb0_shell
+struct ScalarDeletingDestructor_Class
 {
-    virtual ~FUN_009afbb0_shell();
-    void* FUN_009afbb0(unsigned int flags);
+    virtual ~ScalarDeletingDestructor_Class();
+    void* ScalarDeletingDestructor(unsigned int flags);
     void hkpFixedBufferCdPointCollector_dtor();
 };
-extern "C" void __cdecl Object_UpdateFields_009afbe0(void*);
-struct FUN_00621100_shell
+extern "C" void __cdecl FreeHavokBlockOf24Bytes(void*);
+struct SetVtable_Class
 {
     void __thiscall SetVtable(void);
 };
-struct FUN_009afc10_shell
+struct hkpFixedBufferCdPointCollector_Class
 {
     void __thiscall hkpFixedBufferCdPointCollector_dtor();
 };
-struct FUN_009afc50_shell
+struct getNumHits_Class
 {
     char m_auiShapeKeys[0x14];
     NavMeshPtr m_navMeshPtr;
@@ -64,14 +64,14 @@ struct P03MM
     void __thiscall DeallocateAlias(void*);
 };
 extern P03MM g_memoryManager;
-void __cdecl FUN_00cbc740();
-struct FUN_00cbd4e0_shell
+void __cdecl DestroyLiquidActionMap_Class();
+struct NiTMapBase_DFALL_NiTMapItem_NiAVObject_BSSimpleList_bhkLiquidAction_NiAVObject_BSSimpleList_bhkLiquidAction
 {
     char m_auiShapeKeys[0x14];
-    void* FUN_00cbd4e0(unsigned char flag);
+    void* ScalarDeletingDestructor(unsigned char flag);
 };
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
-struct FUN_00cbc650_obj
+struct bhkLiquidAction_View
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -197,7 +197,7 @@ struct FUN_00cbc650_obj
     unsigned char unk1E4;
     unsigned char m_1e5;
 };
-struct FUN_00cbc650_cls
+struct LoadBinary_Class
 {
     virtual void v00();
     virtual void v01();
@@ -244,11 +244,11 @@ struct FUN_00cbc650_cls
     virtual void v2A();
     virtual void v2B();
     virtual void v2C();
-    virtual FUN_00cbc650_obj* vGet(FUN_00cbc650_obj* volatile* pp);
-    void bhkUnaryAction_LoadBinary(FUN_00cbc650_obj* arStream);
-    void bhkLiquidAction_LoadBinary(FUN_00cbc650_obj* volatile arStream);
+    virtual bhkLiquidAction_View* vGet(bhkLiquidAction_View* volatile* pp);
+    void bhkUnaryAction_LoadBinary(bhkLiquidAction_View* arStream);
+    void bhkLiquidAction_LoadBinary(bhkLiquidAction_View* volatile arStream);
 };
-struct FUN_00cbc6a0_Data
+struct bhkLiquidAction_Data
 {
     volatile unsigned int unk00;
     volatile unsigned int unk04;
@@ -257,7 +257,7 @@ struct FUN_00cbc6a0_Data
     volatile unsigned int unk10;
     volatile unsigned int unk14;
 };
-struct FUN_00cbc6a0_Class
+struct SaveBinary_Class
 {
     virtual void vf00();
     virtual void vf01();
@@ -304,14 +304,14 @@ struct FUN_00cbc6a0_Class
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
-    virtual FUN_00cbc6a0_Data* vf45(int* value);
+    virtual bhkLiquidAction_Data* vf45(int* value);
     void __thiscall bhkUnaryAction_SaveBinary(unsigned char* arStream);
 };
 extern __declspec(thread) int g_memoryContext;
 void __cdecl bhkSerializable_CloneCritLock();
 void __cdecl bhkSerializable_CloneCritUnlock();
 void* __cdecl Object_DispatchCommandFour(unsigned int size);
-struct FUN_00cbca20_class
+struct CreateClone_Class
 {
     void __thiscall bhkUnaryAction_CopyMembers(bhkLiquidAction* obj, int flags);
     bhkLiquidAction* __thiscall bhkLiquidAction_CreateClone(int flags);
@@ -343,8 +343,8 @@ struct GarbageCollectorObjectPtr
     DynCastObj* m_ptr;
     int m_unk04;
 };
-extern const void* DAT_01267b70;
-extern const void* g_012043f8;
+extern const void* bhkNiCollisionObject_ms_RTTI;
+extern const void* ms_kRTTI_012043f8;
 GarbageCollectorObjectPtr* __cdecl bhkWorldObject_GetProperty(GarbageCollectorObjectPtr* out, void* obj, const void* rtti);
 struct ArgStruct
 {
@@ -431,18 +431,18 @@ template <class T, class TAlloc> inline unsigned int NiTArray<T, TAlloc>::Add(co
 }
 
 typedef NiTArray<char*, NiTMallocInterface<char*> > NiViewerStringArray;
-class FUN_00cbd650_base
+class bhkUnaryAction_base
 {
   public:
     void bhkUnaryAction_GetViewerStrings(NiViewerStringArray* apStrings);
 };
-class FUN_00cbd650_cls : public FUN_00cbd650_base
+class GetViewerStrings_Class : public bhkUnaryAction_base
 {
   public:
     void bhkLiquidAction_GetViewerStrings(NiViewerStringArray* apStrings);
 };
 char* __cdecl NiViewerStrings_NiGetViewerString_Title(const char* pcString);
-extern const char* DAT_01268420;
+extern const char* g_kBhkLiquidActionRTTI_01268420;
 inline void* operator new(size_t, void* p)
 {
     return p;
@@ -462,7 +462,7 @@ struct StateAllocator
 {
     void* __thiscall Game_DoHeapAlloc(unsigned int bytes);
 };
-extern StateAllocator DAT_011f6238;
+extern StateAllocator g_memoryManager_011f6238_2;
 struct StateOwner
 {
     unsigned int unk00;
@@ -628,8 +628,8 @@ struct Obj
     virtual NiPoint3* V1f4();
     void __thiscall NiAVObject_SetScale(float a);
     void __thiscall NiAVObject_SetTranslate(NiPoint3* a);
-    void __thiscall SetRotate_0043fa80(void* a);
-    void* __thiscall FUN_00a5bdd0(void* kKey);
+    void __thiscall NiPointer_NiGeometryData_Destruct(void* a);
+    void* __thiscall NiObjectNET_GetExtraData(void* kKey);
     void* __thiscall NiObjectNET_GetControllers();
     bool __thiscall bhkWorld_QDebugDisplay();
     void __thiscall Update(Upd* a);
@@ -654,7 +654,7 @@ struct Proj
     int unk2c;
     SoundFile name;
     int __thiscall GetFormEditorIDLength();
-    void* __thiscall GetHavokWorldObjectCountInSceneGraph_0084e3a0();
+    void* __thiscall GetFormID_0084e3a0_2();
 };
 struct Cell
 {
@@ -664,9 +664,9 @@ struct SettingColl
 {
     int* __thiscall Int();
 };
-extern SettingColl g_011d0fe4;
-extern char DAT_0108f1a8;
-extern char DAT_0108f16c;
+extern SettingColl iMolotovTest;
+extern char str_BlastRadiusNode;
+extern char str_COMBATExplosionDoesNotHaveA;
 struct FixedStr
 {
 };
@@ -681,11 +681,11 @@ struct Handler
 };
 struct TObj
 {
-    Eyes* __thiscall GetTranslate_0043c490();
+    Eyes* __thiscall NiAVObject_GetTranslate();
 };
 Obj* __cdecl BSUtilities_GetObjectByName(Obj* a, void* b);
 void __cdecl Warning_005b5e40(const char* fmt, ...);
-void* __cdecl _ref_0084e3a0(Proj* a);
+void* __cdecl GetFormID_0084e3a0(Proj* a);
 struct Local70
 {
     float m0;
@@ -697,8 +697,8 @@ struct Local70
     float m6;
     float m7;
     float m8;
-    void __thiscall Ctor6815c0();
-    void __thiscall FUN_00a59780(float fZAngle, float fYAngle, float fXAngle);
+    void __thiscall GetItem();
+    void __thiscall FromEulerAnglesZYX(float fZAngle, float fYAngle, float fXAngle);
 };
 struct Extra
 {
@@ -721,7 +721,7 @@ void* __cdecl Object_DispatchCommandFour(unsigned int n);
 struct BigObj
 {
     static void* operator new(unsigned int);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     int unk04;
     int unk08;
     int unk0c;
@@ -765,8 +765,8 @@ struct BigObj
     int unka4;
     int unka8;
     BigObj(int);
-    void* __thiscall FUN_00a5ecb0(int a);
-    void __thiscall NiAVObject_SetTranslate_004bc1f0(float a, float b, float c);
+    void* __thiscall NiNode_Class(int a);
+    void __thiscall SetTranslate_004bc1f0(float a, float b, float c);
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -824,7 +824,7 @@ struct BigObj
     virtual void v54();
     virtual void Vdc(void* a, int b);
 };
-void* __cdecl FUN_00476c00();
+void* __cdecl QInstance();
 struct Rnd
 {
     float __thiscall F();
@@ -837,7 +837,7 @@ struct PathReq
 struct InitObj
 {
     static void* operator new(unsigned int);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     int unk00;
     int unk04;
     int unk08;
@@ -851,7 +851,7 @@ struct InitObj
 struct Sphere
 {
     static void* operator new(unsigned int);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     int unk00;
     int unk04;
     int unk08;
@@ -938,7 +938,7 @@ void* __cdecl Modelloader_GetReferencedThis(void* a);
 struct Body
 {
     static void* operator new(unsigned int);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     int unk00;
     int unk04;
     int unk08;
@@ -947,7 +947,7 @@ struct Body
     int unk14;
     int unk18;
     Body(Big*);
-    void* __thiscall FUN_0056d380(Big* a);
+    void* __thiscall bhkRigidBody_View(Big* a);
     void __thiscall bhkNiCollisionObject_SetWorldObject(void* a);
     void* __thiscall Bipedanim_GetReferenceFlagsOrZero();
     void __thiscall bhkRigidBody_AddActCon(void* apActCon);
@@ -955,7 +955,7 @@ struct Body
 struct Acc
 {
     static void* operator new(unsigned int);
-    static void operator delete(void*);
+    static void operator delete(void* memory, unsigned int size);
     int unk00;
     int unk04;
     int unk08;
@@ -1013,12 +1013,12 @@ struct S1fc
     void* m04;
     float fa, fb, fc, fd;
 };
-extern float DAT_011a57fc;
-extern float DAT_011a5800;
-extern float DAT_011a5804;
-extern float DAT_011a5808;
-extern float DAT_011a580c;
-extern float DAT_011a5810;
+extern float g_fExplosionActionParam_3;
+extern float g_fExplosionActionParam_2;
+extern float g_fExplosionActionParam_1;
+extern float g_fExplosionActionParam_0;
+extern float g_fExplosionLifetime;
+extern float g_fExplosionGridPosition;
 struct Upd
 {
     float time;
@@ -1040,24 +1040,24 @@ void __cdecl PrepareObjectWithNoLightingRecurse(Obj* a);
 struct Ctrl
 {
     int __thiscall NiNode_GetAtChecked(int i);
-    void* __thiscall FUN_0043b4a0(int i);
+    void* __thiscall NiNode_GetAt(int i);
     void* __thiscall GetNext();
     void* __thiscall NiControllerManager_GetSequenceByName(FixedStr* a);
-    void __thiscall FUN_0048fef0(float fEaseOutTime);
-    void __thiscall FUN_0047aab0(void* a, int b, int c, float d, float e, int f);
-    void __thiscall FUN_0047aa40(int a);
+    void __thiscall DeactivateAll(float fEaseOutTime);
+    void __thiscall ActivateSequence(void* a, int b, int c, float d, float e, int f);
+    void __thiscall SetActive(int a);
 };
 struct Seq
 {
-    float __thiscall GetEndKeyTime_00508100();
+    float __thiscall GetEndTime();
     void __thiscall Free();
 };
-extern void* g_011f36ac;
+extern void* controllerType;
 bool __cdecl NiObject_IsKindOf(void* rtti, void* a);
 void __cdecl NiTimeController_StartAnimations(Obj* pkObj);
-extern float DAT_01016970;
+extern float g_fPrjMaxDistance_01016970;
 // @fnv 0x009ad670
-// src: COMMUNITY 0x009ad670
+// src: XBOX_RETAIL_PDB 0x009ad670
 // pdb: Explosion::Init3D | Explosion.obj | retail, string-set bridge, high
 // pdb locals: pav, tempAutoEvent, pmanager, po, angle, fscale, rot, pfade, pnode, pradiusNode, loc, pextraData, pbsx, i, paddon, pthing, pbody, process, pshape, pobj, cinfo, pliquid, info, update ...
 void Explosion::Init3D()
@@ -1072,54 +1072,54 @@ void Explosion::Init3D()
             Chain* node = obj->V0c();
             BSFadeNode* fade = node ? (BSFadeNode*)((Sub*)node)->V10() : 0;
             if (fade)
-                fade->SetRange(DAT_01016970, DAT_01016970);
+                fade->SetRange(g_fPrjMaxDistance_01016970, g_fPrjMaxDistance_01016970);
         }
-        if (*g_011d0fe4.Int() == 0)
+        if (*iMolotovTest.Int() == 0)
         {
-            TObj* named = (TObj*)BSUtilities_GetObjectByName(obj, &DAT_0108f1a8);
+            TObj* named = (TObj*)BSUtilities_GetObjectByName(obj, &str_BlastRadiusNode);
             if (named)
             {
-                scale = Explosion_GetRadius() / named->GetTranslate_0043c490()->Len();
+                scale = Explosion_GetRadius() / named->NiAVObject_GetTranslate()->Len();
             }
             else
             {
                 const char* name;
-                if (FUN_004181e0()->GetFormEditorIDLength())
+                if (Actor_GetActorBase()->GetFormEditorIDLength())
                 {
-                    Obj* base = (Obj*)FUN_004181e0();
+                    Obj* base = (Obj*)Actor_GetActorBase();
                     name = (const char*)base->V130();
                 }
                 else
-                    name = FUN_004181e0()->name.Get();
-                Warning_005b5e40(&DAT_0108f16c, FUN_004181e0()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), name);
+                    name = Actor_GetActorBase()->name.Get();
+                Warning_005b5e40(&str_COMBATExplosionDoesNotHaveA, Actor_GetActorBase()->GetFormID_0084e3a0_2(), name);
                 scale = 1.0f;
             }
         }
         obj->NiAVObject_SetScale(scale);
         obj->NiAVObject_SetTranslate(static_cast<const Explosion*>(this)->GetPos());
-        NiPoint3 angles = *FUN_00430830();
+        NiPoint3 angles = *GetAngleOnReference_00430830();
         Local70 rotation;
-        rotation.Ctor6815c0();
-        rotation.FUN_00a59780(angles.z, angles.y, angles.x);
-        obj->SetRotate_0043fa80(&rotation);
-        if (*g_011d0fe4.Int() > 1)
+        rotation.GetItem();
+        rotation.FromEulerAnglesZYX(angles.z, angles.y, angles.x);
+        obj->NiPointer_NiGeometryData_Destruct(&rotation);
+        if (*iMolotovTest.Int() > 1)
         {
-            ((PathReq*)FUN_004181e0())->SetGridPosition(DAT_011a5810);
-            fLifetime = DAT_011a580c;
+            ((PathReq*)Actor_GetActorBase())->SetGridPosition(g_fExplosionGridPosition);
+            fLifetime = g_fExplosionLifetime;
             NiPoint3 position = *static_cast<const Explosion*>(this)->GetPos();
-            void* extra = obj->FUN_00a5bdd0((void*)&BSXFlags_Tag());
+            void* extra = obj->NiObjectNET_GetExtraData((void*)&BSXFlags_Tag());
             if (extra)
             {
                 Extra* flags = (Extra*)extra;
                 flags->BSXFlags_SetFlags(0x10, 1);
             }
-            for (int i = 0; i < *g_011d0fe4.Int(); ++i)
+            for (int i = 0; i < *iMolotovTest.Int(); ++i)
             {
                 FloatConfiguredObject guard(1.0f);
                 BigObj* node = new BigObj(0);
-                node->NiAVObject_SetTranslate_004bc1f0((float)(((Rnd*)FUN_00476c00())->F() * 10.0),
-                                   (float)(((Rnd*)FUN_00476c00())->F() * 10.0),
-                                   (float)(((Rnd*)FUN_00476c00())->F() * 10.0 + 32.0));
+                node->SetTranslate_004bc1f0((float)(((Rnd*)QInstance())->F() * 10.0),
+                                   (float)(((Rnd*)QInstance())->F() * 10.0),
+                                   (float)(((Rnd*)QInstance())->F() * 10.0 + 32.0));
                 InitObj* collision = new InitObj(node);
                 Sphere* shape = new Sphere(8.0f, 1);
                 Big info;
@@ -1139,39 +1139,39 @@ void Explosion::Init3D()
                 S1fc actionInfo;
                 actionInfo.Ctor();
                 actionInfo.m04 = body->Bipedanim_GetReferenceFlagsOrZero();
-                actionInfo.fa = DAT_011a5808;
-                actionInfo.fb = DAT_011a5804;
-                actionInfo.fc = DAT_011a5800;
-                actionInfo.fd = DAT_011a57fc;
+                actionInfo.fa = g_fExplosionActionParam_0;
+                actionInfo.fb = g_fExplosionActionParam_1;
+                actionInfo.fc = g_fExplosionActionParam_2;
+                actionInfo.fd = g_fExplosionActionParam_3;
                 bhkLiquidAction* action = new bhkLiquidAction(&actionInfo);
                 body->bhkRigidBody_AddActCon(action);
             }
-            if (FUN_008d6f30() && FUN_008d6f30()->TESObjectCELL_GetbhkWorld())
+            if (GetParentCell_008d6f30_2() && GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld())
             {
-                FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
+                GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld();
                 bhkWorld_UpdatePosition(obj, 1, 1);
                 Upd update;
                 update.Ctor(0.0f, 0, 0);
                 obj->Update(&update);
-                Obj* world = (Obj*)FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
+                Obj* world = (Obj*)GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld();
                 world->Vd0(obj, 1, 1, 0, 1);
             }
         }
-        if (FUN_008d6f30() && FUN_008d6f30()->TESObjectCELL_GetbhkWorld())
+        if (GetParentCell_008d6f30_2() && GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld())
         {
-            FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
+            GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld();
             bhkWorld_UpdatePosition(obj, 1, 1);
             Upd update;
             update.Ctor(0.0f, 0, 0);
             obj->Update(&update);
-            Obj* world = (Obj*)FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
+            Obj* world = (Obj*)GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld();
             world->Vd0(obj, 1, 1, 0, 1);
         }
         if (obj->V0c() && TESObjectREFR_HasAddonFlags(obj->V0c()))
             TESObjectREFR_AddMasterParticleAddonNodes(obj->V0c());
-        if (FUN_008d6f30() && FUN_008d6f30()->TESObjectCELL_GetbhkWorld() && FUN_008d6f30()->TESObjectCELL_GetbhkWorld()->bhkWorld_QDebugDisplay())
+        if (GetParentCell_008d6f30_2() && GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld() && GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld()->bhkWorld_QDebugDisplay())
         {
-            Obj* world = (Obj*)FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
+            Obj* world = (Obj*)GetParentCell_008d6f30_2()->TESObjectCELL_GetbhkWorld();
             world->Vd8(obj, 1);
             PrepareObjectWithNoLightingRecurse(obj);
         }
@@ -1180,12 +1180,12 @@ void Explosion::Init3D()
         {
             Ctrl* node = (Ctrl*)obj->V0c();
             if (node && node->NiNode_GetAtChecked(0))
-                ctrl = (Ctrl*)((Obj*)node->FUN_0043b4a0(0))->NiObjectNET_GetControllers();
+                ctrl = (Ctrl*)((Obj*)node->NiNode_GetAt(0))->NiObjectNET_GetControllers();
         }
         Ctrl* manager = 0;
         while (ctrl)
         {
-            if (NiObject_IsKindOf(&g_011f36ac, ctrl))
+            if (NiObject_IsKindOf(&controllerType, ctrl))
             {
                 manager = ctrl;
                 break;
@@ -1195,12 +1195,12 @@ void Explosion::Init3D()
         Seq* sequence;
         if (manager && (sequence = (Seq*)manager->NiControllerManager_GetSequenceByName(FixedStrings_QSpecialIdle_AreaEffect())) != 0)
         {
-            manager->FUN_0048fef0(0.0f);
-            manager->FUN_0047aab0(sequence, 0, 0, 1.0f, 0.0f, 0);
-            manager->FUN_0047aa40(1);
+            manager->DeactivateAll(0.0f);
+            manager->ActivateSequence(sequence, 0, 0, 1.0f, 0.0f, 0);
+            manager->SetActive(1);
             sequence->Free();
-            if (BGSProjectile_GetMuzzleFlashDuration() < sequence->GetEndKeyTime_00508100())
-                bhkCharacterControllerCinfo_SetAcrobatics(sequence->GetEndKeyTime_00508100());
+            if (BGSProjectile_GetMuzzleFlashDuration() < sequence->GetEndTime())
+                bhkCharacterControllerCinfo_SetAcrobatics(sequence->GetEndTime());
         }
         else
             NiTimeController_StartAnimations(obj);

@@ -5,8 +5,8 @@ struct NiStream;
 class BaseHack_nifloatcontroller
 {
 public:
-    void __thiscall FUN_00a6d730(NiStream&);
-    bool FUN_00c31b80(NiObject*);
+    void __thiscall NiTimeController_SaveBinary(NiStream&);
+    bool NiPSysVolumeEmitter_IsEqual(NiObject*);
 };
 #include "../../../../include/NiFloatController.h"
 #include "../../../../include/NiFloatData.h"
@@ -17,8 +17,8 @@ public:
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x00a57970
-// src: XBOX_PDB 0x00a57970
-void NiFloatController::LoadBinary_00a57970(NiStream& stream)
+// src: XBOX_RETAIL_PDB 0x00a57970
+void NiFloatController::NiObject_LoadBinary(NiStream& stream)
 {
     NiTimeController::LoadBinary(stream);
     stream.ResetStreamState();
@@ -26,7 +26,7 @@ void NiFloatController::LoadBinary_00a57970(NiStream& stream)
 
 // Calls ProcessClone on this and, if the pointer at offset 0x38 is set, on that object too.
 // @fnv 0x00a57a40
-// src: XBOX_PDB 0x00a57a40
+// src: XBOX_RETAIL_PDB 0x00a57a40
 void NiFloatController::ProcessClone_00a57a40(CloningProcess& kCloning)
 {
     NiTimeController::ProcessClone(kCloning);
@@ -45,8 +45,8 @@ struct FakeObj543
 };
 // Links the object obtained from the stream into the field at offset 0x38, releasing the previous object and incrementing the new one's reference count.
 // @fnv 0x00a57a70
-// src: XBOX_PDB 0x00a57a70
-void NiFloatController::LinkObject_00a57a70(NiStream& kStream)
+// src: XBOX_RETAIL_PDB 0x00a57a70
+void NiFloatController::NiObject_LinkObject(NiStream& kStream)
 {
     NiTimeController::LinkObject(kStream);
     FakeObj543* pkObj = (FakeObj543*)kStream.GetLoadedObject();
@@ -64,16 +64,16 @@ void NiFloatController::LinkObject_00a57a70(NiStream& kStream)
     }
 }
 
-extern char const* const g_011f3f58_arg1;
-char* __cdecl _FUN_00a7d330(char const*);
-// Calls FUN_00a6d830, gets a string via _FUN_00a7d330, grows the array if full, then stores the string at the current size index.
+extern char const* const g_kNiFloatControllerRTTI_arg1;
+char* __cdecl NiGetViewerString_00a7d330(char const*);
+// Calls NiTimeController_GetViewerStrings, gets a string via NiGetViewerString_00a7d330, grows the array if full, then stores the string at the current size index.
 // @fnv 0x00a57bb0
 // pdb: NiBoolInterpController::RegisterStreamables | NiBoolInterpController.obj | debug, object-file run extension, low
 // pdb params: kStream
 void NiFloatController::AppendString(StrArr* pStrArr)
 {
-    FUN_00a6d830(pStrArr);
-    char* psz = _FUN_00a7d330(g_011f3f58_arg1);
+    NiTimeController_GetViewerStrings(pStrArr);
+    char* psz = NiGetViewerString_00a7d330(g_kNiFloatControllerRTTI_arg1);
     unsigned int uiSize = *(unsigned short*)((char*)pStrArr + 0xa);
     unsigned int uiCapacity = *(unsigned short*)((char*)pStrArr + 8);
     if (uiSize >= uiCapacity)
@@ -107,8 +107,8 @@ TimedAnimationKey* NiFloatController::GetFloatKeys(unsigned int& uiNumKeys, NiAn
 }
 
 // @fnv 0x00a57ad0
-// src: XBOX_PDB 0x00a57ad0
-bool NiFloatController::RegisterStreamables_00a57ad0(NiStream& stream)
+// src: XBOX_RETAIL_PDB 0x00a57ad0
+bool NiFloatController::NiObject_RegisterStreamables(NiStream& stream)
 {
     if (!NiTimeController::RegisterStreamables(stream))
         return false;
@@ -117,12 +117,12 @@ bool NiFloatController::RegisterStreamables_00a57ad0(NiStream& stream)
 }
 
 // @fnv 0x00a57b00
-// src: XBOX_PDB 0x00a57b00
+// src: XBOX_RETAIL_PDB 0x00a57b00
 // pdb: NiBoolInterpController::CopyMembers | NiBoolInterpController.obj | debug, object-file run extension, low
 // pdb params: pkDest, kCloning
-void __thiscall NiFloatController::SaveBinary_00a57b00(NiStream& stream)
+void __thiscall NiFloatController::NiObject_SaveBinary(NiStream& stream)
 {
-    ((BaseHack_nifloatcontroller*)this)->FUN_00a6d730(stream);
+    ((BaseHack_nifloatcontroller*)this)->NiTimeController_SaveBinary(stream);
     stream.SaveLinkID(reinterpret_cast<const NiObject*>(m_spFloatData));
 }
 
@@ -133,7 +133,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 // pdb params: kStream
 void NiFloatController::CopyInterpTo(NiFloatController* pkDest, void* pkProc)
 {
-    FUN_00a6cfe0(pkDest, pkProc);
+    CopyTimeController(pkDest, pkProc);
     NiFloatData* pkSrc = m_spFloatData;
     if (pkSrc)
     {
@@ -199,6 +199,7 @@ template <class T> class A57990Pointer
 
 // Destructor that clears the smart pointer member, releasing its referenced object.
 // @fnv 0x00a57990
+// src: XBOX_RETAIL_PDB 0x00a57990
 // pdb: NiFloatController::~NiFloatController | NiFloatController.obj | retail, upstream name already matches, high
 NiFloatController::~NiFloatController()
 {
@@ -217,10 +218,10 @@ NiFloatController::~NiFloatController()
 
 // Compare the controller base and the referenced float data.
 // @fnv 0x00a57b20
-// src: XBOX_PDB 0x00a57b20
+// src: XBOX_RETAIL_PDB 0x00a57b20
 // pdb: NiBoolInterpController::LoadBinary | NiBoolInterpController.obj | debug, object-file run extension, low
 // pdb params: kStream
-bool NiFloatController::IsEqual_00a57b20(NiFloatController* other)
+bool NiFloatController::NiObject_IsEqual(NiFloatController* other)
 {
     if (!NiTimeController_IsEqual(other))
     {

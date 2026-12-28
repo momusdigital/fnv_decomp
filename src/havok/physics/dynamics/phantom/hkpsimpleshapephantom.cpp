@@ -62,21 +62,22 @@ inline hkpShapeType hkpShape::getType() const
 
 hkMemoryRouter* _D1A0E0GetMemoryRouter();
 
-struct FUN_00d1f9c0_StandIn
+struct ScalarDeletingDestructor_Class
 {
     void* vtable;
     unsigned short size;
 
-    void FUN_00d1f780();
-    void* FUN_00d1f9c0(unsigned int flags);
+    void hkpSimpleShapePhantom_Class();
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00d1f780, then if flags has bit 1 set frees this through the memory router's free with this->size, and returns this.
+// Calls hkpSimpleShapePhantom_Class, then if flags has bit 1 set frees this through the memory router's free with this->size, and returns this.
 // @fnv 0x00d1f9c0
+// src: EXE 0x00d1f9c0
 // pdb: hkpSimpleShapePhantom::`scalar deleting destructor' | hkpSimpleShapePhantom.obj | retail, vtable slot, high
-void* FUN_00d1f9c0_StandIn::FUN_00d1f9c0(unsigned int flags)
+void* ScalarDeletingDestructor_Class::ScalarDeletingDestructor(unsigned int flags)
 {
-    this->FUN_00d1f780();
+    this->hkpSimpleShapePhantom_Class();
 
     if (flags & 1)
     {
@@ -90,8 +91,8 @@ void* FUN_00d1f9c0_StandIn::FUN_00d1f9c0(unsigned int flags)
 }
 
 // @fnv 0x00d1f220
-// src: GUESS 0x00d1f220 (confidence: high)
-int Object_ReturnOne_00d1f220()
+// src: GUESS 0x00d1f220 (confidence: low)
+int ReturnOneForShapePhantom()
 {
     return 1;
 }
@@ -111,6 +112,7 @@ struct DetailLess
 };
 // Sorts the range [lo, hi] of a ShapeDetail pointer array in place by key using a quicksort partition loop and recursion.
 // @fnv 0x00cf2ed0
+// src: XBOX_RETAIL_PDB 0x00cf2ed0
 // pdb: hkAlgorithm::quickSortRecursive<hkpSimpleShapePhantom::CollisionDetail,hkpSimpleShapePhantom::OrderByUid> | hkpSimpleShapePhantom.obj | retail, call graph (shared callers), high
 // pdb params: pArr, d, h, cmpLess
 void __cdecl QuickSortShapeDetails(ShapeDetail** pArr, int d, int hi, DetailLess cmpLess)
@@ -146,7 +148,7 @@ void __cdecl QuickSortShapeDetails(ShapeDetail** pArr, int d, int hi, DetailLess
     }
 }
 
-class hkObjXd1f230
+class hkpSimpleShapePhantom_hkObjX
 {
   public:
     int unk000;
@@ -244,9 +246,10 @@ class hkObjXd1f230
 
 // Returns true if the pointer pv is found in the m_items array, otherwise false.
 // @fnv 0x00d1f230
+// src: XBOX_DEBUG_PDB 0x00d1f230
 // pdb: hkpSimpleShapePhantom::isOverlappingCollidableAdded | hkpSimpleShapePhantom.obj | debug, vtable slot, medium
 // pdb params: collidable
-hkBool hkObjXd1f230::Contains(void* apItem) const
+hkBool hkpSimpleShapePhantom_hkObjX::Contains(void* apItem) const
 {
     for (int i = 0; i < m_items.m_iElementCount; i++)
     {
@@ -265,7 +268,7 @@ class PhantomOverlapRemoval : public hkpSimpleShapePhantom
 };
 
 // @fnv 0x00d1f5a0
-// src: HAVOK_LIB 0x00d1f5a0
+// src: XBOX_RETAIL_PDB 0x00d1f5a0
 // pdb: hkpSimpleShapePhantom::removeOverlappingCollidable | hkpSimpleShapePhantom.obj | retail, upstream name already matches, high
 // pdb params: collidable
 void PhantomOverlapRemoval::hkpSimpleShapePhantom_removeOverlappingCollidable(hkpCollidable* collidable) throw()
@@ -288,7 +291,7 @@ void PhantomOverlapRemoval::hkpSimpleShapePhantom_removeOverlappingCollidable(hk
 
 class hkClassD1F6;
 
-extern const hkClassD1F6 DAT_0126902c;
+extern const hkClassD1F6 hkpPhantomClass;
 
 int __cdecl hkStatisticsCollector_getAllocatedSize(const void* p, int size) throw();
 
@@ -313,11 +316,12 @@ class hkObjD1F6 : public hkpSimpleShapePhantom
 
 // Collects the base phantom listener statistics, then reports the collision-detail array as "OverlapPtr".
 // @fnv 0x00d1f620
+// src: XBOX_RETAIL_PDB 0x00d1f620
 // pdb: hkpSimpleShapePhantom::calcContentStatistics | hkpSimpleShapePhantom.obj | retail, string-set bridge, high
 // pdb params: collector, cls
 void hkObjD1F6::CollectStatistics(hkStatisticsCollector* collector, const hkClassD1F6* cls) const throw()
 {
-    WritePhantomLists(collector, &DAT_0126902c);
+    WritePhantomLists(collector, &hkpPhantomClass);
     AddArrayStatistics(collector, "OverlapPtr", m_collisionDetails);
 }
 
@@ -325,16 +329,17 @@ extern "C" int __stdcall hkpPhantom_fireCollidableAdded(void* collidable);
 extern "C" hkMemoryRouter* __cdecl hkMemoryRouter_getInstance();
 void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 
-struct FUN_00d1f690_Member : hkpSimpleShapePhantom
+struct hkpSimpleShapePhantom_Member : hkpSimpleShapePhantom
 {
     void AddCollisionDetail(void* collidable);
 };
 
-// If the object's first pointer is non-null and FUN_00ca94c0 returns 0, appends the object to the collision detail array, growing it when full, and sets a flag.
+// If the object's first pointer is non-null and fireCollidableAdded returns 0, appends the object to the collision detail array, growing it when full, and sets a flag.
 // @fnv 0x00d1f690
+// src: XBOX_RETAIL_PDB 0x00d1f690
 // pdb: hkpSimpleShapePhantom::addOverlappingCollidable | hkpSimpleShapePhantom.obj | retail, vtable slot, high
 // pdb params: collidable
-void FUN_00d1f690_Member::AddCollisionDetail(void* collidable)
+void hkpSimpleShapePhantom_Member::AddCollisionDetail(void* collidable)
 {
     if (*reinterpret_cast<void**>(collidable) != 0)
     {
@@ -354,7 +359,7 @@ void FUN_00d1f690_Member::AddCollisionDetail(void* collidable)
     }
 }
 
-namespace fnv_00d1f6f0 {
+namespace fnv_ensureDeterministicOrder {
 struct hkLessD1F6
 {
 };
@@ -466,6 +471,7 @@ struct hkObjD1F6
 
 // If m_16c is set, sorts the m_160 array of m_164 elements with quickSortD1F6 and clears m_16c.
 // @fnv 0x00d1f6f0
+// src: XBOX_RETAIL_PDB 0x00d1f6f0
 // pdb: hkpSimpleShapePhantom::ensureDeterministicOrder | hkpSimpleShapePhantom.obj | retail, vtable slot, high
 void hkObjD1F6::SortAndClearFlag()
 {
@@ -475,7 +481,7 @@ void hkObjD1F6::SortAndClearFlag()
         m_16c = 0;
     }
 }
-}  // namespace fnv_00d1f6f0
+}  // namespace fnv_ensureDeterministicOrder
 
 template <typename T> __forceinline hkArrayBase<T>& hkArrayBase<T>::copyFromArray(
     hkMemoryAllocator& alloc, const hkArrayBase<T>& a, hkTypeIsPod)
@@ -500,7 +506,7 @@ template <typename T, typename Allocator> __forceinline hkArray<T, Allocator>& h
     return *this;
 }
 
-namespace fnv_00d1f7e0 {
+namespace fnv_clone {
 
 extern "C" hkMemoryRouter& __cdecl hkMemoryRouter_getInstance();
 
@@ -509,7 +515,7 @@ inline hkMemoryAllocator& heapD1F7(hkMemoryRouter& router)
     return *reinterpret_cast<hkMemoryAllocator*>(router.m_heap);
 }
 
-class FUN_00d1f730 : public hkpSimpleShapePhantom
+class hkpSimpleShapePhantom_View : public hkpSimpleShapePhantom
 {
   public:
     static __forceinline void* operator new(unsigned int uiSize) throw()
@@ -528,30 +534,31 @@ class FUN_00d1f730 : public hkpSimpleShapePhantom
     // 0x00ca92a0 copies world-object properties; the shared header has no declaration yet.
     void CopyEntriesFrom(const hkpWorldObject* other) throw();
 
-    FUN_00d1f730(const hkpShape* shape, const hkTransform& transform,
+    hkpSimpleShapePhantom_View(const hkpShape* shape, const hkTransform& transform,
                  hkUint32 collisionFilterInfo) throw();
     hkpWorldObject* ClonePhantom() const throw();
 };
 
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds
 #line 536
-typedef char fnv_check_d1f7e0[(sizeof(FUN_00d1f730) == 0x170) ? 1 : -1];
+typedef char clone[(sizeof(hkpSimpleShapePhantom_View) == 0x170) ? 1 : -1];
 #endif
 #line 537
 
 // @fnv 0x00d1f7e0
+// src: XBOX_RETAIL_PDB 0x00d1f7e0
 // pdb: hkpSimpleShapePhantom::clone | hkpSimpleShapePhantom.obj | retail, vtable slot, high
-hkpWorldObject* FUN_00d1f730::ClonePhantom() const throw()
+hkpWorldObject* hkpSimpleShapePhantom_View::ClonePhantom() const throw()
 {
     const hkpCollidable* pkCollidable = getCollidable();
-    FUN_00d1f730* pkPhantom =
-        new FUN_00d1f730(pkCollidable->getShape(), getTransform(), pkCollidable->GetFilterInfoForKey());
+    hkpSimpleShapePhantom_View* pkPhantom =
+        new hkpSimpleShapePhantom_View(pkCollidable->getShape(), getTransform(), pkCollidable->GetFilterInfoForKey());
     pkPhantom->m_overlapListeners = m_overlapListeners;
     pkPhantom->m_phantomListeners = m_phantomListeners;
     pkPhantom->CopyEntriesFrom(this);
     return pkPhantom;
 }
-}  // namespace fnv_00d1f7e0
+}  // namespace fnv_clone
 
 struct WorldD1F
 {
@@ -679,6 +686,7 @@ class PhantomD1F
     void DispatchOverlaps(void* collector, const hkpCollisionInput* input);
 };
 // @fnv 0x00d1f4a0
+// src: XBOX_RETAIL_PDB 0x00d1f4a0
 // pdb: hkpSimpleShapePhantom::getClosestPoints | hkpSimpleShapePhantom.obj | retail, vtable slot, high
 // pdb params: collector, input
 // pdb locals: assertBuf, ostr
@@ -700,13 +708,13 @@ void PhantomD1F::DispatchOverlaps(void* collector, const hkpCollisionInput* inpu
     }
 }
 
-struct FUN_00d1f520_Collector
+struct hkpSimpleShapePhantom_Collector
 {
     int unk00;
     hkBool m_fHitDistance;
 };
 
-struct FUN_00d1f520_World
+struct hkpSimpleShapePhantom_World
 {
     int unk00;
     int unk04;
@@ -740,19 +748,20 @@ struct FUN_00d1f520_World
     int unk74;
     hkpCollisionInput* m_pCollisionInput;
 };
-struct FUN_00d1f520_Phantom : public hkpSimpleShapePhantom
+struct hkpSimpleShapePhantom_Phantom : public hkpSimpleShapePhantom
 {
-    void QueryPenetrations(FUN_00d1f520_Collector& collector, const hkpCollisionInput* input);
+    void QueryPenetrations(hkpSimpleShapePhantom_Collector& collector, const hkpCollisionInput* input);
 };
 // Iterates collision details and calls the dispatcher's agent2 penetration query function, breaking early when the collector reports a hit distance.
 // @fnv 0x00d1f520
+// src: XBOX_RETAIL_PDB 0x00d1f520
 // pdb: hkpSimpleShapePhantom::getPenetrations | hkpSimpleShapePhantom.obj | retail, vtable slot, high
 // pdb params: collector, input
 // pdb locals: assertBuf, ostr, i
-void FUN_00d1f520_Phantom::QueryPenetrations(FUN_00d1f520_Collector& collector, const hkpCollisionInput* input)
+void hkpSimpleShapePhantom_Phantom::QueryPenetrations(hkpSimpleShapePhantom_Collector& collector, const hkpCollisionInput* input)
 {
     if (!input)
-        input = static_cast<FUN_00d1f520_World*>(m_world)->m_pCollisionInput;
+        input = static_cast<hkpSimpleShapePhantom_World*>(m_world)->m_pCollisionInput;
     hkpCollisionDispatcher* d = input->m_dispatcher;
     for (int i = m_collisionDetails.m_iElementCount - 1; i >= 0; i--)
     {
@@ -769,19 +778,19 @@ void FUN_00d1f520_Phantom::QueryPenetrations(FUN_00d1f520_Collector& collector, 
 }
 
 #include <xmmintrin.h>
-struct FUN_00d1f450_Obj
+struct setTransformAndLinearCast_Class
 {
     void hkpSimpleShapePhantom_setPositionAndLinearCast(int* a, int b, int c, int d);
     void hkpSimpleShapePhantom_setTransformAndLinearCast(int* transform, int input, int castCollector, int startCollector);
 };
 
-// Copies 12 floats from source to this at float index 0x2C using SSE, then calls FUN_00d1f270 with source plus 0x30 bytes and a, b, c.
+// Copies 12 floats from source to this at float index 0x2C using SSE, then calls setPositionAndLinearCast with source plus 0x30 bytes and a, b, c.
 // @fnv 0x00d1f450
-// src: HAVOK_SRC 0x00d1f450
+// src: XBOX_DEBUG_PDB 0x00d1f450
 // pdb: hkpSimpleShapePhantom::setTransformAndLinearCast | hkpSimpleShapePhantom.obj | debug, upstream name already matches, high
 // pdb params: transform, input, castCollector, startCollector
 // pdb locals: assertBuf, ostr
-void FUN_00d1f450_Obj::hkpSimpleShapePhantom_setTransformAndLinearCast(int* transform, int input, int castCollector, int startCollector)
+void setTransformAndLinearCast_Class::hkpSimpleShapePhantom_setTransformAndLinearCast(int* transform, int input, int castCollector, int startCollector)
 {
     float* destination = reinterpret_cast<float*>(this) + 0x2C;
     float* vectors = reinterpret_cast<float*>(transform);
@@ -793,11 +802,11 @@ void FUN_00d1f450_Obj::hkpSimpleShapePhantom_setTransformAndLinearCast(int* tran
     this->hkpSimpleShapePhantom_setPositionAndLinearCast(reinterpret_cast<int*>(reinterpret_cast<char*>(transform) + 0x30), input, castCollector, startCollector);
 }
 
-namespace fnv_00d1f960 {
+namespace fnv_deallocateInternalArrays {
 // @fnv 0x00d1f960
+// src: XBOX_RETAIL_PDB 0x00d1f960
 // pdb: hkpSimpleShapePhantom::deallocateInternalArrays | hkpSimpleShapePhantom.obj | retail, upstream name already matches, high
 // pdb locals: assertBuf, ostr
-hkMemoryRouter* hkMemoryRouter_getInstance();
 struct C : hkpSimpleShapePhantom
 {
     void hkpSimpleShapePhantom_deallocateInternalArrays();
@@ -820,4 +829,4 @@ void C::hkpSimpleShapePhantom_deallocateInternalArrays()
     }
     hkpShapePhantom_deallocateInternalArrays();
 }
-}  // namespace fnv_00d1f960
+}  // namespace fnv_deallocateInternalArrays

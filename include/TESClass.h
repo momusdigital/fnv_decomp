@@ -17,7 +17,7 @@ public:
     bool IsGuard();
     bool IsTagSkill(ActorValue::Index aeSkill);
     bool IsTagSkill(ActorValue::Index aeSkill) const;
-    unsigned int FUN_006286d0();
+    unsigned int GetThreshold();
     void SetClassSkillAtIndex(int index, ActorValue::Index skill);
     void ResetFormData();
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);

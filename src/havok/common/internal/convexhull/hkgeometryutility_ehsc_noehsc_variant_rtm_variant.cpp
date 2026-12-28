@@ -1,5 +1,5 @@
 #ifndef _INCLUDED_MM2
-// Exe 0x00d5c1a0 _FUN_00d5c1a0: retain this LocalM128 view; the CRT type does not preserve this unit.
+// Exe 0x00d5c1a0 getMeanAndCovariance: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -19,7 +19,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 
 // src/havok/common/internal/convexhull/hkgeometryutility.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-struct FUN_00d5a5e0_ctxA
+struct hkgpConvexHull_ctxA
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -32,7 +32,7 @@ struct FUN_00d5a5e0_ctxA
     void SetB(int inputs, int geometry);
     void FinishA();
 };
-struct FUN_00d5a5e0_ctxB
+struct InitAndSetB_ctxB
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -44,7 +44,7 @@ struct FUN_00d5a5e0_ctxB
     void InitB();
 };
 void __cdecl InitAndSetB(void* a1, int a2);
-struct FUN_00d5a630_ctxA
+struct hkGeometryUtility_createConvexGeometry_ctxA
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -59,7 +59,7 @@ struct FUN_00d5a630_ctxA
     void SetC(int a3);
     void FinishA();
 };
-struct FUN_00d5a630_ctxB
+struct hkGeometryUtility_createConvexGeometry_ctxB
 {
     unsigned char m_00;
     unsigned char unk01;
@@ -70,14 +70,14 @@ struct FUN_00d5a630_ctxB
 
     void InitB();
 };
-extern float DAT_0106ea1c;
+extern float s_faderClearedAlpha_0106ea1c;
 void __cdecl hkGeometryUtility_createConvexGeometry(void* a1, int a2, int a3);
-struct S_00d5a6b0_Array
+struct SubtractFromW_Array
 {
     Vec4* m_data;
     int m_iElementCount;
 };
-void SubtractFromW(S_00d5a6b0_Array* pArray, float val);
+void SubtractFromW(SubtractFromW_Array* pArray, float val);
 struct D5C110Allocator
 {
     virtual void unk00();
@@ -139,19 +139,19 @@ struct D5C110VertexArray;
 void __cdecl ProcessArg(const void* shape, D5C110VertexArray& vertices);
 void __cdecl hkGeometryUtility_createVerticesFromPlaneEquations(const void* shape, D5C110VertexArray& vertices);
 #include <math.h>
-struct S00d5ad60_cls
+struct approxEquals_Class
 {
     float m_f00;
-    unsigned char S00d5ad60_call(float* other, float threshold);
+    unsigned char approxEquals_call(float* other, float threshold);
 };
-static unsigned char approxEquals(S00d5ad60_cls* self, float* other, float threshold);
+static unsigned char approxEquals(approxEquals_Class* self, float* other, float threshold);
 #ifndef _INCLUDED_MM2
 extern "C" LocalM128 _mm_setr_ps(float, float, float, float);
 #endif
-extern float DAT_01011d78;
+extern float g_fZeroE36120_01011d78;
 static int Hkgeometryutility_IsMaximumAbsoluteComponentNearOne(const float* pVec, float fTol);
-int __cdecl S00d5ad90_Wrap(const float* pVec, float fTol);
-struct S00d5c060_Src
+int __cdecl Hkgeometryutility_IsMaximumAbsoluteComponentNearOne_Wrap(const float* pVec, float fTol);
+struct hkGeometryUtility_Src
 {
     char* m_pData;
     int m_uiItemCount;
@@ -159,8 +159,8 @@ struct S00d5c060_Src
 };
 char* __cdecl AllocateWithHeader(D5C110Allocator* alloc, int size);
 char* __cdecl hkMemoryRouter_easyFree(D5C110Allocator* owner, char* data);
-void __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(Vec4* self, char* data, int count, int flags, float scale);
-Vec4 hkGeometryUtility_createMinBoundingSphere(const S00d5c060_Src* src, float scale);
+void __cdecl ComputeMinimumSphereRecursive(Vec4* self, char* data, int count, int flags, float scale);
+Vec4 hkGeometryUtility_createMinBoundingSphere(const hkGeometryUtility_Src* src, float scale);
 extern "C" LocalM128 _mm_add_ss(LocalM128, LocalM128);
 extern "C" float _mm_cvtss_f32(LocalM128);
 extern "C" void _mm_store_ss(float*, LocalM128);
@@ -169,9 +169,9 @@ extern "C" LocalM128 _mm_setzero_ps(void);
 extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 extern "C" LocalM128 _mm_sqrt_ss(LocalM128);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
-extern const float DAT_01012054;
+extern const float kFloat_m1_01012054;
 // src: GUESS 0x00d5bb10 (confidence: low)
-static __declspec(noinline) Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec4* res, Vec4* p0, Vec4* p1, float t)
+static __declspec(noinline) Vec4* ComputeSphereFromTwoPoints(Vec4* res, Vec4* p0, Vec4* p1, float t)
 {
     res->x = 0.0f;
     Vec4 a = *p0;
@@ -180,7 +180,7 @@ static __declspec(noinline) Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec
     return res;
 }
 // src: GUESS 0x00d5bb80 (confidence: low)
-static __declspec(noinline) Vec4* Object_ProcessAndReturnValue_00d5bb80(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, float t)
+static __declspec(noinline) Vec4* S_hkSimdReal_00d5bb80(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, float t)
 {
     res->x = 0.0f;
     Vec4 a = *p0;
@@ -189,7 +189,7 @@ static __declspec(noinline) Vec4* Object_ProcessAndReturnValue_00d5bb80(Vec4* re
     return res;
 }
 // src: GUESS 0x00d5bce0 (confidence: low)
-static __declspec(noinline) Vec4* Object_ComputeValue_00d5bce0(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, Vec4* p3, float t)
+static __declspec(noinline) Vec4* g_Slack(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, Vec4* p3, float t)
 {
     res->x = 0.0f;
     Vec4 a = *p0;
@@ -197,7 +197,7 @@ static __declspec(noinline) Vec4* Object_ComputeValue_00d5bce0(Vec4* res, Vec4* 
     res->w = a.y;
     return res;
 }
-LocalM128* __cdecl Hkgeometryutility_ProcessEntries_00d5beb0(LocalM128* out, Vec4* pts, int count, int depth, float t);
+LocalM128* __cdecl ComputeMinimumSphereRecursive(LocalM128* out, Vec4* pts, int count, int depth, float t);
 
 namespace MeanCovIntrinsics {
 extern "C"
@@ -354,7 +354,7 @@ static __forceinline float MeanCovarea(LocalM128 e0, LocalM128 e1)
     return len * 0.5;
 }
 // @fnv 0x00d5c1a0
-// src: XBOX_PDB 0x00d5c1a0
+// src: XBOX_RETAIL_PDB 0x00d5c1a0
 // pdb: getMeanAndCovariance | hkGeometryUtility.obj | retail, upstream name already matches, high
 // pdb params: vertexArray, numVertices, striding, cov, mu, perturb
 // pdb locals: mbuffer, Ak, r, q, mh, p, randvec, prng

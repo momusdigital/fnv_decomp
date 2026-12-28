@@ -38,7 +38,7 @@ public:
     float fMaxStep; // src: XBOX_RETAIL_PDB +0x90 (old: f90)
 
     PathingSearchRayCast();
-    bool FUN_006c4000();
+    bool QueryBooleanState();
     bool InitRayCasts();
     bool UpdateAndCheck(const NiPoint3& p1, const NiPoint3& p2);
     bool CheckPathClear(const NiPoint3& p1, const NiPoint3& p2);
@@ -46,7 +46,7 @@ public:
     void PathingSearchRayCast_CleanUpRayCasts();
     unsigned int BuildPath(RayCastParam* aRequest, PathingSolutionExt* aRetPath);
     void BuildPath(SearchItem*, SearchItem*);
-    int FUN_004fd3e0();
-    void __thiscall FUN_006e62b0();
+    int GetHitSound_004fd3e0();
+    void __thiscall PathingSearchRayCast_Destruct();
     void* __thiscall Destroy(unsigned int flags);
 };

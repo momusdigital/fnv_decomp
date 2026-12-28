@@ -258,27 +258,27 @@ public:
     PickTarget* GetPick();
     void GetLaunch(NiPoint3* aOrigin, NiPoint3* aDirection, bool abIncludeCameraOffset);
 
-    bool FUN_00440d80() const;
+    bool IsDeleted_00440d80_2() const;
     int GetFormEditorIDLength();
     S150 TESObjectREFR_MultipleMatrixByRace(const S150& apRotIn);
-    Controller* FUN_009306d0();
-    void FUN_00931ed0(void* value);
+    Controller* GetCharController_009306d0();
+    void MobileObject_DeleteCurrentProcess(void* value);
     void Actor_RegisterGrabIKNote();
     MobileObject* ArrowProjectile_GetAttachedRef();
     void ArrowProjectile_ClearAttachedRef();
     void EffectSetting_SetAreaSound(int value);
-    void SetActorCause_00978ed0(ActorCause* cause);
-    ProjectileData* FUN_004181e0();
+    void SetProjectileActorCause(ActorCause* cause);
+    ProjectileData* Actor_GetActorBase();
     unsigned int Sky_GetMode();
-    void RevertBGS_009c58e0(BGSLoadFormBuffer* buffer);
+    void Projectile_Revert(BGSLoadFormBuffer* buffer);
     void __thiscall Projectile_SetSpeedMult(float value);
-    void LoadGame_0081e980(int, int);
+    void MagicProjectile_LoadGame(int, int);
     void MagicBoltProjectile_UpdateBranch(float, Link*);
     void MagicBoltProjectile_SetState(int);
     void TESForm_LoadGameDataOLD(void*, unsigned int);
     void TESForm_LoadNumericID(void*, unsigned int);
     void PlayerCharacter_UpdateMouseSpring(int afTimeDelta);
-    void FUN_009bc470();
+    void Projectile_Destruct();
     int BGSProjectile_GetExplosion();
 
     void Mark(int);

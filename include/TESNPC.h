@@ -54,7 +54,7 @@ public:
     void CopyActorBaseData(TESNPC*);
     void CollectNPCsByRaceAndSex(TESRace*, SEX, BSSimpleArray<TESNPC*, 1024>*);
     float GetHairLength();
-    TESEyes* FUN_00602150();
+    TESEyes* GetAnimation();
     unsigned int TESDataHandler_GetRegionList();
     void SetField1F0(TESNPC*);
     BipedAnim* CreateBipedAnim(TESObjectREFR*);
@@ -85,7 +85,7 @@ public:
     SEX GetSex(bool);
     void AutoCalcStats(bool);
     void InitWornForm(Actor*, ValidBip01Names*, bool);
-    int FUN_005f0cc0();
+    int TESActorBase_GetSex();
     BSSimpleList<const char*>* GetModelFiles(bool, bool);
     void SwapEyes(TESEyes*);
     void InitDefaultWorn(Actor*, bool, bool, bool, bool);
