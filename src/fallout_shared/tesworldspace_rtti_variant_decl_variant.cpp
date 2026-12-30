@@ -1,11 +1,7 @@
 
-// src/fallout_shared/tesworldspace_rtti_variant_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00584e60: the skeleton of src/fallout_shared/tesworldspace_rtti_variant.cpp
-// with declarations corrected to what the original code does (tesworldspace_packet_rtti_variant.h: public: bool IsTemporary() const; bool GetHasSpok -> public: virtual void F01(); virtual void F02(); v; tesworldspace_packet_rtti_variant.h: class TESObjectCELL { public: virtual ~TESObje -> class TESObjectCELL : public TESForm { public:; tesworldspace_packet_rtt). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/tesworldspace_rtti_variant_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/tesworldspace_rtti_variant.cpp - RTTI variant unit created 2026-10-24 by rtti_variants.py for paused functions whose original code needs
-// polymorphic classes (TESForm, TESObjectCELL, TESWorldSpace). The skeleton of src/fallout_shared/tesworldspace.cpp with those classes made polymorphic; move the functions to
-// their real unit once its classes are.
+// src/fallout_shared/tesworldspace_rtti_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../include/TESWorldSpace.h"
 #include "../../include/TESObjectCELL.h"
 #include "../../include/NiTPointerMap.h"

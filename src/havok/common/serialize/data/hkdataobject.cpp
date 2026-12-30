@@ -1,7 +1,6 @@
 #include "../../../../../include/hkArray.h"
 
-// src/havok/common/serialize/data/hkdataobject.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/hkdataobject.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/hkdataobject.cpp
 
 struct FUN_00dba680_cls
 {
@@ -2709,7 +2708,7 @@ struct DB8000_Self
 // pdb: applyPatchesFinally | hkVersionPatchManager.obj | retail, upstream name already matches, high
 // pdb params: worldToUpdate, patchInfos
 // pdb locals: patchIndex, klass, assertBuf, ostr, cinfo, objs, obj, newP, castClass
-static __declspec(noinline) int __cdecl applyPatchesFinally(DB8000_Self* worldToUpdate, DB8000_ItemArray* patchInfos)
+static int __cdecl applyPatchesFinally(DB8000_Self* worldToUpdate, DB8000_ItemArray* patchInfos)
 {
     int i = 0;
     if (patchInfos->m_iElementCount > 0)
@@ -2834,7 +2833,7 @@ static __declspec(noinline) int __cdecl applyPatchesFinally(DB8000_Self* worldTo
 
 volatile DB8000_Self* g_db8000_self;
 volatile DB8000_ItemArray* g_db8000_items;
-volatile int g_db8000_ret;
+int g_db8000_ret;
 void call_db8000()
 {
     g_db8000_ret = applyPatchesFinally((DB8000_Self*)g_db8000_self, (DB8000_ItemArray*)g_db8000_items);

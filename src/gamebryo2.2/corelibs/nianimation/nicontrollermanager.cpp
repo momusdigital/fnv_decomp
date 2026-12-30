@@ -21,7 +21,7 @@
 #include "../../../../include/NiTPrimitiveArray.h"
 #include <stddef.h>
 
-__declspec(noinline) NiTPrimitiveArray<BSAnimNoteListener*>* __fastcall ConstructListenerArray(
+NiTPrimitiveArray<BSAnimNoteListener*>* __fastcall ConstructListenerArray(
     NiTPrimitiveArray<BSAnimNoteListener*>* array) throw();
 
 template <>
@@ -298,7 +298,7 @@ struct CloneableObj
     virtual void v16();
     virtual void v17();
     virtual CloneableObj* MakeClone(CloningProcess* kCloning);
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 
     void FUN_00a6cfe0(NiControllerManager* pkDest, CloningProcess* kCloning);
     bool AttachSeqToOwner(void* pkSequence, void* kName, int bStoreTargets);
@@ -409,7 +409,7 @@ inline NiTPointerMap<TKEY, TVAL>::~NiTPointerMap()
 // @fnv 0x00a2e460
 // The string layer owns copied keys and releases them before the map nodes.
 template <class TPARENT, class TVAL>
-__declspec(noinline) NiTStringTemplateMap<TPARENT, TVAL>::~NiTStringTemplateMap()
+NiTStringTemplateMap<TPARENT, TVAL>::~NiTStringTemplateMap()
 {
     if (m_bCopy != 0)
     {
@@ -672,8 +672,8 @@ void* NiTFixedStringMap_NiAVObject___::Destroy(int auiFlags)
 }
 
 namespace fnv_00a2efa0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 void* __cdecl _NiMalloc(unsigned int);
 void* __cdecl fnv_zlib_memset(void*, int, unsigned int);
 void __fastcall FUN_00a6d220(void*);
@@ -1232,7 +1232,7 @@ struct CObj
     virtual void v24();
     virtual void v25();
     virtual void ProcessClone(CloneProc& kCloning);
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() throw()
     {
         InterlockedIncrement(&m_uiRefCount);

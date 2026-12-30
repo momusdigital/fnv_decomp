@@ -1,7 +1,5 @@
 
-// src/fallout/ai/middlehighprocess_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x0091db40: the skeleton of src/fallout/ai/middlehighprocess.cpp
-// with declarations corrected to what the original code does (middlehighprocess_decls.h: MiddleHighProcess += void FUN_0091db40(Actor* actor);; Actor.h: virtual void Unk_10D(void); -> virtual void Unk_10D(Actor* target);; TESObjectREFR.h: TESObjectREFR += float FUN_005723b0(TESObjectREFR* ref, int a, int b);). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout/ai/middlehighprocess_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../include/FurnitureMark.h"
 #include "../../../include/MiddleHighProcess.h"

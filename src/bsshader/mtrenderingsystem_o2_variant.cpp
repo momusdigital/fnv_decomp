@@ -1,5 +1,4 @@
-// src/bsshader/mtrenderingsystem_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/bsshader/mtrenderingsystem.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/bsshader/mtrenderingsystem_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "mtrenderingsystem_decls.h"
 #include "../../include/BSLinearTaskThread.h"
@@ -7,14 +6,8 @@
 #include "../../include/NiRefObject.h"
 #include "../../include/MemoryManager.h"
 #include "../../include/BSCullingProcess.h"
-#pragma optimize("gty", on)
-#pragma optimize("", off)
-#pragma optimize("gty", on)
-#pragma optimize("", off)
 
 namespace fnv_00ba3690 {
-#pragma optimize("gty", on)
-extern "C" void _ReadWriteBarrier(void);
 
 struct HandlerRegistration
 {
@@ -59,7 +52,6 @@ RenderingState::RenderingState()
     {
         threadStages[i] = 0;
         threadCounts[i] = 0;
-        _ReadWriteBarrier();
     } while (++i < 3);
 }
 }  // namespace fnv_00ba3690
@@ -70,7 +62,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 struct WaitHandleCounter
 {
-    volatile long count;
+    long count;
     void* handle;
     unsigned int maximum;
 
@@ -458,7 +450,7 @@ class ThreadCoordinator_ba2f30
   public:
     BSLinearTaskThread* workers[2];
     unsigned int unk08;
-    volatile unsigned int counters[2];
+    unsigned int counters[2];
     void MTRenderingSystem_StartThreads();
 };
 // @fnv 0x00ba2f30
@@ -584,7 +576,7 @@ extern int(__stdcall* DAT_00fdf1c0)(void*);
 namespace ThreadStageSignalDetail {
 struct Semaphore
 {
-    volatile int count;
+    int count;
     void* handle;
     int maximum;
 };
@@ -593,7 +585,7 @@ class RenderingStageController : public TaskThreadManager
 {
   public:
     void* threads[3];
-    volatile int stages[3];
+    int stages[3];
     Semaphore semaphores[3];
 
     void MTRenderingSystem_SetThreadStage(int aiThreadIndex, int aiStage);

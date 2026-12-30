@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/Character.h
-// Source layout: Character. PC corrections are in generate_headers.py.
+// Source layout: Character.
 #ifndef FNV_CHARACTER_H
 #define FNV_CHARACTER_H
 

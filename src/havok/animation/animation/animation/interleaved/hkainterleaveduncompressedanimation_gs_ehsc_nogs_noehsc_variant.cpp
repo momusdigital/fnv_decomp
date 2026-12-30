@@ -1,10 +1,7 @@
 
-// src/havok/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/interleaved/hkainterleaveduncompressedanimation.cpp
 #include "../../../../../../include/hkVector4.h"
 #include "../../../../../../include/hkQuaternion.h"
 #include "../../../../../../include/hkQsTransform.h"
@@ -20,7 +17,7 @@ __forceinline void hkQuaternion::operator=(const hkQuaternion& q)
 }
 
 // src: COMMUNITY 0x00c66320
-inline __declspec(noinline) void hkQuaternion::setMul(const hkQuaternion& q0, const hkQuaternion& q1)
+inline void hkQuaternion::setMul(const hkQuaternion& q0, const hkQuaternion& q1)
 {
     __m128 a = reinterpret_cast<const hkVector4&>(q0).m_vComponents;
     __m128 b = reinterpret_cast<const hkVector4&>(q1).m_vComponents;

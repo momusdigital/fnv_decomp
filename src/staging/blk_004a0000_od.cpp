@@ -3,8 +3,7 @@
 #include "../../include/NiTArray.h"
 #include "../../include/NiTPointerMap.h"
 
-// src/staging/blk_004a0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_004a0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/BGSBodyPart.h"
 #include "../../include/BGSPrimitiveBox.h"

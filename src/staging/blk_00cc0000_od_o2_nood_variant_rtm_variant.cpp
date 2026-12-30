@@ -6,16 +6,12 @@
 #define FNV64_HKVECTOR4_OWN_SETMUL4_consthkVector4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
-// src/staging/blk_00cc0000_od_o2_nood_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00cc0000_od_o2_nood_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00cc0000_od_o2_nood_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
 #include <windows.h>
-// src/staging/blk_00cc0000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00cc0000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
-// src/staging/blk_00cc0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00cc0000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// src/staging/blk_00cc0000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 // Keep the unit's intrinsic storage declaration: VC9 treats the SDK's
 // additional byte arrays as stack buffers and emits different /GS code.
@@ -331,7 +327,7 @@ extern "C" unsigned int __security_cookie;
 extern "C" void __fastcall __security_check_cookie(unsigned int);
 struct QuaternionProduct {LocalM128 quad;};
 // src: COMMUNITY 0x00c66320
-__declspec(noinline) void PoseQuaternion::setMul(const PoseQuaternion& a,const PoseQuaternion& b) {
+void PoseQuaternion::setMul(const PoseQuaternion& a,const PoseQuaternion& b) {
     unsigned int cookie=__security_cookie;
     PoseVector cross;cross.cross(a.vector,b.vector);
     LocalM128 aw=_mm_shuffle_ps(a.vector.value,a.vector.value,0xff);
@@ -1826,7 +1822,7 @@ extern int DAT_0102e368;
 struct Shape : RefCountedObject {
     const void** volatile methods;
     unsigned short size;
-    volatile unsigned short state;
+    unsigned short state;
     unsigned int unk08, unk0c;
     LocalM128 dimensions;
     unsigned int material;
@@ -1852,7 +1848,7 @@ struct Shape : RefCountedObject {
 struct FUN_00cc9d00 : RefCountedObject {
     unsigned int unk00;
     unsigned short size;
-    volatile unsigned short state;
+    unsigned short state;
     unsigned int unk08, unk0c;
     LocalM128 dimensions;
     unsigned int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
@@ -2540,7 +2536,7 @@ virtual void SlotAC();
 
 };
 void* __cdecl NiMalloc(unsigned);
-__declspec(noinline) void IndexArray::Resize(unsigned requested) {
+void IndexArray::Resize(unsigned requested) {
 
     if(requested==capacity) return;
 
@@ -2988,7 +2984,7 @@ struct RefObjStandIn
 {
     virtual ~RefObjStandIn();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
@@ -3517,7 +3513,6 @@ void __stdcall bhkCharacterStateProjectile_Update(Motion* arInput) {
 }
 
 extern "C" void _ReadBarrier(void);
-#pragma intrinsic(_ReadBarrier)
 extern "C" float _mm_cvtss_f32(LocalM128 _A);
 extern "C" LocalM128 _mm_load_ss(float const*_A);
 extern "C" void _mm_store_ss(float *_V, LocalM128 _A);
@@ -4846,7 +4841,7 @@ struct NativeSolver {
 extern const float  DAT_01017d00;
 extern const ::LocalM128 DAT_01017d10;
 // src: XBOX_PDB 0x00cd8a50
-__declspec(noinline) bool NativeSolver::hkaFootPlacementIkSolver_castFoot(const NativeInput& input,const NVector& footWS,const NVector& footEndWS,NVector& projectedFootWSOut,NVector& groundNormalWSOut) const {
+bool NativeSolver::hkaFootPlacementIkSolver_castFoot(const NativeInput& input,const NVector& footWS,const NVector& footEndWS,NVector& projectedFootWSOut,NVector& groundNormalWSOut) const {
     float above=settings.unk7c, below=settings.unk80;
     float span=above+below;
     float fraction0=::DAT_0104da48,fraction1=::DAT_0104da48;
@@ -4950,7 +4945,7 @@ inline void NQuaternion::ComputeValues_00cd9d10(const NVector& from,const NVecto
 }
 
 // src: COMMUNITY 0x00c66320
-__declspec(noinline) void NQuaternion::setMul(const NQuaternion& a,const NQuaternion& b) {
+void NQuaternion::setMul(const NQuaternion& a,const NQuaternion& b) {
     ::LocalM128 av=a.m_vec.quad(),bv=b.m_vec.quad();
     ::LocalM128 cp=_mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(av,av,0xc9),_mm_shuffle_ps(bv,bv,0xd2)),_mm_mul_ps(_mm_shuffle_ps(av,av,0xd2),_mm_shuffle_ps(bv,bv,0xc9)));
     ::LocalM128 xyz=_mm_add_ps(_mm_add_ps(cp,_mm_mul_ps(_mm_shuffle_ps(av,av,0xff),bv)),_mm_mul_ps(_mm_shuffle_ps(bv,bv,0xff),av));
@@ -5161,7 +5156,6 @@ static __forceinline unsigned __int64 GetTickCounter()
 
 static __forceinline DWORD Tick()
 {
-    _ReadWriteBarrier();
     DWORD ticks=(DWORD)GetTickCounter();
     return ticks;
 }
@@ -5406,7 +5400,7 @@ template <typename T> static __forceinline T Min2(T a, T b) { return b < a ? b :
 template <typename T> static __forceinline T Max2(T a, T b) { return a > b ? a : b; }
 
 
-__declspec(noinline) void MultiplyQuaternions(const hkQuaternion& q0,const hkQuaternion& q1,hkQuaternion& out)
+void MultiplyQuaternions(const hkQuaternion& q0,const hkQuaternion& q1,hkQuaternion& out)
 {
     const ::LocalM128 a=QuaternionQuad(q0);
     const ::LocalM128 dots=Dot3S(QuaternionQuad(q0),QuaternionQuad(q1)).m_vValue;
@@ -5433,7 +5427,7 @@ extern "C" {
 ::LocalM128 _mm_unpacklo_ps(::LocalM128,::LocalM128);::LocalM128 _mm_movelh_ps(::LocalM128,::LocalM128);
 }
 // src: COMMUNITY 0x005611c0
-__declspec(noinline) void hkQuaternion::normalize_005611c0(){const ::LocalM128 half=_mm_set_ps1(0.5f),three=_mm_set_ps1(3.0f),zero=_mm_setzero_ps();
+void hkQuaternion::normalize_005611c0(){const ::LocalM128 half=_mm_set_ps1(0.5f),three=_mm_set_ps1(3.0f),zero=_mm_setzero_ps();
 
  const ::LocalM128 input=QuaternionQuad(*this);
  const ::LocalM128 x=_mm_shuffle_ps(input,input,0);
@@ -5702,7 +5696,7 @@ struct hkaTwoJointsIkSetup
 extern "C" double __cdecl acos(double);
 extern "C" double __cdecl fabs(double);
 extern "C" const float DAT_0102b3c8;
-__declspec(noinline) float __cdecl ClampedAcos(float x)
+float __cdecl ClampedAcos(float x)
 {
     if ((float)fabs(x)>=1.0f) return x<0.0f ? DAT_0102b3c8 : 0.0f;
     return (float)acos(x);

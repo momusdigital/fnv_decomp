@@ -1,8 +1,7 @@
 #include "../../include/ImageSpaceTexture.h"
 #include "../../include/NiTListItem.h"
 
-// src/staging/blk_00b40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00b40000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/BGSDecalNode.h"
 #include "../../include/BSTextureManager.h"
@@ -827,11 +826,11 @@ struct FUN_00b7c000_Base
 
 // The derived class whose constructor is FUN_00b57f90: its vtable has 64
 // entries, and it owns the two dwords at 0x7c and 0x80.
-// The two members are volatile so that the compiler keeps the zero stores
+// The second member is volatile so that the compiler keeps its zero store
 // below the vtable store, exactly as in the original.
 struct FUN_00b57f90 : public FUN_00b7c000_Base
 {
-    volatile int m_i31;
+    int m_i31;
     volatile int m_i32;
     virtual void FUN_00b7c000_v();
     virtual void FUN_00b7c002_v();
@@ -1990,7 +1989,7 @@ FUN_00b54280::FUN_00b54280()
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
 
-template <> __declspec(noinline) bool NamedObjectMapBase::GetAt(
+template <> bool NamedObjectMapBase::GetAt(
     const char* key, NiPointer<NiRefObject>& val) const
 {
     unsigned int index = KeyToHashIndex(key);
@@ -2816,7 +2815,7 @@ struct VisitedList : Pending
 {
     ~VisitedList() throw();
 };
-__declspec(noinline) Link* LinkAllocator::AddHead()
+Link* LinkAllocator::AddHead()
 {
     g_011c5f80.Lock(0);
     if (!DAT_011c5f58)
@@ -2829,7 +2828,7 @@ __declspec(noinline) Link* LinkAllocator::AddHead()
     g_011c5f80.Unlock();
     return n;
 }
-__declspec(noinline) void Pending::FUN_00b71300() throw()
+void Pending::FUN_00b71300() throw()
 {
     Link* n = head;
     while (n)

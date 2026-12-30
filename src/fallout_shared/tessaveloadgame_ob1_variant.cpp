@@ -1,7 +1,5 @@
 
-// src/fallout_shared/tessaveloadgame_ob1_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /GF /Ob1 (unit src/fallout_shared/tessaveloadgame.cpp lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout_shared/tessaveloadgame_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/MemoryManager.h"
 #include "../../include/RecursiveSpinLock.h"
@@ -126,14 +124,14 @@ struct C006c6fe0
             if (cur == tail)
             {
                 expected = 0;
-                result = InterlockedCompareExchange((long volatile*)&ops->tail, (long)node, expected);
+                result = InterlockedCompareExchange((long*)&ops->tail, (long)node, expected);
                 if (result != 0)
                     continue;
                 continue;
             }
             current = (long)cur;
             compare = (long)tail;
-            outcome = InterlockedCompareExchange((long volatile*)&cur->next, current, compare);
+            outcome = InterlockedCompareExchange((long*)&cur->next, current, compare);
             ok = outcome == current;
             if (!ok)
                 continue;

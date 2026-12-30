@@ -3,8 +3,7 @@
 // staging/blk_00ba0000_o2.cpp: GeomList_S, Owner, BSFogProperty, FnvOdbObject and more (245 functions)
 
 #include <windows.h>
-// src/staging/blk_00ba0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ba0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/BSStringT.h"
 #include "../../include/BSFogProperty.h"
@@ -1041,7 +1040,7 @@ char __thiscall FUN_00bb9560_Class::Lighting30Shader_LoadStagesAndPasses()
 
 struct RefCounted
 {
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     virtual void v0();
     virtual void v1();
 };
@@ -2590,7 +2589,7 @@ struct ShaderProgram
 {
     virtual void Reserved();
     virtual void Destroy();
-    volatile long references;
+    long references;
     void IncRefCount()
     {
         InterlockedIncrement(&references);
@@ -2995,7 +2994,7 @@ void GeomCollector_S::CollectShaderGeometries(NiAVObject* obj)
 class ImgRef
 {
   public:
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
     virtual void v0();
     virtual void v1();
 };
@@ -3005,7 +3004,7 @@ class ImgLock
   public:
     void Enter();
     void Leave();
-    __declspec(noinline) void Track(const class ImgRefHold& element);
+    void Track(const class ImgRefHold& element);
     void Other(ImgRef* p);
 };
 
@@ -4122,8 +4121,8 @@ void FUN_00bae980_cls::SkyShaderProperty_CopyMembers(FUN_00bae980_cls* pDest, un
             pDest->m_080->IncRefCount();
         }
     }
-    *(volatile float*)&pDest->m_084 = m_084;
-    *(volatile unsigned int*)&pDest->m_08c = m_08c;
+    *(float*)&pDest->m_084 = m_084;
+    *(unsigned int*)&pDest->m_08c = m_08c;
     _ReadWriteBarrier();
 
     NiRefObject* old70 = pDest->m_070;
@@ -8993,7 +8992,7 @@ struct RefTexture
 {
     virtual void unused();
     virtual void Release();
-    volatile long count;
+    long count;
     void DecRefCount()
     {
         if (!InterlockedDecrement(&count))
@@ -9503,7 +9502,7 @@ ListItemBA8* __cdecl NewListItemBA8(NiAVObject* pkObject);
 class GeometryListBA8
 {
   public:
-    __declspec(noinline) void AddTail(const NiPointer<NiAVObject>& element)
+    void AddTail(const NiPointer<NiAVObject>& element)
     {
         ListItemBA8* pkItem = NewListItemBA8(element.m_pObject);
         pkItem->m_pkNext = 0;
@@ -9916,7 +9915,7 @@ struct RefObj
 {
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&m_uiRefCount) == 0)
@@ -11307,7 +11306,7 @@ struct Resource
 {
     virtual void unused();
     virtual void destroy();
-    volatile long refs;
+    long refs;
 };
 struct StageReturn
 {
@@ -12842,7 +12841,7 @@ int __stdcall NiDX9TextureManager_GetTexture(int arg0, int arg1, int arg2, int a
 
 // The pack names the two 16-bit count pairs as integer storage words.
 // Decode/update those words without accessing a different scalar type.
-__declspec(noinline) void EffectArray::FUN_00ba3aa0(unsigned index, EffectParam* const& value)
+void EffectArray::FUN_00ba3aa0(unsigned index, EffectParam* const& value)
 {
     unsigned size = static_cast<unsigned>(unk08) >> 16;
     if (index >= size)
@@ -14550,7 +14549,7 @@ struct RefObj
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long m_refs;
+    long m_refs;
     void DecRefCount()
     {
         if (InterlockedDecrement(&m_refs) == 0)
@@ -14830,7 +14829,7 @@ struct Program
 {
     virtual void v0();
     virtual void Destroy();
-    volatile long references;
+    long references;
 };
 struct Pointer
 {
@@ -15391,7 +15390,7 @@ class LockMember_ba
     ~LockMember_ba()
     {
         Lock_ba* pLock = m_pLock;
-        if (pLock != 0 && !InterlockedDecrement((long volatile*)&pLock->cs))
+        if (pLock != 0 && !InterlockedDecrement((long*)&pLock->cs))
         {
             pLock->v04();
         }
@@ -16180,7 +16179,7 @@ struct RefObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long count;
+    long count;
 };
 struct RefPointer
 {
@@ -17071,7 +17070,7 @@ void BA01A0Owner::ShadowSceneLight_RemoveTriGeom(BA01A0Item* apTriGeom, void* ak
     }
 }
 
-__declspec(noinline) RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& key)
+RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& key)
 {
     SessionNode* node = (SessionNode*)key;
     if (node == head)
@@ -17097,7 +17096,7 @@ __declspec(noinline) RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& key)
     return result;
 }
 
-__declspec(noinline) RefPtr_b9fcc0 List_b9fcc0::FUN_00b9fcc0(const RefPtr_b9fcc0& item)
+RefPtr_b9fcc0 List_b9fcc0::FUN_00b9fcc0(const RefPtr_b9fcc0& item)
 {
     SessionNode* node = head;
     while (node)
@@ -18388,7 +18387,7 @@ struct ISRefObject
 {
     virtual ~ISRefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -19364,7 +19363,7 @@ struct P368Shader
     P368PassArray* Lighting30ShaderProperty_GetRenderPasses(NiGeometry*, unsigned int, bool, unsigned int, P368Context*, bool);
 };
 
-__declspec(noinline) bool P368Shader::FUN_004a2020(int n)
+bool P368Shader::FUN_004a2020(int n)
 {
     return double(shaderFlagWords[unsigned(n) >> 5] & (1u << (unsigned(n) % 32))) > 0.0;
 }

@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include "../../../../../include/Mat3.h"
 #include "../../../../../include/NiPoint3.h"
@@ -271,7 +270,7 @@ extern "C" double __cdecl fabs(double value);
 
 // Scans a 3x3 block of floats and sets each element to zero when its absolute value is at or below DAT_0109afc4.
 // @fnv 0x00a598a0
-__declspec(noinline) void __fastcall ZeroSmallValues(NiMatrix3* matrix)
+void __fastcall ZeroSmallValues(NiMatrix3* matrix)
 {
     double threshold = DAT_0109afc4;
     float zero = 0.0f;

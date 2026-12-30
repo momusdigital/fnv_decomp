@@ -1,6 +1,5 @@
 
-// src/staging/blk_00d00000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d00000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/hkMemoryRouter.h"
@@ -230,7 +229,7 @@ void FUN_00d07910_cls::NotifyElements()
 // File-static helper with a compiler-chosen register convention.
 // @fnv 0x00d10ab0
 // src: GUESS 0x00d10ab0 (confidence: low)
-static __declspec(noinline) unsigned int Runtime_EvaluateValue_00d10ab0(unsigned int uiValue)
+static unsigned int Runtime_EvaluateValue_00d10ab0(unsigned int uiValue)
 {
     if (uiValue != 0xffff)
         uiValue++;
@@ -1185,7 +1184,7 @@ struct D10E90Obj
 
 // @fnv 0x00d10e90
 // src: GUESS 0x00d10e90 (confidence: low)
-static __declspec(noinline) unsigned short Runtime_EvaluateValue_00d10e90(D10E90Obj* obj)
+static unsigned short Runtime_EvaluateValue_00d10e90(D10E90Obj* obj)
 {
     return obj->unk00;
 }
@@ -1348,7 +1347,6 @@ struct D01B40_Sub
     virtual int GetValueV();
     int GetValue()
     {
-        _ReadWriteBarrier();
         return GetValueV();
     }
 };

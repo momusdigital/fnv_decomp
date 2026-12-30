@@ -11,8 +11,7 @@ extern "C" void* const DAT_010d460c[];
 
 #include <windows.h>
 #include "../../include/hkResult.h"
-// src/staging/blk_00da0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00da0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/hkMemoryRouter.h"
@@ -1188,7 +1187,7 @@ struct DBB100Writer
 
 // @fnv 0x00dbb100
 // src: GUESS 0x00dbb100 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00dbb100(const DBB100Registry* registry, const void* object, DBB100Writer* writer)
+static void Object_UpdateFields_00dbb100(const DBB100Registry* registry, const void* object, DBB100Writer* writer)
 {
     const DBB100Class* pClass = registry->getClassByObject(object);
     if (pClass)
@@ -2034,7 +2033,7 @@ int __cdecl CollideSweepBounds(const SweepBounds* apBoundsA, int aiCountA, const
 
 // @fnv 0x00db09f0
 // src: HAVOK_LIB 0x00db09f0
-static __declspec(noinline) float getNormalSignFromFeatureBitSet(unsigned short arg)
+static float getNormalSignFromFeatureBitSet(unsigned short arg)
 {
     union
     {
@@ -2059,7 +2058,7 @@ extern "C" unsigned int stub_val(void);
 
 // @fnv 0x00db0db0
 // src: GUESS 0x00db0db0 (confidence: low)
-static __declspec(noinline) int* Runtime_GetMaskedValue_00db0db0(unsigned int a)
+static int* Runtime_GetMaskedValue_00db0db0(unsigned int a)
 {
     return (int*)((a & 0x70) + (unsigned int)&DAT_010d52d0);
 }
@@ -2593,7 +2592,7 @@ struct MaskArg
 };
 // Sets specific bits in the mask word pointed to by mask.ptr based on key and flag.
 // @fnv 0x00db0a10
-static __declspec(noinline) void SetMaskBits(int key, MaskArg mask, int flag)
+static void SetMaskBits(int key, MaskArg mask, int flag)
 {
     unsigned int* __restrict p = mask.ptr;
     int s = key >> 4;
@@ -2640,7 +2639,7 @@ static __forceinline void db0aa0_addCell(int& mask, int cell)
 // Decodes a packed axis and bit flags from value and sets the corresponding cell bit in mask via db0aa0_addCell.
 // @fnv 0x00db0aa0
 // src: GUESS 0x00db0aa0 (confidence: medium)
-static __declspec(noinline) void Object_SetPackedCellMaskBit(int& mask, int packedValue)
+static void Object_SetPackedCellMaskBit(int& mask, int packedValue)
 {
     int axis = packedValue & 15;
     unsigned int bits = packedValue >> 4;
@@ -2685,7 +2684,7 @@ struct VectorFlags
 
 // Returns the sign bits of the vector's x, y and z shifted left 4, ORed with bit 31 of flags.value moved to bit 3.
 // @fnv 0x00db0e50
-static __declspec(noinline) unsigned int GetSignMask(const __m128* vector, VectorFlags flags)
+static unsigned int GetSignMask(const __m128* vector, VectorFlags flags)
 {
     unsigned int signs = _mm_movemask_ps(_mm_cmplt_ps(*vector, _mm_setzero_ps()));
     return ((signs & 7) << 4) | ((flags.value >> 28) & 8);
@@ -2693,7 +2692,7 @@ static __declspec(noinline) unsigned int GetSignMask(const __m128* vector, Vecto
 
 extern "C" const __m128* getVector_db0e50();
 extern VectorFlags getFlags_db0e50();
-volatile unsigned int g_out;
+unsigned int g_out;
 void CallTarget_db0e50()
 {
     g_out = GetSignMask(getVector_db0e50(), getFlags_db0e50());
@@ -2702,7 +2701,7 @@ void CallTarget_db0e50()
 
 // Finds the index of the largest value among v[0], v[1], v[2], stores it in out, and returns a bitmask flag for the winning component.
 // @fnv 0x00db0e80
-static __declspec(noinline) unsigned int FindMaxComponent(const float* apValues, int* piIndex)
+static unsigned int FindMaxComponent(const float* apValues, int* piIndex)
 {
     int idx;
     unsigned int uiFlag;
@@ -2724,7 +2723,7 @@ static __declspec(noinline) unsigned int FindMaxComponent(const float* apValues,
     *piIndex = idx;
     return uiFlag;
 }
-volatile int g_a;
+int g_a;
 float* volatile g_v;
 int* volatile g_o;
 void CallTarget_a()
@@ -3126,7 +3125,7 @@ inline __forceinline void fourDots(const hkVector4& n, const hkVector4& a, const
 // pdb: hkGskManifold_convertFacePoint | hkpGskManifoldUtil.obj | retail, object-file run extension, low
 // pdb params: work, feature, out
 // pdb locals: dots
-static __declspec(noinline) int hkVector4_UpdateState_00dad110(const Indices* idx, const char* apVertexBlock, Output* out)
+static int hkVector4_UpdateState_00dad110(const Indices* idx, const char* apVertexBlock, Output* out)
 {
     const hkVector4* pVertexB = (const hkVector4*)(apVertexBlock + idx->b);
     const hkVector4* pVertexC = (const hkVector4*)(apVertexBlock + idx->c);
@@ -3162,7 +3161,7 @@ static __declspec(noinline) int hkVector4_UpdateState_00dad110(const Indices* id
 const Indices* volatile inputIndices;
 const char* volatile inputBase;
 Output* volatile inputOutput;
-volatile int g_iFunctionResult;
+int g_iFunctionResult;
 void caller_dad110()
 {
     g_iFunctionResult = hkVector4_UpdateState_00dad110(inputIndices, inputBase, inputOutput);
@@ -3325,7 +3324,7 @@ static __forceinline __m128 fourDots(const GskVector4& a, const GskVector4& b, c
 // pdb: hkGskManifold_convertPointFace | hkpGskManifoldUtil.obj | retail, object-file run extension, low
 // pdb params: work, feature, out
 // pdb locals: dots
-static __declspec(noinline) int Runtime_UpdateState_00dacf10(const N::Rows* rows, const N::Desc* desc, N::Out* out)
+static int Runtime_UpdateState_00dacf10(const N::Rows* rows, const N::Desc* desc, N::Out* out)
 {
     const N::GskVector4& a = N::vertex(rows, desc->offsets[0]);
     const N::GskVector4& b = N::vertex(rows, desc->offsets[1]);
@@ -3356,7 +3355,7 @@ static __declspec(noinline) int Runtime_UpdateState_00dacf10(const N::Rows* rows
 N::Rows* g_rows;
 N::Desc* g_desc;
 N::Out* g_output;
-volatile int g_sink;
+int g_sink;
 void callPlane()
 {
     g_sink = Runtime_UpdateState_00dacf10(g_rows, g_desc, g_output);
@@ -3477,7 +3476,7 @@ struct S00db47a0_Cls
 // Computes weighted cross product lengths of pr->b and pr->d with self->a, stores their sum in out1 and the dot product of self->a with q in out2.
 // @fnv 0x00db47a0
 // src: GUESS 0x00db47a0 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00db47a0(S00db47a0_Cls* self, S00db47a0_Pair* apPair, S00db47a0_Obj* apObjA,
+static void Object_UpdateFields_00db47a0(S00db47a0_Cls* self, S00db47a0_Pair* apPair, S00db47a0_Obj* apObjA,
                                               S00db47a0_Obj* apObjB, const SmallVec* apVec, float* apOutDot,
                                               float* apOutSum)
 {
@@ -3626,7 +3625,7 @@ struct W_c
 // Returns dot(b, cross(pv-LA, pe[0]) - c - cross(pv-LC, pe[1])), where LA and LC interpolate a's and q's v40/v50 at times derived from d.
 // @fnv 0x00db48a0
 // src: GUESS 0x00db48a0 (confidence: low)
-static __declspec(noinline) float Object_ProcessAndReturnValue_00db48a0(const VecHolder* pv, const VecHolder* pe, const SlabObj* q, W_a a, W_b b,
+static float Object_ProcessAndReturnValue_00db48a0(const VecHolder* pv, const VecHolder* pe, const SlabObj* q, W_a a, W_b b,
                                                W_c c, float d)
 {
     float t0 = (d - a.p->v40.f[3]) * a.p->v50.f[3];

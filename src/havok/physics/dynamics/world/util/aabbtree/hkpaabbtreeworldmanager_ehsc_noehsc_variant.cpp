@@ -107,7 +107,7 @@ struct hkpAabbTreeWorldManager { // src: XBOX_RETAIL_PDB 0x00d08800 (first retai
     EntryMap entries;
     unsigned char fullScan; int scanStart; int scanLimit;
     unsigned char unk68; unsigned char dirty;
-    __declspec(noinline) bool scanActiveListAndGetInactivated(hkArrayBase<hkpCollidable*>&);
+    bool scanActiveListAndGetInactivated(hkArrayBase<hkpCollidable*>&);
     unsigned short hkpAabbTreeWorldManager_getNodeIdx(hkpCollidable*);
     bool isActive(int& value, hkpCollidable* node) { unsigned short id = hkpAabbTreeWorldManager_getNodeIdx(node); return value == 1 && id != 0xffff; }
     void hkpAabbTreeWorldManager_pushBackToActiveList(hkpCollidable*);
@@ -212,7 +212,7 @@ static __forceinline hkpEntity* getEntityOwner(hkpCollidable* node) {
     return node->m_broadPhaseHandle.m_type==1 ? (hkpEntity*)((char*)node+node->m_ownerOffset) : 0;
 }
 // src: XBOX_RETAIL_PDB 0x00d08800
-__declspec(noinline) bool hkpAabbTreeWorldManager::scanActiveListAndGetInactivated(hkArrayBase<hkpCollidable*>& inactivatedOut) {
+bool hkpAabbTreeWorldManager::scanActiveListAndGetInactivated(hkArrayBase<hkpCollidable*>& inactivatedOut) {
     if (fullScan) {
         for (int index=nodes.GetLogicalSize()-1;index>=0;--index) {
             hkpEntity* owner=getEntityOwner(nodes[index]);

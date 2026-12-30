@@ -1,5 +1,5 @@
 
-// src/staging/blk_00ae0000_od_ob1.cpp - STAGING flag-variant unit created 2026-10-17: functions whose bytes need /Od /Ob1 WITHOUT /GF (00afb190 pushes a
+// src/staging/blk_00ae0000_od_ob1.cpp: functions whose original source file is not known yet
 // non-pooled "Data\\" copy, so it is not from archive.cpp, which is /GF). Not a real source path.
 
 #include "../../include/layout_support.h"

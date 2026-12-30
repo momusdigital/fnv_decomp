@@ -1,6 +1,5 @@
 #include "../../../../../include/hkArray.h"
-// src/havok/physics/dynamics/entity/hkprigidbody.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/hkprigidbody.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/hkprigidbody.cpp
 
 #include "../../../../../include/hkReferencedObject.h"
 #include "../../../../../include/hkStringPtr.h"
@@ -1354,7 +1353,7 @@ void hkpWorldCallbackUtil_fireEntityShapeSet(S_00ca84b0_World* world, S_00ca84b0
 void hkpEntityCallbackUtil_fireEntityShapeSet(S_00ca84b0_Entity* entity);
 // Same-unit static helper (0x00ca80d0): the allowed penetration depth is a fifth of the
 // smallest extent, or 0.1 once that extent reaches 0.5.
-static __declspec(noinline) void ComputeScaledMinimum(void* pvCollidable, const S_00ca84b0_Vector4& kExtent)
+static void ComputeScaledMinimum(void* pvCollidable, const S_00ca84b0_Vector4& kExtent)
 {
     const float* pfExtent = (const float*)&kExtent;
     float fMin = pfExtent[0];

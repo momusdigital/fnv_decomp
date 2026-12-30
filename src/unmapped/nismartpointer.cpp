@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // pdb: class KFModel, size 0x14 (here 0x4), 5 members
 struct KFModel

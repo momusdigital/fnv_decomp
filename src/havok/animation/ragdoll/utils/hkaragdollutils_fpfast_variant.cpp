@@ -2,12 +2,9 @@
 #include "../../../../../include/hkErrStream.h"
 #include "../../../../../include/hkError.h"
 
-// src/havok/animation/ragdoll/utils/hkaragdollutils_fpfast_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy /fp:fast (unit src/havok/animation/ragdoll/utils/hkaragdollutils.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/ragdoll/utils/hkaragdollutils_fpfast_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/ragdoll/utils/hkaragdollutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp
 extern "C"
 {
     int __cdecl hkaRagdollUtils_reorderForRagdoll(void*, void*);

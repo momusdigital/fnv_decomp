@@ -12,11 +12,9 @@
 #include "../../include/NiTPrimitiveArray.h"
 #include "../../include/StrArr.h"
 #include "../../include/bhkRefObject.h"
-// src/unmapped/bhkrigidbody_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/unmapped/bhkrigidbody.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/unmapped/bhkrigidbody_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 char* __cdecl NiGetViewerString_00a7d5e0(const char*, const char*);
 void __cdecl bhkRigidBody_AddMotionType(StrArr* apStrings, int aeType);
 struct LinkedRecord
@@ -851,7 +849,7 @@ struct ScaledBody
     char unkD4;
     void Scale(float afScale);
 };
-__declspec(noinline) void ScaledBody::Scale(float afScale)
+void ScaledBody::Scale(float afScale)
 {
     float s2 = afScale * afScale;
     this->vA0[0] *= afScale;
@@ -1118,7 +1116,7 @@ ListItemC8E* __cdecl NewListItemC8E(NiObject* pkObject);
 class ObjectListC8E
 {
   public:
-    __declspec(noinline) void AddTail(const NiPointer<NiObject>& spRetainedObject)
+    void AddTail(const NiPointer<NiObject>& spRetainedObject)
     {
         ListItemC8E* pkItem = NewListItemC8E(spRetainedObject.m_pObject);
         pkItem->m_pkNext = 0;
@@ -2210,7 +2208,7 @@ struct MemScope
     int saved;
     MemScope()
     {
-        unsigned int index = *(volatile unsigned int*)&DAT_0126fd98;
+        unsigned int index = *(unsigned int*)&DAT_0126fd98;
         block = ((TlsBlock**)__readfsdword(0x2c))[index];
         saved = block->unk2b4;
         block->unk2b4 = 16;

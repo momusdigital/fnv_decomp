@@ -1,11 +1,8 @@
 #include "../../../../../../include/hkStringPtr.h"
 
-// src/havok/common/base/container/string/hkstringptr_gs_nogs_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/common/base/container/string/hkstringptr.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/base/container/string/hkstringptr_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/base/container/string/hkstringptr.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstringptr.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstringptr.cpp
 int __cdecl hkString_strLen(const char* s);
 char* __cdecl AllocateWithHeader(void* alloc, int size);
 void __cdecl hkString_strCpy(char* dst, const char* src);

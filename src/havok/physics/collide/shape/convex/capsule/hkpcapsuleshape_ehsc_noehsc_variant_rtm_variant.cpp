@@ -2,15 +2,11 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
 } __m128, LocalM128;
 #define _INCLUDED_MM2
-// src/havok/physics/collide/shape/convex/capsule/hkpcapsuleshape_ehsc_noehsc_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/shape/convex/capsule/hkpcapsuleshape_ehsc_noehsc_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/shape/convex/capsule/hkpcapsuleshape_ehsc_noehsc_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/shape/convex/capsule/hkpcapsuleshape_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/physics/collide/shape/convex/capsule/hkpcapsuleshape.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/shape/convex/capsule/hkpcapsuleshape_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/shape/convex/capsule/hkpcapsuleshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/capsule/hkpcapsuleshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/capsule/hkpcapsuleshape.cpp
 #include "havok/hkpCapsuleShape.h"
 extern char const* const g_01268970_arg1;
 void __cdecl hkReferencedObject_calcContentStatistics(char const* const* collector, char const* const* cls);
@@ -275,7 +271,7 @@ __declspec(noinline) void __cdecl GetClosestLinePoints(const S00d22760_Vec& A, c
     distSquared = result.m_fValue;
 }
 // src: XBOX_PDB 0x00d224c0
-__declspec(noinline) void __cdecl hkpCapsuleShape_closestPointLineSeg(const S00d22760_Vec& A, const S00d22760_Vec& B, const S00d22760_Vec& B2, S00d22760_Vec& pt)
+void __cdecl hkpCapsuleShape_closestPointLineSeg(const S00d22760_Vec& A, const S00d22760_Vec& B, const S00d22760_Vec& B2, S00d22760_Vec& pt)
 {
     S00d22760_Vec d12;
     d12.setSub4(B, A);
@@ -300,7 +296,7 @@ public:
     enum { HIT_CAP0 = 0, HIT_CAP1 = 1, HIT_BODY = 2 };
     __forceinline const S00d22760_Vec* GetIndexedVertices() const { return &m_kVertexA; }
     __forceinline const S00d22760_Vec& getVertex(int i) const { return GetIndexedVertices()[i]; }
-    __declspec(noinline) S00d22760_Bool hkpCapsuleShape_castRayImpl(const S00d22760_Input& input, S00d22760_Output& results) const;
+    S00d22760_Bool hkpCapsuleShape_castRayImpl(const S00d22760_Input& input, S00d22760_Output& results) const;
     int unk14;
     int unk18;
     int unk1c;

@@ -1,12 +1,8 @@
-// src/havok/physics/vehicle/hkpvehicleinstance_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/vehicle/hkpvehicleinstance_gs_ehsc_nogs_noehsc_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/vehicle/hkpvehicleinstance_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/vehicle/hkpvehicleinstance_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/vehicle/hkpvehicleinstance.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/havok/physics/vehicle/hkpvehicleinstance.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/hkpvehicleinstance.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/vehicle/hkpvehicleinstance_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/hkpvehicleinstance.cpp
 #include "../../../../include/hkArray.h"
 #include "../../../../include/hkBool.h"
 #include "../../../../include/hkMemoryAllocator.h"
@@ -96,7 +92,7 @@ class S00e384e0_hkQuaternionE38
   public:
     S00e384e0_hkVector4E38 m_vec;
 
-    __declspec(noinline) void SetAxisAngle(const S00e384e0_hkVector4E38& axis, float angle)
+    void SetAxisAngle(const S00e384e0_hkVector4E38& axis, float angle)
     {
         float fHalf = (float)(angle * 0.5);
         float fSin = (float)sin(fHalf);
@@ -108,7 +104,7 @@ class S00e384e0_hkQuaternionE38
     {
         m_vec.m_vComponents = _mm_xor_ps(DAT_010c4c00, q.m_vec.m_vComponents);
     }
-    __declspec(noinline) void SetProduct(const S00e384e0_hkQuaternionE38& q0, const S00e384e0_hkQuaternionE38& q1)
+    void SetProduct(const S00e384e0_hkQuaternionE38& q0, const S00e384e0_hkQuaternionE38& q1)
     {
         __m128 a = q0.m_vec.m_vComponents;
         __m128 b = q1.m_vec.m_vComponents;

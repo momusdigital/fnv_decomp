@@ -1,6 +1,5 @@
 
-// src/havok/physics/dynamics/entity/hkpentity.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/hkpentity.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/hkpentity.cpp
 
 #include "../../../../../include/hkpEntity.h"
 #include "../../../../../include/hkpWorld.h"
@@ -523,7 +522,7 @@ hkpKeyframedRigidMotion* __fastcall finishKeyframedMotion(hkpKeyframedRigidMotio
     *reinterpret_cast<int* volatile*>(self) = &DAT_010c59f4;
     if (enabled != 0)
     {
-        *reinterpret_cast<volatile float*>(&enabled) = 1.0f;
+        *reinterpret_cast<float*>(&enabled) = 1.0f;
         self->m_gravityFactor.m_value = static_cast<short>(enabled >> 16);
     }
     *reinterpret_cast<int* volatile*>(self) = &DAT_010c6bec;
@@ -809,7 +808,7 @@ void S00c92a80_cls::hkpWorld_findInitialContactPoints(int entities, int numEntit
 
 // @fnv 0x00c9bfd0
 // src: HAVOK_LIB 0x00c9bfd0
-static __declspec(noinline) unsigned char* hkEntity_isActive(hkpEntity* self, unsigned char* out)
+static unsigned char* hkEntity_isActive(hkpEntity* self, unsigned char* out)
 {
     hkpSimulationIsland* p = self->m_simulationIsland;
     if (!p)

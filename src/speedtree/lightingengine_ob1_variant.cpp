@@ -1,12 +1,9 @@
 #define FNV64_HKVECTOR4_OWN_DEFAULT
 #define FNV64_HKVECTOR4_OWN_ASSIGN
 
-// src/speedtree/lightingengine_ob1_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/speedtree/lightingengine.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/speedtree/lightingengine_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/speedtree/lightingengine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/speedtree/lightingengine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/speedtree/lightingengine.cpp
 
 #include "../../include/hkVector4.h"
 // LocalVec3: unit-local copy of the former shared stand-in Vec3. Same layout as NiPoint3/CVec3; this unit's code depends on the stand-in's own overload set and inline bodies (its own NiPoint3/CVec3 bodies differ), so the shared class cannot replace it.
@@ -196,7 +193,7 @@ struct Color
         return ((const float*)this)[index];
     }
 };
-static __declspec(noinline) unsigned int PackChannel(float value, bool adjust, unsigned char alpha)
+static unsigned int PackChannel(float value, bool adjust, unsigned char alpha)
 {
     if (adjust)
         value *= (float)(alpha / 255.0);

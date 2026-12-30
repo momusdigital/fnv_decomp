@@ -1,6 +1,5 @@
 
-// src/havok/physics/dynamics/motion/rigid/hkpspheremotion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/rigid/hkpspheremotion.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/rigid/hkpspheremotion.cpp
 
 // Keep the unit's intrinsic representation: the CRT __m128 adds byte arrays
 // that change MSVC 2008 /GS parameter handling in the SIMD motion methods.
@@ -191,7 +190,7 @@ void hkpSphereMotion::getInertiaLocal(int out)
 {
     hkReal x = m_inertiaAndMassInv.x;
     hkReal y = (double)x < DAT_010c9300 ? DAT_0104da4c : x;
-    hkMatrix3* p0 = (hkMatrix3*)(*(volatile int*)&out);
+    hkMatrix3* p0 = (hkMatrix3*)(*(int*)&out);
     float* p = reinterpret_cast<float*>(p0);
     hkReal inv = 1.0f / y;
     _mm_store_ps(p, _mm_setzero_ps());

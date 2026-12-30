@@ -46,7 +46,7 @@ struct StreamArray;
 class NiPSysDragModifier : public NiPSysModifier
 {
   public:
-    __declspec(noinline) __declspec(nothrow) NiPSysDragModifier();
+    __declspec(nothrow) NiPSysDragModifier();
     virtual void LoadBinary(NiStream& kStream);
     virtual void SaveBinary(NiStream& kStream);
     virtual bool IsEqual(NiObject* pkObject) const;

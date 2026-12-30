@@ -61,7 +61,6 @@ enum AlphaPropertyAllocationTag { AllocateAlphaProperty };
 __forceinline void* operator new(unsigned int size, AlphaPropertyAllocationTag) { return NiAlphaProperty::operator new(size); }
 // Preserve the original aggregate copy of the point's storage.
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
-#pragma intrinsic(memcpy)
 __forceinline void CopyPoint3Storage(NiPoint3& dest, const NiPoint3& source)
 {
     memcpy(&dest, &source, sizeof(NiPoint3));
@@ -123,7 +122,7 @@ public:
  virtual ~GraphicsRenderer() throw();
  GraphicsRenderer() throw();
  unsigned int pad[7]; unsigned int count; unsigned int pad24; RendererPacketEntry** entries;
- __declspec(noinline) bool HasPendingPackets();
+ bool HasPendingPackets();
  static const char* NiXenonRenderer_GetD3DFormatString(_D3DFORMAT);
  char remaining[0xb80-44];
  static GraphicsRenderer* Create(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int);
@@ -1484,8 +1483,8 @@ struct RefObject
 	virtual void Unk00();
 	virtual void Unk04();
 	unsigned int m_uiRefCount;
-	void IncRefCount() { InterlockedIncrement((long volatile*)&m_uiRefCount); }
-	void DecRefCount() { if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0) Unk04(); }
+	void IncRefCount() { InterlockedIncrement((long*)&m_uiRefCount); }
+	void DecRefCount() { if (InterlockedDecrement((long*)&m_uiRefCount) == 0) Unk04(); }
 };
 struct FUN_00e6e6e0_shell
 {
@@ -3344,8 +3343,8 @@ done:
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-__forceinline void NiRefObject::IncRefCount() { InterlockedIncrement((long volatile*)&m_uiRefCount); }
-__forceinline void NiRefObject::DecRefCount() { if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0) DeleteThis(); }
+__forceinline void NiRefObject::IncRefCount() { InterlockedIncrement((long*)&m_uiRefCount); }
+__forceinline void NiRefObject::DecRefCount() { if (InterlockedDecrement((long*)&m_uiRefCount) == 0) DeleteThis(); }
 __forceinline unsigned char* NiPixelData::GetPixels() { return m_pucPixels + m_puiOffsetInBytes[0]; }
 
 
@@ -5548,7 +5547,7 @@ bool RendererBridge::InitializeRendererResources() {
     return true;
 }
 
-extern "C" __declspec(dllimport) long __stdcall fnv_InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall fnv_InterlockedDecrement(long*);
 extern char NiRenderedCubeMap_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012708e4 (old: DAT_012708e4/g_012708e4/g_sentinel_012708e4)
 
 class PktRefCounted {
@@ -14966,19 +14965,19 @@ bool ResolveRenderer::NiDX9Renderer_EndUsingRenderTargetGroup() {
    NiDX92DBufferData* bound=CastBound(object);
    if(bound->GetMSAAType()) device->Copy(bound->m_pkMSAASurface,0,bound->m_pkSurface,0,0);
    if(bound->CanDisplayFrame()) {
-    InterlockedIncrement((long volatile*)&bound->m_uiRefCount);
+    InterlockedIncrement((long*)&bound->m_uiRefCount);
     BoundNode* found;
     BoundNode* node=(BoundNode*)cache.head;
     if(node) do {BoundNode* old=node;NiDX92DBufferData*& value=BoundNode::Advance(node);if(bound==value){found=old;goto searched;}} while(node);
     found=0;
     searched:
     bool missing=(found==0);
-    if(InterlockedDecrement((long volatile*)&bound->m_uiRefCount)==0) bound->DeleteThis();
+    if(InterlockedDecrement((long*)&bound->m_uiRefCount)==0) bound->DeleteThis();
     if(missing) {
      NiDX92DBufferData* pMultiBound=bound;
-     InterlockedIncrement((long volatile*)&bound->m_uiRefCount);
+     InterlockedIncrement((long*)&bound->m_uiRefCount);
      cache.AddTail(pMultiBound);
-     if(InterlockedDecrement((long volatile*)&bound->m_uiRefCount)==0) bound->DeleteThis();
+     if(InterlockedDecrement((long*)&bound->m_uiRefCount)==0) bound->DeleteThis();
     }
    }
   }
@@ -20967,7 +20966,7 @@ void DrawOwner715::DrawMesh(Mesh* mesh,unsigned int b,unsigned int c,void* B,voi
 // This implementation incorporates earlier contributors' hash-map identification (2026-10-25).
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct ReferenceObject { virtual void Unknown(); virtual void DeleteThis(); volatile long referenceCount; };
+struct ReferenceObject { virtual void Unknown(); virtual void DeleteThis(); long referenceCount; };
 struct ReferencePtr {
     ReferenceObject* object;
     ReferencePtr(const ReferencePtr& other) : object(other.object) {
@@ -29308,7 +29307,7 @@ void __cdecl cb_e79d00();
 void __cdecl cb_e79f40();
 void __cdecl cb_e7a0a0();
 void __cdecl cb_e7cd40();
-struct CallbackArray { void* vtable; int* data; unsigned short capacity,size,used,grow; __declspec(noinline) void SetAt(unsigned int, int&); };
+struct CallbackArray { void* vtable; int* data; unsigned short capacity,size,used,grow; void SetAt(unsigned int, int&); };
 void CallbackArray::SetAt(unsigned int index,int& value) {
  if(index>=size) {size=(unsigned short)(index+1);if(value!=0)++used;}
  else if(value!=0) {if(data[index]==0)++used;}
@@ -32921,7 +32920,7 @@ typedef InitPoint Vec;extern "C" unsigned char DAT_0126efd8[118];
 
 
 
-struct Ref {virtual void slot0();virtual void Destroy();volatile long count;};struct Ptr {Ref* object;void Clear(){Ref* old=object;if(old){if(!InterlockedDecrement(&old->count))old->Destroy();object=0;}}};
+struct Ref {virtual void slot0();virtual void Destroy();long count;};struct Ptr {Ref* object;void Clear(){Ref* old=object;if(old){if(!InterlockedDecrement(&old->count))old->Destroy();object=0;}}};
 
 
 

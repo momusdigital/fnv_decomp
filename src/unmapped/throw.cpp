@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern void* DAT_010173f0;
 struct FUN_0044a500_s

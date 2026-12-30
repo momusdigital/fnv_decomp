@@ -1,6 +1,5 @@
 
-// src/havok/physics/utilities/serialize/display/hkpserializeddisplaymarkerlistclass.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/serialize/display/hkpserializeddisplaymarkerlistclass.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/serialize/display/hkpserializeddisplaymarkerlistclass.cpp
 
 #include "../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../include/hkMemoryRouter.h"
@@ -51,7 +50,7 @@ hkpSerializedDisplayMarkerList::~hkpSerializedDisplayMarkerList() throw()
     hkMemoryRouter* pAudioHolder = hkMemoryRouter_getInstance();
     hkMemoryAllocator* pAudioAllocator = reinterpret_cast<hkMemoryAllocator*>(pAudioHolder->m_heap);
     unsigned int uiCapacity = m_uCapacity;
-    *(volatile int*)&m_iArrayLength = 0;
+    *(int*)&m_iArrayLength = 0;
     if ((uiCapacity & 0x80000000) == 0)
     {
         pAudioAllocator->bufFree(m_markers, (uiCapacity & 0x3fffffff) * 4);

@@ -4,8 +4,7 @@
 #include "../../../include/NiPoint3.h"
 #include "../../../include/LoadedAreaBound.h"
 
-// src/havok/unplaced/loadedareabound.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/loadedareabound.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/loadedareabound.cpp
 
 // Calls FUN_006270f0, then deletes this with size 0x44 when flags has bit 0 set, and returns this.
 // @fnv 0x006270c0

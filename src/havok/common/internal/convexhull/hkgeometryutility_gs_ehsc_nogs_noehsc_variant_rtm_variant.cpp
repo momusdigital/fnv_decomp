@@ -1,12 +1,8 @@
-// src/havok/common/internal/convexhull/hkgeometryutility_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/internal/convexhull/hkgeometryutility_gs_ehsc_nogs_noehsc_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/common/internal/convexhull/hkgeometryutility_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/common/internal/convexhull/hkgeometryutility_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/common/internal/convexhull/hkgeometryutility.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/havok/common/internal/convexhull/hkgeometryutility.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/internal/convexhull/hkgeometryutility_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp
 struct FUN_00d5a5e0_ctxA
 {
     unsigned int unk00;
@@ -258,7 +254,7 @@ struct S00d5bb80_hkSphere
 // pdb: lineMinimize | hkGeometryUtility.obj | debug, object-file run extension, low
 // pdb params: vertexArray, numVertices, striding, axes, stepIn, direction, maxIter
 // pdb locals: tempAxes
-static __declspec(noinline) S00d5bb80_hkSphere
+static S00d5bb80_hkSphere
     Object_ProcessAndReturnValue_00d5bb80(const S00d5bb80_hkVector4& a, const S00d5bb80_hkVector4& b, const S00d5bb80_hkVector4& c, float radius)
 {
     S00d5bb80_hkVector4 ab;
@@ -288,7 +284,7 @@ static __declspec(noinline) S00d5bb80_hkSphere
 S00d5bb80_hkVector4* volatile g_a;
 S00d5bb80_hkVector4* volatile g_b;
 S00d5bb80_hkVector4* volatile g_c;
-volatile float g_r;
+float g_r;
 S00d5bb80_hkSphere g_out;
 void CallTarget_d5bb80()
 {

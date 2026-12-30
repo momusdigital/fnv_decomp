@@ -7,8 +7,7 @@
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 
-// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp
 
 #include "../../../../../../../include/AgentSectorPointerArray.h"
 #include "../../../../../../../include/hkpAgent1nSector.h"
@@ -2439,7 +2438,7 @@ struct __declspec(align(16)) TOIBody
 // pdb note: debug build links it to hkAgent1nMachine_FindAgent
 // pdb params: agentTrack, oldTime, newTime, input
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) int Hkpagent1nmachine_ComputeValues_00da37d0(const TOIBody* b, const TOIBody* a, float p0, const float* p1, float p2)
+static int Hkpagent1nmachine_ComputeValues_00da37d0(const TOIBody* b, const TOIBody* a, float p0, const float* p1, float p2)
 {
     LocalM128 d = _mm_sub_ps(a->m_pos, b->m_pos);
     LocalM128 m0 = _mm_mul_ps(b->m_dir, d);
@@ -2472,11 +2471,11 @@ static __declspec(noinline) int Hkpagent1nmachine_ComputeValues_00da37d0(const T
         return 1;
     return 0;
 }
-volatile int g_toiA;
-volatile int g_toiB;
-volatile float g_toiF;
-volatile int g_toiP;
-volatile int g_toiOut;
+int g_toiA;
+int g_toiB;
+float g_toiF;
+int g_toiP;
+int g_toiOut;
 void CallTarget_da37d0()
 {
     g_toiOut = Hkpagent1nmachine_ComputeValues_00da37d0((const TOIBody*)g_toiB, (const TOIBody*)g_toiA, g_toiF, (const float*)g_toiP, g_toiF);

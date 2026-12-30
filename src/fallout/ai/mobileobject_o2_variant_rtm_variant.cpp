@@ -1,9 +1,7 @@
-// src/fallout/ai/mobileobject_o2_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout/ai/mobileobject_o2_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/fallout/ai/mobileobject_o2_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/fallout/ai/mobileobject_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout/ai/mobileobject.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout/ai/mobileobject_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 class ExtraDismemberedLimbs;
 class bhkCharacterController;
 #include "../../../include/HitArray.h"
@@ -54,9 +52,9 @@ struct UnkRet
 struct UnkHolder
 {
     char _0[12];
-    volatile int mC;
-    volatile int m10;
-    volatile int m14;
+    int mC;
+    int m10;
+    int m14;
     UnkRet* hkMemoryRouter_getInstance();
     void UpdateState_00c72210();
 };

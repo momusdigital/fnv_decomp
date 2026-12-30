@@ -1,12 +1,10 @@
 #define FNV64_HKVECTOR4_PACKET_BODIES
 #include "../../include/hkArray.h"
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit defines its own form
-// src/staging/blk_00e60000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00e60000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00e60000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/staging/blk_00e60000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e60000_o2.cpp: functions whose original source file is not known yet
 #include <stddef.h>
 #include "../../include/hkResult.h"
 #include "../../include/_D3DRESOURCETYPE.h"
@@ -3814,7 +3812,7 @@ struct Node
     Item* m_item;
 };
 // src: GAMEBRYO_LIB 0x00e7acb0
-__declspec(noinline) int __cdecl NiDX9SystemDesc_GetBPPFromFormat(int key)
+int __cdecl NiDX9SystemDesc_GetBPPFromFormat(int key)
 {
     switch (key)
     {
@@ -4277,7 +4275,7 @@ void e62ac0_probe_caller(void);
 //   ret
 extern int g_cn;
 extern int g_c2;
-extern float __declspec(noinline) helper()
+extern float helper()
 {
     g_cn = (g_cn * 3) << (g_c2 & 31);
     return 1.0f;
@@ -7258,7 +7256,7 @@ class GskCollisionSolver
 };
 
 // src: GUESS 0x00e62b20 (confidence: low)
-__declspec(noinline) void GskCollisionSolver::UpdateFields_00e62b20(const hkVector4& direction, hkWingedEdge_Vertex* result)
+void GskCollisionSolver::UpdateFields_00e62b20(const hkVector4& direction, hkWingedEdge_Vertex* result)
 {
     hkVector4 negDir;
     negDir.setNeg4(direction);
@@ -7284,7 +7282,7 @@ __declspec(noinline) void GskCollisionSolver::UpdateState_00e62c10(const hkWinge
 }
 
 // src: GUESS 0x00e62c60 (confidence: low)
-__declspec(noinline) hkSimdReal GskCollisionSolver::ProcessAndReturnValue_00e62c60(const hkVector4& direction,
+hkSimdReal GskCollisionSolver::ProcessAndReturnValue_00e62c60(const hkVector4& direction,
                                                                                 const hkVector4& from,
                                                                                 hkWingedEdge_Vertex& result)
 {

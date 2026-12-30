@@ -1,11 +1,7 @@
 
-// src/fallout_shared/extradataobjects_rtti_variant_decl_variant2.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00433db0: the skeleton of src/fallout_shared/extradataobjects_rtti_variant.cpp
-// with declarations corrected to what the original code does (extradataobjects_private_packet_rtti_variant.h: class TESObjectREFR { public: virtual ~TESObje -> class TESObjectREFR : public TESForm { public:; extradataobjects_private_packet_rtti_variant.h: TESForm += TESFile* FUN_00484e60(int index);; extradataobjects_additions.h: ExtraDecalRefs += void FUN_004). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/extradataobjects_rtti_variant_decl_variant2.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/extradataobjects_rtti_variant.cpp - RTTI variant unit created 2026-10-24 by rtti_variants.py for paused functions whose original code needs
-// polymorphic classes (TESForm, TESObjectREFR). The skeleton of src/fallout_shared/extradataobjects.cpp with those classes made polymorphic; move the functions to
-// their real unit once its classes are.
+// src/fallout_shared/extradataobjects_rtti_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../include/BSStringT.h"
 #include "../../include/Actor.h"
 #include "../../include/BGSQuestObjective.h"

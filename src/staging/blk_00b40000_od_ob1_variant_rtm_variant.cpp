@@ -1,12 +1,8 @@
-// src/staging/blk_00b40000_od_ob1_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00b40000_od_ob1_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00b40000_od_ob1_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/staging/blk_00b40000_od_ob1_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/staging/blk_00b40000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/staging/blk_00b40000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00b40000_od_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// src/staging/blk_00b40000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 // BaseTag_blk_00b40000_od_ob1_variant_rtm_variant: local type (was include/BaseTag.h, which had no evidence of one real class); no method of it is bound to a named game function
 class BaseTag_blk_00b40000_od_ob1_variant_rtm_variant
@@ -1834,7 +1830,7 @@ template <class I> inline void fill_outer(I _First, I _Last, const FUN_00b42980&
 }
 FUN_00b42980* __cdecl RobertdaviesRandom_ProcessEntries_00b43230(const FUN_00b42980*, const FUN_00b42980*, FUN_00b42980*, void*, ValueTag, RangeTag);
 // src: GUESS 0x00b431e0 (confidence: low)
-__declspec(noinline) inline FUN_00b42980* __cdecl Object_ProcessAndReturnValue_00b431e0(const FUN_00b42980* _First, const FUN_00b42980* _Last,
+inline FUN_00b42980* __cdecl Object_ProcessAndReturnValue_00b431e0(const FUN_00b42980* _First, const FUN_00b42980* _Last,
                                                                FUN_00b42980* _Dest, void* _Al)
 {
     return RobertdaviesRandom_ProcessEntries_00b43230(checked_base(_First), checked_base(_Last), _Dest, _Al, value_tag(_First, _Dest), RangeTag());

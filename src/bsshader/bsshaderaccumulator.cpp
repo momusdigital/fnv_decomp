@@ -303,7 +303,7 @@ extern const void* const* vftable_BSBatchRenderer__PassList;
 // pdb: BSShaderAccumulator::ClearVolumetricFogGeometry | BSShaderAccumulator.obj | debug, object-file run extension, low
 void __fastcall BSBatchRenderer__PassList_ResetPassListAndStorage(BSBatchRenderer__PassList* pThis, int)
 {
-    *(volatile unsigned int*)pThis = (unsigned int)&vftable_BSBatchRenderer__PassList;
+    *(unsigned int*)pThis = (unsigned int)&vftable_BSBatchRenderer__PassList;
     pThis->ResetPassList();
     *(unsigned int*)((char*)pThis + 0xc) = *(unsigned int*)((char*)pThis + 4);
     *(unsigned int*)((char*)pThis + 4) = 0;

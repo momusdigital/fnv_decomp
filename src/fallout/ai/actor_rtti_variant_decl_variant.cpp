@@ -1,10 +1,7 @@
 
-// src/fallout/ai/actor_rtti_variant_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x008c00e0: the skeleton of src/fallout/ai/actor_rtti_variant.cpp
-// that unit declares it this way.
+// src/fallout/ai/actor_rtti_variant_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout/ai/actor_rtti_variant.cpp - RTTI variant unit created 2026-10-24 by rtti_variants.py for paused functions whose original code needs
-// polymorphic classes (TESBoundObject). The skeleton of src/fallout/ai/actor.cpp with those classes made polymorphic; move the functions to
-// their real unit once its classes are.
+// src/fallout/ai/actor_rtti_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../../include/Actor.h"
 #include "../../../include/BaseProcess.h"
 #include "../../../include/PlayerCharacter.h"

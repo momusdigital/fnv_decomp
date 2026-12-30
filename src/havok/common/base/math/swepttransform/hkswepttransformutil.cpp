@@ -1,7 +1,6 @@
 #define FNV64_HKVECTOR4_OWN_SETADD4_consthkVector4_consthkVector4   // this unit defines its own form
 
-// src/havok/common/base/math/swepttransform/hkswepttransformutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/swepttransform/hkswepttransformutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/swepttransform/hkswepttransformutil.cpp
 
 #include "../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../include/NiBinaryStream.h"
@@ -827,7 +826,7 @@ extern "C" void __cdecl hkSweptTransformUtil_warpToPosition(const __m128* source
 {
     data->zero = _mm_setzero_ps();
     data->sourceCopy = *source;
-    volatile float* savedLane = (volatile float*)((char*)data + 0x4c);
+    volatile float* savedLane = (float*)((char*)data + 0x4c);
     float oldW = *savedLane;
     __m128 transform = data->transform;
     __m128 result = _mm_mul_ps(_mm_shuffle_ps(transform, transform, _MM_SHUFFLE(1, 1, 1, 1)), data->row1);

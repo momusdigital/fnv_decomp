@@ -1,7 +1,5 @@
 
-// src/havok/common/base/memory/system/hkmemorysystem_od_oy_noo2_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /GS /EHsc /Gy /Oy- (unit src/havok/common/base/memory/system/hkmemorysystem.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/base/memory/system/hkmemorysystem_od_oy_noo2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 int __stdcall hkMemorySystem_debugTagAddress(int a, int b);
 extern int DAT_01268418;
@@ -37,7 +35,7 @@ static const VTable g_vtbl = {
 struct MyCls
 {
     const VTable* m_vtbl;
-    __declspec(noinline) void SetVirtualTable_00cbbfe0();
+    void SetVirtualTable_00cbbfe0();
     MyCls* EvaluateValue_00cbc450(int arg);
 };
 // src: GUESS 0x00cbbfe0 (confidence: low)

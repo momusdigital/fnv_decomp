@@ -1,4 +1,4 @@
-// Source layout: ExtraDataList. PC corrections are in generate_headers.py.
+// Source layout: ExtraDataList.
 #ifndef FNV_MAGICCASTER_PRIVATE_EXTRADATALIST_H
 #define FNV_MAGICCASTER_PRIVATE_EXTRADATALIST_H
 

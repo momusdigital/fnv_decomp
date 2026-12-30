@@ -5,8 +5,7 @@
 #include "../../include/hkArray.h"
 #include "../../include/hkBool.h"
 #include "../../include/hkLargeBlockAllocator.h"
-// src/staging/blk_00dc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00dc0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -1912,7 +1911,7 @@ Bool388 Allocator388::ValidateBlock(Block388* block)
 
 // @fnv 0x00dd8fd0
 // src: GUESS 0x00dd8fd0 (confidence: low)
-static __declspec(noinline) void Runtime_UpdateState_00dd8fd0(unsigned char* a, unsigned char* b)
+static void Runtime_UpdateState_00dd8fd0(unsigned char* a, unsigned char* b)
 {
     unsigned char t = *a;
     *a = *b;
@@ -2410,7 +2409,7 @@ struct TokenReader
 // Reads 64-byte chunks from stream, skipping whitespace until a non-space character is found, then resets and skips to that position.
 // @fnv 0x00dcc1b0
 // pdb: D3DXShader::CTokenize::SkipWhitespace | ctokenize.obj | retail, upstream name already matches, high
-static __declspec(noinline) void SkipWhitespace(TokenReader* stream)
+static void SkipWhitespace(TokenReader* stream)
 {
     int buffer[16];
     stream->prepare(64);
@@ -2667,7 +2666,7 @@ struct OW
 // src: XBOX_PDB 0x00dd3120
 // pdb: hkpProcessFlyingColors | hkpSolverCheck.obj | retail, upstream name already matches, high
 // pdb params: flyingColors
-static __declspec(noinline) int hkpProcessFlyingColors(const LocalM128* self, OW other, const LocalM128* a)
+static int hkpProcessFlyingColors(const LocalM128* self, OW other, const LocalM128* a)
 {
     LocalM128 k = DAT_010c7170;
     LocalM128 av = *a;
@@ -2681,10 +2680,10 @@ static __declspec(noinline) int hkpProcessFlyingColors(const LocalM128* self, OW
     b = _mm_add_ps(b, b);
     return _mm_movemask_ps(_mm_cmple_ps(c, b));
 }
-volatile int g_s;
+int g_s;
 extern volatile int g_a;
 extern volatile int g_o;
-volatile int g_r;
+int g_r;
 void mask_test_caller()
 {
     OW o((const LocalM128*)g_o);
@@ -2693,7 +2692,7 @@ void mask_test_caller()
 
 // Converts four unsigned bytes from src to floats stored in dst[0] through dst[3].
 // @fnv 0x00dd31d0
-static __declspec(noinline) void CopyFloatsFromBytes(float* dst, const unsigned char* src)
+static void CopyFloatsFromBytes(float* dst, const unsigned char* src)
 {
     dst[0] = src[0];
     dst[1] = src[1];
@@ -2719,7 +2718,7 @@ struct BEStoreTarget
 extern "C" unsigned int be_store_value(void);
 
 // @fnv 0x00dd4bd0
-static __declspec(noinline) void StoreBigEndian(BEStoreTarget* self, unsigned int value)
+static void StoreBigEndian(BEStoreTarget* self, unsigned int value)
 {
     self->m_01 = (unsigned char)(value >> 24);
     self->m_02 = (unsigned char)(value >> 16);
@@ -3116,7 +3115,7 @@ struct TokenStream
 extern "C" void _ReadWriteBarrier(void);
 void __cdecl ResizeAudioStream(int mem, TokenBuffer* array, int sizeElem);
 namespace TokenParsing {
-static __declspec(noinline) void SkipWhitespace(TokenStream* stream)
+static void SkipWhitespace(TokenStream* stream)
 {
     unsigned __int64 storage[8];
     char* buffer = reinterpret_cast<char*>(storage);
@@ -3372,7 +3371,7 @@ inline float S00dd0ff0_max2(float a, float b)
 // pdb: buildConstraintMatrixLuDecompositionForStiffSpringChain | hkpChainBuildJacobian.obj | retail, object-file gap fill, high
 // pdb params: numConstraints, cfm, j, va, accumBase, triple, bufferSize
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) void buildConstraintMatrixLuDecompositionForStiffSpringChain(int numConstraints, float cfm, S00dd0ff0_Jacobian* j,
+static void buildConstraintMatrixLuDecompositionForStiffSpringChain(int numConstraints, float cfm, S00dd0ff0_Jacobian* j,
                                                    S00dd0ff0_AccumulatorOffset* va,
                                                    const S00dd0ff0_VelocityAccumulator* accumBase,
                                                    S00dd0ff0_Triple* triple, int bufferSize)
@@ -3400,13 +3399,13 @@ static __declspec(noinline) void buildConstraintMatrixLuDecompositionForStiffSpr
     }
 }
 
-volatile int g_S00dd0ff0_n;
-volatile float g_S00dd0ff0_cfm;
-volatile int g_S00dd0ff0_jac;
-volatile int g_S00dd0ff0_offs;
-volatile int g_S00dd0ff0_base;
-volatile int g_S00dd0ff0_triple;
-volatile int g_S00dd0ff0_size;
+int g_S00dd0ff0_n;
+float g_S00dd0ff0_cfm;
+int g_S00dd0ff0_jac;
+int g_S00dd0ff0_offs;
+int g_S00dd0ff0_base;
+int g_S00dd0ff0_triple;
+int g_S00dd0ff0_size;
 void S00dd0ff0_Caller()
 {
     buildConstraintMatrixLuDecompositionForStiffSpringChain(g_S00dd0ff0_n, g_S00dd0ff0_cfm, (S00dd0ff0_Jacobian*)g_S00dd0ff0_jac,
@@ -3521,7 +3520,7 @@ struct Wrap
 // For three vector pairs computes B*D + A*E and merges it into C under mask M1 and into O under mask M2, returning O.
 // @fnv 0x00dd3020
 // src: GUESS 0x00dd3020 (confidence: low)
-static __declspec(noinline) V Object_ProcessAndReturnValue_00dd3020(V B, V A, V C, V O, Wrap E, V D, V M1, V M2)
+static V Object_ProcessAndReturnValue_00dd3020(V B, V A, V C, V O, Wrap E, V D, V M1, V M2)
 {
     LocalM128 value;
     value = _mm_add_ps(_mm_mul_ps(B[0], *D), _mm_mul_ps(A[0], *E.p));

@@ -59,12 +59,9 @@ inline bool NiPoint3::operator==(const NiPoint3& other) const
 }
 #include "../../../include/NiPoint3.h"
 
-// src/fallout_shared/speedtree/bstreenode_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy /GF (unit src/fallout_shared/speedtree/bstreenode.cpp lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout_shared/speedtree/bstreenode_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/speedtree/bstreenode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp
 #include <xmmintrin.h>
 
 struct Inner

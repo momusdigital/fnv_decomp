@@ -5,7 +5,6 @@
 #include "../../../../include/NiMemObject.h"
 #include "../../../../include/NiUnsharedGeometryGroup.h"
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // Placeholder declarations
 extern int DAT_010f1008;

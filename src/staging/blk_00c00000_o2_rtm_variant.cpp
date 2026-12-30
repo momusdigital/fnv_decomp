@@ -1,9 +1,7 @@
-// src/staging/blk_00c00000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00c00000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00c00000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/staging/blk_00c00000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c00000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/MemoryManager.h"
 #include "../../include/ImageSpaceTexture.h"
 #include "../../include/NiPoint3.h"
@@ -4661,7 +4659,7 @@ struct P440Shader
     unsigned int unkd4;
     unsigned int unkd8;
     P440Extra* extra;
-    __declspec(noinline) bool FUN_004a2020(int index)
+    bool FUN_004a2020(int index)
     {
         unsigned int word = (unsigned int)index >> 5;
         unsigned int bit = (unsigned int)index % 32;

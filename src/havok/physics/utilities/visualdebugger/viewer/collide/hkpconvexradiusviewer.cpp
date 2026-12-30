@@ -1,6 +1,5 @@
 
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusviewer.cpp
 
 #include "../../../../../../../include/hkThreadMemory.h"
 #include "../../../../../../../include/hkArray.h"
@@ -534,7 +533,7 @@ void FUN_00d68e60_cls::hkpConvexRadiusViewer_addWorld(Owner* world)
     {
         ResizeAudioStream((Allocator*)holder->m_pMemoryAllocator, pList, 4);
     }
-    unsigned int idx = *(volatile unsigned int*)&pList->m_uiItemCount;
+    unsigned int idx = *(unsigned int*)&pList->m_uiItemCount;
     void** ppData = pList->m_data;
     void** ppSlot = &ppData[idx];
     *ppSlot = pRecord;

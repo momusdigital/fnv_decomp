@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/StatsMenu.h
-// Source layout: StatsMenu. PC corrections are in generate_headers.py.
+// Source layout: StatsMenu.
 #ifndef FNV_STATSMENU_H
 #define FNV_STATSMENU_H
 

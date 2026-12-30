@@ -1,7 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nimain/niskinpartition_decl_variant.cpp - declaration variant unit created 2026-10-24 by decl_variants.py for paused function 0x00a839d0: the skeleton of src/gamebryo2.2/corelibs/nimain/niskinpartition.cpp
-// with declarations corrected to what the original code does (unit: __declspec(nothrow) void FUN_00a839d0(unsigned int,SkinItems -> __declspec(nothrow) void FUN_00a839d0(SkinItems*) throw();). Move the function to its real unit once
-// that unit declares it this way.
+// src/gamebryo2.2/corelibs/nimain/niskinpartition_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../../include/NiAccumulator.h"
 #include "../../../../include/NiSkinPartitionGlobals.h"

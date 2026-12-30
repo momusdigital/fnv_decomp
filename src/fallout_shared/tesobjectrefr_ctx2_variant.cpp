@@ -1,6 +1,6 @@
 #include "../../include/BSStringT.h"
 
-// tesobjectrefr_ctx2_variant.cpp: context variant of src/fallout_shared/tesobjectrefr.cpp: its stripped skeleton, as these functions were checked
+// Functions of src/fallout_shared/tesobjectrefr.cpp, kept apart from it (build/units.json gives the flags they build with)
 // against, for verified matches whose own declarations clash with the unit's current types.
 #include "tesobjectrefr_decls.h"
 #include "../../include/TESBoundObject.h"

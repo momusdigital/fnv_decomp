@@ -1,6 +1,5 @@
 
-// src/havok/common/base/memory/allocator/thread/hkthreadmemory.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/thread/hkthreadmemory.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/thread/hkthreadmemory.cpp
 
 struct FUN_00d2c3a0_class
 {
@@ -828,7 +827,7 @@ __declspec(noinline) void ThreadMemoryBase::hkThreadMemory_setMemory(void* a, vo
     }
 }
 
-__declspec(noinline) void HKThreadMemory::InitSizeClasses()
+void HKThreadMemory::InitSizeClasses()
 {
     for (int i = 0; i <= 0x28; i++)
     {

@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nianimation/nitransformcontroller_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/gamebryo2.2/corelibs/nianimation/nitransformcontroller.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/gamebryo2.2/corelibs/nianimation/nitransformcontroller_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../../include/BSFadeNode.h"
 #include "../../../../include/NiAVObject.h"
@@ -44,7 +43,7 @@ struct RefObj
 {
     virtual void vf0();
     virtual void vf4();
-    volatile long refCount;
+    long refCount;
 };
 void __fastcall FUN_00a6d290(void*);
 struct Unknown

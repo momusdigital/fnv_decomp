@@ -1,6 +1,5 @@
 
-// src/fallout/magic/commandcreatureeffect.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/magic/commandcreatureeffect.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/magic/commandcreatureeffect.cpp
 
 struct S_0080b3a0_Obj
 {

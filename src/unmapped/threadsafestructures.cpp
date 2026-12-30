@@ -4,7 +4,6 @@
 #include "../../include/RecursiveSpinLock.h"
 #include "../../include/SL.h"
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x0044b4b0
 InterfacedClass::~InterfacedClass()

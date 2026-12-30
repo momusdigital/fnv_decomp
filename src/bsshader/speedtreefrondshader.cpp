@@ -1,6 +1,5 @@
 
-// src/bsshader/speedtreefrondshader.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/speedtreefrondshader.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/speedtreefrondshader.cpp
 
 #include "../../include/BSFadeNode.h"
 #include "../../include/NiD3DGPUProgramCache.h"
@@ -26,12 +25,12 @@ struct NiRefObject_s
 };
 inline void NiD3DShaderConstantMap::IncRefCount()
 {
-    InterlockedIncrement((long volatile*)&m_uiRefCount);
+    InterlockedIncrement((long*)&m_uiRefCount);
 }
 
 inline void NiD3DShaderConstantMap::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 

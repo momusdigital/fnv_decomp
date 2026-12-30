@@ -4,8 +4,7 @@
 
 #include "../../include/hkArray.h"
 
-// src/staging/blk_00d40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d40000_o2.cpp: functions whose original source file is not known yet
 
 // Keep the unit's SIMD intrinsic ABI when loading the shared vector declaration.
 // Exe 0x00d48fc0 FUN_00d48fc0: retain this LocalM128 view; the CRT type does not preserve this unit.
@@ -955,7 +954,7 @@ struct FUN_00d49c50_cls
     int m_unkE8;
     int m_unkEC;
     volatile int m_iF0;
-    volatile int m_iF4;
+    int m_iF4;
     volatile int m_iF8;
     volatile int m_iFC;
     volatile int m_i100;
@@ -2581,7 +2580,7 @@ class ObjBaseA
     ObjBaseA(int flag)
     {
         if (flag)
-            *(volatile int*)&m_0c = 0;
+            *(int*)&m_0c = 0;
         m_0c = 0x12;
     }
 };
@@ -4057,7 +4056,7 @@ int __cdecl Hkserializeutil_UpdateState_00d48950(void* pObj, void* pArg1, void* 
 void __cdecl hkBinaryTagfileReader_load(void* pArg1, void* pArg2, void* pArg3);
 
 // module-local helper: object in ESI, error in EDI, stream on the stack
-__declspec(noinline) static int anonymous_namespace_loadBinaryTagfileIntoWorld(Hk48fc0_Data* streamIn, void* world, void* errorOut, void* classReg) // src: XBOX_RETAIL_PDB 0x00d48a90
+static int anonymous_namespace_loadBinaryTagfileIntoWorld(Hk48fc0_Data* streamIn, void* world, void* errorOut, void* classReg) // src: XBOX_RETAIL_PDB 0x00d48a90
 {
     Hk48fc0_Contents kBuf;
     hkBinaryTagfileReader_load(&kBuf, &errorOut, streamIn);
@@ -4175,7 +4174,7 @@ extern "C" int d20_sel(void);
 
 // @fnv 0x00d49c20
 // src: HAVOK_LIB 0x00d49c20
-static __declspec(noinline) int numIndices_00d49c20(d20base* self, int sel)
+static int numIndices_00d49c20(d20base* self, int sel)
 {
     switch (sel)
     {
@@ -4200,15 +4199,15 @@ int d20_probe(void)
 //
 // The original keeps its operands in registers (base in ecx, type code in
 // eax): it is a helper VC9 gives a private register convention because its
-// callers are known at compile time. Defining it as a static noinline
+// callers are known at compile time. Defining it as a static
 // helper with its caller in this file reproduces that convention.
-volatile int g_base_d4b390;
-volatile int g_code_d4b390;
-volatile int g_sink_d4b390;
+int g_base_d4b390;
+int g_code_d4b390;
+int g_sink_d4b390;
 
 // @fnv 0x00d4b390
 // src: HAVOK_LIB 0x00d4b390
-static __declspec(noinline) int storageMeshShape_numIndices(int base, int code)
+static int storageMeshShape_numIndices(int base, int code)
 {
     switch (code)
     {
@@ -4597,7 +4596,7 @@ int D47180Cls::IsHelperResultFalse_00d47180(int arg)
 
 // @fnv 0x00d48420
 // src: GUESS 0x00d48420 (confidence: low)
-static __declspec(noinline) char* Object_ProcessEntries_00d48420(char* p)
+static char* Object_ProcessEntries_00d48420(char* p)
 {
     while (*p != 0 && *p == ' ')
         ++p;
@@ -5529,7 +5528,7 @@ template <typename T> __forceinline void hkArrayBase<T>::_clearAndDeallocate(hkM
 struct C
 {
     C();
-    volatile unsigned short f00;
+    unsigned short f00;
     short unk02;
     int unk04;
     int unk08;
@@ -5566,18 +5565,18 @@ struct C
     int unk84;
     int unk88;
     int unk8c;
-    volatile unsigned short f90;
-    volatile bool f92;
+    unsigned short f90;
+    bool f92;
     char unk93;
     volatile unsigned short f94;
     volatile unsigned short f96;
     int unk98;
     int unk9c;
-    volatile unsigned short fa0;
+    unsigned short fa0;
     bool fa2;
     char unka3;
     int unka4;
-    volatile unsigned short fa8;
+    unsigned short fa8;
     short unkaa;
     volatile unsigned short fac;
     short unkae;
@@ -5696,7 +5695,7 @@ extern "C" void __cdecl hkGskManifold_cleanup(S* manifold, int mgr, int constrai
 // pdb: resetGskManifold | hkpPredGskCylinderAgent3.obj | retail, upstream name already matches, high
 // pdb params: gskManifold, entry, mgr, constraintOwner
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) void resetGskManifold(S* gskManifold, S* entry, int mgr, int constraintOwner)
+static void resetGskManifold(S* gskManifold, S* entry, int mgr, int constraintOwner)
 {
     hkGskManifold_cleanup(entry, mgr, constraintOwner);
     gskManifold->val = entry->val;
@@ -5704,8 +5703,8 @@ static __declspec(noinline) void resetGskManifold(S* gskManifold, S* entry, int 
 
 volatile S* g_dst;
 volatile S* g_src;
-volatile int g_b;
-volatile int g_c;
+int g_b;
+int g_c;
 
 void caller()
 {

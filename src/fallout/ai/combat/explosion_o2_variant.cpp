@@ -1,10 +1,8 @@
 #include "../../../../include/NiTArray.h"
 
-// src/fallout/ai/combat/explosion_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout/ai/combat/explosion.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout/ai/combat/explosion_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout/ai/combat/explosion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/explosion.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/explosion.cpp
 #include "../../../../include/AutoMemContext.h"
 #include "../../../../include/BSOcclusionPlane.h"
 #include "../../../../include/Explosion.h"
@@ -271,7 +269,7 @@ void FUN_00cbc650_cls::bhkLiquidAction_LoadBinary(FUN_00cbc650_obj* volatile arS
     bhkUnaryAction_LoadBinary(obj);
     if (obj->m_1e5 != 1)
     {
-        volatile unsigned int* p = (volatile unsigned int*)vGet(&arStream);
+        volatile unsigned int* p = (unsigned int*)vGet(&arStream);
         p[2] = _byteswap_ulong(p[2]);
         p[3] = _byteswap_ulong(p[3]);
         p[4] = _byteswap_ulong(p[4]);
@@ -281,8 +279,8 @@ void FUN_00cbc650_cls::bhkLiquidAction_LoadBinary(FUN_00cbc650_obj* volatile arS
 
 struct FUN_00cbc6a0_Data
 {
-    volatile unsigned int unk00;
-    volatile unsigned int unk04;
+    unsigned int unk00;
+    unsigned int unk04;
     volatile unsigned int unk08;
     volatile unsigned int unk0C;
     volatile unsigned int unk10;

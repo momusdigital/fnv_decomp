@@ -1,11 +1,8 @@
 #include "../../include/CVec3.h"
 
-// src/speedtree/fileaccess_ob1_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/speedtree/fileaccess.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/speedtree/fileaccess_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/speedtree/fileaccess.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/speedtree/fileaccess.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/speedtree/fileaccess.cpp
 struct FUN_00b3ede0_shell
 {
     void* p;

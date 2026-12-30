@@ -41,12 +41,9 @@ extern "C" LocalM128 _mm_and_ps(LocalM128, LocalM128);
 
 #include <math.h>
 
-// src/havok/physics/utilities/collide/shapeutils/collapsetransform/hkptransformcollapseutil_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/physics/utilities/collide/shapeutils/collapsetransform/hkptransformcollapseutil.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/collide/shapeutils/collapsetransform/hkptransformcollapseutil_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/collide/shapeutils/collapsetransform/hkptransformcollapseutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/collide/shapeutils/collapsetransform/hkptransformcollapseutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/collide/shapeutils/collapsetransform/hkptransformcollapseutil.cpp
 struct ShapeRefArray
 {
     int* refs;
@@ -163,7 +160,7 @@ struct EntryD738
 };
 
 // src: XBOX_RETAIL_PDB 0x00d737d0
-static __declspec(noinline) void _getShapeChildren(hkpShape* shape, hkArray<hkpShape*>* childrenOut)
+static void _getShapeChildren(hkpShape* shape, hkArray<hkpShape*>* childrenOut)
 {
     switch (shape->getType())
     {

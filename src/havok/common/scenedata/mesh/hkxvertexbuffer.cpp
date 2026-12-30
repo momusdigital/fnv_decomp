@@ -103,7 +103,7 @@ public:
     hkxVertexBufferVertexData(FinishingFlag flag)
         : m_kVectorData(flag), m_kFloatData(flag), m_kUInt32Data(flag), m_kUInt16Data(flag), m_kUInt8Data(flag) {}
     void ResizeVertexData(int count) throw();
-    __declspec(noinline) void ClearFields();
+    void ClearFields();
     void DestroyArrays();
 };
 

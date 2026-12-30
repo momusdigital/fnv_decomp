@@ -1,15 +1,11 @@
 #define FNV64_HKVECTOR4_OWN_DEFAULT
 #define FNV64_HKVECTOR4_OWN_ASSIGN
 #include "../../include/hkArray.h"
-// src/staging/blk_00e40000_o2_fpfast_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00e40000_o2_fpfast_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00e40000_o2_fpfast_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/staging/blk_00e40000_o2_fpfast_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy /fp:fast (unit src/staging/blk_00e40000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/staging/blk_00e40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e40000_o2_fpfast_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// src/staging/blk_00e40000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/hkVector4.h"
 #include "../../include/hkMemoryRouter.h"
@@ -285,18 +281,18 @@ struct FUN_00e43f30_cls
 {
     void* volatile m_00;
     unsigned short m_04;
-    volatile unsigned short m_06;
-    volatile float m_08;
-    volatile float m_0c;
-    volatile float m_10;
-    volatile float m_14;
-    volatile float m_18;
-    volatile int m_1c;
-    volatile int m_20;
-    volatile unsigned int m_24;
-    volatile int m_28;
-    volatile int m_2c;
-    volatile unsigned int m_30;
+    unsigned short m_06;
+    float m_08;
+    float m_0c;
+    float m_10;
+    float m_14;
+    float m_18;
+    int m_1c;
+    int m_20;
+    unsigned int m_24;
+    int m_28;
+    int m_2c;
+    unsigned int m_30;
     FUN_00e43f30_cls();
 };
 class BE468B0Base
@@ -480,7 +476,7 @@ class FUN_00e4ae50 : public E4AE50ReferencedObject
 //   00e4ae88  c2 04 00                 ret 4
 //
 // This is a CONSTRUCTOR of the class whose vftable lives at 0x010ec1ec
-// (hkxMaterialShaderSet - see tools/pe.py rtti 0x010ec1ec).  A constructor
+// (hkxMaterialShaderSet, RTTI at 0x010ec1ec).  A constructor
 // returns `this` in EAX, so `this` is live-out in EAX and MSVC emits the vptr
 // store through EAX (a hand written `this->m_vtbl = ...` would instead give
 // `mov eax,OFFSET sym / mov [ecx],eax`).  The single 4-byte stack argument is
@@ -611,7 +607,7 @@ double __cdecl FUN_00ec6940(double value);
 struct FourComponentVector
 {
     float x, y, z, w;
-    __declspec(noinline) FourComponentVector(float a, float b, float c, float d);
+    FourComponentVector(float a, float b, float c, float d);
     FourComponentVector hkaNURBS_Point_floor() const;
 };
 FourComponentVector::FourComponentVector(float a, float b, float c, float d) : x(a), y(b), z(c), w(d)
@@ -634,18 +630,18 @@ struct Vec4f
     float operator[](int i) const;
     float& operator[](int i);
 };
-__declspec(noinline) Vec4f::Vec4f(float a, float b, float c, float d)
+Vec4f::Vec4f(float a, float b, float c, float d)
 {
     x = a;
     y = b;
     z = c;
     w = d;
 }
-__declspec(noinline) float Vec4f::operator[](int i) const
+float Vec4f::operator[](int i) const
 {
     return (&x)[i];
 }
-__declspec(noinline) float& Vec4f::operator[](int i)
+float& Vec4f::operator[](int i)
 {
     return (&x)[i];
 }
@@ -1135,12 +1131,12 @@ struct FUN_00e44070
 {
     int* volatile m_00;
     unsigned short unk04;
-    volatile unsigned short m_06;
-    volatile float m_08;
-    volatile float m_0c;
+    unsigned short m_06;
+    float m_08;
+    float m_0c;
     void* volatile m_10;
-    volatile int m_14;
-    volatile unsigned int m_18;
+    int m_14;
+    unsigned int m_18;
 
     FUN_00e44070();
 };
@@ -1605,7 +1601,7 @@ struct E51F00Format
     float range;
     float minimum;
 };
-static void __declspec(noinline) E51F00Helper(float* data, int count, float* minOut, float* maxOut)
+static void E51F00Helper(float* data, int count, float* minOut, float* maxOut)
 {
     if (count <= 0)
     {
@@ -2004,7 +2000,7 @@ class FUN_00e48390 : public TypedObjectE483
   public:
     FUN_00e48390(int a, int b);
     virtual ~FUN_00e48390();
-    volatile float m_fCoefficientA;
+    float m_fCoefficientA;
     float m_fB;
     int m_iB;
     int m_iA;

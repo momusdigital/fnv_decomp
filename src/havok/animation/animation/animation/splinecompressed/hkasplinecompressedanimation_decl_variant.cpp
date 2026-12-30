@@ -1,17 +1,13 @@
 
-// src/havok/animation/animation/animation/splinecompressed/hkasplinecompressedanimation_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00e63c60: the skeleton of src/havok/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.cpp
-// with declarations corrected to what the original code does (unit: void __cdecl FUN_00e63c60(bool *); -> int __cdecl FUN_00e63c60(bool *);). Move the function to its real unit once
-// that unit declares it this way.
+// src/havok/animation/animation/animation/splinecompressed/hkasplinecompressedanimation_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/splinecompressed/hkasplinecompressedanimation.cpp
 #include "../../../../../../include/hkArray.h"
 #include "../../../../../../include/hkaSplineCompressedAnimation.h"
 
 extern char DAT_010c3aa0[];
 extern void __cdecl _hkErrorMessage(const char* message);
 extern int __cdecl Hksystemtime_Time64_Thunk();
-extern "C" void _ReadWriteBarrier(void);
 
 static int hexDigit(char c)
 {
@@ -30,7 +26,6 @@ static char* findDot(char* p)
     {
         if (!*p || *p == '.')
         {
-            _ReadWriteBarrier();
             break;
         }
         ++p;

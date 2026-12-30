@@ -8,12 +8,9 @@
 #include "../../../../../../include/hkVector4.h"
 #include "../../../../../../include/Transform.h"
 
-// src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp
 struct Object
 {
 };
@@ -174,7 +171,7 @@ struct S00cec3d0_Base
     float m_fComponent5;
     float m_fComponent6;
 
-    __declspec(noinline) void InternalInertiaTensorComputer_compProjectionIntegrals(const float* v);
+    void InternalInertiaTensorComputer_compProjectionIntegrals(const float* v);
 };
 }
 
@@ -251,7 +248,7 @@ struct CE50Body
 };
 // Diagnostic hypothesis: box mass-property helper implementations.
 // src: XBOX_PDB 0x00cebaf0
-__declspec(noinline) void __cdecl hkpInertiaTensorComputer_computeBoxVolumeMassProperties(const float* radii, float mass, CE50Body* result)
+void __cdecl hkpInertiaTensorComputer_computeBoxVolumeMassProperties(const float* radii, float mass, CE50Body* result)
 {
     _mm_store_ps(&result->center.x, _mm_setzero_ps());
     result->mass = mass;
@@ -262,7 +259,7 @@ __declspec(noinline) void __cdecl hkpInertiaTensorComputer_computeBoxVolumeMassP
     result->inertia.row2.z = scale * (radii[0] * radii[0] + radii[1] * radii[1]);
 }
 // src: XBOX_PDB 0x00cebfd0
-static __declspec(noinline) void hkMatrix3_mul(CE50Body* body, float scale)
+static void hkMatrix3_mul(CE50Body* body, float scale)
 {
     body->mass *= scale;
     body->inertia.row0.x *= scale;
@@ -312,7 +309,7 @@ extern const float DAT_01016248;
 extern const __m128 DAT_010c44d0;
 extern const __m128 DAT_010ec7f0;
 // src: GUESS 0x00cec7f0 (confidence: high)
-__declspec(noinline) void __cdecl Hkpinertiatensorcomputer_ComputePointsAabbCenterAndExtent(int first, int count, float* b, float* a)
+void __cdecl Hkpinertiatensorcomputer_ComputePointsAabbCenterAndExtent(int first, int count, float* b, float* a)
 {
     _mm_store_ps(b, _mm_setzero_ps());
     _mm_store_ps(a, _mm_setzero_ps());
@@ -414,7 +411,7 @@ struct OutBlock
 };
 
 // src: XBOX_PDB 0x00cebaf0
-__declspec(noinline) __int64 __cdecl hkpInertiaTensorComputer_computeBoxVolumeMassProperties(float* source, float value, void* dest)
+__int64 __cdecl hkpInertiaTensorComputer_computeBoxVolumeMassProperties(float* source, float value, void* dest)
 {
     if (value <= 0.0f)
         return 1;
@@ -435,7 +432,7 @@ __declspec(noinline) __int64 __cdecl hkpInertiaTensorComputer_computeBoxVolumeMa
 }
 
 // src: HAVOK_LIB 0x00cec6b0
-__declspec(noinline) void Solver::InternalInertiaTensorComputer_computeInertialTensorInternal(float value, float ratio, float* vec, float* mat)
+void Solver::InternalInertiaTensorComputer_computeInertialTensorInternal(float value, float ratio, float* vec, float* mat)
 {
     vec[0] = unk68 / unk64;
     vec[1] = unk6c / unk64;
@@ -469,7 +466,7 @@ struct MeshInput
 
 // Accumulate signed tetrahedron moments from the translated boundary mesh.
 // src: GUESS 0x00ced390 (confidence: low)
-__declspec(noinline) void Solver::ProcessEntries_00ced390(State* self, float* shift)
+void Solver::ProcessEntries_00ced390(State* self, float* shift)
 {
     MeshInput* mesh = (MeshInput*)self;
     unk64 = unk68 = unk6c = unk70 = unk74 = unk78 = unk7c = unk80 = unk84 = unk88 = 0.0f;

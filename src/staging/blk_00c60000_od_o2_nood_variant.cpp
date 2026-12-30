@@ -2,12 +2,9 @@
 typedef ::__m128 LocalM128;
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit defines its own form
 
-// src/staging/blk_00c60000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00c60000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00c60000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00c60000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c60000_od.cpp: functions whose original source file is not known yet
 #define FNV_VEC4_SIMD
 #include "../../include/Vec4.h"
 #include "../../include/Bound.h"
@@ -2525,7 +2522,7 @@ struct TraceEntry
     unsigned int extra;
     void SetTime()
     {
-        volatile unsigned int stamp = (unsigned int)__rdtsc();
+        unsigned int stamp = (unsigned int)__rdtsc();
         time = stamp;
     }
 };
@@ -3286,7 +3283,7 @@ __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 struct StringHeader_c7
 {
-    volatile long refs;
+    long refs;
     unsigned int length;
 };
 
@@ -4093,7 +4090,6 @@ __forceinline AuxInfo::AuxInfo(ShapeInput* input, NodeBounds*& nodeOut, unsigned
     FUN_0056e0b0();
     unsigned int f = input->GetFlags() & 0xffffff80;
     nodeOut = input->node;
-    _ReadWriteBarrier();
     flagsOut = f | 0x20;
 }
 struct ShapeOwner
@@ -4766,9 +4762,9 @@ struct P064Quaternion
 {
     P064Quad value;
 
-    __declspec(noinline) void setMul(const P064Quaternion*, const P064Quaternion*);
+    void setMul(const P064Quaternion*, const P064Quaternion*);
     P064Bool hkQuaternion_isOk();
-    __declspec(noinline) void setMulInverse(const P064Quaternion*, const P064Quaternion*);
+    void setMulInverse(const P064Quaternion*, const P064Quaternion*);
     float GetAngle();
     void hkQuaternion_getAxis(P064Quad*);
     void hkQuaternion_setAxisAngle(const P064Quad*, float);
@@ -5031,7 +5027,7 @@ struct P064Controller
     P064Slot slots[2];
     bool constrained;
     int activeSlot;
-    __declspec(noinline) float bhkRagdollController_LimitBoneRot(int, P064Quaternion*);
+    float bhkRagdollController_LimitBoneRot(int, P064Quaternion*);
     bool bhkRagdollController_BoneTrack(int, const P064Point*);
 };
 
@@ -5047,7 +5043,7 @@ struct P064Scalar
 };
 
 // src: COMMUNITY 0x00c66320
-__declspec(noinline) void P064Quaternion::setMul(const P064Quaternion* first, const P064Quaternion* second)
+void P064Quaternion::setMul(const P064Quaternion* first, const P064Quaternion* second)
 {
     P064Quad left = first->value;
     P064Quad right = second->value;
@@ -5073,7 +5069,7 @@ __declspec(noinline) void P064Quaternion::setMul(const P064Quaternion* first, co
 }
 
 // src: COMMUNITY 0x00c74ac0
-__declspec(noinline) void P064Quaternion::setMulInverse(const P064Quaternion* a, const P064Quaternion* b)
+void P064Quaternion::setMulInverse(const P064Quaternion* a, const P064Quaternion* b)
 {
     P064Quad x = a->value, y = b->value;
     P064Quad cross = P064Cross(y, x);
@@ -5093,7 +5089,7 @@ __declspec(noinline) void P064Quaternion::setMulInverse(const P064Quaternion* a,
 }
 
 // src: XBOX_PDB 0x00c755e0
-__declspec(noinline) float P064Controller::bhkRagdollController_LimitBoneRot(int aeBone, P064Quaternion* arIKBoneRotLS)
+float P064Controller::bhkRagdollController_LimitBoneRot(int aeBone, P064Quaternion* arIKBoneRotLS)
 {
     float angle = 0.0f;
     P064Slot& slot = slots[aeBone];

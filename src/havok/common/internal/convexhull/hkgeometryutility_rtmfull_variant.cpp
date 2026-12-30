@@ -15,12 +15,10 @@ __forceinline void Vec4::operator=(const Vec4& q)
     m_vComponents = q.m_vComponents;
 }
 
-// src/havok/common/internal/convexhull/hkgeometryutility_rtmfull_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/internal/convexhull/hkgeometryutility.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /O2 /GS /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/havok/common/internal/convexhull/hkgeometryutility_rtmfull_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/common/internal/convexhull/hkgeometryutility.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp
 
 struct FUN_00d5a5e0_ctxA
 {
@@ -239,7 +237,7 @@ struct S00d5ad60_cls
 
 // @fnv 0x00d5ad60
 // src: HAVOK_LIB 0x00d5ad60
-static __declspec(noinline) unsigned char approxEquals(S00d5ad60_cls* self, float* other, float threshold)
+static unsigned char approxEquals(S00d5ad60_cls* self, float* other, float threshold)
 {
     float d = *other - self->m_f00;
     d = fabs(d);
@@ -259,7 +257,7 @@ extern float DAT_01011d78;
 
 // @fnv 0x00d5ad90
 // src: GUESS 0x00d5ad90 (confidence: high)
-static __declspec(noinline) int Hkgeometryutility_IsMaximumAbsoluteComponentNearOne(const float* pVec, float fTol)
+static int Hkgeometryutility_IsMaximumAbsoluteComponentNearOne(const float* pVec, float fTol)
 {
     float a2 = fabs(pVec[2]);
     float a1 = fabs(pVec[1]);
@@ -323,7 +321,6 @@ extern float DAT_01013ea4;
 extern float DAT_01011d78;
 extern float DAT_01012068;
 extern "C" int ae60_mix(int);
-extern "C" void _ReadWriteBarrier(void);
 
 struct S4
 {
@@ -419,7 +416,7 @@ void __cdecl getMeanAndCovariance(void*, int, int, void*, void*, ObbFlag);
 void __cdecl HkgeometryutilityGsEhscNogsNoehsc_ComputeValues_00d5ac50(void*, void*, void*, void*, void*);
 
 // src: GUESS 0x00d5ae60 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const char* verts, const char* mat, int count, int stride, S4 extents,
+static void Object_ProcessEntries_00d5ae60(const char* verts, const char* mat, int count, int stride, S4 extents,
                                               S4 center)
 {
     int n = count / 3;
@@ -437,7 +434,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const char* vert
 }
 
 // src: GUESS 0x00d5b990 (confidence: low)
-static __declspec(noinline) float Hkgeometryutility_UpdateState_00d5b990(S4 verts, S4 count, S4 src, int steps, int stride, char* dest)
+static float Hkgeometryutility_UpdateState_00d5b990(S4 verts, S4 count, S4 src, int steps, int stride, char* dest)
 {
     *(int*)dest = stride + steps;
     int acc = verts.v + count.v + src.v + steps + stride + (int)dest;
@@ -540,7 +537,6 @@ void hkGeometryUtility_calcObb(const void* stridedVertsIn, ObbVec* halfExtents, 
     LocalM128 col0 = pickedRot->c0.q;
     LocalM128 col1 = pickedRot->c1.q;
     LocalM128 col2 = pickedRot->c2.q;
-    _ReadWriteBarrier();
     transform->c0.q = col0;
     transform->c1.q = col1;
     transform->c2.q = col2;
@@ -571,10 +567,10 @@ extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 
 extern const float DAT_01012054;
 
-static __declspec(noinline) Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec4* res, Vec4* p0, Vec4* p1, float t);
+static Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec4* res, Vec4* p0, Vec4* p1, float t);
 
 // src: GUESS 0x00d5bb80 (confidence: low)
-static __declspec(noinline) Vec4* Object_ProcessAndReturnValue_00d5bb80(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, float t)
+static Vec4* Object_ProcessAndReturnValue_00d5bb80(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, float t)
 {
     res->x = 0.0f;
     Vec4 a = *p0;
@@ -584,7 +580,7 @@ static __declspec(noinline) Vec4* Object_ProcessAndReturnValue_00d5bb80(Vec4* re
 }
 
 // src: GUESS 0x00d5bce0 (confidence: low)
-static __declspec(noinline) Vec4* Object_ComputeValue_00d5bce0(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, Vec4* p3, float t)
+static Vec4* Object_ComputeValue_00d5bce0(Vec4* res, Vec4* p0, Vec4* p1, Vec4* p2, Vec4* p3, float t)
 {
     res->x = 0.0f;
     Vec4 a = *p0;
@@ -753,7 +749,7 @@ struct ObbWord
 
 extern "C" int obbMix(int);
 // src: GUESS 0x00d5ae60 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* verts, int count, int stride, ObbWord ext,
+static void Object_ProcessEntries_00d5ae60(const float* verts, int count, int stride, ObbWord ext,
                                               const ObbAxis* axes, ObbWord pos)
 {
     int triangles = count / 3;
@@ -771,7 +767,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* ver
 }
 
 // src: GUESS 0x00d5b0c0 (confidence: low)
-static __declspec(noinline) float Object_ProcessAndReturnValue_00d5b0c0(const float* verts, int count, int stride, const ObbAxis* axes)
+static float Object_ProcessAndReturnValue_00d5b0c0(const float* verts, int count, int stride, const ObbAxis* axes)
 {
     ObbAxis tmp[3];
     tmp[0] = axes[0];
@@ -787,7 +783,7 @@ static __declspec(noinline) float Object_ProcessAndReturnValue_00d5b0c0(const fl
     return extents(1) * extents(0) * extents(2);
 }
 // src: GUESS 0x00d5b440 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5b440(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
+static void Object_ProcessEntries_00d5b440(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -807,7 +803,7 @@ inline float obbRoot(float f)
 }
 // @fnv 0x00d5b640
 // src: GUESS 0x00d5b640 (confidence: low)
-static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* vertexArray, int numVertices, int striding,
+static float Object_ProcessEntries_00d5b640(const float* vertexArray, int numVertices, int striding,
                                                const ObbAxis* axes, float stepIn, ObbAxis* direction, int maxIter)
 {
     float fb = 0;
@@ -1050,7 +1046,7 @@ __forceinline float axisInvSqrt(float f)
 }
 
 // src: GUESS 0x00d5ae60 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* data, int count, int stride, Axis& size, const Axis* axes,
+static void Object_ProcessEntries_00d5ae60(const float* data, int count, int stride, Axis& size, const Axis* axes,
                                               Axis& center)
 {
     Axis lower;
@@ -1103,7 +1099,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5ae60(const float* dat
 }
 
 // src: GUESS 0x00d5b0c0 (confidence: low)
-static __declspec(noinline) float Object_ProcessAndReturnValue_00d5b0c0(const float* data, int count, int stride, const Axis* axes)
+static float Object_ProcessAndReturnValue_00d5b0c0(const float* data, int count, int stride, const Axis* axes)
 {
     Axis adjusted[3];
     adjusted[0] = axes[0];
@@ -1121,7 +1117,7 @@ static __declspec(noinline) float Object_ProcessAndReturnValue_00d5b0c0(const fl
 }
 
 // src: GUESS 0x00d5b2a0 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5b2a0(const float* data, int count, int stride, const Axis* axes, float delta,
+static void Object_ProcessEntries_00d5b2a0(const float* data, int count, int stride, const Axis* axes, float delta,
                                               Axis* direction)
 {
     Axis changed[3];
@@ -1150,7 +1146,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5b2a0(const float* dat
 }
 
 // src: GUESS 0x00d5b440 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d5b440(const Axis* input, Axis* direction, float step, Axis* output)
+static void Object_ProcessEntries_00d5b440(const Axis* input, Axis* direction, float step, Axis* output)
 {
     for (int axis = 0; axis < 2; ++axis)
     {
@@ -1166,7 +1162,7 @@ static __declspec(noinline) void Object_ProcessEntries_00d5b440(const Axis* inpu
 }
 
 // src: GUESS 0x00d5b640 (confidence: low)
-static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* data, int count, int stride, const Axis* axes, float start,
+static float Object_ProcessEntries_00d5b640(const float* data, int count, int stride, const Axis* axes, float start,
                                                Axis* direction, int limit)
 {
     float fb = 0, fc = 0;
@@ -1263,7 +1259,7 @@ static __declspec(noinline) float Object_ProcessEntries_00d5b640(const float* da
 
 // @fnv 0x00d5b990
 // src: GUESS 0x00d5b990 (confidence: low)
-static __declspec(noinline) float Hkgeometryutility_UpdateState_00d5b990(const float* data, int count, int stride, const Axis* initial,
+static float Hkgeometryutility_UpdateState_00d5b990(const float* data, int count, int stride, const Axis* initial,
                                                Axis* result, int limit)
 {
     float delta = 0.0001f;
@@ -1309,7 +1305,6 @@ void runProbe()
 {
     probeSink = Hkgeometryutility_UpdateState_00d5b990(probeData, probeCount, probeStride, probeAxes, probeOutput, probeLimit);
 }
-#pragma optimize("", on)
 
 extern float DAT_01016248;
 
@@ -1367,7 +1362,7 @@ inline void setAdd(Vec4& vector, const Vec4& a, const Vec4& b)
 
 // @fnv 0x00d5bb10
 // src: GUESS 0x00d5bb10 (confidence: low)
-__declspec(noinline) Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec4* result, Vec4* first, Vec4* second, float radius)
+Vec4* Hkgeometryutilityfull_UpdateState_00d5bb10(Vec4* result, Vec4* first, Vec4* second, float radius)
 {
     using namespace sphere_pair_build;
     const Vec4* a = reinterpret_cast<const Vec4*>(first);

@@ -308,7 +308,7 @@ class NavMeshInfo;
 class TESForm
 {
   public:
-    virtual ~TESForm();  // the original class is polymorphic (rtti_variants.py)
+    virtual ~TESForm();  // the original class is polymorphic
   public:
     unsigned int GetFormID();
 };
@@ -382,7 +382,7 @@ void __cdecl ApplyPerkModifiers(int, Actor*, ...);
 class TESObjectREFR
 {
   public:
-    virtual ~TESObjectREFR();  // the original class is polymorphic (rtti_variants.py)
+    virtual ~TESObjectREFR();  // the original class is polymorphic
   public:
     unsigned int GetReferenceLevel(bool allowShift);
 };

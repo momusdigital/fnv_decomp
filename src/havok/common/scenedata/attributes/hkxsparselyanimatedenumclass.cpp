@@ -8,8 +8,7 @@ template <class Allocator> inline Allocator& heap(hkMemoryRouter* holder)
     return *reinterpret_cast<Allocator*>(holder->m_heap);
 }
 
-// src/havok/common/scenedata/attributes/hkxsparselyanimatedenumclass.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/scenedata/attributes/hkxsparselyanimatedenumclass.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/scenedata/attributes/hkxsparselyanimatedenumclass.cpp
 
 struct S_00dfdb90_Allocator
 {

@@ -2,8 +2,7 @@
 #include "../../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../../include/Pair.h"
 
-// src/havok/common/base/memory/system/freelist/hkfreelistmemorysystem.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/system/freelist/hkfreelistmemorysystem.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/system/freelist/hkfreelistmemorysystem.cpp
 
 struct FUN_00cd06c0_t
 {

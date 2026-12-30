@@ -5,11 +5,9 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 #define _INCLUDED_MM2
 #include "../../../../include/hkArrayBase.h"
 
-// src/havok/physics/vehicle/hkpvehicledata_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/vehicle/hkpvehicledata.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/vehicle/hkpvehicledata_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/vehicle/hkpvehicledata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/hkpvehicledata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/hkpvehicledata.cpp
 #include "havok/hkpVehicleData.h"
 #include "../../../../include/hkMemoryRouter.h"
 // Exe 0x00e39ab0 FUN_00e39ab0: retain this LocalM128 view; the CRT type does not preserve this unit.
@@ -427,7 +425,6 @@ __forceinline void initVehicleComponents(hkpVehicleData& self,
                                          const RigidBody* chassis)
 {
     self.m_alreadyInitialised = true;
-    _ReadWriteBarrier();
 
     int axle = 0;
     if (self.m_numWheels > 0)

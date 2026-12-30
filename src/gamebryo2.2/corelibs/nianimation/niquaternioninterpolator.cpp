@@ -7,8 +7,7 @@
 #include "../../../../include/NiRotData.h"
 #include "../../../../include/NiStream.h"
 
-// src/gamebryo2.2/corelibs/nianimation/niquaternioninterpolator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/niquaternioninterpolator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/niquaternioninterpolator.cpp
 
 // @fnv 0x00a487e0
 // src: GUESS 0x00a487e0 (confidence: low)
@@ -83,7 +82,7 @@ void* __fastcall ReleaseQuaternionInterpolator(NiQuaternionInterpolator* self, v
     NiRefObject* p = self->m_spQuaternionData.m_pObject;
     if (p)
     {
-        if (InterlockedDecrement((long volatile*)&p->m_uiRefCount) == 0)
+        if (InterlockedDecrement((long*)&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
     self->NiKeyBasedInterpolator::~NiKeyBasedInterpolator();
@@ -105,7 +104,6 @@ bool __fastcall IsQuaternionPose(NiQuaternionInterpolator* self, void*, unsigned
 }
 
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
-#pragma intrinsic(memcpy)
 
 inline void CopyQuaternionValue(NiQuaternion& dst, const NiQuaternion& src)
 {
@@ -114,7 +112,7 @@ inline void CopyQuaternionValue(NiQuaternion& dst, const NiQuaternion& src)
 
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 
@@ -229,7 +227,7 @@ void CopyRotationData();
 
 inline void DecRef(NiRefObject* p)
 {
-    if (InterlockedDecrement((long volatile*)&p->m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&p->m_uiRefCount) == 0)
         p->DeleteThis();
 }
 
@@ -241,7 +239,7 @@ inline void Assign(NiRefObject*& dst, NiRefObject* src)
             DecRef(dst);
         dst = src;
         if (dst)
-            InterlockedIncrement((long volatile*)&dst->m_uiRefCount);
+            InterlockedIncrement((long*)&dst->m_uiRefCount);
     }
 }
 

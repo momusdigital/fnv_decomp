@@ -5,8 +5,7 @@
 // gamebryo2.2/corelibs/nianimation/nisequence.cpp: AHSeqOwner (5 functions)
 
 #include <windows.h>
-// src/gamebryo2.2/corelibs/nianimation/nisequence.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nisequence.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nisequence.cpp
 
 extern "C" void* NiSequence_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3f48 (old: g_011f3f48)
 
@@ -40,7 +39,7 @@ struct S_00a47ae0_Rc
 {
     virtual void vf0();
     virtual void vf1();
-    volatile long m_ref;
+    long m_ref;
 };
 struct S_00a47ae0_Ptr
 {
@@ -244,7 +243,7 @@ struct AHSeqArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
     void FUN_00a47770(unsigned int uiMaxSize) throw();
-    __declspec(noinline) void SetItem(unsigned int uiIndex, const S_00a47ae0_Ptr& element) throw()
+    void SetItem(unsigned int uiIndex, const S_00a47ae0_Ptr& element) throw()
     {
         if (uiIndex >= m_usSize)
         {

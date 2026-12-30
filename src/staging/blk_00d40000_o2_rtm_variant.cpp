@@ -1,10 +1,8 @@
 #include "../../include/hkArray.h"
-// src/staging/blk_00d40000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00d40000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00d40000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/staging/blk_00d40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d40000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/AutoMemContext.h"
 #include "../../include/NiObject.h"
@@ -351,12 +349,12 @@ struct FUN_00d49c50_cls
     int m_unkE4;
     int m_unkE8;
     int m_unkEC;
-    volatile int m_iF0;
-    volatile int m_iF4;
-    volatile int m_iF8;
-    volatile int m_iFC;
-    volatile int m_i100;
-    volatile int m_i104;
+    int m_iF0;
+    int m_iF4;
+    int m_iF8;
+    int m_iFC;
+    int m_i100;
+    int m_i104;
     void FUN_00d569c0(float f, int i);
     void* hkpStorageExtendedMeshShape_hkpStorageExtendedMeshShape(float f, int i);
 };
@@ -452,9 +450,9 @@ struct FUN_00d4b3c0_cls
     int m_unk54;
     int m_unk58;
     int m_unk5c;
-    volatile int m_i60;
-    volatile int m_i64;
-    volatile int m_i68;
+    int m_i60;
+    int m_i64;
+    int m_i68;
     void FUN_00dcd310(float f, int i);
     void* hkpStorageMeshShape_hkpStorageMeshShape(float f, int i);
 };
@@ -872,7 +870,7 @@ class ObjBaseA
     ObjBaseA(int flag)
     {
         if (flag)
-            *(volatile int*)&m_0c = 0;
+            *(int*)&m_0c = 0;
         m_0c = 0x12;
     }
 };
@@ -1705,7 +1703,7 @@ struct D46E50Helper
     int unk10;
     int unk14;
 
-    __declspec(noinline) int SumListValues();
+    int SumListValues();
 };
 int D46E50Helper::SumListValues()
 {
@@ -1823,7 +1821,7 @@ void __cdecl hkSerializeUtil_detectFormat(void* reader, Hk48fc0_Format* details)
 void* __cdecl hkDataObjectUtil_toObjectWithRegistry(void* pData, void* classReg, void* typeReg);
 int __cdecl Hkserializeutil_UpdateState_00d48950(void* pObj, void* pArg1, void* pArg2, void* pArg3);
 void __cdecl hkBinaryTagfileReader_load(void* pArg1, void* pArg2, void* pArg3);
-__declspec(noinline) static int anonymous_namespace_loadBinaryTagfileIntoWorld(Hk48fc0_Data* streamIn, void* world, void* errorOut, void* classReg) // src: XBOX_RETAIL_PDB 0x00d48a90
+static int anonymous_namespace_loadBinaryTagfileIntoWorld(Hk48fc0_Data* streamIn, void* world, void* errorOut, void* classReg) // src: XBOX_RETAIL_PDB 0x00d48a90
 {
     Hk48fc0_Contents kBuf;
     hkBinaryTagfileReader_load(&kBuf, &errorOut, streamIn);
@@ -1838,7 +1836,7 @@ __declspec(noinline) static int anonymous_namespace_loadBinaryTagfileIntoWorld(H
     return 0;
 }
 // src: XBOX_RETAIL_PDB 0x00d48840
-__declspec(noinline) static void* anonymous_namespace_loadNewPackfileOnHeap(void* streamIn, void* details, Hk48fc0_Format* errorOut,
+static void* anonymous_namespace_loadNewPackfileOnHeap(void* streamIn, void* details, Hk48fc0_Format* errorOut,
                                                        void* classReg, void* typeReg)
 {
     if (streamIn == 0)
@@ -2926,7 +2924,7 @@ template <class T> __forceinline void destruct(T* t, int numElements)
 struct C
 {
     C();
-    volatile unsigned short f00;
+    unsigned short f00;
     short unk02;
     int unk04;
     int unk08;
@@ -2963,24 +2961,24 @@ struct C
     int unk84;
     int unk88;
     int unk8c;
-    volatile unsigned short f90;
-    volatile bool f92;
+    unsigned short f90;
+    bool f92;
     char unk93;
-    volatile unsigned short f94;
-    volatile unsigned short f96;
+    unsigned short f94;
+    unsigned short f96;
     int unk98;
     int unk9c;
-    volatile unsigned short fa0;
+    unsigned short fa0;
     bool fa2;
     char unka3;
     int unka4;
-    volatile unsigned short fa8;
+    unsigned short fa8;
     short unkaa;
-    volatile unsigned short fac;
+    unsigned short fac;
     short unkae;
-    volatile unsigned short fb0;
+    unsigned short fb0;
     short unkb2;
-    volatile unsigned short fb4;
+    unsigned short fb4;
 };
 struct FnvCpu_FUN_00d541b0_CpuObject
 {
@@ -3259,8 +3257,8 @@ class FUN_00d52fc0
     unsigned int unk1c;
     HingeLimitsD52FC0Detail::Matrix m_20;
     HingeLimitsD52FC0Detail::Matrix m_50;
-    volatile unsigned short m_80;
-    volatile unsigned char m_82;
+    unsigned short m_80;
+    unsigned char m_82;
     unsigned char m_83;
     float m_84;
     float m_88;
@@ -3283,7 +3281,7 @@ struct FUN_00d54290
     unsigned short m_word06;
     int m_value08;
     int m_unk0c;
-    volatile unsigned short m_word10;
+    unsigned short m_word10;
     unsigned short m_unk12;
     int m_unk14;
     int m_unk18;
@@ -3291,9 +3289,9 @@ struct FUN_00d54290
     hkVector4 m_zero20;
     hkVector4 m_zero30;
     unsigned short m_word40;
-    volatile unsigned char m_byte42;
+    unsigned char m_byte42;
     FUN_00ca9360_sub m_data43;
-    volatile float m_float44;
+    float m_float44;
     FUN_00d54290();
 };
 static const float DAT_010181bc = 0.05f;

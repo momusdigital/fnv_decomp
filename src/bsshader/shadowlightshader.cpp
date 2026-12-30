@@ -3900,7 +3900,7 @@ struct GraphicsResource
 {
     virtual void UnknownMethod();
     virtual void ReleaseSelf();
-    volatile long refCount;
+    long refCount;
     void IncRefCount()
     {
         InterlockedIncrement(&refCount);
@@ -14867,7 +14867,7 @@ struct CompileShaderObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void AddRef()
     {
         InterlockedIncrement(&refs);

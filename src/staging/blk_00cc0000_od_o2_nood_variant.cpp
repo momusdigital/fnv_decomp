@@ -104,12 +104,9 @@ __forceinline void hkAabb::Init(unsigned a, unsigned b)
     *(unsigned*)&m_kMinimumCorner.y = b;
 }
 
-// src/staging/blk_00cc0000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00cc0000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/staging/blk_00cc0000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00cc0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00cc0000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/MemoryManager.h"
 #include "../../include/hkMonitorStream.h"
@@ -846,7 +843,7 @@ struct QuaternionProduct
     LocalM128 quad;
 };
 // src: COMMUNITY 0x00c66320
-__declspec(noinline) void PoseQuaternion::setMul(const PoseQuaternion& a, const PoseQuaternion& b)
+void PoseQuaternion::setMul(const PoseQuaternion& a, const PoseQuaternion& b)
 {
     unsigned int cookie = __security_cookie;
     PoseVector cross;
@@ -2034,7 +2031,6 @@ unsigned int LunaTarget::bhkMoppBvTreeShape_Init(LunaArgument* apShapeCollection
     action.id = 0;
     action.result = 0;
     action.defaultValue = 1.0f;
-    _ReadWriteBarrier();
     action.source = apShapeCollection->value;
     action.scratch.FUN_00d54de0();
     if (apShapeCollection->value->typeCode == 14)
@@ -3145,7 +3141,7 @@ struct FUN_00cc9d00 : RefCountedObject
 {
     unsigned int unk00;
     unsigned short size;
-    volatile unsigned short state;
+    unsigned short state;
     unsigned int unk08, unk0c;
     LocalM128 dimensions;
     unsigned int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
@@ -4326,7 +4322,7 @@ void ExtendedMeshBuilder::bhkExtendedMeshShape_Init_00ccc980(ExtendedMeshInput* 
 
 void* __cdecl NiMalloc(unsigned);
 
-__declspec(noinline) void IndexArray::Resize(unsigned requested)
+void IndexArray::Resize(unsigned requested)
 {
 
     if (requested == capacity)

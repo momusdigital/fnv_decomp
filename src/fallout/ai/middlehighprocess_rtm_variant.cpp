@@ -1,6 +1,5 @@
 
-// src/fallout/ai/middlehighprocess_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout/ai/middlehighprocess.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/fallout/ai/middlehighprocess_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "layout_support.h"
 #include "../../../include/TESClass.h"

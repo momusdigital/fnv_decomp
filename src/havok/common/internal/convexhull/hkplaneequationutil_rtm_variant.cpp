@@ -2,12 +2,10 @@
 #define FNV64_HKVECTOR4_OWN_MUL4_consthkSimdReal   // this unit defines its own form
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit defines its own form
 #define FNV64_HKVECTOR4_OWN_ASSIGN   // this unit defines its own hkVector4 assign form
-// src/havok/common/internal/convexhull/hkplaneequationutil_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/internal/convexhull/hkplaneequationutil.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/common/internal/convexhull/hkplaneequationutil_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/common/internal/convexhull/hkplaneequationutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkplaneequationutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkplaneequationutil.cpp
 // Keep the original intrinsic layout: the CRT's extra byte arrays change VC9 /GS stack allocation.
 #define _INCLUDED_MM2
 // Exe 0x00dd6510 FUN_00dd6510: retain this LocalM128 view; the CRT type does not preserve this unit.
@@ -153,7 +151,7 @@ struct PlaneSet
     int m_iValue;
 };
 // src: GUESS 0x00dd6380 (confidence: low)
-__declspec(noinline) int Object_ProcessAndReturnValue_00dd6380(PlaneSet* set, int a, int b, int c, PointResult* out)
+int Object_ProcessAndReturnValue_00dd6380(PlaneSet* set, int a, int b, int c, PointResult* out)
 {
     const hkVector4& pa = set->m_kPlaneArray[a];
     const hkVector4& pb = set->m_kPlaneArray[b];

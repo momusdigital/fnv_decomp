@@ -33,7 +33,6 @@ inline const NiRTTI* NiRTTI::GetBaseRTTI() const { return m_pkBaseRTTI; }
 
 inline const hkpShape* hkpCdBody::getShape() const { return m_shape; }
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // Calls FUN_00c859e0, reads a count from the stream, then reads that many NiObjects and passes each non-null one to FUN_00c8ef80.
 // @fnv 0x00c8f3c0
@@ -1240,7 +1239,7 @@ struct ScaledBody
     void Scale(float afScale);
 };
 
-__declspec(noinline) void ScaledBody::Scale(float afScale)
+void ScaledBody::Scale(float afScale)
 {
     float s2 = afScale * afScale;
     this->vA0[0] *= afScale;
@@ -1716,11 +1715,11 @@ inline __declspec(noinline) void NiTPointerListBase<NiTPointerAllocator<unsigned
 
 inline void NiRefObject::IncRefCount()
 {
-    InterlockedIncrement((long volatile*)&m_uiRefCount);
+    InterlockedIncrement((long*)&m_uiRefCount);
 }
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 inline bool NiObject::IsKindOfType(const NiRTTI* pkType) const
@@ -1806,12 +1805,12 @@ void FUN_00c88990_cls::PopAndRelease()
         {
             if (pOldObject != 0)
             {
-                if (InterlockedDecrement((long volatile*)&pOldObject->m_uiRefCount) == 0)
+                if (InterlockedDecrement((long*)&pOldObject->m_uiRefCount) == 0)
                     pOldObject->DeleteThis();
             }
             m_pEntryObject = node->m_pEntryObject;
             if (m_pEntryObject != 0)
-                InterlockedIncrement((long volatile*)&m_pEntryObject->m_uiRefCount);
+                InterlockedIncrement((long*)&m_pEntryObject->m_uiRefCount);
         }
 
         node->m_pNext = 0;
@@ -1823,7 +1822,7 @@ void FUN_00c88990_cls::PopAndRelease()
         NiRefObject* obj = m_pEntryObject;
         if (obj != 0)
         {
-            if (InterlockedDecrement((long volatile*)&obj->m_uiRefCount) == 0)
+            if (InterlockedDecrement((long*)&obj->m_uiRefCount) == 0)
                 obj->DeleteThis();
             m_pEntryObject = 0;
         }

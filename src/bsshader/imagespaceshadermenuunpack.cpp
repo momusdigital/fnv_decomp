@@ -1,7 +1,6 @@
 #include "../../include/ImageSpaceTexture.h"
 
-// src/bsshader/imagespaceshadermenuunpack.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceshadermenuunpack.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceshadermenuunpack.cpp
 
 #include <windows.h>
 #include "../../include/NiFixedString.h"
@@ -42,7 +41,7 @@ template <class T> inline void ReleasePointer(NiPointer<T>& pointer)
     T* old = pointer.m_pObject;
     if (old)
     {
-        volatile long& refs = *reinterpret_cast<volatile long*>(&old->m_uiRefCount);
+        volatile long& refs = *reinterpret_cast<long*>(&old->m_uiRefCount);
         if (!InterlockedDecrement(&refs))
             old->DeleteThis();
         pointer.m_pObject = 0;

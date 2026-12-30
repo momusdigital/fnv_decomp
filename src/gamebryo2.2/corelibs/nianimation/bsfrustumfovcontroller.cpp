@@ -11,8 +11,7 @@
 #include <math.h>
 
 
-// src/gamebryo2.2/corelibs/nianimation/bsfrustumfovcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsfrustumfovcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsfrustumfovcontroller.cpp
 
 extern "C" void* BSFrustumFOVController_ms_RTTI; // src: XBOX_RETAIL_PDB 0x011f3ec8 (old: g_011f3ec8)
 

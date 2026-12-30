@@ -1,10 +1,7 @@
 
-// src/staging/blk_00e40000_o2_decl_variant.cpp - declaration variant unit created 2026-10-24 by decl_variants.py for paused function 0x00e54cb0: the skeleton of src/staging/blk_00e40000_o2.cpp
-// with declarations corrected to what the original code does (unit: void __cdecl FUN_00e535a0(int a, int b); -> float __cdecl FUN_00e535a0(const void* a, const void* b);). Move the function to its real unit once
-// that unit declares it this way.
+// src/staging/blk_00e40000_o2_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00e40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e40000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 struct FUN_00e428f0_class
 {
@@ -492,7 +489,7 @@ class FUN_00e4ae50 : public E4AE50ReferencedObject
 //   00e4ae88  c2 04 00                 ret 4
 //
 // This is a CONSTRUCTOR of the class whose vftable lives at 0x010ec1ec
-// (hkxMaterialShaderSet - see tools/pe.py rtti 0x010ec1ec).  A constructor
+// (hkxMaterialShaderSet, RTTI at 0x010ec1ec).  A constructor
 // returns `this` in EAX, so `this` is live-out in EAX and MSVC emits the vptr
 // store through EAX (a hand written `this->m_vtbl = ...` would instead give
 // `mov eax,OFFSET sym / mov [ecx],eax`).  The single 4-byte stack argument is

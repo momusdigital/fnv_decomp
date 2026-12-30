@@ -1,5 +1,4 @@
 // MSVC9 SP1 layout check: PASS
-// CodeView tag codeview-tag-layout:sha256:36e0a9263f6adaa82628844d2452e2877a9895682d5dc437b88709308025b9f0; PC corrections inherited from generate_headers.py.
 // Names of nested/template specializations use the canonical generator identifier mapping.
 #ifndef DEBUGSHADER_LOCAL_H
 #define DEBUGSHADER_LOCAL_H

@@ -38,12 +38,10 @@ __forceinline void Vec4::set(float start, float end)
     w = z == 0.0f ? 0.0f : 1.0f / z;
 }
 
-// src/havok/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp
 extern "C" void __cdecl Deallocate(void*);
 extern int DAT_010c63bc;
 struct FUN_00d04300
@@ -278,14 +276,14 @@ struct FUN_00d02c80 : FUN_00d0d020
     ListenerA a;
     ListenerB b;
     ListenerC c;
-    volatile bool enabled;
+    bool enabled;
     Array first;
     FUN_00cf6da0 firstLock;
     Array second;
     FUN_00cf6da0 secondLock;
     FUN_00c90f30 counter;
     int unkB8, unkBC;
-    volatile int active;
+    int active;
     int unkC4;
     int unkC8;
     int unkCC;
@@ -851,8 +849,7 @@ static __forceinline void WriteTrace(const char* name)
     {
         TraceRecord* record = trace->next;
         record->name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = static_cast<unsigned int>(__rdtsc());
+        unsigned int t = static_cast<unsigned int>(__rdtsc());
         record->counter = t;
         trace->next = record + 1;
     }
@@ -2192,7 +2189,7 @@ struct Stepper
 
     int f064;
 
-    volatile char enabled;
+    char enabled;
     char flag69, flag6a, flag6b;
 
     PairBuffer<StepPair> added;

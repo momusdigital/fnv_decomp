@@ -1,6 +1,5 @@
 
-// src/fallout/audio/falloutradio_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00835be0: the skeleton of src/fallout/audio/falloutradio.cpp
-// that unit declares it this way.
+// src/fallout/audio/falloutradio_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../include/BGSTalkingActivator.h"
 #include "../../../include/BSAudio.h"

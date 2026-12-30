@@ -1,4 +1,4 @@
-// Source layout: MobileObject. PC corrections are in generate_headers.py.
+// Source layout: MobileObject.
 #ifndef FNV_MAGICCASTER_PRIVATE_MOBILEOBJECT_H
 #define FNV_MAGICCASTER_PRIVATE_MOBILEOBJECT_H
 

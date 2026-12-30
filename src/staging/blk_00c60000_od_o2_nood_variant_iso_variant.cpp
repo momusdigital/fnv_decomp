@@ -1,14 +1,10 @@
 #include <xmmintrin.h>
 typedef ::__m128 LocalM128;
-// src/staging/blk_00c60000_od_o2_nood_variant_iso_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00c60000_od_o2_nood_variant.cpp that match byte for byte only
-// with VC9 SP1 and /MT /O2 /GS /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/staging/blk_00c60000_od_o2_nood_variant_iso_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/staging/blk_00c60000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00c60000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/staging/blk_00c60000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c60000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// src/staging/blk_00c60000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #define FNV_VEC4_SIMD
 #include "../../include/Vec4.h"
@@ -1217,7 +1213,6 @@ struct PointLoader
 {
     void ReadPointsFromFile(unsigned int formID, int* value, AlignedOwnerNode* tmp, AlignedOwnerNode* owner);
 };
-extern "C" void _ReadWriteBarrier();
 extern float DAT_01267e30;
 __forceinline hkpRigidBody* hkGetRigidBody(const hkpCollidable* collidable)
 {
@@ -1622,13 +1617,12 @@ extern char str_010c41fc[], str_010c41f8[];
 extern int DAT_010c3bd4, DAT_010c3bb8;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc();
-extern "C" void _ReadWriteBarrier();
 struct Result;
 union Scratch
 {
     float threshold;
     Result* result;
-    volatile unsigned int stamp;
+    unsigned int stamp;
 };
 struct TraceBool
 {
@@ -1649,7 +1643,7 @@ struct TraceEntry
     unsigned int extra;
     void SetTime()
     {
-        volatile unsigned int stamp = (unsigned int)__rdtsc();
+        unsigned int stamp = (unsigned int)__rdtsc();
         time = stamp;
     }
 };
@@ -1680,7 +1674,6 @@ inline void TraceBegin(const char* tag, Scratch& scratch)
     {
         TraceEntry* e = stream.Expand();
         e->tag = tag;
-        _ReadWriteBarrier();
         scratch.stamp = (unsigned int)__rdtsc();
         e->time = scratch.stamp;
         stream.current = e + 1;
@@ -1693,7 +1686,6 @@ inline void TraceEnd(const char* tag, Scratch& scratch)
     {
         TraceEntry* e = stream.Expand();
         e->tag = tag;
-        _ReadWriteBarrier();
         scratch.stamp = (unsigned int)__rdtsc();
         e->time = scratch.stamp;
         stream.current = e + 1;
@@ -2044,7 +2036,6 @@ __forceinline Vec4 DifferenceOfMid(const SceneObject* o)
     Vec4 v;
     LocalM128 a = _mm_setr_ps(o->origin.x, o->origin.y, o->origin.z, o->originW);
     LocalM128 b = _mm_setr_ps(o->end.x, o->end.y, o->end.z, o->endW);
-    _ReadWriteBarrier();
     v.m_vComponents = _mm_sub_ps(a, b);
     return v;
 }
@@ -2191,7 +2182,6 @@ DST* __cdecl HK2NI_00c74d50(DST* dst, const SRC* src)
     dst->m_30 = a.s;
     return dst;
 }
-extern "C" void _ReadWriteBarrier();
 inline const NiPoint3& ZeroPoint()
 {
     return NiPoint3::ZERO;
@@ -2448,7 +2438,6 @@ __forceinline AuxInfo::AuxInfo(ShapeInput* input, NodeBounds*& nodeOut, unsigned
     FUN_0056e0b0();
     unsigned int f = input->GetFlags() & 0xffffff80;
     nodeOut = input->node;
-    _ReadWriteBarrier();
     flagsOut = f | 0x20;
 }
 struct ShapeOwner
@@ -2895,9 +2884,9 @@ struct P064Quaternion
 {
     P064Quad value;
 
-    __declspec(noinline) void setMul(const P064Quaternion*, const P064Quaternion*);
+    void setMul(const P064Quaternion*, const P064Quaternion*);
     P064Bool hkQuaternion_isOk();
-    __declspec(noinline) void setMulInverse(const P064Quaternion*, const P064Quaternion*);
+    void setMulInverse(const P064Quaternion*, const P064Quaternion*);
     float GetAngle();
     void hkQuaternion_getAxis(P064Quad*);
     void hkQuaternion_setAxisAngle(const P064Quad*, float);
@@ -3159,7 +3148,7 @@ struct P064Controller
     P064Slot slots[2];
     bool constrained;
     int activeSlot;
-    __declspec(noinline) float bhkRagdollController_LimitBoneRot(int, P064Quaternion*);
+    float bhkRagdollController_LimitBoneRot(int, P064Quaternion*);
     bool bhkRagdollController_BoneTrack(int, const P064Point*);
 };
 struct P064Scalar
@@ -3173,7 +3162,7 @@ struct P064Scalar
     {}
 };
 // src: COMMUNITY 0x00c66320
-__declspec(noinline) void P064Quaternion::setMul(const P064Quaternion* first, const P064Quaternion* second)
+void P064Quaternion::setMul(const P064Quaternion* first, const P064Quaternion* second)
 {
     P064Quad left = first->value;
     P064Quad right = second->value;
@@ -3198,7 +3187,7 @@ __declspec(noinline) void P064Quaternion::setMul(const P064Quaternion* first, co
     *this = result;
 }
 // src: COMMUNITY 0x00c74ac0
-__declspec(noinline) void P064Quaternion::setMulInverse(const P064Quaternion* a, const P064Quaternion* b)
+void P064Quaternion::setMulInverse(const P064Quaternion* a, const P064Quaternion* b)
 {
     P064Quad x = a->value, y = b->value;
     P064Quad cross = P064Cross(y, x);
@@ -3217,7 +3206,7 @@ __declspec(noinline) void P064Quaternion::setMulInverse(const P064Quaternion* a,
     *this = result;
 }
 // src: XBOX_PDB 0x00c755e0
-__declspec(noinline) float P064Controller::bhkRagdollController_LimitBoneRot(int aeBone, P064Quaternion* arIKBoneRotLS)
+float P064Controller::bhkRagdollController_LimitBoneRot(int aeBone, P064Quaternion* arIKBoneRotLS)
 {
     float angle = 0.0f;
     P064Slot& slot = slots[aeBone];

@@ -5,12 +5,10 @@
 #include "../../../../../../../../include/Pair.h"
 #include "../../../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../../../include/NiPoint3.h"
-// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp
 extern "C" void __cdecl GrowBuffer();
 struct FUN_00e06780_class
 {
@@ -56,8 +54,8 @@ struct S_00e066f0
 };
 struct AlignRange
 {
-    volatile int m_iMinControlPoint;
-    volatile int m_iMaxControlPoint;
+    int m_iMinControlPoint;
+    int m_iMaxControlPoint;
 };
 struct FUN_00e06730_cls
 {
@@ -65,7 +63,7 @@ struct FUN_00e06730_cls
     int unk04;
     int unk08;
     AlignRange m_akRange[3];
-    volatile int m_iShift;
+    int m_iShift;
     int unk28;
     int unk2c;
     int unk30;
@@ -74,8 +72,8 @@ struct FUN_00e06730_cls
     int unk3c;
     int unk40;
     int unk44;
-    volatile int m_aiAlignedMin[3];
-    volatile int m_aiAlignedMax[3];
+    int m_aiAlignedMin[3];
+    int m_aiAlignedMax[3];
     void AlignRanges();
 };
 struct ByteSink

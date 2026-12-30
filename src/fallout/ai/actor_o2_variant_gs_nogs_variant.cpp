@@ -1,11 +1,8 @@
 #include "../../../include/hkArray.h"
 
-// src/fallout/ai/actor_o2_variant_gs_nogs_variant.cpp - flag-variant unit created 2026-10-29 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/fallout/ai/actor_o2_variant.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout/ai/actor_o2_variant_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout/ai/actor_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout/ai/actor.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout/ai/actor_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../../include/Actor.h"
 #include "../../../include/MemoryManager.h"
 #include "../../../include/hkMemoryAllocator.h"
@@ -174,13 +171,13 @@ struct FixedStr
     FixedStr(const FixedStr& o)
     {
         if (o.h != EmptyFS)
-            InterlockedIncrement((long volatile*)(o.h - 8));
+            InterlockedIncrement((long*)(o.h - 8));
         h = o.h;
     }
     ~FixedStr()
     {
         if (h != EmptyFS)
-            InterlockedDecrement((long volatile*)(h - 8));
+            InterlockedDecrement((long*)(h - 8));
     }
     bool Equals(const char*) const;
 };
@@ -1557,7 +1554,7 @@ static inline bool IsFiniteFloat(float r)
 {
     return ((*(unsigned int*)&r) & 0x7f800000) != 0x7f800000;
 }
-static __declspec(noinline) bool* CheckFloatsValid(const float* pData, int iCount, bool* pOut)
+static bool* CheckFloatsValid(const float* pData, int iCount, bool* pOut)
 {
     for (int i = 0; i < iCount; i++)
         if (!IsFiniteFloat(pData[i]))
@@ -1795,7 +1792,7 @@ struct FixedStr9
     ~FixedStr9()
     {
         if (m_h != (char*)DAT_0109b220)
-            InterlockedDecrement((long volatile*)(m_h - 8));
+            InterlockedDecrement((long*)(m_h - 8));
     }
 };
 struct PolyBase
@@ -2129,7 +2126,7 @@ __forceinline void hkQuaternion::SetConjugate(const hkQuaternion& q)
 }
 
 // 0x00c66320: keep the original inline linkage and non-inlined call behavior.
-inline __declspec(noinline) void hkQuaternion::SetProduct(const hkQuaternion& q0, const hkQuaternion& q1)
+inline void hkQuaternion::SetProduct(const hkQuaternion& q0, const hkQuaternion& q1)
 {
     __m128 a = reinterpret_cast<const hkVector4&>(q0).m_vComponents;
     __m128 b = reinterpret_cast<const hkVector4&>(q1).m_vComponents;

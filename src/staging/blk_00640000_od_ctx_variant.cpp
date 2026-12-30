@@ -1,9 +1,8 @@
 #include "../../include/SettingT.h"
 
-// blk_00640000_od_ctx_variant.cpp: context variant of src/staging/blk_00640000_od.cpp: its stripped skeleton, as these functions were checked
+// Functions of src/staging/blk_00640000_od.cpp, kept apart from it (build/units.json gives the flags they build with)
 // against, for verified matches whose own declarations clash with the unit's current types.
-// src/staging/blk_00640000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00640000_od.cpp: functions whose original source file is not known yet
 // Isolate legacy support declarations that overlap the shared headers.
 #include "../../include/layout_support.h"
 #define FNV64_BSSIMPLELIST_DEFINED

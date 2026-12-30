@@ -1,5 +1,4 @@
-// src/havok/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuintegratejob.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuintegratejob.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuintegratejob.cpp
 
 #include "../../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../../include/hkMonitorStream.h"
@@ -84,7 +83,7 @@ struct SizePointer { unsigned int* value; SizePointer(unsigned int* p):value(p) 
 // pdb: createAndAppendNewTask | hkpCpuIntegrateJob.obj | retail, upstream name already matches, high
 // pdb params: taskHeader, outBuildCollection, outSolveCollection, prevBuildTask, prevSolveTask, firstTaskOfPreviousBatch, firstTaskOfCurrentBatch, schemas, elemTemp, constraintsForThisTask, batchIndexOfLastTask, currentBatchIndex, ptrToBatchSize, putOnPpuOnlyBuildJacobianTaskList, generateSolveTasks, callbackConstraints
 // pdb locals: schemaStart, elemTempStart, assertBuf, ostr
-static __declspec(noinline) void __cdecl createAndAppendNewTask(BlockList* taskHeader, Owner* outBuildCollection, Group** outSolveCollection, Block** prevBuildTask,
+static void __cdecl createAndAppendNewTask(BlockList* taskHeader, Owner* outBuildCollection, Group** outSolveCollection, Block** prevBuildTask,
     Group** prevSolveTask, Group** firstTaskOfPreviousBatch, Group** firstTaskOfCurrentBatch,
     SizePointer schemas, unsigned int* elemTemp, EntryListNode* constraintsForThisTask,
     void** batchIndexOfLastTask, void* currentBatchIndex, unsigned short** ptrToBatchSize,
@@ -182,7 +181,6 @@ void call_target(BlockList* blocks, Owner* owner, Group** groupHead, Block** blo
 
 #include <xmmintrin.h>
 #include <windows.h>
-extern "C" void _ReadWriteBarrier();
 inline void* operator new(unsigned int, void* ptr) { return ptr; }
 __declspec(nothrow) void* hkMemoryRouter_getInstance();
 __declspec(nothrow) void hkArrayUtil__reserve(void*,void*,int,int);
@@ -631,7 +629,7 @@ void createBuildJacobianAndSolveJacobianTaskCollection(SceneInput island, FlagBy
         hkMonitorStream& stream=*(hkMonitorStream*)TlsGetValue(initialTimerIndex);
         if(static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable()) {
             hkMonitorStream::TimerCommand* event=(hkMonitorStream::TimerCommand*)bytesCopy(stream.getEnd());
-            event->m_commandAndMonitor=str_010d3f1c; _ReadWriteBarrier();
+            event->m_commandAndMonitor=str_010d3f1c; 
             DWORD ticks;
             __asm {
                 rdtsc
@@ -801,7 +799,7 @@ void createBuildJacobianAndSolveJacobianTaskCollection(SceneInput island, FlagBy
         hkMonitorStream& stream=*(hkMonitorStream*)TlsGetValue(DAT_0126835c);
         if(static_cast<hkMonitorStream_hkpcpuintegratejob&>(stream).memoryAvailable()) {
             hkMonitorStream::TimerCommand* event=(hkMonitorStream::TimerCommand*)stream.getEnd();
-            event->m_commandAndMonitor=str_010c41f8; _ReadWriteBarrier();
+            event->m_commandAndMonitor=str_010c41f8; 
             DWORD ticks;
             __asm {
                 rdtsc

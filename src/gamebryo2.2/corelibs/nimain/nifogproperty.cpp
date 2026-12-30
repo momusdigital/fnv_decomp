@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nimain/nifogproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nifogproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nifogproperty.cpp
 
 #include "../../../../include/NiBinaryStream.h"
 #include "../../../../include/NiColor.h"
@@ -186,7 +185,7 @@ bool __thiscall FogPropertyRoutines::IsEqual(NiFogProperty* other)
 
     if (base->NiSequenceStreamHelper_IsEqual(reinterpret_cast<NiObject*>(other)))
     {
-        volatile unsigned char* ownFlags = reinterpret_cast<volatile unsigned char*>(&self->m_uFlags);
+        volatile unsigned char* ownFlags = reinterpret_cast<unsigned char*>(&self->m_uFlags);
         unsigned char* otherFlags = reinterpret_cast<unsigned char*>(&other->m_uFlags);
 
         if (((*ownFlags ^ *otherFlags) & 1) == 0)

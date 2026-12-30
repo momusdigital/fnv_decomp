@@ -1,9 +1,7 @@
 
-// src/havok/physics/utilities/actions/dashpot/hkpdashpotaction_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/utilities/actions/dashpot/hkpdashpotaction.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/utilities/actions/dashpot/hkpdashpotaction_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/actions/dashpot/hkpdashpotaction.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/dashpot/hkpdashpotaction.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/dashpot/hkpdashpotaction.cpp
 #include "../../../../../../include/hkpDashpotAction.h"
 #include "../../../../../../include/hkpEntity.h"
 #include "../../../../../../include/hkpMotion.h"
@@ -14,7 +12,6 @@
 #include "../../../../../../include/hkMonitorStream.h"
 #include <xmmintrin.h>
 
-extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_0126835c;
 extern double DAT_010d09b8;
@@ -39,7 +36,6 @@ void hkpDashpotAction::applyAction_00d4da60(hkPadSpu<const hkStepInfo*> stepInfo
         {
             hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
             pRec->m_commandAndMonitor = "TtDashpot";
-            _ReadWriteBarrier();
             unsigned int tick;
             __asm {
                 rdtsc
@@ -70,7 +66,6 @@ void hkpDashpotAction::applyAction_00d4da60(hkPadSpu<const hkStepInfo*> stepInfo
     __m128 damping = _mm_load_ss(&factor);
     __m128 dampingVec = _mm_shuffle_ps(damping,damping,0);
     _mm_store_ps(&impulse->x, _mm_add_ps(_mm_mul_ps(dampingVec, relVel), impulse->m_vComponents));
-    _ReadWriteBarrier();
     _mm_store_ps(&scratch.opposite.x, _mm_mul_ps(dashpotApplyBroadcast(DAT_01012054), impulse->m_vComponents));
     entityA->activate_00c9c1d0();
     entityA->m_motion.ApplyImpulseAtPoint(scratch.opposite, scratch.points[1]);
@@ -83,7 +78,6 @@ void hkpDashpotAction::applyAction_00d4da60(hkPadSpu<const hkStepInfo*> stepInfo
         {
             hkMonitorStream::TimerCommand* pRec = reinterpret_cast<hkMonitorStream::TimerCommand*>(pBuf->m_end.m_storage);
             pRec->m_commandAndMonitor = "Et";
-            _ReadWriteBarrier();
             unsigned int tick;
             __asm {
                 rdtsc

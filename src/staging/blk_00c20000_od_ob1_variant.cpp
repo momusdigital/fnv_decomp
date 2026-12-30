@@ -3,12 +3,9 @@
 #include "../../include/NiTListItem.h"
 #include "../../include/NiTPointerListBase.h"
 
-// src/staging/blk_00c20000_od_ob1_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/staging/blk_00c20000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00c20000_od_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00c20000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c20000_od.cpp: functions whose original source file is not known yet
 // The empty forwarding destructor must leave the BSTask vtable installation to its base.
 class __declspec(novtable) IOTask;
 #include "../../include/AutoMemContext.h"
@@ -707,7 +704,7 @@ struct RefObject
 {
     void* vtable;
     long unk04;
-    volatile long refCount;
+    long refCount;
 };
 struct Array
 {
@@ -1154,7 +1151,7 @@ struct TextureObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     __forceinline void IncRefCount()
     {
         InterlockedIncrement(&refs);
@@ -3512,7 +3509,7 @@ inline void Dead9()
 {
     int a[9];
 }
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
 struct RefPtr
 {
@@ -3954,7 +3951,7 @@ inline void Dead19()
 {
     int a[19];
 }
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern unsigned DAT_01202800;
 extern unsigned char DAT_01202dd8;
 extern float DAT_011ac39c;
@@ -4139,7 +4136,7 @@ void IOManager::LoadQueuedPriority(int aePriority)
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 
-extern long __cdecl FinishScriptRunLock(volatile long*);
+extern long __cdecl FinishScriptRunLock(long*);
 
 struct RefObj_c3e1b0
 {
@@ -4922,7 +4919,7 @@ struct AtomicC3
     }
     inline bool Compare(unsigned int desired, unsigned int expected)
     {
-        bool success = InterlockedCompareExchange((long volatile*)this, desired, expected) == expected;
+        bool success = InterlockedCompareExchange((long*)this, desired, expected) == expected;
         return success;
     }
 };
@@ -5095,7 +5092,7 @@ struct RefObj_c3d4
     unsigned int m_uiRefCount;
     void IncRefCount()
     {
-        InterlockedIncrement((long volatile*)&m_uiRefCount);
+        InterlockedIncrement((long*)&m_uiRefCount);
     }
     void DecRefCount()
     {

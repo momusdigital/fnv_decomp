@@ -1,8 +1,6 @@
-// src/fallout/ai/combat/combatgroup_iso_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout/ai/combat/combatgroup.cpp that match byte for byte only
-// with VC9 SP1 and /MT /Od /Oy- /GS /EHsc /Gy (unit lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/fallout/ai/combat/combatgroup_iso_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout/ai/combat/combatgroup.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/combatgroup.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/combatgroup.cpp
 #include "../../../../include/Actor.h"
 #include "../../../../include/ActorCombatGroup.h"
 #include "../../../../include/BGSCameraPath.h"

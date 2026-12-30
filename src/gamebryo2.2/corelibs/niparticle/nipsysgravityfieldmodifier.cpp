@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/niparticle/nipsysgravityfieldmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysgravityfieldmodifier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysgravityfieldmodifier.cpp
 
 #include <string.h>
 
@@ -271,7 +270,7 @@ void NiPSysGravityFieldModifier::LoadBinary(NiStream& kStream)
     NiPSysFieldModifier::LoadBinary(kStream);
     NiPoint3* a = &originalDirection;
     a->LoadBinary(kStream);
-    volatile unsigned int* src = reinterpret_cast<volatile unsigned int*>(&originalDirection);
+    volatile unsigned int* src = reinterpret_cast<unsigned int*>(&originalDirection);
     src[0] = src[0];
     src[1] = src[1];
     src[2] = src[2];

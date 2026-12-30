@@ -1,7 +1,5 @@
 
-// src/fallout_shared/modelloader_ob1_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/fallout_shared/modelloader.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout_shared/modelloader_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/DummyPointerMap.h"
 
@@ -871,8 +869,8 @@ bool TargetStream::BSStream_LoadStream()
 }
 
 namespace fnv_00c3afc0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 struct RttiY;
 extern RttiY DAT_011f4304;
 struct RefY
@@ -2262,7 +2260,7 @@ struct Aade20Iterator : Aade20ConstIterator
     Aade20Iterator(float* p, const Aade20FloatVector* vector) : Aade20ConstIterator(p, vector)
     {}
 };
-__declspec(noinline) bool Aade20ConstIterator::operator!=(const Aade20ConstIterator & other) const
+bool Aade20ConstIterator::operator!=(const Aade20ConstIterator & other) const
 {
     if (owner != other.owner)
         _invalid_parameter_noinfo();
@@ -2280,7 +2278,7 @@ inline Aade20Iterator Aade20FloatVector::makeIterator(Aade20ConstIterator p) con
 {
     return Aade20Iterator(p.value, this);
 }
-__declspec(noinline) float* Aade20Copy(float* from, float* stop, float* out)
+float* Aade20Copy(float* from, float* stop, float* out)
 {
     while (from != stop)
     {

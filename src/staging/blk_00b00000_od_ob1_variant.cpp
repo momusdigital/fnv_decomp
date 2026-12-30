@@ -1,10 +1,7 @@
 
-// src/staging/blk_00b00000_od_ob1_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/staging/blk_00b00000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00b00000_od_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00b00000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00b00000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/BSWin32TaskletManager.h"
 #include "../../include/Mat3.h"
@@ -2419,8 +2416,8 @@ inline void __cdecl ThrowVectorTooLong()
 {
     throw VectorLengthError("vector<T> too long");
 }
-__declspec(noinline) inline char* __cdecl Object_ProcessAndReturnValue_00b10d60(char*, char*, char*, ByteAllocator&);
-__declspec(noinline) inline void __cdecl Runtime_ProcessState_00b10cf0(char*, unsigned int, const char&);
+inline char* __cdecl Object_ProcessAndReturnValue_00b10d60(char*, char*, char*, ByteAllocator&);
+inline void __cdecl Runtime_ProcessState_00b10cf0(char*, unsigned int, const char&);
 inline char* __cdecl Object_ProcessAndReturnValue_00b10a60(char*, char*, char*, ByteAllocator&);
 inline char* __cdecl Object_ProcessAndReturnValue_00b107a0(char*, char*, char*);
 struct ByteAllocator

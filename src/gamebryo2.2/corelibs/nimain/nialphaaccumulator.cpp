@@ -13,7 +13,7 @@ NiAccumulator* __fastcall InitializeAccumulator(NiAccumulator*) throw();
 __declspec(noinline) NiBackToFrontAccumulator* __fastcall InitializeBackToFrontAccumulator(NiBackToFrontAccumulator* self)
 {
     InitializeAccumulator(self);
-    *(volatile unsigned int*)self = (unsigned int)&kVtbl_NiBackToFrontAccumulator;
+    *(unsigned int*)self = (unsigned int)&kVtbl_NiBackToFrontAccumulator;
     volatile NiBackToFrontAccumulator* fields = self;
     fields->m_kItems.m_kItemCount.m_uiCount = 0;
     fields->m_kItems.m_pkHead = 0;

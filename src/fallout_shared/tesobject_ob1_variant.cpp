@@ -1,7 +1,5 @@
 
-// src/fallout_shared/tesobject_ob1_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /GF /Ob1 (unit src/fallout_shared/tesobject.cpp lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout_shared/tesobject_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/NiPoint3.h"
 
@@ -3116,8 +3114,8 @@ class StrFld
     unsigned int unk10;
     unsigned int unk14;
     unsigned int unk18;
-    __declspec(noinline) void fopen_0044a730(bool, unsigned int);
-    __declspec(noinline) void AssignSubstring(const StrFld&, unsigned int, unsigned int);
+    void fopen_0044a730(bool, unsigned int);
+    void AssignSubstring(const StrFld&, unsigned int, unsigned int);
     StrFld(const StrFld& r)
     {
         fopen_0044a730(false, 0);
@@ -5099,7 +5097,7 @@ bool TESObject_EvaluateValue_00ac8c50(const Str& name, const Str& arg2, TokVecto
 }
 
 extern bool __cdecl CanOpenFile(void*);
-template <> __declspec(noinline) GvAuxBase<GvAlloc<BxString> >::~GvAuxBase()
+template <> GvAuxBase<GvAlloc<BxString> >::~GvAuxBase()
 {
     _Myownedaux->~GvAuxCont();
     _Alaux.deallocate(_Myownedaux, 1);
@@ -5839,14 +5837,14 @@ template <class I, class V> inline void PairFill(I first, I last, const V& _Val)
 }
 
 template <class I, class O, class C>
-__declspec(noinline) O PairCopyBackward(I first, I last, O dest, C, GvNonscalarTag, GvRangeCheckedTag)
+O PairCopyBackward(I first, I last, O dest, C, GvNonscalarTag, GvRangeCheckedTag)
 {
     while (first != last)
         *--dest = *--last;
     return dest;
 }
 template <class I, class O>
-__declspec(noinline) O PairCopyBackward(I first, I last, O dest, GvRandomTag, GvNonscalarTag, GvRangeCheckedTag)
+O PairCopyBackward(I first, I last, O dest, GvRandomTag, GvNonscalarTag, GvRangeCheckedTag)
 {
     O result = dest - (last - first);
     PairCopyBackward(first, last, GvCheckedBase(dest), GvForwardTag(), GvNonscalarTag(), GvRangeCheckedTag());
@@ -6823,7 +6821,7 @@ struct FaceBinaryReadReceiver
     virtual void v0c();
     virtual bool v10(void* data, unsigned int size, unsigned int count);
     void ClearHolders();
-    __declspec(noinline) bool BSFaceGenBinaryFile_readHeader(void* data, unsigned int size, unsigned int num);
+    bool BSFaceGenBinaryFile_readHeader(void* data, unsigned int size, unsigned int num);
 };
 
 // @fnv 0x00ac5e00

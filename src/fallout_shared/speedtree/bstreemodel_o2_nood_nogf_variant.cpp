@@ -10,12 +10,9 @@
 #include "../../../include/TESObjectTREE.h"
 #include "../../../include/bhkCollisionObject.h"
 
-// src/fallout_shared/speedtree/bstreemodel_o2_nood_nogf_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/fallout_shared/speedtree/bstreemodel.cpp lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/fallout_shared/speedtree/bstreemodel_o2_nood_nogf_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/speedtree/bstreemodel.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreemodel.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreemodel.cpp
 struct FUN_00666f00_shell
 {
     int m_04;

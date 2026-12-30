@@ -1,10 +1,7 @@
 
-// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp
 
 #include <math.h>
 #include <xmmintrin.h>
@@ -195,7 +192,7 @@ extern const double DAT_010290f0;
 
 // @fnv 0x00db49b0
 // src: GUESS 0x00db49b0 (confidence: low)
-static __declspec(noinline) float HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(char* a, char* b, __m128* p, __m128* v0, __m128* v1, __m128* v2, float t)
+static float HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(char* a, char* b, __m128* p, __m128* v0, __m128* v1, __m128* v2, float t)
 {
     float tmp;
     float d1;
@@ -251,8 +248,8 @@ char* volatile dbBodyB;
 __m128* volatile dbPoint;
 __m128* volatile dbDirection;
 __m128* volatile dbVelocity;
-volatile float dbTime;
-volatile float dbResult;
+float dbTime;
+float dbResult;
 void evaluatePlaneDistance()
 {
     dbResult = HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(dbBodyA, dbBodyB, dbPlanes, dbPoint, dbDirection, dbVelocity, dbTime);

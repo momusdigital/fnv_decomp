@@ -3,8 +3,7 @@ extern "C" void* const DAT_010c5ce4[];
 #include "../../../../../include/BSThreadCriticalSectionPC.h"
 #include "../../../../../include/hkArray.h"
 
-// src/havok/physics/dynamics/world/hkpworld.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/hkpworld.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/hkpworld.cpp
 
 #include <cstddef>
 #include "../../../../../include/hkCriticalSection.h"
@@ -6290,7 +6289,7 @@ struct zzVal_c92860 { void* v; };
 // src: XBOX_RETAIL_PDB 0x00c92860
 // pdb: enumerateAllConstraintsInWorld | hkpWorld.obj | retail, object-file gap fill, high
 // pdb params: world, sys
-static __declspec(noinline) void enumerateAllConstraintsInWorld(FUN_00c928c0_Context* ctx, zzVal_c92860 sys)
+static void enumerateAllConstraintsInWorld(FUN_00c928c0_Context* ctx, zzVal_c92860 sys)
 {
     void* v = sys.v;
     FUN_00c928c0_ActionOwner** p = ctx->m_owners1;
@@ -7621,7 +7620,7 @@ struct OverlapContext {
 // pdb: hkWorld_updateFilterOnSinglePhantom | hkpWorld.obj | retail, call graph (shared callers), low
 // pdb params: phantom, collidable, filter
 // pdb locals: oldOverlapping, otherOldOverlapping
-static __declspec(noinline) void SyncOverlap(OverlapPhantom* phantom, OverlapCollidable* other, OverlapContext* context)
+static void SyncOverlap(OverlapPhantom* phantom, OverlapCollidable* other, OverlapContext* context)
 {
     OverlapResult old = phantom->overlaps(other);
     if (context->filter.enabled(&phantom->collidable, other).value) {
@@ -7793,7 +7792,7 @@ struct PhantomSink {
 // src: HAVOK_LIB 0x00c92950
 // pdb: enumerateAllPhantomsInWorld | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: world, sys
-static __declspec(noinline) void enumerateAllPhantomsInWorld(PhantomWorld* world, PhantomSink* sys)
+static void enumerateAllPhantomsInWorld(PhantomWorld* world, PhantomSink* sys)
 {
     BorderSet* border = world->GetValue();
     if (border) {
@@ -8381,7 +8380,7 @@ struct OverlapAllocator {
 
 
 void ResizeAudioStream(void*, void*, int);
-static __declspec(noinline) void __cdecl SyncOverlap(PhantomInterface* phantom, CollisionObject* other, CollisionFilter* filter) {
+static void __cdecl SyncOverlap(PhantomInterface* phantom, CollisionObject* other, CollisionFilter* filter) {
     FilterBool overlapping = phantom->hasOverlap(other);
     CollisionObject* self = &phantom->collidable;
     if (filter->filter.enabled(self, other).value) {
@@ -8664,7 +8663,7 @@ struct BoolResult {
 // src: XBOX_RETAIL_PDB 0x00c926a0
 // pdb: enumerateAllInactiveEntitiesInWorld | hkpWorld.obj | retail, object-file gap fill, high
 // pdb params: world, sys
-static __declspec(noinline) BoolResult enumerateAllInactiveEntitiesInWorld(Context_s* a2, ...) {
+static BoolResult enumerateAllInactiveEntitiesInWorld(Context_s* a2, ...) {
     va_list args;
     va_start(args, a2);
     System_s* a3 = va_arg(args, System_s*);
@@ -8690,7 +8689,7 @@ static __declspec(noinline) BoolResult enumerateAllInactiveEntitiesInWorld(Conte
 
 Context_s* volatile retry_context;
 System_s* volatile retry_system;
-volatile char retry_result;
+char retry_result;
 void retryCaller() { retry_result = enumerateAllInactiveEntitiesInWorld(retry_context, retry_system).value; }
 
 // FUN_00c98240 : MSVC this-adjusting thunk  (sub ecx, 0x08 ; jmp <impl>)
@@ -8870,7 +8869,7 @@ struct Dst_00c91c50 {
     float f_88;
     unsigned char b_8c;
     char pad8d[0x03];
-    volatile float f_90;
+    float f_90;
     char pad94[0x04];
     unsigned char b_98;
     unsigned char b_99;
@@ -9168,7 +9167,7 @@ struct FUN_00d065e0Value { FUN_00d065e0* p; };
 MatchStatus __cdecl enumerateAllInactiveEntitiesInWorld(MatchWorld*, FUN_00d065e0*);
 MatchStatus __cdecl enumerateAllActiveEntitiesInWorld(MatchWorld*, FUN_00d065e0*);
 // src: HAVOK_LIB 0x00c92950
-static __declspec(noinline) void enumerateAllPhantomsInWorld(MatchWorld* world, FUN_00d065e0* sys)
+static void enumerateAllPhantomsInWorld(MatchWorld* world, FUN_00d065e0* sys)
 {
     MatchPhantoms* excluded = world->GetValue();
     if (excluded) {
@@ -9319,7 +9318,7 @@ struct PendingOp {
 };
 
 
-static __declspec(noinline) void SyncOverlap(PhantomC944* phantom,CollidableC944* collidable,hkpCollisionFilter* filter)
+static void SyncOverlap(PhantomC944* phantom,CollidableC944* collidable,hkpCollisionFilter* filter)
 {
     FilterResult added = phantom->GetFilterResult(collidable);
     typedef FilterResult (__thiscall* CollidableFilterCall)(hkpCollidableCollidableFilter*, const CollidableC944*, const CollidableC944*);
@@ -9869,7 +9868,7 @@ void* Mgr::hkpWorld_addConstraint(Item* constraint)
 // src: HAVOK_LIB 0x00c927c0
 // pdb: enumerateAllEntitiesInWorld | hkpWorld.obj | retail, upstream name already matches, high
 // pdb params: world, sys
-static __declspec(noinline) unsigned char enumerateAllEntitiesInWorld(MatchWorld* world, FUN_00d065e0* sys)
+static unsigned char enumerateAllEntitiesInWorld(MatchWorld* world, FUN_00d065e0* sys)
 {
     enumerateAllInactiveEntitiesInWorld(world, sys);
     unsigned char active = enumerateAllActiveEntitiesInWorld(world, sys).value;
@@ -9879,7 +9878,7 @@ static __declspec(noinline) unsigned char enumerateAllEntitiesInWorld(MatchWorld
 
 MatchWorld* volatile g_matchWorld;
 FUN_00d065e0* volatile g_matchSystem;
-volatile unsigned char g_matchResult;
+unsigned char g_matchResult;
 void CallMatchSystem() { g_matchResult = enumerateAllEntitiesInWorld(g_matchWorld, g_matchSystem); }
 
 namespace fnv_00c982c0 {
@@ -10207,7 +10206,6 @@ void World::hkpWorld_getPenetrations(Collidable* collA, const QueryCollisionInpu
     if (pos1 < ms1.m_capacityMinus16.m_storage) {
         ((MonitorCommand*)pos1)->m_name = str_010c68ec;
         ((MonitorCommand*)pos1)->m_category = str_010c6748;
-        _ReadWriteBarrier();
         unsigned int t;
         __asm {
             rdtsc
@@ -10233,7 +10231,6 @@ void World::hkpWorld_getPenetrations(Collidable* collA, const QueryCollisionInpu
     char* pos2 = ms2.m_end.m_storage;
     if (pos2 < ms2.m_capacityMinus16.m_storage) {
         ((MonitorCommand*)pos2)->m_name = str_010c68dc;
-        _ReadWriteBarrier();
         unsigned int t;
         __asm {
             rdtsc
@@ -10266,7 +10263,6 @@ void World::hkpWorld_getPenetrations(Collidable* collA, const QueryCollisionInpu
     char* pos3 = ms3.m_end.m_storage;
     if (pos3 < ms3.m_capacityMinus16.m_storage) {
         ((MonitorCommand*)pos3)->m_name = str_01076f38;
-        _ReadWriteBarrier();
         unsigned int t;
         __asm {
             rdtsc
@@ -10645,8 +10641,6 @@ void S97_World::hkpWorld_getClosestPoints(const S97_Collidable* collA, const S97
     }
 
 namespace fnv_00c91f70 {
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" unsigned __int64 __rdtsc();
 
 extern "C" void _ReadWriteBarrier();
@@ -11725,7 +11719,6 @@ static __forceinline void Sbp_initArray(Sbp_Island**& data, int& size, int& cap,
     size = n;
     Sbp_Router* r = Sbp_router();
     Sbp_Allocator* heap = r->unk10;
-    _ReadWriteBarrier();
     data = size ? Sbp_bufAlloc<Sbp_Island*>(heap, size) : 0;
     cap = size ? size : 0x80000000;
 }
@@ -12675,13 +12668,10 @@ __forceinline bhkRefObject* CreateRefObject()
     if (obj != 0) {
         obj->Initialize();
         *(const void**)obj = (const void*)&DAT_0108febc;
-        _ReadWriteBarrier();
         const int inc = 1;
         *(unsigned int*)((char*)obj + 12) = 0;
         DAT_01268188 += inc;
-        _ReadWriteBarrier();
         *(const void**)obj = (const void*)DAT_010c5ce4;
-        _ReadWriteBarrier();
         DAT_01268318 += inc;
     }
     else

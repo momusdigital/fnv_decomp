@@ -2,14 +2,11 @@
 typedef ::__m128 LocalM128;
 // hkpsolver_gs_nogs_ctx_variant.cpp: context variant of hkpsolver_gs_nogs_variant.cpp (integration 2026-10-31), the same skeleton
 // for 0x00d8d030, whose declarations clash with the types 0x00d8aac0 brings into that unit (/GS-, VS2008 RTM as the verifier).
-// src/havok/physics/constraintsolver/solve/hkpsolver_gs_nogs_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/constraintsolver/solve/hkpsolver.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/constraintsolver/solve/hkpsolver_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
 #include "fnv_asm_helpers.h"
-// src/havok/physics/constraintsolver/solve/hkpsolver.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/solve/hkpsolver.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/solve/hkpsolver.cpp
 extern unsigned char DAT_011b9434[128];
 int __cdecl Hkpsolver_GetIndexedValue_00d921d0(const signed char* index);
 typedef ::__m128 LocalM128;

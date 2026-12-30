@@ -1,7 +1,5 @@
 
-// src/fallout_shared/bgsdecalmanager_ob1_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /GF /Ob1 (unit src/fallout_shared/bgsdecalmanager.cpp lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout_shared/bgsdecalmanager_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/BSCullingProcess.h"
 #include "../../include/NiCullingProcess.h"

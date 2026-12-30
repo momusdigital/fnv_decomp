@@ -249,7 +249,7 @@ __forceinline NiBSplineCompTransformInterpolator* NewCompTransform()
     {
         reinterpret_cast<SplineTransformOperations*>(result)->NiBSplineTransformInterpolator_ctor(0, 0xffff, 0xffff, 0xffff, 0);
         // Keep vtable installation before the range stores, as in the original constructor.
-        *reinterpret_cast<volatile int*>(result) = (int)&DAT_0109991c;
+        *reinterpret_cast<int*>(result) = (int)&DAT_0109991c;
         volatile float* ranges = result->m_afCompScalars;
         ranges[0] = NI_INFINITY;
         ranges[1] = NI_INFINITY;

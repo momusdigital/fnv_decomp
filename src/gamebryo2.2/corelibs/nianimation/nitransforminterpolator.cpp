@@ -922,7 +922,7 @@ void NiTransformInterpolator::LoadBinary(NiStream& kStream)
     bPose = !m_spData.m_pObject && !m_kTransformValue.IsMarkedInvalid();
 }
 
-__declspec(noinline) bool NiPoint3::operator!=(const NiPoint3& p)
+bool NiPoint3::operator!=(const NiPoint3& p)
 {
     return !(x == p.x && y == p.y && z == p.z);
 }

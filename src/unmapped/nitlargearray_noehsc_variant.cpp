@@ -1,10 +1,7 @@
 #include "../../include/NiTLargeArray.h"
 
-// src/unmapped/nitlargearray_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /Gy (unit src/unmapped/nitlargearray.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/unmapped/nitlargearray_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 #include "../../include/MemoryManager.h"
 #include "../../include/NiFixedString.h"
 

@@ -1,4 +1,4 @@
-// Source layout: NiObjectNET. PC corrections are in generate_headers.py.
+// Source layout: NiObjectNET.
 #ifndef FNV_NITRANSFORMDATA_FNV_NIOBJECTNET_H
 #define FNV_NITRANSFORMDATA_FNV_NIOBJECTNET_H
 

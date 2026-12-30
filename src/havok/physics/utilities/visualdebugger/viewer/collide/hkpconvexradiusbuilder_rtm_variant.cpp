@@ -1,8 +1,6 @@
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder_rtm_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /O2 /GS /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp
 
 #include "../../../../../../../include/hkAabb.h"
 #define FNV_TRANSFORM_NO_SSE
@@ -51,7 +49,7 @@ struct PlaneArray
 // pdb: _addBoundingPlanes | hkpConvexRadiusBuilder.obj | retail, object-file gap fill, high
 // pdb params: s, extraRadius, planes
 // pdb locals: aabb
-static __declspec(noinline) void _addBoundingPlanes(Shape* s, PlaneArray* planes, float radius)
+static void _addBoundingPlanes(Shape* s, PlaneArray* planes, float radius)
 {
     // getBounds fills uninitialized output storage; do not invoke hkAabb::hkAabb().
     __m128 boundsStorage[sizeof(hkAabb) / sizeof(__m128)];

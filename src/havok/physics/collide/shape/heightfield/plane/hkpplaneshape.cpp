@@ -1,6 +1,5 @@
 
-// src/havok/physics/collide/shape/heightfield/plane/hkpplaneshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/plane/hkpplaneshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/plane/hkpplaneshape.cpp
 
 // Keep the non-byte intrinsic lanes used by this unit's original /GS code.
 #define _INCLUDED_MM2
@@ -229,7 +228,6 @@ static __forceinline void TimerMark(const char* name, volatile unsigned int& t)
         h->m_commandAndMonitor = name;
         _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
-        _ReadWriteBarrier();
         h->m_time0 = t;
         s->m_end.m_storage = (char*)(h + 1);
     }
@@ -306,7 +304,7 @@ HkBoolD55 PlaneShapeD55::hkpPlaneShape_castRayImpl(const RayInputD55& input, Ray
 {
     union
     {
-        volatile unsigned int t;
+        unsigned int t;
         float d;
     } u;
     TimerScopeD55 timer("TtrcPlane", u.t);

@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nicollision/niobbnode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niobbnode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niobbnode.cpp
 
 #include "../../../../include/NiOBBNode.h"
 #include "../../../../include/NiPoint3.h"
@@ -679,7 +678,6 @@ int OBBLeaf::NiOBBNode_BoxBoxCollision(OBBLeaf* pTestNode, int pkRoot0, int pkRo
     return 0;
 }
 
-extern "C" void _ReadWriteBarrier(void);
 struct Depth
 {
     int value;
@@ -764,7 +762,6 @@ int RayTree::Intersect(RayTree* pOther, void* a2, void* a3, void* a4, void* a5, 
             if (!child || !m_0x84)
             {
                 int result = NiOBBNode_BoxBoxCollision(pOther, a2, a3, a4, a5, a10);
-                _ReadWriteBarrier();
                 return result;
             }
             static_cast<volatile int&>(aiDepthA) = aiDepthA - 1;

@@ -1,6 +1,5 @@
 
-// src/havok/physics/dynamics/constraint/hkpconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/hkpconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/hkpconstraintdata.cpp
 
 #include "../../../../../include/hkpAngConstraintAtom.h"
 #include "../../../../../include/hkpAngFrictionConstraintAtom.h"
@@ -29,7 +28,6 @@ int __stdcall hkpConstraintData_GetA(int a)
     return a;
 }
 
-extern "C" void _ReadWriteBarrier(void);
 struct GenericConstraintAtomScheme
 {
     int maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps;
@@ -41,7 +39,6 @@ inline void addSolverSchema(GenericConstraintAtomScheme* info, int schema, int r
     info->sizeOfSchemas += schema;
     info->numSolverResults += results;
     info->numSolverElemTemps += temps;
-    _ReadWriteBarrier();
 }
 extern "C" void _ReadBarrier();
 extern "C" void _WriteBarrier();
@@ -185,13 +182,11 @@ void __cdecl hkpConstraintData_getConstraintInfoUtil(const hkpConstraintAtom* at
         if (tempsDelta == 3)
         {
             infoOut->numSolverElemTemps += 3;
-            _ReadWriteBarrier();
             cursor += 16;
         }
         else
         {
             infoOut->numSolverElemTemps += 9;
-            _ReadWriteBarrier();
             cursor += 80;
         }
     }

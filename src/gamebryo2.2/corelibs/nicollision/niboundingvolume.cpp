@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nicollision/niboundingvolume.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niboundingvolume.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niboundingvolume.cpp
 
 struct S_00e9cb10_BinStream;
 typedef unsigned int (*S_00e9cb10_WriteFn)(S_00e9cb10_BinStream*, const void*, unsigned int, unsigned int*,

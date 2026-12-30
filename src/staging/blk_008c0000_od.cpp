@@ -4,8 +4,7 @@
 
 #include "../../include/ProcessLists.h"
 
-// src/staging/blk_008c0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_008c0000_od.cpp: functions whose original source file is not known yet
 
 #include <stddef.h>
 #include "../../include/TopicInfoArray.h"
@@ -1966,7 +1965,7 @@ bool FUN_008ca940_cls::PopNode(FUN_008ca940_node** apNode)
 
     while (1)
     {
-        if (BSAtomicCompareExchange((long volatile*)&m_04, 0, 1) == 0)
+        if (BSAtomicCompareExchange((long*)&m_04, 0, 1) == 0)
         {
             ProgramFlow();
             if (m_08 != 0)
@@ -1982,7 +1981,7 @@ bool FUN_008ca940_cls::PopNode(FUN_008ca940_node** apNode)
                 *apNode = 0;
             }
             ProgramFlow();
-            BSAtomicCompareExchange((long volatile*)&m_04, 1, 0);
+            BSAtomicCompareExchange((long*)&m_04, 1, 0);
             break;
         }
     }

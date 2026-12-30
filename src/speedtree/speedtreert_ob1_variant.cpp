@@ -166,12 +166,9 @@ inline CVec3::CVec3(float fx, float fy, float afDepth)
 }
 
 
-// src/speedtree/speedtreert_ob1_variant.cpp - flag-variant unit created 2026-10-25 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/speedtree/speedtreert.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/speedtree/speedtreert_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/speedtree/speedtreert.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/speedtree/speedtreert.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/speedtree/speedtreert.cpp
 struct FUN_00b02e00_class
 {
     void UpdateFields_00b02e00();

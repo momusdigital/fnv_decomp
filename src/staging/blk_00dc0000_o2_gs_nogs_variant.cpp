@@ -1,10 +1,7 @@
 
-// src/staging/blk_00dc0000_o2_gs_nogs_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/staging/blk_00dc0000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00dc0000_o2_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00dc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00dc0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 struct FUN_00dd4b10_struct
 {
@@ -547,7 +544,7 @@ struct IniTokenStream
 };
 extern "C" void ReadIniLine(void);
 // src: HAVOK_LIB 0x00dcc240
-static __declspec(noinline) unsigned short readInteger64(IniTokenStream* stream, unsigned char* negative)
+static unsigned short readInteger64(IniTokenStream* stream, unsigned char* negative)
 {
     *negative = 0;
     ReadIniLine();
@@ -600,7 +597,7 @@ struct S_00dcc790_Class
 };
 extern "C" void __cdecl SkipWhitespace(void);
 // src: HAVOK_LIB 0x00dcc240
-static __declspec(noinline) unsigned short readInteger64(unsigned char* ok, S_00dcc240_Reader* reader)
+static unsigned short readInteger64(unsigned char* ok, S_00dcc240_Reader* reader)
 {
     *ok = 0;
     SkipWhitespace();
@@ -624,7 +621,7 @@ struct FUN_00dcc8a0_Class
 
     FUN_00dcc8a0_Class* __thiscall ParseSignedInt(FNVInt64* out);
 };
-static __declspec(noinline) FNVInt64 S_00dcc8a0_ParseInt(S_00dcc8a0_Handle h, unsigned char* neg)
+static FNVInt64 S_00dcc8a0_ParseInt(S_00dcc8a0_Handle h, unsigned char* neg)
 {
     *neg = 0;
     S_00dcc8a0_Reader* reader = h.reader;
@@ -650,7 +647,7 @@ inline bool Space285(char c)
 {
     return c == ' ' || c == '\t' || c == '\r' || c == '\n';
 }
-static __declspec(noinline) void SkipWhitespace285(Stream285* stream)
+static void SkipWhitespace285(Stream285* stream)
 {
     char buffer[64];
     stream->BeginPeek(64);

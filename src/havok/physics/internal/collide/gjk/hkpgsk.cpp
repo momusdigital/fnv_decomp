@@ -4,8 +4,7 @@
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit defines its own form
 #define FNV64_HKVECTOR4_OWN_COPY   // this unit defines its own hkVector4 copy form
 
-// src/havok/physics/internal/collide/gjk/hkpgsk.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/hkpgsk.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/hkpgsk.cpp
 
 // Preserve the original intrinsic type; the SDK union changes alias analysis.
 #ifndef _INCLUDED_MM2
@@ -471,7 +470,7 @@ struct Tri
 // Computes the signed distance from point to the plane of the triangle defined by tri, using ref to orient the normal.
 // @fnv 0x00da8700
 // src: GUESS 0x00da8700 (confidence: medium)
-static __declspec(noinline) hkSimdReal
+static hkSimdReal
     hkVector4_ComputeSignedTrianglePlaneDistance(const Tri* tri, hkVector4* normal, const hkVector4* ref, const hkVector4* point)
 {
     hkVector4 e0;
@@ -590,7 +589,7 @@ struct __declspec(align(16)) FUN_00da9880_cls
 // pdb params: separatingNormal, out
 void FUN_00da9880_cls::hkpGsk_convertFeatureToClosestDistance(const SpawnedSrc* separatingNormal, SpawnedDst* out)
 {
-    out->m_f20 = *(const volatile float*)((const char*)separatingNormal + 0xc);
+    out->m_f20 = *(const float*)((const char*)separatingNormal + 0xc);
     out->m_v00 = separatingNormal->m_v;
     if (m_i00 == 1)
     {
@@ -621,7 +620,7 @@ extern const signed char DAT_010cb440[];
 // For each i, when dist[a] and dist[b] are both non-negative, sets one to -1 from a dot-product test with p and v[3]; returns first index with dist > 0, else -1.
 // @fnv 0x00da8390
 // src: GUESS 0x00da8390 (confidence: low)
-static __declspec(noinline) int __cdecl hkVector4_ProcessEntries_00da8390(const hkVector4* apVertices, const hkVector4* apPoint,
+static int __cdecl hkVector4_ProcessEntries_00da8390(const hkVector4* apVertices, const hkVector4* apPoint,
                                                      float* apDistances)
 {
     for (int i = 0; i < 3; ++i)
@@ -697,7 +696,7 @@ int __cdecl hkLineSegmentUtil_closestLineSegLineSeg(const hkVector4& A, const hk
 // Finds the closest points of two edges, builds a plane from their cross product (using oldNormal if near-parallel), and stores the point and plane.
 // @fnv 0x00da8820
 // src: GUESS 0x00da8820 (confidence: medium)
-static __declspec(noinline) void __cdecl hkVector4_ComputeEdgeContactPlane(hkVector4* edgeA, hkVector4* edgeB,
+static void __cdecl hkVector4_ComputeEdgeContactPlane(hkVector4* edgeA, hkVector4* edgeB,
                                                       const hkVector4& oldNormal, hkVector4& pointOut,
                                                       hkVector4& planeOut)
 {
@@ -1649,7 +1648,7 @@ struct Int4
 // Weights the point against three face normals of a 4-vertex shape; returns -1, a face index, or the FUN_00da8390 result when two best distances are close.
 // @fnv 0x00da8fb0
 // src: GUESS 0x00da8fb0 (confidence: low)
-static __declspec(noinline) int Hkpgsk_ProcessEntries_00da8fb0(const hkVector4* vertices, const hkVector4* point, float orient)
+static int Hkpgsk_ProcessEntries_00da8fb0(const hkVector4* vertices, const hkVector4* point, float orient)
 {
     __m128 e21 = _mm_sub_ps(vertices[2].m_vComponents, vertices[1].m_vComponents);
     __m128 e02 = _mm_sub_ps(vertices[0].m_vComponents, vertices[2].m_vComponents);
@@ -2080,7 +2079,7 @@ class GapSolver
 };
 
 // src: GUESS 0x00da8390 (confidence: low)
-static __declspec(noinline) int hkVector4_ProcessEntries_00da8390(const GapVector& point, const GapVector* tetra, GapVector& weights)
+static int hkVector4_ProcessEntries_00da8390(const GapVector& point, const GapVector* tetra, GapVector& weights)
 {
     for (int i = 0; i < 3; ++i)
     {
@@ -2108,7 +2107,7 @@ static __declspec(noinline) int hkVector4_ProcessEntries_00da8390(const GapVecto
     return -1;
 }
 // src: GUESS 0x00da8fb0 (confidence: low)
-static __declspec(noinline) int Hkpgsk_ProcessEntries_00da8fb0(const GapVector& point, const GapVector* tetra, float sign)
+static int Hkpgsk_ProcessEntries_00da8fb0(const GapVector& point, const GapVector* tetra, float sign)
 {
     GapRotation normals;
     GapVector e0, e1, e2;
@@ -2790,7 +2789,7 @@ struct CollisionPlanes
     __m128 reference160;
     int unk170;
     int lastSegment174;
-    __declspec(noinline) int TestTriangleOrientationAndSwapVertices(const AlignedPoint* point, AlignedPoint* triangle, int mode);
+    int TestTriangleOrientationAndSwapVertices(const AlignedPoint* point, AlignedPoint* triangle, int mode);
     int __thiscall ClipPolygonAgainstSegment(AlignedPoint* segment, AlignedPoint* polygon, int* volatile segmentCount,
                                 int* polygonCount, char recomputeNormal, int segmentIndex);
 };

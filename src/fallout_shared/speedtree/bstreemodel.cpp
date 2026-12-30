@@ -24,8 +24,7 @@
 #include "../../../include/bhkCollisionObject.h"
 #include "../../../include/NiAlphaProperty.h"
 
-// src/fallout_shared/speedtree/bstreemodel.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreemodel.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreemodel.cpp
 
 // Runs the destructor and, when bit 0 of flags is set, frees the object with operator delete, then returns this.
 // @fnv 0x006667d0

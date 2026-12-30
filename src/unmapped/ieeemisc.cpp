@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 int FUN_00ec75b1(double value);
 int FUN_00ec7595(double value);

@@ -7,8 +7,7 @@
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit keeps the out-of-line hkVector4 form
 
-// src/havok/physics/collide/shape/deprecated/multisphere/hkpmultisphereshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/multisphere/hkpmultisphereshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/multisphere/hkpmultisphereshape.cpp
 
 // Preserve the float-only SIMD representation used by this unit: MSVC 2008
 // treats the CRT's byte-array SIMD members as /GS buffers.
@@ -137,7 +136,7 @@ extern LocalM128 DAT_010ec7f0;
 // pdb: getBestHit | hkpMultiSphereShape.obj | retail, upstream name already matches, high
 // pdb params: m_spheres, m_numSpheres, dist, sphereIndex, nhit, input, results
 // pdb locals: bestDist
-static __declspec(noinline) int getBestHit(Out* out, const Sph* spheres, const float* fracs, const int* ids,
+static int getBestHit(Out* out, const Sph* spheres, const float* fracs, const int* ids,
                                              int count, const Ray* ray)
 
 {
@@ -311,7 +310,7 @@ static inline LocalM128 Sph_sum3(LocalM128 t)
 // src: XBOX_PDB 0x00d2a960
 // pdb: castRayInternal | hkpMultiSphereShape.obj | retail, upstream name already matches, high
 // pdb params: input, m_spheres, m_numSpheres, distOut, indexOut
-static __declspec(noinline) int castRayInternal(const Sph_Seg* input, const Sph_V* m_spheres, int m_numSpheres, int* distOut,
+static int castRayInternal(const Sph_Seg* input, const Sph_V* m_spheres, int m_numSpheres, int* distOut,
                                              float* indexOut)
 {
     union

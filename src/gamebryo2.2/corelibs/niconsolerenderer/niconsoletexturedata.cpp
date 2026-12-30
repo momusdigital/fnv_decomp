@@ -1,7 +1,6 @@
 extern "C" void* const DAT_010a080c[];
 
 #include "../../../../include/NiRefObject.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 
 struct NiTexture_RendererData : NiRefObject

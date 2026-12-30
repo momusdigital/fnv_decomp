@@ -5,12 +5,9 @@
 #define FNV64_HKVECTOR4_OWN_ADD4_consthkVector4
 #define FNV64_HKVECTOR4_OWN_MUL4_consthkVector4
 
-// src/havok/physics/dynamics/constraint/chain/powered/hkppoweredchaindata_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/dynamics/constraint/chain/powered/hkppoweredchaindata_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp
 #include "../../../../../../../include/hkpPoweredChainData.h"
 #include "../../../../../../../include/hkArray.h"
 #include "../../../../../../../include/hkMemoryRouter.h"
@@ -125,7 +122,7 @@ __declspec(align(16)) extern const float DAT_010c44d0[4];
 
 // @fnv 0x00e3b680
 // src: GUESS 0x00e3b680 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00e3b680(const Vec4& b, const Vec4& a, Vec4& r)
+static void Object_UpdateFields_00e3b680(const Vec4& b, const Vec4& a, Vec4& r)
 {
     {
         __m128 v1 = reinterpret_cast<const __m128&>(a);

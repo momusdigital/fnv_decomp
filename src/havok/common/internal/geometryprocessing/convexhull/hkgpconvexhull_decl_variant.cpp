@@ -5,12 +5,9 @@
 #include "../../../../../../include/NiPoint3.h"
 
 
-// src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_decl_variant.cpp - declaration variant unit created 2026-10-24 by decl_variants.py for paused function 0x00d7b330: the skeleton of src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp
-// with declarations corrected to what the original code does (unit:     void FUN_00d7b330(int a1, int a2, float a3); ->     bool FUN_00d7b330(int a1, int a2, float a3);; unit: void __cdecl FUN_00d78ea0(int first, ArgPair* apPairs, int cou -> void* __cdecl FUN_00d78ea0(int first, ArgPair* apPairs, int co). Move the function to its real unit once
-// that unit declares it this way.
+// src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp
 struct FUN_00d74dd0_Class
 {
     void* m_00;
@@ -908,12 +905,12 @@ class FUN_00d74d40_cls
   public:
     unsigned char m_00;
     float m_04;
-    volatile unsigned char m_08;
-    volatile unsigned char m_09;
-    volatile unsigned char m_0a;
-    volatile unsigned char m_0b;
-    volatile unsigned char m_0c;
-    volatile unsigned char m_0d;
+    unsigned char m_08;
+    unsigned char m_09;
+    unsigned char m_0a;
+    unsigned char m_0b;
+    unsigned char m_0c;
+    unsigned char m_0d;
 
     FUN_00d74d40_cls* hkgpConvexHull_BuildConfig_BuildConfig();
 };
@@ -1686,8 +1683,8 @@ struct D78ea0Item
     ItemData528* data;
     int unk0c;
     D78ea0Child* m10;
-    __declspec(noinline) D78ea0Key* GetValue_00d74e00();
-    __declspec(noinline) int EvaluateValue_00d75050();
+    D78ea0Key* GetValue_00d74e00();
+    int EvaluateValue_00d75050();
 
     void ProcessState_00d76120(int a1, D78ea0Arr* arr);
 };

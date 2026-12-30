@@ -1,7 +1,6 @@
 #include "../../../../../../include/hkArray.h"
 
-// src/havok/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/setup/hkpconstraintsolversetup.cpp
 
 // Exe 0x00d883c0 FUN_00d883c0: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
@@ -36,8 +35,8 @@ void __cdecl hkpConstraintSolverSetup_subSolve(hkpConstraintSolverResources* s, 
         s->m_schemas[0].m_pValues = s->m_schemas[0].m_pRayStart;
         s->m_schemas[1].m_pValues = s->m_schemas[1].m_pRayStart;
     }
-    volatile float* p = reinterpret_cast<volatile float*>(s->m_schemas[2].m_pValues);
-    while (p < reinterpret_cast<volatile float*>(s->m_schemas[2].m_pTileTemplate))
+    volatile float* p = reinterpret_cast<float*>(s->m_schemas[2].m_pValues);
+    while (p < reinterpret_cast<float*>(s->m_schemas[2].m_pTileTemplate))
     {
         *p = 0.0f;
         ++p;

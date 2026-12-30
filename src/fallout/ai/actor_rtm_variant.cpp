@@ -1,5 +1,4 @@
-// src/fallout/ai/actor_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout/ai/actor.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/fallout/ai/actor_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // BaseForm_actor: local type (was include/BaseForm.h, which had no evidence of one real class); its methods are 0x00401170 TESForm::GetFormType
 class BaseForm_actor

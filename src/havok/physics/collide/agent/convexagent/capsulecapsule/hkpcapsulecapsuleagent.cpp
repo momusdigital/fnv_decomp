@@ -42,8 +42,7 @@ extern "C" LocalM128 _mm_shuffle_ps(LocalM128, LocalM128, unsigned int);
 #include "../../../../../../../include/hkpShape.h"
 #include "../../../../../../../include/hkpSphereRepShape.h"
 
-// src/havok/physics/collide/agent/convexagent/capsulecapsule/hkpcapsulecapsuleagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/capsulecapsule/hkpcapsulecapsuleagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/capsulecapsule/hkpcapsulecapsuleagent.cpp
 
 struct Callback
 {
@@ -171,7 +170,7 @@ void __cdecl hkCollideCapsuleUtilClostestPointCapsVsCaps(const void* a, float fr
 // pdb: getClosestPointInternal | hkpCapsuleCapsuleAgent.obj | retail, object-file gap fill, high
 // pdb params: bodyA, bodyB, input, cpoint
 // pdb locals: pB, pA
-static __declspec(noinline) void __cdecl getClosestPointInternal_00d3b8e0(TransformInput* bodyA, TransformInput* bodyB, const BlendParameter* input, int cpoint)
+static void __cdecl getClosestPointInternal_00d3b8e0(TransformInput* bodyA, TransformInput* bodyB, const BlendParameter* input, int cpoint)
 {
     JointTransform* firstBone = bodyA->bone;
     JointTransform* secondBone = bodyB->bone;
@@ -473,9 +472,7 @@ static __forceinline void TimerMark(const char* name, volatile unsigned int& t)
     {
         TimerCommand_flat* h = (TimerCommand_flat*)s->m_end.m_storage;
         h->m_commandAndMonitor = name;
-        _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
-        _ReadWriteBarrier();
         h->m_time0 = t;
         s->m_end.m_storage = (char*)(h + 1);
     }

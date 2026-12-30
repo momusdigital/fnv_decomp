@@ -1,10 +1,7 @@
 
-// src/havok/physics/collide/shape/convex/convextransform/hkpconvextransformshape_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/collide/shape/convex/convextransform/hkpconvextransformshape.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/shape/convex/convextransform/hkpconvextransformshape_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/shape/convex/convextransform/hkpconvextransformshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/convextransform/hkpconvextransformshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/convextransform/hkpconvextransformshape.cpp
 #include "../../../../../../../include/V4.h"
 #include "../../../../../../../include/hkBool.h"
 #include "../../../../../../../include/hkpConvexTransformShape.h"
@@ -96,7 +93,6 @@ struct Cls_00d5d800
 extern "C" unsigned long DAT_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern const char str_010d1074[];
 extern const char str_010c41f8[];
 struct hkVector4Rot : public hkVector4
@@ -171,8 +167,7 @@ static __forceinline void timer_begin(const char* name)
     if (ptr < stream->m_capacityMinus16.m_storage)
     {
         *(const char**)ptr = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(ptr + 4) = t;
         ptr += 12;
         stream->m_end.m_storage = ptr;

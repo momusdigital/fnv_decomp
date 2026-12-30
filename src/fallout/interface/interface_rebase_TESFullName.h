@@ -1,4 +1,4 @@
-// Source layout: TESFullName. PC corrections are in generate_headers.py.
+// Source layout: TESFullName.
 #ifndef FNV_INTERFACE_REBASE_IFNV_EARLY_FOLDED_FNV_TESFULLNAME_H
 #define FNV_INTERFACE_REBASE_IFNV_EARLY_FOLDED_FNV_TESFULLNAME_H
 #include "interface_rebase_layout_support.h"

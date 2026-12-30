@@ -1151,8 +1151,8 @@ void __thiscall FUN_00a70f60_Obj::NiCamera_CopyMembers(NiCamera* pkDest, int kCl
 
     pkDest->m_kViewFrustum = source->m_kViewFrustum;
 
-    volatile int* sourceValues = reinterpret_cast<volatile int*>(reinterpret_cast<char*>(source) + 0x100);
-    volatile int* destinationValues = reinterpret_cast<volatile int*>(reinterpret_cast<char*>(pkDest) + 0x100);
+    volatile int* sourceValues = reinterpret_cast<int*>(reinterpret_cast<char*>(source) + 0x100);
+    volatile int* destinationValues = reinterpret_cast<int*>(reinterpret_cast<char*>(pkDest) + 0x100);
 
     destinationValues[0] = sourceValues[0];
     destinationValues[1] = sourceValues[1];

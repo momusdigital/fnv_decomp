@@ -1,4 +1,4 @@
-// Source layout: BaseFormComponent. PC corrections are in generate_headers.py.
+// Source layout: BaseFormComponent.
 #ifndef FNV_BASEFORMCOMPONENT_H
 #define FNV_BASEFORMCOMPONENT_H
 #include "processlists_layout_support.h"

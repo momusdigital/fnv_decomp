@@ -1,11 +1,8 @@
 #include "../../include/NiTArray.h"
 
-// src/staging/blk_00ca0000_o2_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/staging/blk_00ca0000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00ca0000_o2_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00ca0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ca0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/AutoMemContext.h"
 #include "../../include/NiPointer.h"
@@ -1038,7 +1035,7 @@ struct RefEntryObject
 {
     virtual void Unknown();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void IncRefCount()
     {
         InterlockedIncrement(&referenceCount);
@@ -2714,15 +2711,15 @@ class CAC680Object
 // Rect-like record used by InitRect and its helper.
 struct FUN_00cb0ed0_rect
 {
-    volatile int m_fMinimumU;
-    volatile int m_fMinimumV;
-    volatile int m_fMaximumU;
-    volatile int m_fMaximumV;
-    volatile bool m_bValueAt0C;
+    int m_fMinimumU;
+    int m_fMinimumV;
+    int m_fMaximumU;
+    int m_fMaximumV;
+    bool m_bValueAt0C;
 };
 void __cdecl hkMonitorStream_resize(FUN_00cb0ed0_rect* pRect, int aFlag);
 void __cdecl InitRect(FUN_00cb0ed0_rect* pRect, int nLeft, int nSize);
-static __declspec(noinline) char CB1030ToLower(char c)
+static char CB1030ToLower(char c)
 {
     if (c >= 'A' && c <= 'Z')
         return (char)(c - 'A' + 'a');
@@ -5909,13 +5906,13 @@ struct WorkState
     union
     {
         int offset;
-        volatile unsigned int beginTick;
+        unsigned int beginTick;
     };
     union
     {
         unsigned int size;
         int remaining;
-        volatile unsigned int endTick;
+        unsigned int endTick;
     };
     S00cbf950_Target* volatile owner;
 };

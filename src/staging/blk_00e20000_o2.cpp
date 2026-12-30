@@ -1,7 +1,6 @@
 #include "../../include/hkArray.h"
 
-// src/staging/blk_00e20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e20000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/hkMemoryAllocator.h"
@@ -390,12 +389,12 @@ E2baaDst* __cdecl setCollector(E2baaDst* out, E2baaSrc* src, int flag)
 {
     out->unk14 = 1.0f;
     out->unk18 = 0;
-    *(volatile int*)&out->unk24 = *(volatile int*)&src->unk30;
+    *(int*)&out->unk24 = *(int*)&src->unk30;
     int iSrc30 = src->unk30;
-    *(volatile int*)&out->unk20 = (int)src;
+    *(int*)&out->unk20 = (int)src;
     out->unk28 = iSrc30;
     int iSrc24 = src->unk24;
-    *(volatile int*)&out->unk1C = (int)src;
+    *(int*)&out->unk1C = (int)src;
     out->unk50 = iSrc24;
     int v = ((src->unk20 != 0) ? -1 : 0) & flag;
     out->unk54 = (v != 0) ? v + 0x10 : 0;
@@ -1680,7 +1679,7 @@ struct Base_b4888
 {
     unsigned int unk00;
     unsigned short unk04;
-    volatile unsigned short m_06;
+    unsigned short m_06;
     volatile unsigned int m_08;
 
     Base_b4888()
@@ -2831,11 +2830,11 @@ void __cdecl nullsub_333()
 
 extern "C" unsigned int be_arg_src_e2f9(void);
 
-volatile unsigned int g_be_sink_e2f9;
+unsigned int g_be_sink_e2f9;
 
 // Swaps the byte order of x by writing its bytes in reverse into u and returning u.
 // @fnv 0x00e2f9a0
-static __declspec(noinline) unsigned int SwapByteOrder(unsigned int auiValue)
+static unsigned int SwapByteOrder(unsigned int auiValue)
 {
     unsigned int u;
     unsigned char* p = (unsigned char*)&u;
@@ -2939,7 +2938,7 @@ extern "C" unsigned short stub_val_e34b20(void);
 // Swaps the two bytes of the input unsigned short and returns the result.
 // @fnv 0x00e34b20
 // src: XBOX_PDB 0x00e34b20
-static __declspec(noinline) unsigned short delta_hkConvertEndianU16(unsigned short v)
+static unsigned short delta_hkConvertEndianU16(unsigned short v)
 {
     union SwapWordE34B20
     {
@@ -3961,7 +3960,6 @@ void hkAabbTreeRayCastUtil_struct_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short
             next->side = 0;
             next->count = leftCount;
         }
-        _ReadWriteBarrier();
         if (rightCount)
         {
 
@@ -4674,7 +4672,7 @@ TyremarkInfoView* TyremarkInfoView::hkpTyremarksInfo_hkpTyremarksInfo(const Tyre
 struct Q_cls
 {
     char m_buf[2];
-    __declspec(noinline) unsigned char HasDelimiter();
+    unsigned char HasDelimiter();
 };
 
 __declspec(noinline) unsigned char Q_cls::HasDelimiter()

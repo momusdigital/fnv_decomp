@@ -1,6 +1,5 @@
 
-// src/havok/common/base/math/vector/hkvector4.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/vector/hkvector4.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/vector/hkvector4.cpp
 
 #include "../../../../../../include/bhkCharacterController.h"
 
@@ -716,7 +715,6 @@ void __cdecl hkCollideCapsuleUtilCapsVsTri(const QueryVector* capsAPoints, float
 char __cdecl bhkCharacterController_IsShapeConsideredPenetrating(BoundingVolumeNode* apShape, int abPenetrating, char abStairsMaterialOnly, int auiShapeKey);
 typedef char(__cdecl* PredFn)(int v);
 extern PredFn bhkCharacterController_pfGetMaterialStairCallback; // src: XBOX_RETAIL_PDB 0x01267bc8 (old: DAT_01267bc8)
-extern "C" void _ReadWriteBarrier();
 extern float DAT_01011d78;
 static __forceinline float scalar(__m128 x)
 {
@@ -873,7 +871,6 @@ char __fastcall bhkCharacterController_IsStep(bhkCharacterController* controller
             origin(1) = (float)(reinterpret_cast<QueryVector*>((char*)controller + 0x5b0))[iIndex].get(1);
         }
         __m128 vLeft = origin.q;
-        _ReadWriteBarrier();
         direction.q = _mm_sub_ps(vLeft, pos.q);
         direction.q.m128_f32[2] = 0.0f;
         origin(2) += (*reinterpret_cast<float*>((char*)controller + 0x470));

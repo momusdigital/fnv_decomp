@@ -1,12 +1,9 @@
 #define FNV64_HKVECTOR4_OWN_DEFAULT
 #define FNV64_HKVECTOR4_OWN_ASSIGN
 
-// src/staging/blk_00ce0000_o2_gs_nogs_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/staging/blk_00ce0000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00ce0000_o2_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00ce0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ce0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/NiBinaryStream.h"
 #include "../../include/NiStream.h"
@@ -962,7 +959,6 @@ extern char DAT_010cb81c[];
 extern char DAT_010c41f8[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 __forceinline void CE0020TimerMark(const char* pTag)
 {
     CE0020Buffer* pBuffer = (CE0020Buffer*)TlsGetValue(DAT_0126835c);
@@ -970,8 +966,7 @@ __forceinline void CE0020TimerMark(const char* pTag)
     if (pEvent < pBuffer->m_pRecordEnd)
     {
         pEvent->m_pTag = pTag;
-        _ReadWriteBarrier();
-        volatile unsigned int uiStamp = (unsigned int)__rdtsc();
+        unsigned int uiStamp = (unsigned int)__rdtsc();
         pEvent->m_uiEventId = uiStamp;
         pBuffer->m_pHead = pEvent + 1;
     }
@@ -1055,7 +1050,6 @@ class SerializableCF42
 // bhkVelocityConstraintMotor ctor (hkpVelocityConstraintMotor chain):
 // vptr(0), memSizeAndFlags(4), referenceCount(6), motor type(8), min/max force, tau, damping, velocity-clamp bool.
 const void* DAT_010cc0ec[];
-extern "C" void _ReadWriteBarrier();
 class FUN_00cf43b0
 {
   public:
@@ -1190,7 +1184,7 @@ __forceinline void hkVector4::setSqrtInverse4(const hkVector4& v)
 
 // @fnv 0x00ce2a50
 // src: GUESS 0x00ce2a50 (confidence: low)
-static __declspec(noinline) void hkVector4_ComputeValues_00ce2a50(hkVector4* a, hkVector4* b)
+static void hkVector4_ComputeValues_00ce2a50(hkVector4* a, hkVector4* b)
 {
     hkVector4 len2;
     SimdReal la = a->lengthSquared3SimdCall();
@@ -1301,7 +1295,7 @@ extern "C" __m128* cf8b60_quat(void);
 // src: XBOX_RETAIL_PDB 0x00cf8b60
 // pdb: setRotationAroundCentreOfMass | hkpSimulation.obj | retail, object-file gap fill, high
 // pdb params: rb, newRotation
-static __declspec(noinline) void setRotationAroundCentreOfMass(TransformOwner* rb, __m128* newRotation)
+static void setRotationAroundCentreOfMass(TransformOwner* rb, __m128* newRotation)
 {
     SubMatrix* m = &rb->m_matrix;
     m->hkRotation_set((const float*)newRotation);

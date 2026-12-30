@@ -1,6 +1,5 @@
 
-// src/havok/common/base/system/io/ostream/hkostream.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/ostream/hkostream.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/ostream/hkostream.cpp
 
 #include "../../../../../../../include/NiBinaryStream.h"
 #include "../../../../../../../include/NiStream.h"
@@ -433,7 +432,7 @@ struct FUN_00cc00e0
     void* vtbl;
     int m_ref;
     Old* m_pStreamWriter;
-    __declspec(noinline) ~FUN_00cc00e0();
+    ~FUN_00cc00e0();
 };
 }
 

@@ -57,7 +57,7 @@ template <class T> inline NiPointer<T>::NiPointer() : m_pObject(0) {}
 template <class T> inline NiPointer<T>::NiPointer(T* pkNew) : m_pObject(pkNew)
 {
     if (pkNew)
-        InterlockedIncrement((long volatile*)&pkNew->m_uiRefCount);
+        InterlockedIncrement((long*)&pkNew->m_uiRefCount);
 }
 template <class T> inline NiPointer<T>::operator T*() const { return m_pObject; }
 template <class T> inline T* NiPointer<T>::operator->() const { return m_pObject; }
@@ -66,11 +66,11 @@ template <class T> inline NiPointer<T>& NiPointer<T>::operator=(T* pkNew)
     T* old = m_pObject;
     if (old != pkNew)
     {
-        if (old && InterlockedDecrement((long volatile*)&old->m_uiRefCount) == 0)
+        if (old && InterlockedDecrement((long*)&old->m_uiRefCount) == 0)
             old->DeleteThis();
         m_pObject = pkNew;
         if (pkNew)
-            InterlockedIncrement((long volatile*)&pkNew->m_uiRefCount);
+            InterlockedIncrement((long*)&pkNew->m_uiRefCount);
     }
     return *this;
 }
@@ -98,7 +98,6 @@ class CloningProcess
     NiTStringPointerMap<ShaderBufferRecord*>* m_pCloneMap;
 };
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
-#pragma intrinsic(memcpy)
 extern NiBound DAT_011f4288;
 inline const NiBound& NiGeometry::GetBoundingVolume() const
 {
@@ -807,7 +806,7 @@ struct GeomFixedString
     ~GeomFixedString() throw()
     {
         if (m_handle != g_pcEmptyFixedString)
-            InterlockedDecrement((long volatile*)(m_handle - 8));
+            InterlockedDecrement((long*)(m_handle - 8));
     }
 };
 

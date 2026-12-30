@@ -438,7 +438,7 @@ FUN_00a84ef0_cls* FUN_00a84ef0_cls::FUN_00a84ef0(unsigned char acFlags)
     a84ef0_Counted* pCounted = m_pCounted;
     if (pCounted != 0)
     {
-        if (InterlockedDecrement((long volatile*)&pCounted->refCount) == 0)
+        if (InterlockedDecrement((long*)&pCounted->refCount) == 0)
         {
             pCounted->Release();
         }

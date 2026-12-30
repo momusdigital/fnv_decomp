@@ -1218,7 +1218,6 @@ const NiFixedString& Get_Ni_FAD();
 
 extern const NiPoint3 NiPoint3_ZERO;
 
-#pragma inline_depth(0)
 // @fnv 0x00649680
 // pdb: BSFaceGenAnimationData::BSFaceGenAnimationData | BSFaceGenAnimationData.obj | retail, upstream name already matches, high
 BSFaceGenAnimationData::BSFaceGenAnimationData()

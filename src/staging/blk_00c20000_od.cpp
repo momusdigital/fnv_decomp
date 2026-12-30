@@ -1,8 +1,7 @@
 extern "C" unsigned char DAT_011f6370[];
 
 
-// src/staging/blk_00c20000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c20000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/BSMultiBoundNode.h"
 #include "../../include/NiObject.h"
@@ -577,7 +576,7 @@ bool FUN_00c3fe80_Class::LockFreeMapInterface_GetAt(int aiArg1, int aiArg2, int 
                                     if (*ppOut)
                                     {
                                         obj = (char*)*ppOut;
-                                        InterlockedIncrement((long volatile*)(obj + 8));
+                                        InterlockedIncrement((long*)(obj + 8));
                                     }
                                 }
                                 {
@@ -1785,7 +1784,7 @@ struct RefObject
 {
     void* vtable;
     long unk04;
-    volatile long refCount;
+    long refCount;
 };
 struct Array
 {

@@ -1,5 +1,4 @@
-// src/staging/blk_00e40000_od_o2_nood_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00e40000_od_o2_nood_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00e40000_od_o2_nood_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
 #include "fnv_asm_helpers.h"
@@ -10,11 +9,8 @@
 typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4]; unsigned __int64 m128_u64[2]; } __m128, LocalM128;
 #include "../../include/V4.h"
 #include "../../include/hkArray.h"
-// src/staging/blk_00e40000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00e40000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/staging/blk_00e40000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e40000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// src/staging/blk_00e40000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 struct FloatLess
 {
@@ -95,7 +91,6 @@ extern "C" LocalM128 _mm_set_ps(float,float,float,float);
 extern "C" LocalM128 _mm_setr_ps(float,float,float,float);
 extern "C" LocalM128 _mm_set_ps1(float);
 extern "C" LocalM128 _mm_set_ss(float);
-extern "C" void _ReadWriteBarrier();
 extern "C" void _ReadBarrier();
 extern "C" void _WriteBarrier();
 extern "C" void _mm_store_ss(float*,LocalM128);
@@ -108,7 +103,6 @@ extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);
 struct hkQuatStore_e52d90 { LocalM128 m_vec; };
 struct Shorts_e52d90 { short a; short b; short c; };
 void __cdecl hkQuatStore_e52d90_ComputeValues_00e52d90(const unsigned short* in, hkQuatStore_e52d90* out);
-extern "C" void _ReadWriteBarrier();
 static __forceinline int readPacked(const unsigned char* q) {int a=q[0]; int b=q[1]; int c=q[2]; return ((a<<8)+b<<8)+c;}
 static __forceinline int readUpper(const unsigned char* q) {return ((q[0]<<8)+q[1]<<8)+q[2];}
 struct P1 { union { struct { int f0; int f4; int xyz[3]; int f14; }; int fields[6]; }; };
@@ -229,12 +223,9 @@ struct Cls {
   void Interpret_Thunk(P1* a1, unsigned char* p, F8* a3);
   __forceinline void interpret(P1* a1, unsigned char* p, F8* const& a3);
 };
-extern "C" void _ReadWriteBarrier();
 __forceinline int rightPacked(const unsigned char* q){return ((q[0]<<8)+q[1]<<8)+q[2];}
-extern "C" void _ReadWriteBarrier();
-__forceinline int packedLocal(const unsigned char* q){_ReadWriteBarrier(); int a=q[0]; return ((a<<8)+q[1]<<8)+q[2];}
-extern "C" void _ReadWriteBarrier();
-static __forceinline int read24(const unsigned char* q) {_ReadWriteBarrier(); int a=q[0]; int b=q[1]; int c=q[2]; return ((a<<8)+b<<8)+c;}
+__forceinline int packedLocal(const unsigned char* q){ int a=q[0]; return ((a<<8)+q[1]<<8)+q[2];}
+static __forceinline int read24(const unsigned char* q) { int a=q[0]; int b=q[1]; int c=q[2]; return ((a<<8)+b<<8)+c;}
 extern "C" LocalM128 _mm_load_ps(const float*);
 extern "C" LocalM128 _mm_add_ps(LocalM128, LocalM128);
 extern "C" LocalM128 _mm_sub_ps(LocalM128, LocalM128);

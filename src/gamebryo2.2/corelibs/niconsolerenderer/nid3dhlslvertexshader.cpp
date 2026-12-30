@@ -138,8 +138,8 @@ void __cdecl NiD3DHLSLVertexShader_RecreateRendererData()
 extern char* DAT_0109b220;
 extern unsigned int DAT_011f5fc4[];
 extern const char str_010f14a0[];
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 void __cdecl Object_DoNothing(const char*, ...);
 
 struct VS_00e972e0_Str
@@ -382,7 +382,7 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstant(NiD3DHLSLVertexShader* p
     if (!pkEntry->m_bFlag1)
     {
         if (pkEntry->m_kSecondaryString.m_kHandle != DAT_0109b220)
-            InterlockedIncrement((long volatile*)(pkEntry->m_kSecondaryString.m_kHandle - 8));
+            InterlockedIncrement((long*)(pkEntry->m_kSecondaryString.m_kHandle - 8));
         union
         {
             VS_00e972e0_Str kVariable;
@@ -405,13 +405,13 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstant(NiD3DHLSLVertexShader* p
             pkEntry->m_uiValue4 = kDesc.m_uiRegisterSpan;
             pkEntry->m_bFlag1 = true;
             if (pcVariable != DAT_0109b220)
-                InterlockedDecrement((long volatile*)(pcVariable - 8));
+                InterlockedDecrement((long*)(pcVariable - 8));
         }
         else
         {
             Object_DoNothing(str_010f14a0, pkShader->m_pszName, pcVariable);
             if (pcVariable != DAT_0109b220)
-                InterlockedDecrement((long volatile*)(pcVariable - 8));
+                InterlockedDecrement((long*)(pcVariable - 8));
             return false;
         }
     }
@@ -492,7 +492,7 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstantArray(NiD3DHLSLVertexShad
     if (!pkEntry->m_bFlag1)
     {
         if (pkEntry->m_kSecondaryString.m_kHandle != DAT_0109b220)
-            InterlockedIncrement((long volatile*)(pkEntry->m_kSecondaryString.m_kHandle - 8));
+            InterlockedIncrement((long*)(pkEntry->m_kSecondaryString.m_kHandle - 8));
         temporary.kName.m_kHandle = pkEntry->m_kSecondaryString.m_kHandle;
         VS_00e972e0_Str& kVariableName = temporary.kName;
         if (kVariableName.m_kHandle == DAT_0109b220)
@@ -516,14 +516,14 @@ bool __fastcall NiD3DHLSLVertexShader_SetShaderConstantArray(NiD3DHLSLVertexShad
         {
             Object_DoNothing(str_010f14e8, pkShader->m_pszName, pcVariable);
             if (pcVariable != DAT_0109b220)
-                InterlockedDecrement((long volatile*)(pcVariable - 8));
+                InterlockedDecrement((long*)(pcVariable - 8));
             return false;
         }
         if (pcVariable != DAT_0109b220)
-            InterlockedDecrement((long volatile*)(pcVariable - 8));
+            InterlockedDecrement((long*)(pcVariable - 8));
     }
 
-    volatile bool bSuccess = false;
+    bool bSuccess = false;
     if (orderArg.p)
     {
         unsigned int uiRegister = pkEntry->m_uiValueAt1C;

@@ -28,7 +28,7 @@ class CharacterProgression // src: XBOX_DEBUG_PDB 0x008d51f0 (first debug link o
 public:
     NiPointer<NiNode> pData;
 
-    __declspec(noinline) bool QReadyToLevelUp();
+    bool QReadyToLevelUp();
     void CharacterProgression_FinishLevelUp();
 };
 #include "../../../include/Actor.h"

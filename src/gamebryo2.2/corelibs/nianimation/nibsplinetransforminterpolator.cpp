@@ -388,12 +388,12 @@ NiBSplineInterpolator* __fastcall NiBSplineInterpolator_ctor(NiBSplineInterpolat
     self->m_spData.m_pObject = pFirst;
     if (pFirst != 0)
     {
-        pfnInterlockedIncrement((long volatile*)((char*)pFirst + 4));
+        pfnInterlockedIncrement((long*)((char*)pFirst + 4));
     }
     self->m_spBasisData.m_pObject = pSecond;
     if (pSecond != 0)
     {
-        pfnInterlockedIncrement((long volatile*)((char*)pSecond + 4));
+        pfnInterlockedIncrement((long*)((char*)pSecond + 4));
     }
     return self;
 }
@@ -410,7 +410,7 @@ void BSplineInterpolatorCalls::NiBSplineInterpolator_CopyMembers(NiBSplineInterp
     NiBSplineInterpolator* source = this;
     reinterpret_cast<InterpolatorCalls*>(source)->CopyInterpolatorFields(pkDest, kCloning);
     pkDest->m_fEndTime = source->m_fEndTime;
-    *reinterpret_cast<volatile float*>(&pkDest->m_fStartTime) = *reinterpret_cast<volatile float*>(&source->m_fStartTime);
+    *reinterpret_cast<volatile float*>(&pkDest->m_fStartTime) = *reinterpret_cast<float*>(&source->m_fStartTime);
 
     NiBSplineData* previous = *reinterpret_cast<NiBSplineData* volatile*>(&pkDest->m_spData.m_pObject);
     if (previous != source->m_spData.m_pObject)

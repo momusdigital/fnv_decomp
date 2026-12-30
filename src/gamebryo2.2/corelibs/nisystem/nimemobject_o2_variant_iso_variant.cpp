@@ -1,8 +1,6 @@
-// src/gamebryo2.2/corelibs/nisystem/nimemobject_o2_variant_iso_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/gamebryo2.2/corelibs/nisystem/nimemobject_o2_variant.cpp that match byte for byte only
-// with VC9 SP1 and /MT /O2 /GS /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/gamebryo2.2/corelibs/nisystem/nimemobject_o2_variant_iso_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/gamebryo2.2/corelibs/nisystem/nimemobject_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/gamebryo2.2/corelibs/nisystem/nimemobject.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/gamebryo2.2/corelibs/nisystem/nimemobject_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "nimemobject_decls.h"
 #include "../../../../include/NiAllocator.h"
 

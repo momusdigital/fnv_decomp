@@ -18,8 +18,7 @@ inline hkLargeBlockAllocator::Chunk* hkLargeBlockAllocator::Chunk::nextChunk() {
 inline hkLargeBlockAllocator::Chunk* hkLargeBlockAllocator::Page::getFirstChunk() { return (Chunk*)m_kRayStart; }
 inline hkLargeBlockAllocator::Chunk* hkLargeBlockAllocator::Page::getFooter() { return (Chunk*)(m_kRayEnd - sizeof(Chunk)); }
 
-// src/havok/common/base/memory/allocator/freelist/hklargeblockallocator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hklargeblockallocator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hklargeblockallocator.cpp
 
 struct FUN_00dd74b0_cls
 {

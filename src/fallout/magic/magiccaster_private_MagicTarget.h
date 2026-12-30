@@ -1,4 +1,4 @@
-// Source layout: MagicTarget. PC corrections are in generate_headers.py.
+// Source layout: MagicTarget.
 #ifndef FNV_MAGICCASTER_PRIVATE_MAGICTARGET_H
 #define FNV_MAGICCASTER_PRIVATE_MAGICTARGET_H
 

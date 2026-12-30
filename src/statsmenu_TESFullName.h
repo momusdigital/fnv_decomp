@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/TESFullName.h
-// Source layout: TESFullName. PC corrections are in generate_headers.py.
+// Source layout: TESFullName.
 #ifndef FNV_TESFULLNAME_H
 #define FNV_TESFULLNAME_H
 

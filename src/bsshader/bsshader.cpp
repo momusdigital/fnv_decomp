@@ -1764,7 +1764,6 @@ class VertexRendererView
     }
 };
 extern "C" void HasFileInArchives(const char*);
-extern "C" void _ReadWriteBarrier();
 extern "C" void BuildCachePath(char*, const char*, const char*, const char*);
 inline bool IsEmptyDirectory(const char* path)
 {
@@ -1832,7 +1831,6 @@ NiD3DVertexShader* BSShader::CompileVertexShader(const char* apFilename, const _
         pCacheEntry = DAT_011f9498->Get(apCacheName);
     if (DAT_011ae638 && !pCacheEntry)
     {
-        _ReadWriteBarrier();
         _FILETIME ftSourceTime;
         _FILETIME ftCacheTime;
         memset(&ftSourceTime, 0, sizeof(ftSourceTime));
@@ -2023,6 +2021,6 @@ NiD3DVertexShader* BSShader::CompileVertexShader(const char* apFilename, const _
 deviceError:
     BSsprintf(errorMessage, 260, (const char*)DAT_010bc784, cachePath);
 failure:
-    _ReadWriteBarrier();
+    ;
     return result;
 }

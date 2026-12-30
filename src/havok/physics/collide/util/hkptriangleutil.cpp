@@ -1,8 +1,7 @@
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit defines its own form
 #include "../../../../../include/hkBool.h"
 
-// src/havok/physics/collide/util/hkptriangleutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/util/hkptriangleutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/util/hkptriangleutil.cpp
 
 // Retain the original SIMD intrinsic type: the extra byte lanes in the CRT
 // definition change VC9 alias analysis and register allocation in this unit.

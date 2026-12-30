@@ -37,7 +37,7 @@ public:
  virtual ~GraphicsRenderer() throw();
  GraphicsRenderer() throw();
  unsigned int pad[7]; unsigned int count; unsigned int pad24; RendererPacketEntry** entries;
- __declspec(noinline) bool HasPendingPackets();
+ bool HasPendingPackets();
  static const char* NiXenonRenderer_GetD3DFormatString(_D3DFORMAT);
  char remaining[0xb80-44];
  static GraphicsRenderer* Create(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int);
@@ -547,8 +547,8 @@ struct RefObject
 	virtual void Unk00();
 	virtual void Unk04();
 	unsigned int m_uiRefCount;
-	void IncRefCount() { InterlockedIncrement((long volatile*)&m_uiRefCount); }
-	void DecRefCount() { if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0) Unk04(); }
+	void IncRefCount() { InterlockedIncrement((long*)&m_uiRefCount); }
+	void DecRefCount() { if (InterlockedDecrement((long*)&m_uiRefCount) == 0) Unk04(); }
 };
 struct FUN_00e6e6e0_shell
 {
@@ -3735,7 +3735,7 @@ struct RendererBridge {
     void InitFormats();
     bool InitializeRendererResources();
 };
-extern "C" __declspec(dllimport) long __stdcall fnv_InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall fnv_InterlockedDecrement(long*);
 extern char NiRenderedCubeMap_ms_RTTI; // src: XBOX_RETAIL_PDB 0x012708e4 (old: DAT_012708e4/g_012708e4/g_sentinel_012708e4)
 class PktRefCounted {
 public:
@@ -14429,7 +14429,7 @@ unsigned int unk8b4; State* unk8b8; void DrawMesh(Mesh*,unsigned int,unsigned in
 // This implementation incorporates earlier contributors' hash-map identification (2026-10-25).
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct ReferenceObject { virtual void Unknown(); virtual void DeleteThis(); volatile long referenceCount; };
+struct ReferenceObject { virtual void Unknown(); virtual void DeleteThis(); long referenceCount; };
 struct ReferencePtr {
     ReferenceObject* object;
     ReferencePtr(const ReferencePtr& other) : object(other.object) {

@@ -1,10 +1,8 @@
 #include "../../../../../include/hkArray.h"
-// src/havok/common/visualize/shape/hkdisplaycone_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/visualize/shape/hkdisplaycone.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/common/visualize/shape/hkdisplaycone_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/common/visualize/shape/hkdisplaycone.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaycone.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaycone.cpp
 #include <xmmintrin.h>
 struct __declspec(align(16)) Vertex
 {
@@ -74,12 +72,11 @@ struct MeshBuilder
     int unk5c;
     Vertex initialVertex;
     int unk70, unk74, unk78, unk7c;
-    volatile int segmentCount;
+    int segmentCount;
     void __thiscall InitializeGeometry();
 };
 
 #include <math.h>
-extern "C" void _ReadWriteBarrier();
 
 extern const ::__m128 DAT_010c71e0;
 
@@ -210,7 +207,6 @@ void __thiscall Cls::hkDisplayCone_generateConeVertices(ArrayRef conePoints)
     int count = m_uiItemCount;
     ::GlobalContext* context = ::hkMemoryRouter_getInstance();
     ::Allocator* ctx = context->allocator;
-    _ReadWriteBarrier();
     HArr* arr = conePoints.value;
     int capacity = arr->m_cap & 0x3fffffff;
     if (capacity < count)

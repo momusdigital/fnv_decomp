@@ -1,6 +1,5 @@
 
-// src/havok/physics/collide/shape/compound/tree/mopp/hkpmoppbvtreeshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/tree/mopp/hkpmoppbvtreeshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/tree/mopp/hkpmoppbvtreeshape.cpp
 
 #include "../../../../../../../../include/hkReferencedObject.h"
 #include "../../../../../../../../include/hkStatisticsCollector.h"
@@ -38,7 +37,7 @@ extern int DAT_010d0dac;
 // The shared headers have no constructor declarations. These initializers take the real objects;
 // the unused EDX parameter preserves the original ECX-this, stack-argument calling convention.
 // Keep the base initializer and tree destructor out of line, as called by the original constructors/deleters.
-__declspec(noinline) hkMoppBvTreeShapeBase* __fastcall hkMoppBvTreeShapeBase_ctor(hkMoppBvTreeShapeBase* self, void*, int type, const hkpMoppCode& code);
+hkMoppBvTreeShapeBase* __fastcall hkMoppBvTreeShapeBase_ctor(hkMoppBvTreeShapeBase* self, void*, int type, const hkpMoppCode& code);
 
 // @fnv 0x00d544f0
 // src: XBOX_RETAIL_PDB 0x00d544f0
@@ -193,10 +192,10 @@ extern char DAT_010d0d70;
 // pdb: hkMoppBvTreeShapeBase::hkMoppBvTreeShapeBase | hkpMoppBvTreeShape.obj | retail, object-file gap fill, high
 // pdb params: type, code
 // pdb locals: assertBuf, ostr
-__declspec(noinline) hkMoppBvTreeShapeBase* __fastcall hkMoppBvTreeShapeBase_ctor(hkMoppBvTreeShapeBase* self, void*, int type, const hkpMoppCode& code)
+hkMoppBvTreeShapeBase* __fastcall hkMoppBvTreeShapeBase_ctor(hkMoppBvTreeShapeBase* self, void*, int type, const hkpMoppCode& code)
 {
     const hkpMoppCode* src = &code;
-    reinterpret_cast<volatile short&>(self->m_referenceCount) = 1;
+    reinterpret_cast<short&>(self->m_referenceCount) = 1;
     reinterpret_cast<volatile hkUlong&>(self->m_userData) = 0;
     reinterpret_cast<int&>(self->m_type) = type;
     reinterpret_cast<volatile unsigned char&>(self->m_bvTreeType) = 0;

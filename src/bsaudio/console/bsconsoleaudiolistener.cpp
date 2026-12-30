@@ -1,4 +1,3 @@
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include "../../../include/MemoryManager.h"
 #include "../../../include/NiPoint3.h"

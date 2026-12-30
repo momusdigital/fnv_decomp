@@ -1,6 +1,4 @@
-// src/havok/common/serialize/data/native/hkdataobjectnative_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/common/serialize/data/native/hkdataobjectnative.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/serialize/data/native/hkdataobjectnative_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../../../../include/Pair.h"
 #include "../../../../../../include/hkBool.h"
@@ -101,7 +99,7 @@ struct S00dbb260_Result
 // pdb: hkNativeDataObjectImplCreate | hkDataObjectNative.obj | retail, upstream name already matches, high
 // pdb params: v, w
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) S00dbb260_Result* hkNativeDataObjectImplCreate(Pair* v, S00dbb260_World* w)
+static S00dbb260_Result* hkNativeDataObjectImplCreate(Pair* v, S00dbb260_World* w)
 {
     if (!!v->b)
     {
@@ -178,7 +176,7 @@ struct ResultDBC
     hkClass* type;
 };
 // src: XBOX_PDB 0x00dbb140
-static __declspec(noinline) ResultDBC getVariantWithMostDerivedClass(hkClass* klass, void* object, ClassLookupDBC* vtable, WorldDBC* classReg)
+static ResultDBC getVariantWithMostDerivedClass(hkClass* klass, void* object, ClassLookupDBC* vtable, WorldDBC* classReg)
 {
     ResultDBC result = {0, 0};
     if (klass && object)
@@ -217,7 +215,7 @@ class NativeDBC : public hkReferencedObject
     }
 };
 // src: XBOX_PDB 0x00dbb260
-static __declspec(noinline) NativeDBC* hkNativeDataObjectImplCreate(WorldDBC* v, Pair* w)
+static NativeDBC* hkNativeDataObjectImplCreate(WorldDBC* v, Pair* w)
 {
     if (w->b)
     {

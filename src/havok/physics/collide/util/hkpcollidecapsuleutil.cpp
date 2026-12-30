@@ -1,8 +1,7 @@
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit defines its own form
 #define FNV64_HKVECTOR4_OWN_ASSIGN   // this unit defines its own hkVector4 assign form
 
-// src/havok/physics/collide/util/hkpcollidecapsuleutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/util/hkpcollidecapsuleutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/util/hkpcollidecapsuleutil.cpp
 
 // Keep the original SIMD type: CRT byte-array lanes change /GS instrumentation.
 #define _INCLUDED_MM2
@@ -245,7 +244,7 @@ static __forceinline LocalM128 broadcastFloat(float f)
 // Computes the triangle normal scaled by p[3], builds m from the edges scaled by p[0..2] crossed with the normal (transposed), and sets m's last column from p.
 // @fnv 0x00cd6120
 // src: GUESS 0x00cd6120 (confidence: low)
-static __declspec(noinline) void hkVector4_UpdateFields_00cd6120(const float* apParams, const hkVector4* apVertices, hkVector4& normal,
+static void hkVector4_UpdateFields_00cd6120(const float* apParams, const hkVector4* apVertices, hkVector4& normal,
                                               hkMatrix4& m)
 {
     hkVector4 e1;

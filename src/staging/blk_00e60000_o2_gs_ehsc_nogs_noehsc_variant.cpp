@@ -1,12 +1,9 @@
 #include <xmmintrin.h>
 typedef ::__m128 LocalM128;
 
-// src/staging/blk_00e60000_o2_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/staging/blk_00e60000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00e60000_o2_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00e60000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e60000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/BSFaceGenMorphData.h"
 #include "../../include/_D3DFORMAT.h"
 #include "../../include/_D3DRESOURCETYPE.h"
@@ -3770,7 +3767,7 @@ struct Node
     Item* m_item;
 };
 // src: GAMEBRYO_LIB 0x00e7acb0
-__declspec(noinline) int __cdecl NiDX9SystemDesc_GetBPPFromFormat(int key)
+int __cdecl NiDX9SystemDesc_GetBPPFromFormat(int key)
 {
     switch (key)
     {
@@ -4221,7 +4218,7 @@ void e62ac0_probe_caller(void);
 //   ret
 extern int g_cn;
 extern int g_c2;
-extern float __declspec(noinline) helper()
+extern float helper()
 {
     g_cn = (g_cn * 3) << (g_c2 & 31);
     return 1.0f;

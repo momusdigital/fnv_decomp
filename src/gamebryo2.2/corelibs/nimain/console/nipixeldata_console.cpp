@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 void* __cdecl _NiMalloc_00aa1070(unsigned int size);
 

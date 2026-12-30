@@ -16,7 +16,7 @@
 #pragma pack(pop)
 #endif
 
-// Source layout: TESTopicInfo. PC corrections are in generate_headers.py.
+// Source layout: TESTopicInfo.
 #ifndef FNV_MOBILEOBJECT_TESTOPICINFO_H
 #define FNV_MOBILEOBJECT_TESTOPICINFO_H
 #include "layout_support.h"

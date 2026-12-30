@@ -1,4 +1,4 @@
-// Source layout: _WIN32_FIND_DATAA. PC corrections are in generate_headers.py.
+// Source layout: _WIN32_FIND_DATAA.
 #ifndef FNV__WIN32_FIND_DATAA_H
 #define FNV__WIN32_FIND_DATAA_H
 #include "layout_support.h"

@@ -3,14 +3,10 @@
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit defines its own form
 #define FNV64_HKVECTOR4_OWN_COPY   // this unit defines its own hkVector4 copy form
 
-// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk_gs_nogs_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk_gs_nogs_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk_gs_nogs_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk_gs_nogs_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp
 #include "../../../../../../../include/hkpAgent3Input.h"
 #include <xmmintrin.h>
 #include <math.h>
@@ -1105,7 +1101,7 @@ static __forceinline hkReal hk4dGskCalcPointVelocity(const hkMotionState* msA, c
 }
 
 // src: GUESS 0x00db49b0 (confidence: low)
-static __declspec(noinline) hkReal HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(const hkMotionState* msA, const hkMotionState* msB,
+static hkReal HkpcontinuousgskGsEhscNogsNoehsc_ComputeValues_00db49b0(const hkMotionState* msA, const hkMotionState* msB,
                                                 const hkVector4& separatingPoint, const hkVector4& separatingNormal,
                                                 const hkVector4& linearTimInfo, const hkVector4* deltaAngles, hkTime t)
 {
@@ -1369,7 +1365,7 @@ static __forceinline void UpdateConvexShapePairCache(const AgentSubtypeMarker& i
 // pdb: hk4dGskCollideCalcToi | hkpContinuousGsk.obj | retail, upstream name already matches, high
 // pdb params: in3, allowedPenetrationDepth, minSeparation, toiSeparation, gskCache, separatingNormal, out
 // pdb locals: collPInput, tol, assertBuf, ostr, gsk, collidePointsOut, tA, tB
-__declspec(noinline) void __cdecl hk4dGskCollideCalcToi(const AgentSubtypeMarker& in3, const hkReal allowedPenetrationDepth,
+void __cdecl hk4dGskCollideCalcToi(const AgentSubtypeMarker& in3, const hkReal allowedPenetrationDepth,
                                                const hkReal minSeparation, const hkReal toiSeparation,
                                                ConvexFeaturePairCache& gskCache, hkVector4& separatingNormal,
                                                WorldOperationEntry& out)

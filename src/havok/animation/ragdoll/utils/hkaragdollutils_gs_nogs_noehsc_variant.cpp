@@ -1,12 +1,9 @@
 #include "../../../../../include/hkErrStream.h"
 #include "../../../../../include/hkError.h"
 
-// src/havok/animation/ragdoll/utils/hkaragdollutils_gs_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /Gy (unit src/havok/animation/ragdoll/utils/hkaragdollutils.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/ragdoll/utils/hkaragdollutils_gs_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/ragdoll/utils/hkaragdollutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp
 extern "C"
 {
     int __cdecl hkaRagdollUtils_reorderForRagdoll(void*, void*);
@@ -153,7 +150,7 @@ extern char str_010cbd50[];
 // pdb: _accessConstraintPivotA | hkaRagdollUtils.obj | retail, upstream name already matches, high
 // pdb params: constraint
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) void* _accessConstraintPivotA(ShapeOwner* constraint)
+static void* _accessConstraintPivotA(ShapeOwner* constraint)
 {
     InnerShape* shape = constraint->inner;
     switch (shape->getType())
@@ -179,8 +176,8 @@ static __declspec(noinline) void* _accessConstraintPivotA(ShapeOwner* constraint
         return 0;
     }
 }
-volatile int g_in9c40;
-volatile int g_out9c40;
+int g_in9c40;
+int g_out9c40;
 void CallTarget_ce9c40()
 {
     g_out9c40 = (int)_accessConstraintPivotA((ShapeOwner*)g_in9c40);

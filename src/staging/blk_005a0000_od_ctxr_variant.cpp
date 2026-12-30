@@ -1,7 +1,6 @@
 
 // blk_005a0000_od_ctxr_variant.cpp: rename variant for 0x005a7d40 (integration 2026-10-30): the unit's skeleton with FUN_00680890 renamed, whose names are bound elsewhere.
-// src/staging/blk_005a0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_005a0000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 // layout_support.h already provides BSSimpleList.
 #define FNV64_BSSIMPLELIST_DEFINED

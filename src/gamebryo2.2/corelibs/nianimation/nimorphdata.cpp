@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nianimation/nimorphdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nimorphdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nimorphdata.cpp
 
 #include "../../../../include/MemoryManager.h"
 #include "../../../../include/NiBinaryStream.h"
@@ -118,7 +117,7 @@ void* __fastcall DestroyMorphTarget(NiMorphData::MorphTarget* self, int, unsigne
             }
             char* pName = pEntry->m_kName.m_kHandle;
             if (pName != fnv_00a41660::DAT_0109b220)
-                fnv_00a41660::InterlockedDecrement((long volatile*)(pName - 8));
+                fnv_00a41660::InterlockedDecrement((long*)(pName - 8));
         }
         void* header = (char*)self - 4;
         if (flags & 1)

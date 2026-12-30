@@ -1336,7 +1336,7 @@ float __fastcall ComputeAlphaDepth(BSBatchRenderer* pThis, int, int iIndex, Sort
         return BSMAX_00404010(fListDepth, kB1.kTargetCenter.Dot(kWorldPosition) - kB2.fRadius);
     }
     const SortPt& center = pkGeom->GetBoundingVolume().kTargetCenter;
-    return BSMAX_00404010(fListDepth, (float)(static_cast<const volatile float&>(kWorldPosition.x) * center.x +
+    return BSMAX_00404010(fListDepth, (float)(static_cast<const float&>(kWorldPosition.x) * center.x +
                                             kWorldPosition.y * center.y + kWorldPosition.z * center.z));
 }
 
@@ -1936,7 +1936,7 @@ struct DrawGeometry
     SkinInstance* skin;
     DrawShader* shader;
 // src: XBOX_PDB 0x0043d450
-    __declspec(noinline) const DrawBound& NiAVObject_GetWorldBound() const
+    const DrawBound& NiAVObject_GetWorldBound() const
     {
         return unk20 ? *unk20 : DAT_011f4288;
     }

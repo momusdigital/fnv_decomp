@@ -5,8 +5,7 @@
 #define FNV64_HKVECTOR4_OWN_SETSUB4_consthkVector4_consthkVector4   // this unit defines its own form
 #define FNV64_HKVECTOR4_OWN_ASSIGN   // this unit defines its own hkVector4 assign form
 
-// src/havok/physics/constraintsolver/constraint/bilateral/hkp1dbilateralconstraintbuildjacobian.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/bilateral/hkp1dbilateralconstraintbuildjacobian.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/bilateral/hkp1dbilateralconstraintbuildjacobian.cpp
 
 // Exe 0x00dcee80 FUN_00dcee80: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
@@ -357,7 +356,7 @@ extern double DAT_010c9300;
 // src: XBOX_RETAIL_PDB 0x00dcf460
 // pdb: hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline | hkp1dBilateralConstraintBuildJacobian.obj | retail, object-file gap fill, high
 // pdb params: info, in, jac, customRhs
-static __declspec(noinline) void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(Jac_dcf880* apJacobian, const Info_dcf880* in,
+static void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(Jac_dcf880* apJacobian, const Info_dcf880* in,
                                               const QueryIn_dcf880* jac, float customRhs)
 {
     const Accum_dcf880* bodyA = jac->m_pBodyA;
@@ -407,7 +406,7 @@ static __declspec(noinline) void hk1dLinearBilateralConstraintBuildJacobianWithC
 Jac_dcf880* volatile g_out_dcf460;
 const Info_dcf880* volatile g_info_dcf460;
 const QueryIn_dcf880* volatile g_in_dcf460;
-volatile float g_scale_dcf460;
+float g_scale_dcf460;
 void CallTarget_dcf460()
 {
     Jac_dcf880* o = g_out_dcf460;

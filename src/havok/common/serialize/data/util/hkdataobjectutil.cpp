@@ -2,8 +2,7 @@
 typedef ::__m128 LocalM128;
 #include "../../../../../../include/hkArray.h"
 
-// src/havok/common/serialize/data/util/hkdataobjectutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/util/hkdataobjectutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/util/hkdataobjectutil.cpp
 
 #define FNV_VEC4_SIMD
 #include "../../../../../../include/Vec4.h"
@@ -3906,7 +3905,6 @@ RetDC4430 DC4430_Class::Copier_findOrCopy(Arg1* obj, int owningReference) throw(
         ret = 0;
     }
 
-    _ReadWriteBarrier();
     result.second = 0;
     if (!obj->hkDataObject_isNull())
     {

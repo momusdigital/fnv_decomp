@@ -13,8 +13,7 @@ public:
 #include "../../../../include/StrArr.h"
 #include "../../../../include/NiStream.h"
 
-// src/gamebryo2.2/corelibs/nianimation/nifloatcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nifloatcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nifloatcontroller.cpp
 
 // @fnv 0x00a57970
 // src: XBOX_PDB 0x00a57970
@@ -55,12 +54,12 @@ void NiFloatController::LinkObject_00a57a70(NiStream& kStream)
     {
         if (pOld)
         {
-            if (InterlockedDecrement((long volatile*)&pOld->m_ref) == 0)
+            if (InterlockedDecrement((long*)&pOld->m_ref) == 0)
                 pOld->DeleteThis();
         }
         m_spFloatData = (NiFloatData*)pkObj;
         if (pkObj)
-            InterlockedIncrement((long volatile*)&pkObj->m_ref);
+            InterlockedIncrement((long*)&pkObj->m_ref);
     }
 }
 

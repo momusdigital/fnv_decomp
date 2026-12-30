@@ -28,7 +28,7 @@ struct Dummy_00594c60
     Dummy_00594c60* __thiscall ctor();
 };
 
-__declspec(noinline) Dummy_00594c60* __thiscall Dummy_00594c60::ctor()
+Dummy_00594c60* __thiscall Dummy_00594c60::ctor()
 {
     this->top = -1;
     return this;

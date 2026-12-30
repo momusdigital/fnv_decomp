@@ -1,8 +1,7 @@
 extern int DAT_010bc8a4;
 
 
-// src/staging/blk_00c00000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c00000_o2.cpp: functions whose original source file is not known yet
 
 #include <stddef.h>
 #include "../../include/BSRenderedTexture.h"
@@ -113,7 +112,7 @@ inline void NiRefObject::DecRefCount()
 // The shared texture header exposes the reference-counted base as eight bytes.
 inline void BSRenderedTexture::IncRefCount()
 {
-    volatile long* p = reinterpret_cast<volatile long*>(base + 4);
+    volatile long* p = reinterpret_cast<long*>(base + 4);
     InterlockedIncrement(p);
 }
 
@@ -4457,7 +4456,7 @@ class FUN_00c1a500_cls
 void FUN_00c1a500_cls::UpdateOutput(unsigned int a1)
 {
     unsigned int i00 = m_iC8;
-    volatile float f = m_fD4;
+    float f = m_fD4;
     FUN_00c1a500_out* out = m_pOut20;
     out->m_i00 = i00;
     out->m_i04 = m_iCC;
@@ -4651,7 +4650,7 @@ struct FUN_00c1a6a0_cls
 void FUN_00c1a6a0_cls::CopyStateToOutput(int a1)
 {
     int c8 = m_c8;
-    volatile float f = m_d4;
+    float f = m_d4;
     FUN_00c1a6a0_out* out = m_pOutput;
     out->m_00 = c8;
     out->m_04 = m_cc;
@@ -4693,7 +4692,7 @@ struct S_00c1a6f0_Self
 void __thiscall S_00c1a6f0_Self::CopyStateToDestination(int p)
 {
     unsigned int a = m_c8;
-    volatile float tmp = m_d4;
+    float tmp = m_d4;
     S_00c1a6f0_Dst* dst = m_20;
     dst->a = a;
     dst->b = m_cc;

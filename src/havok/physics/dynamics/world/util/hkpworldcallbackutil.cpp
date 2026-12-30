@@ -9,8 +9,7 @@
 #include "../../../../../../include/hkpPhantomListener.h"
 #include "../../../../../../include/hkpActionListener.h"
 
-// src/havok/physics/dynamics/world/util/hkpworldcallbackutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldcallbackutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldcallbackutil.cpp
 
 extern "C" unsigned long _tls_index;
 struct AudioTlsState
@@ -330,7 +329,7 @@ static __forceinline void D00370Array_removeAtAndCopy(hkArrayBase<void*>& self, 
 // Iterates cleanupArray backwards and removes every null element via removeAtAndCopy.
 // @fnv 0x00d00370
 // src: HAVOK_LIB 0x00d00370
-static __declspec(noinline) void worldCallbackUtil_cleanupNullPointers(hkArrayBase<void*>& cleanupArray)
+static void worldCallbackUtil_cleanupNullPointers(hkArrayBase<void*>& cleanupArray)
 {
     for (int i = cleanupArray.m_iElementCount - 1; i >= 0; i--)
     {
@@ -356,7 +355,7 @@ struct FNV_SmallArray_00d00320
 
 // Removes every zero element from the array by shifting later items down and decrementing the count.
 // @fnv 0x00d00320
-static __declspec(noinline) void RemoveZeroEntries(FNV_SmallArray_00d00320* pArray)
+static void RemoveZeroEntries(FNV_SmallArray_00d00320* pArray)
 {
     unsigned short nCount = pArray->m_uiItemCount;
     for (int i = (int)nCount - 1; i >= 0; i--)
@@ -390,7 +389,7 @@ struct Array833
 };
 
 // src: HAVOK_LIB 0x00d00370
-static __declspec(noinline) void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -429,8 +428,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // pdb params: world, action
 void __cdecl hkpWorldCallbackUtil_fireActionAdded(hkpWorld* world, hkpAction* action)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = (Array833&)world->m_actionListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -458,7 +457,7 @@ struct Array833
 };
 
 // src: HAVOK_LIB 0x00d00370
-static __declspec(noinline) void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -497,8 +496,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // pdb params: world, entity
 void __cdecl hkpWorldCallbackUtil_fireEntityAdded(hkpWorld* world, hkpEntity* entity)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = (Array833&)world->m_entityListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -527,7 +526,7 @@ struct Array833
 };
 
 // src: HAVOK_LIB 0x00d00370
-static __declspec(noinline) void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -566,8 +565,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // pdb params: world, entity
 void __cdecl hkpWorldCallbackUtil_fireEntitySetMotionType(hkpWorld* world, hkpEntity* entity)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = (Array833&)world->m_entityListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -596,7 +595,7 @@ struct Array833
 };
 
 // src: HAVOK_LIB 0x00d00370
-static __declspec(noinline) void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -635,8 +634,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // pdb params: world, Phantom
 void __cdecl hkpWorldCallbackUtil_firePhantomAdded(hkpWorld* world, hkpPhantom* Phantom)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = (Array833&)world->m_phantomListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -755,7 +754,7 @@ struct D00CA0Listener
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D00CA0CleanupNullPointers(hkArrayBase<D00CA0Listener*>& listeners)
+static void D00CA0CleanupNullPointers(hkArrayBase<D00CA0Listener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -786,8 +785,8 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointCallback(hkpWorld* world, void
     {
         if (listeners.m_data[i] != 0)
         {
-            volatile unsigned int beginTicks;
-            volatile unsigned int endTicks;
+            unsigned int beginTicks;
+            unsigned int endTicks;
             D00CA0TimerBegin(g_D00CA0TimerEntityCb, beginTicks);
             listeners.m_data[i]->entityCallback(event);
             D00CA0TimerBegin(g_D00CA0TimerEnd, endTicks);
@@ -816,7 +815,7 @@ struct Array833
 };
 
 // src: HAVOK_LIB 0x00d00370
-static __declspec(noinline) void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -855,8 +854,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // pdb params: world, event
 void __cdecl hkpWorldCallbackUtil_fireContactConstraintAddedCallback(hkpWorld* world, CollisionEvent* event)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = (Array833&)world->m_contactListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -903,7 +902,7 @@ struct D00DE0Listener
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D00DE0CleanupNullPointers(hkArrayBase<D00DE0Listener*>& listeners)
+static void D00DE0CleanupNullPointers(hkArrayBase<D00DE0Listener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -934,8 +933,8 @@ void __cdecl hkpWorldCallbackUtil_fireContactConstraintRemovedCallback(hkpWorld*
     {
         if (listeners.m_data[i] != 0)
         {
-            volatile unsigned int beginTicks;
-            volatile unsigned int endTicks;
+            unsigned int beginTicks;
+            unsigned int endTicks;
             D00DE0TimerBegin(g_D00DE0TimerEntityCb, beginTicks);
             listeners.m_data[i]->entityCallback(event);
             D00DE0TimerBegin(g_D00DE0TimerEnd, endTicks);
@@ -975,7 +974,7 @@ struct D00E80Listener
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D00E80CleanupNullPointers(hkArrayBase<D00E80Listener*>& listeners)
+static void D00E80CleanupNullPointers(hkArrayBase<D00E80Listener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -992,8 +991,8 @@ static __declspec(noinline) void D00E80CleanupNullPointers(hkArrayBase<D00E80Lis
 
 struct D00E80TickPair
 {
-    volatile unsigned int m_uiBegin;
-    volatile unsigned int m_uiEndTick;
+    unsigned int m_uiBegin;
+    unsigned int m_uiEndTick;
 };
 
 
@@ -1042,7 +1041,7 @@ struct Array833
 };
 
 // src: HAVOK_LIB 0x00d00370
-static __declspec(noinline) void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1081,8 +1080,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // pdb params: world
 void __cdecl hkpWorldCallbackUtil_fireWorldRemoveAll(hkpWorld* world)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = (Array833&)world->m_worldDeletionListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -1118,7 +1117,7 @@ struct Array833
 };
 
 // src: HAVOK_LIB 0x00d00370
-static __declspec(noinline) void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1157,8 +1156,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // pdb params: world
 void __cdecl hkpWorldCallbackUtil_firePostSimulationCallback(hkpWorld* world)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = (Array833&)world->m_worldPostSimulationListeners;
     int previousSize = listeners.size;
     int i = previousSize - 1;
@@ -1201,7 +1200,7 @@ struct Array833
 };
 
 // src: HAVOK_LIB 0x00d00370
-static __declspec(noinline) void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
+static void worldCallbackUtil_cleanupNullPointers(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1241,8 +1240,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // pdb params: world, info
 void __cdecl hkpWorldCallbackUtil_firePostIntegrateCallback(hkpWorld* world, void* info)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = (Array833&)world->m_worldPostIntegrateListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -1289,7 +1288,7 @@ struct D014F0Listener
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D014F0CleanupNullPointers(hkArrayBase<D014F0Listener*>& listeners)
+static void D014F0CleanupNullPointers(hkArrayBase<D014F0Listener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -1306,8 +1305,8 @@ static __declspec(noinline) void D014F0CleanupNullPointers(hkArrayBase<D014F0Lis
 
 struct D014F0TickPair
 {
-    volatile unsigned int m_uiBegin;
-    volatile unsigned int m_uiEndTick;
+    unsigned int m_uiBegin;
+    unsigned int m_uiEndTick;
 };
 
 
@@ -1365,7 +1364,7 @@ struct D015A0Listener
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D015A0CleanupNullPointers(hkArrayBase<D015A0Listener*>& listeners)
+static void D015A0CleanupNullPointers(hkArrayBase<D015A0Listener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -1396,8 +1395,8 @@ void __cdecl hkpWorldCallbackUtil_fireIslandPostIntegrateCallback(hkpWorld* worl
     {
         if (listeners.m_data[i] != 0)
         {
-            volatile unsigned int beginTicks;
-            volatile unsigned int endTicks;
+            unsigned int beginTicks;
+            unsigned int endTicks;
             D015A0TimerBegin(g_D015A0TimerContactCb, beginTicks);
             listeners.m_data[i]->contactCallback(island, info);
             D015A0TimerBegin(g_D015A0TimerEnd, endTicks);
@@ -1436,7 +1435,7 @@ struct D01650Listener
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D01650CleanupNullPointers(hkArrayBase<D01650Listener*>& listeners)
+static void D01650CleanupNullPointers(hkArrayBase<D01650Listener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -1467,8 +1466,8 @@ void __cdecl hkpWorldCallbackUtil_fireIslandPostCollideCallback(hkpWorld* world,
     {
         if (listeners.m_data[i] != 0)
         {
-            volatile unsigned int beginTicks;
-            volatile unsigned int endTicks;
+            unsigned int beginTicks;
+            unsigned int endTicks;
             D01650TimerBegin(g_D01650TimerCollisionAddedCb, beginTicks);
             listeners.m_data[i]->collisionAddedCallback(island, info);
             D01650TimerBegin(g_D01650TimerEnd, endTicks);
@@ -1499,7 +1498,7 @@ struct ListenerArray
 
 
 // src: HAVOK_LIB 0x00d00370
-__declspec(noinline) static void worldCallbackUtil_cleanupNullPointers(ListenerArray* arr)
+static void worldCallbackUtil_cleanupNullPointers(ListenerArray* arr)
 {
     for (int i = arr->m_iElementCount - 1; i >= 0; --i)
     {
@@ -1530,8 +1529,8 @@ static __forceinline void writeTimestamp(char* cur, const char* tag, volatile un
 // pdb params: world, breachedContacts, numBreachedContacts
 void __cdecl hkpWorldCallbackUtil_fireContactImpulseLimitBreached(hkpWorld* world, void* breachedContacts, void* numBreachedContacts)
 {
-    volatile unsigned int uiStartTsc;
-    volatile unsigned int t1;
+    unsigned int uiStartTsc;
+    unsigned int t1;
     ListenerArray* arr = (ListenerArray*)&world->m_contactImpulseLimitBreachedListeners;
     for (int i = arr->m_iElementCount - 1; i >= 0; --i)
     {
@@ -1588,7 +1587,7 @@ struct D017B0Listener
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D017B0CleanupNullPointers(hkArrayBase<D017B0Listener*>& listeners)
+static void D017B0CleanupNullPointers(hkArrayBase<D017B0Listener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -1619,8 +1618,8 @@ void __cdecl hkpWorldCallbackUtil_fireInactiveEntityMoved(hkpWorld* world, void*
     {
         if (listeners.m_data[i] != 0)
         {
-            volatile unsigned int beginTicks;
-            volatile unsigned int endTicks;
+            unsigned int beginTicks;
+            unsigned int endTicks;
             D017B0TimerBegin(g_D017B0TimerEntityRemovedCb, beginTicks);
             listeners.m_data[i]->EntityRemovedCallback(entity);
             D017B0TimerBegin(g_D017B0TimerEnd, endTicks);
@@ -1664,7 +1663,7 @@ struct D019B0Listener
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D019B0CleanupNullPointers(hkArrayBase<D019B0Listener*>& listeners)
+static void D019B0CleanupNullPointers(hkArrayBase<D019B0Listener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -1703,8 +1702,8 @@ void __cdecl hkpWorldCallbackUtil_fireContactProcess(hkpWorld* world, D019B0Even
     {
         if (listeners.m_data[i] != 0)
         {
-            volatile unsigned int beginTicks;
-            volatile unsigned int endTicks;
+            unsigned int beginTicks;
+            unsigned int endTicks;
             D019B0TimerBegin(g_D019B0TimerSetShapeCb, beginTicks);
             listeners.m_data[i]->shapeSetCallback(event);
             D019B0TimerBegin(g_D019B0TimerEnd, endTicks);
@@ -1750,8 +1749,8 @@ void __cdecl hkpWorldCallbackUtil_fireActionRemoved(hkpWorld* world, void* actio
     {
         if (listen.m_data[i] != 0)
         {
-            volatile unsigned int t1;
-            volatile unsigned int t2;
+            unsigned int t1;
+            unsigned int t2;
             TimerWriteV(DAT_010cca74, t1);
             ((ActionListener*)listen.m_data[i])->ActionRemovedCallback(action);
             TimerWriteV(DAT_010c41f8, t2);
@@ -1784,7 +1783,7 @@ __forceinline void D005A0TimerBegin(const char* name, volatile unsigned int& tic
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D005A0CleanupNullPointers(hkArrayBase<hkpEntityListener*>& listeners)
+static void D005A0CleanupNullPointers(hkArrayBase<hkpEntityListener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -1815,8 +1814,8 @@ void __cdecl hkpWorldCallbackUtil_fireEntityRemoved(hkpWorld* world, void* entit
     {
         if (listeners.m_data[i] != 0)
         {
-            volatile unsigned int beginTicks;
-            volatile unsigned int endTicks;
+            unsigned int beginTicks;
+            unsigned int endTicks;
             D005A0TimerBegin(g_D005A0TimerEntityAddedCb, beginTicks);
             listeners.m_data[i]->EntityRemovedCallback((hkpEntity*)entity);
             D005A0TimerBegin(g_D005A0TimerEnd, endTicks);
@@ -1849,7 +1848,7 @@ __forceinline void D00640TimerBegin(const char* name, volatile unsigned int& tic
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D00640CleanupNullPointers(hkArrayBase<hkpEntityListener*>& listeners)
+static void D00640CleanupNullPointers(hkArrayBase<hkpEntityListener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -1880,8 +1879,8 @@ void __cdecl hkpWorldCallbackUtil_fireEntityShapeSet(hkpWorld* world, void* enti
     {
         if (listeners.m_data[i] != 0)
         {
-            volatile unsigned int beginTicks;
-            volatile unsigned int endTicks;
+            unsigned int beginTicks;
+            unsigned int endTicks;
             D00640TimerBegin(g_D00640TimerSetShapeCb, beginTicks);
             listeners.m_data[i]->EntityShapeSetCallback((hkpEntity*)entity);
             D00640TimerBegin(g_D00640TimerEnd, endTicks);
@@ -1914,7 +1913,7 @@ __forceinline void D00820TimerBegin(const char* name, volatile unsigned int& tic
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D00820CleanupNullPointers(hkArrayBase<hkpPhantomListener*>& listeners)
+static void D00820CleanupNullPointers(hkArrayBase<hkpPhantomListener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -1945,8 +1944,8 @@ void __cdecl hkpWorldCallbackUtil_firePhantomRemoved(hkpWorld* world, void* Phan
     {
         if (listeners.m_data[i] != 0)
         {
-            volatile unsigned int beginTicks;
-            volatile unsigned int endTicks;
+            unsigned int beginTicks;
+            unsigned int endTicks;
             D00820TimerBegin(g_D00820TimerSetShapeCb, beginTicks);
             listeners.m_data[i]->PhantomRemovedCallback((hkpPhantom*)Phantom);
             D00820TimerBegin(g_D00820TimerEnd, endTicks);
@@ -1979,7 +1978,7 @@ __forceinline void D008C0TimerBegin(const char* name, volatile unsigned int& tic
 
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D008C0CleanupNullPointers(hkArrayBase<hkpPhantomListener*>& listeners)
+static void D008C0CleanupNullPointers(hkArrayBase<hkpPhantomListener*>& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -2010,8 +2009,8 @@ void __cdecl hkpWorldCallbackUtil_firePhantomShapeSet(hkpWorld* world, void* Pha
     {
         if (listeners.m_data[i] != 0)
         {
-            volatile unsigned int beginTicks;
-            volatile unsigned int endTicks;
+            unsigned int beginTicks;
+            unsigned int endTicks;
             D008C0TimerBegin(g_D008C0TimerSetShapeCb, beginTicks);
             listeners.m_data[i]->phantomShapeSetCallback((hkpPhantom*)Phantom);
             D008C0TimerBegin(g_D008C0TimerEnd, endTicks);
@@ -2096,8 +2095,8 @@ void __cdecl hkpWorldCallbackUtil_fireConstraintViolated(hkpWorld* world, int co
     {
         if (listen.m_data[i] != 0)
         {
-            volatile unsigned int t1;
-            volatile unsigned int t2;
+            unsigned int t1;
+            unsigned int t2;
             TimerWriteV(DAT_010ccab0, t1);
             ((Phantom*)listen.m_data[i])->v10(constraint);
             TimerWriteV(DAT_010c41f8, t2);
@@ -2289,7 +2288,7 @@ struct Scene
     Entity** field48;
     int field4c;
 };
-static __declspec(noinline) void RemoveZeroEntries(CallbackList* list)
+static void RemoveZeroEntries(CallbackList* list)
 {
     for (int i = (int)list->count - 1; i >= 0; --i)
     {
@@ -2433,8 +2432,8 @@ void __cdecl hkpWorldCallbackUtil_fireContactPointRemoved(hkpWorld* world, Remov
     {
         if (listen.m_data[i] != 0)
         {
-            volatile unsigned int t1;
-            volatile unsigned int t2;
+            unsigned int t1;
+            unsigned int t2;
             TimerWriteV(DAT_010cca50, t1);
             ((ContactListener*)listen.m_data[i])->HandleContactEvent(&event);
             TimerWriteV(DAT_010c41f8, t2);

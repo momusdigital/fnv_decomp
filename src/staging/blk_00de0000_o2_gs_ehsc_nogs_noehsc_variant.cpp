@@ -3,12 +3,9 @@
 #include <windows.h>
 #include "../../include/hkJobType.h"
 
-// src/staging/blk_00de0000_o2_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-29 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/staging/blk_00de0000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00de0000_o2_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00de0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00de0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/hkMonitorStream.h"
 #include "../../include/hkVector4.h"
@@ -1464,12 +1461,12 @@ public:
     int m_9c;
     int m_a0;
     SpawnedMid() {
-        *(volatile int*)&m_8c = 0;
-        *(volatile int*)&m_90 = 0;
-        *(volatile int*)&m_94 = (int)0x80000000;
-        *(volatile int*)&m_98 = 0;
-        *(volatile int*)&m_9c = 0;
-        *(volatile int*)&m_a0 = (int)0x80000000;
+        *(int*)&m_8c = 0;
+        *(int*)&m_90 = 0;
+        *(int*)&m_94 = (int)0x80000000;
+        *(int*)&m_98 = 0;
+        *(int*)&m_9c = 0;
+        *(int*)&m_a0 = (int)0x80000000;
     }
 };
 class FUN_00dfc850 : public SpawnedBase, public SpawnedMid {
@@ -2716,7 +2713,6 @@ struct FUN_00df7210_Class {
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern unsigned long DAT_0126835c;
 extern char DAT_010dba3c[];
 extern char DAT_010c41f8[];
@@ -2726,8 +2722,7 @@ static inline void TimerCommandKdWrite(const char* name)
     if (s->m_end.m_storage < s->m_capacityMinus16.m_storage) {
         hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(s->m_end.m_storage);
         h->m_commandAndMonitor = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         h->m_time0 = t;
         s->m_end.m_storage = (char*)(h + 1);
     }
@@ -2898,7 +2893,7 @@ struct S00de0fe0_C983Obj {
 };
 extern void* DAT_012681e0;
 // src: HAVOK_LIB 0x00ddfb70
-__declspec(noinline) void S00de0fe0_Arr::hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_hkpShapeDisplayBuilderEnvironment() {
+void S00de0fe0_Arr::hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_hkpShapeDisplayBuilderEnvironment() {
     count = 0;
 
 }
@@ -2983,8 +2978,7 @@ static inline void TimerMark(const char* name)
     {
         hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)s->m_end.m_storage;
         h->m_commandAndMonitor = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         h->m_time0 = t;
         s->m_end.m_storage = (char*)(h + 1);
     }
@@ -3030,7 +3024,7 @@ static int g_w1 = 1;
 static int g_ws = 3;
 static float g_wv = 1.0f;
 // src: HAVOK_LIB 0x00df9ae0
-static __declspec(noinline) float rand01(void)
+static float rand01(void)
 {
     g_w1 = (g_w1 * 3) << (g_ws & 31);
     return g_wv;

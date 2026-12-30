@@ -286,7 +286,7 @@ void __fastcall SaveSpawnModifier(NiPSysSpawnModifier* modifier, void*, NiStream
 // pdb: NiMatrix3::operator+ | NiPSysSpawnModifier.obj | debug, call graph, medium
 // pdb params: mat
 // pdb locals: result
-__declspec(noinline) Mat3 Mat3::operator+(const Mat3& other) const
+Mat3 Mat3::operator+(const Mat3& other) const
 {
     Mat3 result = *this;
     result.m00 += other.m00;
@@ -306,7 +306,7 @@ __declspec(noinline) Mat3 Mat3::operator+(const Mat3& other) const
 // pdb: NiMatrix3::operator- | NiPSysSpawnModifier.obj | debug, call graph, medium
 // pdb params: mat
 // pdb locals: result
-__declspec(noinline) Mat3 Mat3::operator-(const Mat3& other) const
+Mat3 Mat3::operator-(const Mat3& other) const
 {
     Mat3 result = *this;
     result.m00 -= other.m00;
@@ -482,7 +482,7 @@ struct ColA
 inline Mat3::Mat3()
 {}
 
-__declspec(noinline) Mat3 Mat3::operator*(float f) const
+Mat3 Mat3::operator*(float f) const
 {
     Mat3 result;
     for (int row = 0; row < 3; ++row)
@@ -490,7 +490,7 @@ __declspec(noinline) Mat3 Mat3::operator*(float f) const
             (&result.m00)[row * 3 + col] = (&m00)[row * 3 + col] * f;
     return result;
 }
-__declspec(noinline) Mat3 Mat3::operator*(const Mat3 & o) const
+Mat3 Mat3::operator*(const Mat3 & o) const
 {
     Mat3 result;
     for (int row = 0; row < 3; ++row)
@@ -644,7 +644,7 @@ static inline NiPoint3 InverseMulMV(Mat3 m, const NiPoint3& p)
     return r;
 }
 
-__declspec(noinline) NiPoint3 Xform::operator*(const NiPoint3 & p) const
+NiPoint3 Xform::operator*(const NiPoint3 & p) const
 {
     NiPoint3 result = MulMV(m_kOrientation, p);
     result.x = result.x * m_fScale + m_kTranslation.x;

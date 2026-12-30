@@ -1,7 +1,5 @@
 
-// src/fallout_shared/pathfinding/pathsmootherpov_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x006b23d0: the skeleton of src/fallout_shared/pathfinding/pathsmootherpov.cpp
-// with declarations corrected to what the original code does (pathsmootherpov_decls.h: PathSmootherPOVSearch += bool FindPath(const NavMeshEdgePoint& edge, const NiPoint3& point, NavMeshEdgePoint& location, float& cost);). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/pathfinding/pathsmootherpov_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../include/NavMesh.h"
 #include "../../../include/NavMeshEdgeData.h"

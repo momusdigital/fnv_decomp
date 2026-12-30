@@ -1,7 +1,6 @@
 #define FNV64_HKVECTOR4_OWN_ASSIGN   // this unit defines its own hkVector4 assign form
 
-// src/havok/common/visualize/shape/hkdisplayconvex.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplayconvex.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplayconvex.cpp
 
 #include "../../../../../include/hkVector4.h"
 #include "../../../../../include/hkGeometry.h"

@@ -131,8 +131,7 @@ public:
 __forceinline V4::V4() {}
 __forceinline PacketCallLocal_00d6d450::PacketCallLocal_00d6d450() {}
 
-// src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp
 
 // The .rdata double added to the first matrix element (0.25) lives in the
 // original image, so it is only declared here.
@@ -244,15 +243,15 @@ struct RecordSource
 {
     volatile int& f60() const
     {
-        return *reinterpret_cast<volatile int*>(reinterpret_cast<char*>(const_cast<RecordSource*>(this)) + 0x60);
+        return *reinterpret_cast<int*>(reinterpret_cast<char*>(const_cast<RecordSource*>(this)) + 0x60);
     }
     volatile int& f6c() const
     {
-        return *reinterpret_cast<volatile int*>(reinterpret_cast<char*>(const_cast<RecordSource*>(this)) + 0x6c);
+        return *reinterpret_cast<int*>(reinterpret_cast<char*>(const_cast<RecordSource*>(this)) + 0x6c);
     }
     volatile int& f70() const
     {
-        return *reinterpret_cast<volatile int*>(reinterpret_cast<char*>(const_cast<RecordSource*>(this)) + 0x70);
+        return *reinterpret_cast<int*>(reinterpret_cast<char*>(const_cast<RecordSource*>(this)) + 0x70);
     }
 };
 // Advances *dest past a new EventRecord filled from source fields, inputBits and option, with accumulator incremented by DAT_010c9300.
@@ -328,7 +327,7 @@ struct WriterRecord
 extern double _DAT_010c9300;
 // Advances the cursor past a written record, filling its type, flag, value, whole, low and high fields and adding a constant to the float at the cursor.
 // @fnv 0x00d6f270
-static void __declspec(noinline) WriteFloatRecord(WriterContext* pContext, float** cursor, WriterArgs args)
+static void WriteFloatRecord(WriterContext* pContext, float** cursor, WriterArgs args)
 {
     float* record = *cursor;
     float old = *record;
@@ -393,7 +392,7 @@ void S00d6d990_Sink(S00d6d990_Tmp* info, WriterContext* obj, S00d6d990_Rec** cur
 // Writes a float record to the writer context, either via S00d6d990_Sink when m02 and m08 are set, or by appending a record with type 3 and an adjusted value.
 // @fnv 0x00d6d990
 // src: GUESS 0x00d6d990 (confidence: medium)
-static __declspec(noinline) void Hkpbuildjacobianfromatoms_WriteFloatSolverRecord(S00d6d990_Src* src, S00d6d990_Rec** cur, WriterContext* obj, int a1)
+static void Hkpbuildjacobianfromatoms_WriteFloatSolverRecord(S00d6d990_Src* src, S00d6d990_Rec** cur, WriterContext* obj, int a1)
 {
     if (src->m02 != 0 && src->m08 != 0.0f)
     {
@@ -423,7 +422,7 @@ extern double _DAT_010c9300;
 // Writes a WriterRecord with type 1, storing whole, high, low, value, and flag fields, then advances the cursor past the record.
 // @fnv 0x00d6ea30
 // src: GUESS 0x00d6ea30 (confidence: medium)
-static void __declspec(noinline) Hkpbuildjacobianfromatoms_WriteTypeOneRecordAndAdvance(WriterContext* apWriter, float** cursor, WriterArgs args)
+static void Hkpbuildjacobianfromatoms_WriteTypeOneRecordAndAdvance(WriterContext* apWriter, float** cursor, WriterArgs args)
 {
     float* record = *cursor;
     float old = *record;
@@ -527,7 +526,7 @@ static inline void Ea70Step(const float* x, float* y, const Ea70Obj* self, const
 
 // @fnv 0x00d6ea70
 // src: GUESS 0x00d6ea70 (confidence: low)
-static __declspec(noinline) void hkSimpleContactConstraintDataBuildJacobian_ProcessEntries_00d6ea70(Ea70Src* src, Ea70Obj* self, int* alloc)
+static void hkSimpleContactConstraintDataBuildJacobian_ProcessEntries_00d6ea70(Ea70Src* src, Ea70Obj* self, int* alloc)
 {
     float a;
     *alloc -= 16;
@@ -896,7 +895,7 @@ extern "C" unsigned int stub_a3(void);
 // Stores p30->grid[3], self->grid[3], self->grid[aux->idx] and aux's two floats in a local buffer, then calls ComputeAngularJacobian with a1 and a3.
 // @fnv 0x00d6d220
 // src: GUESS 0x00d6d220 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00d6d220(Aux* aux, Self* self, unsigned int a1, const Self* p30, unsigned int a3)
+static void Object_UpdateFields_00d6d220(Aux* aux, Self* self, unsigned int a1, const Self* p30, unsigned int a3)
 {
     __declspec(align(16)) Buf b;
     _mm_store_ps(b.g0, p30->grid[3]);
@@ -922,7 +921,7 @@ struct F4
 // Builds a local buffer of three vectors and two floats from b, d and a2, then calls FUN_00dcfa30 with it, a1 and a3.
 // @fnv 0x00d6d280
 // src: GUESS 0x00d6d280 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00d6d280(char* b, char* d, unsigned int a1, char* a2, unsigned int a3)
+static void Object_UpdateFields_00d6d280(char* b, char* d, unsigned int a1, char* a2, unsigned int a3)
 {
     __declspec(align(16)) struct Buf
     {
@@ -1345,7 +1344,7 @@ __forceinline void hkInternalConstraintUtils_inlineCalcRelativeAngle(
 // Computes twist axis, current angle, and tau factor for a twist limit constraint atom, storing results into info.
 // @fnv 0x00d6d450
 // src: GUESS 0x00d6d450 (confidence: medium)
-static __declspec(noinline) int hkRotation_ComputeTwistLimitInfo(const SixteenWordFloatRecord* in, const hkRotation* apBaseB,
+static int hkRotation_ComputeTwistLimitInfo(const SixteenWordFloatRecord* in, const hkRotation* apBaseB,
                                              Vector4AndFourScalars* info, const hkpTwistLimitConstraintAtom* atom,
                                              const hkRotation* baseA)
 {
@@ -1547,7 +1546,7 @@ void __cdecl Hkpbuildjacobianfromatoms_WriteType1ARecordAndAdvance(const __m128*
 // Writes a bone record to the cursor, computes a direction vector from the bone axis and context dir, and emits two vector records.
 // @fnv 0x00d6f0c0
 // src: GUESS 0x00d6f0c0 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00d6f0c0(S6f0c0_Ctx* ctx, S6f0c0_Blob* src, S6f0c0_Rec** cursor)
+static void Object_UpdateFields_00d6f0c0(S6f0c0_Ctx* ctx, S6f0c0_Blob* src, S6f0c0_Rec** cursor)
 {
     __m128 v;
     PacketCallLocal_00d6d450 dir = ctx->dir;
@@ -1641,7 +1640,7 @@ struct VecArg
 // Returns 1 if the squared cross product of two indexed vectors is below a threshold, else fills out with a scaled axis and an angle and returns 0.
 // @fnv 0x00d6d5d0
 // src: GUESS 0x00d6d5d0 (confidence: medium)
-static __declspec(noinline) int __cdecl Hkpbuildjacobianfromatoms_ComputeAxisAngleOrReportParallel(float* a1, VecArg a2, VecArg a3, Ctx* self, Out* out)
+static int __cdecl Hkpbuildjacobianfromatoms_ComputeAxisAngleOrReportParallel(float* a1, VecArg a2, VecArg a3, Ctx* self, Out* out)
 {
     float threshold = DAT_0104da4c;
     const __m128& A = a2.p[self->m03];
@@ -1676,7 +1675,7 @@ static __declspec(noinline) int __cdecl Hkpbuildjacobianfromatoms_ComputeAxisAng
     out->m14 = self->m0c;
     return 0;
 }
-volatile int result;
+int result;
 void AngleCaller(float* a1, __m128* a2, __m128* a3, Ctx* self, Out* out)
 {
     VecArg x = {a2}, y = {a3};
@@ -1987,7 +1986,7 @@ static __forceinline void emptyRecord(StreamRecord** cursor, unsigned char flag)
 // For an active record, writes one stream record per axis (type 15 with mass and solver outputs, or an empty record) and updates cached previous angles.
 // @fnv 0x00d6dd60
 // src: GUESS 0x00d6dd60 (confidence: medium)
-static __declspec(noinline) void Object_WriteAxisRecordsAndCacheAngles(FnvPacket* context, AxisRecord* record, const Basis* a, const Basis* b,
+static void Object_WriteAxisRecordsAndCacheAngles(FnvPacket* context, AxisRecord* record, const Basis* a, const Basis* b,
                                               StreamRecord** cursor)
 {
     unsigned char* initialized = context->cache + record->initializedOffset;
@@ -2205,7 +2204,7 @@ static __forceinline float EffectiveMass(const V4& angularA, const V4& inertiaA,
 // Fills three Record entries for a constraint, computing angular terms and effective mass, and appends a notification if the speed limit is exceeded.
 // @fnv 0x00d6ced0
 // src: GUESS 0x00d6ced0 (confidence: medium)
-static void __declspec(noinline)
+static void 
     hkVector4_BuildConstraintRowsAndCheckSpeedLimit(Input* input, Constraint* apConstraint, AtomTransform* apPointA, AtomTransform* apPointB, Record** cursor)
 {
     Body* bodyA = apConstraint->bodyA;
@@ -2405,7 +2404,7 @@ struct AngularAxes
 // Writes an angular constraint row to the solver, computing the angle from axis vectors and evaluating the solver if enabled.
 // @fnv 0x00d6da00
 // src: GUESS 0x00d6da00 (confidence: medium)
-static __declspec(noinline) void Object_WriteAngularConstraintRow(WriterContext* apContext, AngularRecord* record, AngularAxes aa,
+static void Object_WriteAngularConstraintRow(WriterContext* apContext, AngularRecord* record, AngularAxes aa,
                                               AngularAxes ab, RowCursor& cur)
 {
     AngularData* data = (AngularData*)apContext->unk64;
@@ -2584,7 +2583,7 @@ static __forceinline __m128 transform3(__m128 v, SolverBody* b)
 // Computes pulley constraint linear/angular errors, effective mass, and bias for two bodies, storing results into the SolverRecord at *cursor.
 // @fnv 0x00d6e6b0
 // src: GUESS 0x00d6e6b0 (confidence: medium)
-static __declspec(noinline) void Hkpbuildjacobianfromatoms_BuildPulleySolverRecord(SolverGeometry* geometry, SolverBody* anchorA, SolverSettings* settings,
+static void Hkpbuildjacobianfromatoms_BuildPulleySolverRecord(SolverGeometry* geometry, SolverBody* anchorA, SolverSettings* settings,
                                               SolverBody* anchorB, SolverRecord** cursor)
 {
     PulleyWork kIter;
@@ -2715,7 +2714,7 @@ struct VectorInput
 // Computes axis-angle rotation from two vectors, applies mode scaling and optional limit clamping, returning 1 if vectors are parallel.
 // @fnv 0x00d6d720
 // src: GUESS 0x00d6d720 (confidence: medium)
-static __declspec(noinline) int Object_ComputeLimitedAxisAngle(ConstraintSource* apSource, ConstraintDest* out,
+static int Object_ComputeLimitedAxisAngle(ConstraintSource* apSource, ConstraintDest* out,
                                              ConstraintContext* apContext, VectorInput a, VectorInput b)
 {
     unsigned long result;
@@ -3353,7 +3352,7 @@ void __cdecl hkSolverBuildJacobianFromAtomsNotContact(const Atom* atoms, int siz
 extern "C" int __stdcall bs_index(int handle, int flag);
 extern float DAT_010c7948[];
 // src: GUESS 0x00d6ced0 (confidence: medium)
-static __declspec(noinline) void hkVector4_BuildConstraintRowsAndCheckSpeedLimit(const BallSocketAtom* atom, const QueryIn* in, const hkTrans* baseA,
+static void hkVector4_BuildConstraintRowsAndCheckSpeedLimit(const BallSocketAtom* atom, const QueryIn* in, const hkTrans* baseA,
                                               const hkTrans* baseB, QueryOut* out)
 {
     float maxImpulse = atom->m_usFlags;
@@ -4942,7 +4941,7 @@ __forceinline void makePulleyRow(const PulleyRowWork& work, PulleyRowSchema* out
 // Normalizes the two rope direction vectors, builds a pulley row from in and mat into *outCursor via makePulleyRow, and advances the cursor.
 // @fnv 0x00d6e300
 // src: GUESS 0x00d6e300 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00d6e300(PulleyRowQuery* apQuery, PulleyRowSchema** outCursor,
+static void Object_UpdateFields_00d6e300(PulleyRowQuery* apQuery, PulleyRowSchema** outCursor,
                                               PulleyRowGeometry* apGeometry)
 {
     PulleyRowWork work;

@@ -310,7 +310,7 @@ __forceinline hkReal fabs(hkReal r)
 // pdb: hkpInertiaTensorComputer::computeCylinderVolumeMassProperties | hkpInertiaTensorComputer.obj | retail, upstream name already matches, high
 // pdb params: startAxis, endAxis, radius, mass, result
 // pdb locals: capsuleToLocal, elements, massOfCylinder, assertBuf, ostr, rotAxis, q
-__declspec(noinline) int __cdecl hkpInertiaTensorComputer_computeCylinderVolumeMassProperties(const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius,
+int __cdecl hkpInertiaTensorComputer_computeCylinderVolumeMassProperties(const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius,
                                               hkReal mass, hkpMassProperties& result)
 {
     if (!(mass <= 0.0f))

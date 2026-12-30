@@ -257,7 +257,6 @@ using namespace fnv_00640810;
 
 // NiPoint3.h has only an implicit copy assignment. Prevent MSVC from
 // inlining it so these calls retain the original out-of-line assignment ABI.
-#pragma inline_depth(0)
 
 // @fnv 0x00640810
 // pdb: Sun::Initialize | Sun.obj | retail, vtable slot, high
@@ -774,7 +773,6 @@ void SunUpdate::UpdateSun(Sky* apSky, float afSecondsPassed)
     }
 }
 
-#pragma inline_depth()
 
 #undef SUN_VALUE
 }  // namespace fnv_00641830

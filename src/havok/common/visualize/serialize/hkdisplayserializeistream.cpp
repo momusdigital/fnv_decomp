@@ -1,5 +1,4 @@
-// src/havok/common/visualize/serialize/hkdisplayserializeistream.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/serialize/hkdisplayserializeistream.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/serialize/hkdisplayserializeistream.cpp
 
 #define FNV_VEC4_SIMD
 #include "../../../../../include/Vec4.h"
@@ -61,7 +60,7 @@ BSAudio* __cdecl hkMemoryRouter_getInstance();
 extern "C" void __cdecl hkArrayUtil__reserve(void*, void*, int, int);
 // The triangle reader is absent from the shared stream declaration. The unused
 // fastcall register argument leaves its original thiscall entry ABI intact.
-__declspec(noinline) void __fastcall ReadDisplayTriangle(hkDisplaySerializeIStream*, void*, void*);
+void __fastcall ReadDisplayTriangle(hkDisplaySerializeIStream*, void*, void*);
 typedef void (__thiscall* DisplayTriangleReader)(hkDisplaySerializeIStream*, void*);
 
 // @fnv 0x00ddacd0
@@ -162,7 +161,7 @@ void hkDisplaySerializeIStream::readTransform(hkTransform* t)
 // @fnv 0x00ddac00
 // pdb: hkDisplaySerializeIStream::readTriangle | hkDisplaySerializeIStream.obj | retail, object-file run extension, low
 // pdb params: ti
-__declspec(noinline) void __fastcall ReadDisplayTriangle(hkDisplaySerializeIStream* stream, void*, void* output)
+void __fastcall ReadDisplayTriangle(hkDisplaySerializeIStream* stream, void*, void* output)
 {
     int* dst = (int*)output;
     {

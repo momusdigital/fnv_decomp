@@ -37,8 +37,7 @@ inline hkpShapeType hkpShape::getType() const
     return reinterpret_cast<const hkpShapeType&>(m_type);
 }
 
-// src/havok/physics/collide/agent/compoundagent/shapecollection/hkpshapecollectionagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/shapecollection/hkpshapecollectionagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/shapecollection/hkpshapecollectionagent.cpp
 
 // pdb: class hkpShapeCollectionAgent, size 0x38 (here 0x14), bases: hkpCollisionAgent, 1 members
 struct hkpShapeCollectionAgent

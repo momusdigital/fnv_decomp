@@ -1,8 +1,6 @@
-// src/havok/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp
 #include "../../../../../../include/hkaWaveletCompressedAnimation.h"
 #include "../../../../../../include/hkBool.h"
 #include "../../../../../../include/hkStreamWriter.h"
@@ -58,7 +56,7 @@ class FUN_00e2f860
     hkUint16 m_flags;
     hkUint16 m_pad06;
     hkReal m_fScalar;
-    volatile unsigned char m_enabled;
+    unsigned char m_enabled;
     hkReal m_offset;
     hkReal m_linearTolerance;
     hkReal m_angularTolerance;
@@ -255,7 +253,6 @@ struct DestWrap
     {}
 };
 void __stdcall hkaWaveletCompressedAnimation_sampleIndividualTransformTracks(int, int, unsigned int numTracks, DestWrap transformTracksOut);
-extern "C" void __cdecl _ReadWriteBarrier(void);
 struct SwapCountsE2
 {
     int a, b, c, d, e, f, g, h, i, j, k, l, m;
@@ -276,7 +273,7 @@ inline unsigned short SwapShortE2(unsigned short v)
     {
         unsigned char first, second;
     } b;
-    b.first = (unsigned char)(*(volatile unsigned int*)&value >> 8);
+    b.first = (unsigned char)(*(unsigned int*)&value >> 8);
     b.second = (unsigned char)value.u;
     return *(unsigned short*)&b;
 }
@@ -308,7 +305,6 @@ inline unsigned int SwapIntE2(unsigned int u)
 void __fastcall hkaWaveletCompressedAnimation_handleEndian(hkaWaveletCompressedAnimation* self);
 #include <string.h>
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern void* DAT_00fdf044;
 typedef void*(__stdcall* S00e306d0_TlsFn)(unsigned long);
 extern unsigned long DAT_0126835c;
@@ -329,7 +325,7 @@ struct S00e306d0_Args
 };
 static volatile unsigned int s00e306d0_sink;
 // src: HAVOK_LIB 0x00e300b0
-static __declspec(noinline) void _decompress(unsigned int params, S00e306d0_Args outputData)
+static void _decompress(unsigned int params, S00e306d0_Args outputData)
 {
     unsigned int* p = (unsigned int*)params;
     p[0] = outputData.f00;
@@ -445,7 +441,7 @@ class HostE2FB : public hkaWaveletCompressedAnimation
     int hkaWaveletCompressedAnimation_getMaxSizeOfCombinedDataChunks();
 };
 // src: HAVOK_LIB 0x00e2fa60
-__declspec(noinline) void HostE2FB::hkaWaveletCompressedAnimation_getBlockDataAndSize(unsigned int uiIndex, InfoE2FB* pkInfo)
+void HostE2FB::hkaWaveletCompressedAnimation_getBlockDataAndSize(unsigned int uiIndex, InfoE2FB* pkInfo)
 {
     const unsigned int* blockOffsets =
         reinterpret_cast<const unsigned int*>(m_dataBuffer.m_data + m_blockIndexIdx);
@@ -487,7 +483,6 @@ extern "C++" unsigned long DAT_0126835c;
 #else
 extern "C" unsigned long DAT_0126835c;
 #endif
-extern "C" void _ReadWriteBarrier();
 inline void monitorBegin(const char* name, const char* object, unsigned& stamp)
 {
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(DAT_0126835c));
@@ -496,9 +491,8 @@ inline void monitorBegin(const char* name, const char* object, unsigned& stamp)
         hkMonitorStream::TimerBeginListCommand* record = reinterpret_cast<hkMonitorStream::TimerBeginListCommand*>(stream->m_end.m_storage);
         record->m_commandAndMonitor = name;
         record->m_nameOfFirstSplit = object;
-        _ReadWriteBarrier();
         stamp = (unsigned int)__rdtsc();
-        record->m_time0 = static_cast<const volatile unsigned&>(stamp);
+        record->m_time0 = static_cast<const unsigned&>(stamp);
         stream->m_end.m_storage = reinterpret_cast<char*>(record + 1);
     }
 }
@@ -509,9 +503,8 @@ inline void monitorEarlySplit(const char* name, unsigned& stamp)
     {
         hkMonitorStream::TimerCommand* record = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end.m_storage);
         record->m_commandAndMonitor = name;
-        _ReadWriteBarrier();
         stamp = (unsigned int)__rdtsc();
-        record->m_time0 = static_cast<const volatile unsigned&>(stamp);
+        record->m_time0 = static_cast<const unsigned&>(stamp);
         stream->m_end.m_storage = reinterpret_cast<char*>(record + 1);
     }
 }
@@ -522,9 +515,8 @@ inline void monitorSplit(const char* name)
     {
         hkMonitorStream::TimerCommand* record = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end.m_storage);
         record->m_commandAndMonitor = name;
-        _ReadWriteBarrier();
         unsigned int stamp = (unsigned int)__rdtsc();
-        record->m_time0 = static_cast<const volatile unsigned&>(stamp);
+        record->m_time0 = static_cast<const unsigned&>(stamp);
         stream->m_end.m_storage = reinterpret_cast<char*>(record + 1);
     }
 }
@@ -702,7 +694,7 @@ void __cdecl FUN_00e592a0(float* dst, int numFloats);
 // pdb: _decompress | hkaDeltaCompressedAnimation.obj | retail, call graph, medium
 // pdb params: params, outputData
 // pdb locals: qDesc, bDesc
-static __declspec(noinline) void _decompress_00e349c0(float* dst, wav::DecompressParams params)
+static void _decompress_00e349c0(float* dst, wav::DecompressParams params)
 {
     const char* data = params.m_data;
     unsigned int offset = 0;

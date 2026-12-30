@@ -16,8 +16,7 @@ inline void* Pair::operator new(unsigned int, void* p) throw()
     return p;
 }
 
-// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp
 
 extern "C" void __cdecl GrowBuffer();
 
@@ -92,7 +91,7 @@ void S_00e066f0::CopyOffsets(const S_00e066f0_Src* src)
 
 struct AlignRange
 {
-    volatile int m_iMinControlPoint;
+    int m_iMinControlPoint;
     volatile int m_iMaxControlPoint;
 };
 
@@ -2498,7 +2497,7 @@ void __cdecl ResizeAudioStream(hkMemoryAllocator* mem, void* array, int sizeElem
 // src: HAVOK_LIB 0x00e08320
 // pdb: copyJumpCommandInfo | hkpMoppDefaultAssembler.obj | retail, upstream name already matches, high
 // pdb params: newCommands, originalCommands, offset
-static __declspec(noinline) void copyJumpCommandInfo(hkArrayBase<Pair>* newCommands, hkArrayBase<Pair>* originalCommands, int offset)
+static void copyJumpCommandInfo(hkArrayBase<Pair>* newCommands, hkArrayBase<Pair>* originalCommands, int offset)
 {
     hkArrayBase<Pair>* const* pp = &newCommands;
     hkArrayBase<Pair>* src = *pp;
@@ -3320,7 +3319,7 @@ struct CodeCopySource : FUN_00e065f0
 // pdb: copyCodeAndEmbedTerminals | hkpMoppDefaultAssembler.obj | retail, upstream name already matches, high
 // pdb params: chunkInfo, codeWithTerminals, codeWithoutTerminals, terminals
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) int copyCodeAndEmbedTerminals(BvTree* chunkInfo, CodeCopySource* codeWithTerminals, hkArrayBase<int>* codeWithoutTerminals,
+static int copyCodeAndEmbedTerminals(BvTree* chunkInfo, CodeCopySource* codeWithTerminals, hkArrayBase<int>* codeWithoutTerminals,
                                              FUN_00e065f0* terminals)
 {
     int padding = (-codeWithTerminals->m_offset) & 3;

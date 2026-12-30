@@ -1,8 +1,7 @@
 #define FNV64_HKVECTOR4_OWN_DEFAULT
 #define FNV64_HKVECTOR4_OWN_ASSIGN
 
-// src/havok/common/base/math/matrix/hktransform.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hktransform.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hktransform.cpp
 
 // The SDK SIMD union contains byte arrays that add a /GS cookie to this unit.
 // Retain the original intrinsic storage layout while using the shared Transform.
@@ -384,6 +383,6 @@ unsigned char* FUN_00cb2160_cls::hkTransform_isApproximatelyEqual(unsigned char*
     }
     r = 0;
 done:
-    *(unsigned char volatile*)out = r;
+    *(unsigned char*)out = r;
     return out;
 }

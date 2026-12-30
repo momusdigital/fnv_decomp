@@ -1,10 +1,7 @@
 
-// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpsimulationislandviewer_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpsimulationislandviewer.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpsimulationislandviewer_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpsimulationislandviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpsimulationislandviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpsimulationislandviewer.cpp
 #define FNV_VEC4_SIMD
 #include "../../../../../../../include/Vec4.h"
 #include "../../../../../../../include/hkArray.h"
@@ -446,7 +443,6 @@ struct hkArrayHeader
 
 __forceinline void DeallocCtx::Grow(hkArrayHeader* v, int need, int elemSize)
 {
-    _ReadWriteBarrier();
     int cap = v->m_iCapacity & 0x3fffffff;
     if (cap < need)
     {
@@ -460,14 +456,12 @@ inline void GrowVec10(hkArrayHeader* v, int need, int elemSize)
 {
     Singleton* router = (Singleton*)hkMemoryRouter_getInstance();
     DeallocCtx* ctx = router->m_10;
-    _ReadWriteBarrier();
     ctx->Grow(v, need, elemSize);
 }
 inline void GrowVec0c(hkArrayHeader* v, int need, int elemSize)
 {
     Singleton* router = (Singleton*)hkMemoryRouter_getInstance();
     DeallocCtx* ctx = router->m_0c;
-    _ReadWriteBarrier();
     ctx->Grow(v, need, elemSize);
 }
 

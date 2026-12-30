@@ -3,8 +3,7 @@ class NavMeshSearchNode;
 class NavMeshSearchLink;
 // RTTI 0x0106b88c/0x0106b8b4: 0x006ad1b0/0x006ad250 construct BSScrapArray<NavMeshSearchNode/NavMeshSearchLink,1024>, 0x14 bytes.
 
-// src/fallout_shared/pathfinding/navmeshsearchslpoint.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/navmeshsearchslpoint.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/navmeshsearchslpoint.cpp
 
 #include "../../../include/NavMeshSearch.h"
 #include "../../../include/PathingRequest.h"

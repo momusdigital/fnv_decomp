@@ -1,4 +1,4 @@
-// Source layout: NiPoint3. PC corrections are in generate_headers.py.
+// Source layout: NiPoint3.
 #ifndef FNV_NIPOINT3_H
 #define FNV_NIPOINT3_H
 #include "layout_support.h"

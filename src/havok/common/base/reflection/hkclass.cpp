@@ -1,6 +1,5 @@
 
-// src/havok/common/base/reflection/hkclass.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclass.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclass.cpp
 
 #include "../../../../../include/hkClass.h"
 #include "../../../../../include/hkClassEnum.h"
@@ -406,7 +405,7 @@ struct ReflectionValueStorage
 
 // Looks up the type info for type, and if its size is at most 0x40, stores type and copies that many bytes from src into m_data, returning 0; otherwise returns 1.
 // @fnv 0x00d476e0
-__declspec(noinline) int ReflectionValueStorage::SetData(const void* src, unsigned int type)
+int ReflectionValueStorage::SetData(const void* src, unsigned int type)
 {
     NativeTypeProperties* info = hkClassMember_getClassMemberTypeProperties(type);
     if ((unsigned short)info->m_size <= 0x40)

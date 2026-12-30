@@ -1,6 +1,5 @@
 
-// src/bsshader/imagespaceeffectinterface.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceeffectinterface.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceeffectinterface.cpp
 
 #include "../../include/MemoryManager.h"
 #include "../../include/NiRefObject.h"
@@ -15,7 +14,7 @@ void __cdecl PipboyFree(void* pvMem);
 // The original inlines the atomic release and the virtual DeleteThis call.
 inline void NiTexture::DecRefCount()
 {
-    if (InterlockedDecrement(reinterpret_cast<long volatile*>(&m_uiRefCount)) == 0)
+    if (InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
         DeleteThis();
 }
 
@@ -152,7 +151,7 @@ template <class T> struct PipboyArray
 
     void FUN_00a90180(unsigned int uiSize);
 
-    __declspec(noinline) void FUN_00ba3aa0(unsigned int uiIndex, T const& kElem)
+    void FUN_00ba3aa0(unsigned int uiIndex, T const& kElem)
     {
         if (uiIndex >= m_usSize)
         {

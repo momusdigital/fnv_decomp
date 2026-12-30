@@ -6,8 +6,7 @@ extern int DAT_010b6a40;
 extern int DAT_010b6a20;
 
 
-// src/staging/blk_00b80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00b80000_o2.cpp: functions whose original source file is not known yet
 
 #include <stddef.h>
 #include "../../include/BSBatchRenderer.h"
@@ -19979,7 +19978,7 @@ class B9Point3
     {
         return (float)sqrt(x * x + y * y + z * z);
     }
-    __declspec(noinline) void Unitize_004a0c10();
+    void Unitize_004a0c10();
 };
 
 

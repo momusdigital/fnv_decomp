@@ -1,4 +1,4 @@
-// Source layout: CachedValuesOwner. PC corrections are in generate_headers.py.
+// Source layout: CachedValuesOwner.
 #ifndef FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_CACHEDVALUESOWNER_H
 #define FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_CACHEDVALUESOWNER_H
 #include "interface_rebase_layout_support.h"

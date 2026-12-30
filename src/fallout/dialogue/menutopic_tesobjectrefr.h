@@ -1,4 +1,4 @@
-// Source layout: TESObjectREFR. PC corrections are in generate_headers.py.
+// Source layout: TESObjectREFR.
 #ifndef FNV_TESOBJECTREFR_H
 #define FNV_TESOBJECTREFR_H
 

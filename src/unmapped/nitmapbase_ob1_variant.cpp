@@ -1,7 +1,5 @@
 
-// src/unmapped/nitmapbase_ob1_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/unmapped/nitmapbase.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/unmapped/nitmapbase_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/NiPointer.h"
 #include "../../include/NiTMapBase.h"
@@ -9,7 +7,6 @@
 #include "../../include/DFALL.h"
 #include "../../include/NiTPointerMap.h"
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 // CombatThreatRecord_nitmapbase_ob1_variant: local type (was include/CombatThreatRecord.h, which had no evidence of one real class); its methods are 0x009a4f40 SandBoxChoiceListItem::InitLoadGame, 0x009a5170 CombatThreat::IsExpired, 0x009a5e50 NiTMapBase<DFALL<NiTMapItem<unsigned int,CombatThreat *> >,unsigned int,CombatThreat *>::~NiTMapBase<DFALL<NiTMapItem<unsigned int,CombatThreat *> >,unsigned int,CombatThreat *>
 class BGSLoadGameBuffer;
 

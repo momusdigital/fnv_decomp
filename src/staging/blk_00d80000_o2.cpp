@@ -13,8 +13,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) { float m128_f32[4];
 #include "../../include/Transform.h"
 #include "../../include/hkJobType.h"
 
-// src/staging/blk_00d80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d80000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/hkMemoryRouter.h"
@@ -2095,7 +2094,7 @@ struct D85Msg {
 };
 
 // src: GUESS 0x00d85d40 (confidence: low)
-static __declspec(noinline) D85Ctn* Object_ProcessEntries_00d85d40(D85Ctn* c) {
+static D85Ctn* Object_ProcessEntries_00d85d40(D85Ctn* c) {
     for (int i = c->count - 1; i >= 0; --i) {
         if (c->entries[i] != 0) continue;
         c->count -= 1;
@@ -2478,7 +2477,7 @@ void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(int collisionInput, void* e
 // src: HAVOK_LIB 0x00d881a0
 // pdb: hkConstraintSolverSetup_integrate2 | hkpConstraintSolverSetup.obj | retail, upstream name already matches, high
 // pdb params: si, info, accumulators, bodies, numBodies
-static __declspec(noinline) int hkConstraintSolverSetup_integrate2(void* si, void* info, char* accumulators, S00d881a0_Obj* bodies, void* numBodies)
+static int hkConstraintSolverSetup_integrate2(void* si, void* info, char* accumulators, S00d881a0_Obj* bodies, void* numBodies)
 {
     int r = hkRigidMotionUtilApplyAccumulators(si, info, accumulators + 0x80, bodies, numBodies, 0xe0);
     hkpEntityAabbUtil_entityBatchRecalcAabb(bodies->m00->m08->m78, bodies, numBodies);
@@ -2498,7 +2497,7 @@ static unsigned char* S00d96870_outp;
 // pdb: spawnBuildJacobiansJobs | hkpDynamicsJobQueueUtils.obj | debug, upstream name already matches, high
 // pdb params: dynamicsJob, taskHeader, queue, data, newJobCreated
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) void spawnBuildJacobiansJobs(unsigned char* self, int* src, unsigned char* out)
+static void spawnBuildJacobiansJobs(unsigned char* self, int* src, unsigned char* out)
 {
     unsigned char* dst = out + 0x10;
     if (dst) {
@@ -2946,7 +2945,7 @@ struct D90Ctn {
 };
 
 // src: GUESS 0x00d85d40 (confidence: low)
-static __declspec(noinline) D90Ctn* Object_ProcessEntries_00d85d40(D90Ctn* c) {
+static D90Ctn* Object_ProcessEntries_00d85d40(D90Ctn* c) {
     for (int i = c->count - 1; i >= 0; --i) {
         if (c->entries[i] != 0) continue;
         c->count -= 1;
@@ -3023,7 +3022,7 @@ void __cdecl hkpConstraintCallbackUtil_fireConstraintRemoved(hkpConstraintInstan
     hkpConstraintInstanceSmallArraySerializeOverrideType& listen = constraint->m_listeners;
     for (int i = listen.m_iElementCount - 1; i >= 0; i--) {
         if (static_cast<hkpConstraintListener**>(listen.m_data)[i] != 0) {
-            volatile unsigned int ticks[2];
+            unsigned int ticks[2];
             hkTimer("TtconRemCb", ticks[0]);
             static_cast<hkpConstraintListener**>(listen.m_data)[i]->ConstraintRemovedCallback(constraint);
             hkTimer("Et", ticks[1]);
@@ -3179,7 +3178,7 @@ unsigned __int64 OwnerD87A::GetCurrentValue() const
     return m_uiCurrentValue;
 }
 
-__declspec(noinline) extern "C" void* __cdecl FUN_00ec61c0(void* destination, int value, unsigned int size)
+extern "C" void* __cdecl FUN_00ec61c0(void* destination, int value, unsigned int size)
 {
     unsigned char* p = (unsigned char*)destination;
     for (unsigned int i = 0; i < size; ++i)
@@ -3350,7 +3349,7 @@ struct CleanupObject {
 // src: HAVOK_LIB 0x00d93ab0
 // pdb: deleteTaskHeaderResources | hkpCpuBroadPhaseJob.obj | retail, upstream name already matches, high
 // pdb params: taskHeader
-static __declspec(noinline) void deleteTaskHeaderResources(CleanupObject* taskHeader) {
+static void deleteTaskHeaderResources(CleanupObject* taskHeader) {
     while (taskHeader->unk68 != 0) {
         void* block = taskHeader->unk68;
         taskHeader->unk68 = *reinterpret_cast<void**>(block);
@@ -3931,7 +3930,7 @@ void __cdecl hkSolverBuildJacobianFromAtomsNotContact(short* a1, unsigned short 
 // pdb: hkCpuBuildJacobiansFromTask | hkpCpuBuildJacobiansJob.obj | retail, object-file run extension, low
 // pdb params: input, queryIn
 // pdb locals: queryOut
-static __declspec(noinline) void WriteItems(StructA* apSource, StructB* apDest)
+static void WriteItems(StructA* apSource, StructB* apDest)
 {
     int* pOut = apSource->ptrC;
     StructItem* next = apSource->items;
@@ -3981,7 +3980,7 @@ struct d94eb0_cls { unsigned char b; };
 extern "C" d94eb0_cls* d94eb0_target(void);
 // @fnv 0x00d94eb0
 // src: GUESS 0x00d94eb0 (confidence: low)
-static __declspec(noinline) void Runtime_UpdateState_00d94eb0(d94eb0_cls* dst)
+static void Runtime_UpdateState_00d94eb0(d94eb0_cls* dst)
 {
     *(unsigned char*)dst = 0;
 }
@@ -4100,7 +4099,7 @@ struct S00d96970_Obj {
 // pdb: spawnSplitSimulationIslandJob | hkpDynamicsJobQueueUtils.obj | retail, upstream name already matches, high
 // pdb params: dynamicsJob, localTaskHeader, queue, data
 // pdb locals: splitJob
-static __declspec(noinline) void spawnSplitSimulationIslandJob(S00d96970_Obj* dynamicsJob, const S00d96970_Local* localTaskHeader, S00d96970_Target* queue, int data)
+static void spawnSplitSimulationIslandJob(S00d96970_Obj* dynamicsJob, const S00d96970_Local* localTaskHeader, S00d96970_Target* queue, int data)
 {
     if (dynamicsJob->unk21 != 0) {
         S00d96970_Local local;
@@ -4289,7 +4288,7 @@ struct Placed2 : Ev { __forceinline Placed2(Ev* ev, State* s) {
                     this->i2c = ev->m_2c->m_20;
                 
 } };
-struct EmptyScope { EmptyScope() { _ReadWriteBarrier(); } ~EmptyScope() { _ReadWriteBarrier(); } };
+struct EmptyScope { EmptyScope() {  } ~EmptyScope() { _ReadWriteBarrier(); } };
 struct Stage0 : Ev { __forceinline Stage0(Ev* ev, State* s){
                     InitEv(this, ev, 6, 1, 0x40);
                     this->m_20 = (M20*)s->m_14;
@@ -4586,7 +4585,7 @@ struct ListenerArray {
 // Removes null entries from the listener array by shifting subsequent items down and decrementing the count.
 // @fnv 0x00d85d40
 // src: GUESS 0x00d85d40 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d85d40(ListenerArray* pArr)
+static void Object_ProcessEntries_00d85d40(ListenerArray* pArr)
 {
     for (int i = (int)pArr->m_wCount - 1; i >= 0; i--)
     {
@@ -5502,7 +5501,7 @@ struct D86050Stamps {
 };
 
 // src: GUESS 0x00d85d40 (confidence: low)
-static __declspec(noinline) void Object_ProcessEntries_00d85d40(D86050Arr* arr) {
+static void Object_ProcessEntries_00d85d40(D86050Arr* arr) {
     for (int i = (int)arr->m_uiItemCount - 1; i >= 0; --i) {
         if (arr->m_pElements[i] == 0) {
             arr->m_uiItemCount = (unsigned short)(arr->m_uiItemCount - 1);
@@ -5668,48 +5667,48 @@ struct FUN_00d84bd0
 {
     unsigned int m_00;
     unsigned short unk04;
-    volatile unsigned short m_06;
-    volatile unsigned int m_08;
+    unsigned short m_06;
+    unsigned int m_08;
     unsigned int unk0c;
     volatile unsigned short m_10;
     unsigned short unk12;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
-    volatile float m_20;
+    float m_20;
     unsigned int unk24;
     unsigned int unk28;
     unsigned int unk2c;
     unsigned int unk30;
-    volatile float m_34;
+    float m_34;
     unsigned int unk38;
     unsigned int unk3c;
     unsigned int unk40;
     unsigned int unk44;
-    volatile float m_48;
+    float m_48;
     unsigned int unk4c;
     unsigned int unk50;
     unsigned int unk54;
     unsigned int unk58;
     unsigned int unk5c;
-    volatile float m_60;
+    float m_60;
     unsigned int unk64;
     unsigned int unk68;
     unsigned int unk6c;
     unsigned int unk70;
-    volatile float m_74;
+    float m_74;
     unsigned int unk78;
     unsigned int unk7c;
     unsigned int unk80;
     unsigned int unk84;
-    volatile float m_88;
+    float m_88;
     unsigned int unk8c;
     unsigned int unk90;
     unsigned int unk94;
     unsigned int unk98;
     unsigned int unk9c;
-    volatile unsigned short m_a0;
-    volatile unsigned char m_a2;
+    unsigned short m_a0;
+    unsigned char m_a2;
 
     FUN_00d84bd0();
 };

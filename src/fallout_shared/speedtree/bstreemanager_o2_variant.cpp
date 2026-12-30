@@ -1,6 +1,5 @@
 
-// src/fallout_shared/speedtree/bstreemanager_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/speedtree/bstreemanager.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/speedtree/bstreemanager_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../../include/BSTreeManager.h"
 #include "../../../include/NiPointer.h"

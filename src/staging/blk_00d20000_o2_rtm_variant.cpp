@@ -1,9 +1,7 @@
-// src/staging/blk_00d20000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00d20000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00d20000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/staging/blk_00d20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d20000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/NiPoint3.h"
 // In-class bodies of the former Point stand-in.
@@ -377,7 +375,7 @@ struct AgentFuncsD3D {
     bool m_bA;
     bool m_bB;
 };
-static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
+static void InitFuncsB(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateRetObj;
     pkFuncs->m_pfnB = hkpSphereTriangleAgent_staticGetPenetrations;
@@ -386,7 +384,7 @@ static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
     pkFuncs->m_bA = false;
     pkFuncs->m_bB = false;
 }
-static __declspec(noinline) void InitFuncsA(AgentFuncsD3D* pkFuncs)
+static void InitFuncsA(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = hkpSphereTriangleAgent_createTriangleSphereAgent;
     pkFuncs->m_pfnB = hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetPenetrations;
@@ -1637,13 +1635,12 @@ struct C85Ret
 void hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem);
 int process_00d35770(O1T* o1, int a2, int a3, int a4, int a5);
 static __forceinline int maxSize(int minimum, int value) {
-    _ReadWriteBarrier();
     return value <= minimum ? minimum : value;
 }
 int hkpCollectionAgent3_process(A1Rec* input, int entry, int agentData, int separatingNormal, int output);
-__declspec(noinline) void __cdecl hkpListAgent_initAgentFunc(void* apObject);
+void __cdecl hkpListAgent_initAgentFunc(void* apObject);
 // src: HAVOK_LIB 0x00d36bb0
-__declspec(noinline) void __cdecl hkpListAgent_initAgentFuncInverse(CollisionAgentFunctionTable* f)
+void __cdecl hkpListAgent_initAgentFuncInverse(CollisionAgentFunctionTable* f)
 {
     f->a = (void*)(void (__cdecl*)())&hkpListAgent_createListBAgent;
     f->b = (void*)&hkCollectorD347_ProcessState_00d34790;

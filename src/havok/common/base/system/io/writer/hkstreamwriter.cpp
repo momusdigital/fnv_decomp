@@ -1,5 +1,4 @@
-// src/havok/common/base/system/io/writer/hkstreamwriter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/writer/hkstreamwriter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/writer/hkstreamwriter.cpp
 
 #include "havok/hkStreamWriter.h"
 

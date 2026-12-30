@@ -1,4 +1,4 @@
-// Source layout: Actor. PC corrections are in generate_headers.py.
+// Source layout: Actor.
 #ifndef FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_ACTOR_H
 #define FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_ACTOR_H
 #include "interface_rebase_layout_support.h"

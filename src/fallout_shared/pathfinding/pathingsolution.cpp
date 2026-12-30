@@ -18,8 +18,8 @@
 // pdb locals: i
 PathingSolution::PathingSolution()
 {
-    volatile int first;
-    volatile int second;
+    int first;
+    int second;
     second = -1;
     first = -1;
     bIncompletePath = false;

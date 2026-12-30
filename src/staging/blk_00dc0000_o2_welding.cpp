@@ -1,6 +1,6 @@
 #include "../../include/hkArray.h"
 
-// src/staging/blk_00dc0000_o2_welding.cpp - staging unit created 2026-10-31 for 0x00ddf070 (flag review): in hkpmeshweldingutility.cpp
+// src/staging/blk_00dc0000_o2_welding.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // the SSE helper methods of NormalVector (used by 0x00ddd620) make VC9 drop the private register convention of static functions
 // compiled after them; this function takes name in eax and stringTable in ebx, so it gets a file without them. The declarations
 // below are copied from hkpmeshweldingutility.cpp.
@@ -63,7 +63,7 @@ int __cdecl hkString_strCmp(const char* a, const char* b) throw();
 // src: HAVOK_LIB 0x00ddf070
 // pdb: _newNode | hkStreamStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: parent, name, size, allocSize, stringTable
-static __declspec(noinline) S00ddf070_Node* _newNode(S00ddf070_Node* parent, const char* name, int value, int allocSize,
+static S00ddf070_Node* _newNode(S00ddf070_Node* parent, const char* name, int value, int allocSize,
                                                          hkArrayBase<S00ddf070_StringPtr>* stringTable)
 {
     if (allocSize == 0)
@@ -111,7 +111,7 @@ static __declspec(noinline) S00ddf070_Node* _newNode(S00ddf070_Node* parent, con
 hkArrayBase<S00ddf070_StringPtr>* volatile g00ddf070_strings;
 S00ddf070_Node* volatile g00ddf070_parent;
 const char* volatile g00ddf070_name;
-volatile int g00ddf070_v;
+int g00ddf070_v;
 S00ddf070_Node* volatile g00ddf070_out;
 void S00ddf070_Caller()
 {

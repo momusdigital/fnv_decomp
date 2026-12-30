@@ -1,7 +1,6 @@
 #include "../../../../../include/hkStringPtr.h"
 
-// src/havok/common/compat/deprecated/hkserializedeprecated.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/compat/deprecated/hkserializedeprecated.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/compat/deprecated/hkserializedeprecated.cpp
 
 // @fnv 0x00dba5f0
 // src: HAVOK_SRC 0x00dba5f0

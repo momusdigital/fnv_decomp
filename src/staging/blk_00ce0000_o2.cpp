@@ -1,6 +1,5 @@
 
-// src/staging/blk_00ce0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ce0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/MemoryManager.h"
@@ -1985,7 +1984,7 @@ hkReferencedObject* __cdecl bhkConstraintManager_LoadBinary(NiStream& arStream)
 
 // @fnv 0x00cf6d10
 // src: GUESS 0x00cf6d10 (confidence: high)
-__declspec(noinline) void Runtime_DoNothing_00cf6d10()
+void Runtime_DoNothing_00cf6d10()
 {}
 
 class ListenerCF70 : public hkReferencedObject, public hkpBroadPhaseListener
@@ -2467,7 +2466,7 @@ struct Cfd50Range
 // pdb: hkAgentNnMachine_getLastEntry | hkpAgentNnMachine.obj | debug, upstream name already matches, high
 // pdb params: track, forcePpuEntry
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) int hkAgentNnMachine_getLastEntry(Cfd50Range* apRange)
+static int hkAgentNnMachine_getLastEntry(Cfd50Range* apRange)
 {
     return apRange->m_00 + apRange->m_04[apRange->m_08 - 1] - 0x80;
 }
@@ -2477,7 +2476,7 @@ extern "C" int Cfd50Sink(int);
 
 void Cfd50Caller(void)
 {
-    volatile int r = hkAgentNnMachine_getLastEntry(Cfd50Get());
+    int r = hkAgentNnMachine_getLastEntry(Cfd50Get());
     Cfd50Sink(r);
 }
 
@@ -2548,7 +2547,7 @@ struct Edge_cfdb70
 
 // Stores the edge pointer in the slot arrays of both connected nodes at their respective indices.
 // @fnv 0x00cfdb70
-static __declspec(noinline) void LinkEdge(Edge_cfdb70* apEdge)
+static void LinkEdge(Edge_cfdb70* apEdge)
 {
     unsigned short a = apEdge->m_idxA;
     unsigned short b = apEdge->m_idxB;
@@ -2657,7 +2656,7 @@ struct BlockStack_cfde
 // Subtracts 0x80 from m_uiBufferCapacity; at zero frees the last block, pops it and resets capacity to 0x200; then calls OptimizeCapacity(4).
 // @fnv 0x00cfdeb0
 // src: GUESS 0x00cfdeb0 (confidence: low)
-static __declspec(noinline) void hkMemoryRouter_UpdateState_00cfdeb0(BlockStack_cfde* s)
+static void hkMemoryRouter_UpdateState_00cfdeb0(BlockStack_cfde* s)
 {
     s->m_uiBufferCapacity -= 0x80;
     if (s->m_uiBufferCapacity == 0)

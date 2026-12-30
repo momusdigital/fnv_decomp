@@ -1,10 +1,8 @@
 #include "../../../../../../include/hkArray.h"
-// src/havok/common/base/thread/jobqueue/hkjobqueue_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/base/thread/jobqueue/hkjobqueue.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/common/base/thread/jobqueue/hkjobqueue_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/common/base/thread/jobqueue/hkjobqueue.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/thread/jobqueue/hkjobqueue.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/thread/jobqueue/hkjobqueue.cpp
 #include "../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../include/hkMonitorStream.h"
 
@@ -779,7 +777,7 @@ struct FUN_00d05490 : D05490Base
     int m_i54;
     SubObj m_sub;
     int m_i70;
-    volatile unsigned char m_b74;
+    unsigned char m_b74;
     unsigned char m_b75;
     unsigned char m_b76;
     unsigned char m_b77;
@@ -1061,18 +1059,18 @@ __forceinline unsigned int ReadTick(volatile unsigned int* tick)
     return *tick;
 }
 struct TimerSamples {
-    volatile unsigned int cloth;
-    volatile unsigned int pathfinding;
-    volatile unsigned int physicsSecondary;
-    volatile unsigned int characterProxy;
-    volatile unsigned int raycast;
-    volatile unsigned int userJob;
-    volatile unsigned int behavior;
-    volatile unsigned int unknownJob;
-    volatile unsigned int collision;
-    volatile unsigned int end;
-    volatile unsigned int physics;
-    volatile unsigned int animation;
+    unsigned int cloth;
+    unsigned int pathfinding;
+    unsigned int physicsSecondary;
+    unsigned int characterProxy;
+    unsigned int raycast;
+    unsigned int userJob;
+    unsigned int behavior;
+    unsigned int unknownJob;
+    unsigned int collision;
+    unsigned int end;
+    unsigned int physics;
+    unsigned int animation;
 };
 struct JobFetchView {
     int ForwardWithZero(int job, int flags);

@@ -1,10 +1,7 @@
 
-// src/staging/blk_00d60000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00d60000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00d60000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00d60000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d60000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/Vec4.h"
 
@@ -336,7 +333,7 @@ extern "C" Vec4* __cdecl D6GetArray(void);
 
 // @fnv 0x00d6c030
 // src: GUESS 0x00d6c030 (confidence: low)
-static __declspec(noinline) void Runtime_UpdateState_00d6c030(D6Owner* a, Vec4* b, D6Idx* c, void* d, void* e)
+static void Runtime_UpdateState_00d6c030(D6Owner* a, Vec4* b, D6Idx* c, void* d, void* e)
 {
     D6Vec3 s;
     *(__m128*)&s.ax = *(__m128*)&a->f30;
@@ -350,7 +347,7 @@ volatile D6Idx* g_d6Idx;
 volatile void* g_d6D;
 volatile void* g_d6E;
 
-extern "C" __declspec(noinline) void d6c030_dummy_caller(void)
+extern "C" void d6c030_dummy_caller(void)
 {
     Runtime_UpdateState_00d6c030((D6Owner*)g_d6Owner, D6GetArray(), (D6Idx*)g_d6Idx, (void*)g_d6D, (void*)g_d6E);
 }

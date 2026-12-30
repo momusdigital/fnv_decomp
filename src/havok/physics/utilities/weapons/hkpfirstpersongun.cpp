@@ -4,8 +4,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 } __m128, LocalM128;
 #define _INCLUDED_MM2
 
-// src/havok/physics/utilities/weapons/hkpfirstpersongun.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/weapons/hkpfirstpersongun.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/weapons/hkpfirstpersongun.cpp
 
 #include "../../../../../include/hkResult.h"
 #include "../../../../../include/hkArray.h"

@@ -132,7 +132,7 @@ extern float DAT_0104da48;
 
 extern hkError* DAT_01268360;
 
-static __declspec(noinline) void ComputeScaledMinimum(hkpCollidable* coll, const hkVector4& he)
+static void ComputeScaledMinimum(hkpCollidable* coll, const hkVector4& he)
 {
     float lo = lowerPair(he.x, lowerPair(he.y, he.z));
     float hi = he.x > he.y ? he.x : he.y;

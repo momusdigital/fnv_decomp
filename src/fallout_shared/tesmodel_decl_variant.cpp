@@ -7,12 +7,9 @@
 #include "../../include/TESModel.h"
 
 
-// src/fallout_shared/tesmodel_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x004781e0: the skeleton of src/fallout_shared/tesmodel.cpp
-// with declarations corrected to what the original code does (unit: struct TESModel { virtual ~TESModel(); void* FUN_004 -> struct TESModel { virtual ~TESModel(); virtual void ). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/tesmodel_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/tesmodel.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/tesmodel.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/tesmodel.cpp
 struct BSFileEntry;
 struct FileFormCollection;
 #ifndef _WIN64   // a 32-bit layout (4-byte pointers): checked on 32-bit builds

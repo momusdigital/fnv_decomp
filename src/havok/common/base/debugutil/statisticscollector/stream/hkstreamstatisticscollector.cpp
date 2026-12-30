@@ -5,8 +5,7 @@
 #include "../../../../../../../include/hkArray.h"
 #include "../../../../../../../include/hkMemoryAllocator.h"
 
-// src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp
 
 struct VirtualBase
 {
@@ -150,7 +149,7 @@ void __cdecl ResizeAudioStream(void* mem, void* array, int sizeElem);
 // src: HAVOK_LIB 0x00ddf370
 // pdb: _newCommand | hkStreamStatisticsCollector.obj | retail, upstream name already matches, high
 // pdb params: stream, nameLen
-static __declspec(noinline) int* _newCommand(hkArrayCharLocalForm* stream, int nameLen)
+static int* _newCommand(hkArrayCharLocalForm* stream, int nameLen)
 {
     int* pSlot;
     if (stream->m_iElementCount > 0)
@@ -231,7 +230,7 @@ struct NodeAllocator
 };
 extern "C" int __cdecl hkString_strCmp(const char* a, const char* b);
 // src: HAVOK_LIB 0x00ddf070
-static __declspec(noinline) MonitorNode* _newNode(const char* name, MonitorStrings* strings, MonitorNode* parent,
+static MonitorNode* _newNode(const char* name, MonitorStrings* strings, MonitorNode* parent,
                                                       int allocSize, int stringTable)
 {
     if (!name)

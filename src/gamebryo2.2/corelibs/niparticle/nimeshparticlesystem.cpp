@@ -41,8 +41,7 @@ inline NiObject** NiObject::Children() const
     return *reinterpret_cast<NiObject** const*>(reinterpret_cast<const char*>(this) + 0x1C);
 }
 
-// src/gamebryo2.2/corelibs/niparticle/nimeshparticlesystem.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nimeshparticlesystem.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nimeshparticlesystem.cpp
 
 extern "C" void* NiMeshParticleSystem_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01202538 (old: DAT_01202538/g_01202538)
 
@@ -453,7 +452,7 @@ void FUN_00c21c60_cls::CopySourceToOutput()
     NiNode* y = MeshNode(m_b8);
     FUN_00c21c60_src* pSource = y->m_kWorldBound != 0 ? reinterpret_cast<FUN_00c21c60_src*>(y->m_kWorldBound) : &DAT_011f4288;
     unsigned int a = pSource->m_00;
-    volatile float fValue = pSource->m_0c;
+    float fValue = pSource->m_0c;
     FUN_00c21c60_src* pOutput = m_20;
     pOutput->m_00 = a;
     pOutput->m_04 = pSource->m_04;

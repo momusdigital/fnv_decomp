@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #define FNV64_NIPOINTER_INLINE_BODIES
 #define FNV64_NIFIXEDSTRING_OWN_BODIES
@@ -275,11 +274,11 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 inline void NiRefObject::IncRefCount()
 {
-    InterlockedIncrement((long volatile*)&m_uiRefCount);
+    InterlockedIncrement((long*)&m_uiRefCount);
 }
 inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 inline void NiAVObject::IncRefCount() { NiRefObject::IncRefCount(); }
@@ -487,11 +486,11 @@ int FUN_00e878c0_cls::NiD3DShaderConstantMap_InsertEntry(NiShaderConstantMapEntr
     *(NiShaderConstantMapEntry* volatile*)&pkEntry = pObj;
     if (pObj != 0)
     {
-        InterlockedIncrement((long volatile*)&pObj->m_uiRefCount);
+        InterlockedIncrement((long*)&pObj->m_uiRefCount);
     }
     ShaderEntryArray* sub = (ShaderEntryArray*)&unk0c;
     bool failed = sub->AddFirstEmpty(*(const NiPointer<NiShaderConstantMapEntry>*)&pkEntry) == -1;
-    if (pObj != 0 && InterlockedDecrement((long volatile*)&pObj->m_uiRefCount) == 0)
+    if (pObj != 0 && InterlockedDecrement((long*)&pObj->m_uiRefCount) == 0)
     {
         pObj->DeleteThis();
     }
@@ -535,11 +534,11 @@ int FUN_00e87920_cls::NiD3DShaderConstantMap_InsertEntry_00e87920(NiShaderConsta
     *(NiShaderConstantMapEntry* volatile*)&apObj = pObj;
     if (pObj != 0)
     {
-        InterlockedIncrement((long volatile*)&pObj->m_uiRefCount);
+        InterlockedIncrement((long*)&pObj->m_uiRefCount);
     }
     ShaderEntryArray* sub = (ShaderEntryArray*)&unk1c;
     bool failed = sub->AddFirstEmpty(*(const NiPointer<NiShaderConstantMapEntry>*)&apObj) == -1;
-    if (pObj != 0 && InterlockedDecrement((long volatile*)&pObj->m_uiRefCount) == 0)
+    if (pObj != 0 && InterlockedDecrement((long*)&pObj->m_uiRefCount) == 0)
     {
         pObj->DeleteThis();
     }
@@ -605,7 +604,7 @@ class TextureMapTransform
 inline NiTexturingProperty::Map::TexturePtr::TexturePtr(const TexturePtr& kPtr) : m_pObject(kPtr.m_pObject)
 {
     if (m_pObject)
-        InterlockedIncrement((long volatile*)((char*)m_pObject + 4));
+        InterlockedIncrement((long*)((char*)m_pObject + 4));
 }
 
 // Copy-constructs a NiTexturingProperty::Map, copying flags and texture, and deep-copying the texture transform if present.

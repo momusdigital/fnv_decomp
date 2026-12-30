@@ -1,10 +1,7 @@
 
-// src/havok/physics/collide/shape/convex/cylinder/hkpcylindershape_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/collide/shape/convex/cylinder/hkpcylindershape.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/shape/convex/cylinder/hkpcylindershape_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/shape/convex/cylinder/hkpcylindershape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/cylinder/hkpcylindershape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/cylinder/hkpcylindershape.cpp
 #include "../../../../../../../include/hkpCylinderShape.h"
 int __cdecl hkpCylinderShape_ReturnConstant_0x12();
 extern char DAT_01268940[];
@@ -12,7 +9,7 @@ void __cdecl hkReferencedObject_calcContentStatistics(void* collector, const cha
 void __cdecl hkpCylinderShape_calcContentStatistics(void* item, const char*);
 struct C00d573e0 {
     char  pad00[0x10];
-    volatile float f10;
+    float f10;
     float f14;
     char  pad18[0x2c - 0x18];
     float f2c;
@@ -25,7 +22,7 @@ extern char DAT_010305a8;
 extern char DAT_010d0f1c;
 extern float DAT_011b5be8;
 // src: HAVOK_LIB 0x00d571d0
-static __declspec(noinline) float minValueRoundedUpTo1()
+static float minValueRoundedUpTo1()
 {
     return 0.0f;
 }

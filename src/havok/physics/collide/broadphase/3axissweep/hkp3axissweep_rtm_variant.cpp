@@ -1,10 +1,8 @@
 #include "../../../../../../include/hkArray.h"
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp
 
 #include "../../../../../../include/BSAudio.h"
 #include "../../../../../../include/hkMemoryRouter.h"
@@ -699,7 +697,7 @@ static void PushDynamic(ShortVec* v, unsigned short val)
     hkMemoryRouter* h = (hkMemoryRouter*)hkMemoryRouter_getInstance();
     if (v->m_04 == (v->m_08 & 0x3fffffff))
         ResizeAudioStream(h->m_heap, v, 2);
-    U16* p = v->m_00 + *(volatile int*)&v->m_04;
+    U16* p = v->m_00 + *(int*)&v->m_04;
     p->v = val;
     v->m_04++;
 }
@@ -844,7 +842,6 @@ struct FUN_00d11e80_cls {
 
     int hkp3AxisSweep_hkpBpAxis_insertTail(char* nodes, int axis, S_00d1a180_EndPoint* newNodes, int numNewEndPoints);
 };
-extern "C" void _ReadWriteBarrier(void);
 struct d11Out {
     char* m_data;
     int m_iElementCount;
@@ -1166,7 +1163,6 @@ struct FUN_00d1a2d0 : S_00d1a2d0_Base {
     virtual ~FUN_00d1a2d0();
 };
 #include <xmmintrin.h>
-extern "C" void _ReadWriteBarrier();
 // Havok axis sweep. Based on community near miss nm_5cdcf740ad53441b93a7.
 //
 // The sweep shape keeps a block of 32 sixteen byte records; every block owns
@@ -1186,7 +1182,6 @@ struct AudioSink {
             int actualMasks = size / 4;
             buffer = result;
             // Preserve the buffer store before publishing its allocation flags.
-            _ReadWriteBarrier();
             masks = actualMasks;
             return;
         }
@@ -1270,7 +1265,6 @@ struct AxisSweep {
     void hkp3AxisSweep_setBitsBasedOnXInterval(int numRecords, unsigned short code, SweepRecord* rec, int index, void* buffer);
     void reQuerySingleObject(int* index, EventList* events);
 };
-extern "C" void _ReadWriteBarrier();
 struct SweepNodeX {
  unsigned int minimum;
  unsigned int maximum;
@@ -1290,7 +1284,7 @@ struct SweepGroupX {
  void remove(unsigned short value) {
   int i=find(value); removeAt(i);
  }
- void removeAt(int i) { --*(volatile int*)&size;
+ void removeAt(int i) { --*(int*)&size;
   if(size!=i) data[i]=data[size];
  }
 };
@@ -1401,7 +1395,7 @@ struct Pool {
 };
 struct Item {
     unsigned int unk00, unk04, unk08, unk0C, unk10;
-    volatile unsigned int m_14;
+    unsigned int m_14;
 };
 struct ItemList {
     Item** m_items;
@@ -1422,7 +1416,7 @@ struct CacheOwner {
 
     int unkA4, unkA8;
     hkArray<SweepEndpoint> axis[3];
-    __declspec(noinline) void calcAabbCacheInternal(Blk* array, unsigned int a2);
+    void calcAabbCacheInternal(Blk* array, unsigned int a2);
     void calcAabbCache(ItemList* a1, unsigned int a2);
 };
 // src: HAVOK_LIB 0x00d13950

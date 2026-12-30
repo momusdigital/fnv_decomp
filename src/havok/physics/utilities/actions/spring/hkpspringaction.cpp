@@ -1,6 +1,5 @@
 
-// src/havok/physics/utilities/actions/spring/hkpspringaction.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/spring/hkpspringaction.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/spring/hkpspringaction.cpp
 
 // Keep the original intrinsic lanes: the SDK's byte-array aliases trigger /GS on vector temporaries.
 #define _INCLUDED_MM2

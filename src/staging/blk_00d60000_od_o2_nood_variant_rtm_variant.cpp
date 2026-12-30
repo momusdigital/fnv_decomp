@@ -1,12 +1,8 @@
 
-// src/staging/blk_00d60000_od_o2_nood_variant_rtm_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00d60000_od_o2_nood_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /O2 /GS /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/staging/blk_00d60000_od_o2_nood_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00d60000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00d60000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/staging/blk_00d60000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d60000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// src/staging/blk_00d60000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/hkQuaternion.h"
 namespace sd6ae50 {
@@ -268,7 +264,7 @@ extern volatile D6Owner* g_d6Owner;
 extern volatile D6Idx* g_d6Idx;
 extern volatile void* g_d6D;
 extern volatile void* g_d6E;
-extern "C" __declspec(noinline) void d6c030_dummy_caller(void)
+extern "C" void d6c030_dummy_caller(void)
 {
     Runtime_UpdateState_00d6c030((D6Owner*)g_d6Owner, D6GetArray(), (D6Idx*)g_d6Idx, (void*)g_d6D, (void*)g_d6E);
 }
@@ -464,7 +460,7 @@ __forceinline SimdC::LocalM128 blendPosition(const PoseVector4& position, const 
 extern "C" unsigned int __security_cookie;
 extern "C" void __fastcall __security_check_cookie(unsigned int);
 // src: COMMUNITY 0x00c66320
-__declspec(noinline) void hkQuaternion::setMul(const hkQuaternion& a, const hkQuaternion& b)
+void hkQuaternion::setMul(const hkQuaternion& a, const hkQuaternion& b)
 {
     SimdC::LocalM128 av = reinterpret_cast<const PoseVector4&>(a).m_vComponents, bv = reinterpret_cast<const PoseVector4&>(b).m_vComponents;
     SimdC::LocalM128 cross =
@@ -489,7 +485,7 @@ __declspec(noinline) void hkQuaternion::setMul(const hkQuaternion& a, const hkQu
 // pdb: calcComPoseUsingHierarchy | hkaKeyFrameHierarchyUtility.obj | retail, object-file gap fill, high
 // pdb params: desiredPoseLocalSpace, bodydata, controlPalette, worldFromPose, mc
 // pdb locals: poseOrientation, hierarchyGain, parentT, desiredBasedOnParent
-static __declspec(noinline) void calcComPoseUsingHierarchy(Binding* desiredPoseLocalSpace, Weight* bodydata, const PoseQsTransform* root,
+static void calcComPoseUsingHierarchy(Binding* desiredPoseLocalSpace, Weight* bodydata, const PoseQsTransform* root,
                                               PoseQsTransform* worldFromPose, const PoseQsTransform* __restrict mc)
 {
     for (int i = 0; i < desiredPoseLocalSpace->count; ++i)

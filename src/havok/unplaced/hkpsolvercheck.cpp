@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 void _hkErrorMessage(const char* msg);
 int Hksystemtime_Time64_Thunk();

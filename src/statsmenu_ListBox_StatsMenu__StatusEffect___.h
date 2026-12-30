@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/ListBox_StatsMenu__StatusEffect___.h
-// Source layout: ListBox<StatsMenu::StatusEffect *>. PC corrections are in generate_headers.py.
+// Source layout: ListBox<StatsMenu::StatusEffect *>.
 #ifndef FNV_LISTBOX_STATSMENU__STATUSEFFECT____H
 #define FNV_LISTBOX_STATSMENU__STATUSEFFECT____H
 

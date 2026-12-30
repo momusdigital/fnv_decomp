@@ -1,13 +1,8 @@
 
-// src/staging/blk_00500000_od_rtti_variant_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00515040: the skeleton of src/staging/blk_00500000_od_rtti_variant.cpp
-// with declarations corrected to what the original code does (unit: struct Actor : public ActorVTable { virtual bool ActorCh -> class ActorValueOwner { public: virtual void AVO00(); ). Move the function to its real unit once
-// that unit declares it this way.
+// src/staging/blk_00500000_od_rtti_variant_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00500000_od_rtti_variant.cpp - RTTI variant unit created 2026-10-24 by rtti_variants.py for paused functions whose original code needs
-// polymorphic classes (TESObjectREFR). The skeleton of src/staging/blk_00500000_od.cpp with those classes made polymorphic; move the functions to
-// their real unit once its classes are.
-// src/staging/blk_00500000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00500000_od_rtti_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// src/staging/blk_00500000_od.cpp: functions whose original source file is not known yet
 #include "../../include/Actor.h"
 #include "../../include/ActorValueOwner.h"
 #include "../../include/BGSImpactData.h"
@@ -421,7 +416,7 @@ struct LockExtraData
 };
 struct P01RefA
 {
-    virtual ~P01RefA();  // the original class is polymorphic (rtti_variants.py)
+    virtual ~P01RefA();  // the original class is polymorphic
     LockExtraData* GetLock();
 };
 extern Actor* g_thePlayer;
@@ -890,7 +885,7 @@ struct FUN_00519bf0 : NiTPointerMapBase
 //
 // The module is an unoptimised (/Od) build, and this is a constructor of a
 // POLYMORPHIC class whose vftable lives at 0x102bf44
-// (tools/pe.py rtti 0x102bf44 -> .?AVNiBillboardNode@@).  Three facts drive
+// (RTTI at 0x102bf44: .?AVNiBillboardNode@@).  Three facts drive
 // the shape:
 //
 //  * the class has a base class with a NON-TRIVIAL destructor, so the

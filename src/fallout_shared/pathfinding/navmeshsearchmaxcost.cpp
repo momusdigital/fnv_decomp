@@ -27,8 +27,7 @@ inline bool NiPoint3::operator==(const NiPoint3& other) const
 #include "../../../include/NavMeshPtr.h"
 #include "../../../include/DoorAccessData.h"
 
-// src/fallout_shared/pathfinding/navmeshsearchmaxcost.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/navmeshsearchmaxcost.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/navmeshsearchmaxcost.cpp
 
 void* __cdecl _Deallocate(void*);
 extern void* const NavMeshSearchMaxCost_vftable[];

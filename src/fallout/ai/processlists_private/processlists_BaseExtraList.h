@@ -1,4 +1,4 @@
-// Source layout: BaseExtraList. PC corrections are in generate_headers.py.
+// Source layout: BaseExtraList.
 #ifndef FNV_BASEEXTRALIST_H
 #define FNV_BASEEXTRALIST_H
 

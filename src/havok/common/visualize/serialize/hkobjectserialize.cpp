@@ -1,7 +1,6 @@
 #include "../../../../../include/hkArray.h"
 
-// src/havok/common/visualize/serialize/hkobjectserialize.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/serialize/hkobjectserialize.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/serialize/hkobjectserialize.cpp
 
 #include "../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../include/hkMemoryRouter.h"
@@ -254,7 +253,7 @@ struct Buffer
 // pdb: _writeData | hkObjectSerialize.obj | retail, upstream name already matches, high
 // pdb params: s, dataID, classID, data, dataSize, reloc, endianSwap
 // pdb locals: a, assertBuf, ostr
-static __declspec(noinline) int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
+static int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
                                              const void* payload, unsigned int payloadBytes, ByteSwap byteSwap,
                                              FixupLists* data, Sink* sink)
 {
@@ -491,7 +490,7 @@ struct ObjectWriteFlag
 };
 
 // src: HAVOK_LIB 0x00e0b850
-static __declspec(noinline) int _writeData(FixupLists* fixups, Sink* output, unsigned int idLow, unsigned int idHigh,
+static int _writeData(FixupLists* fixups, Sink* output, unsigned int idLow, unsigned int idHigh,
                                              unsigned int classLow, unsigned int classHigh, const void* payload,
                                              unsigned int payloadSize, ObjectWriteFlag swap)
 {

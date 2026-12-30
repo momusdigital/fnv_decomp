@@ -3,12 +3,9 @@
 
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 #include <windows.h>
-// src/staging/blk_00ca0000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00ca0000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00ca0000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00ca0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ca0000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 
 #include <xmmintrin.h>
@@ -274,7 +271,7 @@ struct Ca39f0RefObject
 {
     virtual ~Ca39f0RefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -388,7 +385,7 @@ class RefObject_ca3b
   public:
     virtual ~RefObject_ca3b();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -778,7 +775,7 @@ class Ca5580Ref
   public:
     virtual ~Ca5580Ref();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -1129,7 +1126,7 @@ struct F7_Shape
     static void operator delete(void*);
 };
 // src: COMMUNITY 0x00cbd9e0
-static __declspec(noinline) void __cdecl hkHingeConstraintCinfo_ApplyScale(float s, F7_Shape* d)
+static void __cdecl hkHingeConstraintCinfo_ApplyScale(float s, F7_Shape* d)
 {
     __m128 k = _mm_set1_ps(s);
     hkVector4* p = &d->v20;

@@ -2,8 +2,7 @@ void __cdecl Object_ForwardCall_00d2d460(int, int, int);
 extern "C" void __cdecl Object_HkAgent1nMachine_Destroy_Thunk(void*);
 
 
-// src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp
 
 void* __cdecl InitAndReturnTail(void*, void*, void*);
 void __fastcall hkBvTreeAgent3_process(void* input, int, void*, int);

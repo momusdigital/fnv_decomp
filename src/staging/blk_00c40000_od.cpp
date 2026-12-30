@@ -2,8 +2,7 @@
 #define FreeLibrary fnv_Import_SuspendThread_00fdf15c
 
 
-// src/staging/blk_00c40000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c40000_od.cpp: functions whose original source file is not known yet
 
 #pragma pack(push, 4)
 #include "../../include/MemoryManager.h"
@@ -3773,7 +3772,7 @@ struct S_00c44d90_Cls {
     void (__cdecl *m_pfnWork)(int, int);
     int* m_pArg;
     unsigned int m_uiCount;
-    volatile long m_lIndex;
+    long m_lIndex;
 };
 
 // Calls m_pfnWork for each index obtained by incrementing m_lIndex, while the index is below m_uiCount.
@@ -8973,7 +8972,7 @@ bool Lock5b::TryAcquireAndFire(unsigned int a, unsigned int b, unsigned int c)
         inv5 = pt2_2->bits;
         p14bLen = &m14;
         nodeB5 = *p14bLen & ~1u;
-        aOk5 = InterlockedCompareExchange((long volatile*)(nodeB5 + 0xc), (long)inv5, (long)_oldJk) == (long)_oldJk;
+        aOk5 = InterlockedCompareExchange((long*)(nodeB5 + 0xc), (long)inv5, (long)_oldJk) == (long)_oldJk;
         if (!aOk5)
             continue;
 
@@ -8991,7 +8990,7 @@ bool Lock5b::TryAcquireAndFire(unsigned int a, unsigned int b, unsigned int c)
         _pt1 = &t1;
         aNVv = _pt1->bits;
         aP_m10 = m10;
-        _ok5 = InterlockedCompareExchange((long volatile*)aP_m10, (long)aNVv, (long)AEQ) == (long)AEQ;
+        _ok5 = InterlockedCompareExchange((long*)aP_m10, (long)aNVv, (long)AEQ) == (long)AEQ;
         if (_ok5)
         {
             Pad16_5b aOld2;
@@ -9018,7 +9017,7 @@ bool Lock5b::TryAcquireAndFire(unsigned int a, unsigned int b, unsigned int c)
 struct RefObj {
     int unk00;
     int unk04;
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
 };
 
 struct NodeKey {
@@ -9313,7 +9312,7 @@ FUN_00c5fd30* Owner30::CreateMorphData(int kCloning)
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
 struct SemaphoreC44 {
-    volatile long m_lCount;
+    long m_lCount;
     void* m_pSemaphore;
 };
 struct WorkerC44 {
@@ -11175,7 +11174,7 @@ void S00c5cd80_Owner::BSPSysMultiTargetEmitterCtlr_GetViewerStrings(NiTPrimitive
 struct Node_00c5e080 {
     virtual void vfunc00();
     virtual void DeleteThis();
-    volatile long m_uiRefCount; // offset 4
+    long m_uiRefCount; // offset 4
     char pad08[0x28];           // 0x08..0x2f
     unsigned int m_uiValue1;     // 0x30
 };

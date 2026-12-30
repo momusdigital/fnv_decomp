@@ -1,6 +1,5 @@
 
-// src/fallout_shared/tesobject_ob1_rtm_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout_shared/tesobject.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /Od /Oy- /GS /EHsc /Gy /GF /Ob1 (unit lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton.
+// src/fallout_shared/tesobject_ob1_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
 extern int DAT_010173f0;
@@ -432,7 +431,7 @@ struct SeekBinaryFile
     skac53::GvFileHandle* pFile;
     virtual void v00();
     void FutBinaryFileC_close();
-    __declspec(noinline) bool ProcessAndReturnValue_00ac53a0(long offset);
+    bool ProcessAndReturnValue_00ac53a0(long offset);
 };
 
 // @fnv 0x00ac53a0

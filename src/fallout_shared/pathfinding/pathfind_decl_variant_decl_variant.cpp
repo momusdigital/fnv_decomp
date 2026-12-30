@@ -1,11 +1,7 @@
 
-// src/fallout_shared/pathfinding/pathfind_decl_variant_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x006da420: the skeleton of src/fallout_shared/pathfinding/pathfind_decl_variant.cpp
-// with declarations corrected to what the original code does (NiPoint3.h: NiPoint3 operator+(const NiPoint3& point) cons -> NiPoint3() {} NiPoint3(const NiPoint3& poi). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/pathfinding/pathfind_decl_variant_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/pathfinding/pathfind_decl_variant.cpp - declaration variant unit created 2026-10-24 by decl_variants.py for paused function 0x006da420: the skeleton of src/fallout_shared/pathfinding/pathfind.cpp
-// with declarations corrected to what the original code does (pathfind_local_types.h: PathingLocation += PathingLocation(TESObjectREFR* ref);). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/pathfinding/pathfind_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../../include/BSSimpleArray.h"
 #include "../../../include/NavMesh.h"
 #include "../../../include/NavMeshPtr.h"

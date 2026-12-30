@@ -197,8 +197,7 @@ __forceinline hkpShapeType hkpShape::getType() const
     return *reinterpret_cast<const hkpShapeType*>(&m_type);
 }
 
-// src/havok/physics/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape.cpp
 
 struct FUN_00d554a0_class
 {
@@ -647,7 +646,7 @@ int FUN_00d55a90_cls::hkpExtendedMeshShape_calcSizeForSpu(int input, int spuBuff
     int i = 0;
     if (m_0c4 > 0)
     {
-        volatile int off = 0;
+        int off = 0;
         do
         {
             Group* pGroup = m_0c0;
@@ -1532,7 +1531,7 @@ struct ShapeHolderS
 // pdb: calcAabbExtents | hkpExtendedMeshShape.obj | retail, object-file gap fill, high
 // pdb params: part, scaling, out
 // pdb locals: assertBuf, ostr
-static __declspec(noinline) void calcAabbExtents_00d558b0(const ShapeHolderS* part, hkAabb* out)
+static void calcAabbExtents_00d558b0(const ShapeHolderS* part, hkAabb* out)
 {
     LocalM128 v = _mm_load_ss(&DAT_0104da48);
     out->m_kMinimumCorner.m_vComponents = _mm_shuffle_ps(v, v, 0);
@@ -2348,7 +2347,7 @@ extern float DAT_01011d78;
 // pdb: addToAabb | hkpExtendedMeshShape.obj | retail, object-file gap fill, high
 // pdb params: aabb, localToWorld, v, scaling
 // pdb locals: vLocal, vWorld
-static __declspec(noinline) void __cdecl addToAabb(const LocalVec3* apPoint, const LocalVec3* localToWorld, const void* v,
+static void __cdecl addToAabb(const LocalVec3* apPoint, const LocalVec3* localToWorld, const void* v,
                                                       hkAabb* scaling)
 {
     float x = apPoint->x * localToWorld->x;

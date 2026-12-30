@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue008/01_fallout_shared_magic_effectsetting_cpp/include/PerkData.h
-// Source layout: PerkData. PC corrections are in generate_headers.py.
+// Source layout: PerkData.
 #ifndef FNV_PERKDATA_H
 #define FNV_PERKDATA_H
 

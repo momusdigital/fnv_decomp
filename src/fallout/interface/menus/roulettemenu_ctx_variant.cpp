@@ -17,10 +17,9 @@
 #include "../../../../include/Setting.h"
 #include "../../../../include/SettingT_GameSettingCollection_.h"
 
-// roulettemenu_ctx_variant.cpp: context variant of src/fallout/interface/menus/roulettemenu.cpp: its stripped skeleton, as these functions were checked
+// Functions of src/fallout/interface/menus/roulettemenu.cpp, kept apart from it (build/units.json gives the flags they build with)
 // against, for verified matches whose own declarations clash with the unit's current types.
-// src/fallout/interface/menus/roulettemenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/roulettemenu.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/roulettemenu.cpp
 int __cdecl RouletteMenu_GetMenuID_();
 extern unsigned int __cdecl GetRandomNumberInRange(int, int);
 struct B006815c0

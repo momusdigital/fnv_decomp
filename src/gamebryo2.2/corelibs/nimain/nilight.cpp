@@ -30,9 +30,9 @@ inline unsigned int NiBinaryStream::BinaryRead(void* data, unsigned int size,
 
 inline NiColor::NiColor()
 {
-    static_cast<volatile float&>(r) = 0.0f;
-    static_cast<volatile float&>(g) = 0.0f;
-    static_cast<volatile float&>(b) = 0.0f;
+    static_cast<float&>(r) = 0.0f;
+    static_cast<float&>(g) = 0.0f;
+    static_cast<float&>(b) = 0.0f;
 }
 
 // Loads the dimmer value and ambient, diffuse and specular colors from the stream after the base NiDynamicEffect data.
@@ -179,16 +179,16 @@ extern int DAT_0109ce4c;
 NiLight::NiLight()
 {
     m_pMaterialData = 0;
-    static_cast<volatile float&>(m_fDimmer) = 1.0f;
-    static_cast<volatile float&>(m_kAmb.r) = 1.0f;
-    static_cast<volatile float&>(m_kAmb.g) = 1.0f;
-    static_cast<volatile float&>(m_kAmb.b) = 1.0f;
-    static_cast<volatile float&>(m_kDiff.r) = 1.0f;
-    static_cast<volatile float&>(m_kDiff.g) = 1.0f;
-    static_cast<volatile float&>(m_kDiff.b) = 1.0f;
-    static_cast<volatile float&>(m_kSpec.r) = 1.0f;
-    static_cast<volatile float&>(m_kSpec.g) = 1.0f;
-    static_cast<volatile float&>(m_kSpec.b) = 1.0f;
+    static_cast<float&>(m_fDimmer) = 1.0f;
+    static_cast<float&>(m_kAmb.r) = 1.0f;
+    static_cast<float&>(m_kAmb.g) = 1.0f;
+    static_cast<float&>(m_kAmb.b) = 1.0f;
+    static_cast<float&>(m_kDiff.r) = 1.0f;
+    static_cast<float&>(m_kDiff.g) = 1.0f;
+    static_cast<float&>(m_kDiff.b) = 1.0f;
+    static_cast<float&>(m_kSpec.r) = 1.0f;
+    static_cast<float&>(m_kSpec.g) = 1.0f;
+    static_cast<float&>(m_kSpec.b) = 1.0f;
 }
 
 inline unsigned int NiBinaryStream::Write(const void* data, unsigned int size)

@@ -1,4 +1,4 @@
-// Source layout: TESForm. PC corrections are in generate_headers.py.
+// Source layout: TESForm.
 #ifndef FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_TESFORM_H
 #define FNV_INTERFACE_REBASE_FNV_INTERFACE_PLAYER_TESFORM_H
 #include "interface_rebase_layout_support.h"

@@ -96,7 +96,6 @@ inline NiPoint3 operator*(float scalar, const NiPoint3& point)
 // Unit-specific declarations; shared base classes come from include/.
 
 // Keep original out-of-line calls, including NiPoint3 copy assignment.
-#pragma inline_depth(0)
 
 class BSShaderPPLightingProperty;
 

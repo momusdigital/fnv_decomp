@@ -4,8 +4,7 @@
 
 
 
-// src/havok/common/serialize/util/hknativepackfileutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hknativepackfileutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hknativepackfileutils.cpp
 
 extern "C" void __cdecl ProcessElements(int, int, int);
 
@@ -730,7 +729,7 @@ struct Table_dc07b0
 
 // @fnv 0x00dc07b0
 // src: GUESS 0x00dc07b0 (confidence: low)
-static __declspec(noinline) int Hknativepackfileutils_EvaluateValue_00dc07b0(Table_dc07b0* apTable, int aiIndex, int a, int b)
+static int Hknativepackfileutils_EvaluateValue_00dc07b0(Table_dc07b0* apTable, int aiIndex, int a, int b)
 {
     if (apTable->entries[aiIndex].unk18 != 0)
     {
@@ -739,11 +738,11 @@ static __declspec(noinline) int Hknativepackfileutils_EvaluateValue_00dc07b0(Tab
     return 0;
 }
 
-volatile int g_idx_dc07b0;
-volatile int g_a_dc07b0;
-volatile int g_b_dc07b0;
+int g_idx_dc07b0;
+int g_a_dc07b0;
+int g_b_dc07b0;
 Table_dc07b0* volatile g_t_dc07b0;
-volatile int g_out_dc07b0;
+int g_out_dc07b0;
 
 void CallTarget_dc07b0()
 {

@@ -14,7 +14,7 @@
 // pdb: NiColorData::ReplaceAnim | NiColorData.obj | retail, call graph (shared callers), high
 // pdb params: pkKeys, uiNumKeys, eType
 // pdb locals: pfnDeleteFunc
-__declspec(noinline) __declspec(nothrow) void NiColorData::ReplaceAnim(
+__declspec(nothrow) void NiColorData::ReplaceAnim(
     ColorAnimationKey* pkKeys, unsigned int uiNumKeys, NiAnimationKey::KeyType eType)
 {
     if (m_pkKeys)
@@ -271,12 +271,12 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 __declspec(nothrow) inline void NiRefObject::IncRefCount()
 {
-    InterlockedIncrement((long volatile*)&m_uiRefCount);
+    InterlockedIncrement((long*)&m_uiRefCount);
 }
 
 __declspec(nothrow) inline void NiRefObject::DecRefCount()
 {
-    if (InterlockedDecrement((long volatile*)&m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&m_uiRefCount) == 0)
         DeleteThis();
 }
 

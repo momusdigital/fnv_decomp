@@ -1,4 +1,4 @@
-// Source layout: TESScriptableForm. PC corrections are in generate_headers.py.
+// Source layout: TESScriptableForm.
 #ifndef TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_TESSCRIPTABLEFORM_H
 #define TESCONDITIONFUNCTIONS_CONDITIONFN_DEP_TESSCRIPTABLEFORM_H
 

@@ -19,8 +19,7 @@ __forceinline void CopyParticlePoint(NiPoint3& output, const NiPoint3& value)
 {
     memcpy(&output, &value, sizeof(output));
 }
-// src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp
 
 extern int g_01202500;
 

@@ -1,12 +1,10 @@
 #define FNV64_HKVECTOR4_OWN_DEFAULT
 #define FNV64_HKVECTOR4_OWN_ASSIGN
 #include "../../../../include/hkArray.h"
-// src/havok/physics/vehicle/hkpvehicleinstance_rtmfull_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/vehicle/hkpvehicleinstance.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /O2 /GS /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/havok/physics/vehicle/hkpvehicleinstance_rtmfull_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/vehicle/hkpvehicleinstance.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/hkpvehicleinstance.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/vehicle/hkpvehicleinstance.cpp
 
 typedef union __declspec(intrin_type) __declspec(align(16)) {
     float m128_f32[4];
@@ -33,7 +31,6 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern unsigned long DAT_0126835c;
 void* hkMemoryRouter_getInstance() throw();
 
@@ -231,8 +228,7 @@ void VUC_Instance::UpdateVehicleComponents(const VUC_StepInfo& stepInfo, void* d
         {
             VUC_Timer* pTimer = (VUC_Timer*)m->m_kRayEnd;
             pTimer->m_name = "TtUpdateComponents";
-            _ReadWriteBarrier();
-            volatile unsigned int ticks = (unsigned int)__rdtsc();
+            unsigned int ticks = (unsigned int)__rdtsc();
             pTimer->m_ticks = ticks;
             m->m_kRayEnd = (char*)(pTimer + 1);
         }
@@ -277,8 +273,7 @@ void VUC_Instance::UpdateVehicleComponents(const VUC_StepInfo& stepInfo, void* d
         {
             VUC_Timer* pTimer = (VUC_Timer*)m->m_kRayEnd;
             pTimer->m_name = "Et";
-            _ReadWriteBarrier();
-            volatile unsigned int ticks = (unsigned int)__rdtsc();
+            unsigned int ticks = (unsigned int)__rdtsc();
             pTimer->m_ticks = ticks;
             m->m_kRayEnd = (char*)(pTimer + 1);
         }
@@ -869,8 +864,7 @@ void VUC_StepInstance::hkpVehicleInstance_stepVehicleUsingWheelCollideOutput(con
     {
         VUC_Timer* t = (VUC_Timer*)mon->m_kRayEnd;
         t->m_name = "TtDoVehicle";
-        _ReadWriteBarrier();
-        volatile unsigned int ticks = (unsigned int)__rdtsc();
+        unsigned int ticks = (unsigned int)__rdtsc();
         t->m_ticks = ticks;
         mon->m_kRayEnd = (char*)(t + 1);
     }
@@ -893,8 +887,7 @@ void VUC_StepInstance::hkpVehicleInstance_stepVehicleUsingWheelCollideOutput(con
     {
         VUC_Timer* t = (VUC_Timer*)mon->m_kRayEnd;
         t->m_name = "Et";
-        _ReadWriteBarrier();
-        volatile unsigned int ticks = (unsigned int)__rdtsc();
+        unsigned int ticks = (unsigned int)__rdtsc();
         t->m_ticks = ticks;
         mon->m_kRayEnd = (char*)(t + 1);
     }
@@ -1535,7 +1528,7 @@ struct VehStep_Vehicle
 // pdb locals: groundBody, groundAccum, frictionParams, groundAccumAtIntegration, assertBuf, ostr
 void VehStep_Vehicle::hkpVehicleInstance_simulateVehicle(const VUC_StepInfo& stepInfo, VehStep_Output* aerodynamicsDragInfo, void* suspensionForceAtWheel, void* totalLinearForceAtWheel)
 {
-    volatile unsigned int ticks;
+    unsigned int ticks;
     {
         VUC_Mon* mon = (VUC_Mon*)TlsGetValue(DAT_0126835c);
         char* pos = mon->m_kRayEnd;
@@ -1543,7 +1536,6 @@ void VehStep_Vehicle::hkpVehicleInstance_simulateVehicle(const VUC_StepInfo& ste
         {
             VUC_Timer* t = (VUC_Timer*)pos;
             t->m_name = str_010eb844;
-            _ReadWriteBarrier();
             ticks = (unsigned int)__rdtsc();
             t->m_ticks = ticks;
             mon->m_kRayEnd = pos + sizeof(VUC_Timer);
@@ -1582,7 +1574,6 @@ void VehStep_Vehicle::hkpVehicleInstance_simulateVehicle(const VUC_StepInfo& ste
         {
             VUC_Timer* t = (VUC_Timer*)pos;
             t->m_name = str_010c41f8;
-            _ReadWriteBarrier();
             ticks = (unsigned int)__rdtsc();
             t->m_ticks = ticks;
             mon->m_kRayEnd = pos + sizeof(VUC_Timer);
@@ -3041,7 +3032,7 @@ struct VUC_DriverInputStandIn
 // src: HAVOK_LIB 0x00e36f60
 // pdb: hkpVehicleInstance::updateDriverInput | hkpVehicleInstance.obj | retail, upstream name already matches, high
 // pdb params: deltaTime, filteredDriverInputInfo
-__declspec(noinline) void VUC_Instance::hkpVehicleInstance_updateDriverInput(float deltaTime, VUC_Filtered& filteredDriverInputInfo) throw()
+void VUC_Instance::hkpVehicleInstance_updateDriverInput(float deltaTime, VUC_Filtered& filteredDriverInputInfo) throw()
 {
     unsigned char* instanceByte = reinterpret_cast<unsigned char*>(this) + 0xb0;
     unsigned char* filteredByte = reinterpret_cast<unsigned char*>(&filteredDriverInputInfo) + 0x0d;
@@ -3080,7 +3071,6 @@ void VehicleAeroInstance::hkpVehicleInstance_updateAerodynamics(float deltaTime,
     VehicleAeroDispatch* aerodynamics = reinterpret_cast<VehicleAeroDispatch*>(m_aerodynamics);
     aerodynamics->calculate(deltaTime, this, output);
 }
-#pragma optimize("", on)
 
 namespace VehicleInitializationE387 {
 
@@ -3091,7 +3081,6 @@ extern "C" VehicleInitSimd(_mm_load_ps)(const float*);
 extern "C" VehicleInitSimd(_mm_and_ps)(VehicleInitSimd, VehicleInitSimd);
 
 extern const __declspec(align(16)) unsigned int DAT_01017d10[4];
-extern "C" void _ReadWriteBarrier(void);
 
 struct Mat3InitE387
 {
@@ -3275,7 +3264,6 @@ template <class T> __forceinline void vehicleSetSizeInitE387(hkArray<T>& a, int 
 {
     ::VUC_Router* router = static_cast< ::VUC_Router*>(::hkMemoryRouter_getInstance());
     ::VUC_Allocator* heap = router->m_pThreadAllocator;
-    _ReadWriteBarrier();
     int cap = a.m_iCapacityState & 0x3fffffff;
     if (cap < n)
     {
@@ -3336,7 +3324,7 @@ void VehicleInitHostInitE387::hkpVehicleInstance_init()
     (::_mm_store_ps)(&z.c2.x, inertia);
     z.c2.z = diag.z;
 
-    volatile float roundedMass = nextChassis->m_pMotionState.FUN_00c86430();
+    float roundedMass = nextChassis->m_pMotionState.FUN_00c86430();
     reinterpret_cast<hkpEntityInitE387*>(m_entity)->hkpRigidBody_setMass(roundedMass);
     reinterpret_cast<hkpEntityInitE387*>(m_entity)->hkpRigidBody_setInertiaLocal(&z);
 

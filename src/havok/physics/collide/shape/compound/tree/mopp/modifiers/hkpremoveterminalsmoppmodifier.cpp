@@ -1,5 +1,4 @@
 // src/havok/physics/collide/shape/compound/tree/mopp/modifiers/hkpremoveterminalsmoppmodifier.cpp
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // The original unit uses this compact intrinsic quad declaration.
 #define _INCLUDED_MM2

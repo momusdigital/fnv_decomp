@@ -3,8 +3,7 @@
 #define FNV64_HKVECTOR4_OWN_SETMUL4_consthkVector4_consthkVector4   // this unit defines its own form
 #define FNV64_HKVECTOR4_OWN_SUB4_consthkVector4   // this unit defines its own form
 
-// src/havok/physics/constraintsolver/constraint/chain/hkpchainbuildjacobian.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/chain/hkpchainbuildjacobian.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/chain/hkpchainbuildjacobian.cpp
 
 // Preserve the original SIMD type and its aliasing behavior for this unit.
 #define _INCLUDED_MM2

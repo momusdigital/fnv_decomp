@@ -1,6 +1,5 @@
 
-// src/fallout_shared/tesconditionfunctions_rtm_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout_shared/tesconditionfunctions.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /Od /Oy- /GS /EHsc /Gy /GF (unit lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton.
+// src/fallout_shared/tesconditionfunctions_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/Actor.h"
 extern PlayerCharacter* g_thePlayer;

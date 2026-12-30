@@ -11,8 +11,7 @@
 #include "../../include/hkBool.h"
 #include "../../include/hkError.h"
 #include "../../include/hkpUnaryAction.h"
-// src/fallout_shared/globalfunc_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/globalfunc.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/globalfunc_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/NiNode.h"
 #include "../../include/NiObjectNET.h"
@@ -2524,7 +2523,7 @@ struct RefPtr6b3c0
         if (m_p)
             m_p->IncRefCount();
     }
-    __declspec(noinline) RefPtr6b3c0& operator=(const RefPtr6b3c0& other)
+    RefPtr6b3c0& operator=(const RefPtr6b3c0& other)
     {
         if (m_p != other.m_p)
         {

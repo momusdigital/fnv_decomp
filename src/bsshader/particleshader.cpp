@@ -19,7 +19,6 @@ inline NiPoint3::NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ)
 }
 
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
-#pragma intrinsic(memcpy)
 
 inline NiUpdateData::NiUpdateData() {}
 inline NiBound::NiBound(const NiBound& bound)
@@ -132,7 +131,7 @@ struct ComTarget
 {
     virtual void vfn_0();
     virtual void vfn_4();
-    volatile long refCount;
+    long refCount;
 };
 
 struct RefSlot

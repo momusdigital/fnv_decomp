@@ -13,11 +13,10 @@
 #include "../../../include/NiTPointerMap.h"
 #include "../../../include/NiRenderer.h"
 
-// src/fallout_shared/distant terrain system/bgsterrainchunk_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x006fb980: the skeleton of src/fallout_shared/distant terrain system/bgsterrainchunk.cpp
+// src/fallout_shared/distant terrain system/bgsterrainchunk_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // Shared declarations now supply the corrected polymorphic bases; no private base definition remains.
 
-// src/fallout_shared/distant terrain system/bgsterrainchunk.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/distant terrain system/bgsterrainchunk.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/distant terrain system/bgsterrainchunk.cpp
 struct FUN_006fa840_shell
 {
     unsigned char GetByteAt5D();

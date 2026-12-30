@@ -1,6 +1,5 @@
 
-// src/havok/common/base/system/io/socket/bsd/hkbsdsocket.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/socket/bsd/hkbsdsocket.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/socket/bsd/hkbsdsocket.cpp
 
 #include "../../../../../../../../include/hkBsdSocket.h"
 #include "../../../../../../../../include/hkStringBuf.h"
@@ -166,7 +165,7 @@ inline hkStringBuf& hkStringBuf::operator=(const char* s)
 // @fnv 0x00cbbd40
 // src: XBOX_RETAIL_PDB 0x00cbbd40
 // pdb: Writer::MemberWriteFlags::~MemberWriteFlags | hkBinaryTagfileWriter.obj | retail, call graph, high
-__declspec(noinline) void hkStringBuf::Writer_MemberWriteFlags_dtor() throw()
+void hkStringBuf::Writer_MemberWriteFlags_dtor() throw()
 {
     hkMemoryRouter* pHolder = (&hkMemoryRouter::getInstance());
     hkMemoryAllocator* r = reinterpret_cast<hkMemoryAllocator*>(pHolder->m_temp);

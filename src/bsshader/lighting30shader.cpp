@@ -729,7 +729,7 @@ struct RefObj_bbce70
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 extern RefObj_bbce70* DAT_01200dd8[57];
 extern RefObj_bbce70* DAT_01200c48[50];
@@ -1157,7 +1157,7 @@ inline void AssignMap(NiPointer<NiD3DShaderConstantMap>& dst, const NiPointer<Ni
         dst.m_pObject = src.m_pObject;
         if (dst.m_pObject)
             InterlockedIncrement(
-                reinterpret_cast<volatile long*>(&reinterpret_cast<NiRefObject*>(dst.m_pObject)->m_uiRefCount));
+                reinterpret_cast<long*>(&reinterpret_cast<NiRefObject*>(dst.m_pObject)->m_uiRefCount));
     }
 }
 // @fnv 0x00bbd880
@@ -6251,7 +6251,7 @@ struct S00bbe9c0_Obj
 double BSMAX_0068b050(double, float);
 double __hkMinD(double, double);
 extern double DAT_010ae8b8, DAT_010ae8c0, DAT_010ae8b0;
-__declspec(noinline) float SolColor::ComputeWeightedSum() const
+float SolColor::ComputeWeightedSum() const
 {
     return (float)(r * DAT_010ae8b8 + g * DAT_010ae8c0 + b * DAT_010ae8b0);
 }

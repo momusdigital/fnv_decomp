@@ -1,7 +1,6 @@
 #include "../../../../../../include/hkArray.h"
 
-// src/havok/common/serialize/packfile/binary/hkbinarypackfilewriter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/binary/hkbinarypackfilewriter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/binary/hkbinarypackfilewriter.cpp
 
 #include "../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../include/Pair.h"
@@ -347,7 +346,7 @@ void FUN_00dbd820_cls::AppendPair(FUN_00dbd820_pair aPair)
 {
     FUN_00dbd820_pair entry;
     entry.first = aPair.first;
-    entry.second = *(volatile unsigned int*)&aPair.second;
+    entry.second = *(unsigned int*)&aPair.second;
     hkMemoryRouter* holder = (hkMemoryRouter*)hkMemoryRouter_getInstance();
     if (m_iElementCount == (int)(m_flags & 0x3fffffffu))
     {
@@ -1282,7 +1281,7 @@ extern int hkPackfileHeaderClass; // src: XBOX_RETAIL_PDB 0x0126c6c8 (old: DAT_0
 // pdb: saveFileHeader | hkBinaryPackfileWriter.obj | retail, upstream name already matches, high
 // pdb params: writer, stream, options, numSections
 // pdb locals: header, fixups
-static __declspec(noinline) void __cdecl saveFileHeader(Dbc860Src* writer, int stream, int options, Dbc860Sink* numSections)
+static void __cdecl saveFileHeader(Dbc860Src* writer, int stream, int options, Dbc860Sink* numSections)
 {
     Dbc860Header header;
     Dbc860Frame f;
@@ -1321,8 +1320,8 @@ static __declspec(noinline) void __cdecl saveFileHeader(Dbc860Src* writer, int s
     f.FUN_00e028e0();
 }
 
-volatile int g_dbc860_value;
-volatile int g_dbc860_extra;
+int g_dbc860_value;
+int g_dbc860_extra;
 Dbc860Src* volatile g_dbc860_self;
 Dbc860Sink* volatile g_dbc860_sink;
 void CallTarget_dbc860()
@@ -1385,7 +1384,7 @@ template <class T> __forceinline void S00dbcdd0_Construct(T* p, int n, const T& 
 // pdb: padUp | hkBinaryPackfileWriter.obj | retail, call graph, high
 // pdb params: w, pad
 // pdb locals: buf
-static __declspec(noinline) void padUp(S00dbcdd0_Obj* w, unsigned int pad)
+static void padUp(S00dbcdd0_Obj* w, unsigned int pad)
 {
     int value = (int)w->unk20();
     S00dbcdd0_Arr arr;
@@ -1827,7 +1826,7 @@ struct ClockObj
 struct FUN_00d46d40_s
 {
     const char* text;
-    __declspec(noinline) const char* FUN_00d46d40();
+    const char* FUN_00d46d40();
 };
 
 struct FUN_00d874b0_class
@@ -2061,7 +2060,7 @@ extern "C" void _ReadWriteBarrier();
 
 extern void FUN_00ec61c0(void* dst, int value, int n);
 // src: XBOX_RETAIL_PDB 0x00dbcdd0
-static __declspec(noinline) void padUp(ClockObj* w, unsigned int pad)
+static void padUp(ClockObj* w, unsigned int pad)
 {
     S00dbcdd0_Obj* obj = (S00dbcdd0_Obj*)w;
     int value = (int)obj->unk20();

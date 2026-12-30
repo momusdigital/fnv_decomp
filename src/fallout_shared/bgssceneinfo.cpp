@@ -3,8 +3,7 @@ extern "C" unsigned char DAT_01188698[];
 
 #include "../../include/SettingT.h"
 
-// src/fallout_shared/bgssceneinfo.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/bgssceneinfo.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/bgssceneinfo.cpp
 
 #include "../../include/BSSimpleArray.h"
 #include "../../include/BSThread.h"

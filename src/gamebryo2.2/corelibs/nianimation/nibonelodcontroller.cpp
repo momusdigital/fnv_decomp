@@ -36,8 +36,7 @@ public:
     void AddUnique(Item* item);
 };
 
-// src/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp
 
 extern "C" void __cdecl _NiFreeAlias(void*);
 extern int DAT_0109a2a4;
@@ -1111,7 +1110,7 @@ static void A54440Finish(NiRefObject* ref, A54440Remap* ctx)
 }
 
 template <>
-__declspec(noinline) bool NiTMapBase<NiTPointerAllocator<unsigned int>, NiObject*, NiObject*>::GetAt(NiObject* source, NiObject*& out) const
+bool NiTMapBase<NiTPointerAllocator<unsigned int>, NiObject*, NiObject*>::GetAt(NiObject* source, NiObject*& out) const
 {
     CloneMapItem* item = A54440Find(this, source);
     if (item)

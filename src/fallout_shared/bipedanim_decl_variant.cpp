@@ -1,7 +1,5 @@
 
-// src/fallout_shared/bipedanim_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x004abd30: the skeleton of src/fallout_shared/bipedanim.cpp
-// with declarations corrected to what the original code does (bipedanim_decls.h: BipedAnim += void FUN_004abd30(IO_TASK_PRIORITY priority, NiPointer<QueuedHelmet>& queuedHelmet, QueuedFile* file);). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/bipedanim_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "bipedanim_decls_decl_bipedanim.h"
 

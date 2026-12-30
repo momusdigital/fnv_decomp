@@ -1,11 +1,8 @@
 #define FNV64_HKVECTOR4_OWN_SETADD4_consthkVector4_consthkVector4   // this unit defines its own form
 
-// src/havok/animation/ragdoll/instance/hkaragdollinstance_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/ragdoll/instance/hkaragdollinstance_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/instance/hkaragdollinstance.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/instance/hkaragdollinstance.cpp
 #include "../../../../../include/hkaRagdollInstance.h"
 #include "../../../../../include/hkaSkeleton.h"
 #include "../../../../../include/hkMemoryAllocator.h"
@@ -154,7 +151,7 @@ static __m128 dot3(__m128 a, __m128 b)
     return _mm_add_ss(_mm_shuffle_ps(v, v, 0xaa), _mm_add_ss(_mm_shuffle_ps(v, v, 0x55), v));
 }
 // src: GUESS 0x00ce0ff0 (confidence: low)
-static __declspec(noinline) void hkQuaternion_ComputeValues_00ce0ff0(SubObj* direction, Pose32* rotationInOut)
+static void hkQuaternion_ComputeValues_00ce0ff0(SubObj* direction, Pose32* rotationInOut)
 {
     __m128 axis = _mm_load_ps(reinterpret_cast<float*>(direction));
     __declspec(align(16)) float absAxis[4];
@@ -282,7 +279,7 @@ __forceinline void hkQuaternion::SetConjugate(const hkQuaternion& q)
     QuaternionVector(*this).m_vComponents = _mm_xor_ps(DAT_010c4c00, QuaternionVector(q).m_vComponents);
 }
 
-inline __declspec(noinline) void hkQuaternion::SetProduct(const hkQuaternion& q0, const hkQuaternion& q1)
+inline void hkQuaternion::SetProduct(const hkQuaternion& q0, const hkQuaternion& q1)
 {
     __m128 a = QuaternionVector(q0).m_vComponents;
     __m128 b = QuaternionVector(q1).m_vComponents;
@@ -339,7 +336,7 @@ __forceinline void ComposeReferenceTransform(hkQsTransform& result, const hkQsTr
 }
 
 // Accumulated scale of a bone and all its parents in the reference pose.
-__declspec(noinline) void __cdecl MultiplyBoneScales(const hkaSkeleton* pkSkeleton, const hkQsTransform* pkPose,
+void __cdecl MultiplyBoneScales(const hkaSkeleton* pkSkeleton, const hkQsTransform* pkPose,
                                                      int iBone, hkVector4& kScaleOut)
 {
     hkVector4 kScale;
@@ -659,7 +656,7 @@ extern __m128 DAT_010c4c00;
 // pdb: hkRemoveTwist | hkaPoseMatchingUtility.obj | retail, call graph, high
 // pdb params: direction, rotationInOut
 // pdb locals: r, proj, oAxis
-static __declspec(noinline) void hkQuaternion_ComputeValues_00ce0ff0(const hkVector4& direction, hkQuaternion& rotationInOut)
+static void hkQuaternion_ComputeValues_00ce0ff0(const hkVector4& direction, hkQuaternion& rotationInOut)
 {
     hkVector4 perp;
     perp.m_vComponents = _mm_setzero_ps();
@@ -754,7 +751,7 @@ __forceinline void hkVector4::normalize3()
     m_vComponents = _mm_mul_ps(m_vComponents, _mm_shuffle_ps(scale, scale, 0));
 }
 
-static __declspec(noinline) void AlignPoseToAxis(const hkVector4& direction, hkQuaternion& rotationInOut)
+static void AlignPoseToAxis(const hkVector4& direction, hkQuaternion& rotationInOut)
 {
     hkVector4 side;
     side.m_vComponents = _mm_setzero_ps();

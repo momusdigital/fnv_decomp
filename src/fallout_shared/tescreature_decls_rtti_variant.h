@@ -121,7 +121,7 @@ enum ENUM_FORM_ID
 class TESForm
 {
   public:
-    virtual ~TESForm();  // the original class is polymorphic (rtti_variants.py)
+    virtual ~TESForm();  // the original class is polymorphic
   public:
     void SetFormType(ENUM_FORM_ID);
 };

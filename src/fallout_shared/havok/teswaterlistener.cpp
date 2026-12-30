@@ -20,8 +20,7 @@
 #include "../../../include/TESWaterSystem.h"
 #include "../../../include/NiPoint3.h"
 
-// src/fallout_shared/havok/teswaterlistener.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/teswaterlistener.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/teswaterlistener.cpp
 
 struct FUN_0062e750_shell
 {

@@ -1,10 +1,7 @@
-// src/havok/common/serialize/util/hkserializeutil_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/common/serialize/util/hkserializeutil.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/serialize/util/hkserializeutil_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/common/serialize/util/hkserializeutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp
 #include "../../../../../include/hkReferencedObject.h"
 #include "../../../../../include/Pair.h"
 #include "../../../../../include/hkStringPtr.h"
@@ -210,7 +207,7 @@ struct FUN_00d49420_cls
 };
 extern volatile int DAT_01269b70;
 // src: XBOX_RETAIL_PDB 0x00d48950
-static __declspec(noinline) int anonymous_namespace_checkTagfileWorld(int world, int errorOut, int versionManager, int classReg)
+static int anonymous_namespace_checkTagfileWorld(int world, int errorOut, int versionManager, int classReg)
 {
     int* pb = &versionManager;
     if (world)
@@ -300,7 +297,7 @@ int S00d48d30_Finish(int opts);
 void hkSerializeUtil_detectFormat(void* reader, int* details) throw();
 int __cdecl hkDataObjectUtil_toResourceWithRegistry(const S00d48d30_Ref& r, int classReg);
 // src: XBOX_RETAIL_PDB 0x00d48a90
-static __declspec(noinline) int anonymous_namespace_loadBinaryTagfileIntoWorld(S00d48d30_Stream* streamIn, S00d48d30_Reader* world, S00d48d30_Result* errorOut)
+static int anonymous_namespace_loadBinaryTagfileIntoWorld(S00d48d30_Stream* streamIn, S00d48d30_Reader* world, S00d48d30_Result* errorOut)
 {
     world->prepare();
     if (world->open(streamIn) == 0)
@@ -316,7 +313,7 @@ static __declspec(noinline) int anonymous_namespace_loadBinaryTagfileIntoWorld(S
     return 0;
 }
 // src: XBOX_RETAIL_PDB 0x00d48760
-static __declspec(noinline) int anonymous_namespace_loadPackfile(S00d48d30_Stream* streamIn, S00d48d30_Format* details, S00d48d30_Result* errorOut,
+static int anonymous_namespace_loadPackfile(S00d48d30_Stream* streamIn, S00d48d30_Format* details, S00d48d30_Result* errorOut,
                                              int typeReg)
 {
     if (details->m_type < 2)
@@ -549,13 +546,13 @@ const char* __cdecl hkString_strChr(const char*, int);
 int __cdecl CallWithZeroMiddleArg(const char*, int);
 
 // src: GUESS 0x00d48420 (confidence: low)
-static __declspec(noinline) const char* Object_ProcessEntries_00d48420(const char* p)
+static const char* Object_ProcessEntries_00d48420(const char* p)
 {
     while (*p && *p == ' ')
         ++p;
     return p;
 }
-static __declspec(noinline) int ParseQuotedValue(const char* text, const char* key, hkStringPtr& out)
+static int ParseQuotedValue(const char* text, const char* key, hkStringPtr& out)
 {
     const char* first = hkString_strStr(text, key);
     if (!first)

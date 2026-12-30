@@ -1,4 +1,4 @@
-// Source layout: NiObject. PC corrections are in generate_headers.py.
+// Source layout: NiObject.
 #ifndef FNV_INTERFACE_REBASE_IFNV_EARLY_FOLDED_FNV_NIOBJECT_H
 #define FNV_INTERFACE_REBASE_IFNV_EARLY_FOLDED_FNV_NIOBJECT_H
 #include "interface_rebase_layout_support.h"

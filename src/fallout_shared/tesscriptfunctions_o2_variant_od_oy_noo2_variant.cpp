@@ -1,12 +1,9 @@
 #include <xmmintrin.h>
 typedef ::__m128 LocalM128;
 
-// src/fallout_shared/tesscriptfunctions_o2_variant_od_oy_noo2_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /GS /EHsc /Gy /GF /Oy- (unit src/fallout_shared/tesscriptfunctions_o2_variant.cpp lists /MT /O2 /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout_shared/tesscriptfunctions_o2_variant_od_oy_noo2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/tesscriptfunctions_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/tesscriptfunctions.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/tesscriptfunctions_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "../../include/BGSListForm.h"
 #include "../../include/NiPoint3.h"
 #include "../../include/Script.h"

@@ -1,8 +1,7 @@
 #include <xmmintrin.h>
 typedef ::__m128 LocalM128;
 
-// src/havok/physics/collide/agent/compoundagent/bvtreestream/hkpbvtreestreamagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtreestream/hkpbvtreestreamagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtreestream/hkpbvtreestreamagent.cpp
 
 #include "../../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../../include/hkMemoryRouter.h"
@@ -37,7 +36,7 @@ __declspec(noinline) void hkpBvTreeStreamAgent::getClosestPoints(const hkpCdBody
 void __cdecl hkpBvTreeAgent_staticLinearCast(void*, void*, void*, void*, void*);
 // Forwards all five arguments to FUN_00d30f50.
 // @fnv 0x00d2dd70
-__declspec(noinline) void hkpBvTreeStreamAgent::linearCast(const hkpCdBody& a, const hkpCdBody& b, const ShapeSweepParameters& c, hkpCdPointCollector& d, hkpCdPointCollector* e)
+void hkpBvTreeStreamAgent::linearCast(const hkpCdBody& a, const hkpCdBody& b, const ShapeSweepParameters& c, hkpCdPointCollector& d, hkpCdPointCollector* e)
 {
     hkpBvTreeAgent_staticLinearCast((void*)&a, (void*)&b, (void*)&c, &d, e);
 }

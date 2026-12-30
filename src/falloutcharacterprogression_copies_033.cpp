@@ -9,7 +9,7 @@ class NiNodeBooleanState_falloutcharacterprogression_copies_033
 public:
     NiPointer<NiNode> pData;
 
-    __declspec(noinline) bool GetBooleanValue();
+    bool GetBooleanValue();
     void CharacterProgression_FinishLevelUp();
 };
 

@@ -1,9 +1,7 @@
 
-// src/havok/common/visualize/shape/hkdisplaysphere_rtm_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/visualize/shape/hkdisplaysphere.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /O2 /GS /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/havok/common/visualize/shape/hkdisplaysphere_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/visualize/shape/hkdisplaysphere.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaysphere.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaysphere.cpp
 #include "../../../../../include/hkReferencedObject.h"
 #include "../../../../../include/hkVector4.h"
 
@@ -162,7 +160,7 @@ struct SphereMeshBuilder
 // @fnv 0x00e0b360
 // src: HAVOK_SRC 0x00e0b360
 // pdb: hkDisplaySphere::buildGeometry | hkDisplaySphere.obj | retail, upstream name already matches, high
-__declspec(noinline) void SphereMeshBuilder::hkDisplaySphere_buildGeometry()
+void SphereMeshBuilder::hkDisplaySphere_buildGeometry()
 {
     SphereBuildMemory* holder = hkMemoryRouter_getInstance();
     SphereBuildGeometry* raw = (SphereBuildGeometry*)holder->m_10->Alloc(0x18);

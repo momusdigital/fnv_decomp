@@ -1,5 +1,4 @@
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // ResolveRelativePath: resolve a path, strip leading "..\\" components from rel,
 // and copy the result into out (cdecl, /MT /Od /GS /EHsc).

@@ -2,7 +2,6 @@
 
 #include "niglobalstringtable_decls.h"
 
-#pragma optimize("", off)
 // @fnv 0x004f31b0
 // Exe 0x004f31b0 increments NiPixelData revision at +0x68, not a string-table lock.
 void NiPixelData::AddString()

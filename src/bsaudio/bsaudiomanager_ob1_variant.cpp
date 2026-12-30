@@ -244,12 +244,9 @@ inline LocalVec3::LocalVec3()
 {}
 void __cdecl NiObjectGarbage_Add(NiAVObject* apObject);
 
-// src/bsaudio/bsaudiomanager_ob1_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /Oy- /GS /EHsc /Gy /Ob1 (unit src/bsaudio/bsaudiomanager.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/bsaudio/bsaudiomanager_ob1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/bsaudio/bsaudiomanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsaudio/bsaudiomanager.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/bsaudio/bsaudiomanager.cpp
 extern "C" int __cdecl FUN_00ec7d40(int);
 int __cdecl abs_0072fa80(int param_1);
 
@@ -1238,7 +1235,7 @@ bool FUN_00adb850_cls::BSAudioManager_SetModFrequency(int aiSoundID, float afNew
 }
 
 namespace fnv_00adcb20 {
-extern long(__stdcall* DAT_00fdf1c0)(volatile long*);
+extern long(__stdcall* DAT_00fdf1c0)(long*);
 
 struct S_adcb20_Ptr
 {
@@ -2103,7 +2100,7 @@ void BSAudioManager_::BSAudioManager_SuspendAudioThread()
 }
 
 namespace fnv_00adb4e0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
 struct NiPtrB4E0
@@ -2842,7 +2839,7 @@ void C_00adea90::BSAudioManager_UpdateMovingSounds()
 }
 
 namespace fnv_00adef80 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -4816,7 +4813,7 @@ void AudioMessageStack::Push(SoundMessageRecord* apMsg)
 }
 
 namespace fnv_00ae76b0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -5200,8 +5197,8 @@ void FUN_00adcc10_shell::BSAudioManager_UnPauseAllOfType(int aiType, int abExact
 }
 
 namespace fnv_00ada0f0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle,
                                                                              unsigned long dwMilliseconds);
 
@@ -5584,8 +5581,8 @@ void Manager501::BSAudioManager_FreeMessage(BSSoundMessage* apMsgToFree)
 }  // namespace fnv_00adad80
 
 namespace fnv_00adafa0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 
 // Unit-local view of NiPointer for 0x00adafa0 (namespace fnv_00adafa0): built on the shared NiPointer, that code does not compile or does not match.
 template <class T> class NiPointer_00adafa0
@@ -5692,8 +5689,8 @@ void HostA::BSAudioManager_FreeQueueMessage(MessageA* apMsgToFree)
 }  // namespace fnv_00adafa0
 
 namespace fnv_00adb1a0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(thread) int tls_state;
 inline void Dead1()
 {
@@ -5784,8 +5781,8 @@ void Host::BSAudioManager_ComposeMessage(int aMsg, int aiID, int aiData, int apP
 }  // namespace fnv_00adb1a0
 
 namespace fnv_00adb3e0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 
 extern NiPoint3 DAT_011f426c;
 struct Host
@@ -5835,7 +5832,7 @@ bool Handler_adb610::BSAudioManager_Stop(int aiSoundID)
 }  // namespace fnv_00adb610
 
 namespace fnv_00adb690 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -5917,7 +5914,7 @@ bool AudioManagerTarget::BSAudioManager_SetBeamEnd(unsigned int aiSoundID, float
 }  // namespace fnv_00adb9f0
 
 namespace fnv_00adba70 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6074,7 +6071,7 @@ void AudioOwner::BSAudioManager_SetAttenuationCurve(int aiSoundID, unsigned shor
 }  // namespace fnv_00adbb30
 
 namespace fnv_00adbec0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6109,7 +6106,7 @@ void FUN_00adbec0_cls::BSAudioManager_SetReverbAttenuation(int aiSoundID, unsign
 }  // namespace fnv_00adbec0
 
 namespace fnv_00adbf50 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6145,7 +6142,7 @@ bool FUN_00adbf50_cls::BSAudioManager_Release(int aiSoundID)
 }  // namespace fnv_00adbf50
 
 namespace fnv_00adbfd0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 extern NiPoint3 DAT_011f426c;
 
@@ -6168,7 +6165,7 @@ bool FUN_00adbfd0_cls::BSAudioManager_SetCompletionCallback(int aiSoundID, int a
 }  // namespace fnv_00adbfd0
 
 namespace fnv_00adc050 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6204,7 +6201,7 @@ bool FUN_00adc050_cls::BSAudioManager_SetPlayCallback(int aiSoundID, int apfnCal
 }  // namespace fnv_00adc050
 
 namespace fnv_00adc0d0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6240,7 +6237,7 @@ bool FUN_00adc0d0_cls::BSAudioManager_SetVolume(int aiSoundID, float afNewVolume
 }  // namespace fnv_00adc0d0
 
 namespace fnv_00adc160 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6274,7 +6271,7 @@ void FUN_00adc160_cls::BSAudioManager_SetRadioVolume()
 }  // namespace fnv_00adc160
 
 namespace fnv_00adc1e0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6309,7 +6306,7 @@ void FUN_00adc1e0_cls::BSAudioManager_SetObjectToFollow(int aiID, NiRefObject* a
 }  // namespace fnv_00adc1e0
 
 namespace fnv_00adc360 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6344,7 +6341,7 @@ void FUN_00adc360_cls::BSAudioManager_SetSynchStartTime(int aiSoundID, int aiSta
 }  // namespace fnv_00adc360
 
 namespace fnv_00adc3e0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6379,7 +6376,7 @@ void FUN_00adc3e0_cls::BSAudioManager_ClearSynchStartTime(int aiSoundID)
 }  // namespace fnv_00adc3e0
 
 namespace fnv_00adc460 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6438,7 +6435,7 @@ void Handler_adb610::BSAudioManager_SetTimeConstraints(int aiSoundID, bool aiSta
 }  // namespace fnv_00adc4e0
 
 namespace fnv_00adc5f0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6473,7 +6470,7 @@ void FUN_00adc5f0_cls::BSAudioManager_FadeIn(int aiID, int aiMilliseconds, int a
 }  // namespace fnv_00adc5f0
 
 namespace fnv_00adca20 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6508,7 +6505,7 @@ void FUN_00adca20_cls::BSAudioManager_MuteAllOfType(int aiTargetType, int aiFade
 }  // namespace fnv_00adca20
 
 namespace fnv_00adcaa0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -6543,7 +6540,7 @@ void FUN_00adcaa0_cls::BSAudioManager_UnMuteAllOfType(int aiTargetType, int aiFa
 }  // namespace fnv_00adcaa0
 
 namespace fnv_00adcd00 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 
 template <class T> struct NiPointer_audio
@@ -7851,8 +7848,8 @@ R_00ae5a50 Mgr_00ae5a50::BSAudioManager_GetSoundHandleByFilename(char* apFilenam
 }  // namespace fnv_00ae5a50
 
 namespace fnv_00ae7550 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 
 
 struct Pool_ae7550

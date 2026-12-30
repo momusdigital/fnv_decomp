@@ -2,7 +2,7 @@
 #include "../../../include/NiColorA.h"
 #include "../../../include/NiTArray.h"
 
-// moon_ctx_variant.cpp: context variant of src/fallout_shared/sky/moon.cpp: its stripped skeleton, as these functions were checked
+// Functions of src/fallout_shared/sky/moon.cpp, kept apart from it (build/units.json gives the flags they build with)
 // against, for verified matches whose own declarations clash with the unit's current types.
 #include "../../../include/NiPoint3.h"
 #include "../../../include/AutoMemContext.h"

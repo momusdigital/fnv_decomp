@@ -1,4 +1,4 @@
-// Source layout: _FILETIME. PC corrections are in generate_headers.py.
+// Source layout: _FILETIME.
 #ifndef FNV__FILETIME_H
 #define FNV__FILETIME_H
 #include "layout_support.h"

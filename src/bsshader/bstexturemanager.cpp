@@ -227,7 +227,7 @@ class StubCritSec
         else
         {
             unsigned int uiSpin = 0;
-            while (StubCmpXchg((volatile long*)&m_uiOwningThread, uiThreadID, 0))
+            while (StubCmpXchg((long*)&m_uiOwningThread, uiThreadID, 0))
             {
                 if (++uiSpin > 10000)
                     StubSleep(1);

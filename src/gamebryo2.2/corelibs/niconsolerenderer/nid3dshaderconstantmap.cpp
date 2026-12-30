@@ -2312,7 +2312,7 @@ __forceinline void CopyPointValue(NiPoint3& dst, const NiPoint3& src)
     destination.words.z = z;
 }
 
-static __declspec(noinline) void CopyMatrix(void* dst, const void* src)
+static void CopyMatrix(void* dst, const void* src)
 {
     const float* s = (const float*)src;
     float* d = (float*)dst;

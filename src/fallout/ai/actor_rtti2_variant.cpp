@@ -1,6 +1,4 @@
-// src/fallout/ai/actor_rtti2_variant.cpp - RTTI variant unit created 2026-11-01 by rtti_variants.py for paused functions whose original code needs
-// polymorphic classes (TESBoundObject). The skeleton of src/fallout/ai/actor.cpp with those classes made polymorphic; move the functions to
-// their real unit once its classes are.
+// src/fallout/ai/actor_rtti2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // The legacy utility header has an unguarded smart pointer template.
 #include "mobileobject_topicinfo.h"  // first: its shared headers include <windows.h> before layout_support.h

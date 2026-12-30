@@ -1,6 +1,5 @@
 
-// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess.cpp
 
 #include "../../../../../../../include/Pair.h"
 
@@ -25,7 +24,7 @@ struct Updater
 // src: HAVOK_LIB 0x00da4a50
 // pdb: extractChildShapes | hkpAgent1nMachineProcess.obj | retail, object-file gap fill, high
 // pdb params: shapeKey, shapeContainerB, shapeBufferB, modifiedBodyB
-static __declspec(noinline) void extractChildShapes_00da4a50(Updater* shapeKeyPair, int extractedShapeKeys, Pair* shapeContainerA, Pair* shapeContainerB, Updater* shapeBufferA, int shapeBufferB,
+static void extractChildShapes_00da4a50(Updater* shapeKeyPair, int extractedShapeKeys, Pair* shapeContainerA, Pair* shapeContainerB, Updater* shapeBufferA, int shapeBufferB,
                                               Out* modifiedBodyA, Out* modifiedBodyB)
 {
     Out** ppOut1 = &modifiedBodyB;
@@ -53,7 +52,7 @@ void S00da4a50_Wrap(Updater* self, int flag, Pair* dest, Pair* src, Updater* oth
 
 // @fnv 0x00da4960
 // src: GUESS 0x00da4960 (confidence: low)
-static __declspec(noinline) int Object_ProcessAndReturnValue_00da4960(int savedValue, Out* out, Updater* obj, int value)
+static int Object_ProcessAndReturnValue_00da4960(int savedValue, Out* out, Updater* obj, int value)
 {
     int result = obj->update(savedValue, value);
     out->res = result;
@@ -354,7 +353,7 @@ extern "C" CParam00da4970 d4970_c(void);
 // src: HAVOK_LIB 0x00da4970
 // pdb: extractChildShapes | hkpAgent1nMachineProcess.obj | retail, object-file run extension, low
 // pdb params: shapeKey, shapeContainerB, shapeBufferB, modifiedBodyB
-static __declspec(noinline) void fixupPotentialContactPointers_00da4970(Owner00da4970* self, int a, int b, CParam00da4970 c)
+static void fixupPotentialContactPointers_00da4970(Owner00da4970* self, int a, int b, CParam00da4970 c)
 {
     int iLimit = *(volatile int*)&c.m_uiFilterValue;
     if (self == 0)
@@ -379,7 +378,6 @@ void d4970_caller(void)
     fixupPotentialContactPointers_00da4970(d4970_self(), d4970_a(), d4970_b(), d4970_c());
 }
 
-extern "C" void _ReadWriteBarrier();
 struct DaSub
 {
     Pair pair;
@@ -452,7 +450,7 @@ void* __cdecl hkSweptTransformUtil_lerp2(void*, float, void*);
 // src: HAVOK_LIB 0x00da49b0
 // pdb: hkAgent1nMachine_initInputAtTime | hkpAgent1nMachineProcess.obj | retail, upstream name already matches, high
 // pdb params: in, temp, out
-static __declspec(noinline) void hkAgent1nMachine_initInputAtTime(DaDest* in, DaSource* temp, void* out)
+static void hkAgent1nMachine_initInputAtTime(DaDest* in, DaSource* temp, void* out)
 {
     DaResult* result = (DaResult*)out;
     float value = temp->unk0c->unk50;
@@ -473,11 +471,9 @@ static __declspec(noinline) void hkAgent1nMachine_initInputAtTime(DaDest* in, Da
     in->unk08 = first;
     if (node)
     {
-        _ReadWriteBarrier();
         node->unk0c = temp->unk04;
         node->unk08 = out;
     }
-    _ReadWriteBarrier();
     ((DaReceiver*)((char*)result + 0x20))->hkTransform_setMulInverseMul(first, out);
 }
 DaDest* volatile daDest;

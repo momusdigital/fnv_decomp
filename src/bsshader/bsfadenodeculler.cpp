@@ -1,6 +1,5 @@
 
-// src/bsshader/bsfadenodeculler.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/bsfadenodeculler.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/bsfadenodeculler.cpp
 
 class GlobalObjectO2_00a7b610
 {
@@ -111,9 +110,9 @@ void FUN_00bc2b30_cls::BSFadeNodeCuller_Process_00bc2b30(SpawnedSource* apSource
     {
         SpawnedBound* pBound = pTarget->GetBoundingVolume();
         SpawnedPlane* pPlane = &m_kPlaneArray[uCount];
-        volatile float fDot = pPlane->m_fNy * pBound->m_fVectorZ + pPlane->m_fNx * pBound->m_fVectorY +
+        float fDot = pPlane->m_fNy * pBound->m_fVectorZ + pPlane->m_fNx * pBound->m_fVectorY +
                               pPlane->m_fNz * pBound->m_fScalarPart;
-        volatile float fDist = fDot - pPlane->m_fD;
+        float fDist = fDot - pPlane->m_fD;
         if (fDist <= -pBound->m_fBoundRadius)
         {
             break;

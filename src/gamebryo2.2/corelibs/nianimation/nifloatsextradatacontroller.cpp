@@ -10,8 +10,7 @@
 #include "../../../../include/NiPSysModifierCtlr.h"
 #include "../../../../include/NiStream.h"
 #include "../../../../include/NiTransformController.h"
-// src/gamebryo2.2/corelibs/nianimation/nifloatsextradatacontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nifloatsextradatacontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nifloatsextradatacontroller.cpp
 
 extern "C" void* g_011f3fcc;
 
@@ -155,7 +154,7 @@ void __fastcall RegisterFloatsExtraDataController(
 
 extern char* DAT_0109b220;
 extern "C" size_t __cdecl strlen(const char*);
-__declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+__declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 void* __cdecl NiMalloc(unsigned int);
 void __cdecl NiFree(void*);
 char* __cdecl FUN_00a305b0(char*, unsigned int, const char*, char*, int);

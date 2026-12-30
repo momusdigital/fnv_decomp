@@ -1,6 +1,5 @@
 
-// src/bsshader/distantlodshaderproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/distantlodshaderproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/distantlodshaderproperty.cpp
 
 #include "../../include/BSStream.h"
 #include "../../include/NiAlphaProperty.h"
@@ -1014,7 +1013,7 @@ struct Cache
 
     unsigned int size;
 
-    __declspec(noinline) bool FUN_00e92760(void*, Ref<Resource>*);
+    bool FUN_00e92760(void*, Ref<Resource>*);
 
     void InsertOrAssign(void*, Ref<Resource>);
 };

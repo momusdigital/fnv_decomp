@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nimain/nistring.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nistring.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nistring.cpp
 
 struct StringPointerRecord
 {
@@ -61,7 +60,7 @@ MyStr& MyStr::AssignString(const char* acString)
 }
 
 void __cdecl _NiFreeAlias(void*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 struct S00a88bc0
 {
     char* m_kHandle;

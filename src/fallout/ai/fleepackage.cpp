@@ -12,8 +12,7 @@
 #include "../../../include/BGSSaveFormBuffer.h"
 #include "../../../include/BGSLoadFormBuffer.h"
 
-// src/fallout/ai/fleepackage.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/fleepackage.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/fleepackage.cpp
 
 extern PlayerCharacter* g_thePlayer;
 struct BSSimpleListTESRaceSize

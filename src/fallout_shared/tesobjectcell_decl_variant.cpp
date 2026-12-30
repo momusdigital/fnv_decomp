@@ -1,7 +1,5 @@
 
-// src/fallout_shared/tesobjectcell_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x005571a0: the skeleton of src/fallout_shared/tesobjectcell.cpp
-// with declarations corrected to what the original code does (tesobjectcell_packet.h: class TESForm; class NiNode; -> class TESForm { public: virtual void TESFormV00();; tesobjectcell_packet.h: class TESObjectREFR { public: static BGSEncounterZ -> class TESObjectREFR : public TESForm { public: sta; tesobjectcell_packet.h: T& GetItem(); BSSimpleList* GetNext();). Move the function to its real unit once
-// that unit declares it this way.
+// src/fallout_shared/tesobjectcell_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "../../include/TES.h"
 #include "../../include/TESBoundObject.h"

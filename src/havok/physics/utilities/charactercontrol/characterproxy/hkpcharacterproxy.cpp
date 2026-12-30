@@ -87,8 +87,7 @@ static __forceinline int VectorEquals3(const hkVector4& a,const hkVector4& b,flo
 #include "../../../../../../include/hkpAllCdPointCollector.h"
 
 
-// src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp
 
 struct FUN_00cad480_Class {
     void __thiscall hkpCharacterProxy_fireContactAdded(void* point);
@@ -502,7 +501,7 @@ struct FUN_00cacf10_cls {
 };
 
 struct ArgminState {
-    volatile float best;
+    float best;
     volatile int idx;
 };
 
@@ -2428,7 +2427,7 @@ static __forceinline LocalM128 NormalizeSafe(LocalM128 projected)
 // src: XBOX_PDB 0x00cadca0
 // pdb: addMaxSlopePlane | hkpCharacterProxy.obj | retail, upstream name already matches, high
 // pdb params: maxSlopeCos, up, index, surfaceConstraintsInOut
-__declspec(noinline) static unsigned char addMaxSlopePlane(ContactBuffer* maxSlopeCos, unsigned int up, float maximumDistance, const LocalM128& surfaceConstraintsInOut)
+static unsigned char addMaxSlopePlane(ContactBuffer* maxSlopeCos, unsigned int up, float maximumDistance, const LocalM128& surfaceConstraintsInOut)
 {
     LocalM128 scaled = _mm_mul_ps(maxSlopeCos->entries[up].normal, surfaceConstraintsInOut);
     float depth;
@@ -2455,7 +2454,7 @@ __declspec(noinline) static unsigned char addMaxSlopePlane(ContactBuffer* maxSlo
     return 0;
 }
 
-volatile unsigned g_i; ContactBuffer* volatile g_b; volatile float g_d; const LocalM128* volatile g_p; volatile int g_o;
+unsigned g_i; ContactBuffer* volatile g_b; float g_d; const LocalM128* volatile g_p; int g_o;
 void CallTarget_cadca0() { ContactBuffer* b=g_b; unsigned i=g_i; float d=g_d; const LocalM128* p=g_p; g_o=addMaxSlopePlane(b,i,d,*p); g_o=addMaxSlopePlane(b,i,d,*p); }
 
 static __forceinline LocalM128 CaccSplat(float value) { LocalM128 scalar = _mm_load_ss(&value); return _mm_shuffle_ps(scalar, scalar, 0); }

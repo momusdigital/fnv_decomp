@@ -1,5 +1,4 @@
-// src/staging/blk_00e20000_od_o2_nood_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00e20000_od_o2_nood_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00e20000_od_o2_nood_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include <windows.h>
 #include "../../include/hkMonitorStream.h"
@@ -7,11 +6,8 @@
 #include "../../include/hkArray.h"
 #include "../../include/hkMemoryRouter.h"
 
-// src/staging/blk_00e20000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00e20000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/staging/blk_00e20000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e20000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// src/staging/blk_00e20000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 // Exe 0x00e29b80 FUN_00e29b80: retain this LocalM128 view; the CRT type does not preserve this unit.
 // VC9 requires the __m128 compatibility typedef for its native SIMD ABI (renamed tags fail C2719).
@@ -45,7 +41,7 @@ struct Face {
     int flags;
     int unk48;
     int unk4c;
-    __declspec(noinline) Vertex* ComputePlane();
+    Vertex* ComputePlane();
 };
 extern float DAT_01011d78;
 extern float DAT_01017718;
@@ -64,7 +60,6 @@ Vertex* Face::ComputePlane() {
     LocalM128 scale = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(DAT_01016248),inv), _mm_sub_ss(_mm_set_ss(DAT_01017718), _mm_mul_ss(_mm_mul_ss(len,inv),inv)));
     scale = _mm_andnot_ps(_mm_cmpeq_ss(len,_mm_set_ss(DAT_01011d78)), scale);
     normal = n;
-    _ReadWriteBarrier();
     normal = _mm_mul_ps(n,_mm_shuffle_ps(scale,scale,0));
     float d;
     _mm_store_ss(&d,dot3(normal,first->position));
@@ -612,7 +607,7 @@ static __forceinline void S2db70_calculatePerpendicularVector(const S2db70_Vecto
 }
 
 // src: GUESS 0x00e2da40 (confidence: low)
-static __declspec(noinline) void hkTransform_UpdateFields_00e2da40(const S2db70_Shape* shapeA, const S2db70_Shape* shapeB, const S2db70_Transform& aTb, const S2db70_Vector4& dir, S2db70_Sample& sample)
+static void hkTransform_UpdateFields_00e2da40(const S2db70_Shape* shapeA, const S2db70_Shape* shapeB, const S2db70_Transform& aTb, const S2db70_Vector4& dir, S2db70_Sample& sample)
 {
     S2db70_Vector4 negDir; negDir.setNeg4(dir);
     S2db70_Vector4 dirInB;

@@ -1,10 +1,7 @@
 
-// src/staging/blk_00a60000_o2_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/staging/blk_00a60000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00a60000_o2_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00a60000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a60000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/NiTMallocInterface.h"
 #include "../../include/NiTPrimitiveArray.h"
 #include "../../include/NiObject.h"
@@ -314,7 +311,7 @@ struct SlotObject
     int m_iObjectReferenceCount;  // +0x04
 };
 extern SlotObject* g_pendingTable[10];
-typedef long(__stdcall* FNV_INTERLOCKED_DECREMENT)(volatile long*);
+typedef long(__stdcall* FNV_INTERLOCKED_DECREMENT)(long*);
 void ReleasePendingTable();
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -474,10 +471,10 @@ struct FUN_00a69b00
 {
     unsigned int originXBits, originYBits;
     float originZ, extentX, extentY, scaleX, scaleY;
-    volatile unsigned char enabled;
+    unsigned char enabled;
     unsigned char unk1D, unk1E, unk1F;
     int unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40;
-    volatile int mode;
+    int mode;
     FUN_00a69b00();
 };
 struct FUN_00a69b40_Class
@@ -1623,7 +1620,7 @@ struct FUN_00a7fb80_Class
     int m_18;
     int m_1C;
     int m_20;
-    volatile int m_24;
+    int m_24;
     int m_28;
     int m_2C;
     int m_30;

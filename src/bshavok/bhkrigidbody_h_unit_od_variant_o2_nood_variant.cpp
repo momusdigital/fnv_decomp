@@ -1,10 +1,7 @@
 
-// src/bshavok/bhkrigidbody_h_unit_od_variant_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/bshavok/bhkrigidbody_h_unit_od_variant.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/bshavok/bhkrigidbody_h_unit_od_variant_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/bshavok/bhkrigidbody_h_unit_od_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/bshavok/bhkrigidbody_h_unit.cpp functions whose prologue its flags cannot
-// produce (ebp frame in an /O2 unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/bshavok/bhkrigidbody_h_unit_od_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "bhkrigidbody.h"
 
 struct S8d280_Quad

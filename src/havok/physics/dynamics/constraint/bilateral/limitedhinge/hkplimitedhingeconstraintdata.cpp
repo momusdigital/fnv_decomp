@@ -1,6 +1,5 @@
 
-// src/havok/physics/dynamics/constraint/bilateral/limitedhinge/hkplimitedhingeconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/limitedhinge/hkplimitedhingeconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/limitedhinge/hkplimitedhingeconstraintdata.cpp
 
 #define FNV64_HKVECTOR4_OWN_ASSIGN
 #include "../../../../../../../include/hkBool.h"
@@ -258,12 +257,12 @@ class __declspec(align(16)) PrismaticAtomConstruction
     volatile unsigned char m_motorEnabled;
     volatile short m_iInitializedOffset;
     volatile short m_iPreviousTargetAngleOffset;
-    volatile float m_fTargetAngle;
+    float m_fTargetAngle;
     volatile unsigned long m_pMotor;
     unsigned short m_frictionType;
     unsigned char unkA2;
-    volatile unsigned char m_frictionEnabled;
-    volatile float m_fMaxFrictionTorque;
+    unsigned char m_frictionEnabled;
+    float m_fMaxFrictionTorque;
     unsigned short m_ang2dType;
     volatile unsigned char m_ang2dEnabled;
     volatile unsigned char m_ang2dFreeAxis;
@@ -274,10 +273,10 @@ class __declspec(align(16)) PrismaticAtomConstruction
     volatile unsigned char m_angAxisC;
     unsigned char unkB3;
     unsigned short m_limitType;
-    volatile unsigned char m_limitEnabled;
+    unsigned char m_limitEnabled;
     unsigned char unkB7;
-    volatile float m_fMinAngle;
-    volatile float m_fMaxAngle;
+    float m_fMinAngle;
+    float m_fMaxAngle;
     int unkC0, unkC4, unkC8, unkCC;
 };
 

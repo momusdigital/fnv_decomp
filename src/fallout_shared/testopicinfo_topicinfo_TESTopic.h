@@ -1,4 +1,4 @@
-// Source layout: TESTopic. PC corrections are in generate_headers.py.
+// Source layout: TESTopic.
 #ifndef FNV_TESTOPIC_H
 #define FNV_TESTOPIC_H
 

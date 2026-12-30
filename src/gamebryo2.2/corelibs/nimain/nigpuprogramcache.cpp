@@ -12,8 +12,7 @@
 #include "../../../../include/NiObjPtr.h"
 #include "../../../../include/NiTFixedStringMap_NiAVObject___.h"
 
-// src/gamebryo2.2/corelibs/nimain/nigpuprogramcache.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nigpuprogramcache.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nigpuprogramcache.cpp
 
 extern void* DAT_11ac230;
 // @fnv 0x00aa1ab0
@@ -657,7 +656,7 @@ struct Ee9b10_Map
     int unk00;
     unsigned int m_uiHashSize;
     MapItem** m_ppkHashTable;
-    bool __declspec(noinline) Lookup(NiFixedString& kKey, Ee9b10_Value*& val);
+    bool Lookup(NiFixedString& kKey, Ee9b10_Value*& val);
 };
 
 struct Ee9b10_Visitor
@@ -746,7 +745,7 @@ void* NiGPUProgramCache::LookupAndVisit(const char* pcName, void* kUniforms)
 }
 
 namespace fnv_00ee9bf0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern long DAT_011f4400;
 extern unsigned int DAT_0109b220;
 void* __cdecl _NiMalloc_00aa1070(unsigned int);
@@ -1205,7 +1204,7 @@ struct OwnerMap : public FixedStringMap
     void GetNextEntry(MapItem*& pos, NiFixedString& key, NiObjPtr& val);
 };
 
-__declspec(noinline) void OwnerMap::GetNextEntry(MapItem*& pos, NiFixedString& key, NiObjPtr& val)
+void OwnerMap::GetNextEntry(MapItem*& pos, NiFixedString& key, NiObjPtr& val)
 {
     MapItem* item = pos;
     key = item->m_key;

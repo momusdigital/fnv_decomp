@@ -1,10 +1,7 @@
 
-// src/staging/blk_004c0000_od_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x004d75b0: the skeleton of src/staging/blk_004c0000_od.cpp
-// with declarations corrected to what the original code does (unit: #include "../../include/layout_support.h" -> #include <windows.h> #include <commctrl.h> #include "../../i; unit: extern char DAT_011c6e10; -> extern char DAT_011c6e10[260];). Move the function to its real unit once
-// that unit declares it this way.
+// src/staging/blk_004c0000_od_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_004c0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_004c0000_od.cpp: functions whose original source file is not known yet
 #include <windows.h>
 #include <commctrl.h>
 #include "../../include/GO.h"

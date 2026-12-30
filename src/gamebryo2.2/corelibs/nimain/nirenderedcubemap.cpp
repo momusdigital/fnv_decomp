@@ -1,8 +1,7 @@
 #include "../../../../include/NiRenderedCubeMap.h"
 #include <string.h>
 
-// src/gamebryo2.2/corelibs/nimain/nirenderedcubemap.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nirenderedcubemap.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nirenderedcubemap.cpp
 
 // These accessors and the deleting destructor have no declarations in the shared class.
 // @fnv 0x00ee8220

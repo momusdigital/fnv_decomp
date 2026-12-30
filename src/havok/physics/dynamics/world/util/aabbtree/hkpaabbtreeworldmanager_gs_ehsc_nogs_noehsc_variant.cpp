@@ -1,10 +1,7 @@
 
-// src/havok/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager.cpp
 #include "../../../../../../../include/hkMemoryRouter.h"
 #include "../../../../../../../include/hkMonitorStream.h"
 #include "../../../../../../../include/hkArray.h"
@@ -148,7 +145,6 @@ __forceinline void S00d09020_trace(const char* tag, volatile unsigned int& ticks
     if (e < (hkMonitorStream::TimerCommand*)s->m_capacityMinus16.m_storage)
     {
         e->m_commandAndMonitor = tag;
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         e->m_time0 = ticks;
         s->m_end.m_storage = (char*)e + 12;

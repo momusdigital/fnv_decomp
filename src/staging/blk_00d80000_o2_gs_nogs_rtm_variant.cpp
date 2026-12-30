@@ -2,8 +2,7 @@
 #define FNV64_HKENUM_FORCEINLINE
 #define FNV64_HKVECTOR4_OWN_DEFAULT
 #define FNV64_HKVECTOR4_OWN_ASSIGN
-// src/staging/blk_00d80000_o2_gs_nogs_rtm_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00d80000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /O2 /GS- /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/staging/blk_00d80000_o2_gs_nogs_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include <stdlib.h>
 #include "../../include/hkVector4.h"
@@ -13,8 +12,7 @@
 #include "../../include/hkArray.h"
 
 // Unused stream/bit-field/agent scaffolds belonged to blk_00d80000_o2.cpp; none of this variant's four functions reference them.
-// src/staging/blk_00d80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d80000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/hkAabb.h"
 #include "../../include/AutoMemContext.h"
 #include "../../include/hkMemoryRouter.h"
@@ -227,8 +225,8 @@ struct FUN_00d86260_Class {
     unsigned int m_vptr;
     unsigned short m_word04;
     unsigned short m_word06;
-    volatile unsigned char m_byte08;
-    volatile float m_float0C;
+    unsigned char m_byte08;
+    float m_float0C;
     float m_float10;
     float m_float14;
     float m_float18;
@@ -913,7 +911,7 @@ struct D85Node5 {
     virtual void v05(D85Msg m);
 };
 // src: GUESS 0x00d85d40 (confidence: low)
-static __declspec(noinline) D85Ctn* Object_ProcessEntries_00d85d40(D85Ctn* c) {
+static D85Ctn* Object_ProcessEntries_00d85d40(D85Ctn* c) {
     for (int i = c->count - 1; i >= 0; --i) {
         if (c->entries[i] != 0) continue;
         c->count -= 1;
@@ -931,8 +929,8 @@ struct FUN_00d86220_Class {
     unsigned int m_vptr;
     unsigned short m_word04;
     unsigned short m_word06;
-    volatile unsigned char m_byte08;
-    volatile float m_float0C;
+    unsigned char m_byte08;
+    float m_float0C;
     float m_float10;
     float m_float14;
     float m_float18;
@@ -1311,7 +1309,7 @@ struct D90Node {
     virtual void v03(D90Owner* pOwner);
 };
 // src: GUESS 0x00d85d40 (confidence: low)
-static __declspec(noinline) D90Ctn* Object_ProcessEntries_00d85d40(D90Ctn* c) {
+static D90Ctn* Object_ProcessEntries_00d85d40(D90Ctn* c) {
     for (int i = c->count - 1; i >= 0; --i) {
         if (c->entries[i] != 0) continue;
         c->count -= 1;
@@ -1330,7 +1328,6 @@ static __forceinline void hkTimer(const char* name, volatile unsigned int& t)
     if (s->m_end.val() < s->m_capacityMinus16.val()) {
         hkTimerCommand_blk_00d80000_o2_gs_nogs_rtm_variant* c = (hkTimerCommand_blk_00d80000_o2_gs_nogs_rtm_variant*)s->m_end.val();
         c->m_pCommandName = name;
-        _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
         c->m_ticks = t;
         s->m_end.m_storage = (char*)(c + 1);
@@ -1426,7 +1423,7 @@ public:
     int unk04;
     unsigned __int64 m_uiCurrentValue;
 };
-__declspec(noinline) extern "C" void* __cdecl FUN_00ec61c0(void* destination, int value, unsigned int size)
+extern "C" void* __cdecl FUN_00ec61c0(void* destination, int value, unsigned int size)
 {
     unsigned char* p = (unsigned char*)destination;
     for (unsigned int i = 0; i < size; ++i)
@@ -2237,7 +2234,6 @@ static __forceinline void S00d94a80_Process(Arg0* a1, Arg2* p)
     int* c0 = desc->c0;
     base.unk94 = mon;
     bool flag = ((S00d94a80_A2*)p)->unk28 != 0 && desc->unk00 != 0;
-    _ReadWriteBarrier();
 
     
     int* cursor = c0;
@@ -2295,48 +2291,48 @@ struct FUN_00d84bd0
 {
     unsigned int m_00;
     unsigned short unk04;
-    volatile unsigned short m_06;
-    volatile unsigned int m_08;
+    unsigned short m_06;
+    unsigned int m_08;
     unsigned int unk0c;
-    volatile unsigned short m_10;
+    unsigned short m_10;
     unsigned short unk12;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
-    volatile float m_20;
+    float m_20;
     unsigned int unk24;
     unsigned int unk28;
     unsigned int unk2c;
     unsigned int unk30;
-    volatile float m_34;
+    float m_34;
     unsigned int unk38;
     unsigned int unk3c;
     unsigned int unk40;
     unsigned int unk44;
-    volatile float m_48;
+    float m_48;
     unsigned int unk4c;
     unsigned int unk50;
     unsigned int unk54;
     unsigned int unk58;
     unsigned int unk5c;
-    volatile float m_60;
+    float m_60;
     unsigned int unk64;
     unsigned int unk68;
     unsigned int unk6c;
     unsigned int unk70;
-    volatile float m_74;
+    float m_74;
     unsigned int unk78;
     unsigned int unk7c;
     unsigned int unk80;
     unsigned int unk84;
-    volatile float m_88;
+    float m_88;
     unsigned int unk8c;
     unsigned int unk90;
     unsigned int unk94;
     unsigned int unk98;
     unsigned int unk9c;
-    volatile unsigned short m_a0;
-    volatile unsigned char m_a2;
+    unsigned short m_a0;
+    unsigned char m_a2;
 
     FUN_00d84bd0();
 };

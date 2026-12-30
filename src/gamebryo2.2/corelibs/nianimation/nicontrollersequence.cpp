@@ -43,8 +43,7 @@ inline NiFixedString::operator const char*() const
     return m_kHandle;
 }
 
-// src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp
 
 extern const char* const g_011c7d74_arg1;
 
@@ -804,7 +803,7 @@ void* FUN_00a31740_cls::FUN_00a31740(unsigned char acFlags)
             {
                 p = p - 1;
                 NiRefObject* e = *p;
-                if (e != 0 && InterlockedDecrement((long volatile*)(long volatile*)&e->m_uiRefCount) == 0)
+                if (e != 0 && InterlockedDecrement((long*)(long*)&e->m_uiRefCount) == 0)
                 {
                     e->DeleteThis();
                 }
@@ -818,7 +817,7 @@ void* FUN_00a31740_cls::FUN_00a31740(unsigned char acFlags)
     }
 
     NiRefObject* e = m_pReference;
-    if (e != 0 && InterlockedDecrement((long volatile*)(long volatile*)&e->m_uiRefCount) == 0)
+    if (e != 0 && InterlockedDecrement((long*)(long*)&e->m_uiRefCount) == 0)
     {
         e->DeleteThis();
     }
@@ -1732,11 +1731,11 @@ __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 static inline void RetainSequenceRef(NiRefObject* object)
 {
-    InterlockedIncrement((long volatile*)&object->m_uiRefCount);
+    InterlockedIncrement((long*)&object->m_uiRefCount);
 }
 static inline void ReleaseSequenceRef(NiRefObject* object)
 {
-    if (InterlockedDecrement((long volatile*)&object->m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
         object->DeleteThis();
 }
 
@@ -1833,22 +1832,22 @@ void A33950Object::LoadFromStream(void* streamObject)
     NiRefObject* previous = first;
     if (previous != next)
     {
-        if (previous && InterlockedDecrement((long volatile*)&previous->m_uiRefCount) == 0)
+        if (previous && InterlockedDecrement((long*)&previous->m_uiRefCount) == 0)
             previous->DeleteThis();
         first = next;
         if (next)
-            DAT_00fdf1c0((void*)(long volatile*)&next->m_uiRefCount);
+            DAT_00fdf1c0((void*)(long*)&next->m_uiRefCount);
     }
 
     next = (NiRefObject*)stream->DeserializeObject();
     previous = second;
     if (previous != next)
     {
-        if (previous && InterlockedDecrement((long volatile*)&previous->m_uiRefCount) == 0)
+        if (previous && InterlockedDecrement((long*)&previous->m_uiRefCount) == 0)
             previous->DeleteThis();
         second = next;
         if (next)
-            DAT_00fdf1c0((void*)(long volatile*)&next->m_uiRefCount);
+            DAT_00fdf1c0((void*)(long*)&next->m_uiRefCount);
     }
 
     if (SequenceStreamVersion(*stream) < 0x0a01006f)
@@ -3683,7 +3682,6 @@ void __cdecl ConvertOldSequence(OldSequence* pkOld, SeqPtr<NiControllerSequence>
     spOut = spSeq;
 }
 
-extern "C" void _ReadWriteBarrier(void);
 struct S00a32fa0_Ctl
 {
     virtual void V00();
@@ -3773,7 +3771,6 @@ struct S00a32fa0_SP
     void Drop()
     {
         NiRefObject* old = m_p;
-        _ReadWriteBarrier();
         if (old && InterlockedDecrement((long*)&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
@@ -3812,7 +3809,6 @@ void NiControllerSequence::PopulatePoseSequence(NiControllerSequence* pkPoseSequ
             S00a32fa0_SP object = {0};
             ((NiControllerSequence*)pkPoseSequence)->AssignInterpolatorRef(i, &object.m_p);
             object.Drop();
-            _ReadWriteBarrier();
         }
     }
     if (m_eAnimationCycleType == 2 || m_eAnimationCycleType == 0)

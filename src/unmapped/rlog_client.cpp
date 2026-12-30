@@ -1,5 +1,4 @@
-// src/unmapped/rlog_client.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/remotelog/rlog_client.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/remotelog/rlog_client.cpp
 
 // FUN_0060ce80 (0x0060ce80, 38 bytes)
 //

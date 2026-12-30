@@ -1,7 +1,6 @@
 #include "../../include/hkArray.h"
 
-// src/staging/blk_00de0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00de0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/hkMonitorStream.h"
@@ -2971,7 +2970,7 @@ struct DF25D0Owner
 void __cdecl hkpWorldOperationUtil_addConstraintToCriticalLockedIsland(void* pkItem, DF25D0Owner* constraint);
 
 // @fnv 0x00df25d0
-static __declspec(noinline) void SetOwnerStateFlags(void* pkItem, DF25D0Owner* pkOwner, unsigned char m_ucEntryType)
+static void SetOwnerStateFlags(void* pkItem, DF25D0Owner* pkOwner, unsigned char m_ucEntryType)
 {
     hkpWorldOperationUtil_addConstraintToCriticalLockedIsland(pkItem, pkOwner);
     pkOwner->m_pkState->m_ucFlags |= m_ucEntryType;
@@ -4471,12 +4470,12 @@ class SpawnedMid
     int m_a0;
     SpawnedMid()
     {
-        *(volatile int*)&m_8c = 0;
-        *(volatile int*)&m_90 = 0;
-        *(volatile int*)&m_94 = (int)0x80000000;
+        *(int*)&m_8c = 0;
+        *(int*)&m_90 = 0;
+        *(int*)&m_94 = (int)0x80000000;
         *(volatile int*)&m_98 = 0;
-        *(volatile int*)&m_9c = 0;
-        *(volatile int*)&m_a0 = (int)0x80000000;
+        *(int*)&m_9c = 0;
+        *(int*)&m_a0 = (int)0x80000000;
     }
 };
 
@@ -5136,22 +5135,22 @@ FUN_00dfcf60_cls* FUN_00dfcf60_cls::InitializeVtables(int flag)
     *(void* volatile*)&m_vptr00 = (void*)&DAT_010305a8;
     if (flag != 0)
     {
-        *(int volatile*)&m_0c = 0;
+        *(int*)&m_0c = 0;
     }
     *(void* volatile*)&m_vptr10 = (void*)&DAT_010c6fb0;
     *(void* volatile*)&m_vptr00 = (void*)&DAT_010cc364;
     *(void* volatile*)&m_vptr10 = (void*)&DAT_010cc344;
     if (flag != 0)
     {
-        *(int volatile*)&m_0c = 7;
-        *(unsigned char volatile*)&m_15 = 3;
+        *(int*)&m_0c = 7;
+        *(unsigned char*)&m_15 = 3;
     }
     *(void* volatile*)&m_vptr00 = (void*)&DAT_010e2144;
     *(void* volatile*)&m_vptr10 = (void*)&DAT_010e2124;
     if (flag != 0)
     {
-        *(int volatile*)&m_0c = 0x17;
-        *(unsigned char volatile*)&m_15 = 4;
+        *(int*)&m_0c = 0x17;
+        *(unsigned char*)&m_15 = 4;
     }
     return this;
 }
@@ -5487,7 +5486,7 @@ void __cdecl ClearAndFreeData(FUN_00dfd5a0_cls* obj)
     {
         alloc->Free(obj->m_pData, (flags & 0x3fffffffu) * 12);
     }
-    *(volatile unsigned int*)&obj->m_08 = 0x80000000u;
+    *(unsigned int*)&obj->m_08 = 0x80000000u;
     *(void* volatile*)&obj->m_pData = 0;
 }
 }  // namespace fnv_00dfd5a0
@@ -8478,7 +8477,7 @@ struct stub_cls
 
 // @fnv 0x00df30c0
 // src: GUESS 0x00df30c0 (confidence: low)
-static __declspec(noinline) void Object_SetUnk00_00df30c0(stub_cls* self, int v)
+static void Object_SetUnk00_00df30c0(stub_cls* self, int v)
 {
     self->unk00 = v;
 }
@@ -8497,7 +8496,7 @@ struct DF30D0Pair
 };
 
 // @fnv 0x00df30d0
-static __declspec(noinline) void CopyPairAtIndex(DF30D0Pair* dst, unsigned int uiIndex, const DF30D0Pair* src)
+static void CopyPairAtIndex(DF30D0Pair* dst, unsigned int uiIndex, const DF30D0Pair* src)
 {
     dst[uiIndex] = *src;
 }
@@ -9303,7 +9302,7 @@ extern "C" cls_d530* d530_target(void);
 
 // @fnv 0x00def530
 // src: GUESS 0x00def530 (confidence: low)
-static __declspec(noinline) void Runtime_UpdateState_00def530(float value, cls_d530* target)
+static void Runtime_UpdateState_00def530(float value, cls_d530* target)
 {
     target->m_04 = value;
 }
@@ -9321,7 +9320,7 @@ struct d540_cls
 extern "C" d540_cls* d540_target(void);
 // @fnv 0x00def540
 // src: GUESS 0x00def540 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00def540(float a, float b, d540_cls* t)
+static void Object_UpdateFields_00def540(float a, float b, d540_cls* t)
 {
     t->unk00 = a;
     t->unk04 = b;
@@ -9334,7 +9333,7 @@ void d540_caller(float fa, float fb)
 extern "C" Vec4* def550_target(void);
 
 // @fnv 0x00def550
-static __declspec(noinline) void SetVec4(float afX, float afY, float afZ, float afW, Vec4* apVec)
+static void SetVec4(float afX, float afY, float afZ, float afW, Vec4* apVec)
 {
     apVec->x = afX;
     apVec->y = afY;
@@ -9354,7 +9353,7 @@ void Runtime_DoNothing_00df0690()
 
 // @fnv 0x00df30a0
 // src: GUESS 0x00df30a0 (confidence: low)
-__declspec(noinline) static void Object_UpdateFields_00df30a0(int* piTarget, int iValue)
+static void Object_UpdateFields_00df30a0(int* piTarget, int iValue)
 {
     *piTarget = iValue;
 }
@@ -9555,14 +9554,14 @@ extern "C" unsigned int df9ae0_val(void);
 
 // @fnv 0x00df9ae0
 // src: HAVOK_LIB 0x00df9ae0
-static __declspec(noinline) float rand01(unsigned int state)
+static float rand01(unsigned int state)
 {
     unsigned int t = 0x3039u - state * 0x3e39b193u;
     t &= 0x7fffffffu;
     return (float)((double)(int)t * DAT_010229b8);
 }
 
-volatile float df9ae0_sink;
+float df9ae0_sink;
 void q_call_df9ae0(void)
 {
     df9ae0_sink = rand01(df9ae0_val());
@@ -9873,7 +9872,7 @@ int S00df2640_cls::hkpBroadPhaseJob_popJobTask(S00df2640_a1* islands, S00df2640_
 
 // @fnv 0x00df30b0
 // src: GUESS 0x00df30b0 (confidence: low)
-static __declspec(noinline) void Runtime_UpdateState_00df30b0(stub_cls* target, int value)
+static void Runtime_UpdateState_00df30b0(stub_cls* target, int value)
 {
     target->unk00 = value;
 }
@@ -12609,20 +12608,20 @@ struct FUN_00de4a80
 {
     unsigned int unk00;
     unsigned short unk04;
-    volatile unsigned short m_06;
-    volatile unsigned int m_08;
+    unsigned short m_06;
+    unsigned int m_08;
     unsigned int unk0c;
-    volatile float m_10;
+    float m_10;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
     unsigned int unk20;
-    volatile float m_24;
+    float m_24;
     unsigned int unk28;
     unsigned int unk2c;
     unsigned int unk30;
     unsigned int unk34;
-    volatile float m_38;
+    float m_38;
     unsigned int unk3c;
     unsigned int unk40;
     unsigned int unk44;
@@ -12644,10 +12643,10 @@ struct FUN_00de4a80
     unsigned int unk84;
     unsigned int unk88;
     unsigned int unk8c;
-    volatile float m_90;
+    float m_90;
     volatile float m_94;
-    volatile float m_98;
-    volatile int m_9c;
+    float m_98;
+    int m_9c;
 
     FUN_00de4a80();
 };

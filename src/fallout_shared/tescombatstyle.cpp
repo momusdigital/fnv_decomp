@@ -29,7 +29,6 @@ void TESCombatStyle::ResetFormData()
     }
 }
 extern "C" void* __cdecl _alloca(size_t);
-#pragma intrinsic(_alloca)
 // Reads a combat style record from the file, loading its editor ID, OBND, and CSDT/CSAD/CSSD chunks, then applies version-dependent defaults.
 // @fnv 0x00505180
 // pdb: TESCombatStyle::Load | TESCombatStyle.obj | retail, upstream name already matches, high

@@ -132,8 +132,7 @@ public:
 inline ConstraintFourLaneCallLocal_00e55080::ConstraintFourLaneCallLocal_00e55080() {}
 inline V4::V4() {}
 
-// src/staging/blk_00e40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e40000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -746,13 +745,13 @@ extern "C" int DAT_010e5ff4;
 struct FUN_00e43f30_cls {
     void* volatile m_00;
     unsigned short m_04;
-    volatile unsigned short m_06;
+    unsigned short m_06;
     volatile float m_08;
-    volatile float m_0c;
-    volatile float m_10;
-    volatile float m_14;
-    volatile float m_18;
-    volatile int m_1c;
+    float m_0c;
+    float m_10;
+    float m_14;
+    float m_18;
+    int m_1c;
     volatile int m_20;
     volatile unsigned int m_24;
     volatile int m_28;
@@ -938,7 +937,7 @@ FUN_00e4ae50::FUN_00e4ae50() {
 //   00e4ae88  c2 04 00                 ret 4
 //
 // This is a CONSTRUCTOR of the class whose vftable lives at 0x010ec1ec
-// (hkxMaterialShaderSet - see tools/pe.py rtti 0x010ec1ec).  A constructor
+// (hkxMaterialShaderSet, RTTI at 0x010ec1ec).  A constructor
 // returns `this` in EAX, so `this` is live-out in EAX and MSVC emits the vptr
 // store through EAX (a hand written `this->m_vtbl = ...` would instead give
 // `mov eax,OFFSET sym / mov [ecx],eax`).  The single 4-byte stack argument is
@@ -3262,7 +3261,7 @@ struct E51F00Format
     float minimum;
 };
 
-static void __declspec(noinline) E51F00Helper(float* data, int count, float* minOut, float* maxOut)
+static void E51F00Helper(float* data, int count, float* minOut, float* maxOut)
 {
     if (count <= 0)
     {
@@ -4046,7 +4045,7 @@ struct E5B110Obj {
 // src: HAVOK_LIB 0x00e5b110
 // pdb: _copyAtoms | hkpConstraintUtils.obj | retail, object-file gap fill, high
 // pdb params: atomsIn, atomsOut
-static void __declspec(noinline) _copyAtoms(E5B110Obj* atomsIn, void* atomsOut)
+static void _copyAtoms(E5B110Obj* atomsIn, void* atomsOut)
 {
     atomsIn->CopyStateFrom(atomsOut);
     if (atomsIn->unka0)
@@ -4152,7 +4151,7 @@ unsigned char __cdecl Object_ReturnArgument_00e48460(unsigned char value)
 
 // @fnv 0x00e48470
 // src: GUESS 0x00e48470 (confidence: low)
-__declspec(noinline) static unsigned int Runtime_EvaluateValue_00e48470(unsigned int uiValue) {
+static unsigned int Runtime_EvaluateValue_00e48470(unsigned int uiValue) {
     return uiValue >> 8;
 }
 
@@ -4165,7 +4164,7 @@ extern "C" e48480_cls* e48480_target(void);
 extern "C" unsigned char e48480_val(void);
 // @fnv 0x00e48480
 // src: GUESS 0x00e48480 (confidence: low)
-static __declspec(noinline) void Object_UpdateFields_00e48480(e48480_cls* dst, unsigned char val)
+static void Object_UpdateFields_00e48480(e48480_cls* dst, unsigned char val)
 {
     *(unsigned char*)dst = 0;
     *(unsigned int*)dst |= (unsigned int)val;
@@ -4187,7 +4186,7 @@ int E48490ValSrc();
 
 // @fnv 0x00e48490
 // src: GUESS 0x00e48490 (confidence: low)
-static __declspec(noinline) int Runtime_UpdateState_00e48490(E48490Cell* cell, int value)
+static int Runtime_UpdateState_00e48490(E48490Cell* cell, int value)
 {
     unsigned int shifted = value << 8;
     cell->m_cell = cell->m_b0 | shifted;
@@ -4202,7 +4201,7 @@ void E48490Driver()
 // Writes 0.0f to outMin and outMax when count is non-positive, otherwise scans values and stores the smallest and largest into outMin and outMax.
 // @fnv 0x00e51dd0
 // src: HAVOK_LIB 0x00e51dd0
-static __declspec(noinline) void hkGetSignalRange(float* outMin, float* outMax, const float* values, int count)
+static void hkGetSignalRange(float* outMin, float* outMax, const float* values, int count)
 {
     if (count <= 0) {
         *outMin = *outMax = 0.0f;
@@ -4348,7 +4347,7 @@ struct Dst
 // this (destination) arrives in ECX, the source pointer rides in EAX.
 // @fnv 0x00e593d0
 // src: HAVOK_LIB 0x00e593d0
-static __declspec(noinline) void hkVehicleFrictionSolverCalcRelativeForces_00e593d0(Dst* dst, Src* src)
+static void hkVehicleFrictionSolverCalcRelativeForces_00e593d0(Dst* dst, Src* src)
 {
     dst->m_1c = src->m_94 * src->m_84;
     dst->m_20 = src->m_90 * src->m_80;
@@ -5278,7 +5277,7 @@ extern double __cdecl FUN_00ec9e10(double x);
 namespace Components {
 struct FUN_00e53160 {
     float x, y, z, w;
-    __declspec(noinline) FUN_00e53160(float a, float b, float c, float d);
+    FUN_00e53160(float a, float b, float c, float d);
 };
 __declspec(noinline) FUN_00e53160::FUN_00e53160(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
 }
@@ -5297,7 +5296,7 @@ inline float ConvertEarly(float x, volatile float& temp) {
 // src: HAVOK_LIB 0x00e534c0
 // pdb: hkaNURBS::Point::ceil | hkaNURBS.obj | retail, upstream name already matches, high
 Components::FUN_00e53160 ComponentVector::hkaNURBS_Point_ceil() const {
-    volatile float temp;
+    float temp;
     return Components::FUN_00e53160(ConvertComponent(x), ConvertEarly(y, temp), ConvertEarly(z, temp), ConvertEarly(w, temp));
 }
 
@@ -5444,15 +5443,15 @@ namespace fnv_00e57620 {
 struct KnotVector {
  float x,y,z,w;
  KnotVector(float a=0,float b=0,float c=0,float d=0);
- __declspec(noinline) KnotVector& FUN_00e53180(const KnotVector&);
- __declspec(noinline) KnotVector& ComputeValue_00e531a0(const KnotVector&);
- __declspec(noinline) KnotVector UpdateState_00e532b0(const KnotVector&) const;
- __declspec(noinline) KnotVector& SubtractFourComponents(const KnotVector&);
- __declspec(noinline) KnotVector& FUN_00e53200(float);
- __declspec(noinline) KnotVector ScaleCopy(float) const;
- __declspec(noinline) float& GetElementAddress_00e53590(int);
- __declspec(noinline) const float& GetElementAddress_00e53590(int) const;
- __declspec(noinline) float GetIndexedValue_00e53580(int) const;
+ KnotVector& FUN_00e53180(const KnotVector&);
+ KnotVector& ComputeValue_00e531a0(const KnotVector&);
+ KnotVector UpdateState_00e532b0(const KnotVector&) const;
+ KnotVector& SubtractFourComponents(const KnotVector&);
+ KnotVector& FUN_00e53200(float);
+ KnotVector ScaleCopy(float) const;
+ float& GetElementAddress_00e53590(int);
+ const float& GetElementAddress_00e53590(int) const;
+ float GetIndexedValue_00e53580(int) const;
 };
 __declspec(noinline) KnotVector::KnotVector(float a,float b,float c,float d):x(a),y(b),z(c),w(d) {}
 __declspec(noinline) KnotVector& KnotVector::FUN_00e53180(const KnotVector& b) {x=b.x;y=b.y;z=b.z;w=b.w;return *this;}
@@ -5460,11 +5459,11 @@ __declspec(noinline) KnotVector& KnotVector::FUN_00e53180(const KnotVector& b) {
 __declspec(noinline) KnotVector& KnotVector::ComputeValue_00e531a0(const KnotVector& b) {x=b.x+x;y=b.y+y;z=b.z+z;w=b.w+w;return *this;}
 // src: GUESS 0x00e53590 (confidence: low)
 __declspec(noinline) float& KnotVector::GetElementAddress_00e53590(int i) {return (&x)[i];}
-__declspec(noinline) KnotVector __cdecl Object_ScaleCopy_Thunk(float s,const KnotVector& b);
+KnotVector __cdecl Object_ScaleCopy_Thunk(float s,const KnotVector& b);
 // src: GUESS 0x00e531d0 (confidence: high)
-__declspec(noinline) KnotVector& KnotVector::SubtractFourComponents(const KnotVector& b) {x-=b.x;y-=b.y;z-=b.z;w-=b.w;return *this;}
-__declspec(noinline) KnotVector& KnotVector::FUN_00e53200(float f) {x*=f;y*=f;z*=f;w*=f;return *this;}
-__declspec(noinline) KnotVector KnotVector::ScaleCopy(float f) const {KnotVector t=*this;return t.FUN_00e53200(f);}
+KnotVector& KnotVector::SubtractFourComponents(const KnotVector& b) {x-=b.x;y-=b.y;z-=b.z;w-=b.w;return *this;}
+KnotVector& KnotVector::FUN_00e53200(float f) {x*=f;y*=f;z*=f;w*=f;return *this;}
+KnotVector KnotVector::ScaleCopy(float f) const {KnotVector t=*this;return t.FUN_00e53200(f);}
 // src: GUESS 0x00e532b0 (confidence: low)
 __declspec(noinline) KnotVector KnotVector::UpdateState_00e532b0(const KnotVector& b) const {KnotVector t=*this;return t.SubtractFourComponents(b);}
 // src: GUESS 0x00e533a0 (confidence: medium)
@@ -5514,8 +5513,8 @@ struct FitMatrix {
  void InitFloatArray(int a,int b,float f);
  void InitArray(int a,int b);
  float& GetElementPtr(int a,int b);
- __declspec(noinline) int NiD3DShaderProgram_GetShaderProgramName();
- __declspec(noinline) int NiD3DShaderProgram_GetName();
+ int NiD3DShaderProgram_GetShaderProgramName();
+ int NiD3DShaderProgram_GetName();
  void UpdateState_00c7b0f0();
  __forceinline void set(int a,int b,float value) {GetElementPtr(a,b)=value;}
 };
@@ -5529,7 +5528,7 @@ struct SparseGrid {
  void FreeThreeDynamicArrays();
 };
 float hkaNURBS_OneBasisFun(int p,int m,ElevationArray<float>* knots,int i,float u);
-__declspec(noinline) float hkaNURBS_OneBasisFun(int p,int m,ElevationArray<float>* knots,int i,float u) { // src: XBOX_RETAIL_PDB 0x00e54110
+float hkaNURBS_OneBasisFun(int p,int m,ElevationArray<float>* knots,int i,float u) { // src: XBOX_RETAIL_PDB 0x00e54110
  const float* U=knots->data;
  if((i==0 && u==U[0]) || (i==m-p-1 && u==U[m])) return 1.0f;
  const float* b=U+i;
@@ -6549,7 +6548,7 @@ struct E5B130Object {
 // src: HAVOK_LIB 0x00e5b130
 // pdb: _copyAtoms | hkpConstraintUtils.obj | retail, call graph, high
 // pdb params: atomsIn, atomsOut
-static __declspec(noinline) void _copyAtoms_00e5b130(E5B130Object* atomsIn, int atomsOut)
+static void _copyAtoms_00e5b130(E5B130Object* atomsIn, int atomsOut)
 {
     atomsIn->ProcessAndReturnValue_00d85ba0(atomsOut);
     Ref** item = atomsIn->items;
@@ -6613,7 +6612,7 @@ struct Segment {Vec4 first,second,unk20,unk30,firstMeta,secondMeta;};
 // src: GUESS 0x00e4b6e0 (confidence: medium)
 // pdb: findClosestTriangleBackup | hkGsk.obj | retail, object-file run extension, low
 // pdb params: a0, tetra, oldDots, sign
-static __declspec(noinline) int Object_ComputePointSegmentVector(PointArg input, Segment* segment, int count, Vec4* output, int kind){
+static int Object_ComputePointSegmentVector(PointArg input, Segment* segment, int count, Vec4* output, int kind){
 Vec4 point; CopyVector(point,*input.p);
 Vec4 direction; direction.setSub4(segment->second,segment->first);
 Vec4 b; b.setSub4(segment->second,point);
@@ -6631,7 +6630,7 @@ if(negativeB!=negativeA){
  if(kind==1){output->setSub4(point,segment->first); return 1;} output->setSub4(segment->first,point); return 1;
 }
 }
-Vec4* volatile pointInput;Segment* volatile segmentInput;Vec4* volatile resultInput;volatile int kindInput;
+Vec4* volatile pointInput;Segment* volatile segmentInput;Vec4* volatile resultInput;int kindInput;
 extern "C" int ReadCountInput();
 int invoke_target(){return Object_ComputePointSegmentVector(PointArg(pointInput),segmentInput,ReadCountInput(),resultInput,kindInput);}
 }  // namespace fnv_00e4b6e0
@@ -6756,7 +6755,7 @@ struct S00e58310_Point {
     float w;
 };
 
-__declspec(noinline) void __cdecl ProcessGeometryPasses(int m, const S00e58310_Array<S00e58310_Point>& Q, S00e58310_Array<float>& ub, hkBool project, int p, float E, int& n, S00e58310_Array<float>& U, S00e58310_Array<S00e58310_Point>& P)
+void __cdecl ProcessGeometryPasses(int m, const S00e58310_Array<S00e58310_Point>& Q, S00e58310_Array<float>& ub, hkBool project, int p, float E, int& n, S00e58310_Array<float>& U, S00e58310_Array<S00e58310_Point>& P)
 {
     n = m;
     U.m_data[0] = ub.m_data[0];
@@ -6833,7 +6832,7 @@ template<class T> struct FitOwnedArray:FitOwnedArrayBase<T> {
 struct CurveWirePoints {CurvePoint* data;int size;int capacity;};
 void __cdecl ProcessGeometryPasses(int,const CurveWirePoints*,FitOwnedArray<float>*,hkBool,int,float,int*,FitOwnedArray<float>*,FitOwnedArray<CurvePoint>*) throw();
 // src: HAVOK_LIB 0x00e58310
-__declspec(noinline) void __cdecl hkaNURBS_GlobalCurveApproxErrBnd_00e58310(int m,const FitOwnedArray<CurvePoint>* points,const FitOwnedArray<float>* ub,int p,float tolerance,int* last,FitOwnedArray<float>* outValues,FitOwnedArray<CurvePoint>* outPoints) throw() {
+void __cdecl hkaNURBS_GlobalCurveApproxErrBnd_00e58310(int m,const FitOwnedArray<CurvePoint>* points,const FitOwnedArray<float>* ub,int p,float tolerance,int* last,FitOwnedArray<float>* outValues,FitOwnedArray<CurvePoint>* outPoints) throw() {
  FitOwnedArray<float> writable(ub->size);
  for(int i=0;i<ub->size;++i) writable[i]=ub->data[i];
  CurveWirePoints input={points->data,points->size,points->capacity};
@@ -6988,9 +6987,9 @@ struct QueryMachine {
         --absolute; --dest;
         for(;dest>=groups;--dest,--absolute) {
             PlaneGroup* g=dest; PlaneVector PlaneGroup::* yfield=&PlaneGroup::y; PlaneVector PlaneGroup::* zfield=&PlaneGroup::z;
-            _ReadWriteBarrier(); absolute->x.setAbs4(g->x); _ReadWriteBarrier();
+             absolute->x.setAbs4(g->x); _ReadWriteBarrier();
             absolute->y.setAbs4((g->*yfield)); _ReadWriteBarrier();
-            absolute->z.assign(_mm_and_ps(DAT_01017d10,(g->*zfield).quad())); _ReadWriteBarrier();
+            absolute->z.assign(_mm_and_ps(DAT_01017d10,(g->*zfield).quad())); 
             absolute->w.setZero4(); _ReadWriteBarrier();
 
         const PlaneVector& offset = code->origin;
@@ -7003,7 +7002,6 @@ struct QueryMachine {
 
             _mm_mul_ps(_mm_shuffle_ps(offset.quad(), offset.quad(), 0xaa), (g->*zfield).quad())), g->w.quad()));
 
-        _ReadWriteBarrier();
 
         const __m128& w = g->w.quad();
 

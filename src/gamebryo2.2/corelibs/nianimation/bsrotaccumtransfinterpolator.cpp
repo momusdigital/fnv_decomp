@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nianimation/bsrotaccumtransfinterpolator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsrotaccumtransfinterpolator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsrotaccumtransfinterpolator.cpp
 
 #include "../../../../include/BSFadeNode.h"
 #include "../../../../include/BSRotAccumTransfInterpolator.h"
@@ -166,7 +165,7 @@ struct QuaternionValue
 {
     float x, y, z, w;
 // src: GUESS 0x00a2bcf0 (confidence: medium)
-    __declspec(noinline) QuaternionValue MultiplyQuaternion(const QuaternionValue& q) const
+    QuaternionValue MultiplyQuaternion(const QuaternionValue& q) const
     {
         QuaternionValue r;
         r.w = w * q.w - x * q.x - y * q.y - z * q.z;

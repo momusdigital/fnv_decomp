@@ -1,9 +1,6 @@
-// src/havok/common/base/system/stopwatch/hksystemclock_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/havok/common/base/system/stopwatch/hksystemclock.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/havok/common/base/system/stopwatch/hksystemclock_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/base/system/stopwatch/hksystemclock.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/stopwatch/hksystemclock.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/stopwatch/hksystemclock.cpp
 
 __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* lpPerformanceCount);
 __declspec(dllimport) int __stdcall QueryPerformanceFrequency(__int64* lpFrequency);

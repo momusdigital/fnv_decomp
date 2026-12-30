@@ -5,8 +5,7 @@ typedef union __declspec(intrin_type) __declspec(align(16)) {
 #define _INCLUDED_MM2
 #include "../../../../../../../include/hkArrayBase.h"
 
-// src/havok/physics/collide/shape/heightfield/compressedsampledheightfield/hkpcompressedsampledheightfieldshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/compressedsampledheightfield/hkpcompressedsampledheightfieldshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/compressedsampledheightfield/hkpcompressedsampledheightfieldshape.cpp
 
 #include "havok/hkpCompressedSampledHeightFieldShape.h"
 

@@ -1,6 +1,5 @@
 
-// src/havok/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp
 
 // Keep the original float-only intrinsic type: the CRT union adds byte arrays
 // that make this compiler insert stack security checks into SIMD-only routines.
@@ -385,7 +384,7 @@ extern "C" float DAT_0104da48;
 
 // @fnv 0x00cb9170
 // pdb: hkpLimitedHingeConstraintData::Atoms::Atoms | hkpLimitedHingeConstraintData.obj | retail, object-file run extension, low
-__declspec(noinline) hkpLimitedHingeConstraintDataAtoms::hkpLimitedHingeConstraintDataAtoms() throw()
+hkpLimitedHingeConstraintDataAtoms::hkpLimitedHingeConstraintDataAtoms() throw()
 {
     float f = 1.0f;
     m_kTransforms.m_type = 2;

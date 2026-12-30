@@ -1,9 +1,6 @@
 
-// src/unmapped/bhkboxshape_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/unmapped/bhkboxshape.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/unmapped/bhkboxshape_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 #include <xmmintrin.h>
 #include "../../include/hkMemoryAllocator.h"

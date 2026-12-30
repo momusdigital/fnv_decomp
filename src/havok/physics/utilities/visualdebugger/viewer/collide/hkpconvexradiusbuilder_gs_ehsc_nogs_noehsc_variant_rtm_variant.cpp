@@ -1,13 +1,9 @@
 struct PlaneVector;
 #include "../../../../../../../include/hkArray.h"
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder_gs_ehsc_nogs_noehsc_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusbuilder.cpp
 #include "../../../../../../../include/hkAabb.h"
 #include "../../../../../../../include/Transform.h"
 #include <xmmintrin.h>
@@ -58,7 +54,6 @@ static float _getPlaneToSurfaceDistance(int dummy, D31Mgr* mgr);
 float __cdecl S00de3110_Entry();
 
 #include <xmmintrin.h>
-extern "C" void _ReadWriteBarrier();
 extern "C" void _ReadBarrier();
 extern "C" void _WriteBarrier();
 struct Shape;
@@ -349,7 +344,7 @@ static __forceinline void planeDistance(hkArrayBase<PlaneVector>& planes, int in
 extern const Transform DAT_01268370;
 
 // src: XBOX_PDB 0x00de3110
-static __declspec(noinline) float _getPlaneToSurfaceDistance(Shape* shape)
+static float _getPlaneToSurfaceDistance(Shape* shape)
 {
     hkArrayBase<PlaneVector>* source = shape->FUN_00d58d50();
     hkArrayBase<PlaneVector> vertices(FinishingFlag(0));
@@ -373,7 +368,7 @@ static __declspec(noinline) float _getPlaneToSurfaceDistance(Shape* shape)
     return maximum;
 }
 // src: XBOX_PDB 0x00de3200
-static __declspec(noinline) void _addBoundingPlanes(Shape* s, hkArrayBase<PlaneVector>* planes, float radius)
+static void _addBoundingPlanes(Shape* s, hkArrayBase<PlaneVector>* planes, float radius)
 {
     __m128 boundsStorage[sizeof(hkAabb) / sizeof(__m128)];
     hkAabb& bounds = *reinterpret_cast<hkAabb*>(boundsStorage);
@@ -407,7 +402,7 @@ struct ConvexOutput
     OutputShape* FUN_00de1d20(Geometry*);
 };
 // src: HAVOK_LIB 0x00de3360
-static __declspec(noinline) OutputShape* _createConvexDisplayFromPlanes(hkArrayBase<PlaneVector>* planeEqs, const Transform* transform)
+static OutputShape* _createConvexDisplayFromPlanes(hkArrayBase<PlaneVector>* planeEqs, const Transform* transform)
 {
     hkArrayBase<PlaneVector> vertices(FinishingFlag(0));
     vertices.m_data = 0;
@@ -695,6 +690,6 @@ void Processor::hkpConvexRadiusBuilder_buildShapeDisplay(Shape* shape, const Tra
         }
     }
 commonExit:
-    _ReadWriteBarrier();
+    ;
     return;
 }

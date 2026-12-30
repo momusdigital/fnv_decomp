@@ -17,8 +17,7 @@
 #include "../../../../include/NiRTTI.h"
 #include "../../../../include/NiUpdateData.h"
 
-// src/fallout/interface/menus/specialbookmenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/specialbookmenu.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/specialbookmenu.cpp
 
 extern "C" bool __cdecl _FUN_004b71d0();
 

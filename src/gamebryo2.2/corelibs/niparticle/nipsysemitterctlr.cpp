@@ -622,9 +622,9 @@ struct S_00a56be0
 {
     void* unk00;
     int unk04;
-    volatile int unk08;
+    int unk08;
     volatile int unk0c;
-    volatile int unk10;
+    int unk10;
 
     void FUN_00a5d3a0();
     S_00a56be0* Initialize();

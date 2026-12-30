@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/Actor.h
-// Source layout: Actor. PC corrections are in generate_headers.py.
+// Source layout: Actor.
 #ifndef FNV_ACTOR_H
 #define FNV_ACTOR_H
 

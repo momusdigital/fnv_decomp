@@ -5546,7 +5546,7 @@ struct ArchiveRefBlock
 {
     virtual void Unknown();
     virtual void DeleteThis();
-    volatile long count;
+    long count;
     void Acquire()
     {
         InterlockedIncrement(&count);

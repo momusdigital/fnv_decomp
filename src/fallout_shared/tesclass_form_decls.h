@@ -1,5 +1,5 @@
 // Unit-local declaration extension; copied pack declarations remain otherwise unchanged.
-// Source layout: TESForm. PC corrections are in generate_headers.py.
+// Source layout: TESForm.
 #ifndef FNV_TESCLASS_FORM_DECLS_H
 #define FNV_TESCLASS_FORM_DECLS_H
 

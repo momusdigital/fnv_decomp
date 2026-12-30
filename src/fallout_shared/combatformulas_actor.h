@@ -1,4 +1,4 @@
-// Source layout: Actor. PC corrections are in generate_headers.py.
+// Source layout: Actor.
 #ifndef FNV_ACTOR_H
 #define FNV_ACTOR_H
 

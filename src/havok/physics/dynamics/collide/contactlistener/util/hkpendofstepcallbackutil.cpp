@@ -8,8 +8,7 @@
 #include "../../../../../../../include/hkpWorldPostSimulationListener.h"
 
 
-// src/havok/physics/dynamics/collide/contactlistener/util/hkpendofstepcallbackutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/contactlistener/util/hkpendofstepcallbackutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/contactlistener/util/hkpendofstepcallbackutil.cpp
 
 struct FUN_00d9ec10_cls
 {
@@ -154,7 +153,7 @@ void FUN_00d9e450_class::hkpEndOfStepCallbackUtil_unregisterCollision(void* mgr,
 // pdb: class hkpEndOfStepCallbackUtil, size 0x38, bases: hkReferencedObject, hkpWorldPostSimulationListener, 5 members
 struct hkpEndOfStepCallbackUtil : hkReferencedObject, hkpWorldPostSimulationListener // src: EXE 0x010d40d0 (vtable; old: FUN_00d9e860)
 {
-    volatile int m_sequenceNumber; // src: XBOX_RETAIL_PDB +0xc (old: unk0C)
+    int m_sequenceNumber; // src: XBOX_RETAIL_PDB +0xc (old: unk0C)
     volatile unsigned char m_deterministicOrder; // src: XBOX_RETAIL_PDB +0x10 (old: unk10)
     volatile int m_collisions; // src: XBOX_RETAIL_PDB +0x14 (old: unk14)
     volatile int unk18;

@@ -3,7 +3,6 @@
 #include "../../include/NiTMapItem.h"
 #include "../../include/DFALL.h"
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // CombatThreatRecord_nitmapbase: local type (was include/CombatThreatRecord.h, which had no evidence of one real class); its methods are 0x009a4f40 SandBoxChoiceListItem::InitLoadGame, 0x009a5170 CombatThreat::IsExpired, 0x009a5e50 NiTMapBase<DFALL<NiTMapItem<unsigned int,CombatThreat *> >,unsigned int,CombatThreat *>::~NiTMapBase<DFALL<NiTMapItem<unsigned int,CombatThreat *> >,unsigned int,CombatThreat *>
 class BGSLoadGameBuffer;

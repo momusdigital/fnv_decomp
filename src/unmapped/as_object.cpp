@@ -8,7 +8,6 @@
 #include "../../include/NavMeshCollection.h"
 #include "../../include/NiPointer.h"
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 class NavMesh;
 struct S00561ef0

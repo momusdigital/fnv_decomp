@@ -5,14 +5,10 @@
 #include "../../../../include/PathingRequest.h"
 #include "../../../../include/SETTING_VALUE.h"
 
-// src/fallout/ai/combat/combatutilities_o2_variant_od_oy_noo2_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Od /GS /EHsc /Gy /Oy- (unit src/fallout/ai/combat/combatutilities_o2_variant.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/fallout/ai/combat/combatutilities_o2_variant_od_oy_noo2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout/ai/combat/combatutilities_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout/ai/combat/combatutilities.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
-// src/fallout/ai/combat/combatutilities.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/combatutilities.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/fallout/ai/combat/combatutilities_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/combatutilities.cpp
 extern "C" float __cdecl NiCos(float);
 float __cdecl CombatUtilities_ComputeProjectileTime(float a, float b, float c);
 extern int DAT_011a558c;

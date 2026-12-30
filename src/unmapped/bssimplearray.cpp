@@ -21,7 +21,6 @@ public:
 // Keep this ECX-only helper declaration here until the shared array declares it.
 void __fastcall FreeSimpleArrayStorage(void* array);
 
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern int DAT_0106b8a0;
 

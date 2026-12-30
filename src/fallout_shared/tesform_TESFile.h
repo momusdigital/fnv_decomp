@@ -1,4 +1,4 @@
-// Source layout: TESFile. PC corrections are in generate_headers.py.
+// Source layout: TESFile.
 #ifndef FNV_UNIT_TESFORM_TESFILE_H
 #define FNV_UNIT_TESFORM_TESFILE_H
 

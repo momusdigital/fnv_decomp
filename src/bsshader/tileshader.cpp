@@ -184,8 +184,8 @@ void* __thiscall X::DestroyIfFlagged(unsigned int auiFlags)
 }
 
 namespace fnv_00bcaca0 {
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 
 struct RefObj
 {
@@ -707,7 +707,7 @@ struct RefObject
 {
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void Dec()
     {
         if (!InterlockedDecrement(&refs))

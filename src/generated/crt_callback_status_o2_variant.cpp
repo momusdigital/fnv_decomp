@@ -1,6 +1,5 @@
 
-// src/generated/crt_callback_status_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/generated/crt_callback_status.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/generated/crt_callback_status_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Generated from actual CRT callback and bounded helper protocols.
 // Helpers remain original; original names/source paths remain unknown.
@@ -7484,7 +7483,7 @@ int Object_ComputeValue_00a2d140()
 {
     if (DAT_011f3699 != 0)
         return 0;
-    *(volatile char*)&DAT_011f3699 = 1;
+    *(char*)&DAT_011f3699 = 1;
     DAT_011f3d7c = 0;
     DAT_011f3c5c = 0;
     DAT_011f3bcc = 0;

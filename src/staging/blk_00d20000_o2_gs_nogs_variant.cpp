@@ -1,10 +1,7 @@
 
-// src/staging/blk_00d20000_o2_gs_nogs_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/staging/blk_00d20000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00d20000_o2_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00d20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d20000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 #include "../../include/Transform.h"
 // local form of hkVector4: 0x00d39390 needs original packet construction (shared extent 968 vs 1199).
@@ -396,7 +393,7 @@ struct AgentFuncsD3D {
     bool m_bA;
     bool m_bB;
 };
-static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
+static void InitFuncsB(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateRetObj;
     pkFuncs->m_pfnB = hkpSphereTriangleAgent_staticGetPenetrations;
@@ -405,7 +402,7 @@ static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
     pkFuncs->m_bA = false;
     pkFuncs->m_bB = false;
 }
-static __declspec(noinline) void InitFuncsA(AgentFuncsD3D* pkFuncs)
+static void InitFuncsA(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = hkpSphereTriangleAgent_createTriangleSphereAgent;
     pkFuncs->m_pfnB = hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_staticGetPenetrations;
@@ -883,7 +880,7 @@ struct Obj_d284f0 {
 
 // @fnv 0x00d284f0
 // src: GUESS 0x00d284f0 (confidence: low)
-static __declspec(noinline) float Runtime_ComputeValues_00d284f0(float t, Obj_d284f0* obj)
+static float Runtime_ComputeValues_00d284f0(float t, Obj_d284f0* obj)
 {
     __m128 sqA = _mm_mul_ps(obj->m_kFirstVector, obj->m_kFirstVector);
     float a;
@@ -894,9 +891,9 @@ static __declspec(noinline) float Runtime_ComputeValues_00d284f0(float t, Obj_d2
     return t * t * b + a;
 }
 
-volatile int g_in_d284f0;
-volatile float g_t_d284f0;
-volatile float g_out_d284f0;
+int g_in_d284f0;
+float g_t_d284f0;
+float g_out_d284f0;
 void caller_d284f0()
 {
     g_out_d284f0 = Runtime_ComputeValues_00d284f0(g_t_d284f0, (Obj_d284f0*)g_in_d284f0);

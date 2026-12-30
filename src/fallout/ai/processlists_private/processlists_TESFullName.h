@@ -1,4 +1,4 @@
-// Source layout: TESFullName. PC corrections are in generate_headers.py.
+// Source layout: TESFullName.
 #ifndef FNV_TESFULLNAME_H
 #define FNV_TESFULLNAME_H
 

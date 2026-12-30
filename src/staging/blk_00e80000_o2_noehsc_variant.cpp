@@ -1,10 +1,7 @@
 
-// src/staging/blk_00e80000_o2_noehsc_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /Gy (unit src/staging/blk_00e80000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00e80000_o2_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00e80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e80000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/BSFadeNode.h"
 #include "../../include/NiD3DRenderState.h"
 #include "../../include/NiDX9RenderState.h"
@@ -8138,12 +8135,12 @@ struct StringTable
     static void IncRefCount(char* pcHandle)
     {
         if (pcHandle != DAT_0109b220)
-            InterlockedIncrement((long volatile*)(pcHandle - 8));
+            InterlockedIncrement((long*)(pcHandle - 8));
     }
     static void DecRefCount(char* pcHandle)
     {
         if (pcHandle != DAT_0109b220)
-            InterlockedDecrement((long volatile*)(pcHandle - 8));
+            InterlockedDecrement((long*)(pcHandle - 8));
     }
 };
 NiFixedString* NiTNewInterface_NiFixedString_Allocate(unsigned int ItemUpdateArray);
@@ -8165,7 +8162,7 @@ struct Ptr_e98cb0
     void Release()
     {
         NiRefObject* r = m_p;
-        if (r && InterlockedDecrement(reinterpret_cast<long volatile*>(&r->m_uiRefCount)) == 0)
+        if (r && InterlockedDecrement(reinterpret_cast<long*>(&r->m_uiRefCount)) == 0)
             r->DeleteThis();
     }
     void Clear()
@@ -8173,7 +8170,7 @@ struct Ptr_e98cb0
         NiRefObject* r = m_p;
         if (r)
         {
-            if (InterlockedDecrement(reinterpret_cast<long volatile*>(&r->m_uiRefCount)) == 0)
+            if (InterlockedDecrement(reinterpret_cast<long*>(&r->m_uiRefCount)) == 0)
                 r->DeleteThis();
             m_p = 0;
         }

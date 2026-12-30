@@ -1,10 +1,7 @@
 
-// src/staging/blk_00660000_od_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x0066e100: the skeleton of src/staging/blk_00660000_od.cpp
-// with declarations corrected to what the original code does (unit: struct G2 : public List_009e03e0 { void AddHead(Detectio -> struct G2 : public List_009e03e0 { void AddHead(Detectio). Move the function to its real unit once
-// that unit declares it this way.
+// src/staging/blk_00660000_od_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00660000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00660000_od.cpp: functions whose original source file is not known yet
 #include "../../include/Actor.h"
 #include "../../include/Setting.h"
 #include "../../include/BGSSaveFormBuffer.h"

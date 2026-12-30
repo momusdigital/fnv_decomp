@@ -7,7 +7,7 @@
 // @fnv 0x00e986f0
 NiGeometryGroup::NiGeometryGroup()
 {
-    DAT_00fdf0e4((volatile long*)&m_uiRefCount, 0);
+    DAT_00fdf0e4((long*)&m_uiRefCount, 0);
     m_pkD3DDevice = 0;
 }
 
@@ -52,7 +52,7 @@ NiGeometryBufferData::NiGeometryBufferData()
     m_pusIndexArray = 0;
 }
 
-__declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+__declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 
 // @fnv 0x00e98730
 // src: COMMUNITY 0x00e98730

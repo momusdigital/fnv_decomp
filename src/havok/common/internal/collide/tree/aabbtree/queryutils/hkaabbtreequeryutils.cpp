@@ -36,8 +36,7 @@ __forceinline hkpFixedBufferRayHitCollector::hkpFixedBufferRayHitCollector(int b
     m_collidableOnPpu = 0;
 }
 
-// src/havok/common/internal/collide/tree/aabbtree/queryutils/hkaabbtreequeryutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/collide/tree/aabbtree/queryutils/hkaabbtreequeryutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/collide/tree/aabbtree/queryutils/hkaabbtreequeryutils.cpp
 
 struct FUN_00d1bb40_Class
 {

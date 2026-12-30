@@ -29,8 +29,7 @@ inline AllocatorType& GetRouterHeap(hkMemoryRouter& router)
     return *reinterpret_cast<AllocatorType*>(router.m_heap);
 }
 
-// src/havok/common/serialize/data/native/hkdataobjectnative.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/native/hkdataobjectnative.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/native/hkdataobjectnative.cpp
 
 // @fnv 0x00dbb610
 // src: HAVOK_LIB 0x00dbb610
@@ -780,7 +779,7 @@ hkRefDBBB hkOwnerDBBB::MakeRef(int it)
 // pdb locals: value, assertBuf, ostr
 float hkDataArrayNative::asReal(int index)
 {
-    volatile float& fValue = *reinterpret_cast<volatile float*>(&index);
+    volatile float& fValue = *reinterpret_cast<float*>(&index);
     if (m_nativeType != 11)
     {
         if (m_nativeType != 32)
@@ -1852,7 +1851,7 @@ struct WorldC4D0
 extern NativeC4D0* allocateNativeC4D0();
 extern void warnNativeC4D0(int, int);
 // src: XBOX_PDB 0x00dbb260
-static __declspec(noinline) int hkNativeDataObjectImplCreate(Pair* v, int* w)
+static int hkNativeDataObjectImplCreate(Pair* v, int* w)
 {
     if (v->b)
     {
@@ -1962,7 +1961,7 @@ static __forceinline void* CreateDataObjectFromNativeInstance(void* object, hkVt
 // pdb: getVariantWithMostDerivedClass | hkDataObjectNative.obj | retail, upstream name already matches, high
 // pdb params: klass, object, vtable, classReg
 // pdb locals: v, assertBuf, ostr
-static __declspec(noinline) hkVariant
+static hkVariant
     getVariantWithMostDerivedClass(unsigned int klass, void* object, hkVtableClassRegistry* vtable, ClassRegistryDispatch* classReg)
 {
     hkClass* pClass = (hkClass*)klass;

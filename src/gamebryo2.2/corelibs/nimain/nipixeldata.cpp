@@ -358,7 +358,7 @@ struct RendererDataBase_s
 };
 inline void DecRefCount(NiObject* pkObject)
 {
-    if (InterlockedDecrement((long volatile*)&pkObject->m_uiRefCount) == 0)
+    if (InterlockedDecrement((long*)&pkObject->m_uiRefCount) == 0)
         pkObject->DeleteThis();
 }
 static __forceinline void AssignPalette(NiPalettePointer& palette, NiObject* object)
@@ -369,7 +369,7 @@ static __forceinline void AssignPalette(NiPalettePointer& palette, NiObject* obj
             DecRefCount(static_cast<NiObject*>(palette.value));
         palette.value = object;
         if (palette.value)
-            InterlockedIncrement((long volatile*)&static_cast<NiObject*>(palette.value)->m_uiRefCount);
+            InterlockedIncrement((long*)&static_cast<NiObject*>(palette.value)->m_uiRefCount);
     }
 }
 // Calls the base LinkObject on kStream, then loads m_spPalette from the stream.
@@ -397,7 +397,7 @@ void __fastcall NiPixelData_dtor(void* object)
     NiPalette* first = *(NiPalette* volatile*)&data->m_spPalette.value;
     if (first != 0)
     {
-        if (InterlockedDecrement((long volatile*)&first->m_uiRefCount) == 0)
+        if (InterlockedDecrement((long*)&first->m_uiRefCount) == 0)
         {
             first->DeleteThis();
         }
@@ -407,7 +407,7 @@ void __fastcall NiPixelData_dtor(void* object)
     NiPalette* second = static_cast<NiPalette*>(data->m_spPalette.value);
     if (second != 0)
     {
-        if (InterlockedDecrement((long volatile*)&second->m_uiRefCount) == 0)
+        if (InterlockedDecrement((long*)&second->m_uiRefCount) == 0)
         {
             second->DeleteThis();
         }

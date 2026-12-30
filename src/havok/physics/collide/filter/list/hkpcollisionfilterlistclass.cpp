@@ -1,6 +1,5 @@
 
-// src/havok/physics/collide/filter/list/hkpcollisionfilterlistclass.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/filter/list/hkpcollisionfilterlistclass.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/filter/list/hkpcollisionfilterlistclass.cpp
 
 struct FUN_00e012f0_class;
 

@@ -1,6 +1,5 @@
 
-// src/havok/common/base/memory/util/hkmemutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/util/hkmemutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/util/hkmemutil.cpp
 
 void __cdecl hkMemUtil_memCpy_00d2caa0(void*, void*, unsigned int);
 void __cdecl CopyMemoryBackward(void*, void*, unsigned int);
@@ -128,7 +127,7 @@ struct D2CAC0Elem
 // static: VC9 /O2 gives it a register convention (src in ecx, dst in edx, nbytes in eax)
 // Copies nbytes/sizeof(D2CAC0Elem) elements from src to dst in reverse order, decrementing nbytes by one element per iteration.
 // @fnv 0x00d2cac0
-static void __declspec(noinline)
+static void 
     CopyElementsBackward(D2CAC0Elem* apDest, const D2CAC0Elem* apSource, unsigned int auiByteCount)
 {
     unsigned int n = auiByteCount / sizeof(D2CAC0Elem);
@@ -148,7 +147,7 @@ void D2CAC0Caller(void* dst, const void* src, unsigned int nbytes)
 // Copies complete 4-byte chunks from src to dst in reverse order when size is at least 4.
 // @fnv 0x00d2caf0
 // src: HAVOK_LIB 0x00d2caf0
-static __declspec(noinline) void memCopyBackwards_4(void* dst, void* src, unsigned int size)
+static void memCopyBackwards_4(void* dst, void* src, unsigned int size)
 {
     unsigned int n = size >> 2;
 
@@ -173,7 +172,7 @@ void q_call_d2caf0(void* dst, void* src, unsigned int size)
 
 // @fnv 0x00d2cb20
 // src: HAVOK_LIB 0x00d2cb20
-static __declspec(noinline) void memCopyBackwards_2(void* dst, void* src, unsigned int count)
+static void memCopyBackwards_2(void* dst, void* src, unsigned int count)
 {
     unsigned int words = count >> 1;
     if (count >= 2)
@@ -196,7 +195,7 @@ void q_call_d2cb20(void* a, void* b, unsigned int c)
 
 // @fnv 0x00d2cb50
 // src: HAVOK_LIB 0x00d2cb50
-static __declspec(noinline) void memCopyBackwards_1(unsigned int count, unsigned char* dst, const unsigned char* src)
+static void memCopyBackwards_1(unsigned int count, unsigned char* dst, const unsigned char* src)
 {
     for (unsigned int i = count; i >= 1; --i)
     {

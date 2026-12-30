@@ -340,7 +340,7 @@ struct S00c3e7d0
 {
     char pad[0x44];
     volatile long a44;
-    volatile long a48;
+    long a48;
     unsigned int a4c;
     Elem00c3e7d0** a50;
     bool ReleaseAndCleanup();
@@ -6987,7 +6987,7 @@ struct FUN_00c3e690_Req
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    volatile long m_0c;
+    long m_0c;
     RequestValue value;
 };
 
@@ -7093,8 +7093,8 @@ struct FUN_00c3e750_Class
     int unk38;
     int unk3C;
     int unk40;
-    volatile long a44;
-    volatile long a48;
+    long a44;
+    long a48;
     unsigned int a4c;
     TessaveloadgameOffset08View** a50;
 
@@ -7205,7 +7205,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 struct ObjA
 {
     int unk00, unk04;
-    volatile long count;
+    long count;
     void BSTask_int64_DecRefCount();
 };
 struct Ptr

@@ -1,6 +1,5 @@
 
-// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpworldsnapshotviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpworldsnapshotviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpworldsnapshotviewer.cpp
 
 #include "../../../../../../../include/hkMemoryAllocator.h"
 #include "../../../../../../../include/hkMemoryRouter.h"
@@ -133,7 +132,7 @@ void FUN_00c7be20_cls::CopySourceArray(FUN_00c7be20_arr* out)
             }
             hkArrayUtil__reserve(allocator, out, (unsigned int)newCap, 4);
         }
-        *(volatile int*)&out->m_uiItemCount = iCount;
+        *(int*)&out->m_uiItemCount = iCount;
         int iRemaining = m_48->m_0c;
         int* pSrcData = m_48->m_08;
         int* pDstData = *(int* volatile*)&out->m_data;

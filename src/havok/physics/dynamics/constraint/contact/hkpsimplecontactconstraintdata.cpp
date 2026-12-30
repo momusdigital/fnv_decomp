@@ -24,8 +24,7 @@ extern "C" void _mm_store_ss(float* p, LocalM128 a);
 #include "../../../../../../include/hkpConstraintOwner.h"
 #include "../../../../../../include/hkpSimpleContactConstraintAtom.h"
 
-// src/havok/physics/dynamics/constraint/contact/hkpsimplecontactconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/contact/hkpsimplecontactconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/contact/hkpsimplecontactconstraintdata.cpp
 
 extern "C" void __cdecl hkpConstraintData_getConstraintInfoUtil(void* atom, unsigned short index, unsigned int infoOut);
 struct FUN_00d927b0_class
@@ -128,7 +127,7 @@ struct PacketResult
     unsigned int unk08;
     unsigned int unk0c;
     unsigned short state10;
-    volatile unsigned short version12;
+    unsigned short version12;
     void* volatile ptr14;
     void* volatile ptr18;
     void* ptr1c;

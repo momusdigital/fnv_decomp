@@ -1,6 +1,5 @@
 
-// src/fallout_shared/pathfinding/pathingsearchraycast.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/pathingsearchraycast.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/pathfinding/pathingsearchraycast.cpp
 
 #include "../../../include/PathingSearchRayCast.h"
 

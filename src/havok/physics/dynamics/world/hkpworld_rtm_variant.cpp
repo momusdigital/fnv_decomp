@@ -1,11 +1,9 @@
 #include "../../../../../include/BSThreadCriticalSectionPC.h"
 #include "../../../../../include/hkArray.h"
-// src/havok/physics/dynamics/world/hkpworld_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/dynamics/world/hkpworld.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/dynamics/world/hkpworld_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 
-// src/havok/physics/dynamics/world/hkpworld.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/hkpworld.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/hkpworld.cpp
 // VC9 recognizes this intrinsic type and the declarations below directly.
 // Retain the unit's SIMD representation when shared headers request xmmintrin.h.
 #define _INCLUDED_MM2
@@ -2358,7 +2356,6 @@ struct KdTreeManager {
 struct hkpWorldHelper : hkpWorld {
     void hkpWorld_castRayMt(RayCastCommand* commandArray, int numCommands, JobQueue* jobQueue, ThreadPool* jobThreadPool, void* semaphore, int numCommandsPerJob);
 };
-extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern unsigned int DAT_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
@@ -3312,8 +3309,7 @@ __forceinline void timer(const char* name, const char* first = 0) {
         volatile hkMonitorStream::TimerCommand* record = (volatile hkMonitorStream::TimerCommand*)current;
         record->m_commandAndMonitor = name;
         if (first) *(const char* volatile*)(current + sizeof(hkMonitorStream::TimerCommand)) = first;
-        _ReadWriteBarrier();
-        volatile unsigned int stamp = (unsigned int)__rdtsc();
+        unsigned int stamp = (unsigned int)__rdtsc();
         record->m_time0 = stamp;
         stream->m_end.m_storage = current + (first ? 16 : 12);
     }
@@ -3916,7 +3912,7 @@ struct OverlapAllocator {
     virtual void freeBlock(void*, int);
 };
 void ResizeAudioStream(void*, void*, int);
-static __declspec(noinline) void __cdecl SyncOverlap(PhantomInterface* phantom, CollisionObject* other, CollisionFilter* filter) {
+static void __cdecl SyncOverlap(PhantomInterface* phantom, CollisionObject* other, CollisionFilter* filter) {
     FilterBool overlapping = phantom->hasOverlap(other);
     CollisionObject* self = &phantom->collidable;
     if (filter->filter.enabled(self, other).value) {
@@ -4221,7 +4217,7 @@ struct Dst_00c91c50 {
     float f_88;
     unsigned char b_8c;
     char pad8d[0x03];
-    volatile float f_90;
+    float f_90;
     char pad94[0x04];
     unsigned char b_98;
     unsigned char b_99;
@@ -4448,7 +4444,7 @@ struct FUN_00d065e0Value { FUN_00d065e0* p; };
 MatchStatus __cdecl enumerateAllInactiveEntitiesInWorld(MatchWorld*, FUN_00d065e0*);
 MatchStatus __cdecl enumerateAllActiveEntitiesInWorld(MatchWorld*, FUN_00d065e0*);
 // src: HAVOK_LIB 0x00c92950
-static __declspec(noinline) void enumerateAllPhantomsInWorld(MatchWorld* world, FUN_00d065e0* sys)
+static void enumerateAllPhantomsInWorld(MatchWorld* world, FUN_00d065e0* sys)
 {
     MatchPhantoms* excluded = world->GetValue();
     if (excluded) {
@@ -4464,7 +4460,6 @@ static __declspec(noinline) void enumerateAllPhantomsInWorld(MatchWorld* world, 
     }
 }
 extern "C" unsigned __int64 __rdtsc();
-extern "C" void _ReadWriteBarrier();
 extern unsigned int DAT_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 extern const char str_010c6758[];
@@ -4546,7 +4541,7 @@ struct PendingOp {
     void* m_p;                 // +0x04
     unsigned char m_flag;      // +0x08
 };
-static __declspec(noinline) void SyncOverlap(hkpPhantom* phantom,CollidableC944* collidable,hkpCollisionFilter* filter)
+static void SyncOverlap(hkpPhantom* phantom,CollidableC944* collidable,hkpCollisionFilter* filter)
 {
     OverlapResult added = phantom->overlaps(reinterpret_cast<OverlapCollidable*>(collidable));
     if (static_cast<hkpCollidableCollidableFilter*>(filter)->IsCollisionEnabled(reinterpret_cast<const hkpCollidable&>(phantom->m_kCollidable), reinterpret_cast<const hkpCollidable&>(*collidable))) {
@@ -4566,7 +4561,6 @@ static __declspec(noinline) void SyncOverlap(hkpPhantom* phantom,CollidableC944*
 struct PhantomArgC944 { hkpPhantom* p; PhantomArgC944(hkpPhantom* q) : p(q) {} };
 struct WorldC944 : hkpWorld { void UpdatePhantom(hkpPhantom*, int); void hkpWorld_queueOperation(PendingOp*); void FUN_00c91120(); void UpdateFields_00c91140(); };
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 inline void* getMemoryRouter() throw() { return &hkRouterXc937a0::hkMemoryRouter_getInstance(); }
 extern "C" void __cdecl hkArrayUtil__reserve(void* mem, void* array, int numElem, int sizeElem) throw();
 extern "C" void __cdecl hkpWorldCallbackUtil_fireEntityRemoved(hkpWorld* world, void* entity) throw();
@@ -4689,7 +4683,7 @@ struct MyLocalArray : public hkArrayBase<PointerPairRecord> {
         }
     }
 };
-union TimerOrEnd { volatile unsigned int stamp; void* const* end; };
+union TimerOrEnd { unsigned int stamp; void* const* end; };
 struct HostWorld_00c951b0 : hkpWorld {
     void hkpWorld_removeEntityBatch(void* const* entityBatch, int numEntities) throw();
 };
@@ -4976,7 +4970,7 @@ struct S97_TreeWorldManager {
     __forceinline const void* getKdTree() const { return m_pKdTree; }
 };
 void __cdecl Object_CollectAABBTreeHits(const void* tree, const S97_Aabb* aabb, void* callback, hkArrayBase<void*>* hits, void* mask, void* context);
-__declspec(noinline) void __cdecl CallWithDefaults(const void* tree, const S97_Aabb& aabb, hkArrayBase<void*>& hits) {
+void __cdecl CallWithDefaults(const void* tree, const S97_Aabb& aabb, hkArrayBase<void*>& hits) {
     if (tree) Object_CollectAABBTreeHits(tree, &aabb, 0, &hits, 0, 0);
 }
 void __cdecl hkKdTreeAabbQueryUtils_queryAabbIterative(const void* tree, const S97_Aabb& aabbIn, S97_Array<unsigned long, S97_TempAllocator>& hits);
@@ -6236,7 +6230,6 @@ static __forceinline void Sbp_initArray(Sbp_Island**& data, int& size, int& cap,
     size = n;
     Sbp_Router* r = Sbp_router();
     Sbp_Allocator* heap = r->unk10;
-    _ReadWriteBarrier();
     data = size ? Sbp_bufAlloc<Sbp_Island*>(heap, size) : 0;
     cap = size ? size : 0x80000000;
 }
@@ -6406,7 +6399,6 @@ __forceinline void transformLocalPoseToModelPoseDAD(int numTransforms, const sho
         poseModelOut[i].SetProduct(worldFromParent, poseLocal[i]);
     }
 }
-extern "C" void _ReadWriteBarrier();
 extern int DAT_0108febc;
 extern int DAT_01268188;
 extern int DAT_01268318;

@@ -1,10 +1,7 @@
 
-// src/staging/blk_00a40000_o2_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /Gy (unit src/staging/blk_00a40000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00a40000_o2_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00a40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a40000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/NiTMallocInterface.h"
 #include "../../include/NiTNewInterface.h"
 #include "../../include/NiTArray.h"
@@ -1112,7 +1109,7 @@ struct Obj
     virtual void slot0() throw();
     virtual void DeleteThis() throw();
     virtual const NiRTTI* GetType() const throw();
-    volatile long refs;
+    long refs;
     const char* name;
     Obj* controller;
     Obj** extras;

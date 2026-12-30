@@ -1,6 +1,5 @@
 
-// src/havok/common/serialize/serialize/platform/hkplatformobjectwriter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/serialize/platform/hkplatformobjectwriter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/serialize/platform/hkplatformobjectwriter.cpp
 
 #include "../../../../../../include/hkReferencedObject.h"
 #include "../../../../../../include/hkMemoryRouter.h"
@@ -380,7 +379,7 @@ FUN_00e02e40::FUN_00e02e40()
 
 struct E02A80LayoutView : OffsetView
 {
-    __declspec(noinline) char* hkPlatformObjectWriter_getLayout();
+    char* hkPlatformObjectWriter_getLayout();
 };
 
 // src: XBOX_PDB 0x00e02a70

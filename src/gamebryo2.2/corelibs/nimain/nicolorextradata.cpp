@@ -1,6 +1,5 @@
 
-// src/gamebryo2.2/corelibs/nimain/nicolorextradata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nicolorextradata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nicolorextradata.cpp
 
 #include <stddef.h>
 
@@ -193,7 +192,7 @@ unsigned int* __cdecl NiColorExtraData_CreateObject()
         f[2] = 0.0f;
         f[3] = 0.0f;
 
-        volatile float* vf = (volatile float*)&ptr[3];
+        volatile float* vf = (float*)&ptr[3];
         vf[0] = f[0];
         vf[1] = f[1];
         vf[2] = f[2];

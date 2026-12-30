@@ -22,11 +22,9 @@ inline void* AllocateHavokMemory(hkMemoryRouter* router, unsigned int size)
     return router->m_heap->blockAlloc(size);
 }
 
-// src/fallout_shared/speedtree/bstreenode_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/speedtree/bstreenode.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/speedtree/bstreenode_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/speedtree/bstreenode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp
 struct GlobalObjectO2_00a7b610
 {
 };
@@ -104,7 +102,7 @@ bool S_00c8c390::bhkTransformShape_RegisterStreamables(NiStream* arStream)
 struct S_00c8c810_A
 {
     int _0;
-    volatile long _ref;
+    long _ref;
 };
 struct S_00c8c810_B
 {
@@ -1077,9 +1075,9 @@ extern float DAT_010c72bc[];
 
 // ---------------------------------------------------------------------------
 // The 0x30 byte object that is allocated on first use.
-// The eight matrix floats at +0x10 are volatile because the original initialiser
-// writes the whole matrix area and then rewrites part of it: a plain store that
-// is overwritten later is deleted by the optimiser, a volatile one is kept.
+// The original initialiser writes the whole matrix area (+0x10) and then rewrites
+// part of it. The last float is volatile: a plain store that is overwritten later
+// is deleted by the optimiser, a volatile one is kept.
 // ---------------------------------------------------------------------------
 struct BhkAllocObj
 {
@@ -1087,13 +1085,13 @@ struct BhkAllocObj
     float unk04;
     int unk08;
     int unk0c;
-    volatile float unk10;
-    volatile float unk14;
-    volatile float unk18;
-    volatile float unk1c;
-    volatile float unk20;
-    volatile float unk24;
-    volatile float unk28;
+    float unk10;
+    float unk14;
+    float unk18;
+    float unk1c;
+    float unk20;
+    float unk24;
+    float unk28;
     volatile float unk2c;
 };
 
@@ -2168,7 +2166,7 @@ extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 // pdb params: arVector
 void __cdecl bhkStream_Endian(unsigned int* arTrans)
 {
-    *(volatile unsigned int*)&arTrans[0] = _byteswap_ulong(*(volatile unsigned int*)&arTrans[0]);
+    *(volatile unsigned int*)&arTrans[0] = _byteswap_ulong(*(unsigned int*)&arTrans[0]);
     *(volatile unsigned int*)&arTrans[1] = _byteswap_ulong(*(volatile unsigned int*)&arTrans[1]);
     *(volatile unsigned int*)&arTrans[2] = _byteswap_ulong(*(volatile unsigned int*)&arTrans[2]);
     *(volatile unsigned int*)&arTrans[3] = _byteswap_ulong(*(volatile unsigned int*)&arTrans[3]);
@@ -2179,7 +2177,7 @@ void __cdecl bhkStream_Endian(unsigned int* arTrans)
     *(volatile unsigned int*)&arTrans[8] = _byteswap_ulong(*(volatile unsigned int*)&arTrans[8]);
     *(volatile unsigned int*)&arTrans[9] = _byteswap_ulong(*(volatile unsigned int*)&arTrans[9]);
     *(volatile unsigned int*)&arTrans[10] = _byteswap_ulong(*(volatile unsigned int*)&arTrans[10]);
-    *(volatile unsigned int*)&arTrans[11] = _byteswap_ulong(*(volatile unsigned int*)&arTrans[11]);
+    *(unsigned int*)&arTrans[11] = _byteswap_ulong(*(volatile unsigned int*)&arTrans[11]);
 }
 
 struct FUN_00c8c1e0_arg

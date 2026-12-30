@@ -1,5 +1,5 @@
 // Private declaration copy; original: relay_work/queue/queue058/01_fallout_interface_menus_statsmenu_cpp/include/BaseFormComponent.h
-// Source layout: BaseFormComponent. PC corrections are in generate_headers.py.
+// Source layout: BaseFormComponent.
 #ifndef FNV_BASEFORMCOMPONENT_H
 #define FNV_BASEFORMCOMPONENT_H
 #include "statsmenu_layout_support.h"

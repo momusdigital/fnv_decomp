@@ -14,7 +14,7 @@ extern unsigned int DAT_0109ed94;
 // @fnv 0x00a89740
 // pdb: NiTriBasedGeom::NiTriBasedGeom | NiTriBasedGeom.obj | retail, call graph, medium
 // pdb params: pkModelData
-__declspec(noinline) NiTriBasedGeom* __fastcall InitTriBasedGeom(NiTriBasedGeom* self, void*)
+NiTriBasedGeom* __fastcall InitTriBasedGeom(NiTriBasedGeom* self, void*)
 {
     self->NiGeometry::NiGeometry();
     *reinterpret_cast<unsigned int**>(self) = &DAT_0109ed94;

@@ -1,6 +1,5 @@
 
-// src/fallout/ai/backuppackage.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/backuppackage.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/backuppackage.cpp
 
 #include "../../../include/BackUpPackage.h"
 #include "../../../include/TESPackage.h"
