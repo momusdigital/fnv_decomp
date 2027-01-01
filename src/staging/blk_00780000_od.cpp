@@ -111,13 +111,14 @@ void* __thiscall FUN_0078d8d0_Class::FUN_0078d8d0(unsigned int flags)
 
 struct FUN_0078e090_class
 {
-    char __thiscall LockPickMenu_HasTiles();
+    char __thiscall LockPickMenu_IsWellFormedMenu();
 };
 
 // Checks the 16 int slots at offset 0x2c and returns 1 only if every one is non-zero, otherwise 0.
 // @fnv 0x0078e090
-// src: COMMUNITY 0x0078e090
-char __thiscall FUN_0078e090_class::LockPickMenu_HasTiles()
+// src: XBOX_DEBUG_PDB 0x0078e090 (was COMMUNITY)
+// pdb: LockPickMenu::IsWellFormedMenu | LockPickMenu.obj | debug, function body compared, high
+char __thiscall FUN_0078e090_class::LockPickMenu_IsWellFormedMenu()
 {
     for (int i = 0; i < 16; ++i)
     {

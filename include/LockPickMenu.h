@@ -13,6 +13,44 @@ class PickWrapper;
 class LockPickMenu : public Menu
 {
 public:
+    // src: XBOX_RETAIL_PDB LockPickMenu::LockState
+    enum LockState
+    {
+        LS_INTRO_ANIM = 0,
+        LS_PICK_INTRO_ANIM = 1,
+        LS_IDLE = 2,
+        LS_TURNING_LOCK = 3,
+        LS_DAMAGING_PICK = 4,
+        LS_BREAKING_PICK = 5,
+        LS_RESETTING_LOCK = 6,
+        LS_CLOSING_MENU = 7,
+        NUM_STATES = 8,
+    };
+
+    // Tile IDs from lockpick_menu.xml, also the index into pTiles.
+    // src: XBOX_RETAIL_PDB LockPickMenu::TileIndex
+    enum TileIndex
+    {
+        TI_PLAYER_SKILL = 0,
+        TI_PICK_COUNT = 1,
+        TI_LOCK_LEVEL = 2,
+        TI_SWEET_SPOT_INCR = 3,
+        TI_SWEET_SPOT_VAL = 4,
+        TI_SWEET_SPOT_DECR = 5,
+        TI_CONCENTRIC_INCR = 6,
+        TI_CONCENTRIC_VAL = 7,
+        TI_CONCENTRIC_DECR = 8,
+        TI_FORCE_LOCK_BTN = 9,
+        TI_EXIT_BTN = 10,
+        TI_STATUS_TEXT = 11,
+        TI_PICK_HEALTH = 12,
+        TI_DETECT_AREA = 13,
+        TI_DETECT_METER = 14,
+        TI_DETECT_ARROW = 15,
+        NUM_TILES = 16,
+        TI_SWEET_SPOT = 17, // first of the sweet spot tiles CreateSweetSpot adds
+    };
+
     virtual ~LockPickMenu();
     virtual void AssignTileByID(int, Tile*);
     virtual void HandleLeftClickPress(unsigned int, Tile*);
@@ -37,62 +75,40 @@ public:
         unsigned char layoutExtension[0xBC];
         struct
         {
-            int m_28;
-            union
-            {
-                Tile* m_pTiles[16];
-                struct
-                {
-                    Tile* m_pkSkillTile;
-                    Tile* m_30;
-                    Tile* m_pkLevelTile;
-                    Tile* unk38;
-                    Tile* unk3c;
-                    Tile* unk40;
-                    Tile* unk44;
-                    Tile* unk48;
-                    Tile* unk4c;
-                    Tile* m_pkSkillLabel;
-                    Tile* m_pkLevelLabel;
-                    Tile* m_58;
-                    Tile* m_5c;
-                    Tile* unk60;
-                    Tile* m_64;
-                    Tile* m_68;
-                };
-            };
-            TESObjectREFR* m_6c;
-            int m_70;
-            int m_74;
-            float m_78;
-            int m_7c;
-            int m_80;
-            float m_84;
-            int m_88;
-            float m_8c;
-            float m_90;
-            float m_94;
-            bool m_98;
-            bool m_99;
+            LockState eLockState; // src: XBOX_RETAIL_PDB +0x28 (old: m_28)
+            Tile* pTiles[16]; // indexed by TileIndex; src: XBOX_RETAIL_PDB +0x2c (old: m_pTiles)
+            TESObjectREFR* pLockTarget; // src: XBOX_RETAIL_PDB +0x6c (old: m_6c)
+            int eLockLevel; // src: XBOX_RETAIL_PDB +0x70 (old: m_70)
+            int iLockpickSkill; // src: XBOX_RETAIL_PDB +0x74 (old: m_74)
+            float fLockpickSkill; // src: XBOX_RETAIL_PDB +0x78 (old: m_78)
+            int iPicksRemaining; // src: XBOX_RETAIL_PDB +0x7c (old: m_7c)
+            unsigned int uiPrevIdleTick; // src: XBOX_RETAIL_PDB +0x80 (old: m_80)
+            float fSweetSpot; // src: XBOX_RETAIL_PDB +0x84 (old: m_84)
+            int iTotalSweetSpotRadius; // src: XBOX_RETAIL_PDB +0x88 (old: m_88)
+            float fLockAngle; // src: XBOX_RETAIL_PDB +0x8c (old: m_8c)
+            float fMaxLockAngle; // src: XBOX_RETAIL_PDB +0x90 (old: m_90)
+            float fPickHealth; // src: XBOX_RETAIL_PDB +0x94 (old: m_94)
+            bool bForceLockSuccess; // src: XBOX_RETAIL_PDB +0x98 (old: m_98)
+            bool bShowingTutorial; // src: XBOX_RETAIL_PDB +0x99 (old: m_99)
             unsigned char unk9A[2];
-            NiControllerSequence* m_9c;
-            NiControllerSequence* m_a0;
-            NiControllerManager* m_a4;
-            NiControllerSequence* m_a8;
-            NiControllerSequence* m_ac;
-            NiControllerSequence* m_b0;
-            NiMatrix3 rotation;
-            NiPoint3 position;
+            NiControllerSequence* pIntroAnim; // src: XBOX_RETAIL_PDB +0x9c (old: m_9c)
+            NiControllerSequence* pLockRotateAnim; // src: XBOX_RETAIL_PDB +0xa0 (old: m_a0)
+            NiControllerManager* ppickAnimManager; // src: XBOX_RETAIL_PDB +0xa4 (old: m_a4)
+            NiControllerSequence* pPickIntroAnim; // src: XBOX_RETAIL_PDB +0xa8 (old: m_a8)
+            NiControllerSequence* pPickBendAnim; // src: XBOX_RETAIL_PDB +0xac (old: m_ac)
+            NiControllerSequence* pPickBreakAnim; // src: XBOX_RETAIL_PDB +0xb0 (old: m_b0)
+            NiMatrix3 origPickRotate; // src: XBOX_RETAIL_PDB +0xc0, +0xb4 on PC (old: rotation)
+            NiPoint3 origPickTranslate; // src: XBOX_RETAIL_PDB +0xf0, +0xd8 on PC (old: position)
         };
     };
 
     LockPickMenu();
     int GetClass_0078da90();
-    void SetTile(int id, Tile* tile);
+    void AttachTileByID(int id, Tile* tile);
     void* FUN_0078dad0(unsigned int flags);
     void DoEnter_007902b0(int, Tile*);
     void DoLeave_007902f0(int, Tile*);
-    void HandleLockPickAction(int aiID, int apTarget);
+    void LockPickMenu_DoClick(int aiID, int apTarget);
     void RotateLockpickModel(float afNewArrowX);
     void RotateLock(float afAngleOffset);
     void RotateLockpick();
@@ -100,7 +116,7 @@ public:
     void CreateSweetSpot();
     void Prepare3DElements();
     void* Create3DCamera();
-    bool LockPickMenu_HasTiles();
+    bool LockPickMenu_IsWellFormedMenu();
     void DoIdle_0078eb50();
     void FUN_00a1d910();
     int FUN_0059bb30();

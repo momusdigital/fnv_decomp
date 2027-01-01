@@ -444,12 +444,14 @@ class B766A50Menu
     int unk108;
     void* m_apSlots[8];
 
-    bool HasAllSlots(int& riIndex);
+    bool HackingMenu_IsWellFormedMenu(int& riIndex);
 };
 
 // Returns false if any of the 8 m_apSlots entries is null, otherwise true; riIndex is left at 8 after the loop.
 // @fnv 0x00766a50
-bool B766A50Menu::HasAllSlots(int& riSlotIndex)
+// src: XBOX_DEBUG_PDB 0x00766a50
+// pdb: HackingMenu::IsWellFormedMenu | HackingMenu.obj | debug, function body compared, high
+bool B766A50Menu::HackingMenu_IsWellFormedMenu(int& riSlotIndex)
 {
     for (riSlotIndex = 0; riSlotIndex < 8; riSlotIndex++)
     {
@@ -1492,14 +1494,15 @@ class HKMenu
     void ClearEntry();
     void GetGarbageString(char* apTarget, const char* apSource);
     HKTile* FindTile(int aiIndex, unsigned int aiCol);
-    void UpdateHighlight();
+    void HackingMenu_DoInGame();
 };
 
 // Recomputes the cursor position and the word at it from the text tile, updates the guessed-word state and sounds, and sets m_pkHighlight's text and coordinates.
 // @fnv 0x00769b50
-// pdb: HackingMenu::DoInGame | HackingMenu.obj | debug, object-file gap fill, medium
+// src: XBOX_RETAIL_PDB 0x00769b50
+// pdb: HackingMenu::DoInGame | HackingMenu.obj | retail, function body compared (debug build), high
 // pdb locals: ioffset, bbreakfound, ibufferpos, pnode, floatingText, i, handle, poverstring, ibreakpos, iy1, iy2, ix1, ix2, pnext, pprev, csave
-void HKMenu::UpdateHighlight()
+void HKMenu::HackingMenu_DoInGame()
 {
     int iPos = GetCharHit() - 7;
     if ((iPos == m_iLastPos && DAT_011d95bc->m_pkTextTile == m_pkLastTile) || (iPos < 0 && m_iLastPos < 0))

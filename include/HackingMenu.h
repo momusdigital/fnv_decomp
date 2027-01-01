@@ -11,6 +11,31 @@ class ScriptObj;
 class HackingMenu : public Menu
 {
 public:
+    // src: XBOX_RETAIL_PDB HackingMenu::Stage
+    enum Stage
+    {
+        HMS_INTRO = 0,
+        HMS_PREGAME = 1,
+        HMS_INGAME = 2,
+        HMS_SHUTDOWN = 3,
+        HMS_FINISHED = 4,
+    };
+
+    // Tile IDs from hacking_menu.xml, also the index into pTiles.
+    // src: XBOX_RETAIL_PDB HackingMenu::TileIndex
+    enum TileIndex
+    {
+        eIntroRect = 0,
+        eHeaderRect = 1,
+        eFileRect = 2,
+        eLogRect = 3,
+        eCursor = 4,
+        eEntryText = 5,
+        eLockout1 = 6,
+        eLockout2 = 7,
+        NUM_TILES = 8,
+    };
+
     class AnimState
     {
     public:
@@ -69,7 +94,7 @@ public:
     union
     {
         unsigned char layoutExtension[0xB8];
-        HackEntry* entries[46];
+        HackEntry* IOLines[46]; // TerminalIO in the PDB; src: XBOX_RETAIL_PDB +0x28 (old: entries)
         struct
         {
             int unk028;
@@ -123,7 +148,7 @@ public:
     AnimState xEntryText; // src: XBOX_RETAIL_PDB +0xe0 (old: anim)
     union
     {
-        Tile* m_pTiles[8];
+        Tile* pTiles[8]; // indexed by TileIndex; src: XBOX_RETAIL_PDB +0x10c (old: m_pTiles)
         struct
         {
             int unk10c;
@@ -153,22 +178,23 @@ public:
     int iYInterval; // src: XBOX_RETAIL_PDB +0x1b8 (old: unk1b8)
     int iLastOffset; // src: XBOX_RETAIL_PDB +0x1bc (old: unk1bc)
     int pLastTarget; // src: XBOX_RETAIL_PDB +0x1c0 (old: unk1c0)
-    int eStage; // src: XBOX_RETAIL_PDB +0x1c4 (old: m_iStage)
+    Stage eStage; // src: XBOX_RETAIL_PDB +0x1c4 (old: m_iStage)
     Tile* pOverTile; // src: XBOX_RETAIL_PDB +0x1c8 (old: m_pkCursorTile)
     int iCursorX; // src: XBOX_RETAIL_PDB +0x1cc (old: m_iCursorIndex)
     int dwAccessTime; // src: XBOX_RETAIL_PDB +0x1d0 (old: unk1d0)
     int pCursorVis; // src: XBOX_RETAIL_PDB +0x1d4 (old: unk1d4)
     bool bSuppressEntry; // src: XBOX_RETAIL_PDB +0x1d8 (old: m_bBlink)
-    unsigned char bUsedReset[3]; // src: XBOX_RETAIL_PDB +0x1d9 (old: unk1d9)
+    bool bUsedReset; // src: XBOX_RETAIL_PDB +0x1d9 (old: unk1d9)
+    bool bTutorial; // src: XBOX_RETAIL_PDB +0x1da (old: bUsedReset[1])
 
     HackingMenu();
     void* Destroy(unsigned int flags);
     void ClearTilePayloadPair();
-    void SetTile(int aiID, Tile* apTile);
-    bool HasAllSlots(int*);
+    void AttachTileByID(int aiID, Tile* apTile);
+    bool HackingMenu_IsWellFormedMenu(int*);
     int GetCharHit();
     Tile* FindTile(int aiIndex, int aiCol);
-    bool HandleKey(int aiButton, int afValue);
+    bool HackingMenu_DoGamepad(int aiButton, int afValue);
     void HandleClick(int m_uiSoundID, int iUnk);
     int __thiscall GetClass_00765870();
     void DoLeave_00767ff0(int, void*);
@@ -176,17 +202,17 @@ public:
     void __thiscall TransitionToComputersMenu();
     unsigned int __thiscall CommonPositions(const char*, const char*);
     void __thiscall Prepare(unsigned int);
-    void __thiscall UpdateFade();
-    void __thiscall FormatHexWord(unsigned short, char*);
+    void __thiscall FlashCursor();
+    void __thiscall MakeHexString(unsigned short, char*);
     void __thiscall ScrollLog(unsigned int, const unsigned int*);
     void DoShutdown();
     void GetGarbageString(int, const char*);
     void __thiscall UpdateCursorPos();
     void MakeGuessBlock();
-    void RemoveRandomWord();
+    void RemoveDud();
     void MakePasswordFile();
     void DoIntro();
-    void UpdateHighlight();
+    void HackingMenu_DoInGame();
     void __thiscall ClearEntry();
     void __thiscall UpdateScrollingCursor(HackEntry*);
     void __thiscall UpdateScrollingCursor(Entry28*);

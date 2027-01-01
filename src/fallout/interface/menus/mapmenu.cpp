@@ -2095,9 +2095,6 @@ struct QueueOwner
 };
 // Deletes every node in the linked list, nulling each node's next pointer, then calls FUN_00418900 with a HandlerArgument(0).
 // @fnv 0x0076b7a0
-// pdb: HackingMenu::GridRow::GetMaxTally | HackingMenu.obj | retail, object-file run extension, low
-// pdb note: debug build links it to BSSimpleList<BSSoundHandle>::AddHead
-// pdb locals: ucMaxTally, TALLY_SIZE, ucTally, col, i
 void QueueOwner::ClearQueue()
 {
     while (first != 0)

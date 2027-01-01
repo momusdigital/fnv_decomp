@@ -63,12 +63,14 @@ namespace fnv_00765880 {
 } // namespace fnv_00765880
 
 // @fnv 0x00765880
-void HackingMenu::SetTile(int aiID, Tile* apTile)
+// src: XBOX_RETAIL_PDB 0x00765880
+// pdb: HackingMenu::AttachTileByID | HackingMenu.obj | retail, function body compared (debug build), high
+void HackingMenu::AttachTileByID(int aiID, Tile* apTile)
 {
     using namespace fnv_00765880;
     if (aiID >= 0 && aiID < 8)
     {
-        m_pTiles[aiID] = apTile;
+        pTiles[aiID] = apTile;
     }
 }
 
@@ -230,7 +232,7 @@ void* __thiscall FUN_0076b560_shell::HackingMenu_TerminalIO_ScalarDtor(unsigned 
 }
 
 void __cdecl HackingMenu_Close();
-// If aiButton is 10, stores 4 at offset 0x1c4, calls UpdateD766AA0Menu and returns true; otherwise returns false.
+// If aiButton is 10, sets eStage to HMS_FINISHED, calls HackingMenu_Close and returns true; otherwise returns false.
 // @fnv 0x00767b80
 // pdb: HackingMenu::DoGamepadUpEvent | HackingMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
@@ -238,7 +240,7 @@ bool __thiscall HackingMenu::HandleMenuInput(int aiButton, float afValue)
 {
     if (aiButton == 10)
     {
-        *(int*)((char*)this + 0x1c4) = 4;
+        eStage = HMS_FINISHED;
         HackingMenu_Close();
         return true;
     }
@@ -333,12 +335,13 @@ struct Struct0076ae30
 {
     unsigned char* buf;
     unsigned int cnt;
-    int __thiscall FindByteIndices(int, unsigned char*);
+    int __thiscall HackingMenu_GridRow_GetTally(int, unsigned char*);
 };
 // Scans buf for bytes equal to v, writes their indices into out, and returns how many were found.
 // @fnv 0x0076ae30
-// pdb: HackingMenu::TerminalIO::~TerminalIO | HackingMenu.obj | retail, object-file run extension, low
-int __thiscall Struct0076ae30::FindByteIndices(int aiValue, unsigned char* pIndices)
+// src: XBOX_DEBUG_PDB 0x0076ae30
+// pdb: HackingMenu::GridRow::GetTally | HackingMenu.obj | debug, function body compared, high
+int __thiscall Struct0076ae30::HackingMenu_GridRow_GetTally(int aiValue, unsigned char* pIndices)
 {
     unsigned char c = 0;
     for (unsigned int i = 0; i < cnt; i++)
@@ -444,8 +447,8 @@ void __thiscall FUN_0076b2a0_shell::HackingMenu_WordList_Flush()
 void __thiscall HackingMenu::ClearEntry()
 {
     xEntryText.AssignString(0);
-    m_pTiles[2]->Set(0x1005, -1);
-    m_pTiles[2]->Set(0x1008, -1);
+    pTiles[eFileRect]->Set(0x1005, -1);
+    pTiles[eFileRect]->Set(0x1008, -1);
 }
 
 int __cdecl Renderer_GetScreenWidth(void);
@@ -469,10 +472,11 @@ float __thiscall MyHack::InterfaceManager_GetPipboyMouseX()
 
 // Writes "0x" followed by the four hex digits of v (most significant first) into dst and null-terminates it.
 // @fnv 0x00768970
-// pdb: HackingMenu::MakeHexString | HackingMenu.obj | debug, object-file gap fill, medium
+// src: XBOX_RETAIL_PDB 0x00768970
+// pdb: HackingMenu::MakeHexString | HackingMenu.obj | retail, function body compared (debug build), high
 // pdb params: ausVal, apResult
 // pdb locals: i, c
-void __thiscall HackingMenu::FormatHexWord(unsigned short ausValue, char* pDest)
+void __thiscall HackingMenu::MakeHexString(unsigned short ausValue, char* pDest)
 {
     __memcpy(pDest, "0x", 2);
     for (int i = 0; i < 4; i++)
@@ -506,10 +510,10 @@ Tile* __thiscall HackingMenu::FindTile(int aiIndex, int aiCol)
 {
     for (unsigned int i = 0; i < 46; ++i)
     {
-        if (reinterpret_cast<TGF*>(entries[i]->tile) != 0 && reinterpret_cast<TileHelper*>(reinterpret_cast<TGF*>(entries[i]->tile))->ContainsTrait(0xfaf) &&
-            reinterpret_cast<TGF*>(entries[i]->tile)->GetFloat(0xfac) == static_cast<unsigned int>(aiIndex) && reinterpret_cast<TGF*>(entries[i]->tile)->GetFloat(0x1004) == static_cast<unsigned int>(aiCol))
+        if (reinterpret_cast<TGF*>(IOLines[i]->tile) != 0 && reinterpret_cast<TileHelper*>(reinterpret_cast<TGF*>(IOLines[i]->tile))->ContainsTrait(0xfaf) &&
+            reinterpret_cast<TGF*>(IOLines[i]->tile)->GetFloat(0xfac) == static_cast<unsigned int>(aiIndex) && reinterpret_cast<TGF*>(IOLines[i]->tile)->GetFloat(0x1004) == static_cast<unsigned int>(aiCol))
         {
-            return reinterpret_cast<Tile*>(entries[i]->tile);
+            return reinterpret_cast<Tile*>(IOLines[i]->tile);
         }
     }
 
@@ -677,8 +681,8 @@ struct Entry
 {
     unsigned char* data;
     unsigned int count;
-    int GetLargestLowByteFrequency();
-    int FindByteIndices(unsigned int index, unsigned char* result);
+    int HackingMenu_GridRow_GetMaxTally();
+    int HackingMenu_GridRow_GetTally(unsigned int index, unsigned char* result);
 };
 struct FUN_007687d0
 {
@@ -687,7 +691,7 @@ struct FUN_007687d0
     ~FUN_007687d0();
     unsigned int FUN_00726070();
     Entry* Modelloader_GetReferencedThis();
-    FUN_007687d0 CopyWithPermutedRowsAndColumns(unsigned char* result, int j);
+    FUN_007687d0 HackingMenu_Grid_MakeSubGrid(unsigned char* result, int j);
 };
 unsigned int __cdecl BSMAX(unsigned int a, unsigned int b);
 unsigned int __cdecl FUN_0042f5a0(unsigned int a, unsigned int b);
@@ -706,7 +710,7 @@ unsigned int Context::ComputeRecursiveEntryValue_00769520(FUN_007687d0* input)
     unsigned char minimum = 255;
     for (unsigned int i = 0; i < input->FUN_00726070(); ++i)
     {
-        unsigned char current = input->Modelloader_GetReferencedThis()[i].GetLargestLowByteFrequency();
+        unsigned char current = input->Modelloader_GetReferencedThis()[i].HackingMenu_GridRow_GetMaxTally();
         if (current < minimum)
             minimum = current;
     }
@@ -723,15 +727,15 @@ unsigned int Context::ComputeRecursiveEntryValue_00769520(FUN_007687d0* input)
         unsigned int best = input->FUN_00726070();
         for (unsigned int outer = 0; outer < input->FUN_00726070(); ++outer)
         {
-            if (input->Modelloader_GetReferencedThis()[outer].GetLargestLowByteFrequency() == minimum)
+            if (input->Modelloader_GetReferencedThis()[outer].HackingMenu_GridRow_GetMaxTally() == minimum)
             {
                 unsigned int worst = 0;
                 for (unsigned int inner = 0; inner < input->FUN_00726070(); ++inner)
                 {
                     unsigned char results[32];
-                    if (input->Modelloader_GetReferencedThis()[outer].FindByteIndices(inner, results) == minimum)
+                    if (input->Modelloader_GetReferencedThis()[outer].HackingMenu_GridRow_GetTally(inner, results) == minimum)
                     {
-                        FUN_007687d0 a = input->CopyWithPermutedRowsAndColumns(results, minimum);
+                        FUN_007687d0 a = input->HackingMenu_Grid_MakeSubGrid(results, minimum);
                         unsigned int j = ComputeRecursiveEntryValue_00769520(&a);
                         worst = BSMAX(worst, j);
                     }
@@ -819,10 +823,10 @@ void HackingMenu::DoShutdown()
         reinterpret_cast<unsigned int&>(dwAccessTime) = gm_GetTickCount() + delay;
         reinterpret_cast<BSSoundHandle&>(Sounds[3]).Play(false);
     }
-    if (reinterpret_cast<TileV*>(m_pTiles[5])->GetWidth() + reinterpret_cast<TileV*>(m_pTiles[5])->GetFloat(0xfb0) < _gModifierZero)
+    if (reinterpret_cast<TileV*>(pTiles[eEntryText])->GetWidth() + reinterpret_cast<TileV*>(pTiles[eEntryText])->GetFloat(0xfb0) < _gModifierZero)
     {
         reinterpret_cast<TileV*>(pMenu)->SetInt(0x1006, 1);
-        eStage = 4;
+        eStage = HMS_FINISHED;
     }
 }
 
@@ -890,8 +894,9 @@ struct Widget
 };
 // Toggles the fade at offset 0x1d4 between 0 and 1 on a timer, creating it from resource 0xfa3 when absent, unless menu state 4 with widget 0x1006 is active.
 // @fnv 0x0076a9d0
-// pdb: HackingMenu::FlashCursor | HackingMenu.obj | retail, call graph, high
-void HackingMenu::UpdateFade()
+// src: XBOX_RETAIL_PDB 0x0076a9d0
+// pdb: HackingMenu::FlashCursor | HackingMenu.obj | retail, function body compared (debug build), high
+void HackingMenu::FlashCursor()
 {
     static float delay = (*reinterpret_cast<Resources**>(reinterpret_cast<char*>(this) + 0x11c))
                              ->FUN_00a011b0(Tile_AddUserTrait(&str_01072108, -1));
@@ -938,18 +943,18 @@ void HackingMenu::UpdateCursorPos()
     {
         int multiplier = 0;
         total = 0;
-        if (reinterpret_cast<Node*>(m_pTiles[5])->IsTraitNonZero(0xfa3))
+        if (reinterpret_cast<Node*>(pTiles[eEntryText])->IsTraitNonZero(0xfa3))
         {
-            selected = reinterpret_cast<Node*>(m_pTiles[5])->Tile_GetString(0xfc4);
+            selected = reinterpret_cast<Node*>(pTiles[eEntryText])->Tile_GetString(0xfc4);
             if (selected)
                 multiplier = BSstrlen(selected);
         }
-        for (Node* current = reinterpret_cast<Node*>(m_pTiles[5]); current && current != reinterpret_cast<Node*>(m_pTiles[4])->FUN_0045cd60(); current = current->FUN_0045cd60())
+        for (Node* current = reinterpret_cast<Node*>(pTiles[eEntryText]); current && current != reinterpret_cast<Node*>(pTiles[eCursor])->FUN_0045cd60(); current = current->FUN_0045cd60())
         {
             current->FUN_00a011b0(0xfa1);
             total += FUN_00ec62c0();
         }
-        reinterpret_cast<Node*>(m_pTiles[4])->FUN_00700320(0xfa1, multiplier * 17 + total);
+        reinterpret_cast<Node*>(pTiles[eCursor])->FUN_00700320(0xfa1, multiplier * 17 + total);
     }
 }
 
@@ -983,7 +988,7 @@ struct FUN_0044ddc0_sub
 // pdb locals: strtmp, ptile
 void HackingMenu::MakeGuessBlock()
 {
-    FUN_00a1ddb0_res* p = reinterpret_cast<FUN_00a1ddb0_owner*>(DAT_011d95b8)->FUN_00a1ddb0(reinterpret_cast<char*>(m_pTiles[1]), "hacking_guess_template", 0);
+    FUN_00a1ddb0_res* p = reinterpret_cast<FUN_00a1ddb0_owner*>(DAT_011d95b8)->FUN_00a1ddb0(reinterpret_cast<char*>(pTiles[eHeaderRect]), "hacking_guess_template", 0);
     p->FUN_00715c60(0xfac, (*reinterpret_cast<FUN_0044ddc0_sub*>(&xGuessTiles)).FUN_0044ddc0());
     (*reinterpret_cast<FUN_0044ddc0_sub*>(&xGuessTiles)).NiTPointerListBase_NiTPointerAllocator_unsigned_int_BSMultiBoundRoom_AddTail(&p);
     {
@@ -997,7 +1002,7 @@ struct FUN_0076ae90_cls
 {
     unsigned char* buf;
     unsigned int cnt;
-    unsigned int __thiscall GetLargestLowByteFrequency();
+    unsigned int __thiscall HackingMenu_GridRow_GetMaxTally();
 };
 
 void* __cdecl ourMemset(void*, int, unsigned int);
@@ -1010,8 +1015,9 @@ struct FUN_0076ae90_tbl
 
 // Counts occurrences of each byte below 0x20 in buf and folds the counts into a running result via MaxByte.
 // @fnv 0x0076ae90
-// src: GUESS 0x0076ae90 (confidence: medium)
-unsigned int FUN_0076ae90_cls::GetLargestLowByteFrequency()
+// src: XBOX_RETAIL_PDB 0x0076ae90
+// pdb: HackingMenu::GridRow::GetMaxTally | HackingMenu.obj | retail, function body compared (debug build), high
+unsigned int FUN_0076ae90_cls::HackingMenu_GridRow_GetMaxTally()
 {
     unsigned int i;
     unsigned int j;
@@ -1088,12 +1094,12 @@ HackingMenu::HackingMenu()
     iWordsHave = 0;
     iCursorX = 0;
     iBufferPos = 0;
-    eStage = 0;
+    eStage = HMS_INTRO;
     iLastOffset = -1;
     pOverTile = 0;
     pLastTarget = 0;
-    bUsedReset[1] = 0;
-    bUsedReset[0] = 0;
+    bTutorial = 0;
+    bUsedReset = 0;
     bSuppressEntry = 0;
     dwAccessTime = 0;
     pCursorVis = 0;
@@ -1170,7 +1176,7 @@ HackingMenu::~HackingMenu()
     }
     for (jB = 0; jB < 46; jB++)
     {
-        ent2 = reinterpret_cast<EntObj**>(entries)[jB];
+        ent2 = reinterpret_cast<EntObj**>(IOLines)[jB];
         entCopy2 = ent2;
         entCopy2 ? entCopy2->HackingMenu_TerminalIO_ScalarDtor(1) : 0;
     }
@@ -1188,9 +1194,10 @@ struct HackList
 int __cdecl BSstrcmp(const char*, const char*);
 // Picks a random word matching selected, fills its menu tile with dots up to dotCount, shifts positions, frees the word and decrements count.
 // @fnv 0x0076a730
-// pdb: HackingMenu::RemoveDud | HackingMenu.obj | debug, object-file gap fill, medium
+// src: XBOX_RETAIL_PDB 0x0076a730
+// pdb: HackingMenu::RemoveDud | HackingMenu.obj | retail, function body compared (debug build), high
 // pdb locals: ibufferpos, iword, icnt, pnode, newbuffer, i, ptile
-void HackingMenu::RemoveRandomWord()
+void HackingMenu::RemoveDud()
 {
     unsigned int index;
     unsigned int iter;
@@ -1210,7 +1217,7 @@ void HackingMenu::RemoveRandomWord()
     aRow = 4;
     for (position3 = reinterpret_cast<unsigned int*>(iBufferPos)[index]; position3 > 12; position3 -= 12)
         ++aRow;
-    tile_2 = entries[aRow]->tile;
+    tile_2 = IOLines[aRow]->tile;
     ++aRow;
     __memcpy(text, tile_2->GetString(0xfc4), 20);
     for (iter = 0; iter < static_cast<unsigned int>(iWordLength) && position3 < 12; ++iter)
@@ -1219,10 +1226,10 @@ void HackingMenu::RemoveRandomWord()
         ++position3;
     }
     tile_2->Set(0xfc4, text, true);
-    if (entries[aRow] && entries[aRow]->tile && entries[aRow]->tile->ContainsTrait(0xfaf) && iter < static_cast<unsigned int>(iWordLength))
+    if (IOLines[aRow] && IOLines[aRow]->tile && IOLines[aRow]->tile->ContainsTrait(0xfaf) && iter < static_cast<unsigned int>(iWordLength))
     {
         position3 = 0;
-        tile_2 = entries[aRow]->tile;
+        tile_2 = IOLines[aRow]->tile;
         __memcpy(text, tile_2->GetString(0xfc4), 20);
         while (iter++ < static_cast<unsigned int>(iWordLength))
         {
@@ -1271,14 +1278,14 @@ void HackingMenu::UpdateScrollingCursor(HackEntry* apIO)
     int x8 = reinterpret_cast<fnv_0076ac10::HTile*>(apIO->tile)->GetFloatValue(0xfa1) + len4 * 0x11;
     int y = reinterpret_cast<fnv_0076ac10::HTile*>(apIO->tile)->GetFloatValue(0xfa2);
     HTile* parent;
-    for (parent = reinterpret_cast<fnv_0076ac10::HTile*>(apIO->tile)->GetParentTile(); parent && parent != reinterpret_cast<fnv_0076ac10::HTile*>(m_pTiles[4])->GetParentTile();
+    for (parent = reinterpret_cast<fnv_0076ac10::HTile*>(apIO->tile)->GetParentTile(); parent && parent != reinterpret_cast<fnv_0076ac10::HTile*>(pTiles[eCursor])->GetParentTile();
          parent = parent->GetParentTile())
     {
         x8 += (int)parent->GetFloatValue(0xfa1);
         y += (int)parent->GetFloatValue(0xfa2);
     }
-    reinterpret_cast<fnv_0076ac10::HTile*>(m_pTiles[4])->Set(0xfa1, x8);
-    reinterpret_cast<fnv_0076ac10::HTile*>(m_pTiles[4])->Set(0xfa2, y);
+    reinterpret_cast<fnv_0076ac10::HTile*>(pTiles[eCursor])->Set(0xfa1, x8);
+    reinterpret_cast<fnv_0076ac10::HTile*>(pTiles[eCursor])->Set(0xfa2, y);
 }
 
 
@@ -1352,7 +1359,7 @@ FUN_0076b300::FUN_0076b300(const char* apString, char* apParent, const char* apT
             if (ucType == 1)
             {
                 label = static_cast<ConstructorTile*>(
-                    reinterpret_cast<FUN_00a1ddb0_owner*>(DAT_011d95b8)->FUN_00a1ddb0(reinterpret_cast<char*>(DAT_011d95b8->m_pTiles[0]), DAT_0107293c, 0));
+                    reinterpret_cast<FUN_00a1ddb0_owner*>(DAT_011d95b8)->FUN_00a1ddb0(reinterpret_cast<char*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), DAT_0107293c, 0));
                 label->Tile_Set_00a01350(0xfc4, DAT_010692d0, true);
             }
             if (aiY >= 0)
@@ -1620,18 +1627,18 @@ void operator delete[](void*);
 // pdb locals: buffer, BUFFER_SIZE, iindex, GARBAGE_SIZE, pend, icol, strtmp, itries, pstart, iline, FREE_ZONE, i, icnt, pnode, itimeout, ipos, bok, idelta, pnode2, hexaddr, csave
 void HackingMenu::MakePasswordFile()
 {
-    for (unsigned int i = 0; i < 46 && reinterpret_cast<Entry83**>(entries)[i]; i++)
-        delete reinterpret_cast<Entry83**>(entries)[i];
-    ourMemset(reinterpret_cast<Entry83**>(entries), 0, 184);
+    for (unsigned int i = 0; i < 46 && reinterpret_cast<Entry83**>(IOLines)[i]; i++)
+        delete reinterpret_cast<Entry83**>(IOLines)[i];
+    ourMemset(reinterpret_cast<Entry83**>(IOLines), 0, 184);
     BSStringT<char> text24x17;
     text24x17.PrintfString("%d %s", iNumGuesses, DAT_011d2e20.FUN_00403df0());
-    reinterpret_cast<Entry83**>(entries)[0] = new Entry83(DAT_011d33cc.FUN_004c69f0(), reinterpret_cast<Tile83*>(m_pTiles[1]), "hacking_intro_template", iYStart, 0);
-    reinterpret_cast<Entry83**>(entries)[1] = new Entry83(DAT_011d430c.FUN_004c69f0(), reinterpret_cast<Tile83*>(m_pTiles[1]), "hacking_intro_template", iYStart + iYInterval, 0);
-    reinterpret_cast<Entry83**>(entries)[2] = new Entry83(text24x17.String(), reinterpret_cast<Tile83*>(m_pTiles[1]), "hacking_intro_template", iYStart + iYInterval * 3, 0);
-    reinterpret_cast<Tile83*>(m_pTiles[1])->Tile_Set(4101, reinterpret_cast<Entry83**>(entries)[2]->tile->FUN_00a011b0(4001, 1) + text24x17.Length() * 17);
-    reinterpret_cast<Tile83*>(m_pTiles[1])->Tile_Set(4102, reinterpret_cast<Entry83**>(entries)[2]->tile->FUN_00a011b0(4002, 1));
-    reinterpret_cast<Entry83**>(entries)[3] = new Entry83;
-    reinterpret_cast<Entry83**>(entries)[3]->AnimatingText_SetTraits(0, reinterpret_cast<Tile83*>(m_pTiles[1])->Tile_GetValue(4100));
+    reinterpret_cast<Entry83**>(IOLines)[0] = new Entry83(DAT_011d33cc.FUN_004c69f0(), reinterpret_cast<Tile83*>(pTiles[eHeaderRect]), "hacking_intro_template", iYStart, 0);
+    reinterpret_cast<Entry83**>(IOLines)[1] = new Entry83(DAT_011d430c.FUN_004c69f0(), reinterpret_cast<Tile83*>(pTiles[eHeaderRect]), "hacking_intro_template", iYStart + iYInterval, 0);
+    reinterpret_cast<Entry83**>(IOLines)[2] = new Entry83(text24x17.String(), reinterpret_cast<Tile83*>(pTiles[eHeaderRect]), "hacking_intro_template", iYStart + iYInterval * 3, 0);
+    reinterpret_cast<Tile83*>(pTiles[eHeaderRect])->Tile_Set(4101, reinterpret_cast<Entry83**>(IOLines)[2]->tile->FUN_00a011b0(4001, 1) + text24x17.Length() * 17);
+    reinterpret_cast<Tile83*>(pTiles[eHeaderRect])->Tile_Set(4102, reinterpret_cast<Entry83**>(IOLines)[2]->tile->FUN_00a011b0(4002, 1));
+    reinterpret_cast<Entry83**>(IOLines)[3] = new Entry83;
+    reinterpret_cast<Entry83**>(IOLines)[3]->AnimatingText_SetTraits(0, reinterpret_cast<Tile83*>(pTiles[eHeaderRect])->Tile_GetValue(4100));
     int entryIndex7x39 = 4;
     for (unsigned int i = 0; i < (unsigned int)iTotGuesses; i++)
         MakeGuessBlock();
@@ -1709,16 +1716,16 @@ void HackingMenu::MakePasswordFile()
             current28x7[12] = 0;
         }
         char address[8];
-        FormatHexWord((unsigned short)current28x7, address);
+        MakeHexString((unsigned short)current28x7, address);
         text24x17.PrintfString("%s %s", address, current28x7);
-        reinterpret_cast<Entry83**>(entries)[entryIndex7x39] =
-            new Entry83(text24x17.String(), reinterpret_cast<Tile83*>(m_pTiles[2]), "hacking_password_file_template", -1, 2);
-        reinterpret_cast<Entry83**>(entries)[entryIndex7x39]->tile->FUN_00715c60(4012, row104x2);
-        reinterpret_cast<Entry83**>(entries)[entryIndex7x39]->tile->FUN_00715c60(4100, column9x68);
+        reinterpret_cast<Entry83**>(IOLines)[entryIndex7x39] =
+            new Entry83(text24x17.String(), reinterpret_cast<Tile83*>(pTiles[eFileRect]), "hacking_password_file_template", -1, 2);
+        reinterpret_cast<Entry83**>(IOLines)[entryIndex7x39]->tile->FUN_00715c60(4012, row104x2);
+        reinterpret_cast<Entry83**>(IOLines)[entryIndex7x39]->tile->FUN_00715c60(4100, column9x68);
         InterfaceManager_GetSingleton();
         if (InterfaceManager_Has360Controller() && !row104x2 && !column9x68)
         {
-            reinterpret_cast<Tile83*&>(pOverTile) = reinterpret_cast<Entry83**>(entries)[entryIndex7x39]->tile;
+            reinterpret_cast<Tile83*&>(pOverTile) = reinterpret_cast<Entry83**>(IOLines)[entryIndex7x39]->tile;
             iCursorX = (int)(reinterpret_cast<Tile83*&>(pOverTile)->GetTotalFloat() + 119.0);
         }
         row104x2++;
@@ -1732,8 +1739,8 @@ void HackingMenu::MakePasswordFile()
             current28x7[12] = backup;
         current28x7 += 12;
     }
-    reinterpret_cast<Tile83*>(m_pTiles[0])->FUN_00700320(4003, 0);
-    eStage = 1;
+    reinterpret_cast<Tile83*>(pTiles[eIntroRect])->FUN_00700320(4003, 0);
+    eStage = HMS_PREGAME;
 }
 
 namespace s767610 {
@@ -1807,10 +1814,11 @@ extern HackingState* DAT_011d95bc;
 } // namespace s767610
 
 // @fnv 0x00767610
+// src: XBOX_RETAIL_PDB 0x00767610
 // pdb: HackingMenu::DoGamepad | HackingMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
 // pdb locals: boverword, isave, iindex, icol, ptile
-bool HackingMenu::HandleKey(int aiButton, int afValue)
+bool HackingMenu::HackingMenu_DoGamepad(int aiButton, int afValue)
 {
     using namespace s767610;
     if (!s767610::InterfaceManager_GetSingleton()->InterfaceManager_Has360Controller())
@@ -1818,12 +1826,12 @@ bool HackingMenu::HandleKey(int aiButton, int afValue)
     if (s767610::Interface_IsTopMenuID(0x41f))
     {
         s767610::DAT_011d95bc->m_pkSelected = pOverTile;
-        if (eStage < 2 && aiButton == 9)
+        if (eStage < HMS_INGAME && aiButton == 9)
         {
             HandleSelection(-1, 0);
             return true;
         }
-        else if (eStage == 2)
+        else if (eStage == HMS_INGAME)
         {
             switch (aiButton)
             {
@@ -2325,7 +2333,7 @@ struct Entry28
 };
 
 
-// Updates tile state based on unk1C4, handling fade, entry positioning, and active node property updates.
+// Updates tile state based on eStage, handling fade, entry positioning, and active node property updates.
 // @fnv 0x00767c90
 // pdb: HackingMenu::DoIdle | HackingMenu.obj | retail, vtable slot, high
 // pdb locals: i, iy, ptile
@@ -2334,7 +2342,7 @@ void HackingMenu::UpdateDialog()
     unsigned int bbb;
     int j;
     if (xFadeState != 1 || !Interface_IsTopMenuID(HackingMenu_GetClassStatic()) ||
-        (bUsedReset[1] && !((Mgr4B7210*)InterfaceManager_GetSingleton())->m4D4.InterfaceManager_TutorialManager_HasBeenShown(0x13)))
+        (bTutorial && !((Mgr4B7210*)InterfaceManager_GetSingleton())->m4D4.InterfaceManager_TutorialManager_HasBeenShown(0x13)))
     {
         return;
     }
@@ -2343,20 +2351,20 @@ void HackingMenu::UpdateDialog()
         DAT_011d95bc->mCC = pOverTile;
     }
     xEntryText.AnimatingText_Update();
-    UpdateFade();
+    FlashCursor();
     switch (eStage)
     {
-    case 0:
+    case HMS_INTRO:
         DoIntro();
         break;
-    case 1:
+    case HMS_PREGAME:
         for (bbb = 0; bbb < 46; ++bbb)
         {
-            if (reinterpret_cast<Entry28**>(entries)[bbb] && !reinterpret_cast<Entry28**>(entries)[bbb]->AnimatingText_IsDisplayFinished())
+            if (reinterpret_cast<Entry28**>(IOLines)[bbb] && !reinterpret_cast<Entry28**>(IOLines)[bbb]->AnimatingText_IsDisplayFinished())
             {
                 reinterpret_cast<BSSoundHandle&>(Sounds[3]).Play(false);
-                reinterpret_cast<Entry28**>(entries)[bbb]->AnimatingText_Update();
-                UpdateScrollingCursor(reinterpret_cast<Entry28**>(entries)[bbb]);
+                reinterpret_cast<Entry28**>(IOLines)[bbb]->AnimatingText_Update();
+                UpdateScrollingCursor(reinterpret_cast<Entry28**>(IOLines)[bbb]);
                 break;
             }
         }
@@ -2364,30 +2372,30 @@ void HackingMenu::UpdateDialog()
         {
             Tile* i;
             j = 0;
-            for (i = m_pTiles[5]; i && i != m_pTiles[4]->FUN_0045cd60(); i = i->FUN_0045cd60())
+            for (i = pTiles[eEntryText]; i && i != pTiles[eCursor]->FUN_0045cd60(); i = i->FUN_0045cd60())
             {
                 j += (int)i->FUN_00a011b0(0xfa2);
             }
-            m_pTiles[4]->FUN_00700320(0xfa2, j);
-            eStage = 2;
+            pTiles[eCursor]->FUN_00700320(0xfa2, j);
+            eStage = HMS_INGAME;
         }
         break;
-    case 2:
+    case HMS_INGAME:
         UpdateCursorPos();
         if (iNumGuesses == 1)
         {
-            reinterpret_cast<Entry28**>(entries)[1]->AnimatingText_Update();
+            reinterpret_cast<Entry28**>(IOLines)[1]->AnimatingText_Update();
         }
-        if (DAT_011d95bc->mCC && DAT_011d95bc->mCC->FUN_0045cd60() == m_pTiles[2])
+        if (DAT_011d95bc->mCC && DAT_011d95bc->mCC->FUN_0045cd60() == pTiles[eFileRect])
         {
-            UpdateHighlight();
+            HackingMenu_DoInGame();
         }
         break;
-    case 3:
+    case HMS_SHUTDOWN:
         UpdateCursorPos();
         DoShutdown();
         break;
-    case 4:
+    case HMS_FINISHED:
         UpdateCursorPos();
         if (iNumGuesses && xFadeState != 2)
         {
@@ -2445,26 +2453,26 @@ void HackingMenu::DoIntro()
     {
         if (Cmd_GetSessionTime_Execute() > DAT_011d95c0)
         {
-            reinterpret_cast<H769Line**>(entries)[0]->pText->FUN_00700320(0xfa3, 0);
+            reinterpret_cast<H769Line**>(IOLines)[0]->pText->FUN_00700320(0xfa3, 0);
         }
         else
         {
-            reinterpret_cast<H769Line**>(entries)[0]->pText->FUN_00700320(0xfa3, 1);
+            reinterpret_cast<H769Line**>(IOLines)[0]->pText->FUN_00700320(0xfa3, 1);
         }
-        if (reinterpret_cast<H769Line**>(entries)[i] && !reinterpret_cast<H769Line**>(entries)[i]->AnimatingText_IsDisplayFinished())
+        if (reinterpret_cast<H769Line**>(IOLines)[i] && !reinterpret_cast<H769Line**>(IOLines)[i]->AnimatingText_IsDisplayFinished())
         {
-            if (reinterpret_cast<H769Line**>(entries)[i]->kArgumentPosition)
+            if (reinterpret_cast<H769Line**>(IOLines)[i]->kArgumentPosition)
             {
-                if (!reinterpret_cast<H769Line**>(entries)[i]->kArgumentPosition->IsTraitNonZero(0xfa3))
+                if (!reinterpret_cast<H769Line**>(IOLines)[i]->kArgumentPosition->IsTraitNonZero(0xfa3))
                 {
-                    reinterpret_cast<H769Line**>(entries)[i]->kArgumentPosition->FUN_00700320(0xfa3, 1);
+                    reinterpret_cast<H769Line**>(IOLines)[i]->kArgumentPosition->FUN_00700320(0xfa3, 1);
                     DAT_011d969c = Cmd_GetSessionTime_Execute() + 1000;
                 }
                 if (Cmd_GetSessionTime_Execute() > DAT_011d969c)
                 {
-                    unsigned int uiStart4 = BSstrlen(reinterpret_cast<H769Line**>(entries)[i]->pText->Tile_GetString(0xfc4));
-                    reinterpret_cast<H769Line**>(entries)[i]->AnimatingText_Update();
-                    unsigned int uiEnd = BSstrlen(reinterpret_cast<H769Line**>(entries)[i]->pText->Tile_GetString(0xfc4));
+                    unsigned int uiStart4 = BSstrlen(reinterpret_cast<H769Line**>(IOLines)[i]->pText->Tile_GetString(0xfc4));
+                    reinterpret_cast<H769Line**>(IOLines)[i]->AnimatingText_Update();
+                    unsigned int uiEnd = BSstrlen(reinterpret_cast<H769Line**>(IOLines)[i]->pText->Tile_GetString(0xfc4));
                     for (unsigned int j6 = 0; j6 < uiEnd - uiStart4; j6++)
                     {
                         static int s_iTypeTime =
@@ -2474,7 +2482,7 @@ void HackingMenu::DoIntro()
                         unsigned int uiDelay = j6 * s_iTypeTime / (uiEnd - uiStart4);
                         BSAudioManager_QInstance_00ad9060()->ResolveAudioHandle("UIHackingCharSingle", 0x121).PlayAfter(uiDelay, 0);
                     }
-                    if (reinterpret_cast<H769Line**>(entries)[i]->AnimatingText_IsDisplayFinished())
+                    if (reinterpret_cast<H769Line**>(IOLines)[i]->AnimatingText_IsDisplayFinished())
                     {
                         reinterpret_cast<BSSoundHandle&>(Sounds[4]).Play(0);
                         DAT_011d969c = Cmd_GetSessionTime_Execute() + 500;
@@ -2483,10 +2491,10 @@ void HackingMenu::DoIntro()
             }
             else if (Cmd_GetSessionTime_Execute() > DAT_011d969c)
             {
-                reinterpret_cast<H769Line**>(entries)[i]->AnimatingText_Update();
+                reinterpret_cast<H769Line**>(IOLines)[i]->AnimatingText_Update();
                 reinterpret_cast<BSSoundHandle&>(Sounds[3]).Play(0);
             }
-            UpdateScrollingCursor(reinterpret_cast<HackEntry*>(entries[i]));
+            UpdateScrollingCursor(reinterpret_cast<HackEntry*>(IOLines[i]));
             break;
         }
     }
@@ -2557,18 +2565,18 @@ struct G7Grid
     G7Grid(const G7Grid& other);
     ~G7Grid();
     G7Row* Modelloader_GetReferencedThis();
-    G7Grid CopyWithPermutedRowsAndColumns(const unsigned char* order, unsigned char size);
+    G7Grid HackingMenu_Grid_MakeSubGrid(const unsigned char* order, unsigned char size);
 };
 }
 using namespace grid76a;
 
 // Creates a new G7Grid by reordering rows and columns of this grid according to the given permutation order.
 // @fnv 0x0076af90
-// src: GUESS 0x0076af90 (confidence: high)
-// pdb: HackingMenu::Grid::MakeSubGrid | HackingMenu.obj | debug, object-file run extension, low
+// src: XBOX_RETAIL_PDB 0x0076af90
+// pdb: HackingMenu::Grid::MakeSubGrid | HackingMenu.obj | retail, function body compared (debug build), high
 // pdb params: apIndices, ucSize
 // pdb locals: subGrid, row, col
-G7Grid G7Grid::CopyWithPermutedRowsAndColumns(const unsigned char* order, unsigned char size)
+G7Grid G7Grid::HackingMenu_Grid_MakeSubGrid(const unsigned char* order, unsigned char size)
 {
     G7Grid kResult(size);
     for (int i = 0; i < size; i++)
@@ -3066,21 +3074,21 @@ Tile84* HackingMenu_Create(Ref84* apTerminalRef)
         menu24->FUN_00a1dc70(reinterpret_cast<TileMenu*>(tile4), 0);
         DAT_011d95b8 = menu24;
         int missing1;
-        if (!DAT_011d95b8->HasAllSlots(&missing1))
+        if (!DAT_011d95b8->HackingMenu_IsWellFormedMenu(&missing1))
         {
             Warning_005b5e40("MENUS: Hacking Menu Creation Failed... Missing index = #%d", missing1);
             return 0;
         }
         if (tile4->FUN_00a011b0(4007) == 6006.0 || tile4->FUN_00a011b0(4007) == 102.0)
             tile4->Tile_Set(4013, screen13, 1);
-        reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[6])->Tile_Set_00a01350(4036, DAT_011d31bc.FUN_00403df0(), 1);
-        reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[7])->Tile_Set_00a01350(4036, DAT_011d30e4.FUN_00403df0(), 1);
+        reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eLockout1])->Tile_Set_00a01350(4036, DAT_011d31bc.FUN_00403df0(), 1);
+        reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eLockout2])->Tile_Set_00a01350(4036, DAT_011d30e4.FUN_00403df0(), 1);
         Base84* base14 = apTerminalRef ? apTerminalRef->BGSSaveFormBuffer_GetForm() : 0;
         if (base14 && DAT_011dea3c->GetTerminalAccessResult(apTerminalRef) == 2)
         {
             tile4->FUN_00700320(4102, 1);
-            DAT_011d95b8->eStage = 4;
-            reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[4])->FUN_00700320(4003, 0);
+            DAT_011d95b8->eStage = HackingMenu::HMS_FINISHED;
+            reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eCursor])->FUN_00700320(4003, 0);
         }
         else
         {
@@ -3089,7 +3097,7 @@ Tile84* HackingMenu_Create(Ref84* apTerminalRef)
             DAT_011d95b8->iWordLength =
                 reinterpret_cast<Base84*&>(DAT_011d95b8->pTerminal) ? reinterpret_cast<Base84*&>(DAT_011d95b8->pTerminal)->BGSTerminal_GetHackMiniGameValue(reinterpret_cast<Ref84*&>(DAT_011d95b8->pTerminalRef)) : 12;
             DAT_011d95b8->iWordLength = FUN_0042f5a0(12, DAT_011d95b8->iWordLength);
-            DAT_011d95b8->bUsedReset[1] = DAT_011d95bc->keys.InterfaceManager_TutorialManager_ShowMessage(19, HackingMenu_GetClassStatic(), 512);
+            DAT_011d95b8->bTutorial = DAT_011d95bc->keys.InterfaceManager_TutorialManager_ShowMessage(19, HackingMenu_GetClassStatic(), 512);
             float skill5 = DAT_011dea3c->values.FUN_0066ef50(40);
             FUN_005e58f0(30, DAT_011dea3c, &skill5);
             unsigned int maximum12 = FUN_0042f5a0(20, *DAT_011d3318.Setting_Int());
@@ -3104,38 +3112,38 @@ Tile84* HackingMenu_Create(Ref84* apTerminalRef)
                 count7 = 20;
             DAT_011d95b8->Prepare(count7);
             tile4->Tile_Set_00a01350(4100, ">", 1);
-            (*reinterpret_cast<Text84*>(&DAT_011d95b8->xEntryText)).AnimatingText_SetTraits(reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[5])->Tile_GetValue(4036),
-                                            reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[5])->FindTraitValue(4003));
+            (*reinterpret_cast<Text84*>(&DAT_011d95b8->xEntryText)).AnimatingText_SetTraits(reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eEntryText])->Tile_GetValue(4036),
+                                            reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eEntryText])->FindTraitValue(4003));
             if (*DAT_011d4e4c.Setting_Int() > 0)
                 (*reinterpret_cast<Text84*>(&DAT_011d95b8->xEntryText)).AnimatingText_SetDisplayInterval((unsigned int)FUN_004bd510(1000.0 / *DAT_011d4e4c.Setting_Int(), 1.0f));
             const char* name9 = "hacking_intro_template";
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[0] =
-                new Entry84(DAT_011d3f58.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9, DAT_011d95b8->iYStart, 0);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[1] = new Entry84(DAT_011d3a38.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[0] =
+                new Entry84(DAT_011d3f58.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9, DAT_011d95b8->iYStart, 0);
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[1] = new Entry84(DAT_011d3a38.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                    DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 2, 0);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[2] = new Entry84(DAT_011d3c64.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[2] = new Entry84(DAT_011d3c64.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                    DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 4, 1);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[3] = new Entry84(DAT_011d4c00.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[3] = new Entry84(DAT_011d4c00.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                    DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 6, 0);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[4] = new Entry84(DAT_011d4d5c.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[4] = new Entry84(DAT_011d4d5c.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                    DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 8, 1);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[5] = new Entry84(DAT_011d3030.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[5] = new Entry84(DAT_011d3030.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                    DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 9, 1);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[6] = new Entry84(DAT_011d4b94.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[6] = new Entry84(DAT_011d4b94.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                    DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 11, 0);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[7] = new Entry84(DAT_011d1f44.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[7] = new Entry84(DAT_011d1f44.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                    DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 12, 0);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[8] = new Entry84(DAT_011d1d9c.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[8] = new Entry84(DAT_011d1d9c.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                    DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 13, 0);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[9] = new Entry84(DAT_011d306c.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[9] = new Entry84(DAT_011d306c.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                    DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 14, 0);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[10] = new Entry84(DAT_011d484c.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[10] = new Entry84(DAT_011d484c.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                     DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 15, 0);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[11] = new Entry84(DAT_011d4f18.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[11] = new Entry84(DAT_011d4f18.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                     DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 16, 0);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[12] = new Entry84(DAT_011d4690.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[12] = new Entry84(DAT_011d4690.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                     DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 17, 0);
-            reinterpret_cast<Entry84**>(DAT_011d95b8->entries)[13] = new Entry84(DAT_011d2130.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[0]), name9,
+            reinterpret_cast<Entry84**>(DAT_011d95b8->IOLines)[13] = new Entry84(DAT_011d2130.FUN_004c69f0(), reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eIntroRect]), name9,
                                                     DAT_011d95b8->iYStart + DAT_011d95b8->iYInterval * 19, 1);
         }
         reinterpret_cast<BSSoundHandle&>(DAT_011d95b8->Sounds[0]).Play(0);
@@ -3514,20 +3522,20 @@ void HackingMenu::HandleSelection(int aiID, Tile* apTarget)
     if (fnv_00766b80::InterfaceManager_Has360Controller())
         apTarget = pOverTile;
     if (!apTarget && aiID >= 0 && aiID < 8)
-        apTarget = m_pTiles[aiID];
-    if (eStage == 0)
+        apTarget = pTiles[aiID];
+    if (eStage == HMS_INTRO)
     {
         if (fnv_00766b80::gm_GetTickCount() > fnv_00766b80::DAT_011d95c0)
             MakePasswordFile();
         return;
     }
-    else if (eStage == 1)
+    else if (eStage == HMS_PREGAME)
     {
         for (unsigned int iter = 0; iter < 46; iter++)
-            if (reinterpret_cast<fnv_00766b80::HackTile**>(entries)[iter])
-                reinterpret_cast<fnv_00766b80::HackTile**>(entries)[iter]->Refresh();
+            if (reinterpret_cast<fnv_00766b80::HackTile**>(IOLines)[iter])
+                reinterpret_cast<fnv_00766b80::HackTile**>(IOLines)[iter]->Refresh();
     }
-    else if (eStage == 2 && apTarget && reinterpret_cast<fnv_00766b80::HackTile*>(apTarget)->Parent() == reinterpret_cast<fnv_00766b80::HackTile**>(m_pTiles)[2])
+    else if (eStage == HMS_INGAME && apTarget && reinterpret_cast<fnv_00766b80::HackTile*>(apTarget)->Parent() == reinterpret_cast<fnv_00766b80::HackTile**>(pTiles)[2])
     {
         (*reinterpret_cast<fnv_00766b80::HackTile*>(&xEntryText)).Refresh();
         const char* word = (*reinterpret_cast<fnv_00766b80::HackTile*>(&xEntryText)).Text();
@@ -3545,9 +3553,9 @@ void HackingMenu::HandleSelection(int aiID, Tile* apTarget)
                     c[1].PrintfString("%s%s", ">", g_011d26dc.String());
                     j = 2;
                 }
-                else if (bUsedReset[0] || fnv_00766b80::RandomUnsignedInt(4))
+                else if (bUsedReset || fnv_00766b80::RandomUnsignedInt(4))
                 {
-                    RemoveRandomWord();
+                    RemoveDud();
                     (*reinterpret_cast<HackNumberList*>(&xUsedBonuses)).Add(12 * (unsigned int)(reinterpret_cast<fnv_00766b80::HackTile*>(apTarget)->Float(0x1004) * 17.0 + reinterpret_cast<fnv_00766b80::HackTile*>(apTarget)->Float(0xfac)) + GetCharHit() - 7);
                     c[1].PrintfString("%s%s", ">", g_011d1e78.String());
                     j = 2;
@@ -3556,14 +3564,14 @@ void HackingMenu::HandleSelection(int aiID, Tile* apTarget)
                 {
                     if (reinterpret_cast<unsigned int&>(iNumGuesses) == 1)
                     {
-                        reinterpret_cast<fnv_00766b80::HackTile**>(entries)[1]->SetText(g_011d430c.GetString());
-                        reinterpret_cast<fnv_00766b80::HackTile**>(entries)[1]->Enable(false);
-                        reinterpret_cast<fnv_00766b80::HackTile**>(entries)[1]->Refresh();
+                        reinterpret_cast<fnv_00766b80::HackTile**>(IOLines)[1]->SetText(g_011d430c.GetString());
+                        reinterpret_cast<fnv_00766b80::HackTile**>(IOLines)[1]->Enable(false);
+                        reinterpret_cast<fnv_00766b80::HackTile**>(IOLines)[1]->Refresh();
                     }
                     c[1].PrintfString("%s%s", ">", g_011d47e0.String());
                     c[2].PrintfString("%s%s", ">", g_011d4f6c.String());
                     reinterpret_cast<unsigned int&>(iNumGuesses) = static_cast<unsigned int>(iTotGuesses);
-                    bUsedReset[0] = true;
+                    bUsedReset = true;
                     (*reinterpret_cast<HackNumberList*>(&xUsedBonuses)).Add(12 * (unsigned int)(reinterpret_cast<fnv_00766b80::HackTile*>(apTarget)->Float(0x1004) * 17.0 + reinterpret_cast<fnv_00766b80::HackTile*>(apTarget)->Float(0xfac)) + GetCharHit() - 7);
                     while ((*reinterpret_cast<fnv_00766b80::HackList*>(&xGuessTiles)).Count() < static_cast<unsigned int>(iTotGuesses))
                         MakeGuessBlock();
@@ -3584,7 +3592,7 @@ void HackingMenu::HandleSelection(int aiID, Tile* apTarget)
                 ScrollLog(5, reinterpret_cast<const unsigned int*>(e));
                 reinterpret_cast<BSSoundHandle&>(Sounds[1]).PlayAfter(250, 0);
                 reinterpret_cast<unsigned int&>(dwAccessTime) = fnv_00766b80::gm_GetTickCount() + 3000;
-                eStage = 4;
+                eStage = HMS_FINISHED;
                 if (reinterpret_cast<HackTarget*>(pTerminal))
                 {
                     SuccessRef(reinterpret_cast<HackRef*>(pTerminalRef), true);
@@ -3619,9 +3627,9 @@ void HackingMenu::HandleSelection(int aiID, Tile* apTarget)
                     ScrollLog(3, reinterpret_cast<const unsigned int*>(values3));
                     if (reinterpret_cast<unsigned int&>(iNumGuesses) == 1)
                     {
-                        reinterpret_cast<fnv_00766b80::HackTile**>(entries)[1]->SetText(g_011d1f74.GetString());
-                        reinterpret_cast<fnv_00766b80::HackTile**>(entries)[1]->Refresh();
-                        reinterpret_cast<fnv_00766b80::HackTile**>(entries)[1]->Enable(true);
+                        reinterpret_cast<fnv_00766b80::HackTile**>(IOLines)[1]->SetText(g_011d1f74.GetString());
+                        reinterpret_cast<fnv_00766b80::HackTile**>(IOLines)[1]->Refresh();
+                        reinterpret_cast<fnv_00766b80::HackTile**>(IOLines)[1]->Enable(true);
                     }
                 }
                 else
@@ -3630,7 +3638,7 @@ void HackingMenu::HandleSelection(int aiID, Tile* apTarget)
                     lines3[3].PrintfString("%s", g_011d339c.String());
                     const char* values4[4] = {lines3[0], lines3[1], lines3[2], lines3[3]};
                     ScrollLog(4, reinterpret_cast<const unsigned int*>(values4));
-                    eStage = 3;
+                    eStage = HMS_SHUTDOWN;
                     if (reinterpret_cast<HackTarget*>(pTerminal))
                         BGSTerminal_LockOut(reinterpret_cast<HackRef*>(pTerminalRef), true);
                 }
@@ -3639,8 +3647,8 @@ void HackingMenu::HandleSelection(int aiID, Tile* apTarget)
             }
             BSStringT<char> status;
             status.PrintfString("%d %s", reinterpret_cast<unsigned int&>(iNumGuesses), g_011d2e20.String());
-            reinterpret_cast<fnv_00766b80::HackTile**>(entries)[2]->SetText(status);
-            reinterpret_cast<fnv_00766b80::HackTile**>(entries)[2]->Refresh();
+            reinterpret_cast<fnv_00766b80::HackTile**>(IOLines)[2]->SetText(status);
+            reinterpret_cast<fnv_00766b80::HackTile**>(IOLines)[2]->Refresh();
             ClearEntry();
             bSuppressEntry = true;
         }
