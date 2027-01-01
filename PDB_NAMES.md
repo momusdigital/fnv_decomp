@@ -6,6 +6,35 @@ together. One is the retail build of Aug 22, 2010, the same build as the retail 
 Aug 15, 2010 (its executable's and PDB's timestamps).
 Every function still compiles to the game's bytes.
 
+## Check your PDBs first
+
+Several builds of this game are in circulation, and many of their PDBs are called `Fallout.pdb`. Before you tag a name
+`XBOX_RETAIL_PDB` or `XBOX_DEBUG_PDB`, confirm that it comes from the build the tag means. Do not go by the file or folder
+name. The quickest check is the address of `pPlayer` (`?pPlayer@@3PAVPlayerCharacter@@A`), which differs in each build:
+
+| Build | Tag | `pPlayer` | `LockPickMenu::DoClick` |
+|---|---|---|---|
+| Retail, Aug 22, 2010 (`Fallout.pdb`) | `XBOX_RETAIL_PDB` | `0x83077e10` | `0x82558d00` |
+| Debug, Aug 15, 2010 (`Fallout_Debug.pdb`) | `XBOX_DEBUG_PDB` | `0x84098218` | `0x82a67898` |
+| July 21, 2010 (also `Fallout.pdb`) | none: **not** the retail build | `0x83067718` | `0x82554590` |
+
+| PDB | GUID | SHA-256 |
+|---|---|---|
+| Retail | `360C6C5C-00F4-45CB-A263-A9F3FB0C3AE9` | `ec702dc52f42a9c14037b800871d727af2b54ed191d68ae5fcde3bfce65e6f00` |
+| Debug | `0DFD47F4-0EF6-4DE2-9AD8-35DC0F893936` | `a3b3ec3341c2f08aeb06e65ba53da6651aabe3b4cfbed771a2437226f03f8680` |
+| July 21 | `07E5F588-A460-4F59-BF08-C7F0F9E85B0A` | `c2893c7b5377d76d7d5c7fe6b05d9b1cbe1084b63b9d3b695db92473a55c1d6b` |
+
+Another build is still useful for understanding the code. Before you tag a name you found there, look it up in the retail or
+debug PDB.
+
+Two things to know when reading a PDB through IDA:
+
+- **IDA can hide enumerators.** When two enums share a name, IDA may keep it in only one of them. A gap in an enum is not
+  evidence that the PDB has no name there. Read the PDB's own type records (`LF_ENUMERATE`) before writing that one is missing.
+  Example: `HackingMenu::TileIndex` lost `eCursor`, which `ComputersMenu` also uses.
+- **Not every name in an IDA database comes from the PDB.** Lumina and library signatures add names of their own, and some are
+  wrong. Use only names that are in the PDB's symbols.
+
 ## Verification
 
 `python3 tools/build_and_match.py --image <FalloutNV.exe>` on this branch gives the same result as `main`:
