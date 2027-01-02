@@ -13,7 +13,7 @@ project stays online.
   share it without a copy of your own.
 - **Source code only.** It contains no game files, no assets, no executables and nothing you can play, and nothing
   of the game is distributed here.
-- **You need the game.** To use any of this you need to own the Steam version of FNV (1.4.0.525).
+- **You need the game.** To use any of this you need to own FNV for PC, version 1.4.0.525, from Steam or GOG.
 - **Public domain (CC0).** The contributors' own work here is dedicated to the public domain under CC0 1.0: use it as
   you see fit. That covers only what the contributors wrote, never the game itself; see [Legal](#legal).
 - **Trademarks** belong to their holders, listed under [Legal](#legal). This project is not affiliated with or
@@ -208,9 +208,10 @@ what the code appears to do and can be wrong; the machine code is the authority.
 
 ## What you need
 
-1. **The game.** A legally owned copy of FNV for PC, version 1.4.0.525 (on Steam, app 22380, base game
-   or Ultimate Edition).
+1. **The game.** A legally owned copy of FNV for PC, version 1.4.0.525: on GOG (Ultimate Edition), or on Steam (app
+   22380, base game or Ultimate Edition).
 2. **The plain executable of that version, from your own copy.** The comparison reads the original machine code. The
+   GOG `FalloutNV.exe` works as installed (reported in [#75](https://github.com/momusdigital/fnv_decomp/issues/75)). The
    Steam file as installed does not work: its code is encrypted on disk. This repository does not supply the
    executable, any part of it, or any way to produce it. Never share yours.
 3. **Python 3.10 or newer.**
