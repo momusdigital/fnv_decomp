@@ -350,7 +350,7 @@ char FUN_009a0240_shell::GetFixedNormals()
 class Actor;
 class PlayerCharacter;
 namespace fnv_00663510 {
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 class FaceGenAnimData
 {
@@ -604,14 +604,14 @@ void FUN_00663510_t::BSFaceGenNiNode_UpdateMorphing(NiUpdateData* UpdateData)
         {
             if (((FaceGenNode*)this)->GetAnimationData()->IsDead() ||
                 DAT_011e0e80.CanAddActorToList(*(Actor**)((char*)this + 0xe8), inumallowedtoupdate) ||
-                *(Actor**)((char*)this + 0xe8) == (Actor*)g_thePlayer || BsfacegenninodeInterfaceView::IsSaveLoadActive())
+                *(Actor**)((char*)this + 0xe8) == (Actor*)pPlayer || BsfacegenninodeInterfaceView::IsSaveLoadActive())
                 bupdate = true;
             if (*(Actor**)((char*)this + 0xe8) &&
                 !((MobileObject*)*(Actor**)((char*)this + 0xe8))->GetCurrentProcessLevel() &&
                 ((MobileObject*)*(Actor**)((char*)this + 0xe8))->GetCurrentAIProcess()->IsAsleep() &&
                 ((MobileObject*)*(Actor**)((char*)this + 0xe8))->GetCurrentAIProcess()->GetMobileObject() &&
                 ((MobileObject*)*(Actor**)((char*)this + 0xe8))->GetCurrentAIProcess()->GetMobileObject() ==
-                    (::MobileObject*)g_thePlayer)
+                    (::MobileObject*)pPlayer)
                 bupdate = true;
         }
         if (bupdate || *(bool*)((char*)this + 0xe4))

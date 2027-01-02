@@ -409,7 +409,7 @@ FUN_00617f40::~FUN_00617f40()
 {}
 
 extern Setting DAT_011cbb98, DAT_011cbc34, DAT_011cba94, DAT_011cba00;
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 bool __cdecl IsInDialog();
 bool __cdecl QueueUIMessage(const char*, int, const char*, const char*, float, bool);
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
@@ -451,10 +451,10 @@ void TESReputation::RemoveReputationExact(int kind, float amount)
         }
         QueueUIMessage(message3, 0, DAT_011cba00.FUN_00403df0(), 0, 2.0f, false);
     }
-    if (changed && !_g_thePlayer->PlayerCharacter_IsPlayerCharacterInCombat(0) && !IsInDialog())
+    if (changed && !pPlayer->PlayerCharacter_IsPlayerCharacterInCombat(0) && !IsInDialog())
         DisplayReputationTitleChange();
     else if (changed)
-        static_cast<PlayerReputationQueue*>(_g_thePlayer)->SetValue(this);
+        static_cast<PlayerReputationQueue*>(pPlayer)->SetValue(this);
     MarkAsModified(2);
 }
 
@@ -467,7 +467,7 @@ extern Setting DAT_011cbac0;
 extern Setting DAT_011cba58;
 extern Setting DAT_011cbd5c;
 extern Setting DAT_011cbad0;
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool __cdecl Interface_InDialog();
 bool __cdecl DispatchMessageToSink(const char*, int, const char*, const char*, float, bool);
 // @fnv 0x00615c90
@@ -512,10 +512,10 @@ void TESReputation::ApplyReputationChange(int iReputationType, int amount)
         }
         DispatchMessageToSink(l, 0, DAT_011cbad0.FUN_00403df0(), 0, 2.0f, false);
     }
-    if (p && !DAT_011dea3c->PlayerCharacter_IsPlayerCharacterInCombat(0) && !Interface_InDialog())
+    if (p && !pPlayer->PlayerCharacter_IsPlayerCharacterInCombat(0) && !Interface_InDialog())
         DisplayReputationTitleChange();
     else if (p)
-        static_cast<PlayerReputationQueue*>(DAT_011dea3c)->SetValue(this);
+        static_cast<PlayerReputationQueue*>(pPlayer)->SetValue(this);
     MarkAsModified(2);
 }
 
@@ -523,7 +523,7 @@ namespace fnv_00615fa0 {
 extern Setting g_011cbc88, originalRuntimeFloatSetting52, originalRuntimeFloatSetting53,
     originalRuntimeFloatSetting54, originalRuntimeFloatSetting55;
 extern Setting g_011cbb98, g_011cbc34, g_011cba94, g_011cbad0;
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 bool IsInDialog();
 bool QueueUIMessage(const char*, int, const char*, const char*, float, bool);
 int _sprintf_s(char*, unsigned int, const char*, ...);
@@ -572,10 +572,10 @@ void TESReputation::RemoveReputation(int kind, int amount)
         }
         fnv_00615fa0::QueueUIMessage(message3, 0, fnv_00615fa0::g_011cbad0.String(), 0, 2.0f, false);
     }
-    if (changed && !fnv_00615fa0::_g_thePlayer->PlayerCharacter_IsPlayerCharacterInCombat(0) && !fnv_00615fa0::IsInDialog())
+    if (changed && !fnv_00615fa0::pPlayer->PlayerCharacter_IsPlayerCharacterInCombat(0) && !fnv_00615fa0::IsInDialog())
         DisplayReputationTitleChange();
     else if (changed)
-        static_cast<PlayerReputationQueue*>(fnv_00615fa0::_g_thePlayer)->SetValue(this);
+        static_cast<PlayerReputationQueue*>(fnv_00615fa0::pPlayer)->SetValue(this);
     MarkAsModified(2);
 }
 
@@ -590,7 +590,7 @@ struct TesreputationInterfaceView
     static bool ShowMessage(const char*, int, const char*, const char*, float, bool);
     static bool IsInDialog();
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x00615730
 // src: XBOX_PDB 0x00615730
@@ -635,13 +635,13 @@ void TESReputation::AddReputationValue(int RepType, float fValue)
         }
         TesreputationInterfaceView::ShowMessage(i, 0, g_011cbad0.String(), 0, 2.0f, false);
     }
-    if (changed && !g_thePlayer->PlayerCharacter_IsPlayerCharacterInCombat(0) && !TesreputationInterfaceView::IsInDialog())
+    if (changed && !pPlayer->PlayerCharacter_IsPlayerCharacterInCombat(0) && !TesreputationInterfaceView::IsInDialog())
     {
         DisplayReputationTitleChange();
     }
     else if (changed)
     {
-        static_cast<PlayerReputationQueue*>(g_thePlayer)->SetValue(this);
+        static_cast<PlayerReputationQueue*>(pPlayer)->SetValue(this);
     }
     MarkAsModified(2);
 }

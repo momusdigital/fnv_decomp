@@ -177,7 +177,7 @@ struct ActorSystem
     void QueueDamageTask(Actor*, float, int);
 };
 ActorSystem* FUN_004537b0();
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct Processor
 {
     unsigned int flags;
@@ -209,8 +209,8 @@ void Processor::ProcessRequests()
                 else
                     FUN_004537b0()->QueueDamageTask(base, item->amount, 0);
                 if (base->FUN_00477ba0() && item->source.Modelloader_GetReferencedThis() &&
-                    static_cast<SmartRef*>(item->source.Modelloader_GetReferencedThis())->Modelloader_GetReferencedThis() == g_thePlayer)
-                    g_thePlayer->SetEffectValue(10, 8.0f, 0);
+                    static_cast<SmartRef*>(item->source.Modelloader_GetReferencedThis())->Modelloader_GetReferencedThis() == pPlayer)
+                    pPlayer->SetEffectValue(10, 8.0f, 0);
             }
         }
         delete reinterpret_cast<FUN_00623850*>(item);

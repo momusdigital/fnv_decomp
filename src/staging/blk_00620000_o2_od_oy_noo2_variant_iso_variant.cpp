@@ -812,7 +812,7 @@ struct xPlayer
     xMid* FUN_008d8520();
     void* FUN_009306d0();
 };
-extern xPlayer* xg_player_11dea3c;
+extern xPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 struct xQty
 {
     void FUN_00537e90(unsigned int);

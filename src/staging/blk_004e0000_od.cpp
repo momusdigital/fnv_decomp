@@ -1945,7 +1945,7 @@ struct RegionPlayer
     NodeHolder* PlayerCharacter_GetAllOccupiedRegions();
     RegionSource* TESObjectREFR_GetWorldLocation(QueryContext*, bool);
 };
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // Walks the player's region node list and returns true if any child list contains target.
 // @fnv 0x004f2640
@@ -1955,7 +1955,7 @@ extern TESObjectREFR* _g_thePlayer;
 // pdb locals: pRegionIter, pRegion, pData, pImposterData, pList
 bool __cdecl TESObjectREFR_IsImposterInActiveRegionList(RDLItem* apImposter)
 {
-    RDLNode* regionNode = reinterpret_cast<RegionPlayer*>(_g_thePlayer)->PlayerCharacter_GetAllOccupiedRegions();
+    RDLNode* regionNode = reinterpret_cast<RegionPlayer*>(pPlayer)->PlayerCharacter_GetAllOccupiedRegions();
     RDLItem* listEntry;
     RegionList* childList;
     RegionList* listReference;
@@ -1963,7 +1963,7 @@ bool __cdecl TESObjectREFR_IsImposterInActiveRegionList(RDLItem* apImposter)
     QueryContext queryBuffer;
     if (regionNode == 0 || *regionNode->FUN_006815c0() == 0)
     {
-        regionNode = reinterpret_cast<RegionPlayer*>(_g_thePlayer)
+        regionNode = reinterpret_cast<RegionPlayer*>(pPlayer)
                          ->TESObjectREFR_GetWorldLocation(&queryBuffer, true)
                          ->BGSWorldLocation_GetCell()
                          ->FUN_00547110();

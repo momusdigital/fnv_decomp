@@ -97,7 +97,7 @@ class PlayerCameraT
     void ReleaseGrab();
     const NiPoint3T& GetRotation();
 };
-extern PlayerCameraT* g_pkPlayerCameraT;
+extern PlayerCameraT* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayerCameraT)
 
 class GameSettingTableT
 {
@@ -112,10 +112,10 @@ extern GameSettingTableT g_kTelekinesisDistanceT;
 // pdb locals: prb, pbody, dir, angle, impulseNI, rot, impulseHK
 void TelekinesisEffect::RemoveSpring()
 {
-    if (g_pkPlayerCameraT->GetGrab())
+    if (pPlayer->GetGrab())
     {
-        void* pvGrabbed = g_pkPlayerCameraT->GetGrab()->bhkUnaryAction_GethkRigidBody();
-        g_pkPlayerCameraT->ReleaseGrab();
+        void* pvGrabbed = pPlayer->GetGrab()->bhkUnaryAction_GethkRigidBody();
+        pPlayer->ReleaseGrab();
         if (pvGrabbed)
         {
             TelekinesisTarget* pkTarget = (TelekinesisTarget*)bhkEntity_Getbhk(pvGrabbed);
@@ -123,7 +123,7 @@ void TelekinesisEffect::RemoveSpring()
             {
                 NiPoint3T kForward;
                 NiMatrix3T kRotationBasis;
-                NiPoint3T kAngles = g_pkPlayerCameraT->GetRotation();
+                NiPoint3T kAngles = pPlayer->GetRotation();
                 kRotationBasis.SetRotationFromEulerXYZ(kAngles.z, kAngles.x, kAngles.y);
                 kRotationBasis.GetCol(1, kForward);
                 NiPoint3T kIntersectionOffset = kForward * (g_kTelekinesisDistanceT.GetValue() + m_fHitDistance);

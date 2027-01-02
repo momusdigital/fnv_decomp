@@ -92,7 +92,7 @@ void Warning_005b5e40(const char* fmt, ...);
 unsigned int BSstrlen(const char* s);
 int BSSystemFile_DeleteFileA(const char* path);
 
-extern S_00878f60_Player* DAT_011dea3c;
+extern S_00878f60_Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern S_00878f60_Mgr* DAT_011dea0c;
 extern S_00878f60_PixelFormat DAT_011aa2e8;
 
@@ -395,12 +395,12 @@ S_00878f60_PixelData* ScreenShot_TakeSaveGameScreenShot(int* aiWidth, int* aiHei
 
     float aspect = (double)Renderer_GetScreenHeight() / Renderer_GetScreenWidth();
     int outHeight = (int)(*aiHeight * aspect);
-    DAT_011dea3c->PlayerCharacter_UpdateCamera(false, false);
+    pPlayer->PlayerCharacter_UpdateCamera(false, false);
     S_00878f60_ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_SetCustomViewPort(0.0f, 1.0f, 1.0f, 1.0f - aspect);
     DAT_011dea0c->Main_DrawWorld(eTex, 0, 0);
     S_00878f60_ImageSpaceManager::BSShaderManager_GetImageSpaceManager()->ImageSpaceManager_ResetViewport();
     if (DAT_011dea0c->TESRegionData_GetPriority())
-        DAT_011dea3c->PlayerCharacter_UpdateFlyCamera(0.0f, 1);
+        pPlayer->PlayerCharacter_UpdateFlyCamera(0.0f, 1);
     FUN_004ea970()->MTRenderingSystem_SetThreadStage(0, 0x17);
     FUN_004ea970()->MTRenderingSystem_WaitOnThreadStage(1, 0x17);
     FUN_004ea970()->MTRenderingSystem_WaitForThreads();

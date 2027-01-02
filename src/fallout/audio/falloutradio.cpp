@@ -109,7 +109,7 @@ extern unsigned int DAT_011dd430;
 extern TESSound* DAT_011dd440;
 extern SettingT_GameSettingCollection_ DAT_011dd5cc;
 extern TimeGlobal g_timeGlobal;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TESDataHandler* g_dataHandler;
 extern const char DAT_0107ce14[];
 
@@ -228,11 +228,11 @@ bool FalloutRadio::Update(bool abForceStationUpdate)
         DAT_011dd424 = g_timeGlobal.GetTimeStamp();
     }
 
-    if (g_thePlayer != 0)
+    if (pPlayer_View != 0)
     {
-        if (reinterpret_cast<LowProcess*>(g_thePlayer)->LowProcess::GetTarget() != 0)
+        if (reinterpret_cast<LowProcess*>(pPlayer_View)->LowProcess::GetTarget() != 0)
         {
-            if (reinterpret_cast<TESObjectCELL*>(reinterpret_cast<LowProcess*>(g_thePlayer)->LowProcess::GetTarget())
+            if (reinterpret_cast<TESObjectCELL*>(reinterpret_cast<LowProcess*>(pPlayer_View)->LowProcess::GetTarget())
                     ->IsCellInterior())
             {
                 if (DAT_011dd435 == 0)
@@ -597,7 +597,7 @@ void UpdateRadioSignals(bool abUpdateSignals)
 
     if (abUpdateSignals)
     {
-        BGSTalkingActivator::FindRadioStations((TESObjectREFR*)g_thePlayer, &stationlist, &stationDistances);
+        BGSTalkingActivator::FindRadioStations((TESObjectREFR*)pPlayer_View, &stationlist, &stationDistances);
         for (BSSimpleList<RadioStationRef*>* pstationObj = &stationlist; pstationObj && pstationObj->GetItem();
              pstationObj = pstationObj->GetNext())
         {
@@ -1635,7 +1635,7 @@ bool FalloutRadio_TunePipboyToStation(RefView* apTargetStation, bool abForceStat
     if (!apTargetStation)
     {
         BSSimpleList<RadioStationRef*> item;
-        BGSTalkingActivator::FindRadioStations((TESObjectREFR*)g_thePlayer, &item, 0);
+        BGSTalkingActivator::FindRadioStations((TESObjectREFR*)pPlayer_View, &item, 0);
         BSSimpleList<RadioStationRef*>* list = &item;
         if (list && list->GetItem() && ((RefView*)list->GetItem())->BGSSaveFormBuffer_GetForm())
             apTargetStation = (RefView*)list->GetItem();
@@ -1869,7 +1869,7 @@ struct Player
     virtual void v124();
     virtual const NiPoint3& Position();
 };
-extern Player* DAT_011dea3c;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void BSStringT_char_SPrintF(::BSStringT<char>*, const char*, ...);
 void FUN_008324e0(int);
 float powf_004dd150(float, float);
@@ -1980,7 +1980,7 @@ void FalloutRadio_PipboyUpdate(bool abForceUpdate)
             DAT_011dd5bc.Play(0);
             if (!DAT_011dd5bc.IsValid())
                 Interface_ShowSubtitle(track->FUN_0083c820()->FUN_006815c0()->String(), DAT_011dd5bc,
-                             DAT_011dea3c->Position(), DAT_011dea3c, false);
+                             pPlayer->Position(), pPlayer, false);
         }
         if (hasVoice_ && !FalloutRadio_GetIsDialogueOnlyRadio())
         {
@@ -2029,10 +2029,10 @@ struct S_008356e0_Node
     S_008356e0_Node* FUN_00726070();
 };
 struct S_008356e0_Ref;
-extern S_008356e0_Ref* DAT_011dea3c;
+extern S_008356e0_Ref* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl FUN_004ff1a0(S_008356e0_Ref* apListenRef, BSSimpleList<S_008356e0_Item*>* apOutList, int apDistancesList);
 
-// Builds a list via FUN_004ff1a0 from b or DAT_011dea3c, walks it, and returns the first item whose FUN_007af430 equals a.
+// Builds a list via FUN_004ff1a0 from b or pPlayer, walks it, and returns the first item whose FUN_007af430 equals a.
 // @fnv 0x008356e0
 // src: COMMUNITY 0x008356e0
 // pdb: FalloutRadio::GetRadioRefrForStation | FalloutRadio.obj | retail, upstream name already matches, high
@@ -2044,7 +2044,7 @@ S_008356e0_Item* __cdecl FalloutRadio_GetRadioRefrForStation(int apRequestedStat
     BSSimpleList<S_008356e0_Item*> _list;
     if (pWorldRadio == 0)
     {
-        FUN_004ff1a0(DAT_011dea3c, &_list, 0);
+        FUN_004ff1a0(pPlayer, &_list, 0);
     }
     else
     {
@@ -3397,10 +3397,10 @@ void __cdecl FalloutRadio_UpdateStation(FalloutRadio::RadioStationState* pStatio
             continue;
         }
 
-        if ((((RadioUpdateObj*)::DAT_011dea3c)->TESObjectREFR_GetWorldSpace() &&
-             ((RadioUpdateObj*)::DAT_011dea3c)->TESObjectREFR_GetWorldSpace() != (*aNext->FUN_006815c0())->ref->TESObjectREFR_GetWorldSpace()) ||
-            (((RadioUpdateObj*)::DAT_011dea3c)->FUN_008d6f30()->IsInterior() &&
-             (*aNext->FUN_006815c0())->ref->FUN_008d6f30() != ((RadioUpdateObj*)::DAT_011dea3c)->FUN_008d6f30()))
+        if ((((RadioUpdateObj*)::pPlayer)->TESObjectREFR_GetWorldSpace() &&
+             ((RadioUpdateObj*)::pPlayer)->TESObjectREFR_GetWorldSpace() != (*aNext->FUN_006815c0())->ref->TESObjectREFR_GetWorldSpace()) ||
+            (((RadioUpdateObj*)::pPlayer)->FUN_008d6f30()->IsInterior() &&
+             (*aNext->FUN_006815c0())->ref->FUN_008d6f30() != ((RadioUpdateObj*)::pPlayer)->FUN_008d6f30()))
         {
             (*aNext->FUN_006815c0())->snd4.SetVolume(0.0f);
             (*aNext->FUN_006815c0())->active = 0;

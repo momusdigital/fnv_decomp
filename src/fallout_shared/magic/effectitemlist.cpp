@@ -744,7 +744,7 @@ struct Player
     double _ref_008bec80();
     float _ref_008c4330();
 };
-extern Player* _g_thePlayer;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 void ApplyPerkModifiers(int, Player*, ...);
 bool ActorValue_IsFlagSet(int, int);
 float floor(float);
@@ -781,7 +781,7 @@ void Description::EffectItemList_BuildMenuString(char* astrResult, unsigned int 
             if ((*nodeB->_ref_006815c0())->IsUsageMonitorEffect())
                 continue;
             if (!(*nodeB->_ref_006815c0())->_ref_00409140() ||
-                (*nodeB->_ref_006815c0())->_ref_00409140()->IsTrue(_g_thePlayer, 0, &s, 0))
+                (*nodeB->_ref_006815c0())->_ref_00409140()->IsTrue(pPlayer, 0, &s, 0))
             {
                 if ((*nodeB->_ref_006815c0())->_ref_00825c00()->IsFlagSet_00403e60(0x2000))
                 {
@@ -824,24 +824,24 @@ void Description::EffectItemList_BuildMenuString(char* astrResult, unsigned int 
                     kAMagnitude = -kAMagnitude;
                 if (i)
                 {
-                    float scaled5 = kAMagnitude * _g_thePlayer->_ref_008bebb0();
+                    float scaled5 = kAMagnitude * pPlayer->_ref_008bebb0();
                     if (iValueVal == 16)
-                        ApplyPerkModifiers(12, _g_thePlayer, &scaled5);
+                        ApplyPerkModifiers(12, pPlayer, &scaled5);
                     kAMagnitude = (int)scaled5;
                 }
                 if (hA && iValueVal != 54)
                 {
-                    float scaledOther4 = kAMagnitude * _g_thePlayer->_ref_008bec80();
+                    float scaledOther4 = kAMagnitude * pPlayer->_ref_008bec80();
                     if (iValueVal == 16)
-                        ApplyPerkModifiers(12, _g_thePlayer, &scaledOther4);
+                        ApplyPerkModifiers(12, pPlayer, &scaledOther4);
                     kAMagnitude = (int)scaledOther4;
                 }
                 if (iValueVal == 54 && kAMagnitude > 0)
-                    kAMagnitude = (int)floor(kAMagnitude * _g_thePlayer->_ref_008c4330());
+                    kAMagnitude = (int)floor(kAMagnitude * pPlayer->_ref_008c4330());
                 if (hA && iValueVal == 54)
                 {
                     float multiplier6 = 1.0f;
-                    ApplyPerkModifiers(44, _g_thePlayer, &multiplier6);
+                    ApplyPerkModifiers(44, pPlayer, &multiplier6);
                     kAMagnitude = (int)(kAMagnitude * multiplier6);
                 }
                 if (kAMagnitude >= 0 && kAMagnitude < 1)

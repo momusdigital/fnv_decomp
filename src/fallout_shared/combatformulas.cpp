@@ -320,7 +320,7 @@ float CombatFormulas::CalculateWeaponDamage(ActorValueOwner* owner, TESObjectWEA
                                                                                     bIsNPC = false;
                                                                                     if (pActor !=
                                                                                         reinterpret_cast<Actor*>(
-                                                                                            g_thePlayer))
+                                                                                            pPlayer))
                                                                                         bIsNPC = true;
                                                                                     if (bIsNPC &&
                                                                                         weapon->IsRangedWeapon())
@@ -861,7 +861,7 @@ struct AnimGroupTiming : TESAnimGroup
 {
     float GetActionTime(int);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern int DAT_0118a838[];
 extern double gModifierZero;
 int __cdecl GetType(unsigned short);
@@ -879,7 +879,7 @@ float Actor_GetAttackSpeedMult(TESObjectREFR* apActorRef, TESObjectWEAP* apWeapo
     float fweapReloadTime = 0;
     bool bClipSize = false;
     bool bSpeedMod = false;
-    Animation* panim = reinterpret_cast<Animation*>(g_thePlayer->GetAnimation(false));
+    Animation* panim = reinterpret_cast<Animation*>(pPlayer->GetAnimation(false));
     if (apItem)
     {
         bClipSize = apItem->SetEquipmentState(2);
@@ -1584,23 +1584,23 @@ float GetWeaponDamage(TESObjectWEAP* weapon, float condition, InventoryStackReco
 {
     float damage = 0.0f;
     damage = CombatFormulas::CalculateWeaponDamage(
-        static_cast<ActorValueOwner*>(g_thePlayer), weapon, condition, true, extra, false, false, -1,
+        static_cast<ActorValueOwner*>(pPlayer), weapon, condition, true, extra, false, false, -1,
         0.0f, 0.0f, false, false, specifiedAmmo);
     if (weapon && weapon->GetIsAutomaticWeapon() && TESObjectWEAP_IsMeleeWeapon(weapon))
     {
         ((CombatFormulaWeapon*)weapon)->SetFlag2(false);
-        damage = CombatFormulas_CalcWeaponDamage(static_cast<ActorValueOwner*>(g_thePlayer), (int)weapon, condition, 1.0f, 0, 0,
+        damage = CombatFormulas_CalcWeaponDamage(static_cast<ActorValueOwner*>(pPlayer), (int)weapon, condition, 1.0f, 0, 0,
                               (int)extra, specifiedAmmo != 0);
         ((CombatFormulaWeapon*)weapon)->SetFlag2(true);
     }
     else
     {
-        damage = CombatFormulas_CalcWeaponDamage(static_cast<ActorValueOwner*>(g_thePlayer), (int)weapon, condition, 1.0f, 0, 0,
+        damage = CombatFormulas_CalcWeaponDamage(static_cast<ActorValueOwner*>(pPlayer), (int)weapon, condition, 1.0f, 0, 0,
                               (int)extra, specifiedAmmo != 0);
     }
     TESAmmo* ammo = 0;
     if (weapon)
-        ammo = specifiedAmmo ? specifiedAmmo : weapon->GetCurrentAmmo(g_thePlayer);
+        ammo = specifiedAmmo ? specifiedAmmo : weapon->GetCurrentAmmo(pPlayer);
     if (!ammo)
         ammo = weapon->GetCurrentAmmo(0);
     if (ammo && weapon && (void*)ammo != (void*)weapon)
@@ -1611,7 +1611,7 @@ float GetWeaponDamage(TESObjectWEAP* weapon, float condition, InventoryStackReco
     }
     if (extra && extra->SetEquipmentState(12))
         damage = damage * 1.3;
-    ApplyPerkModifiers(0, g_thePlayer, weapon, g_thePlayer, &damage);
+    ApplyPerkModifiers(0, pPlayer, weapon, pPlayer, &damage);
     return damage;
 }
 
@@ -1664,9 +1664,9 @@ float __cdecl CombatFormulas_GetGunSpread(Actor* apActor, TESObjectWEAP* apWeapo
 {
     float damageFactor_2 = 1.0f;
     float modifier4 = 0.0f;
-    if (apActor == reinterpret_cast<Actor*>(g_thePlayer))
+    if (apActor == reinterpret_cast<Actor*>(pPlayer))
     {
-        ApplyPerkModifiers(0x36, reinterpret_cast<Actor*>(g_thePlayer), apWeapon, &damageFactor_2);
+        ApplyPerkModifiers(0x36, reinterpret_cast<Actor*>(pPlayer), apWeapon, &damageFactor_2);
         if (damageFactor_2 < DAT_01012070)
         {
             damageFactor_2 = 1.0f;
@@ -2025,7 +2025,7 @@ float __cdecl CombatFormulas_GetVATSChanceToHit(ActorValueOwner* apActor, TESObj
             apDebugText->Log(1, 3, "Stealth bonus: %f becomes %f", (double)fOutOdds,
                       (double)(fOutOdds * *DAT_011cee54.Float()));
         float fStealthBonus = 0.0f;
-        ApplyPerkModifiers(0x45, (Actor*)g_thePlayer, &fStealthBonus);
+        ApplyPerkModifiers(0x45, (Actor*)pPlayer, &fStealthBonus);
         if (fStealthBonus <= DAT_01012060)
         {
             fOutOdds = fOutOdds * *DAT_011cee54.Float();
@@ -2057,7 +2057,7 @@ extern Setting g_kDmgSkillMultA;
 extern Setting g_kDmgSkillMultB;
 extern Setting g_kDmgConditionBase;
 extern Setting g_kDmgConditionMult;
-extern Actor* g_pDmgPlayer;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pDmgPlayer)
 extern DmgVATS g_kDmgVATS;
 extern DmgTimeGlobal g_kDmgTimeGlobal;
 extern const float g_fDmgDefaultSkill;
@@ -2129,12 +2129,12 @@ float __cdecl CombatFormulas_CalcWeaponDamage(ActorValueOwner* apActor, TESObjec
     Actor* pActor4 = dynamic_cast<Actor*>(apActor);
     if (pActor4 && pActor4->IsPlayerTeammate())
     {
-        float fPlayerLevel_ = g_pDmgPlayer->GetActorValueFloatByIndex((ActorValue::Index)8);
+        float fPlayerLevel_ = pPlayer_View->GetActorValueFloatByIndex((ActorValue::Index)8);
         fTeammateMult = 1.0 + fPlayerLevel_ * (double)0.05f;
     }
     if (apWeapon && apWeapon->GetIsAutomaticWeapon() && TESObjectWEAP_IsMeleeWeapon(apWeapon))
     {
-        if (!g_kDmgVATS.IsActive() || pActor4 != g_pDmgPlayer)
+        if (!g_kDmgVATS.IsActive() || pActor4 != pPlayer_View)
             fTimeMult3 = g_kDmgTimeGlobal.GetTimeMult();
     }
     return ((fBaseDamage4 + fAmmoBonus6) * kFDamage + fBonus6) * fHealthMult3 * fTimeMult3 * fTeammateMult;

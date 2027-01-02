@@ -269,7 +269,7 @@ class TimeGlobal
 };
 extern TimeGlobal g_timeGlobal;
 class PlayerCharacter;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting109;
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting108;
 class DetectionEventData

@@ -2298,7 +2298,7 @@ struct Player
     bool FUN_00966c10(BGSNote*);
     void PlayerCharacter_AddNote(BGSNote*, int);
 };
-extern Player* DAT_011dea3c;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Setting DAT_011d3ca0;
 extern Setting DAT_011d3e50;
 extern unsigned char DAT_011d93c0;
@@ -2388,9 +2388,9 @@ void __thiscall ComputersMenu::DoClick(int aiID, Tile* apTarget)
                 }
                 if (obj->m_note)
                 {
-                    if (obj->TERMINAL_MENU_ITEM_IsAutoAdd() && !DAT_011dea3c->FUN_00966c10(obj->m_note))
+                    if (obj->TERMINAL_MENU_ITEM_IsAutoAdd() && !pPlayer->FUN_00966c10(obj->m_note))
                     {
-                        DAT_011dea3c->PlayerCharacter_AddNote(obj->m_note, 0);
+                        pPlayer->PlayerCharacter_AddNote(obj->m_note, 0);
                         {
                             BStr str;
                             BSStringT_char_SPrintF(&str, DAT_011d3ca0.FUN_00403df0(), obj->m_note->TESFullName::GetFullName());

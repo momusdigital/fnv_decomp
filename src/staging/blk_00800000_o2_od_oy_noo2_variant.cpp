@@ -364,7 +364,7 @@ struct xActor
     void MagicProjectile_CheckShotBehindWall();
 };
 
-extern xActor* xg_player_11dea3c;
+extern xActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 // @fnv 0x0081eba0
 // src: XBOX_PDB 0x0081eba0
 // pdb: MagicProjectile::CheckShotBehindWall | MagicProjectile.obj | retail, upstream name already matches, high
@@ -372,29 +372,29 @@ extern xActor* xg_player_11dea3c;
 void xActor::MagicProjectile_CheckShotBehindWall()
 {
     void* EFFECT = FUN_1d0();
-    if ((FUN_009185e0() && FUN_009185e0()->FUN_2c() != xg_player_11dea3c) || !EFFECT)
+    if ((FUN_009185e0() && FUN_009185e0()->FUN_2c() != pPlayer) || !EFFECT)
         return;
     xPick PICK;
     xP3 PLPOS;
     xP3 MYPOS;
     xP3 DIR;
     MYPOS = *FUN_1f4();
-    PLPOS = *xg_player_11dea3c->FUN_1f4();
-    PLPOS.z = PLPOS.z + xFUN_0070c3b0(xg_player_11dea3c) * xg_player_11dea3c->TESObjectREFR_GetScale_00567400();
+    PLPOS = *pPlayer->FUN_1f4();
+    PLPOS.z = PLPOS.z + xFUN_0070c3b0(pPlayer) * pPlayer->TESObjectREFR_GetScale_00567400();
     DIR = MYPOS - PLPOS;
     xOwner* OWNER = FUN_009306d0();
     xFilter FILTER(0);
     if (OWNER)
         FILTER = OWNER->bhkCharacterController_GetCollisionFilter();
     else
-        FILTER = xg_player_11dea3c->FUN_00931ed0();
+        FILTER = pPlayer->FUN_00931ed0();
     PICK.bhkPickData_SetFilter(FILTER);
     PICK.bhkPickData_SetFrom(&PLPOS);
     PICK.bhkPickData_SetTo(PLPOS + DIR);
     xAllHits HITS;
     PICK.bhkPickData_SetAllCollector(&HITS);
     bool DONE = false;
-    if (xg_player_11dea3c->FUN_008d6f30() && xFUN_004543c0(xg_player_11dea3c->FUN_008d6f30())->FUN_c8(&PICK))
+    if (pPlayer->FUN_008d6f30() && xFUN_004543c0(pPlayer->FUN_008d6f30())->FUN_c8(&PICK))
     {
         bool GO = true;
         for (int I = 0; GO && I < HITS.TESDataHandler_GetWorldSpaceList()->FUN_00726070() && !DONE; I++)
@@ -405,7 +405,7 @@ void xActor::MagicProjectile_CheckShotBehindWall()
             {
                 void* FormRecordHeader = xFUN_004b5a80(xFUN_004b59f0(INFO.m_50));
                 xActor* ACTOR = xFUN_0056f930(OBJ);
-                if (ACTOR != xg_player_11dea3c && ACTOR != this && !ACTOR->FUN_100() && FormRecordHeader)
+                if (ACTOR != pPlayer && ACTOR != this && !ACTOR->FUN_100() && FormRecordHeader)
                 {
                     xP3 HITPOS = PLPOS + DIR * INFO.m_10;
                     FUN_304(HITPOS, FormRecordHeader, ACTOR, 0);
@@ -632,7 +632,7 @@ struct xActorV
     virtual void* FUN_2c();
 };
 
-extern void* xg_player_11dea3c;
+extern void* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 struct xProj : xBase
 {
     int m_pad1c[27];
@@ -689,7 +689,7 @@ xProj::xProj(int apCaster, int apSpell, int apDominantEffect, int apAVEffect, xP
     }
     MagicProjectile_CheckShotBehindWall();
     void* SHOOTER = FUN_009185e0() ? FUN_009185e0()->FUN_2c() : 0;
-    if (SHOOTER != xg_player_11dea3c)
+    if (SHOOTER != pPlayer)
         xFUN_0080fae0(*xg_11d1c28.Setting_Float_00403e20());
     FUN_00484b60(0x10000000);
 }

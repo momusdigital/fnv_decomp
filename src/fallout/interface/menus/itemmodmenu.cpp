@@ -372,7 +372,7 @@ struct EqInventoryChanges
 void __cdecl EqPlayMenuSound(int aiSound);
 
 extern EqEntry* g_pEqCurrentEntry;
-extern void* g_pEqPlayer;
+extern void* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pEqPlayer)
 extern int g_iEqUnused;
 
 // Merges the current entry's extra data into the player's inventory, equips it to a free hand slot, and returns whether it was equipped.
@@ -384,7 +384,7 @@ extern int g_iEqUnused;
 bool ItemModMenu::ItemModItem(EqEntry* apSparePart)
 {
     EqEntry* pPlayerEntry =
-        EqInventoryChanges::GetOrAddInventoryChanges(g_pEqPlayer)->FindEntry(g_pEqCurrentEntry->GetType(), 1, 0);
+        EqInventoryChanges::GetOrAddInventoryChanges(pPlayer_View2)->FindEntry(g_pEqCurrentEntry->GetType(), 1, 0);
     EqExtraList* pExtra = (g_pEqCurrentEntry->GetExtendData()) ? *g_pEqCurrentEntry->GetExtendData()->GetItem() : 0;
     EqExtraList* pNewExtra2 = new EqExtraList;
     int _iCount = -1;
@@ -812,7 +812,7 @@ struct FUN_004f2770_Class
     virtual void UpdateRepairMenu();
     void Actor_QueueEquipObject(unsigned int, ContNode*, TESForm*, bool, bool, bool);
 };
-extern FUN_004f2770_Class* _g_thePlayer;
+extern FUN_004f2770_Class* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern ItemEntry* DAT_011d9f58;
 class ItemModListW
 {
@@ -837,7 +837,7 @@ void ItemModMenu::HandleSelection(int aiID, Tile* apTarget)
 {
     using namespace fnv_007838a0;
     using fnv_007838a0::DAT_011d9f58;
-    using fnv_007838a0::_g_thePlayer;
+    using fnv_007838a0::pPlayer;
     using fnv_007838a0::ItemModMenu_InitItemModMenu;
     using fnv_007838a0::BSAudio_QInstance;
     bool bHandled = false;
@@ -858,14 +858,14 @@ void ItemModMenu::HandleSelection(int aiID, Tile* apTarget)
                     (const char*)*pEntry ? *(TESForm**)&((B006815c0*)(const char*)*pEntry)->B006815c0::B006815c0() : 0;
                 if (ItemModItem(reinterpret_cast<EqEntry*>(pEntry)))
                 {
-                    _g_thePlayer->SendItemModEvent(((TESObjectREFR_GetFlags_Helper*)pEntry)->CallGetFlags(), pForm,
+                    pPlayer->SendItemModEvent(((TESObjectREFR_GetFlags_Helper*)pEntry)->CallGetFlags(), pForm,
                                                    true, false, false, false, false, false, true, false);
                     BSAudio_QInstance()->GetSoundHandleByEditorID("UIItemGunsSmallUp ", 0x121).Play(false);
                     ((ItemModListW*)&lbItemModList)->ListBox_ItemChange_RemoveItem(((ItemModListW*)&lbItemModList)->v1());
                     ItemModMenu_InitItemModMenu(DAT_011d9f58, 0);
                     if (pEntry->ItemChange_GetWorn(false))
                     {
-                        _g_thePlayer->UpdateRepairMenu();
+                        pPlayer->UpdateRepairMenu();
                         InventoryMenu_UpdateInventoryMenu();
                     }
                 }
@@ -876,7 +876,7 @@ void ItemModMenu::HandleSelection(int aiID, Tile* apTarget)
         InterfaceManager_PlayMenuSound(0x24);
         if (DAT_011d9f40 == 1)
         {
-            _g_thePlayer->Actor_QueueEquipObject(
+            pPlayer->Actor_QueueEquipObject(
                 ((TESObjectREFR_GetFlags_Helper*)DAT_011d9f58)->CallGetFlags(), fnv_007838a0::FUN_00726070((ContNode*)DAT_011d9f58),
                 *(TESForm**)&((B006815c0*)(const char*)*DAT_011d9f58)->B006815c0::B006815c0(), true, false, true);
             DAT_011d9f58->ItemChange_RemoveIsModding();
@@ -915,7 +915,7 @@ struct Player78
 {
     void QueueUnEquipObject(Form78*, int, void*, int, int, int);
 };
-extern Player78* _g_thePlayer;
+extern Player78* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern Entry78* g_011d9f58;
 struct Box78
 {
@@ -1278,7 +1278,7 @@ void ItemModMenu_InitItemModMenu(Entry78* apBrokenItem, bool bCheckEquip)
         if (g_011d9f58 && bCheckEquip && g_011d9f58->ItemChange_GetWorn(false))
         {
             g_011d9f58->ItemChange_SetIsModding();
-            _g_thePlayer->QueueUnEquipObject(g_011d9f58->FUN_0044ddc0(), g_011d9f58->FUN_00726070(),
+            pPlayer->QueueUnEquipObject(g_011d9f58->FUN_0044ddc0(), g_011d9f58->FUN_00726070(),
                                        *g_011d9f58->Modelloader_GetReferencedThis()->FUN_006815c0(), 0, 0, 1);
             DAT_011d9f40 = 1;
         }
@@ -1446,7 +1446,7 @@ struct Inventory
     static Inventory* Get(ModObject*);
     void Collect(ModEntry*, EntryNode*);
 };
-extern ModObject* gPlayer;
+extern ModObject* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: gPlayer)
 struct Rows
 {
     Tile* Add(Entry*, const char*, int, int);
@@ -1501,7 +1501,7 @@ void __cdecl ItemModMenu_Update()
         }
     }
     EntryNode listVal;
-    Inventory* inv3 = Inventory::Get(gPlayer);
+    Inventory* inv3 = Inventory::Get(pPlayer_View);
     inv3->Collect(DAT_011d9f58->FUN_0044ddc0(), &listVal);
     for (EntryNode* node6 = &listVal; node6 && node6->Value(); node6 = node6->Next())
     {

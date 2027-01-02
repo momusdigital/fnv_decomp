@@ -1565,7 +1565,7 @@ struct WorldData;
 struct ActionNode;
 struct ActionItem;
 struct InteractionHandler;
-extern "C" EngineRoot* DAT_011dea3c;
+extern "C" EngineRoot* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct EngineRoot
 {
     SceneManager* BSFile_GetDevice();
@@ -1615,7 +1615,7 @@ struct PlayerUIManager
 // pdb locals: pfollower, plist, pact, pnext
 void PlayerUIManager::ProcessAllActions()
 {
-    WorldData* world = DAT_011dea3c->BSFile_GetDevice()->ExtraDataList_GetFollowerExtra();
+    WorldData* world = pPlayer->BSFile_GetDevice()->ExtraDataList_GetFollowerExtra();
     if (world != 0 && world->actions != 0)
     {
         ActionNode* current = world->actions;
@@ -2649,7 +2649,7 @@ bool __cdecl PKSetContains(PKFormSet* apSet, unsigned int auiFormID);
 
 extern PKPick* g_pPKPick;
 extern PKPick g_kPKPick;
-extern PKPlayer* g_pPKPlayer;
+extern PKPlayer* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pPKPlayer)
 extern PKFormSet g_kPKIgnoredForms;
 
 struct PKRef
@@ -2806,7 +2806,7 @@ bool PKRef::ProcessLists_ProcessActors(void* apList)
     PKPoint3 kPos = *GetPos();
     PKPoint3 kDir3(0.0f, 24.0f, 0.0f);
     bool bBlocked = false;
-    kPos.z += g_pPKPlayer->GetHeight() * 0.25;
+    kPos.z += pPlayer_View2->GetHeight() * 0.25;
     g_pPKPick->SetTarget(apList);
 
     if (g_pPKPick->PerformPick(kPos + kDir3, kDir3, false))
@@ -4095,7 +4095,7 @@ void ActorUpdateManager::ProcessLists_ProcessHighActorsForFastTravel()
         if (actor && actor->IsActor() && !actor->TESForm_IsStillLoading() && (GetActorParentCell(actor) || actor->TESObjectREFR_GetWorldSpace()))
         {
             Actor* ref = actor;
-            if (ref && ref != reinterpret_cast<Actor*>(DAT_011dea3c) && ref->GetProcess() && !ref->GetDeleted() &&
+            if (ref && ref != reinterpret_cast<Actor*>(pPlayer) && ref->GetProcess() && !ref->GetDeleted() &&
                 !ref->GetDisabled() && !ref->Actor_IsInCombat())
             {
                 float previousHour = ref->GetProcess()->FUN_007df1f0();
@@ -4113,7 +4113,7 @@ void ActorUpdateManager::ProcessLists_ProcessHighActorsForFastTravel()
                                 ref->GetProcess()->GetCurrentPackage()->GetPackType() == 2)
                                 followingPlayer = true;
                             if (!((followingPlayer || ref->Actor_IsFollowing()) &&
-                                  ref->GetProcess()->GetTarget() == reinterpret_cast<Actor*>(DAT_011dea3c)))
+                                  ref->GetProcess()->GetTarget() == reinterpret_cast<Actor*>(pPlayer)))
                                 reinterpret_cast<void (__thiscall*)(Actor*, float)>((*reinterpret_cast<void***>(ref))[0x97])(ref, elapsedHours);
                         }
                     }
@@ -6268,7 +6268,7 @@ int CombatController::PlayerCharacter_AttemptYield()
     for (unsigned int memberIndex = 0; memberIndex < h; memberIndex++)
     {
         CombatActor* member = eb->GetIntAt(memberIndex);
-        if (member == reinterpret_cast<CombatActor*>(DAT_011dea3c))
+        if (member == reinterpret_cast<CombatActor*>(pPlayer))
             continue;
         if (member->FUN_00566950())
             a++;
@@ -6309,7 +6309,7 @@ int CombatController::PlayerCharacter_AttemptYield()
                 for (unsigned int index = 0; index < h; index++)
                 {
                     CombatActor* old = eb->GetIntAt(index);
-                    if (old == reinterpret_cast<CombatActor*>(DAT_011dea3c) || old->FUN_00566950())
+                    if (old == reinterpret_cast<CombatActor*>(pPlayer) || old->FUN_00566950())
                         continue;
                     if (candidate->IsHostileTo(old, 0, &result, 1) || old->IsHostileTo(candidate, 0, &result, 1))
                     {
@@ -6331,7 +6331,7 @@ int CombatController::PlayerCharacter_AttemptYield()
             for (unsigned int index = 0; index < h; index++)
             {
                 CombatActor* old = eb->GetIntAt(index);
-                if (ba || old->FUN_00566950() || old == reinterpret_cast<CombatActor*>(DAT_011dea3c))
+                if (ba || old->FUN_00566950() || old == reinterpret_cast<CombatActor*>(pPlayer))
                 {
                     a->RemoveByTarget(old);
                 }
@@ -6443,13 +6443,13 @@ int CombatController::PlayerCharacter_AttemptYield()
                 if (kind == 0x18)
                 {
                     TargetForm* targetedForm = form;
-                    targetedForm->SpectatorPackage_RemoveActorAsThreatSourceOrTarget(reinterpret_cast<CombatActor*>(DAT_011dea3c));
+                    targetedForm->SpectatorPackage_RemoveActorAsThreatSourceOrTarget(reinterpret_cast<CombatActor*>(pPlayer));
                     ref->Actor_EvaluatePackage(0, 0);
                 }
                 else if (kind == 0x16)
                 {
                     TargetForm* effectForm = form;
-                    effectForm->RemoveAvoidedRef(reinterpret_cast<CombatActor*>(DAT_011dea3c));
+                    effectForm->RemoveAvoidedRef(reinterpret_cast<CombatActor*>(pPlayer));
                     ref->Actor_EvaluatePackage(0, 0);
                 }
                 else if (kind == 10)
@@ -7019,7 +7019,7 @@ extern const float g_fWTMessageTime;
 extern const float g_fWTEnemyRadiusMult;
 extern const double g_dWTZero;
 extern WTProcessLists g_kWTProcessLists;
-extern WTPlayer* g_pWTPlayer;
+extern WTPlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pWTPlayer)
 
 struct WTActor
 {
@@ -7325,17 +7325,17 @@ void WTActor::PlayerCharacter_CanPassTime()
         QueueUIMessage(g_kWTMsgEnemies.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0,
                        g_fWTMessageTime, false);
     }
-    else if (g_kWTProcessLists.ProcessLists_AreHostilActorsNear(g_pWTPlayer->TESObjectREFR_GetInterior()))
+    else if (g_kWTProcessLists.ProcessLists_AreHostilActorsNear(pPlayer_View->TESObjectREFR_GetInterior()))
     {
         QueueUIMessage(g_kWTMsgUnk2e50.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0,
                        g_fWTMessageTime, false);
     }
-    else if (g_pWTPlayer->FUN_009306d0()->bhkCharacterController_GetState() == 1 || g_pWTPlayer->FUN_009306d0()->bhkCharacterController_GetState() == 2)
+    else if (pPlayer_View->FUN_009306d0()->bhkCharacterController_GetState() == 1 || pPlayer_View->FUN_009306d0()->bhkCharacterController_GetState() == 2)
     {
         QueueUIMessage(g_kWTMsgFalling.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0,
                        g_fWTMessageTime, false);
     }
-    else if (g_pWTPlayer->GetProcessData()->TESObjectCELL_GetCantWaitHere() || !g_pWTPlayer->GetByteAt66E())
+    else if (pPlayer_View->GetProcessData()->TESObjectCELL_GetCantWaitHere() || !pPlayer_View->GetByteAt66E())
     {
         QueueUIMessage(g_kWTMsgUnk20ac.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0,
                        g_fWTMessageTime, false);
@@ -7350,7 +7350,7 @@ void WTActor::PlayerCharacter_CanPassTime()
         QueueUIMessage(g_kWTMsgUnk4b10.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0,
                        g_fWTMessageTime, false);
     }
-    else if (((WTPlayerBounds*)((char*)g_pWTPlayer + 0x94))->MagicTarget_HasDamageHealthEffect())
+    else if (((WTPlayerBounds*)((char*)pPlayer_View + 0x94))->MagicTarget_HasDamageHealthEffect())
     {
         QueueUIMessage(g_kWTMsgUnk47d4.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0,
                        g_fWTMessageTime, false);

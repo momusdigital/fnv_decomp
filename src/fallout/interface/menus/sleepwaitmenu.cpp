@@ -144,7 +144,7 @@ extern DecGate DAT_011d89f0, DAT_011d8974;
 extern DecMenuA* DAT_011de134;
 extern DecSnd* DAT_011d8804;
 extern int DAT_011da918;
-extern DecMgr* DAT_011dea3c;
+extern DecMgr* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern DecBox DAT_011e0e80;
 
 int __cdecl FUN_00ec62c0();
@@ -183,12 +183,12 @@ void SleepWaitMenu::DoClick_007c0220(int aiID, int apTarget)
         m_pTiles[1]->FUN_00700320(0xfaf, 0);
         // Preserve the original extra argument and ignored floating-point return.
         (m_pTiles[1]->*reinterpret_cast<void (Tile::*)(int, unsigned char)>(static_cast<float (Tile::*)(int)>(&Tile::FUN_00a011b0)))(DAT_011da918, static_cast<unsigned char>(m_bState2));
-        DAT_011dea3c->FUN_005c1a00(FUN_00ec62c0() + 1);
+        pPlayer->FUN_005c1a00(FUN_00ec62c0() + 1);
         if (m_bState2 != 0)
         {
             FUN_004d5c60(0x17);
         }
-        if (!DAT_011dea3c->PlayerCharacter_GetInChargen())
+        if (!pPlayer->PlayerCharacter_GetInChargen())
         {
             DAT_011e0e80.ProcessLists_StopAllActorsInDialog();
         }
@@ -196,7 +196,7 @@ void SleepWaitMenu::DoClick_007c0220(int aiID, int apTarget)
         break;
     case 5:
         InterfaceManager_PlayMenuSound(2);
-        DAT_011dea3c->FUN_005c1a00(0, 0);
+        pPlayer->FUN_005c1a00(0, 0);
         SleepWaitMenu_Close();
         break;
     }
@@ -293,7 +293,7 @@ struct TESStub
 };
 
 extern OSGlobals* DAT_011dea0c;
-extern PlayerStub* DAT_011dea3c;
+extern PlayerStub* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern TESStub* DAT_011dea10;
 extern TimeGlobalStub DAT_011f6394;
 
@@ -308,7 +308,7 @@ bool SleepWaitMenu::UpdateSleep()
     {
         m_bState3 = 1;
     }
-    if ((m_bState3 && DAT_011dea0c->Main_GetControls(15, 1)->Controls_GetUserAction()) || (m_bState1 && !DAT_011dea3c->FUN_0094df60()))
+    if ((m_bState3 && DAT_011dea0c->Main_GetControls(15, 1)->Controls_GetUserAction()) || (m_bState1 && !pPlayer->FUN_0094df60()))
     {
         if (!Interface_IsConsoleVisible())
         {
@@ -330,12 +330,12 @@ bool SleepWaitMenu::UpdateSleep()
         return false;
     }
     DAT_011dea10->TES_RunScripts();
-    if (DAT_011dea3c->PlayerCharacter_IsHardcore())
+    if (pPlayer->PlayerCharacter_IsHardcore())
     {
-        DAT_011dea3c->PlayerCharacter_UpdateHardcoreMode();
+        pPlayer->PlayerCharacter_UpdateHardcoreMode();
     }
-    DAT_011dea3c->PlayerCharacter_PlayerSleep();
-    m_pTiles[TI_SCROLLBAR]->FUN_00700320((int)Tile_TextToTrait("_current_value"), DAT_011dea3c->PlayerCharacter_GetSleepHours() - 1);
+    pPlayer->PlayerCharacter_PlayerSleep();
+    m_pTiles[TI_SCROLLBAR]->FUN_00700320((int)Tile_TextToTrait("_current_value"), pPlayer->PlayerCharacter_GetSleepHours() - 1);
     m_pTiles[TI_SCROLLBAR]->SetTraitFloat((int)Tile_TextToTrait("_SetInCode"), 1.0f);
     SleepWaitMenu_SetTimeText();
     return true;

@@ -797,7 +797,7 @@ struct Player
     void PlayerCharacter_UpdatePlayer3d();
     Process* FUN_008d8520();
 };
-extern Player* DAT_011dea3c;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 Inventory* __cdecl FUN_004bf220(Player*);
 Form* __cdecl FUN_0058db10(int);
 extern Setting DAT_011d2af0;
@@ -814,19 +814,19 @@ struct Wheel
 // pdb locals: pinventory, pitem, bisThrownWeap, pextra
 void Wheel::HotKeysWheel_UseHotkeyItem()
 {
-    Inventory* inv3 = FUN_004bf220(DAT_011dea3c);
+    Inventory* inv3 = FUN_004bf220(pPlayer);
     Entry* entry5 = inv3 ? inv3->InventoryChanges_GetHotKeyItem(*(int*)((char*)this + 0x28)) : 0;
     void* extra = entry5 && entry5->Modelloader_GetReferencedThis() ? *entry5->Modelloader_GetReferencedThis()->FUN_006815c0() : 0;
     bool ammo4 =
         (entry5 && entry5->FUN_0044ddc0()->FUN_00401170() == 0x28 && entry5->FUN_0044ddc0()->TESObjectWEAP_IsThrownWeapon()) ? 1 : 0;
     if (!*((unsigned char*)this + 0x24) || !inv3 || !entry5)
         return;
-    if (DAT_011dea3c->GetAnimAction_008a7570() != -1 && entry5->FUN_0044ddc0()->FUN_00401170() == 0x18)
+    if (pPlayer->GetAnimAction_008a7570() != -1 && entry5->FUN_0044ddc0()->FUN_00401170() == 0x18)
         return;
-    if (DAT_011dea3c->GetAnimAction_008a7570() != -1 && entry5->FUN_0044ddc0()->FUN_00401170() == 0x28)
+    if (pPlayer->GetAnimAction_008a7570() != -1 && entry5->FUN_0044ddc0()->FUN_00401170() == 0x28)
         return;
-    if (entry5->FUN_0044ddc0() == FUN_0058db10(0) && ((ActorValueOwner*)((char*)DAT_011dea3c + 0xa4))->GetActorValue((ActorValue::Index)0x10) ==
-                                                         ((ActorValueOwner*)((char*)DAT_011dea3c + 0xa4))->GetPermanentActorValue((ActorValue::Index)0x10))
+    if (entry5->FUN_0044ddc0() == FUN_0058db10(0) && ((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetActorValue((ActorValue::Index)0x10) ==
+                                                         ((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetPermanentActorValue((ActorValue::Index)0x10))
     {
         DispatchMessageToSink(DAT_011d2af0.FUN_004c69f0(), 0, 0, 0, DAT_010162c0, false);
         return;
@@ -834,13 +834,13 @@ void Wheel::HotKeysWheel_UseHotkeyItem()
     else
     {
         if (!entry5->ItemChange_GetWorn(false))
-            DAT_011dea3c->Actor_QueueEquipObject(entry5->FUN_0044ddc0(), ammo4 ? entry5->FUN_00726070() : 1, extra, 0, 0, 1);
+            pPlayer->Actor_QueueEquipObject(entry5->FUN_0044ddc0(), ammo4 ? entry5->FUN_00726070() : 1, extra, 0, 0, 1);
         else
-            DAT_011dea3c->QueueUnEquipObject(entry5->FUN_0044ddc0(), ammo4 ? entry5->FUN_00726070() : 1, extra, 0, 0, 1);
+            pPlayer->QueueUnEquipObject(entry5->FUN_0044ddc0(), ammo4 ? entry5->FUN_00726070() : 1, extra, 0, 0, 1);
     }
-    DAT_011dea3c->PlayerCharacter_UpdatePlayer3d();
-    DAT_011dea3c->FUN_008d8520()->v580(1, 0, 0);
-    DAT_011dea3c->v3c4();
+    pPlayer->PlayerCharacter_UpdatePlayer3d();
+    pPlayer->FUN_008d8520()->v580(1, 0, 0);
+    pPlayer->v3c4();
     Entry* cleanup4 = entry5;
     Entry* target = cleanup4;
     target ? target->FUN_004459e0(true) : 0;
@@ -856,7 +856,7 @@ class InventoryItem
 };
 
 class TESObjectREFR;
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 #include "../../../include/InventoryChanges.h"
 
@@ -882,7 +882,7 @@ struct HotkeyWheelUpdate : HotkeyWheelDisplay
 // pdb locals: pinventory, strtemp, ihotkeyCt, pcurrHotkeyedItem
 void HotkeyWheelUpdate::HotKeysWheel_UpdateHotkeyList()
 {
-    InventoryChanges* invChanges2 = InventoryChanges::GetOrAddInventoryChanges(_g_thePlayer);
+    InventoryChanges* invChanges2 = InventoryChanges::GetOrAddInventoryChanges(pPlayer_View);
     BSStringT<char> str3;
     if (invChanges2)
     {

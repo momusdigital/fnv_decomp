@@ -707,7 +707,7 @@ class Controller631
     int GetMode();
 };
 
-extern TESObjectREFR* g_pkPlayer631;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayer631)
 
 class Result631
 {
@@ -858,7 +858,7 @@ TESObjectREFR* ViewCaster::FindActivateREFR(const NiPoint3* aOrigin, const NiPoi
                     g_iLine631 = 0xdb1;
                     if (pkObject)
                         pkRef = TESObjectREFR_FindReferenceFor3D(pkObject);
-                    if (!pkRef || pkRef == g_pkPlayer631)
+                    if (!pkRef || pkRef == pPlayer)
                         continue;
                     bool bHidden = false;
                     NiAVObject* pkWalk = pkObject;

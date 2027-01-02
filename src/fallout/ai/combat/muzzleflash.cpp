@@ -744,7 +744,7 @@ bool AILinearTaskThreadManager_ShouldQueue3DTask();
 TaskQ* FUN_004537b0();
 void RecursiveSetPropertyFadeAlpha(void*, float);
 void Warning_005b5e40(const char*);
-extern PlayerCls* DAT_011dea3c;
+extern PlayerCls* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern unsigned char DAT_011a59bc;
 struct ThisCls
 {
@@ -775,15 +775,15 @@ void ThisCls::MuzzleFlash_Position3D(ParamCls* apParentRef)
     {
         NiTransform A_2;
         ObjCls* target2;
-        if (apParentRef == (ParamCls*)DAT_011dea3c)
+        if (apParentRef == (ParamCls*)pPlayer)
         {
-            if (!DAT_011dea3c->PlayerCharacter_IsActually3rdPerson())
+            if (!pPlayer->PlayerCharacter_IsActually3rdPerson())
             {
-                target2 = (ObjCls*)DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(true);
+                target2 = (ObjCls*)pPlayer->PlayerCharacter_Get3D_00950bb0(true);
             }
             else
             {
-                target2 = (ObjCls*)DAT_011dea3c->v116();
+                target2 = (ObjCls*)pPlayer->v116();
             }
             NiTransform B;
             if (target2)
@@ -797,13 +797,13 @@ void ThisCls::MuzzleFlash_Position3D(ParamCls* apParentRef)
             }
             memcpy(&A_2, &B.FUN_0062c250(node2->NiAVObject_GetWorldRotate()), sizeof(A_2));
             _flag = true;
-            if (!DAT_011dea3c->PlayerCharacter_IsActually3rdPerson())
+            if (!pPlayer->PlayerCharacter_IsActually3rdPerson())
             {
-                fResultTmp = DAT_011dea3c->FUN_00950a60(true) ? DAT_011dea3c->FUN_00950a60(true)->FUN_00453700() : 0.0f;
+                fResultTmp = pPlayer->FUN_00950a60(true) ? pPlayer->FUN_00950a60(true)->FUN_00453700() : 0.0f;
             }
             else
             {
-                fResultTmp = DAT_011dea3c->v121() ? ((AnimCls*)DAT_011dea3c->v121())->FUN_00453700() : 0.0f;
+                fResultTmp = pPlayer->v121() ? ((AnimCls*)pPlayer->v121())->FUN_00453700() : 0.0f;
             }
         }
         else

@@ -72,7 +72,7 @@ class TESIdleForm;
 
 bool GetLimbConditionEffectInitialized();
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void DebugLog(const char*, ...);
 void ApplyPerkModifiers(int, Actor*, ...);
 int StatsMenu_GetTargetedBodyPart();
@@ -258,8 +258,8 @@ bool MagicTarget::AddActiveEffect(MagicCaster* caster, MagicItem* spell, ActiveE
     float a = spell->GetSpellType() != 4 && !permanent ? GetEffectiveness(caster, spell, effect) : 1.0f;
     if (a <= 0.0)
     {
-        if (caster == (g_thePlayer ? (MagicCaster*)((char*)g_thePlayer + 0x88) : 0) &&
-            this == (g_thePlayer ? (MagicTarget*)((char*)g_thePlayer + 0x94) : 0))
+        if (caster == (pPlayer ? (MagicCaster*)((char*)pPlayer + 0x88) : 0) &&
+            this == (pPlayer ? (MagicTarget*)((char*)pPlayer + 0x94) : 0))
         {
         }
         if (GetLimbConditionEffectInitialized())
@@ -464,14 +464,14 @@ void MagicTarget::UpdateActiveEffects(float afSecondsElapsed)
                 MagicTarget* target = (MagicTarget*)((ActorMover*)pEffect)->GetCurrentMoveModeType();
                 pEffect->SetFlag(true);
                 if (pEffect->ActiveEffect_IsActive() && !pEffect->IsFlag200Set() &&
-                    target == (g_thePlayer ? (MagicTarget*)((char*)g_thePlayer + 0x94) : 0) && spell->GetSpellType() == 7 &&
+                    target == (pPlayer ? (MagicTarget*)((char*)pPlayer + 0x94) : 0) && spell->GetSpellType() == 7 &&
                     target->IsLastEffect(spell, pEffect))
                 {
                     bool show = true;
                     char message[260];
                     if (target->ContainsSpell(spell, true))
                     {
-                        if (!g_thePlayer->GetActorValue((ActorValue::Index)72))
+                        if (!pPlayer->GetActorValue((ActorValue::Index)72))
                             sprintf_s(message, sizeof(message), DAT_011d1fc8.GetMenuTitle(),
                                       ((TESSoundFile*)spell)->GetSoundFile());
                         else

@@ -2187,7 +2187,7 @@ struct DecalIntSetting
     unsigned int* Setting_Int();
 };
 
-extern DecalPlayer* DAT_011dea3c;
+extern DecalPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern DecalBoolSetting DAT_011c5834;
 extern DecalBoolSetting DAT_011c5884;
 extern DecalBoolSetting DAT_011c58bc;
@@ -2244,7 +2244,7 @@ void DecalManager::BGSDecalManager_AddDecal(DecalRequest* arDecalData, int aeDec
     case 1:
         if (*DAT_011c5834.FUN_00408d60() && arDecalData->pTarget && !arDecalData->pTarget->NiAVObject_GetNoDecals())
         {
-            kCameraIn = *DAT_011dea3c->GetPos();
+            kCameraIn = *pPlayer->GetPos();
             fDistance = arDecalData->kPos.SubtractIntoVector(kCameraIn).FUN_00457990();
             dFrequency = 1000.0;
             iUnused = 0;
@@ -2282,7 +2282,7 @@ void DecalManager::BGSDecalManager_AddDecal(DecalRequest* arDecalData, int aeDec
     case 2:
         if (*DAT_011c58bc.FUN_00408d60() && arDecalData->pTarget && !arDecalData->pTarget->NiAVObject_GetNoDecals())
         {
-            DecalPoint kEyeOut = *DAT_011dea3c->GetPos();
+            DecalPoint kEyeOut = *pPlayer->GetPos();
             DecalBound kBound = *arDecalData->pTarget->NiAVObject_GetWorldBound();
             float fBoundDistance = kBound.FUN_006815c0()->SubtractIntoVector(kEyeOut).FUN_00457990() - kBound.FUN_0084d030();
             if ((Renderer_GetSkinnedDecalLODStart() >= fBoundDistance && DAT_011c57f0 < *DAT_011c58e4.Setting_Int()) || abForceAdd)
@@ -2292,7 +2292,7 @@ void DecalManager::BGSDecalManager_AddDecal(DecalRequest* arDecalData, int aeDec
         }
         else if (*DAT_011c58bc.FUN_00408d60() && arDecalData->pHolder)
         {
-            DecalPoint kViewerNew = *DAT_011dea3c->GetPos();
+            DecalPoint kViewerNew = *pPlayer->GetPos();
             DecalBound kHolderBoundCur = *arDecalData->pHolder->Get3D()->NiAVObject_GetWorldBound();
             float fHolderDistance = kHolderBoundCur.FUN_006815c0()->SubtractIntoVector(kViewerNew).FUN_00457990() -
                                     kHolderBoundCur.FUN_0084d030();

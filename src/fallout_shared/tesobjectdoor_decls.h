@@ -77,7 +77,7 @@ class Animation
     void SpecialIdleFree(bool, bool);
 };
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TES* g_TES;
 extern TESBoundObject* g_pLockpickItem;
 extern TESObjectREFR* DAT_011c9350;

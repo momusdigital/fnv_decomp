@@ -24,5 +24,5 @@ FNV_STATIC_ASSERT(sizeof(TileRect) == 0x3C);
 FNV_STATIC_ASSERT(sizeof(TileMenu) == 0x40);
 FNV_STATIC_ASSERT(offsetof(TileRect, unk38) == 0x38);
 FNV_STATIC_ASSERT(offsetof(TileMenu, menu) == 0x3C);
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #endif

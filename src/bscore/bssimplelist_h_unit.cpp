@@ -630,7 +630,7 @@ struct FUN_004f2770_Class
 {
     void* PlayerCharacter_GetAllOccupiedRegions();
 };
-extern FUN_004f2770_Class* _g_thePlayer;
+extern FUN_004f2770_Class* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 struct RegionList : public FUN_004f66c0_node
 {
@@ -643,7 +643,7 @@ bool Cmd_PlayerInRegion_Eval(void* apUnused, void* apRegion, void* apUnused2, do
 {
     result = 0.0;
     TESForm* region = (TESForm*)apRegion;
-    RegionList* iter = (RegionList*)_g_thePlayer->PlayerCharacter_GetAllOccupiedRegions();
+    RegionList* iter = (RegionList*)pPlayer->PlayerCharacter_GetAllOccupiedRegions();
     while (iter && *iter->_ref_006815c0())
     {
         if ((*iter->_ref_006815c0())->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == region->GetHavokWorldObjectCountInSceneGraph_0084e3a0())

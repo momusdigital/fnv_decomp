@@ -8,7 +8,7 @@
 #include "../../include/TESObjectREFR.h"
 #include "../../include/TESObjectCELL.h"
 class PlayerCharacter;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct PlayerCharacterMovingStateView
 {
     unsigned char padding[0x20c];

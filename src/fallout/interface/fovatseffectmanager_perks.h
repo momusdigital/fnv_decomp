@@ -5,7 +5,7 @@
 
 #include "Actor.h"
 class PlayerCharacter;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // pdb: class BGSEntryPointFunction, size 0x1, 0 members
 class BGSEntryPointFunction
 {

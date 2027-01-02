@@ -121,7 +121,7 @@ void FUN_00730b80_shell::SortWeatherEntries(int(__cdecl* apCompareFn)(WeatherEnt
     reinterpret_cast<FUN_0071a670_shell*>(this)->ListBox_ItemChange_Synchronize();
 }
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct TopicMenu
 {
     char pad0[4];
@@ -141,9 +141,9 @@ void __cdecl BarterMenu_Close()
 {
     if (DAT_011d8fa4 != 0)
     {
-        BaseProcess* pAIProcess = static_cast<const PlayerCharacter*>(g_thePlayer)->GetCurrentAIProcess();
+        BaseProcess* pAIProcess = static_cast<const PlayerCharacter*>(pPlayer)->GetCurrentAIProcess();
         if (pAIProcess->IsProcessFlagSet(1))
-            g_thePlayer->PlayerCharacter_UpdatePlayer3d();
+            pPlayer->PlayerCharacter_UpdatePlayer3d();
         int iTopic = 0;
         if (((TopicMenu*)DAT_011d8fa4)->bFlag)
             iTopic = GetTopicSubTypeName(5, 4);
@@ -301,7 +301,7 @@ extern Setting DAT_011d412c;
 extern Setting DAT_011d330c;
 extern Setting DAT_011d20c4;
 extern Setting DAT_011d396c;
-extern char* DAT_011dea3c;
+extern char* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct SubEA
 {
@@ -407,7 +407,7 @@ int __cdecl BarterMenu_Create(int apVendor, int aiDiscount)
         ((BarterMenu*)DAT_011d8fa4)->m_pkMerchant = reinterpret_cast<TESObjectREFR*>(apVendor);
         ((BarterMenu*)DAT_011d8fa4)->unk88 = MinInt(BSMAX_00647b70(aiDiscount, -100), 100);
         ((BarterMenu*)DAT_011d8fa4)->m_fBarterTotal = 0.0f;
-        Gameplayformulas_GetSkillPriceMultipliers(((SubEA*)((char*)DAT_011dea3c + 0xa4))->FUN_0066ef20(0x20), reinterpret_cast<int*>(&((BarterMenu*)DAT_011d8fa4)->m_f94),
+        Gameplayformulas_GetSkillPriceMultipliers(((SubEA*)((char*)pPlayer_View + 0xa4))->FUN_0066ef20(0x20), reinterpret_cast<int*>(&((BarterMenu*)DAT_011d8fa4)->m_f94),
                      reinterpret_cast<int*>(&((BarterMenu*)DAT_011d8fa4)->m_f98));
         InterfaceManager_PlayMenuSound(0x24);
         ((BarterMenu*)DAT_011d8fa4)->FUN_00a1dc20(0);
@@ -573,7 +573,7 @@ struct SysVB
     SysVC* TESDataHandler_GetBarterContainer();
 };
 
-extern SysVA* DAT_011dea3c;
+extern SysVA* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern SysVB* DAT_011c3f2c;
 extern Setting DAT_011d25b0;
 extern "C" int __cdecl BSsprintf(char* buf, unsigned int size, const char* fmt, ...);
@@ -589,7 +589,7 @@ extern "C" void __cdecl FUN_00ec408c();
 void BarterMenu::UpdateCapsLabels()
 {
     char buf[0x40];
-    m_i8C = (int)fnv_0072db60::DAT_011dea3c->Actor_GetGoldAmount();
+    m_i8C = (int)fnv_0072db60::pPlayer_View->Actor_GetGoldAmount();
     m_i90 = (int)fnv_0072db60::DAT_011c3f2c->TESDataHandler_GetBarterContainer()->GetCountableItemCount();
     fnv_0072db60::BSsprintf(buf, 0x40, "%s   %d", fnv_0072db60::DAT_011d25b0.FUN_00403df0(), m_i8C);
     m_apTiles[5]->Tile_Set_00a01350(0xfc4, buf, 1);
@@ -825,7 +825,7 @@ float __cdecl BarterMenu_GetSortValue(Tile* apTile, S_0072ed00_Item* apItem)
         {
             amount = (FUN_00ec7d40(((BarterMenu*)DAT_011d8fa4)->unk88) / 100.0 + 1.0) * amount;
         }
-        FUN_005e58f0(0x11, g_thePlayer, apItem->FUN_0044ddc0(), &amount);
+        FUN_005e58f0(0x11, pPlayer, apItem->FUN_0044ddc0(), &amount);
         if (fabsf_00408860(amount) > 1.0)
             amount = FUN_004bd510(amount, 1.0f);
         else
@@ -1037,7 +1037,7 @@ struct QtyPlayer
 {
     void PlayActorSound(TESBoundObject* apobjREFR, bool abPickUp, int abUse);
 };
-extern QtyPlayer* g_thePlayer_011dea3c;
+extern QtyPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer_011dea3c)
 
 extern BarterMenu* g_pkBarterMenu_011d8fa4;
 extern int g_iTileIDEquipped_011d8fb4;
@@ -1067,7 +1067,7 @@ void __cdecl BarterMenu_ItemSelectCallback(int aiAmountSelected)
     g_pkBarterMenu_011d8fa4->m_fBarterTotal +=
         BarterMenu_GetSortValue(pkTile, g_pkSelectedItem_011d8fa8) *
         (g_pkBarterMenu_011d8fa4->m_pkActiveList == &g_pkBarterMenu_011d8fa4->m_kMerchantList ? 1 : -1) * aiAmountSelected;
-    g_thePlayer_011dea3c->PlayActorSound(
+    pPlayer->PlayActorSound(
         g_pkSelectedItem_011d8fa8->FUN_0044ddc0(),
         g_pkBarterMenu_011d8fa4->m_pkActiveList == &g_pkBarterMenu_011d8fa4->m_kPlayerList, 0);
     if (pkTile->IsTraitNonZero(g_iTileIDEquipped_011d8fb4))
@@ -1303,7 +1303,7 @@ struct DataHandler
 };
 
 extern DataHandler* g_dataHandler;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern int DAT_011d8fb4;
 void* __cdecl FUN_004bf220(void* a);
 bool __cdecl BarterMenu_VendorFirstPassFilterFunc(InventoryStackRecord* apItem);
@@ -1337,7 +1337,7 @@ void __thiscall BarterMenu::UpdateLists(int apUpdateObj)
     {
         BSSimpleList<InventoryStackRecord*> b;
         void* n;
-        n = FUN_004bf220((void*)g_thePlayer);
+        n = FUN_004bf220((void*)pPlayer);
         void* res = g_dataHandler->TESDataHandler_GetBarterContainer();
         if (n != 0)
         {
@@ -1380,7 +1380,7 @@ void __thiscall BarterMenu::UpdateLists(int apUpdateObj)
     else
     {
         g_dataHandler->UpdateInventoryForReference(m_pkMerchant);
-        reinterpret_cast<ListObj&>(m_kMerchantList).PopulateInventoryList((void*)g_thePlayer, (void*)::BarterMenu_PlayerFirstPassFilterFunc, 0, 0, 0, 0);
+        reinterpret_cast<ListObj&>(m_kMerchantList).PopulateInventoryList((void*)pPlayer, (void*)::BarterMenu_PlayerFirstPassFilterFunc, 0, 0, 0, 0);
         reinterpret_cast<ListObj&>(m_kPlayerList).PopulateInventoryList(m_pkMerchant, (void*)BarterMenu_VendorFirstPassFilterFunc, 0, 0, 0, 1);
     }
     {
@@ -1510,7 +1510,7 @@ int CompareF070Entries(F070Entry* pkA, F070Entry* pkB)
 
 namespace fnv_0072fd10 {
 
-extern PlayerCharacter* g_player_011dea3c;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_player_011dea3c)
 
 struct TESQuestStageList
 {
@@ -1547,7 +1547,7 @@ void BarterMenu::CompleteTransaction()
 {
     TESObjectREFR* pTarget3 =
         reinterpret_cast<fnv_0072fd10::TESQuestStageList*>(m_merchant->BSFile_GetDevice())->FUN_00421400() ? reinterpret_cast<fnv_0072fd10::TESQuestStageList*>(m_merchant->BSFile_GetDevice())->FUN_00421400() : m_merchant;
-    InventoryStackRecord* pWeapon3 = fnv_0072fd10::g_player_011dea3c->GetProcess()->GetCurrentAmmo();
+    InventoryStackRecord* pWeapon3 = fnv_0072fd10::pPlayer->GetProcess()->GetCurrentAmmo();
 
     for (BSSimpleList<InventoryStackRecord*>* pNode6 = &m_kMerchantItems; pNode6 && pNode6->GetItem(); pNode6 = pNode6->GetNext())
     {
@@ -1564,8 +1564,8 @@ void BarterMenu::CompleteTransaction()
         InventoryStackRecord* pItem3 = pNode3->GetItem();
         ExtraDataList* pExtraList5 = pItem3->Modelloader_GetReferencedThis() ? pItem3->Modelloader_GetReferencedThis()->GetItem() : 0;
         if (pExtraList5)
-            fnv_0072fd10::Script_SetActionFlag((TESObjectREFR*)fnv_0072fd10::g_player_011dea3c, pExtraList5, 0x4000);
-        fnv_0072fd10::g_player_011dea3c->RemoveItem(pItem3->FUN_0044ddc0(), pExtraList5, pItem3->FUN_00726070(), 0, 0, pTarget3, 0, 0, 1,
+            fnv_0072fd10::Script_SetActionFlag((TESObjectREFR*)fnv_0072fd10::pPlayer, pExtraList5, 0x4000);
+        fnv_0072fd10::pPlayer->RemoveItem(pItem3->FUN_0044ddc0(), pExtraList5, pItem3->FUN_00726070(), 0, 0, pTarget3, 0, 0, 1,
                                    0);
         delete pItem3;
     }
@@ -1588,9 +1588,9 @@ void BarterMenu::CompleteTransaction()
     }
     else if (m_barterTotal < 0.0)
     {
-        pChanges = InventoryChanges::GetOrAddInventoryChanges((TESObjectREFR*)fnv_0072fd10::g_player_011dea3c);
+        pChanges = InventoryChanges::GetOrAddInventoryChanges((TESObjectREFR*)fnv_0072fd10::pPlayer);
         if (pChanges)
-            pChanges->RemoveGold((TESObjectREFR*)fnv_0072fd10::g_player_011dea3c, -iAmount5, pTarget3);
+            pChanges->RemoveGold((TESObjectREFR*)fnv_0072fd10::pPlayer, -iAmount5, pTarget3);
         ((BSAudio::GetSingleton()->*reinterpret_cast<BarterSoundFactory>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(
             "ITMBottlecapsDown", 0x101, false).*reinterpret_cast<BarterSoundPlay>(&BSSoundHandle::Play))();
     }
@@ -1600,9 +1600,9 @@ void BarterMenu::CompleteTransaction()
     m_kPlayerItems.RemoveAll();
     unk11C = 1;
 
-    if (pWeapon3 && !InventoryChanges::GetOrAddInventoryChanges((TESObjectREFR*)fnv_0072fd10::g_player_011dea3c)
+    if (pWeapon3 && !InventoryChanges::GetOrAddInventoryChanges((TESObjectREFR*)fnv_0072fd10::pPlayer)
                          ->GetObjectCount(pWeapon3->FUN_0044ddc0()))
-        fnv_0072fd10::g_player_011dea3c->GetProcess()->SetCurrentAmmunition(0);
+        fnv_0072fd10::pPlayer->GetProcess()->SetCurrentAmmunition(0);
 }
 
 extern double DAT_01012060;

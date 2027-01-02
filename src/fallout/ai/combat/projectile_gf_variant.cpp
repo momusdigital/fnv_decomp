@@ -167,7 +167,7 @@ struct FloatSetting
 struct FormTypeDescriptor;
 extern FormTypeDescriptor bhkCollisionBox_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268444 (old: DAT_01268444/g_01268444/g_kRTTI9C64/g_pcCBEA40Name)
 extern AudioController* DAT_011dea10;
-extern EventEntity* DAT_011dea3c;
+extern EventEntity* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern unsigned char DAT_011f20a4;
 extern FloatSetting DAT_011f210c;
 extern float DAT_010162c0, DAT_01017870, DAT_0101712c;
@@ -335,7 +335,7 @@ int __cdecl Projectile_ProcessTargetPick(Scene* apPickData, Controller* apProjec
             }
             if (!picked && partialMatch)
             {
-                if (lastReference != 0 && lastReference == DAT_011dea3c)
+                if (lastReference != 0 && lastReference == pPlayer)
                 {
                     NiPoint3 impact;
                     apPickData->bhkPickData_NiCalcHitPoint(&impact);
@@ -363,7 +363,7 @@ int __cdecl Projectile_ProcessTargetPick(Scene* apPickData, Controller* apProjec
                 }
             }
             else if (apProjectile->FUN_004181e0()->FUN_004fd3e0() != 0 &&
-                     ((picked && lastReference != DAT_011dea3c) || !picked) && apProjectile->Projectile_GetShooter() != DAT_011dea3c &&
+                     ((picked && lastReference != pPlayer) || !picked) && apProjectile->Projectile_GetShooter() != pPlayer &&
                      BSAudio_QInstance()->TESMain_GetThread() != 0)
             {
                 NiPoint3 at, saved, direction, extra, position;

@@ -133,7 +133,7 @@ struct OutList
 {
     void AddTail(RegionObjectEntry**);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // If the objective's object reference is 1, walks the target list and appends targets whose condition passes to apListToFill, calling the player op on each.
 // @fnv 0x005ec500
@@ -152,7 +152,7 @@ void BGSQuestObjective::AddMatchingTargetsToList(void* apListToFill)
         pMasterList = pMasterList->_ref_00726070();
         if (((CondOps*)((TgtOps*)pTarget)->GetPosition())->ContainsTrait(((TgtOps*)pTarget)->GetReference(0), 0))
         {
-            static_cast<PlayerObjectiveUpdates*>(g_thePlayer)->AddObjectiveTarget(((TgtOps*)pTarget)->GetReference(1), ((TgtOps*)pTarget)->GetSourceFiles(),
+            static_cast<PlayerObjectiveUpdates*>(pPlayer_View)->AddObjectiveTarget(((TgtOps*)pTarget)->GetReference(1), ((TgtOps*)pTarget)->GetSourceFiles(),
                                       ((TgtOps*)pTarget)->IsFlagSet());
             ((OutList*)apListToFill)->AddTail(&pTarget);
         }
@@ -239,7 +239,7 @@ struct QuestObjectiveFlags : TESQuest
     void TESQuest_SetDisplayedInHUD(bool);
 };
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 void __cdecl HUDMainMenu_ShowQuestName(void*);
 void __cdecl HUDMainMenu_ShowQuestObjective(char const*, int, int);
@@ -264,9 +264,9 @@ void BGSQuestObjective::SetState(QUEST_OBJECTIVE_STATE aeNewState)
             if (!powner->GetCompleted())
             {
                 powner->SetEnabled(true);
-                if (!_g_thePlayer->PlayerCharacter_GetActiveQuest())
+                if (!pPlayer->PlayerCharacter_GetActiveQuest())
                 {
-                    _g_thePlayer->SetActiveQuest(powner);
+                    pPlayer->SetActiveQuest(powner);
                 }
             }
 
@@ -279,7 +279,7 @@ void BGSQuestObjective::SetState(QUEST_OBJECTIVE_STATE aeNewState)
             }
         }
 
-        static_cast<PlayerObjectiveUpdates*>(_g_thePlayer)->UpdateObjective(this);
+        static_cast<PlayerObjectiveUpdates*>(pPlayer)->UpdateObjective(this);
     }
 
     if (aeNewState == QOS_COMPLETED_DISPLAYED && eState == QOS_DISPLAYED && !powner->GetCompleted())

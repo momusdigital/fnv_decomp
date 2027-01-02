@@ -30,7 +30,7 @@ struct Animation
 {
     void Animation_SkipUpdate(char);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void _FUN_007037e0();
 // @fnv 0x007fe4e0
 // src: COMMUNITY 0x007fe4e0
@@ -42,9 +42,9 @@ bool Menu::FORenderedMenuRaceSex_OnIdle()
         _FUN_007037e0();
         return false;
     }
-    g_thePlayer->GetAnimation(false)->Animation_SkipUpdate(23);
-    g_thePlayer->Unk_78();
-    g_thePlayer->UpdateAnimationMovement(g_thePlayer->GetAnimation(false), 0.0f);
+    pPlayer->GetAnimation(false)->Animation_SkipUpdate(23);
+    pPlayer->Unk_78();
+    pPlayer->UpdateAnimationMovement(pPlayer->GetAnimation(false), 0.0f);
     return UpdateScreenEffect();
 }
 

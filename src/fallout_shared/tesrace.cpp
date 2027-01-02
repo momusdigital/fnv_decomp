@@ -186,7 +186,7 @@ bool TESRace::GetBodyTextureFileName(TESNPC* apNPC, BIPED_OBJECT aePart, char* a
         return false;
     TaskQueueInterface::CopyStringToBuffer(apFileName, 260, "Textures\\");
     strcat_s(apFileName, 260, reinterpret_cast<TESFullName*>(&m_kHeadPartTextures[index][sex])->GetFullName());
-    if (apNPC && apNPC == reinterpret_cast<TESNPC*>(g_thePlayer->GetObjectReference()) && (sex == 1 || sex == 2))
+    if (apNPC && apNPC == reinterpret_cast<TESNPC*>(pPlayer->GetObjectReference()) && (sex == 1 || sex == 2))
     {
         const char* extension =
             strrchr(reinterpret_cast<TESFullName*>(&m_kHeadPartTextures[index][sex])->GetFullName(), '.');
@@ -1294,7 +1294,7 @@ struct PlayerAppearanceAccess : PlayerCharacter
     NPCAppearanceAccess* BGSSaveFormBuffer_GetForm();
     bool PlayerCharacter_IsPCYoung();
 };
-extern PlayerAppearanceAccess* DAT_011dea3c;
+extern PlayerAppearanceAccess* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 extern Setting DAT_011cb99c;
 
@@ -1328,10 +1328,10 @@ void Race::TESRace_GetFaceGenData(NPCAppearanceAccess* apNPC, Output* arNpcData,
     {
         apNPC->FUN_00603ad0(arNpcData);
         aeSex = apNPC->FUN_005f0cc0();
-        if (apNPC == DAT_011dea3c->BGSSaveFormBuffer_GetForm())
+        if (apNPC == pPlayer->BGSSaveFormBuffer_GetForm())
         {
             arNpcData->player = 1;
-            if (DAT_011dea3c->PlayerCharacter_IsPCYoung())
+            if (pPlayer->PlayerCharacter_IsPCYoung())
                 special = true;
         }
     }
@@ -1630,7 +1630,7 @@ bool RaceTexture::TESRace_GetBodyTexture(NiPointer<NiSourceTexture>& aspOutBaseT
     BGSTextureModel* modelX;
     char modelPath_[260];
     aspOutBaseTexture = static_cast<NiSourceTexture*>(0);
-    if (!abForceCreate && (void*)apNPC != (void*)g_thePlayer->GetObjectReference())
+    if (!abForceCreate && (void*)apNPC != (void*)pPlayer->GetObjectReference())
         aspOutModTexture = GetFaceGenManagerValue();
     if (!GetBodyTextureFileName(apNPC, aePart, path20))
         return false;
@@ -1644,13 +1644,13 @@ bool RaceTexture::TESRace_GetBodyTexture(NiPointer<NiSourceTexture>& aspOutBaseT
         g_TES->CreateTextureImage(static_cast<const char*>(path3), (NiPointer<NiSourceTexture>&)aspOutModTexture, true, false);
     if (aspOutModTexture == (NiTexture*)0 || abForceCreate)
     {
-        if (!abForceCreate && (void*)apNPC != (void*)g_thePlayer->GetObjectReference())
+        if (!abForceCreate && (void*)apNPC != (void*)pPlayer->GetObjectReference())
             FNV_Warning("Failed to find body mod texture '%s' for '%s' (%08X). Creating from scratch.", buf26,
                         GetName(), GetFormID());
         modelX = GetBodyTextureModel(static_cast<const TESActorBase*>(apNPC)->GetSex());
         if (!modelX)
             return false;
-        if (!abForceCreate && (void*)apNPC != (void*)g_thePlayer->GetObjectReference())
+        if (!abForceCreate && (void*)apNPC != (void*)pPlayer->GetObjectReference())
         {
             FindTextureByPath(buf26, &aspOutModTexture);
             if (aspOutModTexture)

@@ -557,7 +557,7 @@ struct PlayerS
     void* TESObjectREFR_GetWorldSpace(int, int, int);
 };
 HfS* GetHealthForm(void*);
-extern PlayerS* g_thePlayer;
+extern PlayerS* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TESX* g_TES;
 extern DataHandlerS* g_dataHandler;
 
@@ -579,7 +579,7 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
     NiPoint3 pt(0.0f, f14, 0.0f);
     // Use plain storage to preserve the original trivial point copies.
     float posStorage[3];
-    reinterpret_cast<NiPoint3&>(posStorage) = *g_thePlayer->GetPos1f4();
+    reinterpret_cast<NiPoint3&>(posStorage) = *pPlayer->GetPos1f4();
     void* tmpEC = ((AnimS*)Main_GetWorldSceneGraph())->GetAnimationData();
     S36 s36 = *((NodeS*)tmpEC)->NiAVObject_GetWorldRotate();
     MatrixS p134;
@@ -591,14 +591,14 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
     p134.FUN_005df510(1, &p140);
     s36.GetRowFloats(2, &p140.y, &p140.z, &p140.x);
     p134.FUN_005df510(2, &p140);
-    reinterpret_cast<NiPoint3&>(posStorage) = *PlayerCharacter_GetCameraPosition(g_thePlayer);
+    reinterpret_cast<NiPoint3&>(posStorage) = *PlayerCharacter_GetCameraPosition(pPlayer);
     pt = p134.FUN_004b4500(&pt) + reinterpret_cast<NiPoint3&>(posStorage);
     int out15c;
-    ((StrSrc*)g_thePlayer)->FUN_00931ed0(&out15c);
+    ((StrSrc*)pPlayer)->FUN_00931ed0(&out15c);
     StrObj strObj(0);
     strObj.CFilter_SetLayer(6);
     int out164;
-    strObj.CFilter_SetGroup(((Src2*)((StrSrc*)g_thePlayer)->FUN_00931ed0(&out164))->CFilter_GetGroup());
+    strObj.CFilter_SetGroup(((Src2*)((StrSrc*)pPlayer)->FUN_00931ed0(&out164))->CFilter_GetGroup());
     objA.bhkPickData_SetFilter(strObj.m_00);
     objA.bhkPickData_SetFrom(&reinterpret_cast<NiPoint3&>(posStorage));
     objA.bhkPickData_SetTo(&pt);
@@ -607,7 +607,7 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
     NiPoint3 pt174;
     objA.bhkPickData_NiCalcHitPoint(&pt174);
     float pos180Storage[3];
-    reinterpret_cast<NiPoint3&>(pos180Storage) = *g_thePlayer->GetPos1f4();
+    reinterpret_cast<NiPoint3&>(pos180Storage) = *pPlayer->GetPos1f4();
     if (((TESForm*)form)->IsActor_InEditor())
     {
         void* form2 = form;
@@ -617,8 +617,8 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
             reinterpret_cast<NiPoint3&>(pos180Storage) = pt174;
             result = 1.0;
             ObjX* objX =
-                g_dataHandler->PlaceObjectReference(form2, &reinterpret_cast<NiPoint3&>(pos180Storage), g_thePlayer->FUN_00430830(),
-                                                    g_thePlayer->GetParentCell(), g_thePlayer->TESObjectREFR_GetWorldSpace(0, 0, 0));
+                g_dataHandler->PlaceObjectReference(form2, &reinterpret_cast<NiPoint3&>(pos180Storage), pPlayer->FUN_00430830(),
+                                                    pPlayer->GetParentCell(), pPlayer->TESObjectREFR_GetWorldSpace(0, 0, 0));
             if (!objX)
                 return false;
             if (objX->Gate100())
@@ -772,7 +772,7 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
     NiPoint3 pt(0.0f, f14, 0.0f);
     // Use plain storage to preserve the original trivial point copies.
     float posStorage[3];
-    reinterpret_cast<NiPoint3&>(posStorage) = *g_thePlayer->GetPos1f4();
+    reinterpret_cast<NiPoint3&>(posStorage) = *pPlayer->GetPos1f4();
     void* tmpEC = ((AnimS*)Main_GetWorldSceneGraph())->GetAnimationData();
     S36 s36 = *((NodeS*)tmpEC)->NiAVObject_GetWorldRotate();
     MatrixS p134;
@@ -784,14 +784,14 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
     p134.FUN_005df510(1, &p140);
     s36.GetRowFloats(2, &p140.y, &p140.z, &p140.x);
     p134.FUN_005df510(2, &p140);
-    reinterpret_cast<NiPoint3&>(posStorage) = *PlayerCharacter_GetCameraPosition(g_thePlayer);
+    reinterpret_cast<NiPoint3&>(posStorage) = *PlayerCharacter_GetCameraPosition(pPlayer);
     pt = p134.FUN_004b4500(&pt) + reinterpret_cast<NiPoint3&>(posStorage);
     int out15c;
-    ((StrSrc*)g_thePlayer)->FUN_00931ed0(&out15c);
+    ((StrSrc*)pPlayer)->FUN_00931ed0(&out15c);
     StrObj strObj(0);
     strObj.CFilter_SetLayer(6);
     int out164;
-    strObj.CFilter_SetGroup(((Src2*)((StrSrc*)g_thePlayer)->FUN_00931ed0(&out164))->CFilter_GetGroup());
+    strObj.CFilter_SetGroup(((Src2*)((StrSrc*)pPlayer)->FUN_00931ed0(&out164))->CFilter_GetGroup());
     objA.bhkPickData_SetFilter(strObj.m_00);
     objA.bhkPickData_SetFrom(&reinterpret_cast<NiPoint3&>(posStorage));
     objA.bhkPickData_SetTo(&pt);
@@ -800,7 +800,7 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
     NiPoint3 pt174;
     objA.bhkPickData_NiCalcHitPoint(&pt174);
     float pos180Storage[3];
-    reinterpret_cast<NiPoint3&>(pos180Storage) = *g_thePlayer->GetPos1f4();
+    reinterpret_cast<NiPoint3&>(pos180Storage) = *pPlayer->GetPos1f4();
     if (((TESForm*)form)->IsActor_InEditor())
     {
         void* form2 = form;
@@ -810,8 +810,8 @@ bool Cmd_PlaceAtReticle_Execute(const ScriptParameter* a0, const char* a1, TESOb
             reinterpret_cast<NiPoint3&>(pos180Storage) = pt174;
             result = 1.0;
             ObjX* objX =
-                g_dataHandler->PlaceObjectReference(form2, &reinterpret_cast<NiPoint3&>(pos180Storage), g_thePlayer->FUN_00430830(),
-                                                    g_thePlayer->GetParentCell(), g_thePlayer->TESObjectREFR_GetWorldSpace(0, 0, 0));
+                g_dataHandler->PlaceObjectReference(form2, &reinterpret_cast<NiPoint3&>(pos180Storage), pPlayer->FUN_00430830(),
+                                                    pPlayer->GetParentCell(), pPlayer->TESObjectREFR_GetWorldSpace(0, 0, 0));
             if (!objX)
                 return false;
             if (objX->Gate100())

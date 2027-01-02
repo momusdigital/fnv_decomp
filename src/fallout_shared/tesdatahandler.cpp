@@ -3502,7 +3502,7 @@ bool TESDataHandler::CompileFiles(bool abDownloadedContentOnly)
         pmaster = (LC3_Node*)pmaster->GetFirst();
     }
     CheckTopicsForQuest(0);
-    SortTopicList(1, (int)((::PlayerCharacter*)g_thePlayer)->GetSelfOffset6A8());
+    SortTopicList(1, (int)((::PlayerCharacter*)pPlayer)->GetSelfOffset6A8());
     i = ((LC3_DH*)this)->m_pBoundObjectList->GetFirst();
     while (i)
     {
@@ -3662,7 +3662,7 @@ bool TESDataHandler::CompileFiles(bool abDownloadedContentOnly)
     ValidateFactionReactions();
     MarkGameSettingsLoaded();
     DAT_011c3f30 = 0;
-    ((::PlayerCharacter*)g_thePlayer)->GetCharacterProgressionInfo()->CharacterProgression_InitializeData();
+    ((::PlayerCharacter*)pPlayer)->GetCharacterProgressionInfo()->CharacterProgression_InitializeData();
     ((LC3_DH*)this)->b61a = false;
     return true;
 }
@@ -4530,7 +4530,7 @@ struct FormMapX
 };
 extern SubX* xDAT_011c54c4;
 extern SubX* xDAT_011dea10;
-extern FormX* xDAT_011dea3c;
+extern FormX* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xDAT_011dea3c)
 extern SubX* xDAT_011dea0c;
 extern SubX* xDAT_011cb6a0;
 extern SubX* xDAT_011ca700;
@@ -4655,7 +4655,7 @@ bool DataHandlerX::TESDataHandler_ClearData()
     xDAT_011dea10->FUN_0043b5d0()->BSSimpleList_NiPointer_bhkAction_RemoveAll();
     xFUN_00868d70(0);
     xFUN_004ff190();
-    ((SubX*)xDAT_011dea3c)->PlayerCharacter_RemovePlayerMapMarker();
+    ((SubX*)pPlayer_View3)->PlayerCharacter_RemovePlayerMapMarker();
     xFUN_004c1c40();
     xFUN_00593210();
     xFUN_0058d710();
@@ -4837,8 +4837,8 @@ bool DataHandlerX::TESDataHandler_ClearData()
         (*reinterpret_cast<ListX<FormX*>*>(listMessages)).RemoveHead();
         delete pnbA;
     }
-    delete xDAT_011dea3c;
-    xDAT_011dea3c = 0;
+    delete pPlayer_View3;
+    pPlayer_View3 = 0;
     while ((pcovY = (*reinterpret_cast<ListX<FormX*>*>(listImageSpaces)).GetItem()) != 0)
     {
         (*reinterpret_cast<ListX<FormX*>*>(listImageSpaces)).RemoveHead();
@@ -5282,7 +5282,7 @@ struct DeletionGameState
 {
     bool FUN_0094df60();
 };
-extern DeletionGameState* DAT_011dea3c;
+extern DeletionGameState* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct DeletionDataHandler
 {
     bool TESDataHandler_GetClearingData();
@@ -5314,7 +5314,7 @@ void DeletionDataHandler::DeleteObject(DeletionObject* apCell)
         apCell->TESObjectCELL_SetLowestProcessToMiddleLow(false);
     if (!reinterpret_cast<DeletionDataHandler*>(g_dataHandler)->TESDataHandler_GetClearingData())
     {
-        apCell->ChangeProcessLevel(!DAT_011dea3c->FUN_0094df60());
+        apCell->ChangeProcessLevel(!pPlayer_View2->FUN_0094df60());
     }
     if (!apCell->FUN_00425fd0())
         apCell->TESObjectCELL_GetLand()->TESObjectLAND_UnLoadVertices();
@@ -6005,7 +6005,7 @@ struct WorldA
 {
     TESObjectCELL* FUN_005f36f0();
 };
-extern RefA* DAT_011dea3c;
+extern RefA* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern char DAT_01018c08;
 void __cdecl Warning_005b5e40(const char*, ...);
 RefA* __cdecl CreateProjectileRef(TESForm*, RefA*, int, TESObjectCELL*, NiPoint3, MatrixA);
@@ -6031,7 +6031,7 @@ RefA* SelfA::TESDataHandler_CreateExplosionAtLocation(TESForm* apObject, NiPoint
             int cellY = _TruncateFloatToInt(aLocation->x) >> 12;
             int cellX = _TruncateFloatToInt(aLocation->y) >> 12;
             placedObject = apWorld->GetCellAtGridPosition(cellY, cellX);
-            if (!placedObject && apWorld != DAT_011dea3c->TESObjectREFR_GetWorldSpace())
+            if (!placedObject && apWorld != pPlayer_View2->TESObjectREFR_GetWorldSpace())
                 Warning_005b5e40(&DAT_01018c08, cellY, cellX);
         }
         else
@@ -6045,7 +6045,7 @@ RefA* SelfA::TESDataHandler_CreateExplosionAtLocation(TESForm* apObject, NiPoint
         case 0xcdef0:
         case 0x16af00:
         case 0x172fbd:
-            parent = DAT_011dea3c;
+            parent = pPlayer_View2;
             break;
         }
         result = CreateProjectileRef(cell, parent, 0, placedObject, *aLocation, rotation);
@@ -7107,7 +7107,7 @@ struct FNVRecordManager
     FNVRecordGroup* FUN_004bfba0(FNVRecordGroup*);
 };
 
-extern void* _DAT_011dea3c;
+extern void* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _DAT_011dea3c)
 
 
 // Iterates FNV inventory records from a file group, dispatches each to a virtual handler, and removes or updates entries based on reference counts and uniqueness.
@@ -7170,7 +7170,7 @@ void TESDataHandlerUnitOperations::TESDataHandler_RemoveItemBarterContainer(FNVF
                     }
                     typedef void(__thiscall * SendFunc)(void*, FNVRecordGroup*);
                     reinterpret_cast<SendFunc>((*reinterpret_cast<void***>(processed))[0x17c / 4])(
-                        processed, group->FUN_0044ddc0(input, count, 0, 0, _DAT_011dea3c, 0, 0, 1, 0));
+                        processed, group->FUN_0044ddc0(input, count, 0, 0, pPlayer_View, 0, 0, 1, 0));
                     FNVRecordManager* firstRef =
                         reinterpret_cast<FNVObject*>(processed)->BSFile_GetDevice()->FUN_00418520();
                     unique = true;
@@ -7189,7 +7189,7 @@ void TESDataHandlerUnitOperations::TESDataHandler_RemoveItemBarterContainer(FNVF
                             }
                         }
                     }
-                    firstRef = reinterpret_cast<FNVObject*>(_DAT_011dea3c)->BSFile_GetDevice()->FUN_00418520();
+                    firstRef = reinterpret_cast<FNVObject*>(pPlayer_View)->BSFile_GetDevice()->FUN_00418520();
                     if (firstRef)
                     {
                         FNVRecordGroup* matching = firstRef->FUN_004bfba0(group->FUN_0044ddc0(1, 0));
@@ -7222,8 +7222,8 @@ void TESDataHandlerUnitOperations::TESDataHandler_RemoveItemBarterContainer(FNVF
                     reinterpret_cast<FNVObject*>(processed)->BSFile_GetDevice()->ExtraDataList_RemoveOwnership();
                     reinterpret_cast<FNVObject*>(processed)->BSFile_GetDevice()->ExtraDataList_RemoveOriginalReferenceExtra();
                     typedef void(__thiscall * ProcessFunc)(void*, void*, int, int);
-                    reinterpret_cast<ProcessFunc>((*reinterpret_cast<void***>(_DAT_011dea3c))[0x3d0 / 4])(
-                        _DAT_011dea3c, processed, count, 0);
+                    reinterpret_cast<ProcessFunc>((*reinterpret_cast<void***>(pPlayer_View))[0x3d0 / 4])(
+                        pPlayer_View, processed, count, 0);
                     group->owner->RemoveMatchingItem(&current);
                     node = group->Modelloader_GetReferencedThis();
                     if (current->BaseExtraList_ItemsInList() < 2 && current->ExtraDataList_GetCount() <= 1 && !current->ExtraDataList_GetScript())

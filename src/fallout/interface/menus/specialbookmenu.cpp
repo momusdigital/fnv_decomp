@@ -302,7 +302,7 @@ struct Player6440
     int unka0;
     Values6440 values;
 };
-extern Player6440* g_thePlayer;
+extern Player6440* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // @fnv 0x007c6440
 // pdb: SPECIALBookMenu::DoGamepad | SPECIALBookMenu.obj | retail, vtable slot, high
 // pdb params: aiButton, afValue
@@ -316,12 +316,12 @@ bool SPECIALBookMenu::HandleSpecialBookKey(unsigned int aiButton, int afValue)
         {
         case 4:
         case 10:
-            if (index != -1 && g_thePlayer->values.GetValue(index) > 1)
+            if (index != -1 && pPlayer->values.GetValue(index) > 1)
                 HandleSelection(3, 0);
             return true;
         case 3:
         case 9:
-            if (index != -1 && SPECIALBookMenu_GetTotalPointsUsed() < limit && g_thePlayer->values.GetValue(index) < 10)
+            if (index != -1 && SPECIALBookMenu_GetTotalPointsUsed() < limit && pPlayer->values.GetValue(index) < 10)
                 HandleSelection(2, 0);
             return true;
         }
@@ -1266,32 +1266,32 @@ void SPECIALBookMenu::HandleKey(unsigned int aiID, int apTarget)
         int newValue = 0;
         if (GetCurrentStatesActorValue() != -1)
         {
-            oldValue9 = ((BookPlayer*)g_thePlayer)->values.GetBaseValue(GetCurrentStatesActorValue());
+            oldValue9 = ((BookPlayer*)pPlayer)->values.GetBaseValue(GetCurrentStatesActorValue());
             if (aiID == 2)
             {
                 if (SPECIALBookMenu_GetTotalPointsUsed() < limit)
-                    ((BookPlayer*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(GetCurrentStatesActorValue(), MinInt(oldValue9 + 1, 10));
+                    ((BookPlayer*)pPlayer)->PlayerCharacter_SetActorBaseValue(GetCurrentStatesActorValue(), MinInt(oldValue9 + 1, 10));
             }
             else
             {
-                ((BookPlayer*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(GetCurrentStatesActorValue(), BSMAX_00647b70(oldValue9 - 1, 1));
+                ((BookPlayer*)pPlayer)->PlayerCharacter_SetActorBaseValue(GetCurrentStatesActorValue(), BSMAX_00647b70(oldValue9 - 1, 1));
             }
-            newValue = ((BookPlayer*)g_thePlayer)->values.GetValue(GetCurrentStatesActorValue());
+            newValue = ((BookPlayer*)pPlayer)->values.GetValue(GetCurrentStatesActorValue());
         }
         else if (_FUN_004b71d0() && pageIndex == 8)
         {
             int stat = selectedStat + 4;
-            oldValue9 = ((BookPlayer*)g_thePlayer)->values.GetBaseValue(stat);
+            oldValue9 = ((BookPlayer*)pPlayer)->values.GetBaseValue(stat);
             if (aiID == 2)
             {
                 if (SPECIALBookMenu_GetTotalPointsUsed() < limit)
-                    ((BookPlayer*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(stat, MinInt(oldValue9 + 1, 10));
+                    ((BookPlayer*)pPlayer)->PlayerCharacter_SetActorBaseValue(stat, MinInt(oldValue9 + 1, 10));
             }
             else
             {
-                ((BookPlayer*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(stat, BSMAX_00647b70(oldValue9 - 1, 1));
+                ((BookPlayer*)pPlayer)->PlayerCharacter_SetActorBaseValue(stat, BSMAX_00647b70(oldValue9 - 1, 1));
             }
-            newValue = ((BookPlayer*)g_thePlayer)->values.GetValue(stat);
+            newValue = ((BookPlayer*)pPlayer)->values.GetValue(stat);
         }
         if (oldValue9 != newValue)
         {

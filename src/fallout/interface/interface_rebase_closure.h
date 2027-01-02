@@ -37,5 +37,5 @@ class AutoMemContext
 FNV_STATIC_ASSERT(sizeof(MEM_CONTEXT) == 4);
 FNV_STATIC_ASSERT(sizeof(AutoMemContext) == 4);
 FNV_STATIC_ASSERT(offsetof(InterfaceManager, fScreenAspectRatio) == 0x4D0);
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #endif

@@ -2225,7 +2225,7 @@ bool __cdecl ImpactMixer_GetGunshotsInitialized();
 bool __fastcall PlayerCharacter_IsActually3rdPerson(void* p);
 unsigned int __cdecl Cmd_GetSessionTime_Execute();
 bool __cdecl SoundDistanceTest(void* apSound, LocalVec3 aLoc, float aMod);
-extern Player* DAT_011dea3c;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern LocalVec3 DAT_011f426c;
 extern const float DAT_01016970;
 extern SettingObj DAT_011dd008;
@@ -2247,7 +2247,7 @@ void __cdecl ImpactMixer_PlayGunshot(Weap* apWeapon, VObj1d0* apSource, ListObj*
     LocalVec3 jvec = DAT_011f426c;
     bool ib15 = false;
     int iflags = 0;
-    bool kb52 = !PlayerCharacter_IsActually3rdPerson(DAT_011dea3c);
+    bool kb52 = !PlayerCharacter_IsActually3rdPerson(pPlayer);
     bool b83d = false;
     ::NiPoint3 cpt;
     float ef60 = DAT_01016970;
@@ -2264,11 +2264,11 @@ void __cdecl ImpactMixer_PlayGunshot(Weap* apWeapon, VObj1d0* apSource, ListObj*
     unsigned char qb75 = 0;
     unsigned char cg59 = 0;
     unsigned char sb0d = 0;
-    if (DAT_011dea3c->FUN_008d6f30() != 0)
+    if (pPlayer->FUN_008d6f30() != 0)
     {
-        if (DAT_011dea3c->FUN_008d6f30()->FUN_00425fd0())
+        if (pPlayer->FUN_008d6f30()->FUN_00425fd0())
         {
-            if (!DAT_011dea3c->FUN_008d6f30()->FUN_00454b10())
+            if (!pPlayer->FUN_008d6f30()->FUN_00454b10())
             {
                 cf38 = *DAT_011dd008.Setting_Float_00403e20();
                 if68 = *DAT_011dd034.Setting_Float_00403e20();
@@ -2280,11 +2280,11 @@ void __cdecl ImpactMixer_PlayGunshot(Weap* apWeapon, VObj1d0* apSource, ListObj*
     if (abPlayer)
     {
         iflags = iflags | 0x200000;
-        if (DAT_011dea3c->FUN_008d8520() != 0)
+        if (pPlayer->FUN_008d8520() != 0)
         {
-            if (DAT_011dea3c->FUN_008d8520()->VCall148() != 0)
+            if (pPlayer->FUN_008d8520()->VCall148() != 0)
             {
-                ProcResult* res84 = (ProcResult*)DAT_011dea3c->FUN_008d8520()->VCall148();
+                ProcResult* res84 = (ProcResult*)pPlayer->FUN_008d8520()->VCall148();
                 if (res84 != 0)
                 {
                     if (res84->HasEffect(11) || res84->HasEffect(16))
@@ -2366,7 +2366,7 @@ void __cdecl ImpactMixer_PlayGunshot(Weap* apWeapon, VObj1d0* apSource, ListObj*
                 {
                     mentry3c = &DAT_011dd9e8[ai];
                 }
-                if (!abPlayer || DAT_011dd9e8[ai].f18 == DAT_011dea3c)
+                if (!abPlayer || DAT_011dd9e8[ai].f18 == pPlayer)
                     continue;
                 if (tentry64 == 0)
                 {
@@ -2613,7 +2613,7 @@ struct ProcessRegistry
     MobileObjectProcessArray* FUN_00717e50();
 };
 extern ProcessRegistry DAT_011e0e80;
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct CasterUpdate : BE, BCaster_S
 {
     void UpdateCasters();
@@ -2649,8 +2649,8 @@ void CasterUpdate::UpdateCasters()
         else if (pMagicProjectile2)
             pMagicProjectile2->UpdateCaster(this);
     }
-    if (g_thePlayer)
-        g_thePlayer->Actor_CheckDeletedCaster(this);
+    if (pPlayer)
+        pPlayer->Actor_CheckDeletedCaster(this);
 }
 
 namespace fnv_0082cf80 {

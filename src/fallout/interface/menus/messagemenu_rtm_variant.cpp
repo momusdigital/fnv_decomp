@@ -79,7 +79,7 @@ struct GlobalObject_00869f00
 struct GlobalObject_007ab610;
 struct PC7d;
 extern GlobalObject_007ab610 g_011da524;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 char __cdecl FUN_00703fa0();
 int __fastcall FUN_00778930(const TESObjectREFR*);
 
@@ -112,7 +112,7 @@ void BSSimpleArray_UpdateState_007aae70()
             ((PerkActivationEntry*)((BSSimpleArray<unsigned int, 1024>*)&g_011da524)->GetAt(static_cast<int>(ibuttonClicked)))->pRef);
         ((PerkActivationEntry*)((BSSimpleArray<unsigned int, 1024>*)&g_011da524)
                                   ->GetAt(static_cast<int>(ibuttonClicked)))
-            ->pRef->Activate((TESObjectREFR*)g_thePlayer, false, (TESBoundObject*)0, icount);
+            ->pRef->Activate((TESObjectREFR*)pPlayer, false, (TESBoundObject*)0, icount);
     }
     ((GlobalObject_00869f00*)&g_011da524)->Clear(true);
 }

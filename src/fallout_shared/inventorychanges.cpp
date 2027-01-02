@@ -4654,7 +4654,7 @@ int Changes::InventoryChanges_GetLeveledCalculatedBaseObject(TESLevItem* apLevel
 }  // namespace fnv_004cba70
 
 extern const double DAT_01020758;
-extern char* DAT_011dea3c;
+extern char* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern char DAT_01183128[];
 extern char DAT_01183a34[];
 
@@ -4710,13 +4710,13 @@ float InventoryChanges::GetEquippedWeight(Actor* apOwner)
                 if (weightModifier >= DAT_01020758)
                 {
                     float factor = 1.0f;
-                    FUN_005e58f0(0x49, DAT_011dea3c, &factor);
+                    FUN_005e58f0(0x49, pPlayer_View, &factor);
                     weightModifier *= factor;
                 }
             }
             else
             {
-                weightModifier = FUN_0048ebc0(form, PlayerCharacter_IsHardcore(DAT_011dea3c));
+                weightModifier = FUN_0048ebc0(form, PlayerCharacter_IsHardcore(pPlayer_View));
             }
             int count = GetObjectCount(item->FUN_0044ddc0());
             if (form->FUN_00401170() == 0x18)
@@ -5852,8 +5852,8 @@ void InventorySlot::InventoryChanges_SetHotKeyItem(RefSlot* apItem, ExtraDataLis
     AutoMemContext change(MEM_CONTEXT_MEM_CONTEXT_INVENTORY, true, g_inventoryChangesSourceFilename, 1974);
     if (!apItem || aiKey < 0 || aiKey > 7)
         return;
-    if (((PlayerSlot*)DAT_011dea3c)->GetAtIfValid(aiKey))
-        ((PlayerSlot*)DAT_011dea3c)->PlayerCharacter_SetAmmoForHotKey(aiKey, 0);
+    if (((PlayerSlot*)pPlayer_View)->GetAtIfValid(aiKey))
+        ((PlayerSlot*)pPlayer_View)->PlayerCharacter_SetAmmoForHotKey(aiKey, 0);
     InventoryChanges_RemoveHotKeyItem(apItem, -1);
     ChangeSlot* context = FUN_004bfba0(apItem->FUN_0044ddc0(), 1, 0);
     if (context)
@@ -6790,12 +6790,12 @@ void EquipInv::AddItemToInventory(EquipForm* apObject, int aiNumber, EquipActor*
                         anim7->Animation_SetAttackSpeed(speed6);
                 }
             }
-            if (apActor == ((EquipActor*)DAT_011dea3c) || !apActor->process->v474(1))
+            if (apActor == ((EquipActor*)pPlayer_View) || !apActor->process->v474(1))
             {
                 if (equipped)
                 {
-                    if (apActor == ((EquipActor*)DAT_011dea3c))
-                        ((EquipActor*)DAT_011dea3c)->SetField1F0(equipped->form);
+                    if (apActor == ((EquipActor*)pPlayer_View))
+                        ((EquipActor*)pPlayer_View)->SetField1F0(equipped->form);
                     else if (AILinearTaskThreadManager_ShouldQueue3DTask() && apActor != TESObjectREFR_GetBackgroundLoadingRef())
                         FUN_004537b0()->TaskQueueInterface_QueueAttachWeapon(apActor, equipped->form);
                     else
@@ -7283,7 +7283,7 @@ struct W20Ref
     float GetScale();
     bool TESObjectREFR_GetRefPersists_005653d0();
 };
-extern W20Ref* g_thePlayer;
+extern W20Ref* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct W20Inventory
 {
     W20EntryList* entries;
@@ -7373,7 +7373,7 @@ void W20Inventory::InventoryChanges_AddItem_0(W20Ref* apObject, int ainumber, in
         e->ExtraDataList_CopyListForContainer(apObject->GetExtra(), false);
         if (apObject->BGSSaveFormBuffer_GetForm()->FNV_GetFormType() != 41 && (!weapon || !weapon->TESObjectWEAP_IsThrownWeapon()))
             e->ExtraDataList_SetScale(apObject->GetScale());
-        if (e->GetOwner() == (W20Form*)g_thePlayer && owner == (W20Ref*)g_thePlayer)
+        if (e->GetOwner() == (W20Form*)pPlayer_View2 && owner == (W20Ref*)pPlayer_View2)
             e->ExtraDataList_RemoveOwnership();
     }
     if (abWearit)
@@ -7717,7 +7717,7 @@ struct AddInventory
     AddContainer* FUN_004bffb0();
     void InventoryChanges_AddItem(AddForm*, AddExtra*, int);
 };
-extern AddRef* addPlayer;
+extern AddRef* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: addPlayer)
 extern float DAT_01012054;
 bool __cdecl Interface_ContainerIsBarter();
 bool __cdecl Interface_ContainerIsRecipe();
@@ -7748,7 +7748,7 @@ void AddInventory::InventoryChanges_AddItem(AddForm* apObject, AddExtra* pextra,
     AddEntry* entry2 = FUN_004bfba0(apObject, 1, 0);
     bool result5 = true;
     bool equipped = false;
-    if (pextra && pextra->ExtraDataList_GetOwner() == addPlayer && owner == addPlayer)
+    if (pextra && pextra->ExtraDataList_GetOwner() == pPlayer_View3 && owner == pPlayer_View3)
         pextra->ExtraDataList_RemoveOwnership();
     AddRef* actor11 = 0;
     if (owner && owner->isActor())
@@ -9356,7 +9356,7 @@ struct MoveOwner
     void* TESObjectREFR_GetOwner();
     unsigned int Actor_GetPickUpSoundName(TESBoundObject*, bool, bool);
 };
-extern MoveOwner* inventoryPlayer;
+extern MoveOwner* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: inventoryPlayer)
 struct MoveFilterResult
 {
     bool BSSimpleList_TESLevSpell_IsInList();
@@ -9420,7 +9420,7 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
             base5 = base5->FUN_00726070();
             continue;
         }
-        if (reinterpret_cast<MoveForm*>(form3)->IsQuestItem() && apRef == inventoryPlayer)
+        if (reinterpret_cast<MoveForm*>(form3)->IsQuestItem() && apRef == pPlayer)
         {
             MoveItem* quest = FUN_004bfba0(form3, 1, 0);
             if (quest && quest->ItemChange_GetWorn(false))
@@ -9551,7 +9551,7 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
                         }
                         else
                             kCreateReferenceCallAddr(apRef, form3, abStealing, countScope2, 0, 0, apStolenContainer, 0, 0, true, 0, 0);
-                        if (apStolenContainer == inventoryPlayer)
+                        if (apStolenContainer == pPlayer)
                         {
                             if (form3 && !abSilent)
                             {
@@ -9578,13 +9578,13 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
                                     DispatchMessageToSink(
                                         messageScope1.String(), 0,
                                         "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
-                                        false ? 0 : inventoryPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0, 0);
+                                        false ? 0 : pPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0, 0);
                                     break;
                                 case 24:
                                     DispatchMessageToSink(
                                         messageScope1.String(), 0,
                                         "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
-                                        false ? 0 : inventoryPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0, 0);
+                                        false ? 0 : pPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0, 0);
                                     break;
                                 }
                             }
@@ -9616,7 +9616,7 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
             if ((!infoScope2 || infoScope2->TESBipedModelForm_GetPlayable()) &&
                 (itemScope6->FUN_004bcb70() || !FUN_004bffb0() || !FUN_004bffb0()->FUN_00481eb0(itemScope6->form)))
             {
-                if (reinterpret_cast<MoveForm*>(itemScope6->FUN_0044ddc0())->IsQuestItem() && apRef == inventoryPlayer)
+                if (reinterpret_cast<MoveForm*>(itemScope6->FUN_0044ddc0())->IsQuestItem() && apRef == pPlayer)
                 {
                     if (itemScope6 && itemScope6->ItemChange_GetWorn(false))
                     {
@@ -9654,7 +9654,7 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
                                     kCreateReferenceCallAddr(apRef, form3, abStealing, itemScope6->count, 0, 0, apStolenContainer, 0, 0,
                                                  true, 0, itemScope6);
                                     removedItem5 = true;
-                                    if (apStolenContainer == inventoryPlayer)
+                                    if (apStolenContainer == pPlayer)
                                     {
                                         if (form3 && !abSilent)
                                         {
@@ -9683,14 +9683,14 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
                                                 DispatchMessageToSink(
                                                     messageScope2.String(), 0,
                                                     "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
-                                                    false ? 0 : inventoryPlayer->Actor_GetPickUpSoundName(form3, true, false),
+                                                    false ? 0 : pPlayer->Actor_GetPickUpSoundName(form3, true, false),
                                                     DAT_010162c0, 0);
                                                 break;
                                             case 24:
                                                 DispatchMessageToSink(
                                                     messageScope2.String(), 0,
                                                     "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
-                                                    false ? 0 : inventoryPlayer->Actor_GetPickUpSoundName(form3, true, false),
+                                                    false ? 0 : pPlayer->Actor_GetPickUpSoundName(form3, true, false),
                                                     DAT_010162c0, 0);
                                                 break;
                                             }
@@ -9755,7 +9755,7 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
                                     kCreateReferenceCallAddr(apRef, form3, abStealing, extraScope3->ExtraDataList_GetCount(), extraScope3, 0,
                                                  apStolenContainer, 0, 0, true, 0, itemScope6);
                                     removedItem5 = true;
-                                    if (apStolenContainer == inventoryPlayer)
+                                    if (apStolenContainer == pPlayer)
                                     {
                                         if (form3 && !abSilent)
                                         {
@@ -9784,14 +9784,14 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
                                                 DispatchMessageToSink(
                                                     messageScope3.String(), 0,
                                                     "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
-                                                    false ? 0 : inventoryPlayer->Actor_GetPickUpSoundName(form3, true, false),
+                                                    false ? 0 : pPlayer->Actor_GetPickUpSoundName(form3, true, false),
                                                     DAT_010162c0, 0);
                                                 break;
                                             case 24:
                                                 DispatchMessageToSink(
                                                     messageScope3.String(), 0,
                                                     "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
-                                                    false ? 0 : inventoryPlayer->Actor_GetPickUpSoundName(form3, true, false),
+                                                    false ? 0 : pPlayer->Actor_GetPickUpSoundName(form3, true, false),
                                                     DAT_010162c0, 0);
                                                 break;
                                             }
@@ -9815,7 +9815,7 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
                             kCreateReferenceCallAddr(apRef, form3, abStealing, countScope4, 0, 0, apStolenContainer, 0, 0, true, 0,
                                          removedItem5 ? 0 : itemScope6);
                             change = head;
-                            if (apStolenContainer == inventoryPlayer)
+                            if (apStolenContainer == pPlayer)
                             {
                                 if (form3 && !abSilent)
                                 {
@@ -9843,14 +9843,14 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
                                         DispatchMessageToSink(
                                             messageScope4.String(), 0,
                                             "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
-                                            false ? 0 : inventoryPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0,
+                                            false ? 0 : pPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0,
                                             0);
                                         break;
                                     case 24:
                                         DispatchMessageToSink(
                                             messageScope4.String(), 0,
                                             "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
-                                            false ? 0 : inventoryPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0,
+                                            false ? 0 : pPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0,
                                             0);
                                         break;
                                     }
@@ -9881,7 +9881,7 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
                         int countScope5 = itemScope6->FUN_00726070();
                         kCreateReferenceCallAddr(apRef, form3, abStealing, itemScope6->FUN_00726070(), extraScope8, 0, apStolenContainer,
                                      0, 0, true, 0, removedItem5 ? 0 : itemScope6);
-                        if (apStolenContainer == inventoryPlayer)
+                        if (apStolenContainer == pPlayer)
                         {
                             if (form3 && !abSilent)
                             {
@@ -9908,13 +9908,13 @@ float InventoryMove::InventoryChanges_RemoveAllItems(MoveOwner* apRef, MoveOwner
                                     DispatchMessageToSink(
                                         messageScope5.String(), 0,
                                         "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
-                                        false ? 0 : inventoryPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0, 0);
+                                        false ? 0 : pPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0, 0);
                                     break;
                                 case 24:
                                     DispatchMessageToSink(
                                         messageScope5.String(), 0,
                                         "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds",
-                                        false ? 0 : inventoryPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0, 0);
+                                        false ? 0 : pPlayer->Actor_GetPickUpSoundName(form3, true, false), DAT_010162c0, 0);
                                     break;
                                 }
                             }
@@ -10026,7 +10026,7 @@ float WeightInventory::InventoryChanges_GetInventoryWeight(bool abIsHardcore)
                     if (valueA >= 10.0)
                     {
                         float multiplier = 1.0f;
-                        FUN_005e58f0(0x49, DAT_011dea3c, &multiplier);
+                        FUN_005e58f0(0x49, pPlayer_View, &multiplier);
                         valueA *= multiplier;
                     }
                 }
@@ -10065,13 +10065,13 @@ float WeightInventory::InventoryChanges_GetInventoryWeight(bool abIsHardcore)
                     if (valueA >= 10.0)
                     {
                         float multiplier = 1.0f;
-                        FUN_005e58f0(0x49, DAT_011dea3c, &multiplier);
+                        FUN_005e58f0(0x49, pPlayer_View, &multiplier);
                         valueA *= multiplier;
                     }
                     if (resultB >= 10.0)
                     {
                         float multiplier = 1.0f;
-                        FUN_005e58f0(0x49, DAT_011dea3c, &multiplier);
+                        FUN_005e58f0(0x49, pPlayer_View, &multiplier);
                         resultB *= multiplier;
                     }
                 }
@@ -10849,7 +10849,7 @@ void CleanupInventory::InventoryChanges_ClearAllChangeItems()
                             }
                         }
                     }
-                    inventory = reinterpret_cast<CleanupReference*>(DAT_011dea3c)->BSFile_GetDevice()->FUN_00418520();
+                    inventory = reinterpret_cast<CleanupReference*>(pPlayer_View)->BSFile_GetDevice()->FUN_00418520();
                     if (inventory)
                     {
                         CleanupItem* playerEntry = inventory->FUN_004bfba0(node->FUN_0044ddc0(), 1, 0);
@@ -13691,7 +13691,7 @@ int Transfer4c37C37This::kCreateReferenceCallAddr(Transfer4c37C37Obj* apSource, 
     Transfer4c37NewObj* transferEntry7 = 0;
     bool updateWeapon9 = 0;
     Transfer4c37C37Obj* playerSource2 = 0;
-    if (apSource->Vcall100() && apSource == (Transfer4c37C37Obj*)DAT_011dea3c)
+    if (apSource->Vcall100() && apSource == (Transfer4c37C37Obj*)pPlayer_View)
         playerSource2 = apSource;
     if (playerSource2 != 0)
     {
@@ -13750,7 +13750,7 @@ int Transfer4c37C37This::kCreateReferenceCallAddr(Transfer4c37C37Obj* apSource, 
     (void)negativeBaseCount13;
     if (baseCount48 < 0)
     {
-        if (apTarget != (Transfer4c37C37Form*)DAT_011dea3c)
+        if (apTarget != (Transfer4c37C37Form*)pPlayer_View)
             return 0;
     }
     if ((itemChange7 != 0 && itemChange7->m04 != 0 && itemChange7->m04 + baseCount48 == 0) ||
@@ -14372,7 +14372,7 @@ int Transfer4c37C37This::kCreateReferenceCallAddr(Transfer4c37C37Obj* apSource, 
                         dc_dc = (void*)apSource->TESObjectREFR_GetOwner();
                     }
                     if (p2 != 0 && !TESContainer_IsGold(p1) &&
-                        (FUN_00401170(p1) != 0x29 || apTarget != (Transfer4c37C37Form*)DAT_011dea3c))
+                        (FUN_00401170(p1) != 0x29 || apTarget != (Transfer4c37C37Form*)pPlayer_View))
                     {
                         if (apExtra == 0)
                         {
@@ -14383,7 +14383,7 @@ int Transfer4c37C37This::kCreateReferenceCallAddr(Transfer4c37C37Obj* apSource, 
                     }
                     if (apExtra != 0)
                     {
-                        if (apTarget == (Transfer4c37C37Form*)DAT_011dea3c)
+                        if (apTarget == (Transfer4c37C37Form*)pPlayer_View)
                         {
                             if (FUN_00401170(p1) == 0x29)
                                 ((Transfer4c37Obj20*)apExtra)->ExtraDataList_RemoveOwnership();
@@ -14839,7 +14839,7 @@ int Transfer4c37C37This::kCreateReferenceCallAddr(Transfer4c37C37Obj* apSource, 
             }
             if (0 < aiCount)
             {
-                if (FUN_00401170(p1) == 0x31 && apTarget == (Transfer4c37C37Form*)DAT_011dea3c)
+                if (FUN_00401170(p1) == 0x31 && apTarget == (Transfer4c37C37Form*)pPlayer_View)
                 {
                     bool flag_11d = 0;
                     if ((unsigned char)p2 != 0 && item_114 != 0)
@@ -14863,10 +14863,10 @@ int Transfer4c37C37This::kCreateReferenceCallAddr(Transfer4c37C37Obj* apSource, 
                     }
                     if (flag_11d)
                     {
-                        ((Transfer4c37C37Obj*)DAT_011dea3c)->PlayerCharacter_RewardKarma((int)*DAT_011cde20.Setting_Float_00403e20());
+                        ((Transfer4c37C37Obj*)pPlayer_View)->PlayerCharacter_RewardKarma((int)*DAT_011cde20.Setting_Float_00403e20());
                     }
                     int weapon = p1;
-                    ((Transfer4c37C37Obj*)DAT_011dea3c)->PlayerCharacter_AddNote(weapon, 1);
+                    ((Transfer4c37C37Obj*)pPlayer_View)->PlayerCharacter_AddNote(weapon, 1);
                 }
                 else
                 {
@@ -16706,8 +16706,8 @@ bool XHost17::InventoryChanges_RemoveWorn(bool* a0, unsigned int a1, int iCount,
                     {
                         if (*((XNodeE17*)found->pExtraObjectList)->_ref_006815c0() == extra || apExtraList == 0)
                         {
-                            if (apActor == (XActor17*)g_thePlayer)
-                                ((XNPC17*)g_thePlayer)->SetField1F0(0);
+                            if (apActor == (XActor17*)pPlayer_View2)
+                                ((XNPC17*)pPlayer_View2)->SetField1F0(0);
                             TESObjectWEAP* weap = (TESObjectWEAP*)a1;
                             if (TESObjectWEAP_IsThrownWeapon(weap))
                                 weapon3 = true;
@@ -17388,7 +17388,7 @@ void InventoryClean::InventoryChanges_CleanUpBadData()
                 }
             }
 
-            if (itemScope4Local28 && TESContainer_IsGold(formScope7) && owner == inventoryPlayer && itemScope4Local28->head)
+            if (itemScope4Local28 && TESContainer_IsGold(formScope7) && owner == pPlayer && itemScope4Local28->head)
             {
                 CleanNode* nodeScope9 = itemScope4Local28->head;
                 while (nodeScope9 && *nodeScope9->FUN_006815c0())
@@ -17477,7 +17477,7 @@ void InventoryClean::InventoryChanges_CleanUpBadData()
             {
                 CleanExtra* wornScope25 = 0;
 
-                if (owner == inventoryPlayer)
+                if (owner == pPlayer)
                 {
                     CleanNode* nodeScope26 = itemScope4Local28->Modelloader_GetReferencedThis();
                     while (nodeScope26 && *nodeScope26->FUN_006815c0())
@@ -17740,7 +17740,7 @@ void InventoryClean::InventoryChanges_CleanUpBadData()
                 baseCountScope62 = FUN_004bffb0()->FUN_00482a90(itemScope39->form);
             CleanExtra* wornScope5 = 0;
 
-            if (owner == inventoryPlayer)
+            if (owner == pPlayer)
             {
                 CleanNode* nodeScope64 = itemScope39->Modelloader_GetReferencedThis();
                 while (nodeScope64 && *nodeScope64->FUN_006815c0())
@@ -17788,7 +17788,7 @@ void InventoryClean::InventoryChanges_CleanUpBadData()
             }
         }
 
-        if (itemScope39 && TESContainer_IsGold(formScope7) && owner == inventoryPlayer && itemScope39->head)
+        if (itemScope39 && TESContainer_IsGold(formScope7) && owner == pPlayer && itemScope39->head)
         {
             CleanNode* nodeScope72 = itemScope39->head;
             while (nodeScope72 && *nodeScope72->FUN_006815c0())
@@ -18070,7 +18070,7 @@ bool ExtractArgs(const ScriptParameter*, const char*, unsigned int*, TESObjectRE
 bool QueueUIMessage(const char*, int, const char*, const char*, float, bool);
 
 struct W20Ref;
-extern W20Ref* g_thePlayer;
+extern W20Ref* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern const char DAT_01012058[];
 extern const char g_011cba4c_arg1[];
 extern StartMenu g_011d3114;
@@ -18204,7 +18204,7 @@ bool Cmd_RemoveItem_Execute(ScriptParameter* paramInfo, char* scriptData, TESObj
                         reinterpret_cast<Target_5b4e90*>(reinterpret_cast<char*>(pActor) + 0x94)
                             ->MagicTarget_Dispel_008248e0(pObject, true);
                     pActor->RemoveItem((TESForm*)pObject, pExtra, iRemove, 0, 0, 0, 0, 0, 1, 0);
-                    if (pActor == reinterpret_cast< ::Actor*>(::g_thePlayer))
+                    if (pActor == reinterpret_cast< ::Actor*>(::pPlayer_View2))
                     {
                         if (!iNoMessage)
                         {
@@ -18233,7 +18233,7 @@ bool Cmd_RemoveItem_Execute(ScriptParameter* paramInfo, char* scriptData, TESObj
                                     sMessage, 0, g_011cba4c_arg1,
                                     iNoMessage
                                         ? 0
-                                        : reinterpret_cast<Player_5b4e90*>(::g_thePlayer)->Actor_GetPickUpSoundName(pObject, 0, 0),
+                                        : reinterpret_cast<Player_5b4e90*>(::pPlayer_View2)->Actor_GetPickUpSoundName(pObject, 0, 0),
                                     2.0f, false);
                                 break;
                             case 0x18:
@@ -18241,7 +18241,7 @@ bool Cmd_RemoveItem_Execute(ScriptParameter* paramInfo, char* scriptData, TESObj
                                     sMessage, 0, g_011cba4c_arg1,
                                     iNoMessage
                                         ? 0
-                                        : reinterpret_cast<Player_5b4e90*>(::g_thePlayer)->Actor_GetPickUpSoundName(pObject, 0, 0),
+                                        : reinterpret_cast<Player_5b4e90*>(::pPlayer_View2)->Actor_GetPickUpSoundName(pObject, 0, 0),
                                     2.0f, false);
                                 break;
                             }

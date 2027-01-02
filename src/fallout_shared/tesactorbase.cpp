@@ -36,7 +36,7 @@ extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 
 extern ProcessLists g_kProcessLists;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern "C" void* DAT_01047670;
 
 // @fnv 0x0048cee0
@@ -113,10 +113,10 @@ void TESActorBase::Reset3DForLoadedActors(bool acResetFlags)
     g_kProcessLists.IterateMobs(&mobIter);
     mobIter.FUN_006ecd40(1);
     g_kProcessLists.IterateMobs(&mobIter);
-    if (g_thePlayer->GetActorBase() == this)
+    if (pPlayer->GetActorBase() == this)
     {
-        if (g_thePlayer->GetProcess())
-            g_thePlayer->GetProcess()->ResetActorModel((RESET_3D_FLAGS)acResetFlags);
+        if (pPlayer->GetProcess())
+            pPlayer->GetProcess()->ResetActorModel((RESET_3D_FLAGS)acResetFlags);
     }
 }
 
@@ -211,7 +211,7 @@ bool TESActorBase::IsImmobile()
 // pdb: TESActorBase::GetBodyPartData | TESActorBase.obj | debug, upstream name already matches, high
 BGSBodyPartData* __fastcall TESActorBase_GetBodyPartData(TESActorBase* apActorBase)
 {
-    if (BGSBodyPartData::ms_pBodyPartDataInstance && apActorBase == g_thePlayer->GetActorBase())
+    if (BGSBodyPartData::ms_pBodyPartDataInstance && apActorBase == pPlayer->GetActorBase())
         return BGSBodyPartData::ms_pBodyPartDataInstance;
     return BGSBodyPartData::ms_pBodyPartData;
 }

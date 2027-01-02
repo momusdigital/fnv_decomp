@@ -59,7 +59,7 @@ class BSAudioSoundHandle
     bool FUN_00ad8b60(float, float, float);
 };
 
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 BGSOpenCloseForm* GetOpenCloseForm(TESForm*);
 // Folded accessor at 0x00407840; the shared door has no secondary-sound getter.
 TESSound* __fastcall GetDoorSecondarySound(TESObjectDOOR*);
@@ -120,7 +120,7 @@ void BGSOpenCloseForm_HandleActivate(TESObjectREFR* apItemActivated, TESObjectRE
                             apItemActivated->CloseReference(OBJECT_ACTION_OBJECT_ACTION_OPEN);
                         }
                         if (!*DAT_011c4c64.Bool() && apActionRef && apActionRef->IsActor() &&
-                            apActionRef != _g_thePlayer && apItemActivated->GetNiNode())
+                            apActionRef != pPlayer && apItemActivated->GetNiNode())
                         {
                             bool bSkip = true;
                             if (static_cast<const TESForm*>(apItemActivated->GetObjectReference())->GetFormType() == ENUM_FORM_ID_DOOR_ID)
@@ -149,7 +149,7 @@ void BGSOpenCloseForm_HandleActivate(TESObjectREFR* apItemActivated, TESObjectRE
                         if (p28)
                         {
                             BSAudioSoundHandle h;
-                            if (apActionRef == _g_thePlayer)
+                            if (apActionRef == pPlayer)
                             {
                                 h.ExtraDataList_GetSound(&((BSAudio2*)BSAudioS_::GetSingleton())
                                                     ->GetSoundHandleByFormID_00ad73b0(p28->GetHavokWorldObjectCountInSceneGraph_0084e3a0(0x80000121u)));
@@ -165,11 +165,11 @@ void BGSOpenCloseForm_HandleActivate(TESObjectREFR* apItemActivated, TESObjectRE
                         }
                         ExtraDataList_SetOpenCloseActivateRef(apItemActivated->GetExtraData(), reinterpret_cast<const LinkedReferenceArgument&>(apActionRef));
                         apItemActivated->MarkAsModified(0x80000000u);
-                        if (p2c == pSeqA && apActionRef == _g_thePlayer)
+                        if (p2c == pSeqA && apActionRef == pPlayer)
                         {
                             BGSOpenCloseForm* pOCF = GetOpenCloseForm(apItemActivated->GetObjectReference());
                             if (pOCF && pOCF->GetBlockActivatesWhileOpening())
-                                ((RefX*)_g_thePlayer)->SetQuickKeysEnabled(1);
+                                ((RefX*)pPlayer)->SetQuickKeysEnabled(1);
                         }
                     }
                 }

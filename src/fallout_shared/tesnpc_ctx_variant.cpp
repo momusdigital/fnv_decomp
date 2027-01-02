@@ -21,7 +21,7 @@
 #include "../../include/NiControllerManager.h"
 
 class PlayerCharacter;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 class ActorAnimData
 {
 public:
@@ -240,8 +240,8 @@ void TESNPC::LoadFaceGen(Actor* apCharacter)
         {
             NiNode* pParent = 0;
             ResetFaceGen();
-            bool bWasFirstPerson = ((FUN_004eaf60_shell*)g_thePlayer)->PlayerCharacter_Is3rdPerson();
-            ((PlayerFace*)g_thePlayer)->PlayerCharacter_SetFirstPerson(false);
+            bool bWasFirstPerson = ((FUN_004eaf60_shell*)pPlayer)->PlayerCharacter_Is3rdPerson();
+            ((PlayerFace*)pPlayer)->PlayerCharacter_SetFirstPerson(false);
             if (pNode && bPrevHadRace != bNowHasRace)
             {
                 pParent = (NiNode*)((FUN_009611e0_shell*)apCharacter->TESObjectREFR::Get3DSimple())->NiAVObject_GetParent();
@@ -267,14 +267,14 @@ void TESNPC::LoadFaceGen(Actor* apCharacter)
                 }
                 pParent->AttachChildInAvailableSlot((NiAVObject*)pNew3D, true);
                 DAT_011c5cb4 = false;
-                if (apCharacter == (Actor*)g_thePlayer)
-                    ((PlayerFace*)g_thePlayer)->PlayerCharacter_Setup3rdPerson3D(pNew3D, false);
+                if (apCharacter == (Actor*)pPlayer)
+                    ((PlayerFace*)pPlayer)->PlayerCharacter_Setup3rdPerson3D(pNew3D, false);
                 apCharacter->AnimateNiNode();
                 MiddleHighProcess* pProcess = dynamic_cast<MiddleHighProcess*>(apCharacter->GetProcess());
                 if (pProcess)
                     pProcess->ApplyProcessLevelChange(apCharacter);
             }
-            ((PlayerFace*)g_thePlayer)->PlayerCharacter_SetFirstPerson(!bWasFirstPerson);
+            ((PlayerFace*)pPlayer)->PlayerCharacter_SetFirstPerson(!bWasFirstPerson);
         }
     }
 }

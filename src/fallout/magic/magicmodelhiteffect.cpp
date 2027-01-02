@@ -50,8 +50,8 @@ bool MagicModelHitEffect::Init()
     {
         if (this->pTarget->GetNiNode())
         {
-            if (this->pTarget == reinterpret_cast<TESObjectREFR*>(g_thePlayer))
-                this->b3rdPerson = g_thePlayer->PlayerCharacter_Is3rdPerson();
+            if (this->pTarget == reinterpret_cast<TESObjectREFR*>(pPlayer))
+                this->b3rdPerson = pPlayer->PlayerCharacter_Is3rdPerson();
 
             if (this->pFilename)
             {
@@ -712,10 +712,10 @@ struct MagicHitEffectNodeAttacher
 void MagicModelHitEffect::AttachToTarget()
 {
     Node505* node = 0;
-    if (pTarget == reinterpret_cast<TESObjectREFR*>(g_thePlayer))
+    if (pTarget == reinterpret_cast<TESObjectREFR*>(pPlayer))
     {
-        b3rdPerson = g_thePlayer->PlayerCharacter_Is3rdPerson();
-        node = reinterpret_cast<Node505*>(g_thePlayer->PlayerCharacter_Get3D_00950bb0(0));
+        b3rdPerson = pPlayer->PlayerCharacter_Is3rdPerson();
+        node = reinterpret_cast<Node505*>(pPlayer->PlayerCharacter_Get3D_00950bb0(0));
     }
     else
     {

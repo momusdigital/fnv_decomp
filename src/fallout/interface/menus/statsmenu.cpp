@@ -156,7 +156,7 @@ public:
 
 #include "../../../statsmenu_types_MiscStatManager__MiscStatID.h"
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 #include "../../../../include/FORenderedMenu.h"
 #include "../../../../include/GO.h"
@@ -239,7 +239,7 @@ int StatsMenu::GetTraitForValue(ActorValue::Index value)
 void StatsMenu::UpdatePlayerTitle()
 {
     if (ms_pInventoryMenu && ms_pInventoryMenu->pTiles[37])
-        ms_pInventoryMenu->pTiles[37]->Set(0xFC4, TESActorBaseData::GetActorDisplayName(g_thePlayer), true);
+        ms_pInventoryMenu->pTiles[37]->Set(0xFC4, TESActorBaseData::GetActorDisplayName(pPlayer), true);
 }
 // @fnv 0x007dda60
 // pdb: StatsMenu::ClearPerks | StatsMenu.obj | debug, upstream name already matches, high
@@ -289,8 +289,8 @@ void StatsMenu::SPECIALUpdateFn(Tile* apTile, ActorValue::Index aeIndex)
             int current;
             int permanent;
         } values;
-        values.current = g_thePlayer->GetActorValueAsInteger(aeIndex);
-        values.permanent = g_thePlayer->GetPermanentActorValue(aeIndex);
+        values.current = pPlayer->GetActorValueAsInteger(aeIndex);
+        values.permanent = pPlayer->GetPermanentActorValue(aeIndex);
         apTile->Set(0x1005, values.current);
         if (values.permanent == values.current)
             apTile->Set(0x1004, 0);
@@ -409,10 +409,10 @@ void __cdecl UpdateActorValueTile(Tile* apTile, ActorValue::Index aeIndex)
 {
     if (apTile)
     {
-        int ival = g_thePlayer->GetActorValueAsInteger(aeIndex);
-        int ibase = g_thePlayer->GetPermanentActorValue(aeIndex);
-        float fderivedVal = AiFormulas_AVDeriveSkill((ActorValueOwner*)g_thePlayer, aeIndex, false);
-        float fderivedBase = AiFormulas_AVDeriveSkill((ActorValueOwner*)g_thePlayer, aeIndex, true);
+        int ival = pPlayer->GetActorValueAsInteger(aeIndex);
+        int ibase = pPlayer->GetPermanentActorValue(aeIndex);
+        float fderivedVal = AiFormulas_AVDeriveSkill((ActorValueOwner*)pPlayer, aeIndex, false);
+        float fderivedBase = AiFormulas_AVDeriveSkill((ActorValueOwner*)pPlayer, aeIndex, true);
         int idelta = (ival - ibase) + TruncateFloatToInt(fderivedVal - fderivedBase);
 
         apTile->Set(0x1005, ival);
@@ -456,7 +456,7 @@ int __cdecl StatsMenu_GetTargetedBodyPart(void);
 // pdb locals: bIsHardcore, etargetAV
 bool __cdecl StatsMenu_StimpakTargetConditionCallback(int* aHO)
 {
-    bool bIsHardcore = PlayerCharacter_IsHardcore(g_thePlayer);
+    bool bIsHardcore = PlayerCharacter_IsHardcore(pPlayer);
     if (aHO[2] != 0)
     {
         int etargetAV = StatsMenu_GetTargetedBodyPart();
@@ -471,8 +471,8 @@ bool __cdecl StatsMenu_StimpakTargetConditionCallback(int* aHO)
                 etargetAV = 0x10;
             }
         }
-        return ((ActorValueOwner*)((char*)g_thePlayer + 0xa4))->GetActorValue((ActorValue::Index)etargetAV) <
-               ((ActorValueOwner*)((char*)g_thePlayer + 0xa4))->GetPermanentActorValue((ActorValue::Index)etargetAV);
+        return ((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetActorValue((ActorValue::Index)etargetAV) <
+               ((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetPermanentActorValue((ActorValue::Index)etargetAV);
     }
     else
     {
@@ -698,23 +698,23 @@ Tile* StatsMenu_Create()
         ((Tile*)ptile)->Set(0x1006, pstage ? ((Calendar*)pstage)->GetDaysPassed() : 1000);
         BSStringT<char> strtmp;
         const char* pformat = "%d/%d";
-        strtmp.PrintfString(pformat, g_thePlayer->GetActorValue((ActorValue::Index)0x10),
-                       g_thePlayer->GetPermanentActorValue((ActorValue::Index)0x10));
+        strtmp.PrintfString(pformat, pPlayer->GetActorValue((ActorValue::Index)0x10),
+                       pPlayer->GetPermanentActorValue((ActorValue::Index)0x10));
         ptile->Set(0x1009, (const char*)strtmp, true);
-        strtmp.PrintfString(pformat, g_thePlayer->GetActorValue((ActorValue::Index)0xc),
-                       g_thePlayer->GetPermanentActorValue((ActorValue::Index)0xc));
+        strtmp.PrintfString(pformat, pPlayer->GetActorValue((ActorValue::Index)0xc),
+                       pPlayer->GetPermanentActorValue((ActorValue::Index)0xc));
         ptile->Set(0x100a, (const char*)strtmp, true);
-        if (((Actor*)g_thePlayer)->GetLevel() >= *g_011d0c60.Int())
+        if (((Actor*)pPlayer)->GetLevel() >= *g_011d0c60.Int())
         {
             strtmp.PrintfString(DAT_01019f08, g_011d472c.GetMenuTitle());
         }
         else
         {
-            strtmp.PrintfString(pformat, g_thePlayer->GetActorValue((ActorValue::Index)0x18),
-                           ActorValueUtility_statsmenu::GamePlayFormulas_GetRequiredExperiencePoints(((Actor*)g_thePlayer)->GetLevel() + 1));
+            strtmp.PrintfString(pformat, pPlayer->GetActorValue((ActorValue::Index)0x18),
+                           ActorValueUtility_statsmenu::GamePlayFormulas_GetRequiredExperiencePoints(((Actor*)pPlayer)->GetLevel() + 1));
         }
         ptile->Set(0x100b, (const char*)strtmp, true);
-        ptile->Set(0x100c, ((Actor*)g_thePlayer)->GetLevel());
+        ptile->Set(0x100c, ((Actor*)pPlayer)->GetLevel());
         strtmp = "stats_list_template";
         ((LBH*)&StatsMenu::ms_pInventoryMenu->lbSpecial)
             ->Initialize(StatsMenu::ms_pInventoryMenu->pTiles[6], (const char*)strtmp);
@@ -942,22 +942,22 @@ void StatsMenuImpl::UpdateStatEntry(int aeWhich)
     case 16:
         strtmp.PrintfString("Interface\\Stats\\face_%02d.dds", ((StatsMenuHelper*)this)->StatsMenu_GetFaceFileNumber());
         pTiles[24]->Set(0xfcc, strtmp.String(), true);
-        strtmp.PrintfString(pformat, g_thePlayer->GetActorValue((ActorValue::Index)16),
-                       g_thePlayer->GetPermanentActorValue((ActorValue::Index)16));
+        strtmp.PrintfString(pformat, pPlayer->GetActorValue((ActorValue::Index)16),
+                       pPlayer->GetPermanentActorValue((ActorValue::Index)16));
         ((StatsMenuHelper*)this)->FUN_00726070()->Set(GetTraitForValue((ActorValue::Index)16), strtmp.String(), true);
         ((StatsMenuHelper*)this)->StatsMenu_UpdateHealingOptions(0);
         break;
     case 12:
-        strtmp.PrintfString(pformat, g_thePlayer->GetActorValue((ActorValue::Index)12),
-                       g_thePlayer->GetPermanentActorValue((ActorValue::Index)12));
+        strtmp.PrintfString(pformat, pPlayer->GetActorValue((ActorValue::Index)12),
+                       pPlayer->GetPermanentActorValue((ActorValue::Index)12));
         ((StatsMenuHelper*)this)->FUN_00726070()->Set(GetTraitForValue((ActorValue::Index)12), strtmp.String(), true);
         break;
     case 24:
-        if (((Actor*)g_thePlayer)->GetLevel() >= *g_011d0c60.Int())
+        if (((Actor*)pPlayer)->GetLevel() >= *g_011d0c60.Int())
             strtmp.PrintfString("%s", g_011d472c.String());
         else
-            strtmp.PrintfString(pformat, g_thePlayer->GetActorValue((ActorValue::Index)24),
-                           ActorValueUtility_statsmenu::GamePlayFormulas_GetRequiredExperiencePoints(((Actor*)g_thePlayer)->GetLevel() + 1));
+            strtmp.PrintfString(pformat, pPlayer->GetActorValue((ActorValue::Index)24),
+                           ActorValueUtility_statsmenu::GamePlayFormulas_GetRequiredExperiencePoints(((Actor*)pPlayer)->GetLevel() + 1));
         ((StatsMenuHelper*)this)->FUN_00726070()->Set(GetTraitForValue((ActorValue::Index)24), strtmp.String(), true);
         break;
     case 54:
@@ -967,7 +967,7 @@ void StatsMenuImpl::UpdateStatEntry(int aeWhich)
         break;
     case 20: {
         int iresist = MinInt((int)*originalRuntimeFloatSetting1017.Float(),
-                             g_thePlayer->GetActorValueAsInteger((ActorValue::Index)20));
+                             pPlayer->GetActorValueAsInteger((ActorValue::Index)20));
         strtmp.PrintfString("%d%%", iresist);
         pTiles[38]->Set(0xfc4, strtmp.String(), true);
         ((StatsMenuHelper*)this)->StatsMenu_UpdateActiveEffects();
@@ -1007,7 +1007,7 @@ void StatsMenuImpl::UpdateStatEntry(int aeWhich)
             ebar = 23;
         }
         {
-            float fval = g_thePlayer->GetCurrentActorValue((ActorValue::Index)aeWhich) / 100.0;
+            float fval = pPlayer->GetCurrentActorValue((ActorValue::Index)aeWhich) / 100.0;
             strtmp.PrintfString(fval > 0.0 ? "Interface\\Stats\\%s.dds" : "Interface\\Stats\\%s_broken.dds",
                            DAT_011a0a80[aeWhich]);
             pTiles[eimage]->Set(0xfcc, strtmp.String(), true);
@@ -1017,7 +1017,7 @@ void StatsMenuImpl::UpdateStatEntry(int aeWhich)
             break;
         }
     case 23:
-        switch (TESActorBaseData_GetAlignmentForKarma(g_thePlayer->GetCurrentActorValue((ActorValue::Index)23)))
+        switch (TESActorBaseData_GetAlignmentForKarma(pPlayer->GetCurrentActorValue((ActorValue::Index)23)))
         {
         case 1:
             pTiles[36]->Set(0xfcc, "Interface\\Icons\\PipboyImages\\Karma icons\\karma_neutral.dds", true);
@@ -1074,13 +1074,13 @@ extern GlobalObject_0040c150 g_011d2028;
 // pdb locals: strtmp
 void StatsMenu_UpdatePlayerName()
 {
-    if (StatsMenu::ms_pInventoryMenu && g_thePlayer)
+    if (StatsMenu::ms_pInventoryMenu && pPlayer)
     {
         BSStringT<char> strtmp;
-        strtmp.PrintfString("%s - %s %hd", ((Actor*)g_thePlayer)->GetFullName(),
-                       ((MenuActiveS*)&g_011d2028)->GetMenuTitle(), ((Actor*)g_thePlayer)->GetLevel());
+        strtmp.PrintfString("%s - %s %hd", ((Actor*)pPlayer)->GetFullName(),
+                       ((MenuActiveS*)&g_011d2028)->GetMenuTitle(), ((Actor*)pPlayer)->GetLevel());
         StatsMenu::ms_pInventoryMenu->pTiles[27]->Set(0xfc4, (const char*)strtmp, true);
-        ((Menu*)StatsMenu::ms_pInventoryMenu)->FUN_00726070()->Set(0x100c, ((Actor*)g_thePlayer)->GetLevel());
+        ((Menu*)StatsMenu::ms_pInventoryMenu)->FUN_00726070()->Set(0x100c, ((Actor*)pPlayer)->GetLevel());
     }
 }
 }  // namespace fnv_007df4e0
@@ -1108,14 +1108,14 @@ int ConditionMenuMethods::StatsMenu_GetFaceFileNumber()
     float fdmg;
     float fmax;
     int iLevel;
-    for (node = reinterpret_cast<NodeHelper*>(reinterpret_cast<MagicTarget*>((char*)g_thePlayer + 0x94)->GetActiveEffectList()); node && *node->FUN_006815c0();
+    for (node = reinterpret_cast<NodeHelper*>(reinterpret_cast<MagicTarget*>((char*)pPlayer + 0x94)->GetActiveEffectList()); node && *node->FUN_006815c0();
          node = node->FUN_00726070())
     {
         if (((int (__thiscall*)(ActiveEffect*))GetActiveEffectSpellType)(*node->FUN_006815c0()) == 10 && ((ActiveEffect*)*node->FUN_006815c0())->ActiveEffect_IsActive())
             return 10;
     }
-    fmax = (float)((ActorValueOwner*)((char*)g_thePlayer + 0xa4))->GetPermanentActorValue((ActorValue::Index)0x10);
-    fdmg = fmax - ((ActorValueOwner*)((char*)g_thePlayer + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x10);
+    fmax = (float)((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetPermanentActorValue((ActorValue::Index)0x10);
+    fdmg = fmax - ((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x10);
     iLevel = (int)(fdmg / fmax * 5.0);
     if (iLevel < 0)
         iLevel = 0;
@@ -1344,7 +1344,7 @@ int __cdecl StatsMenu_GetTargetedBodyPart();
 // pdb locals: bIsHardcore, etargetAV, eav
 bool __cdecl StatsMenu_DrBagTargetConditionCallback(StatsMenu__HealingOption* aHO)
 {
-    bool bResult = PlayerCharacter_IsHardcore(g_thePlayer);
+    bool bResult = PlayerCharacter_IsHardcore(pPlayer);
     if (aHO->m_pStatusEffect)
     {
         int iIndex = StatsMenu_GetTargetedBodyPart();
@@ -1352,8 +1352,8 @@ bool __cdecl StatsMenu_DrBagTargetConditionCallback(StatsMenu__HealingOption* aH
             return false;
         for (int i = 0x19; i < 0x1f; i++)
         {
-            if (g_thePlayer->GetActorValue((ActorValue::Index)i) <
-                g_thePlayer->GetPermanentActorValue((ActorValue::Index)i))
+            if (pPlayer->GetActorValue((ActorValue::Index)i) <
+                pPlayer->GetPermanentActorValue((ActorValue::Index)i))
                 return true;
         }
     }
@@ -2070,7 +2070,7 @@ struct LimbModifierMenuMethods : StatsMenu
     void StatsMenu_UpdateH20Level();
 };
 
-extern void* g_011dea3c;
+extern void* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_011dea3c)
 extern double g_01017b70, g_01011590, g_0101ff40, g_01064f50, g_01012060, g_01012070;
 float __cdecl FUN_005c5420();
 float __cdecl BSMAX_00404010(float, float);
@@ -2083,7 +2083,7 @@ void LimbModifierMenuMethods::StatsMenu_UpdateH20Level()
 {
     float a = FUN_00726070(0x1008)->FUN_00a011b0() * g_01017b70;
     float c = (-a / g_01011590) + FUN_005c5420() * a;
-    float d = BSMAX_00404010(0.0f, ((ActorValueOwner*)((char*)g_011dea3c + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x49));
+    float d = BSMAX_00404010(0.0f, ((ActorValueOwner*)((char*)pPlayer_View + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x49));
     float e = g_01064f50 - (d + c) / g_01017b70 * g_0101ff40;
     if (d > g_01012060 && d < g_01012070)
         d = 1.0f;
@@ -2094,7 +2094,7 @@ void LimbModifierMenuMethods::StatsMenu_UpdateH20Level()
 
 namespace fnv_007ddd10 {
 
-extern ActorValueOwner* g_011dea3c;
+extern ActorValueOwner* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_011dea3c)
 extern double g_01017b70, g_01011590, g_0101ff40, g_01064f50, g_01012060, g_01012070;
 extern double __cdecl FUN_005c5420();
 extern float __cdecl BSMAX_00404010(float, float);
@@ -2118,7 +2118,7 @@ void SecondaryModifierMenuMethods::StatsMenu_UpdateFODLevel()
     scale = FUN_00726070(0x1008)->FUN_00a011b0() * g_01017b70;
     adjustment = (-scale / g_01011590) + (FUN_005c5420() * scale);
     currentValue =
-        BSMAX_00404010(0.0f, (reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(g_011dea3c) + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x4a));
+        BSMAX_00404010(0.0f, (reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer_View) + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x4a));
     unusedResult = g_01064f50 - (currentValue + adjustment) / g_01017b70 * g_0101ff40;
     if (currentValue > g_01012060 && currentValue < g_01012070)
         currentValue = 1.0f;
@@ -2146,7 +2146,7 @@ void ModifierMenuMethods::UpdateModifierTile()
 {
     float fRange5 = GetTile()->GetFloat(0x1008) * 1000.0;
     float fOffset5 = -fRange5 / 2.0 + FUN_005c5420() * fRange5;
-    float fValue = BSMAX_00404010(0.0f, reinterpret_cast<PlayerCharacter*>(g_thePlayer)->GetCurrentActorValue((ActorValue::Index)0x4b));
+    float fValue = BSMAX_00404010(0.0f, reinterpret_cast<PlayerCharacter*>(pPlayer)->GetCurrentActorValue((ActorValue::Index)0x4b));
     float fAngle2 = 1.5707963267948966 - (fValue + fOffset5) / 1000.0 * 3.1415927410125732;
     if (fValue > gModifierZero && fValue < 1.0)
         fValue = 1.0f;
@@ -2166,7 +2166,7 @@ enum DF920Limb
 DF920Limb& __cdecl operator++(DF920Limb& reLimb);
 int __cdecl DF920LimbToActorValue(int m_iLimbIndex);
 
-extern PlayerCharacter* g_pkDF920Player;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkDF920Player)
 
 class DF920Status
 {
@@ -2188,7 +2188,7 @@ void LimbStatusMenuMethods::ShowWorstLimbStatus()
     float fMinValue = 3.402823466e+38f;
     for (DF920Limb m_iActionValue = DF920_LIMB_HEAD; m_iActionValue < DF920_LIMB_COUNT; ++m_iActionValue)
     {
-        float fValue = g_pkDF920Player->GetCurrentActorValue((ActorValue::Index)DF920LimbToActorValue(m_iActionValue));
+        float fValue = pPlayer->GetCurrentActorValue((ActorValue::Index)DF920LimbToActorValue(m_iActionValue));
         if (fValue < fMinValue)
         {
             fMinValue = fValue;
@@ -2289,7 +2289,7 @@ extern const double DAT_01012060;
 bool __cdecl IsPlayerSubObjectValueAboveThreshold(int* apArg)
 {
     int iResult;
-    if (apArg[2] != 0 && ((ActorValueOwner*)((char*)g_thePlayer + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x36) > DAT_01012060)
+    if (apArg[2] != 0 && ((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x36) > DAT_01012060)
     {
         iResult = 1;
     }
@@ -2482,7 +2482,7 @@ void ClickMenu::StatsMenu_DoClick(int aiID, Tile* apTarget)
     {
         if (apTarget == pHealingOptionsA[i].pTile && pHealingOptionsA[i].m_pStatusEffect)
         {
-            ((Actor*)g_thePlayer)
+            ((Actor*)pPlayer)
                 ->Actor_QueueEquipObject(pHealingOptionsA[i].m_pStatusEffect->FUN_0044ddc0(),
                                pHealingOptionsA[i].m_pStatusEffect->FUN_00726070(),
                                reinterpret_cast<ExtraDataList*>(pHealingOptionsA[i].m_pStatusEffect->Modelloader_GetReferencedThis()
@@ -2505,7 +2505,7 @@ void ClickMenu::StatsMenu_DoClick(int aiID, Tile* apTarget)
     {
         int part = ((ClickStatus*)StatsMenu_BodyPartController_GetInstance((int)apTarget))->StatsMenu_BodyPartController_Find();
         if (part != 6)
-            PlayerCharacter_IsHardcore(g_thePlayer) ? HandleSelection(59, 0) : HandleSelection(10, 0);
+            PlayerCharacter_IsHardcore(pPlayer) ? HandleSelection(59, 0) : HandleSelection(10, 0);
     }
 }
 
@@ -2539,7 +2539,7 @@ unsigned int __cdecl Cmd_GetSessionTime_Execute();
 bool __cdecl Interface_IsTopMenuID(int);
 bool __fastcall PlayerCharacter_IsHardcore(void*);
 extern unsigned int DAT_011dad74;
-extern void* DAT_011dea3c;
+extern void* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern unsigned char DAT_011a0ae1;
 
 extern StatsMenu* DAT_011dace0;
@@ -2570,7 +2570,7 @@ void Host15::UpdateStatsMenu()
             if (Cmd_GetSessionTime_Execute() >= DAT_011dad74)
             {
                 StatsMenu_UpdateRadLevel();
-                if (DAT_011dea3c && PlayerCharacter_IsHardcore(DAT_011dea3c))
+                if (pPlayer_View && PlayerCharacter_IsHardcore(pPlayer_View))
                 {
                     StatsMenu_UpdateH20Level();
                     StatsMenu_UpdateFODLevel();
@@ -2587,10 +2587,10 @@ void Host15::UpdateStatsMenu()
     }
     if (GetCurrentPage() == 0)
     {
-        if (StatsMenu_GetStatusPage() > (PlayerCharacter_IsHardcore(DAT_011dea3c) ? 5 : 2))
+        if (StatsMenu_GetStatusPage() > (PlayerCharacter_IsHardcore(pPlayer_View) ? 5 : 2))
             StatsMenu_SetStatusPage(0);
     }
-    if (DAT_011dea3c && !PlayerCharacter_IsHardcore(DAT_011dea3c) && DAT_011a0ae1)
+    if (pPlayer_View && !PlayerCharacter_IsHardcore(pPlayer_View) && DAT_011a0ae1)
     {
         DAT_011dace0->pTiles[53]->Set(0xfaf, 0);
         DAT_011dace0->pTiles[53]->Set(0xfa3, 0);
@@ -2600,7 +2600,7 @@ void Host15::UpdateStatsMenu()
         DAT_011dace0->pTiles[55]->Set(0xfa3, 0);
         DAT_011a0ae1 = 0;
     }
-    else if (DAT_011dea3c && PlayerCharacter_IsHardcore(DAT_011dea3c) && !DAT_011a0ae1)
+    else if (pPlayer_View && PlayerCharacter_IsHardcore(pPlayer_View) && !DAT_011a0ae1)
     {
         DAT_011dace0->pTiles[53]->Set(0xfaf, 1);
         DAT_011dace0->pTiles[53]->Set(0xfa3, 1);
@@ -2609,7 +2609,7 @@ void Host15::UpdateStatsMenu()
         DAT_011dace0->pTiles[55]->Set(0xfaf, 1);
         DAT_011dace0->pTiles[55]->Set(0xfa3, 1);
     }
-    DAT_011a0ae1 = PlayerCharacter_IsHardcore(DAT_011dea3c);
+    DAT_011a0ae1 = PlayerCharacter_IsHardcore(pPlayer_View);
 }
 
 namespace fnv_007dc9b0 {
@@ -2673,7 +2673,7 @@ void __cdecl InsertPerkEntry();
 int __cdecl CompareEntryText(const void* left, const void* right);
 
 extern StatsMenu* DAT_011dace0;
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // @fnv 0x007dd710
 // src: COMMUNITY 0x007dd710
@@ -2684,7 +2684,7 @@ void __cdecl StatsMenu_UpdatePerks()
     if (DAT_011dace0 && DAT_011dace0->pTiles[34])
     {
         ((void (__thiscall*)(ListBoxBase*))(*(void***)&DAT_011dace0->lbPerks)[7])(&DAT_011dace0->lbPerks);
-        for (FUN_007dd710_node* node = reinterpret_cast<FUN_007dd710_node*>(DAT_011dea3c->GetPerks(false)); node != 0 && node->FUN_006815c0() != 0;
+        for (FUN_007dd710_node* node = reinterpret_cast<FUN_007dd710_node*>(pPlayer_View->GetPerks(false)); node != 0 && node->FUN_006815c0() != 0;
              node = node->FUN_00726070())
         {
             if (!node->FUN_006815c0()->pForm->IsPerkHidden())
@@ -2779,7 +2779,7 @@ void NeedleMenuMethods::StatsMenu_UpdateRadLevel()
 {
     float fRange5 = GetMenuTile()->GetFloat(0x1008) * 1000.0;
     float fBase2 = -fRange5 / 2.0 + FUN_005c5420() * fRange5;
-    float fValue = BSMAX_00404010(0.0f, g_thePlayer->GetCurrentActorValue((ActorValue::Index)0x36));
+    float fValue = BSMAX_00404010(0.0f, pPlayer->GetCurrentActorValue((ActorValue::Index)0x36));
     float fAngleDifference = 1.5707963267948966 - (fValue + fBase2) / 1000.0 * 3.1415927f;
     if (fValue > 0.0 && fValue < 1.0)
         fValue = 1.0f;
@@ -2791,7 +2791,7 @@ void NeedleMenuMethods::StatsMenu_UpdateRadLevel()
         1, fAngleDifference, g_fPipboyNeedleSpeed);
 }
 
-extern PlayerCharacter* g_healPlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_healPlayer)
 struct HealingMenuMethods : StatsMenu
 {
     void Toggle();
@@ -2805,7 +2805,7 @@ struct HealingMenuMethods : StatsMenu
 // pdb locals: i, strtmp, iStimpakCount, iDoctorBagCount, bCanHealLimbs
 void HealingMenuMethods::StatsMenu_UpdateHealingOptions(int aeID)
 {
-    if (!g_healPlayer)
+    if (!pPlayer)
         return;
     for (int indexB = 0; indexB < 4; indexB++)
     {
@@ -2813,13 +2813,13 @@ void HealingMenuMethods::StatsMenu_UpdateHealingOptions(int aeID)
         {
             BSStringT<char> text;
             delete pHealingOptionsA[indexB].m_pStatusEffect;
-            pHealingOptionsA[indexB].m_pStatusEffect = g_healPlayer->FindEntryForObject(pHealingOptionsA[indexB].m_pHealingItem, 0);
+            pHealingOptionsA[indexB].m_pStatusEffect = pPlayer->FindEntryForObject(pHealingOptionsA[indexB].m_pHealingItem, 0);
             pHealingOptionsA[indexB].pTile->Set(0xfaf, ((bool (__cdecl*)(StatsMenu__HealingOption*))pHealingOptionsA[indexB].m_pfnIsAvailable)(&pHealingOptionsA[indexB]));
             if (pHealingOptionsA[indexB].m_pStatusEffect)
             {
                 text.PrintfString("(%d) %s", pHealingOptionsA[indexB].m_pStatusEffect->FUN_00726070(),
                            pHealingOptionsA[indexB].pTile->GetString(0x1004));
-                if ((indexB == 0 && !((bool (__thiscall*)(PlayerCharacter*))GetPlayerHardcoreMode)(g_healPlayer)) || indexB == 3)
+                if ((indexB == 0 && !((bool (__thiscall*)(PlayerCharacter*))GetPlayerHardcoreMode)(pPlayer)) || indexB == 3)
                     pTiles[9]->Set(0xfaf, 1);
             }
             else
@@ -2829,12 +2829,12 @@ void HealingMenuMethods::StatsMenu_UpdateHealingOptions(int aeID)
     }
     if (aeID == 0 || aeID == 3 || aeID == 4)
     {
-        int first2 = ((int (__thiscall*)(PlayerCharacter*, AlchemyItem*))CountPlayerItem)(g_healPlayer, pHealingOptionsA[0].m_pHealingItem);
-        int last = ((int (__thiscall*)(PlayerCharacter*, AlchemyItem*))CountPlayerItem)(g_healPlayer, pHealingOptionsA[3].m_pHealingItem);
+        int first2 = ((int (__thiscall*)(PlayerCharacter*, AlchemyItem*))CountPlayerItem)(pPlayer, pHealingOptionsA[0].m_pHealingItem);
+        int last = ((int (__thiscall*)(PlayerCharacter*, AlchemyItem*))CountPlayerItem)(pPlayer, pHealingOptionsA[3].m_pHealingItem);
         bool enabled3 = true;
-        if (((bool (__thiscall*)(PlayerCharacter*))GetPlayerHardcoreMode)(g_healPlayer) && last == 0)
+        if (((bool (__thiscall*)(PlayerCharacter*))GetPlayerHardcoreMode)(pPlayer) && last == 0)
             enabled3 = false;
-        else if (!((bool (__thiscall*)(PlayerCharacter*))GetPlayerHardcoreMode)(g_healPlayer) && last == 0 && first2 == 0)
+        else if (!((bool (__thiscall*)(PlayerCharacter*))GetPlayerHardcoreMode)(pPlayer) && last == 0 && first2 == 0)
             enabled3 = false;
         if (!enabled3)
         {
@@ -2892,7 +2892,7 @@ namespace fnv_007e0060 {
 // FUN_007e0060: /MT /Od /GS /EHsc, 114 bytes, __thiscall with one stack argument.
 // Validates an index against a computed limit, then notifies the owner.
 
-extern PlayerCharacter* g_011dea3c;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_011dea3c)
 
 struct StatusPageMenuMethods : StatsMenu
 {
@@ -2907,7 +2907,7 @@ struct StatusPageMenuMethods : StatsMenu
 // pdb params: aiPage
 bool StatusPageMenuMethods::StatsMenu_SetStatusPage(int aiPage)
 {
-    if (aiPage >= 0 && aiPage <= (PlayerCharacter_IsHardcore(g_011dea3c) ? 5 : 2) && StatsMenu_GetStatusPage() != aiPage)
+    if (aiPage >= 0 && aiPage <= (PlayerCharacter_IsHardcore(pPlayer_View) ? 5 : 2) && StatsMenu_GetStatusPage() != aiPage)
     {
         if (m_bUpdateOption)
         {
@@ -3250,7 +3250,7 @@ void ClickMenu::OnTileClick(int aiID, Tile* apTarget)
             StatsMenu_MoveKnob(apTarget, &DAT_011dad60);
         if (!InterfaceManager_Has360Controller())
         {
-            if ((g_thePlayer && ((bool (__thiscall*)(PlayerCharacter*))GetPlayerHardcoreMode)(g_thePlayer)) ? pHealingOptionsA[3].m_pStatusEffect
+            if ((pPlayer && ((bool (__thiscall*)(PlayerCharacter*))GetPlayerHardcoreMode)(pPlayer)) ? pHealingOptionsA[3].m_pStatusEffect
                                                                              : pHealingOptionsA[0].m_pStatusEffect)
             {
                 int status = StatsMenu_BodyPartController_GetInstance(apTarget)->StatsMenu_BodyPartController_Find();
@@ -3372,12 +3372,12 @@ void StatsMenuActiveEffects::StatsMenu_UpdateActiveEffects()
     delete pHungerEffect;
     pHungerEffect = 0;
 
-    pradstage = BGSRadiationStage::GetStageForLevel(g_thePlayer->GetCurrentActorValue((ActorValue::Index)54));
-    ph20stage = BGSDehydrationStage::FindStage(g_thePlayer->GetCurrentActorValue((ActorValue::Index)73));
-    psleepstage = GetSleepDeprivationStage(g_thePlayer->GetCurrentActorValue((ActorValue::Index)75));
-    phungerstage = FindHungerStage(g_thePlayer->GetCurrentActorValue((ActorValue::Index)74));
+    pradstage = BGSRadiationStage::GetStageForLevel(pPlayer->GetCurrentActorValue((ActorValue::Index)54));
+    ph20stage = BGSDehydrationStage::FindStage(pPlayer->GetCurrentActorValue((ActorValue::Index)73));
+    psleepstage = GetSleepDeprivationStage(pPlayer->GetCurrentActorValue((ActorValue::Index)75));
+    phungerstage = FindHungerStage(pPlayer->GetCurrentActorValue((ActorValue::Index)74));
 
-    for (BSSimpleList<ActiveEffect*>* pnode = ((PlayerCharacter*)g_thePlayer)->GetActiveEffectList();
+    for (BSSimpleList<ActiveEffect*>* pnode = ((PlayerCharacter*)pPlayer)->GetActiveEffectList();
          pnode && (pactiveEffect = pnode->GetItem()); pnode = pnode->GetNext())
     {
         if (((ActiveEffect*)pactiveEffect)->ActiveEffect_IsActive() &&

@@ -43,10 +43,10 @@ void ApplyPerkModifiers(int entryPoint, Actor* actor, ...)
         return;
     bool bUsePlayer = false;
     Actor* pOriginalActor = actor;
-    if (actor != (Actor*)g_thePlayer && actor->IsPlayerTeammate())
+    if (actor != (Actor*)pPlayer && actor->IsPlayerTeammate())
     {
         bUsePlayer = true;
-        actor = (Actor*)g_thePlayer;
+        actor = (Actor*)pPlayer;
     }
     BSSimpleList<BGSPerkEntry*>* pList = actor->GetPerkEntriesForEntryPoint((unsigned char)entryPoint, bUsePlayer);
     if (pList && pList->GetItem())

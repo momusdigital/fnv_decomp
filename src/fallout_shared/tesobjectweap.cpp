@@ -2609,7 +2609,7 @@ struct WeapProcess {
     virtual WeapNode* GetWeaponNode(void*);
 };
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct WeapAimShell : public TESObjectWEAP {
     int FUN_00446390();
     WeapNode* TESObjectWEAP_GetFireNode(void* root);
@@ -2626,13 +2626,13 @@ NiPoint3 WeapAimShell::TESObjectWEAP_CalculateReleasePoint(TESObjectREFR* apSour
 {
     Actor* actor2 = apSource->IsActor() ? (Actor*)apSource : 0;
     WeapProcess* process = actor2 ? (WeapProcess*)((const Actor*)actor2)->GetCurrentProcess() : 0;
-    bool isPlayer_2 = (void*)actor2 == g_thePlayer;
+    bool isPlayer_2 = (void*)actor2 == pPlayer_View;
     NiPoint3 pos5 = *apSource->GetPos();
     if (actor2)
         pos5.z += actor2->GetHeight();
     WeapNode* node9 = 0;
     if (actor2 && process && (FUN_00446390() == 10 || FUN_00446390() == 11 || FUN_00446390() == 12 || FUN_00446390() == 13)) {
-        void* biped = isPlayer_2 ? g_thePlayer->GetBipedAnim(g_thePlayer->PlayerCharacter_Is3rdPerson()) : (void*)actor2->CallGetValidBip01Names();
+        void* biped = isPlayer_2 ? pPlayer_View->GetBipedAnim(pPlayer_View->PlayerCharacter_Is3rdPerson()) : (void*)actor2->CallGetValidBip01Names();
         WeapNode* weapNode = process->GetWeaponNode(biped);
         if (weapNode)
             pos5 = *weapNode->GetWorldPos();
@@ -2640,7 +2640,7 @@ NiPoint3 WeapAimShell::TESObjectWEAP_CalculateReleasePoint(TESObjectREFR* apSour
         if (process)
             node9 = (WeapNode*)apSource->Unk_83();
         else
-            node9 = TESObjectWEAP_GetFireNode(isPlayer_2 ? g_thePlayer->GetPlayerNode() : apSource->GetNiNode());
+            node9 = TESObjectWEAP_GetFireNode(isPlayer_2 ? pPlayer_View->GetPlayerNode() : apSource->GetNiNode());
         if (node9)
             pos5 = *node9->GetWorldPos();
     }
@@ -3539,7 +3539,7 @@ struct FireAmmo : TESAmmo {
  TESForm* GetFieldBC(); float PathingRequestCoveredMove_GetAttackerHealth(); void* TESAmmo_GetAmmoEffectList();
 };
 struct FireAnim { void BlendOut(int,bool); };
-extern FireRef* _g_thePlayer;
+extern FireRef* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 unsigned int DialogueRandom();
 void ApplyPerkModifiers(int,FireRef*,...);
 struct AmmoComponentAccess : BGSAmmoForm { TESAmmo* GetAmmoHelper(); };
@@ -3641,25 +3641,25 @@ float CombatFormulas_CalcDamageToWeapon(FireRef*);
 void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
  if (apSource) {
   FireRef* actor19 = apSource->isActor() ? apSource : 0;
-  if (actor19 == _g_thePlayer) {
-   FireAmmo* ammo3 = (FireAmmo*)GetCurrentAmmo((Actor*)_g_thePlayer);
+  if (actor19 == pPlayer) {
+   FireAmmo* ammo3 = (FireAmmo*)GetCurrentAmmo((Actor*)pPlayer);
    if (ammo3) {
     TESForm* removed32 = 0;
     TESForm* effect7 = ammo3->GetFieldBC();
     float chance1 = ammo3->PathingRequestCoveredMove_GetAttackerHealth();
-    ApplyPerkModifiers(57,_g_thePlayer,this,&chance1);
+    ApplyPerkModifiers(57,pPlayer,this,&chance1);
     float roll4 = (float)(DialogueRandom()%100);
     if (effect7 && roll4 <= chance1) {
      if (((FireFormCheck*)effect7)->bound()) removed32 = effect7;
      if (removed32) {
       TESFullName* fullName1 = dynamic_cast<TESFullName*>(effect7);
-      _g_thePlayer->remove(removed32,0,true);
+      pPlayer->remove(removed32,0,true);
      }
     }
    }
   }
   if (actor19 && actor19->field1a0) return;
-  bool player12 = actor19 == _g_thePlayer;
+  bool player12 = actor19 == pPlayer;
   struct FireShot* shot16 = 0;
   FireProcess* process39 = actor19 ? actor19->GetCurrentAIProcess() : 0;
   const int unusedResult10 = 0;
@@ -3671,21 +3671,21 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
   if (process39 && (GetWeaponType()==10 || GetWeaponType()==11 || GetWeaponType()==12 || GetWeaponType()==13)) {
    float unusedPad[18];
    if (player12 && process39 && process39->weapons() && process39->weapons()->FUN_00726070()>1) {
-    muzzle11 = process39->muzzle(_g_thePlayer->GetBipedAnim(_g_thePlayer->PlayerCharacter_Is3rdPerson()));
+    muzzle11 = process39->muzzle(pPlayer->GetBipedAnim(pPlayer->PlayerCharacter_Is3rdPerson()));
     if (muzzle11 && muzzle11->node() && muzzle11->node()->NiNode_GetAtChecked(0)) muzzle11->node()->FUN_0043b4a0(0)->FUN_00450f90(true);
    }
    muzzle11 = process39->muzzle(actor19->biped());
    if (muzzle11) position6 = *muzzle11->NiAVObject_GetWorldTranslate();
-   if (player12) _g_thePlayer->PlayerCharacter_ClearAutoAim();
+   if (player12) pPlayer->PlayerCharacter_ClearAutoAim();
   } else {
    if (process39) muzzle11 = apSource->muzzle();
-   else muzzle11 = TESObjectWEAP_GetFireNode(player12 ? _g_thePlayer->PlayerCharacter_GetCurrentNode() : apSource->root());
+   else muzzle11 = TESObjectWEAP_GetFireNode(player12 ? pPlayer->PlayerCharacter_GetCurrentNode() : apSource->root());
    if (muzzle11) {
     position6 = *muzzle11->NiAVObject_GetWorldTranslate();
-    if (DAT_011f2250.FUN_0044ddc0()!=4 && actor19==_g_thePlayer && _g_thePlayer->Actor_GetIronSights() && TESCasino_GetData()->GetModelLength()) {
+    if (DAT_011f2250.FUN_0044ddc0()!=4 && actor19==pPlayer && pPlayer->Actor_GetIronSights() && TESCasino_GetData()->GetModelLength()) {
      bool useFace2 = false;
      if (FUN_004ad030()) {
-      FireProcess* faceProcess = _g_thePlayer->GetCurrentAIProcess();
+      FireProcess* faceProcess = pPlayer->GetCurrentAIProcess();
       if (faceProcess && faceProcess->extra() && faceProcess->extra()->HasEffect(14)) useFace2 = true;
      } else useFace2 = true;
      FireFace* face31 = (FireFace*)Main_WorldRootCamera();
@@ -3694,9 +3694,9 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
       position6 = face31->NiAVObject_GetWorldRotate()->ComputeValue_00524c40(offset);
      }
     }
-    if (apSource && apSource==_g_thePlayer && !_g_thePlayer->PlayerCharacter_IsActually3rdPerson()) {
-     yaw21 = _g_thePlayer->heading(0);
-     pitch37 = _g_thePlayer->GetLooking();
+    if (apSource && apSource==pPlayer && !pPlayer->PlayerCharacter_IsActually3rdPerson()) {
+     yaw21 = pPlayer->heading(0);
+     pitch37 = pPlayer->GetLooking();
     } else {
      float roll4;
      ((FireNode*)muzzle11->NiAVObject_GetWorldRotate())->NiMatrix3_ToEulerAnglesZXY(&yaw21,&pitch37,&roll4);
@@ -3788,7 +3788,7 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
    processSpread1 = actor19->GetCurrentAIProcess()->spread();
    spread50 += processSpread1;
   }
-  if ((apSource==_g_thePlayer && process39 && process39->weapons()) || ((WeaponAmmoView*)this)->ammoForm.BGSAmmoForm_IsRockItLauncher()) {
+  if ((apSource==pPlayer && process39 && process39->weapons()) || ((WeaponAmmoView*)this)->ammoForm.BGSAmmoForm_IsRockItLauncher()) {
    if (!Interface_IsInMenuMode()) {
     FireControls* controls = g_osGlobals->Main_GetControls();
     if (GetFloatAt144()>0.0) controls->Controls_Rumble(TESEffectShader_GetAddOnScaleStart(),TESObjectWEAP_GetFiringRumbleRightMotorStrength(),(int)(GetFloatAt144()*1000.0),0,0,0,0);
@@ -3872,15 +3872,15 @@ void FireWeapon::TESObjectWEAP_Fire(FireRef* apSource) {
   }
   if (actor19) {
    int savedAmmo=0;
-   if (actor19==_g_thePlayer) {
-    FireProcess* playerProcess=_g_thePlayer->GetCurrentAIProcess();
+   if (actor19==pPlayer) {
+    FireProcess* playerProcess=pPlayer->GetCurrentAIProcess();
     if (playerProcess && playerProcess->extra()) {
      float chance1=0;
      if (playerProcess->extra()->FUN_004bd8d0(5,&chance1)) {
-      _g_thePlayer->SetByteAtOffset1F8(_g_thePlayer->GetByteAtOffset1F8()+usedAmmo26);
+      pPlayer->SetByteAtOffset1F8(pPlayer->GetByteAtOffset1F8()+usedAmmo26);
       const int threshold=4;
-      if (_g_thePlayer->GetByteAtOffset1F8()>=threshold) {
-       _g_thePlayer->SetByteAtOffset1F8(_g_thePlayer->GetByteAtOffset1F8()-threshold);
+      if (pPlayer->GetByteAtOffset1F8()>=threshold) {
+       pPlayer->SetByteAtOffset1F8(pPlayer->GetByteAtOffset1F8()-threshold);
        savedAmmo=1;
       }
      }
@@ -4076,7 +4076,7 @@ struct Param {
     void* PlayerCharacter_GetCurrentNode();
     bool PlayerCharacter_Is3rdPerson();
 };
-extern Param* DAT_011dea3c;
+extern Param* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct SettingObj { float* Setting_Float_00403e20(); };
 extern SettingObj DAT_011cf57c;
 extern SettingObj DAT_011cf4b0;
@@ -4144,7 +4144,7 @@ void ThisObj::TESObjectWEAP_ExpelShellCasing(Param* apSource)
     Param* paramHome8;
     void* pR;
     paramHome8 = apSource;
-    pR = (paramHome8 == DAT_011dea3c) ? DAT_011dea3c->PlayerCharacter_GetCurrentNode() : paramHome8->Unk_74();
+    pR = (paramHome8 == pPlayer) ? pPlayer->PlayerCharacter_GetCurrentNode() : paramHome8->Unk_74();
     node3 = BSUtilities_GetObjectByName(pR, (const char*)&DAT_0102cb00);
     if (node3 != 0) {
     flag7 = true;
@@ -4176,7 +4176,7 @@ void ThisObj::TESObjectWEAP_ExpelShellCasing(Param* apSource)
     NiPoint3_UnitizeVector(&vecA0);
     temp6.SetComponents(*DAT_011cf1d4.Setting_Float_00403e20() * vecA0.x, 0.0f, *DAT_011cf1d4.Setting_Float_00403e20() * vecA0.z);
     obj14 = *node3->NiAVObject_GetWorldRotate()->FUN_004b4500(&bufC3, &temp6);
-    if (paramHome8 == DAT_011dea3c && !DAT_011dea3c->PlayerCharacter_Is3rdPerson() && !DAT_011f2250.VATS_IsInVats()) {
+    if (paramHome8 == pPlayer && !pPlayer->PlayerCharacter_Is3rdPerson() && !DAT_011f2250.VATS_IsInVats()) {
         qA7 = new XObj(apSource->FUN_008d6f30(), BSMIN(*DAT_011ce7c0.Setting_Float_00403e20(), DAT_010162c0), dword4, apSource, &point1, &matTmp, &obj34, &obj14, 1.0f, 0, 1);
         qA7->FUN_007e6580(1);
     } else {

@@ -49,7 +49,7 @@ static const size_t kActorValueOwnerOffset = offsetof(Actor, m_pRagdollControlle
     - sizeof(CachedValuesOwner) - sizeof(ActorValueOwner);
 FNV_STATIC_ASSERT(kActorValueOwnerOffset == 0xA4);
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 extern Setting DAT_011d20c4;
 extern Setting DAT_011d396c;
@@ -116,7 +116,7 @@ extern Setting DAT_011db2f0, DAT_011db358, DAT_011d3dcc, DAT_011d1f2c, DAT_011d3
 extern Setting* DAT_011d5168;
 extern int DAT_011d9f34, DAT_011d9ebc;
 extern Item* DAT_011d9ea8;
-extern InventoryPlayerQueries* DAT_011dea3c;
+extern InventoryPlayerQueries* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_0102f0f8, DAT_0101b268, DAT_01050280, DAT_01072e3c, DAT_01073af0, DAT_0104f754;
 extern double DAT_01073ae8, DAT_01073ae0;
 extern const char DAT_01020764[], DAT_0106eb24[], DAT_01073aac[];
@@ -161,7 +161,7 @@ void Menu::UpdateItemDisplay(int action, Tile* changed)
                 static_cast<InventoryMenu*>(this)->m_pTiles[8]->Tile_Set_00a01350(0xfc4, DAT_011d1f2c.FUN_00403df0(), 1);
             Interface_PopulateItemStatsDisplay(DAT_011d9ea8, static_cast<InventoryMenu*>(this)->m_pTiles[12]);
             static_cast<InventoryMenu*>(this)->m_pTiles[12]->FUN_00700320(0xfa3, 1);
-            FUN_00726070()->FUN_00700320(DAT_011d9ebc, InventorySelection::DAT_011dea3c->PlayerCharacter_CanEquipOrUseObject((InventoryStackRecord*)DAT_011d9ea8));
+            FUN_00726070()->FUN_00700320(DAT_011d9ebc, InventorySelection::pPlayer->PlayerCharacter_CanEquipOrUseObject((InventoryStackRecord*)DAT_011d9ea8));
             static_cast<InventoryMenu*>(this)->m_pTiles[11]->Tile_Set_00a01350(0xfcc, DAT_011d9ea8->GetIconFilename(0), 1);
             InventorySelection::Form* ammo = 0;
             if (DAT_011d9ea8->FUN_0044ddc0()->FUN_00401170() == 40)
@@ -303,34 +303,34 @@ void InventoryMenu_UpdateInventoryMenu()
     int ak;
     if (DAT_011d9ea4 && ((FOPipboyManager*)Interface_GetPipboy())->IsUnk28Set())
     {
-        ea = (InventoryMenuChanges*)FUN_004bf220(g_thePlayer);
-        ca = FloatToInt(reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(g_thePlayer) + kActorValueOwnerOffset)->GetCurrentActorValue((ActorValue::Index)0x12));
+        ea = (InventoryMenuChanges*)FUN_004bf220(pPlayer);
+        ca = FloatToInt(reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer) + kActorValueOwnerOffset)->GetCurrentActorValue((ActorValue::Index)0x12));
         ak = (int)(*((Setting*)&DAT_011d1020)->Setting_Float_00403e20());
         if (ca > ak)
             ca = ak;
         BSsprintf(ba, 0x40, "%d", ca);
         ((InventoryMenu*)(void*)(unsigned int)DAT_011d9ea4)->m_pTiles[2]->Tile_Set_00a01350(DAT_011d9eb4, ba, true);
-        bl = (float)FloatToInt(reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(g_thePlayer) + kActorValueOwnerOffset)->GetCurrentActorValue((ActorValue::Index)0x4c));
-        cn = (int)g_thePlayer->GetCurrentAIProcess()->GetActiveWeapon();
+        bl = (float)FloatToInt(reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer) + kActorValueOwnerOffset)->GetCurrentActorValue((ActorValue::Index)0x4c));
+        cn = (int)pPlayer->GetCurrentAIProcess()->GetActiveWeapon();
         ck = 0;
         if (cn)
             ck = (int)FUN_0044ddc0((void*)cn);
         else
             ck = TESForm_GetFormByNumericID(0x1f4);
         bn = 0.0f;
-        FUN_005e58f0(0x38, g_thePlayer, g_thePlayer, ck, &bn);
+        FUN_005e58f0(0x38, pPlayer, pPlayer, ck, &bn);
         BSsprintf(ba, 0x40, "%1.1f", (double)(bl + bn));
         ((InventoryMenu*)(void*)(unsigned int)DAT_011d9ea4)->m_pTiles[21]->Tile_Set_00a01350(DAT_011d9eb4, ba, true);
-        if (((InventoryPlayerQueries*)g_thePlayer)->Actor_GetGoldAmount() > *((Setting*)&DAT_011d3a08)->Setting_Int())
+        if (((InventoryPlayerQueries*)pPlayer)->Actor_GetGoldAmount() > *((Setting*)&DAT_011d3a08)->Setting_Int())
             BSsprintf(ba, 0x40, "%d+", *((Setting*)&DAT_011d3a08)->Setting_Int());
         else
-            BSsprintf(ba, 0x40, "%d", ((InventoryPlayerQueries*)g_thePlayer)->Actor_GetGoldAmount());
+            BSsprintf(ba, 0x40, "%d", ((InventoryPlayerQueries*)pPlayer)->Actor_GetGoldAmount());
         ((InventoryMenu*)(void*)(unsigned int)DAT_011d9ea4)->m_pTiles[0]->Tile_Set_00a01350(DAT_011d9eb4, ba, true);
-        BSsprintf(ba, 0x40, "%d/%d", reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(g_thePlayer) + kActorValueOwnerOffset)->GetActorValue((ActorValue::Index)0x2e),
-                     (int)(((InventoryPlayerQueries*)g_thePlayer)->Actor_GetMaxCarryWeight()));
+        BSsprintf(ba, 0x40, "%d/%d", reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer) + kActorValueOwnerOffset)->GetActorValue((ActorValue::Index)0x2e),
+                     (int)(((InventoryPlayerQueries*)pPlayer)->Actor_GetMaxCarryWeight()));
         ((InventoryMenu*)(void*)(unsigned int)DAT_011d9ea4)->m_pTiles[3]->Tile_Set_00a01350(DAT_011d9eb4, ba, true);
-        BSsprintf(ba, 0x40, "%d/%d", reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(g_thePlayer) + kActorValueOwnerOffset)->GetActorValue((ActorValue::Index)0x10),
-                     reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(g_thePlayer) + kActorValueOwnerOffset)->GetPermanentActorValue((ActorValue::Index)0x10));
+        BSsprintf(ba, 0x40, "%d/%d", reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer) + kActorValueOwnerOffset)->GetActorValue((ActorValue::Index)0x10),
+                     reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer) + kActorValueOwnerOffset)->GetPermanentActorValue((ActorValue::Index)0x10));
         ((InventoryMenu*)(void*)(unsigned int)DAT_011d9ea4)->m_pTiles[1]->Tile_Set_00a01350(DAT_011d9eb4, ba, true);
         if (BSstrcmp(((Setting*)&DAT_011c3cb4)->FUN_00403df0(), "ENGLISH"))
         {
@@ -394,7 +394,7 @@ void InventoryMenu_UpdateInventoryMenu()
         }
         else
         {
-            ((InventoryMenuListOperations*)&((InventoryMenu*)(void*)(unsigned int)DAT_011d9ea4)->m_kItemList)->PopulateInventoryList(g_thePlayer, 0, 0, (void*)&InventoryMenu_InitFunc, 0, 0);
+            ((InventoryMenuListOperations*)&((InventoryMenu*)(void*)(unsigned int)DAT_011d9ea4)->m_kItemList)->PopulateInventoryList(pPlayer, 0, 0, (void*)&InventoryMenu_InitFunc, 0, 0);
             if (ea)
             {
                 if (ea->FindFirstItemOfType(0x2e, &df))

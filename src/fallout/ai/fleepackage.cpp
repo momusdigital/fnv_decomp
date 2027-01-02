@@ -15,7 +15,7 @@
 // src/fallout/ai/fleepackage.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/fleepackage.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct BSSimpleListTESRaceSize
 {
     int GetSize();
@@ -34,9 +34,9 @@ bool FleePackage::ShouldShutDown()
         bool flag = false;
         {
             PlayerCharacter* item = *((BSSimpleListTESRaceSize*)((char*)&pAvoidRefList))->_ref_006815c0();
-            if (item == g_thePlayer)
+            if (item == pPlayer)
             {
-                if (!g_thePlayer->PlayerCharacter_IsPlayerCharacterInCombat(&flag))
+                if (!pPlayer->PlayerCharacter_IsPlayerCharacterInCombat(&flag))
                     return true;
             }
         }
@@ -1223,7 +1223,7 @@ struct AvoidedReference
     bool FUN_00440d80();
     bool Actor_IsInCombat();
 };
-extern AvoidedReference* DAT_011dea3c;
+extern AvoidedReference* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct AvoidedList
 {
     AvoidedReference* value;
@@ -1263,7 +1263,7 @@ void FleePackage::RemoveInvalidAvoidedReferences(AvoidanceContext* context)
         bool remove4 = reference6->IsDead(0) || reference6->FUN_00440d80();
         if (!remove4 && actor && bCombatMode)
         {
-            remove4 = (!actor->Actor_IsInCombat() && actor != DAT_011dea3c) ||
+            remove4 = (!actor->Actor_IsInCombat() && actor != pPlayer_View) ||
                       (context && CombatTimer_GetTimer() - context->GetLastTime(actor, 0) > limit2);
         }
         if (remove4)

@@ -2547,7 +2547,7 @@ struct ActorVirtual
     virtual int GetID();
 };
 
-extern Actor* _g_thePlayer;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 struct FUN_0098cf70_shell
 {
@@ -2577,7 +2577,7 @@ void FUN_0098cf70_shell::CountActorsPerNode()
                             {
                                 {
                                     Actor* actor = reinterpret_cast<ActorCombatGroup*>(this)->GetIntAt((int)j);
-                                    if (actor == _g_thePlayer)
+                                    if (actor == pPlayer_View)
                                         continue;
 
                                     if (reinterpret_cast<ActorVirtual*>(actor)->GetID() ==
@@ -5072,7 +5072,7 @@ class B8EB30GroupInfo
 
 
 
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 class B8EB30Group
 {
@@ -5091,7 +5091,7 @@ void B8EB30Group::RemoveActorsNotInGroup(void* pvUnused)
     for (unsigned int i = 0; i < GetCount(); i++)
     {
         Actor* pkActor2 = GetAt(i);
-        if (pkActor2 == g_thePlayer)
+        if (pkActor2 == pPlayer_View)
             continue;
         B8EB30GroupInfo* pkInfo = reinterpret_cast<B8EB30GroupInfo*>(pkActor2->GetCombatController());
         if (!pkInfo || pkInfo->GetGroup() != this)
@@ -6204,7 +6204,7 @@ struct DebugActor
     DebugScene* FUN_008d6f30();
     float FUN_008be1b0();
 };
-extern DebugActor* DAT_011dea3c;
+extern DebugActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern DebugActor* DAT_011dea24;
 
 extern Setting DAT_011f1824, DAT_011f1858, DAT_011f1814;
@@ -6406,9 +6406,9 @@ void DebugGroup::RebuildDebugVisuals(bool clearOnly)
     debug.FUN_0066b0d0(0);
     if (clearOnly)
         return;
-    if (!DAT_011dea3c->FUN_008d6f30() || !DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetMarkerNode())
+    if (!pPlayer->FUN_008d6f30() || !pPlayer->FUN_008d6f30()->TESObjectCELL_GetMarkerNode())
         return;
-    unsigned int space = DAT_011dea3c->TESObjectREFR_GetSpace();
+    unsigned int space = pPlayer->TESObjectREFR_GetSpace();
     DebugActor* selected3 = 0;
     if (DAT_011dea24 && DAT_011dea24->IsActor())
     {
@@ -6529,7 +6529,7 @@ void DebugGroup::RebuildDebugVisuals(bool clearOnly)
         FUN_00b57e30(debug.Modelloader_GetReferencedThis(), 0, 0);
         if (extra)
             debug.Modelloader_GetReferencedThis()->Attach(extra, true);
-        DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetMarkerNode()->Attach(debug.Modelloader_GetReferencedThis(), true);
+        pPlayer->FUN_008d6f30()->TESObjectCELL_GetMarkerNode()->Attach(debug.Modelloader_GetReferencedThis(), true);
         debug.Modelloader_GetReferencedThis()->UpdateProperties();
         DebugUpdate update(0.0f, 0, 0);
         debug.Modelloader_GetReferencedThis()->NiAVObject_Update(update);
@@ -6945,7 +6945,7 @@ struct DetectionViewData
     bool CombatState_CheckShouldUpdateDetection();
 };
 
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl Script_SetActionFlag(void*, void*, int);
 struct Manager
 {
@@ -7145,7 +7145,7 @@ void Group::CombatGroup_GetTargetDetectionLevel(Actor* apAttacker, Actor* apTarg
                     for (index2Local31 = 0; index2Local31 < countLocal20; index2Local31++)
                     {
                         member2Local23 = GetIntAt(index2Local31);
-                        if (member2Local23 != DAT_011dea3c)
+                        if (member2Local23 != pPlayer)
                             Script_SetActionFlag(member2Local23->GetCombatTarget(), member2Local23->BSFile_GetDevice(), 0x8000);
                     }
                     DAT_011f1708->TryStartDialogue(bestLocal4, apTarget, 4, 3, 1, 0);
@@ -7539,7 +7539,7 @@ struct ShapePtr
 extern Setting DAT_011ce9b4, DAT_011ce528, DAT_011cf870, DAT_011cf42c, DAT_011ce43c;
 extern double DAT_0106d508;
 extern float DAT_0108d540;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Manager
 {
     void TryStartDialogue(Actor*, Group*, int, int, int, int);
@@ -7761,7 +7761,7 @@ void Group::CombatGroup_UpdateSearch()
             unsigned int chosenSlot40 = FUN_00944460(0, actorCountSlot3);
             Actor* actor = GetIntAt(chosenSlot40);
             Group* otherSlot37 = reinterpret_cast<Group*>(actor->GetCombatTarget());
-            if (actor != DAT_011dea3c && otherSlot37)
+            if (actor != pPlayer && otherSlot37)
             {
                 Target* target = CombatGroup_GetCombatTargetForActor(otherSlot37);
                 if (target && target->point.AStarSearch_EvaluateValue_006a7f50() != -DAT_0108d540)
@@ -9158,10 +9158,10 @@ void TargetAssessmentGroup::CombatGroup_UpdateCombatStrength()
     {
         _attackFlag = false;
         _itemBuffer = CombatGroup_GetCombatMember(_sampleIndex);
-        if (_itemBuffer->actor == (AssessmentActor*)_g_thePlayer)
+        if (_itemBuffer->actor == (AssessmentActor*)pPlayer_View)
         {
-            _itemBuffer->unk08 = ((AssessmentActor*)_g_thePlayer)->Actor_GetWeaponDamagePerSecond();
-            _itemBuffer->unk0C = ((AssessmentActor*)_g_thePlayer)->GetModifiedDamagePerSecond(_itemBuffer->unk08);
+            _itemBuffer->unk08 = ((AssessmentActor*)pPlayer_View)->Actor_GetWeaponDamagePerSecond();
+            _itemBuffer->unk0C = ((AssessmentActor*)pPlayer_View)->GetModifiedDamagePerSecond(_itemBuffer->unk08);
         }
         else
         {
@@ -9196,9 +9196,9 @@ void TargetAssessmentGroup::CombatGroup_UpdateCombatStrength()
     {
         _ValPitch6 = -1.0f;
         _TargetModeCur = CombatGroup_GetTarget(_curIdx);
-        if (_TargetModeCur == (AssessmentActor*)_g_thePlayer)
+        if (_TargetModeCur == (AssessmentActor*)pPlayer_View)
         {
-            _ValPitch6 = ((AssessmentActor*)_g_thePlayer)->GetModifiedDamagePerSecond(-1.0f);
+            _ValPitch6 = ((AssessmentActor*)pPlayer_View)->GetModifiedDamagePerSecond(-1.0f);
         }
         else if (!_TargetModeCur->Actor_IsFleeing(0))
         {

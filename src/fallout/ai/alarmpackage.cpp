@@ -1073,7 +1073,7 @@ struct Arr
 };
 
 extern "C" float DAT_01022958;
-extern "C" Actor* g_thePlayer;
+extern "C" Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct Cls
 {
@@ -1103,14 +1103,14 @@ Actor* Cls::ProcessLists_GetActorRefInHigh_00970b30(TESFaction* apFaction, bool 
         if (g4 && g4->IsActor())
             v20 = g4;
         if (v20 && !v20->HasHealth(0) && !v20->Actor_IsUnConscious() &&
-            ((TESActorBaseData*)((char*)v20->GetActorBase() + 0x30))->GetFactionRank(apFaction, v20 == g_thePlayer) >
+            ((TESActorBaseData*)((char*)v20->GetActorBase() + 0x30))->GetFactionRank(apFaction, v20 == pPlayer) >
                 -1 &&
-            (!abDetection || ((ProcVt*)v20->GetProcess())->v181(g_thePlayer, 0) > 0))
+            (!abDetection || ((ProcVt*)v20->GetProcess())->v181(pPlayer, 0) > 0))
         {
             pB = v20;
             if (abClosetoPlayer)
             {
-                f24 = v20->TESObjectREFR_GetDistanceFromReference(g_thePlayer, 0, 0);
+                f24 = v20->TESObjectREFR_GetDistanceFromReference(pPlayer, 0, 0);
                 if (f24 < pE)
                 {
                     e8 = v20;

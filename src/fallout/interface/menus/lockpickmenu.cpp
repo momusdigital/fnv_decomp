@@ -520,7 +520,7 @@ struct PlayerStandIn
     char pad00[0xa4];
     ActorValueOwner kAVOwner;
 };
-extern PlayerStandIn* g_player_011dea3c;
+extern PlayerStandIn* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_player_011dea3c)
 
 struct RNG
 {
@@ -568,9 +568,9 @@ void LockPickMenu::HandleLockPickAction(int aiID, int apTarget)
         break;
     case 9: {
         float fPerk = 0.0f;
-        FUN_005e58f0(0x20, g_player_011dea3c, &fPerk);
+        FUN_005e58f0(0x20, pPlayer_View, &fPerk);
         if (FUN_00476c00()->FUN_00aa5230(100) <
-            (unsigned int)GamePlayFormulas_GetForceLockChance(g_player_011dea3c->kAVOwner.GetActorValueAsInteger(0x24), g_aiLockLevels_011da28c[m_70]))
+            (unsigned int)GamePlayFormulas_GetForceLockChance(pPlayer_View->kAVOwner.GetActorValueAsInteger(0x24), g_aiLockLevels_011da28c[m_70]))
         {
             m_98 = 1;
             m_90 = 90.0f;
@@ -1089,7 +1089,7 @@ Tile* LockPickMenu_Create(LockRef* apTarget, int aiLockLevel, bool abDebugMode)
     LKInterface* pkInterfaceVal = (LKInterface*)InterfaceManager_GetSingleton();
     int iLockLevelNum = apTarget ? FUN_00430b40(((LKRef*)apTarget)->TESObjectREFR_GetLockLevel()) : aiLockLevel;
     iLockLevelNum = MinInt(BSMAX_00647b70(iLockLevelNum, 0), 4);
-    if (apTarget && g_player_011dea3c->kAVOwner.GetActorValueAsInteger(0x24) < g_aiLockLevels_011da28c[iLockLevelNum])
+    if (apTarget && pPlayer_View->kAVOwner.GetActorValueAsInteger(0x24) < g_aiLockLevels_011da28c[iLockLevelNum])
     {
         BSsprintf(acMessageVal, 0x104, DAT_011d1efc.FUN_00403df0(), g_aiLockLevels_011da28c[iLockLevelNum]);
         DispatchMessageToSink(acMessageVal, 0, "Interface\\Icons\\Message Icons\\glow_message_padlock.dds", 0, 2.0f, 0);
@@ -1116,7 +1116,7 @@ Tile* LockPickMenu_Create(LockRef* apTarget, int aiLockLevel, bool abDebugMode)
         BSsprintf(acLabel, 0x40, "%d", DAT_011da204->m_74);
         DAT_011da204->m_pkSkillTile->Tile_Set_00a01350(DAT_011da1f8, acLabel, 1);
         BSsprintf(acLabel, 0x40, "%s [%d", DAT_011d345c.FUN_00403df0(),
-                     GamePlayFormulas_GetForceLockChance(g_player_011dea3c->kAVOwner.GetActorValueAsInteger(0x24),
+                     GamePlayFormulas_GetForceLockChance(pPlayer_View->kAVOwner.GetActorValueAsInteger(0x24),
                                   g_aiLockLevels_011da28c[DAT_011da204->m_70]));
         FUN_00406d50(acLabel, 0x40, "%]");
         DAT_011da204->m_pkSkillLabel->Tile_Set_00a01350(0xfc4, acLabel, 1);
@@ -1125,7 +1125,7 @@ Tile* LockPickMenu_Create(LockRef* apTarget, int aiLockLevel, bool abDebugMode)
         DAT_011da204->m_5c->Tile_Set_00a01350(0xfc4, "PICK HEALTH: 100%", 1);
         DAT_011da204->m_30->SetTraitFloat(DAT_011da1f8, 1.0f);
         DAT_011da204->m_30->FUN_00700320(
-            DAT_011da1f8, apTarget ? ((LKPlayer*)g_player_011dea3c)->FUN_00575610(DAT_011ca268) : 0);
+            DAT_011da1f8, apTarget ? ((LKPlayer*)pPlayer_View)->FUN_00575610(DAT_011ca268) : 0);
         if (BSstrcmp(DAT_011c3cb4.FUN_00403df0(), "ENGLISH"))
         {
             pkMenuTileNew->GetNamedChild("LPM_SkillTitle")->Tile_Set_00a01350(0xfc4, DAT_011d4d2c.FUN_00403df0(), 1);
@@ -1152,7 +1152,7 @@ class xPlayerL
     int m_aiPad[0x29];
     ActorValueOwner m_kAV;
 };
-extern xPlayerL* xThePlayer;
+extern xPlayerL* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xThePlayer)
 struct xSetting
 {
     float* Float();
@@ -1169,7 +1169,7 @@ LockPickMenu::LockPickMenu()
 {
     xTraitValue = xGetTrait("_Value", -1);
     xTraitX = xGetTrait("_x", -1);
-    m_74 = xThePlayer->m_kAV.GetActorValueAsInteger(0x24);
+    m_74 = pPlayer_View2->m_kAV.GetActorValueAsInteger(0x24);
     m_78 = (float)m_74;
     m_8c = 0.0f;
     m_94 = 1.0f + m_78 * *xS0de0.Float();
@@ -1591,7 +1591,7 @@ struct xPlayer
     void PlayerCharacter_RewardKarma(int);
 };
 
-extern xPlayer* xg_player_11dea3c;
+extern xPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 extern void* xg_pLockpick_11ca268;
 extern float xg_fElapsed_11da2ac;
 extern int xg_iLastState_11da2a8;
@@ -1783,7 +1783,7 @@ void LockPickMenu::DoIdle_0078eb50()
                         xF4d5c60(4);
                         if (reinterpret_cast<xRef*>(m_6c)->TESObjectREFR_GetLock()->m_10 == 0)
                         {
-                            xg_player_11dea3c->v290(xF6705b0(3, m_70));
+                            pPlayer->v290(xF6705b0(3, m_70));
                             reinterpret_cast<xRef*>(m_6c)->TESObjectREFR_GetLock()->m_10++;
                             reinterpret_cast<xRef*>(m_6c)->TESObjectREFR_AddLockChange();
                         }
@@ -1803,8 +1803,8 @@ void LockPickMenu::DoIdle_0078eb50()
                             }
                             if (CRIME)
                             {
-                                xg_player_11dea3c->MiddleHighProcess_SetWantWeaponDrawn(1);
-                                xg_player_11dea3c->FUN_008bfa40(CRIME, 0, 0, 0, OWNER);
+                                pPlayer->MiddleHighProcess_SetWantWeaponDrawn(1);
+                                pPlayer->FUN_008bfa40(CRIME, 0, 0, 0, OWNER);
                             }
                             else
                             {
@@ -1826,18 +1826,18 @@ void LockPickMenu::DoIdle_0078eb50()
                                     }
                                 }
                                 if (BOUNTY)
-                                    xg_player_11dea3c->PlayerCharacter_RewardKarma((int)*xg_f_11cde20.Setting_Float_00403e20());
+                                    pPlayer->PlayerCharacter_RewardKarma((int)*xg_f_11cde20.Setting_Float_00403e20());
                             }
                         }
                         (BSAudio::BSAudio_QInstance()->*reinterpret_cast<SoundHandleByEditorID>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(s_szUnlock, 0x101).Play(false);
                         reinterpret_cast<xRef*>(m_6c)->TESObjectREFR_UnLock();
                         if (reinterpret_cast<xRef*>(m_6c)->FUN_00401170() == 0x1c)
-                            xg_player_11dea3c->m_20c = true;
+                            pPlayer->m_20c = true;
                         if (reinterpret_cast<xRef*>(m_6c)->BGSSaveFormBuffer_GetForm() && reinterpret_cast<xRef*>(m_6c)->BGSSaveFormBuffer_GetForm()->FUN_00401170() == 0x1b)
                             xF75b6e0(1);
-                        reinterpret_cast<xRef*>(m_6c)->TESObjectREFR_Activate(xg_player_11dea3c, 0, 0, 1);
+                        reinterpret_cast<xRef*>(m_6c)->TESObjectREFR_Activate(pPlayer, 0, 0, 1);
                         if (reinterpret_cast<xRef*>(m_6c)->FUN_00401170() == 0x1c)
-                            xg_player_11dea3c->m_20c = false;
+                            pPlayer->m_20c = false;
                         xF78e0d0();
                     }
                     else
@@ -1895,7 +1895,7 @@ void LockPickMenu::DoIdle_0078eb50()
                 s_kTension.FadeOutAndRelease(100);
                 (BSAudio::BSAudio_QInstance()->*reinterpret_cast<SoundHandleByEditorID>(&BSAudio::BSAudio_GetSoundHandleByEditorName))(s_szBreak, 0x101).Play(false);
                 if (m_6c)
-                    xg_player_11dea3c->RemoveItem(xg_pLockpick_11ca268, 0, 1, 0, 0, 0, 0, 0, 1, 0);
+                    pPlayer->RemoveItem(xg_pLockpick_11ca268, 0, 1, 0, 0, 0, 0, 0, 1, 0);
                 m_30->Tile_Set(xg_iTileId_11da1f8, m_30->FUN_00a011b0(xg_iTileId_11da1f8) - 1.0, true);
                 reinterpret_cast<xCtrlMgr*>(m_a4)->FUN_0047b220(reinterpret_cast<xSeq*>(m_ac), 0.0f);
                 reinterpret_cast<xCtrlMgr*>(m_a4)->FUN_0047aab0(reinterpret_cast<xSeq*>(m_b0), 0, 1, 1.0f, 0.0f, 0);

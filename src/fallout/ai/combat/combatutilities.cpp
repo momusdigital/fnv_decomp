@@ -387,7 +387,7 @@ bool CombatUtilities_IsTargetWithinStrikeAngle(Actor* apAttacker, Actor* apTarge
 extern int DAT_011e0e80;
 extern int DAT_011f2250;
 extern float DAT_01016970;
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x009a60e0
 // src: XBOX_PDB 0x009a60e0
@@ -425,7 +425,7 @@ Actor* CombatUtilities_GetFacingTarget(Actor* apAttacker, float afRadius)
         {
             continue;
         }
-        if (cand7 && cand7 != apAttacker && (!cand7->HasHealth(false) || apAttacker == g_thePlayer) && cand7->GetNiNode() &&
+        if (cand7 && cand7 != apAttacker && (!cand7->HasHealth(false) || apAttacker == pPlayer) && cand7->GetNiNode() &&
             CombatUtilities_GetDistanceBetweenFacingActors(apAttacker, cand7, 0) <= afRadius)
         {
             float _dist = DAT_01016970;
@@ -446,7 +446,7 @@ Actor* CombatUtilities_GetFacingTarget(Actor* apAttacker, float afRadius)
                 {
                     Actor* follower = *nodeB->FUN_006815c0();
                     if (follower && !follower->FUN_00931850() && follower != apAttacker &&
-                        (!cand7->HasHealth(false) || apAttacker == g_thePlayer) && follower->GetNiNode() &&
+                        (!cand7->HasHealth(false) || apAttacker == pPlayer) && follower->GetNiNode() &&
                         CombatUtilities_GetDistanceBetweenFacingActors(apAttacker, follower, 0) <= afRadius)
                     {
                         float followerDist3 = DAT_01016970;
@@ -463,18 +463,18 @@ Actor* CombatUtilities_GetFacingTarget(Actor* apAttacker, float afRadius)
         }
     }
 
-    if (apAttacker != g_thePlayer)
+    if (apAttacker != pPlayer)
     {
-        float playerDist2 = CombatUtilities_GetDistanceBetweenFacingActors(apAttacker, g_thePlayer, 0);
+        float playerDist2 = CombatUtilities_GetDistanceBetweenFacingActors(apAttacker, pPlayer, 0);
         float playerLosTmp = DAT_01016970;
-        bool playerOk4 = CombatUtilities_IsTargetWithinStrikeAngle(apAttacker, g_thePlayer, &playerLosTmp);
+        bool playerOk4 = CombatUtilities_IsTargetWithinStrikeAngle(apAttacker, pPlayer, &playerLosTmp);
         if (playerDist2 <= afRadius && playerOk4 && playerLosTmp <= bestDist3)
         {
-            best3 = g_thePlayer;
+            best3 = pPlayer;
         }
     }
 
-    if (best3 && apAttacker->IsPlayerRef() && !((PlayerCharacter*)g_thePlayer)->Actor_LineOfSight(1, best3, 1, 0, 0))
+    if (best3 && apAttacker->IsPlayerRef() && !((PlayerCharacter*)pPlayer)->Actor_LineOfSight(1, best3, 1, 0, 0))
     {
         best3 = 0;
     }
@@ -927,7 +927,7 @@ struct ConeProcess
     virtual ConeWeapon* GetLoadedForm();
 };
 
-extern PlayerCharacter* g_thePlayer_011dea3c;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer_011dea3c)
 
 struct ConeSetting
 {
@@ -955,19 +955,19 @@ bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor* apAttacker, Actor*
 {
     bool bInConeX = false;
     int iSkillOut = 0x1a;
-    if (apAttacker == (Actor*)g_thePlayer_011dea3c && apAttacker->FUN_008d8520() && ((ConeProcess*)apAttacker->FUN_008d8520())->GetLoadedForm() &&
+    if (apAttacker == (Actor*)pPlayer_View && apAttacker->FUN_008d8520() && ((ConeProcess*)apAttacker->FUN_008d8520())->GetLoadedForm() &&
         ((ConeProcess*)apAttacker->FUN_008d8520())->GetLoadedForm()->FUN_0048f7f0())
         iSkillOut = ((ConeProcess*)apAttacker->FUN_008d8520())->GetLoadedForm()->FUN_0048f7f0()->FUN_005f2420();
     ConePoint kDeltaA = ((ConePoint*)static_cast<const TESObjectREFR*>(apTarget)->GetPos())->SubtractIntoVector(*(ConePoint*)static_cast<const TESObjectREFR*>(apAttacker)->GetPos());
     float fHeadingLoc = FUN_004b1550(&kDeltaA);
     float fAimDirectionOffset = 0.0f;
-    if (apAttacker == (Actor*)g_thePlayer_011dea3c)
+    if (apAttacker == (Actor*)pPlayer_View)
     {
         float fX_2 = 0.0f;
         float fYA = 0.0f;
-        void* pkNodeRes = BSUtilities_GetObjectByName(g_thePlayer_011dea3c->PlayerCharacter_Get3D_00950bb0(0), s_szProjectileNode);
-        g_thePlayer_011dea3c->ApplyAutoAimActor(0, pkNodeRes, &fX_2, &fYA, 0, 1.175494351e-38F, 1.175494351e-38F);
-        if (g_thePlayer_011dea3c->PlayerCharacter_GetAutoAimActor())
+        void* pkNodeRes = BSUtilities_GetObjectByName(pPlayer_View->PlayerCharacter_Get3D_00950bb0(0), s_szProjectileNode);
+        pPlayer_View->ApplyAutoAimActor(0, pkNodeRes, &fX_2, &fYA, 0, 1.175494351e-38F, 1.175494351e-38F);
+        if (pPlayer_View->PlayerCharacter_GetAutoAimActor())
             fAimDirectionOffset = fX_2;
     }
     float fAngleA =
@@ -975,7 +975,7 @@ bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor* apAttacker, Actor*
     if (fAngleA > 180.0)
         fAngleA = FUN_00408840(fAngleA - 360.0);
     float fConeTmp = 0.0f;
-    if (apAttacker == (Actor*)g_thePlayer_011dea3c)
+    if (apAttacker == (Actor*)pPlayer_View)
         fConeTmp = GetCombatHitConesAngles(iSkillOut);
     else
         fConeTmp = *g_s_011cfa58.Setting_Float_00403e20();
@@ -1934,7 +1934,7 @@ struct Process
     Weapon* GetCurrentWeapon();
 };
 
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 float CombatUtilities_GetAttackerFiringZOffset(Actor* apAttacker, int abIgnoreCrouch);
 
@@ -1950,7 +1950,7 @@ CombatPoint3 CombatUtilities_GetAttackerFiringLocation(Actor* apAttacker)
     if (apAttacker->IsActor())
     {
         Actor* pkActor = apAttacker;
-        bool bIsPC = pkActor == DAT_011dea3c;
+        bool bIsPC = pkActor == pPlayer;
         Weapon* pkWeap = 0;
         // The shared process accessor is nonvirtual; the original dispatches through slot 0x428.
         Process* pkProc = reinterpret_cast<Process* (__thiscall*)(Actor*)>((*reinterpret_cast<void***>(pkActor))[0x428 / 4])(pkActor);
@@ -1965,7 +1965,7 @@ CombatPoint3 CombatUtilities_GetAttackerFiringLocation(Actor* apAttacker)
                 (!pkWeap || pkWeap->FUN_00446390() == 0xa || pkWeap->FUN_00446390() == 0xb ||
                  pkWeap->FUN_00446390() == 0xd || pkWeap->FUN_00446390() == 0xc))
             {
-                int iBone = bIsPC ? DAT_011dea3c->GetBiped(DAT_011dea3c->PlayerCharacter_Is3rdPerson()) : reinterpret_cast<int (__thiscall*)(Actor*)>((*reinterpret_cast<void***>(pkActor))[0x1EC / 4])(pkActor);
+                int iBone = bIsPC ? pPlayer->GetBiped(pPlayer->PlayerCharacter_Is3rdPerson()) : reinterpret_cast<int (__thiscall*)(Actor*)>((*reinterpret_cast<void***>(pkActor))[0x1EC / 4])(pkActor);
                 // The shared bone lookup is nonvirtual; this call uses the original slot 0x190.
                 NiAVObject* pkBone = reinterpret_cast<NiAVObject* (__thiscall*)(NiNode*, int)>(
                     (*reinterpret_cast<void***>(pkRoot))[100])(pkRoot, iBone);

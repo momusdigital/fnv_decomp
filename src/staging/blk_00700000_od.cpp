@@ -2813,7 +2813,7 @@ FUN_0071e1e0_cls* FUN_0071e1e0_cls::ProcessAndReturnValue_0071e1e0()
     return this;
 }
 
-extern int DAT_011dea3c;
+extern int pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern void* DAT_011c3b3c;
 
 void* __cdecl FUN_004bf220(int arg);
@@ -2850,7 +2850,7 @@ class FUN_00701520_cls
 // pdb locals: pinventory, n, poldHotkeyItem, pmodel
 void FUN_00701520_cls::ProcessModelPaths()
 {
-    void* a = FUN_004bf220(DAT_011dea3c);
+    void* a = FUN_004bf220(pPlayer);
 
     for (int i = 0; i < 8; i++)
     {
@@ -2858,7 +2858,7 @@ void FUN_00701520_cls::ProcessModelPaths()
 
         if (b != 0 && ((GameObjStub*)b)->FUN_0044ddc0() != 0)
         {
-            void* c = TESBipedModelForm_GetBipedTESModel(((TESObjectREFR_GetFlags_Helper*)b)->CallGetFlags(), DAT_011dea3c);
+            void* c = TESBipedModelForm_GetBipedTESModel(((TESObjectREFR_GetFlags_Helper*)b)->CallGetFlags(), pPlayer);
 
             if (c == 0)
             {

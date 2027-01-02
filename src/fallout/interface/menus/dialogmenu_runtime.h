@@ -92,7 +92,7 @@ class PlayerQuestData
     Date* GetLogDate();
 };
 
-extern PlayerCharacterView* g_thePlayer;
+extern PlayerCharacterView* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TESTopicInfo* DAT_011d9518;
 
 TESTopicInfo* FindFollowupTopicInfo(TESTopicInfo*, bool*, void*, PlayerCharacterView*, bool, bool);

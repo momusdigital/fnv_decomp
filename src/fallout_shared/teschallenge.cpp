@@ -228,7 +228,7 @@ bool ChallengeManager::UpdateChallengeProgress(CHALLENGE_TYPE type, int count, T
             if (challenge->GetProgressValue() >= challenge->GetThreshold())
             {
                 if (challenge->GetScript())
-                    challenge->GetScript()->RunScriptEffectStart(reinterpret_cast<TESObjectREFR*>(g_thePlayer), 0);
+                    challenge->GetScript()->RunScriptEffectStart(reinterpret_cast<TESObjectREFR*>(pPlayer), 0);
                 if (challenge->GetChallengeType() != CHALLENGE_TYPE_CHALLENGE_TYPE_MISC_STAT ||
                     challenge->GetSpecialOne() != 27)
                     TopicMenuController::IncrementMiscStat(27);

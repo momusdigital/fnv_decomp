@@ -6938,7 +6938,7 @@ LRESULT CALLBACK WinProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 }  // namespace fnv_0086a0a0
 
 namespace fnv_0087dcb0 {
-extern void* DAT_011dea3c;
+extern void* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern int DAT_011e0e80;
 extern int DAT_011f11e0;
 extern void* DAT_011c3f2c;
@@ -7162,8 +7162,8 @@ FUN_0087dcb0::~FUN_0087dcb0()
 
         if (!((H*)this)->TESForm_GetTemporary())
         {
-            ((H*)DAT_011dea3c)->PlayerCharacter_RemoveActorFromPlayercombatList(this);
-            ((H*)DAT_011dea3c)->PlayerCharacter_RemovePerceivedActor(this);
+            ((H*)pPlayer)->PlayerCharacter_RemoveActorFromPlayercombatList(this);
+            ((H*)pPlayer)->PlayerCharacter_RemovePerceivedActor(this);
             ((H*)&DAT_011e0e80)->RemoveActor(this);
             ((H*)this)->Actor_ClearDispositionModifiers();
             ((H*)&DAT_011f11e0)->LipSyncBackgroundManager_CancelLipFile(this);

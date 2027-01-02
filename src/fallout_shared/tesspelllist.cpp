@@ -114,8 +114,8 @@ void TESSpellList::InitItem(TESForm* apOwner)
                         reinterpret_cast<BSSimpleList<BGSCameraShot*>*>(listCursor.current)
                             ->SetItem(reinterpret_cast<BGSCameraShot* const&>(spellTypes.spell));
                         actor = dynamic_cast<TESActorBase*>(this);
-                        if (actor && actor == g_thePlayer->GetActorBase())
-                            g_thePlayer->OnSpellRemoved(spellTypes.spell);
+                        if (actor && actor == pPlayer->GetActorBase())
+                            pPlayer->OnSpellRemoved(spellTypes.spell);
                         listCursor.previous = listCursor.current;
                         listCursor.current = reinterpret_cast<BSSimpleList<InventoryStackRecord*>*>(
                             reinterpret_cast<BSSimpleList<BGSPerkEntry*>*>(listCursor.current)->GetNext());
@@ -190,8 +190,8 @@ bool FloatValueProvider::TESSpellList_AddSpell(SpellItem* apSpellIn)
     if (((LH*)reinterpret_cast<BaseProcess*>(this)->BaseProcess::GetCurrentProcessData())->IsInList(apSpellIn))
         return false;
     ((LH*)reinterpret_cast<BaseProcess*>(this)->BaseProcess::GetCurrentProcessData())->AddHead(apSpellIn);
-    if (this == static_cast<FloatValueProvider*>((ZX2*)g_thePlayer->GetActorBase()) && !g_dataHandler->FUN_004516b0())
-        g_thePlayer->OnSpellRemoved(apSpellIn);
+    if (this == static_cast<FloatValueProvider*>((ZX2*)pPlayer->GetActorBase()) && !g_dataHandler->FUN_004516b0())
+        pPlayer->OnSpellRemoved(apSpellIn);
     return true;
 }
 
@@ -352,7 +352,7 @@ bool SpellListTask::TESSpellList_AddSpell_0048d210(TESLevSpell* apSpellIn)
 {
     if (!apSpellIn)
         return false;
-    if (this == static_cast<SpellListTask*>(reinterpret_cast<PlayerProcessAccessor*>(g_thePlayer)->FUN_004181e0()))
+    if (this == static_cast<SpellListTask*>(reinterpret_cast<PlayerProcessAccessor*>(pPlayer)->FUN_004181e0()))
         return false;
     if (GetOffsetC(apSpellIn)->BSSimpleList_TESLevSpell_IsInList())
         return false;

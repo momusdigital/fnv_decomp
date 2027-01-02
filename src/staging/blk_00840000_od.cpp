@@ -1950,7 +1950,7 @@ unsigned int TESSaveLoadGame::ConvertNumericID(unsigned int auiPacked)
 
 extern "C" TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void __cdecl Deallocate(void*);
-extern TESObjectREFR* g_thePlayer;
+extern TESObjectREFR* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // @fnv 0x0085f070
 // pdb: TESSaveLoadGame::LoadAnimations | TESSaveLoadGame.obj | debug, upstream name already matches, high
 // pdb locals: it, pbuffer, iformID, pref
@@ -1966,7 +1966,7 @@ void TESSaveLoadGame::LoadAnimations()
         if (key)
             ref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(key));
         else
-            ref = g_thePlayer;
+            ref = pPlayer_View2;
         if (ref)
         {
             if (!ref->GetReferenceType())
@@ -2446,7 +2446,7 @@ struct FUN_00c6a870_class
 
 
 extern Zt5TES* g_TES;
-extern BSOcclusionPlane* _g_thePlayer;
+extern BSOcclusionPlane* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern FUN_00978420_class DAT_011e0e80;
 
 
@@ -2468,7 +2468,7 @@ void TESSaveLoadGame::LoadQueuedData(bool abUpdateWorld)
         DAT_011e0e80.ProcessLists_UpdateHighListAnimation(0.0f, 0);
         g_TES->TES_UpdateCellAnimations(0.0f);
 
-        int cullResult = _g_thePlayer->GetCullResult();
+        int cullResult = pPlayer_View->GetCullResult();
         if (cullResult)
         {
             bhkWorld* room = reinterpret_cast<ExtraDataList*>(cullResult)->GetRoomId();
@@ -3196,7 +3196,7 @@ struct PlayerSaveAccess : TESObjectREFR
 {
     SavedReferenceData* FUN_00950a60(bool);
 };
-extern PlayerSaveAccess* DAT_011dea3c;
+extern PlayerSaveAccess* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 
 // Saves the reference's data, temporarily sets mode, and restores the high process saved state and token for first-person references.
@@ -3207,12 +3207,12 @@ extern PlayerSaveAccess* DAT_011dea3c;
 void TESSaveLoadGame::LoadAnimationForReference(TESObjectREFR* apRef, unsigned int aiFormID, void* apBuffer)
 {
     SavedReferenceData* dataB;
-    if (apRef == DAT_011dea3c)
+    if (apRef == pPlayer)
     {
         if (aiFormID)
-            dataB = DAT_011dea3c->FUN_00950a60(false);
+            dataB = pPlayer->FUN_00950a60(false);
         else
-            dataB = DAT_011dea3c->FUN_00950a60(true);
+            dataB = pPlayer->FUN_00950a60(true);
     }
     else
     {
@@ -5297,7 +5297,7 @@ struct RefQueueView_00445570
 extern TESSaveLoadGame* DAT_011de45c;
 extern DataHandler* DAT_011c3f2c;
 extern RefQueueView_00445570* DAT_011c3b3c;
-extern TESObjectREFR* DAT_011dea3c;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 int FloatToInt(float fValue);
 void TESObjectREFR_MoveRefToNewSpace(TESObjectREFR* pkRef, TESObjectCELL* apInterior, TESWorldSpace* apWorld);
@@ -5389,7 +5389,7 @@ void RefLoader::TESSaveLoadGame_LoadInitialData(TESForm* apForm, unsigned int ai
             kPosition.m_uiCellID = FUN_00861c00(kPosition.m_uiCellID);
         }
         ((RefView*)pkRef)->TESObjectREFR_SetAngleOnReference(kPosition.m_kAngle);
-        if (pkRef != DAT_011dea3c)
+        if (pkRef != pPlayer)
         {
             ((RefView*)pkRef)->TESObjectREFR_SetLocationOnReference(kPosition.m_kPos);
             TESSaveLoadGame_SafetyCheckReferencePositionAndAngle(pkRef);
@@ -6003,7 +6003,7 @@ void SaveGameInitForms::TESSaveLoadGame_InitForms(EntryListNode* apInitArray, En
         own = false;
     }
     if (apPlayerFlags)
-        ((VObj*)DAT_011dea3c)->Enter(apPlayerFlags->a, apPlayerFlags->b);
+        ((VObj*)pPlayer)->Enter(apPlayerFlags->a, apPlayerFlags->b);
     ActorList2 actors;
     if (apInitArray)
     {
@@ -6011,7 +6011,7 @@ void SaveGameInitForms::TESSaveLoadGame_InitForms(EntryListNode* apInitArray, En
         for (unsigned int i = 0; i < n; i++)
         {
             Entry* e = *apInitArray->FUN_00877a30(i);
-            if (e && e->form != (TESForm*)DAT_011dea3c)
+            if (e && e->form != (TESForm*)pPlayer)
             {
                 TESSaveLoadGame_SetCurrentVersion(e->flag);
                 ((VObj*)e->form)->Enter(e->a, e->b);
@@ -6065,23 +6065,23 @@ void SaveGameInitForms::TESSaveLoadGame_InitForms(EntryListNode* apInitArray, En
         if (TESObjectCELL_ExteriorWorld())
             TESObjectCELL_ExteriorWorld()->bhkWorld_StartBatchingAdds();
         DAT_011dea10->TES_QueueReferencesForAttachedCells();
-        if (!((VObj*)DAT_011dea3c)->PlayerCharacter_Get3D_00950bb0(0))
-            DAT_011c3b3c->ModelLoader_QueueReference((Actor*)DAT_011dea3c, 0, 0);
+        if (!((VObj*)pPlayer)->PlayerCharacter_Get3D_00950bb0(0))
+            DAT_011c3b3c->ModelLoader_QueueReference((Actor*)pPlayer, 0, 0);
         DAT_01202d98->IOManager_LoadAllQueuedPriorities();
         DAT_01202d98->IOManager_ForceHighestPriority();
         if (node1)
             node1->bhkWorld_StopBatchingAdds(0);
         if (TESObjectCELL_ExteriorWorld())
             TESObjectCELL_ExteriorWorld()->bhkWorld_StopBatchingAdds(0);
-        reinterpret_cast<NiPoint3&>(cameraPositionStorage) = *((VObj*)DAT_011dea3c)->GetPos();
+        reinterpret_cast<NiPoint3&>(cameraPositionStorage) = *((VObj*)pPlayer)->GetPos();
         TallGrassShaderProperty_SetUseBackgroundLoading(0);
         TESTerrainLODManager_UpdateGrass(reinterpret_cast<NiPoint3&>(cameraPositionStorage), DAT_011a9478, 1.0f);
         TallGrassShaderProperty_SetUseBackgroundLoading(1);
     }
-    if (apPlayerFlags && ((Actor*)DAT_011dea3c)->FUN_008d6f30())
-        ((Actor*)DAT_011dea3c)->FUN_00483710();
+    if (apPlayerFlags && ((Actor*)pPlayer)->FUN_008d6f30())
+        ((Actor*)pPlayer)->FUN_00483710();
     if (apPlayerFlags)
-        ((VObj*)DAT_011dea3c)->Leave(apPlayerFlags->a, apPlayerFlags->b);
+        ((VObj*)pPlayer)->Leave(apPlayerFlags->a, apPlayerFlags->b);
     if (apInitArray)
     {
         unsigned int n = apInitArray->GetHavokWorldObjectCountInSceneGraph_0084e3a0();

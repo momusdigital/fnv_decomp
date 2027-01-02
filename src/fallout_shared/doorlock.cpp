@@ -772,7 +772,7 @@ struct LockActor
     LockCell* GetParentCell();
     bool Actor_IsAlarmed();
 };
-extern LockActor* DAT_011dea3c;
+extern LockActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct DoorState
 {
     unsigned char level;
@@ -801,17 +801,17 @@ bool LockAccess::CanAccessLock(LockActor* actor, int unused, bool flag)
             a = true;
         else if (state && !state->FUN_005021a0() && flag)
             a = true;
-        else if (actor != DAT_011dea3c && actor->GetParentCell() && actor->GetParentCell()->GetOwner() &&
+        else if (actor != pPlayer && actor->GetParentCell() && actor->GetParentCell()->GetOwner() &&
                  actor->GetParentCell()->IsActorCellOwner(actor))
         {
             if (!cell || !cell->GetOwner() || cell->IsActorCellOwner(actor))
                 a = true;
         }
-        else if (actor != DAT_011dea3c && DoorLock_IsAnOwner(actor, true))
+        else if (actor != pPlayer && DoorLock_IsAnOwner(actor, true))
             a = true;
         else if (actor->vf193() && actor->Actor_IsAlarmed())
             a = true;
-        else if (actor == DAT_011dea3c && DAT_011dea3c->vf274() && cell && state && state->level != 100)
+        else if (actor == pPlayer && pPlayer->vf274() && cell && state && state->level != 100)
         {
             if (!cell->IsInterior() || cell->IsFlag20Set())
                 a = true;

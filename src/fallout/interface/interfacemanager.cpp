@@ -2520,7 +2520,7 @@ extern GSet g_011d475c;
 extern GSet g_011d4cb4;
 extern GSet g_011d3fd0;
 extern GInt g_011c3ea4;
-extern PCH* g_thePlayer;
+extern PCH* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern ArrSIH DAT_011f2250;
 extern const char g_011cba18_arg1[];
 void* FindMenuById(int);
@@ -2613,25 +2613,25 @@ void FUN_0070c4a0_shell::UpdateInterface()
                 ((S4b*)InterfaceManager_GetSingleton())->c20--;
                 BSAudio_UnPauseAnimationSounds(AudH::GetSingleton());
             }
-            if (g_thePlayer->vf22c(false))
+            if (pPlayer->vf22c(false))
             {
                 HUDMainMenu::UpdateVisibilityState(7);
             }
-            else if (g_thePlayer->vf214())
+            else if (pPlayer->vf214())
             {
                 HUDMainMenu::UpdateVisibilityState(1);
             }
             else if (HUDMainMenu_GetMenuMode() != 0x18)
             {
-                if (g_thePlayer->FUN_005a03f0(1))
+                if (pPlayer->FUN_005a03f0(1))
                 {
                     HUDMainMenu::UpdateVisibilityState(0xc);
                 }
-                else if (g_thePlayer->PlayerCharacter_IsVanityMode())
+                else if (pPlayer->PlayerCharacter_IsVanityMode())
                 {
                     HUDMainMenu::UpdateVisibilityState(0x14);
                 }
-                else if (g_thePlayer->IsAlert() && !DAT_011f2250.GetFlags())
+                else if (pPlayer->IsAlert() && !DAT_011f2250.GetFlags())
                 {
                     HUDMainMenu::UpdateVisibilityState(0x16);
                 }
@@ -2727,8 +2727,8 @@ void FUN_0070c4a0_shell::UpdateInterface()
             LevelUpMenu_Create();
             DAT_011d8905 = false;
         }
-        g_thePlayer->PlayerCharacter_CastEatDrinkItems();
-        g_thePlayer->ClearActorList();
+        pPlayer->PlayerCharacter_CastEatDrinkItems();
+        pPlayer->ClearActorList();
     }
     if (((IMX*)this)->mode == 2 || ((IMX*)this)->mode == 5)
     {
@@ -3284,13 +3284,13 @@ void FUN_0070c4a0_shell::UpdateInterface()
     }
     else
     {
-        ikeyMenu = PlayerCharacter_GetShouldOpenPipboy((char*)g_thePlayer);
+        ikeyMenu = PlayerCharacter_GetShouldOpenPipboy((char*)pPlayer);
     }
     if (ikeyMenu && ((IMX*)this)->i4bc == 0)
     {
         ((IMX*)this)->QueueHudCallback(0, 0);
     }
-    else if (DAT_011f2250.GetFlags() || g_thePlayer->vf22c(false) || ikeyMenu)
+    else if (DAT_011f2250.GetFlags() || pPlayer->vf22c(false) || ikeyMenu)
     {
         if (!InterfaceManager_Has360Controller() || !((IMX*)this)->b7d)
         {
@@ -4004,7 +4004,7 @@ bool __fastcall InterfaceManager_IsDebugTextVisible(void*);
 Tile* FindMenuById(int);
 Tile* HUDMainMenu_Create();
 float __cdecl BSMIN(float, float);
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TES* g_TES;
 extern NiCamera* DAT_011e07d0;
 extern int DAT_011d8a90;
@@ -4033,17 +4033,17 @@ void FUN_0070bc20_shell::UpdateActivatePick()
     NiMatrix3 rot;
 
     if (DAT_011e07d0)
-        (InterfaceTripleCopy&)origin = (const InterfaceTripleCopy&)*g_thePlayer->GetFieldAtOffsetDD4();
+        (InterfaceTripleCopy&)origin = (const InterfaceTripleCopy&)*pPlayer->GetFieldAtOffsetDD4();
     else
     {
-        (InterfaceTripleCopy&)origin = (const InterfaceTripleCopy&)*((const TESObjectREFR*)g_thePlayer)->GetPos();
-        origin.z += ((InterfacePlayerAccess*)g_thePlayer)->PlayerCharacter_GetEyeHeight() * g_thePlayer->GetScale();
+        (InterfaceTripleCopy&)origin = (const InterfaceTripleCopy&)*((const TESObjectREFR*)pPlayer)->GetPos();
+        origin.z += ((InterfacePlayerAccess*)pPlayer)->PlayerCharacter_GetEyeHeight() * pPlayer->GetScale();
     }
-    if (((InterfacePlayerAccess*)g_thePlayer)->PlayerCharacter_IsActually3rdPerson())
-        origin += g_thePlayer->GetPosition();
+    if (((InterfacePlayerAccess*)pPlayer)->PlayerCharacter_IsActually3rdPerson())
+        origin += pPlayer->GetPosition();
 
-    ((InterfaceMatrixAccess&)dir2).FUN_004a0c90(((::MobileObject*)g_thePlayer)->GetCurrentTargetDistance(false));
-    ((InterfaceMatrixAccess&)rot).FUN_00524ac0(g_thePlayer->GetLooking());
+    ((InterfaceMatrixAccess&)dir2).FUN_004a0c90(((::MobileObject*)pPlayer)->GetCurrentTargetDistance(false));
+    ((InterfaceMatrixAccess&)rot).FUN_00524ac0(pPlayer->GetLooking());
     dir2 = dir2 * rot;
     ((InterfaceMatrixAccess&)dir2).NiMatrix3_GetCol(1, dir);
 
@@ -4056,7 +4056,7 @@ void FUN_0070bc20_shell::UpdateActivatePick()
         if (*g_011d8afc.Bool() || *g_011ca3ec.Bool() || *g_011ca394.Bool())
         {
             NiPick activatePick(0, 8);
-            CollisionFilter icolFilter = g_thePlayer->GetVectorElement();
+            CollisionFilter icolFilter = pPlayer->GetVectorElement();
             CollisionFilter fltr(0);
             fltr.CFilter_SetLayer(0x24);
             fltr.CFilter_SetGroup(icolFilter.CFilter_GetGroup());
@@ -4067,7 +4067,7 @@ void FUN_0070bc20_shell::UpdateActivatePick()
                 {
                     ppickRecord = ((NiPickResults*)activatePick.GetResults())->GetAt(a);
                     ppick_ref = InterfaceReferenceAccess::GetReferenceFromNiAVObject(ppickRecord->AnimatingText_GetFullText());
-                    if (ppick_ref != (TESObjectREFR*)g_thePlayer)
+                    if (ppick_ref != (TESObjectREFR*)pPlayer)
                     {
                         fdistanceToRef = ((NiPickResults*)activatePick.GetResults())->GetAt(a)->GetDistance();
                         break;
@@ -4079,9 +4079,9 @@ void FUN_0070bc20_shell::UpdateActivatePick()
         else
         {
             DAT_011d8a90 = 2;
-            if (!(*(ActivatePickHelper**)((char*)this + 0x13c))->IsPatrolling() && g_thePlayer)
+            if (!(*(ActivatePickHelper**)((char*)this + 0x13c))->IsPatrolling() && pPlayer)
             {
-                bhkCharacterController* pcon = (bhkCharacterController*)g_thePlayer->GetPhysicsCharacterController();
+                bhkCharacterController* pcon = (bhkCharacterController*)pPlayer->GetPhysicsCharacterController();
                 if (pcon)
                 {
                     CollisionFilter icolFilter = pcon->bhkCharacterController_GetCollisionFilter();
@@ -4093,13 +4093,13 @@ void FUN_0070bc20_shell::UpdateActivatePick()
             if ((*(ActivatePickHelper**)((char*)this + 0x13c))->IsPatrolling())
             {
                 DAT_011d8a90 = 0x21;
-                if (g_thePlayer->GetParentCell() && (*(ActivatePickHelper**)((char*)this + 0x13c))->CameraCaster_GetWorld() !=
-                                                        ((InterfaceCellAccess*)g_thePlayer->GetParentCell())->TESObjectCELL_GetbhkWorld())
+                if (pPlayer->GetParentCell() && (*(ActivatePickHelper**)((char*)this + 0x13c))->CameraCaster_GetWorld() !=
+                                                        ((InterfaceCellAccess*)pPlayer->GetParentCell())->TESObjectCELL_GetbhkWorld())
                     (*(ActivatePickHelper**)((char*)this + 0x13c))
-                        ->ViewCaster_Add((bhkWorld*)((InterfaceCellAccess*)g_thePlayer->GetParentCell())->TESObjectCELL_GetbhkWorld());
+                        ->ViewCaster_Add((bhkWorld*)((InterfaceCellAccess*)pPlayer->GetParentCell())->TESObjectCELL_GetbhkWorld());
 
                 DAT_011d8a90 = 0x22;
-                unsigned int igroup = g_thePlayer->GetVectorElement().CFilter_GetGroup();
+                unsigned int igroup = pPlayer->GetVectorElement().CFilter_GetGroup();
                 if ((*(ActivatePickHelper**)((char*)this + 0x13c))->GetFlags() != igroup)
                     (*(ActivatePickHelper**)((char*)this + 0x13c))->ViewCaster_SetShapeGroup(igroup);
 
@@ -4141,7 +4141,7 @@ void FUN_0070bc20_shell::UpdateActivatePick()
         DAT_011d8a90 = 4;
         if (ppick_ref)
         {
-            if (((InterfacePlayerAccess*)g_thePlayer)->PlayerCharacter_CanUseTelekinesis())
+            if (((InterfacePlayerAccess*)pPlayer)->PlayerCharacter_CanUseTelekinesis())
             {
                 pnextTeleRef = ppick_ref;
                 if (fdistanceToRef <= *(int*)((char*)this + 0x18))
@@ -4379,7 +4379,7 @@ struct FUN_0070ee80_shell : public InterfaceManager
 };
 
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 
 struct AnimationHelper
@@ -4454,7 +4454,7 @@ void FUN_0070ee80_shell::UpdatePipboyWaiver()
         }
         else
         {
-            switch (g_thePlayer->GetAnimAction())
+            switch (pPlayer->GetAnimAction())
             {
             case 0:
             case 1:
@@ -4472,23 +4472,23 @@ void FUN_0070ee80_shell::UpdatePipboyWaiver()
             case 17:
                 break;
             default: {
-                Animation* panim = (Animation*)g_thePlayer->GetAnimation(false);
+                Animation* panim = (Animation*)pPlayer->GetAnimation(false);
                 if (panim)
                 {
                     ((AnimationHelper*)panim)->Animation_ClearGroup(1, 0.0f);
-                    panim = (Animation*)g_thePlayer->GetAnimation(true);
+                    panim = (Animation*)pPlayer->GetAnimation(true);
                 }
                 if (panim)
                 {
                     ((AnimationHelper*)panim)->Animation_ClearGroup(1, 0.0f);
-                    ((InterfacePlayerAccess*)g_thePlayer)->PlayerCharacter_ForceTemp1stPerson(0);
+                    ((InterfacePlayerAccess*)pPlayer)->PlayerCharacter_ForceTemp1stPerson(0);
                     panim->PlayGroup(0xe2, 1, -1, -1);
                     InterfaceHelper::GetPipboyManagerInstance()->UpdatePipboyLight(1);
                     ((InterfaceSoundAudioAccess*)BSAudio::GetSingleton())->GetSoundHandleByEditorID("UIPipBoyAccessUp", 0x121).Play(false);
                     ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier::GetGetHit());
                     ++((unsigned char*)InterfaceManager_GetSingleton())[0x20];
                     ((InterfaceAudioAccess*)BSAudio::GetSingleton())->BSAudio_PauseAnimationSounds();
-                    ((InterfacePlayerAccess*)g_thePlayer)->PlayerCharacter_EnteringMenuMode();
+                    ((InterfacePlayerAccess*)pPlayer)->PlayerCharacter_EnteringMenuMode();
                     ((FUN_00714d90_struct*)this)->PushMenuStackEntry(1);
                     HandleMenuKeyInput();
                     *(int*)((char*)this + 0x4bc) = 2;
@@ -4499,31 +4499,31 @@ void FUN_0070ee80_shell::UpdatePipboyWaiver()
         }
         break;
     case 2: {
-        Animation* panim = (Animation*)g_thePlayer->GetAnimation(true);
+        Animation* panim = (Animation*)pPlayer->GetAnimation(true);
         if (panim && ((AnimationHelper*)panim)->GetControllerSequence(2))
         {
             if (((AnimationHelper*)panim)->GetSlotValue(2) == 1)
             {
                 float ftime;
                 HUDMainMenu::UpdateVisibilityState(3);
-                if (IsWeaponDrawn(g_thePlayer))
+                if (IsWeaponDrawn(pPlayer))
                 {
-                    TESObjectWEAP* pweapon = g_thePlayer->GetLogDate()->GetActiveWeapon()
-                                                 ? (TESObjectWEAP*)g_thePlayer->GetLogDate()->GetActiveWeapon()->GetFlags()
+                    TESObjectWEAP* pweapon = pPlayer->GetLogDate()->GetActiveWeapon()
+                                                 ? (TESObjectWEAP*)pPlayer->GetLogDate()->GetActiveWeapon()->GetFlags()
                                                  : 0;
-                    if (pweapon && g_thePlayer->GetAnimation(true) &&
-                        ((AnimationHelper*)g_thePlayer->GetAnimation(true))->GetKFSequence())
+                    if (pweapon && pPlayer->GetAnimation(true) &&
+                        ((AnimationHelper*)pPlayer->GetAnimation(true))->GetKFSequence())
                         ClearGunWobble(DAT_0118a838[static_cast<const TESObjectWEAP*>(pweapon)->GetWeaponType()],
-                                     ((AnimationHelper*)g_thePlayer->GetAnimation(true))->GetKFSequence());
+                                     ((AnimationHelper*)pPlayer->GetAnimation(true))->GetKFSequence());
                 }
                 ftime = -((InterfaceSequenceAccess*)((AnimationHelper*)panim)->GetControllerSequence(2))->TESCombatStyle_GetTargetingFOV();
                 ftime += ((InterfaceAnimGroupAccess*)((AnimationHelper*)panim)->GetControllerSequence(2)->GetAnimGroup())->FUN_005f3780(1);
-                panim->Update((TESObjectREFR*)g_thePlayer, 0.0f, ftime);
+                panim->Update((TESObjectREFR*)pPlayer, 0.0f, ftime);
                 ((AnimationHelper*)panim)->Animation_UpdateBipOnly(ftime, 0, 1);
                 ((AnimationHelper*)panim)->Animation_UpdateSceneGraphNoController();
                 DAT_011cab24 = true;
-                if (g_thePlayer->GetLogDate()->IsFurnitureMarkerValid(g_thePlayer))
-                    ((AnimationHelper*)g_thePlayer->GetAnimation(false))->Animation_ClearGroup(0, 0.0f);
+                if (pPlayer->GetLogDate()->IsFurnitureMarkerValid(pPlayer))
+                    ((AnimationHelper*)pPlayer->GetAnimation(false))->Animation_ClearGroup(0, 0.0f);
                 else
                     _FNV_Warning(sMissingWaiverIdle);
                 DAT_011cab24 = false;
@@ -4554,9 +4554,9 @@ void FUN_0070ee80_shell::UpdatePipboyWaiver()
         if (((InterfaceManager_PopFromEnterStack_helper*)this)->AddMenuStackEntry(1, false) >= 0)
         {
             InterfaceHelper::GetPipboyManagerInstance()->UpdatePipboyLight(0);
-            if ((*(InterfaceSitSleepQuery**)g_thePlayer)[0x85](g_thePlayer) == 4)
-                g_thePlayer->GetLogDate()->ProcessNode(g_thePlayer);
-            (*(InterfaceAnimGroupSetter**)g_thePlayer)[0x12c](g_thePlayer, ((AnimationHelper*)g_thePlayer->GetAnimation(false))->Animation_GetGroup(0), 1);
+            if ((*(InterfaceSitSleepQuery**)pPlayer)[0x85](pPlayer) == 4)
+                pPlayer->GetLogDate()->ProcessNode(pPlayer);
+            (*(InterfaceAnimGroupSetter**)pPlayer)[0x12c](pPlayer, ((AnimationHelper*)pPlayer->GetAnimation(false))->Animation_GetGroup(0), 1);
             MapMenuHelper::UpdateMapPosition();
             while (((unsigned char*)InterfaceManager_GetSingleton())[0x20])
             {
@@ -4567,9 +4567,9 @@ void FUN_0070ee80_shell::UpdatePipboyWaiver()
         }
         break;
     case 5:
-        if (!fnv_0070ee80::PlayerCharacter_IsPipboyActive(g_thePlayer))
+        if (!fnv_0070ee80::PlayerCharacter_IsPipboyActive(pPlayer))
         {
-            (*(InterfaceAnimGroupSetter**)g_thePlayer)[0x12c](g_thePlayer, ((AnimationHelper*)g_thePlayer->GetAnimation(false))->Animation_GetGroup(2), 1);
+            (*(InterfaceAnimGroupSetter**)pPlayer)[0x12c](pPlayer, ((AnimationHelper*)pPlayer->GetAnimation(false))->Animation_GetGroup(2), 1);
             *(int*)((char*)this + 0x4bc) = 0;
             if (*(void (**)())((char*)this + 0x4c0))
             {
@@ -6941,7 +6941,7 @@ FUN_00716a10::~FUN_00716a10()
 {}
 
 extern TESDataHandler* g_dataHandler;
-extern void* _g_thePlayer;
+extern void* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct FUN_00717600_shell
 {
     void InterfaceManager_PreLoadMainMenus();
@@ -6953,7 +6953,7 @@ struct FUN_00717600_shell
 // pdb locals: cmode
 void FUN_00717600_shell::InterfaceManager_PreLoadMenus()
 {
-    if (_g_thePlayer && ((unsigned char*)this)[0xc9] && !g_dataHandler->GetSaveLoad())
+    if (pPlayer_View && ((unsigned char*)this)[0xc9] && !g_dataHandler->GetSaveLoad())
     {
         void* cmode = *(void**)((char*)this + 0xc);
         InterfaceManager_PreLoadMainMenus();
@@ -7011,7 +7011,7 @@ struct LLD_PlayerCharacter
     void SetCameraPathEnabled(bool, unsigned int);
 };
 
-LLD_PlayerCharacter* _g_thePlayer;
+LLD_PlayerCharacter* pPlayer_View;
 
 // @fnv 0x00718930
 // src: XBOX_PDB 0x00718930
@@ -7019,8 +7019,8 @@ LLD_PlayerCharacter* _g_thePlayer;
 // pdb params: abDisable
 void LLD_PlayerCharacter::InterfaceManager_SetLockpickControlsDisable(bool abDisable)
 {
-    _g_thePlayer->SetFlag4(abDisable);
-    _g_thePlayer->SetCameraPathEnabled(abDisable, 1);
+    pPlayer_View->SetFlag4(abDisable);
+    pPlayer_View->SetCameraPathEnabled(abDisable, 1);
 }
 }  // namespace fnv_00718930
 
@@ -7114,7 +7114,7 @@ struct SettingObj
 };
 extern SettingObj* DAT_01184a98[];
 
-extern PlayerObj_interfacemanager* DAT_011dea3c;
+extern PlayerObj_interfacemanager* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 DebugText* __cdecl DebugText_Instance(bool);
 struct FormObj
@@ -7869,7 +7869,7 @@ void FUN_00710ad0_shell::DrawDebugInfo()
                     dn = (int)co.FUN_005094b0();
                     if (cy->FUN_00509450(ce))
                     {
-                        cy->FUN_00509920(dr, co.FUN_005094b0(), DAT_011dea3c->TESObjectREFR_GetScale_00567400());
+                        cy->FUN_00509920(dr, co.FUN_005094b0(), pPlayer_View2->TESObjectREFR_GetScale_00567400());
                         BSStringT_char_SPrintF(&aai, kStr8, FUN_00509510(dn) ? kStr9 : kStr10, dn, (double)dr[0], (double)dr[1],
                                      (double)dr[2], (int)(cy->GetFurnitureHeading(dn) * DAT_0102f248),
                                      m_pReference->TESObjectREFR_GetMarkerUsed(ce, 1) ? kStr11 : kStr12);
@@ -9629,11 +9629,11 @@ struct IMStub
 // @fnv 0x0070f4e0
 void IMStub::QueueHudCallback(void (*cb)(), int value)
 {
-    if (!((PlayerStub*)_g_thePlayer)->FUN_005a03f0(4) && !((PlayerStub*)_g_thePlayer)->v22c(0) &&
-        PlayerCharacter_GetWant3rdPerson((PlayerStub*)_g_thePlayer) == ((PlayerStub*)_g_thePlayer)->PlayerCharacter_Is3rdPerson() &&
-        !((PlayerStub*)_g_thePlayer)->GetUnderAIControl() && !((PlayerStub*)_g_thePlayer)->PlayerCharacter_GetTempPerson() &&
+    if (!((PlayerStub*)pPlayer_View)->FUN_005a03f0(4) && !((PlayerStub*)pPlayer_View)->v22c(0) &&
+        PlayerCharacter_GetWant3rdPerson((PlayerStub*)pPlayer_View) == ((PlayerStub*)pPlayer_View)->PlayerCharacter_Is3rdPerson() &&
+        !((PlayerStub*)pPlayer_View)->GetUnderAIControl() && !((PlayerStub*)pPlayer_View)->PlayerCharacter_GetTempPerson() &&
         (!HUDMainMenu_pme || !HUDMainMenu_pme->GetVisible()) && InterfaceManager_TileIsAcceptingEvents(0) &&
-        !((PlayerStub*)_g_thePlayer)->v230() && !DAT_011f2250.GetMode() && !DAT_011e0780 &&
+        !((PlayerStub*)pPlayer_View)->v230() && !DAT_011f2250.GetMode() && !DAT_011e0780 &&
         GetCameraShakeMult() == DAT_01012060 && !DAT_011d8804->FUN_00701450(1))
     {
         if (value)
@@ -9943,7 +9943,7 @@ void PickOwner::UpdatePickObjects()
     c.SetByteAtOffset17(1);
     c.SetTarget_00705fc0(((PickWorld*)g_TES)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
     c.FUN_006ecd40(0);
-    Main_GetWorldSceneGraph()->SceneGraph_SetCameraFOV(PlayerCharacter_GetWorldFOV((PlayerCharacter*)DAT_011dea3c), 0, 0, 0);
+    Main_GetWorldSceneGraph()->SceneGraph_SetCameraFOV(PlayerCharacter_GetWorldFOV((PlayerCharacter*)pPlayer_View2), 0, 0, 0);
     Main_GetWorldSceneGraph()->FUN_006629f0()->MapScreenToRay((int)screenX, (int)screenY, d, e, 0);
     if (c.FUN_00e98e20(d, e, 0))
     {
@@ -10696,8 +10696,8 @@ void __cdecl InterfaceManager_UpdatePipBoyInventoryEffects(Tile* pTileFade1, Til
     {
         AnimationItem* item = pItemPulseSTRREQ ? pItemPulseSTRREQ->FUN_0044ddc0() : 0;
         float value = 0.0f;
-        FUN_005e58f0(53, DAT_011dea3c, pItemPulseSTRREQ->FUN_0044ddc0(), &value);
-        value += ((AnimationPlayer*)DAT_011dea3c)->values.FUN_0066ef50(5);
+        FUN_005e58f0(53, pPlayer_View2, pItemPulseSTRREQ->FUN_0044ddc0(), &value);
+        value += ((AnimationPlayer*)pPlayer_View2)->values.FUN_0066ef50(5);
         if (item && item->FUN_00401170() == 40 && value < item->GetField19C())
             pTilePulseSTR->Tile_Set(4009, inverse > 128.0 ? inverse : maximum, true);
         else
@@ -10706,7 +10706,7 @@ void __cdecl InterfaceManager_UpdatePipBoyInventoryEffects(Tile* pTileFade1, Til
     else if (pTilePulseSTR && pItemPulseSTRREQ && abSkill)
     {
         AnimationItem* item = pItemPulseSTRREQ ? pItemPulseSTRREQ->FUN_0044ddc0() : 0;
-        float value = ((AnimationPlayer*)DAT_011dea3c)->values.GetCurrentValue(item->GetUnk15C());
+        float value = ((AnimationPlayer*)pPlayer_View2)->values.GetCurrentValue(item->GetUnk15C());
         if (item && item->FUN_00401170() == 40 && value < item->GetField1BC())
             pTilePulseSTR->Tile_Set(4009, inverse > 128.0 ? inverse : maximum, true);
         else

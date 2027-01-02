@@ -238,7 +238,7 @@ extern SettingT_GameSettingCollection_ DAT_011d1da8, DAT_011d3f64, DAT_011d45f4,
     DAT_011d3180, DAT_011d4cfc, DAT_011d27a8, DAT_011d3798, DAT_011d3210, DAT_011d21e4;
 extern int DAT_011da354, DAT_011da358, DAT_011da350, DAT_011da34c, DAT_011da35c;
 extern MapMenu* DAT_011da368;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TimeGlobal g_timeGlobal;
 extern OSGlobals* g_osGlobals;
 extern bool DAT_011da36c, DAT_011da36d, DAT_011da36f, DAT_011da408;
@@ -288,13 +288,13 @@ void TileImage::SetSourceTexture(NiAVObject* apTexture)
 // pdb: MapMenu::SetPlayerMarker | MapMenu.obj | debug, object-file run extension, low
 void MapMenu::SetMapPositionToPlayer()
 {
-    if (DAT_011da368 && g_thePlayer->QPlayerMapMarker())
+    if (DAT_011da368 && pPlayer->QPlayerMapMarker())
     {
-        TESObjectREFR* ref = g_thePlayer->QPlayerMapMarker();
+        TESObjectREFR* ref = pPlayer->QPlayerMapMarker();
         DAT_011da368->PlayerMarkerPos = *static_cast<const TESObjectREFR*>(ref)->GetPos();
-        DAT_011da368->PlayerMarkerSpace = g_thePlayer->QPlayerMapMarker()->GetParentWorldSpace();
+        DAT_011da368->PlayerMarkerSpace = pPlayer->QPlayerMapMarker()->GetParentWorldSpace();
         if (!DAT_011da368->PlayerMarkerSpace)
-            DAT_011da368->PlayerMarkerSpace = g_thePlayer->QPlayerMapMarker()->GetParentCell();
+            DAT_011da368->PlayerMarkerSpace = pPlayer->QPlayerMapMarker()->GetParentCell();
     }
 }
 
@@ -669,7 +669,7 @@ extern SettingT_GameSettingCollection_ g_011d4a38;
 extern SettingT_GameSettingCollection_ g_011d4f54;
 extern SettingT_GameSettingCollection_ g_011db37c;
 extern SettingT_GameSettingCollection_ g_011db458;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 int sprintf_s(char*, unsigned int, const char*, ...);
 int _stricmp(const char*, const char*);
 void FalloutRadio_TunePipboyToStation(TESObjectREFR*, bool);
@@ -719,7 +719,7 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
     case 23:
         if (lbQuestsList.GetSelectedData() && !lbQuestsList.GetSelectedData()->GetCompleted())
         {
-            g_thePlayer->SetActiveQuest(lbQuestsList.GetSelectedData());
+            pPlayer->SetActiveQuest(lbQuestsList.GetSelectedData());
             MapInterface::PlayUISound(3);
             UpdateSelectedQuestMarkers();
         }
@@ -775,7 +775,7 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
                         pVoiceNoteNPC->NotifySaveLoadGameOfFormChange();
                         Conversation* pVoiceNoteConvo = 0;
                         pVoiceNoteNPC->ClearReferenceState(reinterpret_cast<TESBoundObject*>(pnote->GetNoteSpeaker()));
-                        pVoiceNoteConvo = new Conversation(pVoiceNoteNPC, g_thePlayer, pnote->GetNoteTopic());
+                        pVoiceNoteConvo = new Conversation(pVoiceNoteNPC, pPlayer, pnote->GetNoteTopic());
                         ((FUN_0083b9a0_shell*)pVoiceNoteConvo)->Conversation_FirstItem();
                         if (pVoiceNoteConvo->GetCurrentItem() &&
                             pVoiceNoteConvo->GetCurrentItem()->SelectDefaultResponseList())
@@ -891,7 +891,7 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
                     pAdjustNorthRotationCell->AdjustCoordForNorthRotation(reinterpret_cast<NiPoint3&>(reinterpret_cast<MapPoint3&>(PlayerMarkerPos)), reinterpret_cast<NiPoint3&>(reinterpret_cast<MapPoint3&>(PlayerMarkerPos)), false);
                 m_pTiles[6]->Set(0xfa3, 0);
                 BSAudio::GetSingleton()->GetSoundHandleByEditorID("UIPopUpMapMarkerAdded ", 0x121).Play(false);
-                if (g_thePlayer->QPlayerMapMarker())
+                if (pPlayer->QPlayerMapMarker())
                     MapInterface::ShowButtonDialog(g_011d4438.String(), 0, 0, MapMenu_SetPlayerMarkerCallback, 0, 0x17, 0.0f, 0.0f,
                                                 g_011d4960.String(), g_011d33a8.String(), g_011d4f54.String(), 0);
                 else
@@ -925,7 +925,7 @@ void MapMenu::HandleSelection(int aiID, Tile* apTarget)
         if (iCurrentPage == 0x21 &&
             (InterfaceManager_Has360Controller() || (pMapTile && WorldMapDragStart.x == pMapTile->GetFloat(0xfa1) &&
                                 WorldMapDragStart.y == pMapTile->GetFloat(0xfa2))) &&
-            m_pTiles[11]->ContainsTrait(0xfaf) && g_thePlayer->IsFastTravelAllowed())
+            m_pTiles[11]->ContainsTrait(0xfaf) && pPlayer->IsFastTravelAllowed())
         {
             int imarkerCt = 0;
             BSSimpleList<TESObjectREFR*>* pcurrMarker;
@@ -1462,7 +1462,7 @@ struct FUN_00456540_shell : public PlayerTargetLocation
     FUN_00456540_shell();
 };
 extern MapMenu* _DAT_011da368;
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 // The approved PlayerCharacter header lacks this target-location setter.
 // Add only that declaration on a derived view, without duplicating its layout.
 struct MapPlayerTargetExtension : PlayerCharacter
@@ -1479,7 +1479,7 @@ void MapMenu_StartFastTravel()
     {
         FUN_00456540_shell* loc = new FUN_00456540_shell;
         *(PlayerTargetLocation**)(loc->data + 0x30) = reinterpret_cast<PlayerTargetLocation*>(_DAT_011da368->pFastTravelMarker);
-        static_cast<MapPlayerTargetExtension*>(_g_thePlayer)->SetMapTargetLocation(loc);
+        static_cast<MapPlayerTargetExtension*>(pPlayer)->SetMapTargetLocation(loc);
         _DAT_011da368->pFastTravelMarker = 0;
     }
 }
@@ -1516,7 +1516,7 @@ struct FUN_006317a0_struct
     int AddEight(int);
 };
 extern float DAT_01074ffc;
-extern void* _g_thePlayer;
+extern void* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 bool _FUN_004b71d0();
 InterfaceManager* InterfaceManager_GetSingleton();
 int __fastcall PlayerCharacter_GetActiveQuest(char*);
@@ -1549,7 +1549,7 @@ void MapMenu::UpdateQuestObjectiveList()
     ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x130))->V7();
     ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x1c0))->V7();
     BSSimpleList<BGSQuestObjective*>* pobjectiveList;
-    for (pobjectiveList = (BSSimpleList<BGSQuestObjective*>*)GetPlayerMapObjectives(reinterpret_cast<PlayerCharacter*>(fnv_0079b8e0::_g_thePlayer));
+    for (pobjectiveList = (BSSimpleList<BGSQuestObjective*>*)GetPlayerMapObjectives(reinterpret_cast<PlayerCharacter*>(fnv_0079b8e0::pPlayer));
          pobjectiveList && !pobjectiveList->IsEmpty(); pobjectiveList = pobjectiveList->GetNext())
     {
         TESQuest* pQuest =
@@ -1587,7 +1587,7 @@ void MapMenu::UpdateQuestObjectiveList()
                                       pQuest, (const char*)((TESFullName*)((char*)pQuest + 0x30))->GetFullName(), 0, 0);
                 pTile->Set(0xfaa, 0x17);
                 pTile->Set(DAT_011da344, pQuest->GetCompleted() ? 128.0f : 255.0f, true);
-                if (pQuest == (TESQuest*)fnv_0079b8e0::PlayerCharacter_GetActiveQuest((char*)fnv_0079b8e0::_g_thePlayer))
+                if (pQuest == (TESQuest*)fnv_0079b8e0::PlayerCharacter_GetActiveQuest((char*)fnv_0079b8e0::pPlayer))
                     pTile->Set(DAT_011da348, 1);
             }
         }
@@ -1595,11 +1595,11 @@ void MapMenu::UpdateQuestObjectiveList()
     ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x1c0))->V8(fnv_0079b8e0::MapMenu_Quest_CompareForSorting);
     ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x130))->V8(fnv_0079b8e0::MapMenu_Quest_CompareForSorting);
     ((fnv_0079b8e0::ListBoxS*)((char*)this + 0x130))->ListBox_TESQuest_SetEnabled(true);
-    if (fnv_0079b8e0::PlayerCharacter_GetActiveQuest((char*)fnv_0079b8e0::_g_thePlayer))
+    if (fnv_0079b8e0::PlayerCharacter_GetActiveQuest((char*)fnv_0079b8e0::pPlayer))
     {
         Tile* pactiveQuestTile;
         {
-            BGSNote* pactive = (BGSNote*)fnv_0079b8e0::PlayerCharacter_GetActiveQuest((char*)fnv_0079b8e0::_g_thePlayer);
+            BGSNote* pactive = (BGSNote*)fnv_0079b8e0::PlayerCharacter_GetActiveQuest((char*)fnv_0079b8e0::pPlayer);
             pactiveQuestTile = ((ListBox<BGSNote*>*)((char*)this + 0x130))->GetTileForData(pactive);
         }
         HandleMouseover(0x17, pactiveQuestTile);
@@ -2870,14 +2870,14 @@ void MapMenu_SetPlayerMarkerCallback()
     {
     case 0:
     case 3:
-        ((PlayerMarkerCalls*)g_thePlayer)
+        ((PlayerMarkerCalls*)pPlayer)
             ->PlaceMarker(reinterpret_cast<MapPoint3&>(DAT_011da368->PlayerMarkerPos), DAT_011da368->PlayerMarkerSpace);
         if (cMode == 0)
             ((MapMenuMarkerCalls*)DAT_011da368)->MapMenu_DeletePlayerMarker();
         ((MapMenuMarkerCalls*)DAT_011da368)->MapMenu_CreatePlayerMarker();
         break;
     case 1:
-        ((PlayerMarkerCalls*)g_thePlayer)->PlayerCharacter_RemovePlayerMapMarker();
+        ((PlayerMarkerCalls*)pPlayer)->PlayerCharacter_RemovePlayerMapMarker();
         ((MapMenuMarkerCalls*)DAT_011da368)->MapMenu_DeletePlayerMarker();
         break;
     }
@@ -3194,7 +3194,7 @@ void MapMenu::UpdateMenu()
         int minutes = (hour - (int)hour) * 60.0;
         text.PrintfString("%s, %d:%02d", (const char*)calendarState.Calendar_GetDateString(), (int)hour, minutes);
         DAT_011da368->m_pTiles[1]->Set(0xfc4, (const char*)text, true);
-        g_thePlayer->SetDateTimeText(text);
+        pPlayer->SetDateTimeText(text);
         DAT_011da368->m_pTiles[0]->Set(0xfc4, (const char*)text, true);
         if (BSstrcmp(localeSetting.String(), "ENGLISH"))
         {
@@ -3245,7 +3245,7 @@ class NoteSource
     BGSNote* GetItemAt(int iIndex);
     void* PlayerCharacter_GetActiveQuest();
 };
-extern NoteSource* DAT_011dea3c;
+extern NoteSource* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 int __cdecl Tile_TextToTrait(const char* pcTrait);
 
 
@@ -3259,9 +3259,9 @@ void MapMenu::UpdateNotes()
     {
         int iUnusedCount = 0;
         reinterpret_cast<NotesListBox&>(lbNotesList).FreeAllTiles();
-        for (int i = 0; i < DAT_011dea3c->PlayerCharacter_GetNumberofNotes(); i++)
+        for (int i = 0; i < pPlayer_View->PlayerCharacter_GetNumberofNotes(); i++)
         {
-            BGSNote* pkNote = DAT_011dea3c->GetItemAt(i);
+            BGSNote* pkNote = pPlayer_View->GetItemAt(i);
             NoteTile* pkTile2 = reinterpret_cast<NotesListBox&>(lbNotesList).ListBox_BGSNote_AddItem(pkNote, pkNote->TESFullName::GetFullName(), 0, 0);
             pkTile2->FUN_00700320(0xfaa, 0x18);
             pkTile2->Tile_Set(DAT_011da344, pkNote->GetUnk7d() ? 128.0f : 255.0f, true);
@@ -3269,7 +3269,7 @@ void MapMenu::UpdateNotes()
         reinterpret_cast<NotesListBox&>(lbNotesList).ListBox_BGSNote_SetEnabled(true);
         reinterpret_cast<NotesListBox&>(lbNotesList).ApplyNoteFilter(MapMenu_ShouldHideNote);
         reinterpret_cast<NoteTile*>(m_pTiles[12])->FUN_00700320(Tile_TextToTrait("_ShowingAllNotes"), bShowingAllNotes);
-        reinterpret_cast<NoteTile*>(m_pTiles[12])->FUN_00700320(0xfaf, DAT_011dea3c->PlayerCharacter_GetActiveQuest() != 0);
+        reinterpret_cast<NoteTile*>(m_pTiles[12])->FUN_00700320(0xfaf, pPlayer_View->PlayerCharacter_GetActiveQuest() != 0);
     }
 }
 
@@ -3294,7 +3294,7 @@ class Player79B
     Quest79B* GetActiveQuest();
 };
 
-extern Player79B* g_pkPlayer79B;
+extern Player79B* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayer79B)
 
 
 extern MapMenu* g_pkMenu79B;
@@ -3312,7 +3312,7 @@ bool __cdecl MapMenu_ShouldHideNote(Target79B* pkTarget)
     {
         for (QuestNode79B* pkNode = pkTarget->GetQuestList(); pkNode && *pkNode->GetItem(); pkNode = pkNode->GetNext())
         {
-            if (*pkNode->GetItem() == g_pkPlayer79B->GetActiveQuest())
+            if (*pkNode->GetItem() == pPlayer_View2->GetActiveQuest())
                 bResult = false;
         }
     }
@@ -3383,7 +3383,7 @@ void MapMenu::UpdateChallenges()
 }
 
 namespace fnv_0079bea0 {
-extern "C" int DAT_011dea3c;
+extern "C" int pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern "C" int DAT_011da348;
 extern "C" int DAT_011da344;
 extern "C" float DAT_0101e704;
@@ -3422,7 +3422,7 @@ typedef void(__thiscall* RadioCallback)(RadioList*, void*);
 void MapMenu::RefreshRadioList()
 {
     fnv_0079bea0::UIRecord record;
-    fnv_0079bea0::FUN_004ff1a0(fnv_0079bea0::DAT_011dea3c, &record, 0);
+    fnv_0079bea0::FUN_004ff1a0(fnv_0079bea0::pPlayer_View, &record, 0);
     ((fnv_0079bea0::RadioMethod)((fnv_0079bea0::RadioList*)&lbRadioStationsList)->vtable[7])((fnv_0079bea0::RadioList*)&lbRadioStationsList);
     for (BSSimpleList<unsigned int>* node = fnv_0079bea0::FalloutRadio_GetDiscoveredStationsList(); node && node->GetItem(); node = node->GetNext())
     {
@@ -3717,10 +3717,10 @@ struct MapView : MapMenu
 // pdb locals: playerLoc, pworld, pplayerCell, icellx, icelly, SECellCoord, playerIntLoc, NWCellCoord, pcurrMarkerObj, pcurrMarker, markerPos, falpha, markerTilePos, pcurrDoor, pmarkerTile, pteleportData, strDoorDestinationName
 void MapMenu::UpdateLocalMap()
 {
-    TESWorldSpace* b = ((PlayerMapView*)g_thePlayer)->TESObjectREFR_GetWorldSpace();
-    TESObjectCELL* a = g_thePlayer->GetParentCell();
-    MapPoint3 c = reinterpret_cast<const MapPoint3&>(*static_cast<const TESObjectREFR*>(g_thePlayer)->GetPos());
-    pAdjustNorthRotationCell = ((PlayerMapView*)g_thePlayer)->TESObjectREFR_GetInterior() ? a : 0;
+    TESWorldSpace* b = ((PlayerMapView*)pPlayer)->TESObjectREFR_GetWorldSpace();
+    TESObjectCELL* a = pPlayer->GetParentCell();
+    MapPoint3 c = reinterpret_cast<const MapPoint3&>(*static_cast<const TESObjectREFR*>(pPlayer)->GetPos());
+    pAdjustNorthRotationCell = ((PlayerMapView*)pPlayer)->TESObjectREFR_GetInterior() ? a : 0;
     if (pAdjustNorthRotationCell)
     {
         MapPoint3 b = c;
@@ -4415,7 +4415,7 @@ struct Reference
     World* FUN_008d6f30();
     Reference* QPlayerMapMarker();
 };
-extern Reference* DAT_011dea3c;
+extern Reference* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 extern int DAT_011da350, DAT_011da34c;
 extern const float DAT_01016248, DAT_01023cd8, DAT_0101e704;
@@ -4432,24 +4432,24 @@ void MapMenu::UpdatePlayerMapMarker()
     Tile* tile = iCurrentPage == 33 ? m_pTiles[5] : m_pTiles[3];
     {
         NiPoint3 point(DAT_01016248, DAT_01016248, 0.0f);
-        if (iCurrentPage == 33 && MapMarkerUpdate::DAT_011dea3c->TESObjectREFR_GetInterior())
+        if (iCurrentPage == 33 && MapMarkerUpdate::pPlayer_View->TESObjectREFR_GetInterior())
         {
-            (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::DAT_011dea3c->marker;
+            (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::pPlayer_View->marker;
             if (!(*reinterpret_cast<Reference**>(&pMapPlayerRef)))
             {
                 SearchResults results;
-                Origin origin(MapMarkerUpdate::DAT_011dea3c);
-                if (Pathing_BuildTeleportDoorPath(Query(MapMarkerUpdate::DAT_011dea3c), Query(), &results, 3, 0.0f, &origin, 2))
+                Origin origin(MapMarkerUpdate::pPlayer_View);
+                if (Pathing_BuildTeleportDoorPath(Query(MapMarkerUpdate::pPlayer_View), Query(), &results, 3, 0.0f, &origin, 2))
                 {
                     if (results.hits.FUN_0044ddc0() > 0)
                         (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = (*results.hits.BSSimpleArray_TeleportLink_1024_GetLast())->FUN_00568e50()->Modelloader_GetReferencedThis();
                     if (!(*reinterpret_cast<Reference**>(&pMapPlayerRef)))
-                        (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::DAT_011dea3c;
+                        (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::pPlayer_View;
                 }
             }
         }
         else
-            (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::DAT_011dea3c;
+            (*reinterpret_cast<Reference**>(&pMapPlayerRef)) = MapMarkerUpdate::pPlayer_View;
         if ((*reinterpret_cast<Reference**>(&pMapPlayerRef)))
         {
             NiPoint3 position = (*reinterpret_cast<Reference**>(&pMapPlayerRef))->Position();
@@ -4459,8 +4459,8 @@ void MapMenu::UpdatePlayerMapMarker()
             tile->FUN_00700320(4003, 1);
             tile->Tile_Set(MapMarkerUpdate::DAT_011da350, point.x, 1);
             tile->Tile_Set(MapMarkerUpdate::DAT_011da34c, point.y, 1);
-            float angle = -MapMarkerUpdate::DAT_011dea3c->Heading(0) - DAT_010290d0;
-            angle -= MapMarkerUpdate::DAT_011dea3c->TESObjectREFR_GetInterior() ? MapMarkerUpdate::DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetNorthRotation() : 0.0f;
+            float angle = -MapMarkerUpdate::pPlayer_View->Heading(0) - DAT_010290d0;
+            angle -= MapMarkerUpdate::pPlayer_View->TESObjectREFR_GetInterior() ? MapMarkerUpdate::pPlayer_View->FUN_008d6f30()->TESObjectCELL_GetNorthRotation() : 0.0f;
             tile->Tile_Set(4090, angle, 1);
         }
         else
@@ -4473,7 +4473,7 @@ void MapMenu::UpdatePlayerMapMarker()
             4002, pMapTile->FUN_0045cd60()->FUN_00a011b0(4016) / DAT_01011590 - pMapTile->FUN_00a011b0(4016) * point.y, 0);
         MapMenu_AddQuestMarkers();
         UpdateMapMarkers();
-        if (MapMarkerUpdate::DAT_011dea3c->QPlayerMapMarker())
+        if (MapMarkerUpdate::pPlayer_View->QPlayerMapMarker())
         {
             MapMenu_DeletePlayerMarker();
             MapMenu_CreatePlayerMarker();
@@ -4561,7 +4561,7 @@ void MarkerMap::MapMenu_AddQuestMarkers()
         delete tile;
         tile = ((MarkerTile*)pMapTile)->Tile_GetChildByID(29);
     }
-    for (QuestNode* node = ((PlayerQuestOps*)g_thePlayer)->PlayerCharacter_GetCurrentTargetList();
+    for (QuestNode* node = ((PlayerQuestOps*)pPlayer)->PlayerCharacter_GetCurrentTargetList();
          g_011e07f0.FUN_00408d60()->b && node && *node->FUN_006815c0(); node = node->FUN_00726070())
     {
         TESObjectREFR* reference = (*node->FUN_006815c0())->FUN_006101b0(true);
@@ -4574,7 +4574,7 @@ void MarkerMap::MapMenu_AddQuestMarkers()
                 MapMenu_CreateWaypointPath(pMapPlayerRef, target, (*node->FUN_006815c0())->TESDataHandler_GetWorldSpaceList(), 29);
         }
         else if (reference && ((iCurrentPage == 33 && !((RefMapOps*)reference)->TESObjectREFR_GetInterior()) ||
-                               (iCurrentPage == 32 && reference->GetParentCell() == g_thePlayer->GetParentCell())))
+                               (iCurrentPage == 32 && reference->GetParentCell() == pPlayer->GetParentCell())))
         {
             target = (*node->FUN_006815c0())->FUN_006101b0(true);
         }
@@ -4639,14 +4639,14 @@ int BSstricmp(const char*, const char*);
 // @fnv 0x0079e470
 void MarkerMenu::UpdateQuestMarkers()
 {
-    QuestMarkerNode* p = ((MarkerPlayer*)g_thePlayer)->PlayerCharacter_GetTeammates();
+    QuestMarkerNode* p = ((MarkerPlayer*)pPlayer)->PlayerCharacter_GetTeammates();
     MarkerTile* a;
     while (p)
     {
         MarkerReference* aMap = (MarkerReference*)p->GetItem();
         PathingPath aArea;
         if (iCurrentPage == 33)
-            ((MarkerPlayer*)g_thePlayer)->PlayerCharacter_BuildPathToTarget(aMap, &aArea, 1);
+            ((MarkerPlayer*)pPlayer)->PlayerCharacter_BuildPathToTarget(aMap, &aArea, 1);
         MarkerReference* aFirst = iCurrentPage == 33 ? (MarkerReference*)SelectTarget(aMap, &aArea) : aMap;
         a = aFirst ? ((MarkerTile*)pMapTile)->Tile_GetChildByName(aFirst->GetFullName()) : 0;
         if (a && a->GetString(0xfc4) && !BSstricmp(aMap->GetFullName(), a->GetString(0xfc4)))
@@ -4759,7 +4759,7 @@ void MapMenuExt::UpdateMapMarkers()
         element = pMapTile->GetChildById(0x26);
     }
 
-    headX = ((PlayerCharacterExt*)g_thePlayer)->GetMapMarkers();
+    headX = ((PlayerCharacterExt*)pPlayer)->GetMapMarkers();
     while (headX)
     {
         TESObjectREFR* kPRef = headX->GetItem();
@@ -4767,20 +4767,20 @@ void MapMenuExt::UpdateMapMarkers()
 
         if (iCurrentPage == 0x21)
         {
-            ((PlayerCharacterExt*)g_thePlayer)->PlayerCharacter_BuildPathToTarget(kPRef, &pathX, 1);
+            ((PlayerCharacterExt*)pPlayer)->PlayerCharacter_BuildPathToTarget(kPRef, &pathX, 1);
         }
 
         TESObjectREFR* dest = (iCurrentPage == 0x21) ? GetTeleportDestination(kPRef, (PathingPath*)&pathX) : kPRef;
 
         if ((dest == 0 || ((TESObjectREFRExt*)dest)->HasHealth(false)) ||
-            (iCurrentPage == 0x20 && kPRef->GetParentCell() != g_thePlayer->GetParentCell() &&
-             TESObjectREFR_GetWorldSpace(kPRef) != TESObjectREFR_GetWorldSpace(g_thePlayer)))
+            (iCurrentPage == 0x20 && kPRef->GetParentCell() != pPlayer->GetParentCell() &&
+             TESObjectREFR_GetWorldSpace(kPRef) != TESObjectREFR_GetWorldSpace(pPlayer)))
         {
             headX = headX->GetNext();
             continue;
         }
 
-        float deltaA = ((TESObjectREFRExt*)kPRef)->TESObjectREFR_GetDistanceFromReference(g_thePlayer, 0, 0);
+        float deltaA = ((TESObjectREFRExt*)kPRef)->TESObjectREFR_GetDistanceFromReference(pPlayer, 0, 0);
         if (deltaA < DAT_01016968 && iCurrentPage == 0x21)
         {
             headX = headX->GetNext();
@@ -4790,7 +4790,7 @@ void MapMenuExt::UpdateMapMarkers()
         if (kPRef != 0)
         {
             if ((iCurrentPage == 0x21 && !((TESObjectREFRExt*)kPRef)->TESObjectREFR_GetInterior()) ||
-                (iCurrentPage == 0x20 && kPRef->GetParentCell() == g_thePlayer->GetParentCell()))
+                (iCurrentPage == 0x20 && kPRef->GetParentCell() == pPlayer->GetParentCell()))
             {
                 dest = kPRef;
             }
@@ -4922,20 +4922,20 @@ struct QuestMapMenu : MapMenu
 void QuestMapMenu::MapMenu_CreatePlayerMarker()
 {
     TESObjectREFR* reference = iCurrentPage == 33
-                                   ? SelectTarget(g_thePlayer->QPlayerMapMarker(),
-                                                  (PathingPath*)GetPlayerMapMarkerPath(g_thePlayer))
-                                   : ((QuestMapPlayer*)g_thePlayer)->PlayerCharacter_QPlayerMarkerTrackingRef();
+                                   ? SelectTarget(pPlayer->QPlayerMapMarker(),
+                                                  (PathingPath*)GetPlayerMapMarkerPath(pPlayer))
+                                   : ((QuestMapPlayer*)pPlayer)->PlayerCharacter_QPlayerMarkerTrackingRef();
     if (reference)
     {
         if (iCurrentPage == 33)
-            MapMenu_CreateWaypointPath(pMapPlayerRef, reference, GetPlayerMapMarkerPath(g_thePlayer), 30);
+            MapMenu_CreateWaypointPath(pMapPlayerRef, reference, GetPlayerMapMarkerPath(pPlayer), 30);
     }
-    else if (g_thePlayer->QPlayerMapMarker())
+    else if (pPlayer->QPlayerMapMarker())
     {
-        if ((iCurrentPage == 33 && !((QuestMapReference*)g_thePlayer->QPlayerMapMarker())->TESObjectREFR_GetInterior()) ||
-            (iCurrentPage == 32 && ((QuestMapReference*)g_thePlayer->QPlayerMapMarker())->FUN_008d6f30() ==
-                                            ((QuestMapPlayer*)g_thePlayer)->FUN_008d6f30()))
-            reference = g_thePlayer->QPlayerMapMarker();
+        if ((iCurrentPage == 33 && !((QuestMapReference*)pPlayer->QPlayerMapMarker())->TESObjectREFR_GetInterior()) ||
+            (iCurrentPage == 32 && ((QuestMapReference*)pPlayer->QPlayerMapMarker())->FUN_008d6f30() ==
+                                            ((QuestMapPlayer*)pPlayer)->FUN_008d6f30()))
+            reference = pPlayer->QPlayerMapMarker();
     }
     if (reference)
     {
@@ -6501,7 +6501,7 @@ class AMPlayer
     virtual void v07c();
     virtual const AMPoint& GetPosition();  // +0x1f4
 };
-extern AMPlayer* DAT_011dea3c;
+extern AMPlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 void Interface_ShowSubtitle(const char* apString, BSSoundHandle ahandle, AMPoint aSpeakerLoc, AMPlayer* apTarget, int abForceShow);
 int Tile_TextToTrait(const char* pcTrait);
@@ -6577,7 +6577,7 @@ void __fastcall MapMenu_UpdatePlayingSounds(MapMenu* menu)
             reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->FUN_006815c0()->Play(false);
             reinterpret_cast<unsigned int&>(menu->iSoundPlayStartTime) = DAT_011f6394.FUN_00825c00();
             Interface_ShowSubtitle(reinterpret_cast<AMSubtitles&>(menu->SubtitlesToShow).GetElement(0)->Modelloader_GetReferencedThis(), *reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->FUN_006815c0(),
-                         DAT_011dea3c->GetPosition(), DAT_011dea3c, 0);
+                         pPlayer_View->GetPosition(), pPlayer_View, 0);
             reinterpret_cast<AMSubtitles&>(menu->SubtitlesToShow).RemoveAt(0, 1);
         }
     }
@@ -6602,7 +6602,7 @@ void __fastcall MapMenu_UpdatePlayingSounds(MapMenu* menu)
             reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->FUN_006815c0()->Play(false);
             DAT_011da410 = 0;
             Interface_ShowSubtitle(reinterpret_cast<AMSubtitles&>(menu->SubtitlesToShow).GetElement(0)->Modelloader_GetReferencedThis(), *reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->FUN_006815c0(),
-                         DAT_011dea3c->GetPosition(), DAT_011dea3c, 1);
+                         pPlayer_View->GetPosition(), pPlayer_View, 1);
             reinterpret_cast<AMSubtitles&>(menu->SubtitlesToShow).RemoveAt(0, 1);
         }
         else if (!reinterpret_cast<AMSoundNode*&>(menu->m_pkActiveSoundList)->GetHavokWorldObjectCountInSceneGraph_0084e3a0())

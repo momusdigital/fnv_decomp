@@ -301,7 +301,7 @@ FNV_STATIC_ASSERT(sizeof(ExtraFactionChanges) == 16);
 #line 242
 FNV_STATIC_ASSERT(offsetof(ExtraFactionChanges, m_pFactionChanges) == 12);
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void __cdecl ApplyPerkModifiers(int, Actor*, ...);
 
 #endif
@@ -564,7 +564,7 @@ bool ExtraFactionChanges::HasFactionEntry(TESFaction* faction)
 bool LockExtraData::MeetsMinimumLockLevel()
 {
     float modifier = 0.0f;
-    ApplyPerkModifiers(0x20, reinterpret_cast<Actor*>(g_thePlayer), &modifier);
+    ApplyPerkModifiers(0x20, reinterpret_cast<Actor*>(pPlayer), &modifier);
     return m_uiLockDifficulty >= (modifier != 0.0 ? 2U : 1U);
 }
 
@@ -639,7 +639,7 @@ int LockExtraData::GetLevel(TESObjectREFR* reference)
     int level = m_uiLockState;
     if (cFlags & 4)
     {
-        int actorLevel = reference ? reference->GetReferenceLevel(false) : g_thePlayer->GetLevel();
+        int actorLevel = reference ? reference->GetReferenceLevel(false) : pPlayer->GetLevel();
         level += (int)GameSettingCollection::fLeveledLockMult.Float()->f * actorLevel;
         if (level > 99)
             level = 99;
@@ -5000,7 +5000,7 @@ void DismemberedLimbRecorder::RecordLimb(LimbRefStub* apRef, unsigned int auiLim
         pEntry->bPickResultFound = 1;
         return;
     }
-    if (apRef->IsActorV() && (void*)apRef != (void*)g_thePlayer)
+    if (apRef->IsActorV() && (void*)apRef != (void*)pPlayer)
     {
         LimbRefStub* pActor = apRef;
         if (pActor->CanDismemberV())

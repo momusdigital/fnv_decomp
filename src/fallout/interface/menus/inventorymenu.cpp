@@ -49,7 +49,7 @@ class InputManager
     int Controls_GetMouseButton(int, int);
 };
 extern OSGlobals* g_osGlobals;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 class InventoryInterface
 {
   public:
@@ -245,7 +245,7 @@ void InventoryMenu::UpdateDialog()
             0, ms_pActionPointSource, false);
     }
     m_pTiles[2]->Set(0xfa9, 0.0f, true);
-    InterfaceManager::UpdatePipBoyInventoryEffects(g_thePlayer->GetCurrentActorValue(static_cast<ActorValue::Index>(18)) != 0.0 ? m_pTiles[2] : 0,
+    InterfaceManager::UpdatePipBoyInventoryEffects(pPlayer_View->GetCurrentActorValue(static_cast<ActorValue::Index>(18)) != 0.0 ? m_pTiles[2] : 0,
                                           m_pTiles[21], 0, ms_pActionPointSource, false);
 }
 
@@ -640,7 +640,7 @@ struct InventoryDropPoint
 };
 
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern int _NiPoint3_ZERO;
 extern int _DAT_011f4270;
 extern int _DAT_011f4274;
@@ -675,10 +675,10 @@ void __cdecl InventoryMenu_DropCurrentItem(int aiAmountChosen)
     if (pextra && pextra->ExtraDataList_GetCount() < aiAmountChosen)
         pextra = 0;
 
-    _g_thePlayer->PlayerCharacter_GetDropPoint(pobjectRef, &dropPoint, 1, 1);
+    pPlayer_View->PlayerCharacter_GetDropPoint(pobjectRef, &dropPoint, 1, 1);
     // The shared virtual slot has no inventory signature yet.
     reinterpret_cast<void (__thiscall*)(PlayerCharacter*, TESBoundObject*, ExtraDataList*, int, InventoryDropPoint*, bool)>(
-        (*reinterpret_cast<void***>(_g_thePlayer))[0xF3])(_g_thePlayer, pobjectRef, pextra, aiAmountChosen, &dropPoint, false);
+        (*reinterpret_cast<void***>(pPlayer_View))[0xF3])(pPlayer_View, pobjectRef, pextra, aiAmountChosen, &dropPoint, false);
 
     if (InventoryMenu::ms_pInventoryMenu)
     {
@@ -738,7 +738,7 @@ void __cdecl InventoryMenu_SavePageState()
         InventoryMenu::ms_pInventoryMenu->m_kItemList.FUN_00825c00()->GetFloat(Tile::GetTraitID("_current_value")));
 }
 
-extern char* DAT_011dea3c;
+extern char* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 // Checks indices 25 through 30 of the input interface and returns true if any first value is less than its second value.
 // @fnv 0x00780f70
 // src: XBOX_PDB 0x00780f70
@@ -748,8 +748,8 @@ bool __cdecl IsDrBagUsable()
 {
     for (int index = 25; index < 31; ++index)
     {
-        if (reinterpret_cast<ActorValueOwner*>(DAT_011dea3c + 0xa4)->GetActorValue(static_cast<ActorValue::Index>(index)) <
-            reinterpret_cast<ActorValueOwner*>(DAT_011dea3c + 0xa4)->GetPermanentActorValue(static_cast<ActorValue::Index>(index)))
+        if (reinterpret_cast<ActorValueOwner*>(pPlayer + 0xa4)->GetActorValue(static_cast<ActorValue::Index>(index)) <
+            reinterpret_cast<ActorValueOwner*>(pPlayer + 0xa4)->GetPermanentActorValue(static_cast<ActorValue::Index>(index)))
         {
             return true;
         }
@@ -793,7 +793,7 @@ extern Setting DAT_011db2f0, DAT_011db358, DAT_011d3dcc, DAT_011d1f2c, DAT_011d3
 extern Setting* DAT_011d5168;
 extern int DAT_011d9f34, DAT_011d9ebc;
 extern Item* DAT_011d9ea8;
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_0102f0f8, DAT_0101b268, DAT_01050280, DAT_01072e3c, DAT_01073af0, DAT_0104f754;
 extern double DAT_01073ae8, DAT_01073ae0;
 extern const char DAT_01020764[], DAT_0106eb24[], DAT_01073aac[];
@@ -838,7 +838,7 @@ void InventoryMenu::UpdateItemDisplay(int aiID, Tile* apTarget)
                 m_pTiles[8]->Tile_Set_00a01350(0xfc4, InventorySelection::DAT_011d1f2c.FUN_00403df0(), 1);
             InventorySelection::Interface_PopulateItemStatsDisplay(InventorySelection::DAT_011d9ea8, m_pTiles[12]);
             m_pTiles[12]->FUN_00700320(0xfa3, 1);
-            FUN_00726070()->FUN_00700320(InventorySelection::DAT_011d9ebc, InventorySelection::DAT_011dea3c->PlayerCharacter_CanEquipOrUseObject(reinterpret_cast<InventoryStackRecord*>(InventorySelection::DAT_011d9ea8)));
+            FUN_00726070()->FUN_00700320(InventorySelection::DAT_011d9ebc, InventorySelection::pPlayer->PlayerCharacter_CanEquipOrUseObject(reinterpret_cast<InventoryStackRecord*>(InventorySelection::DAT_011d9ea8)));
             m_pTiles[11]->Tile_Set_00a01350(0xfcc, InventorySelection::DAT_011d9ea8->GetIconFilename(0), 1);
             InventorySelection::Form* ammo = 0;
             if (InventorySelection::DAT_011d9ea8->FUN_0044ddc0()->FUN_00401170() == 40)
@@ -935,7 +935,7 @@ struct Changes
     void InventoryChanges_GetRepairItemGroup(Form*, EntryListNode*);
 };
 Changes* __cdecl FUN_004bf220(void*);
-extern void* player;
+extern void* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: player)
 float __cdecl FUN_00476b20(float);
 struct InventoryCheck
 {
@@ -960,7 +960,7 @@ bool InventoryCheck::InventoryMenu_IsItemRepairable(Entry* apItem)
         else
         {
             EntryListNode list6;
-            Changes* changes = FUN_004bf220(player);
+            Changes* changes = FUN_004bf220(pPlayer_View2);
             Extra* originalExtra = apItem->Modelloader_GetReferencedThis() ? *apItem->Modelloader_GetReferencedThis()->FUN_006815c0() : 0;
             EntryListNode* cleanup = &list6;
             changes->InventoryChanges_GetRepairItemGroup(form4, &list6);
@@ -1027,20 +1027,20 @@ void __cdecl InventoryMenu_InitFunc(Tile* apTile, ItemLabelSource* apItem)
         if (apItem->FUN_0044ddc0()->GetFormType() == 41 || apItem->FUN_0044ddc0()->GetFormType() == 24 ||
             apItem->FUN_0044ddc0()->GetFormType() == 40)
         {
-            if (!g_thePlayer->PlayerCharacter_CanEquipOrUseObject(apItem))
+            if (!pPlayer_View->PlayerCharacter_CanEquipOrUseObject(apItem))
                 (*reinterpret_cast<ItemLabelChildren*>(&apTile->xChildren)->FUN_007b5370())->Set(0xfa9, 127);
             else
                 (*reinterpret_cast<ItemLabelChildren*>(&apTile->xChildren)->FUN_007b5370())->Set(0xfa9, 255);
         }
         if (apItem->FUN_0044ddc0()->GetFormType() == 41 &&
-            reinterpret_cast<TESObjectWEAP*>(g_thePlayer->Actor_GetCurrentWeapon()))
+            reinterpret_cast<TESObjectWEAP*>(pPlayer_View->Actor_GetCurrentWeapon()))
         {
             (*reinterpret_cast<ItemLabelChildren*>(&apTile->xChildren)->AddEight(reinterpret_cast<ItemLabelChildren*>(&apTile->xChildren)->Modelloader_GetReferencedThis()))
                 ->Set(0xfa3,
                       static_cast<bool>(apItem && apItem->FUN_0044ddc0() ==
                                                     reinterpret_cast<TESBoundObject*>(
-                                                        reinterpret_cast<TESObjectWEAP*>(g_thePlayer->Actor_GetCurrentWeapon())
-                                                            ->GetCurrentAmmo(reinterpret_cast<Actor*>(g_thePlayer)))));
+                                                        reinterpret_cast<TESObjectWEAP*>(pPlayer_View->Actor_GetCurrentWeapon())
+                                                            ->GetCurrentAmmo(reinterpret_cast<Actor*>(pPlayer_View)))));
         }
         else
         {
@@ -1103,7 +1103,7 @@ void __fastcall InventoryMenu_SelectCurrentItem(InventoryMenu* menu)
     menu->m_kHotkeyObjects.AddHead(reinterpret_cast<TESBoundObject*&>(c));
 
     if ((FUN_0044ddc0(DAT_011d9ea8) == FUN_0058db10(0) || FUN_0044ddc0(DAT_011d9ea8) == TESForm_GetFormByNumericID(0xccef2)) &&
-        g_thePlayer->GetActorValue(static_cast<ActorValue::Index>(0x10)) == g_thePlayer->GetPermanentActorValue(static_cast<ActorValue::Index>(0x10)))
+        pPlayer_View->GetActorValue(static_cast<ActorValue::Index>(0x10)) == pPlayer_View->GetPermanentActorValue(static_cast<ActorValue::Index>(0x10)))
     {
         InventoryInterface::ShowMessage(DAT_011d2af0.GetString(), 0, 0, 0, 2.0f, false);
     }
@@ -1113,12 +1113,12 @@ void __fastcall InventoryMenu_SelectCurrentItem(InventoryMenu* menu)
     }
     else if (!((Sh004bddd0*)DAT_011d9ea8)->ItemChange_GetWorn(false))
     {
-        g_thePlayer
+        pPlayer_View
             ->Actor_QueueEquipObject(static_cast<TESForm*>(a), (int)((InventoryEntryCountAccess*)DAT_011d9ea8)->FUN_00726070(), static_cast<ExtraDataList*>(b), false, false, true);
     }
     else
     {
-        g_thePlayer
+        pPlayer_View
             ->QueueUnEquipObject(reinterpret_cast<int>(a), (int)((InventoryEntryCountAccess*)DAT_011d9ea8)->FUN_00726070(), reinterpret_cast<int>(b), false, false, true);
     }
 
@@ -1709,9 +1709,9 @@ void InventoryMenu::Select(int aiID, int apTarget)
             InventoryMenu_SavePageState();
             if (fnv_00780140::DAT_011d9ea8->Modelloader_GetReferencedThis() && !*fnv_00780140::DAT_011d9ea8->Modelloader_GetReferencedThis()->FUN_006815c0())
             {
-                VTCombat* pkCombat = FUN_004bf220((PlayerCharacter*)DAT_011dea3c);
+                VTCombat* pkCombat = FUN_004bf220((PlayerCharacter*)pPlayer);
                 pkCombat->AddItemExtraData(fnv_00780140::DAT_011d9ea8->FUN_0044ddc0(), fnv_00780140::DAT_011d9ea8->FUN_00726070(),
-                                           (PlayerCharacter*)DAT_011dea3c, 0, fnv_00780140::DAT_011d9ea8);
+                                           (PlayerCharacter*)pPlayer, 0, fnv_00780140::DAT_011d9ea8);
             }
             ItemModMenu_InitItemModMenu(fnv_00780140::DAT_011d9ea8, 1);
         }
@@ -1747,9 +1747,9 @@ void InventoryMenu::Select(int aiID, int apTarget)
             }
             if (bResume)
             {
-                ((PlayerCharacter*)DAT_011dea3c)->PlayerCharacter_UpdatePlayer3d();
-                reinterpret_cast<VTProcess*>(((PlayerCharacter*)DAT_011dea3c)->FUN_008d8520())->SetQueued(1, 0, 0);
-                ((PlayerCharacter*)DAT_011dea3c)->Update();
+                ((PlayerCharacter*)pPlayer)->PlayerCharacter_UpdatePlayer3d();
+                reinterpret_cast<VTProcess*>(((PlayerCharacter*)pPlayer)->FUN_008d8520())->SetQueued(1, 0, 0);
+                ((PlayerCharacter*)pPlayer)->Update();
             }
         }
         else if (fnv_00780140::DAT_011d9ea8->FUN_0044ddc0()->FUN_00401170() == 0x29)
@@ -1758,15 +1758,15 @@ void InventoryMenu::Select(int aiID, int apTarget)
             if (!pkTargetNum || !FUN_00726070()->IsTraitNonZero(fnv_00780140::DAT_011d9ebc))
                 break;
             VTAction* pkAction = new VTAction(fnv_00780140::DAT_011d9ea8->FUN_0044ddc0(), fnv_00780140::DAT_011d9ea8->FUN_00726070());
-            VTProcess* pkProcess = reinterpret_cast<VTProcess*>(((PlayerCharacter*)DAT_011dea3c)->FUN_008d8520());
-            VTWeapon* pkWeaponOut = GetInventoryWeapon((PlayerCharacter*)DAT_011dea3c);
-            VTAnim* pkAnimOut = reinterpret_cast<VTAnim*>(((PlayerCharacter*)DAT_011dea3c)->Actor_GetCurrentWeapon());
+            VTProcess* pkProcess = reinterpret_cast<VTProcess*>(((PlayerCharacter*)pPlayer)->FUN_008d8520());
+            VTWeapon* pkWeaponOut = GetInventoryWeapon((PlayerCharacter*)pPlayer);
+            VTAnim* pkAnimOut = reinterpret_cast<VTAnim*>(((PlayerCharacter*)pPlayer)->Actor_GetCurrentWeapon());
             pkProcess->PerformAction(pkAction);
             pkProcess->GetActionList(0)->FUN_006ecd40();
-            reinterpret_cast<void (__thiscall*)(PlayerCharacter*, VTForm*, int, int)>(&PlayInventoryActorSound)((PlayerCharacter*)DAT_011dea3c, fnv_00780140::DAT_011d9ea8->FUN_0044ddc0(), 1, 0);
+            reinterpret_cast<void (__thiscall*)(PlayerCharacter*, VTForm*, int, int)>(&PlayInventoryActorSound)((PlayerCharacter*)pPlayer, fnv_00780140::DAT_011d9ea8->FUN_0044ddc0(), 1, 0);
             int iType = (pkWeaponOut && !pkWeaponOut->GetByteAt384()) ? 0 : 2;
             bool bLeft = pkProcess->GetWeaponInfo(2)->HasEffect();
-            reinterpret_cast<void (__thiscall*)(PlayerCharacter*, VTAnim*, int, bool, int)>((*reinterpret_cast<void***>(DAT_011dea3c))[0xFB])((PlayerCharacter*)DAT_011dea3c, pkAnimOut, iType, bLeft, 0);
+            reinterpret_cast<void (__thiscall*)(PlayerCharacter*, VTAnim*, int, bool, int)>((*reinterpret_cast<void***>(pPlayer))[0xFB])((PlayerCharacter*)pPlayer, pkAnimOut, iType, bLeft, 0);
             m_kHotkeyObjects.AddHead(reinterpret_cast<TESBoundObject*>(fnv_00780140::DAT_011d9ea8->FUN_0044ddc0()));
             fnv_00780140::InventoryMenu_UpdateInventoryMenu();
         }
@@ -1803,13 +1803,13 @@ void InventoryMenu::Select(int aiID, int apTarget)
                 VTAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("UIVATSInsufficientAP", 0x121).FUN_00ad8830(false);
             else if (pkRefOut->IsDeleted())
                 DispatchMessageToSink(DAT_011d47a4.FUN_00403df0(), 2, 0, 0, 2.0f, 0);
-            else if (((PlayerCharacter*)DAT_011dea3c)->GetAnimAction_008a7570() != -1 && fnv_00780140::DAT_011d9ea8->ItemChange_GetWorn(0))
+            else if (((PlayerCharacter*)pPlayer)->GetAnimAction_008a7570() != -1 && fnv_00780140::DAT_011d9ea8->ItemChange_GetWorn(0))
                 DispatchMessageToSink(DAT_011d22c8.FUN_00403df0(), 2, 0, 0, 2.0f, 0);
-            else if (CanDropInventoryItem((PlayerCharacter*)DAT_011dea3c))
+            else if (CanDropInventoryItem((PlayerCharacter*)pPlayer))
                 DispatchMessageToSink(DAT_011d43e4.FUN_00403df0(), 2, 0, 0, 2.0f, 0);
             else if (pkItem && pkItem->ExtraDataList_GetCanNotWear() && pkItem->ExtraDataList_GetWorn(0))
                 DispatchMessageToSink(DAT_011d31f8.FUN_00403df0(), 2, 0, 0, 2.0f, 0);
-            else if (!((PlayerCharacter*)DAT_011dea3c)->PlayerCharacter_GetDropPoint(reinterpret_cast<TESBoundObject*>(pkRefOut), reinterpret_cast<InventoryDropPoint*>(&kPos), 1, 1))
+            else if (!((PlayerCharacter*)pPlayer)->PlayerCharacter_GetDropPoint(reinterpret_cast<TESBoundObject*>(pkRefOut), reinterpret_cast<InventoryDropPoint*>(&kPos), 1, 1))
                 DispatchMessageToSink(DAT_011d3d30.FUN_00403df0(), 2, 0, 0, 2.0f, 0);
             else
             {
@@ -1817,9 +1817,9 @@ void InventoryMenu::Select(int aiID, int apTarget)
                     QuantityMenu_Create(fnv_00780140::DAT_011d9ea8->FUN_00726070(), InventoryMenu_DropCurrentItem, 0x7fffffff);
                 else
                     InventoryMenu_DropCurrentItem(1);
-                ((PlayerCharacter*)DAT_011dea3c)->PlayerCharacter_UpdatePlayer3d();
-                reinterpret_cast<VTProcess*>(((PlayerCharacter*)DAT_011dea3c)->FUN_008d8520())->SetQueued(1, 0, 0);
-                ((PlayerCharacter*)DAT_011dea3c)->Update();
+                ((PlayerCharacter*)pPlayer)->PlayerCharacter_UpdatePlayer3d();
+                reinterpret_cast<VTProcess*>(((PlayerCharacter*)pPlayer)->FUN_008d8520())->SetQueued(1, 0, 0);
+                ((PlayerCharacter*)pPlayer)->Update();
             }
         }
     }
@@ -1894,7 +1894,7 @@ bool __cdecl InventoryMenu_FilterFunc(Entry* apItem)
         int type = form4->FUN_00401170();
         TESBipedModelForm* biped3 = TESBipedModelForm::GetFormAsBipedModel((TESForm*)form4);
         if ((biped3 && !biped3->TESBipedModelForm_GetPlayable()) || TESContainer_IsGold(form4) ||
-            (form4->IsQuestItem() && !GetInventoryFilterFlag(reinterpret_cast<PlayerCharacter*>(DAT_011dea3c))) || type == 46)
+            (form4->IsQuestItem() && !GetInventoryFilterFlag(reinterpret_cast<PlayerCharacter*>(pPlayer))) || type == 46)
             return true;
         switch (tab3)
         {

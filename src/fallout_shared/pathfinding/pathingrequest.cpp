@@ -26,7 +26,7 @@ void PathingRequest::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             if (package &&
                 reinterpret_cast<Calendar*>(package)->GetDaysPassed() ==
                     PACKAGE_PROCEDURE_TYPE_PACKAGE_PROCEDURE_ESCORT_ACTOR &&
-                package->GetTargetForActor(actor, false) == reinterpret_cast<TESObjectREFR*>(g_thePlayer))
+                package->GetTargetForActor(actor, false) == reinterpret_cast<TESObjectREFR*>(pPlayer))
                 bWaitIfPlayerWaits = true;
         }
     }

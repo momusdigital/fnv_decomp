@@ -95,7 +95,7 @@ bool BSShaderManager_IsRefractionEnabled();
 
 extern SettingT_GameSettingCollection_ DAT_011d1b38;
 extern float DAT_011a3b38;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 class ActorMagicProcess
 {
   public:
@@ -631,7 +631,7 @@ void Actor::UpdateActorPresentation()
                 invisible = 1.0f;
         }
         float base = processAlpha * invisible * fade * alpha;
-        if (this == (Actor*)g_thePlayer)
+        if (this == (Actor*)pPlayer)
         {
             if (invisAlpha && base < DAT_011d1b38.Float()->f)
                 base = DAT_011d1b38.Float()->f;
@@ -1522,7 +1522,7 @@ void FUN_008c1de0_shell::Actor_Eat(TESForm* apfood, ExtraDataList* pextra, bool 
     }
     if (apfood->IsQuestItem())
     {
-        if (this == (Actor*)g_thePlayer)
+        if (this == (Actor*)pPlayer)
         {
             QueueUIMessage(g_011d39fc.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0,
                            2.0, false);
@@ -1540,18 +1540,18 @@ void FUN_008c1de0_shell::Actor_Eat(TESForm* apfood, ExtraDataList* pextra, bool 
         FUN_008c1de0_item* pItemForm = (FUN_008c1de0_item*)apfood;
         pComp = pItemForm;
     }
-    if (this != (Actor*)g_thePlayer || abNow)
+    if (this != (Actor*)pPlayer || abNow)
     {
         SetSelectedMagicItem((MagicItem*)pComp);
         reinterpret_cast<FUN_00815380_shell*>(reinterpret_cast<char*>(this) + 0x88)->TryCast(0);
-        if (this != (Actor*)g_thePlayer)
+        if (this != (Actor*)pPlayer)
         {
             RemoveItem(apfood, pextra, 1, 0, 0, 0, 0, 0, 1, 0);
         }
     }
     else
     {
-        if (((FUN_008c1de0_player*)g_thePlayer)->AddEatDrinkItem(pComp))
+        if (((FUN_008c1de0_player*)pPlayer)->AddEatDrinkItem(pComp))
         {
             RemoveItem(apfood, pextra, 1, 0, 0, 0, 0, 0, 1, 0);
         }
@@ -3696,7 +3696,7 @@ void XHost17::Actor_DoActivate(XRefr17* pRefr, int iCount, bool a2)
 
                 FUN_008bfa40(pRefr, (int)bound, iCount, 0, pRefr->TESObjectREFR_GetOwner());
 
-                if (Actor_IsInCombat() && this != (XHost17*)g_thePlayer)
+                if (Actor_IsInCombat() && this != (XHost17*)pPlayer)
                 {
 
                     pRefr->BSFile_GetDevice()->ExtraDataList_RemoveOwnership();
@@ -4503,7 +4503,7 @@ struct ScrollCastingMethods : Actor
 };
 typedef void (__thiscall* ScrollEquipFunction)(Actor*, Object8C1*, int, int, int, int, int, int, int, int, int);
 
-// If pkObject is playable and has a first list entry, equips it, adds that entry to the MagicCaster spell list, and refreshes the player when this is g_thePlayer.
+// If pkObject is playable and has a first list entry, equips it, adds that entry to the MagicCaster spell list, and refreshes the player when this is pPlayer.
 // @fnv 0x008c1d20
 // pdb: Actor::CastScroll | Actor_Magic.obj | retail, object-file run extension, low
 // pdb params: apScroll, apTarget
@@ -4513,8 +4513,8 @@ void ScrollCastingMethods::CastScroll(Object8C1* pkObject, int iCount)
     {
         reinterpret_cast<ScrollEquipFunction>((*reinterpret_cast<void***>(this))[0x5f])(this, pkObject, 0, 1, 0, 0, 0, 0, 0, 1, 0);
         reinterpret_cast<EntryList8C1*>(reinterpret_cast<char*>(this) + (offsetof(Actor, apTargetLight) - offsetof(MagicCaster, apTargetLight)))->Add(pkObject->m_kUnsortedGeometryList.GetFirst(), iCount, 0);
-        if (this == static_cast<Actor*>(g_thePlayer))
-            g_thePlayer->SetSelectedScroll(0);
+        if (this == static_cast<Actor*>(pPlayer))
+            pPlayer->SetSelectedScroll(0);
     }
 }
 
@@ -4684,16 +4684,16 @@ bool FUN_008c1f80_shell::EquipItemWithCaster(FUN_008c1de0_item* apPotion, int pe
     if (!apPotion)
         return false;
     bool bResult = true;
-    if ((void*)this != (void*)g_thePlayer || abNow)
+    if ((void*)this != (void*)pPlayer || abNow)
     {
         caster.SetActiveItem(apPotion);
         ((FUN_00815380_shell*)&caster)->TryCast(0);
-        if ((void*)this != (void*)g_thePlayer)
+        if ((void*)this != (void*)pPlayer)
             EquipItem(apPotion, pextra, true, false, false, false, false, false, true, false);
     }
     else
     {
-        bResult = ((FUN_008c1de0_player*)g_thePlayer)->AddEatDrinkItem(apPotion);
+        bResult = ((FUN_008c1de0_player*)pPlayer)->AddEatDrinkItem(apPotion);
         if (bResult)
             EquipItem(apPotion, pextra, true, false, false, false, false, false, true, false);
     }
@@ -5381,7 +5381,7 @@ void CastingArtMethods::Actor_AttachCastingArt(void* apSpell)
     }
 }
 
-extern "C" char DAT_011dea3c;
+extern "C" char pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern "C" char DAT_011d2f40;
 extern "C" char DAT_011d4b7c;
 extern "C" char DAT_011d3ebc;
@@ -5421,7 +5421,7 @@ void Owner5610::UpdateStageChange(void* apActor, int aiValueIndex, float oldValu
             ((MagicTarget*)((char*)actor + 0x94))->FUN_00824400(oldStage->FUN_00441110(), 0, 0);
         if (newStage)
             ((MagicCaster*)((char*)actor + 0x88))->CastSpellAtLocation(newStage->FUN_00441110(), false);
-        if (actor == *(Actor**)&DAT_011dea3c)
+        if (actor == *(Actor**)&pPlayer_View)
         {
             char buffer[256];
             if (delta > 0.0)
@@ -5456,7 +5456,7 @@ struct Stage5890
 };
 Stage5890* __cdecl FindHungerStage(float);
 
-extern "C" char DAT_011dea3c;
+extern "C" char pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern "C" char DAT_011d1fd4;
 extern "C" char DAT_011d4c6c;
 extern "C" char DAT_011d3ebc;
@@ -5486,7 +5486,7 @@ void __cdecl Entry5890::UpdateStageTransition(ActorValueOwner* pValues, int inde
             actor->FUN_00824400(oldStage->FUN_00441110(), 0, 0);
         if (newStage)
             actor->CastSpellAtLocation(newStage->FUN_00441110(), 0);
-        if (actor == *reinterpret_cast<Actor**>(&DAT_011dea3c))
+        if (actor == *reinterpret_cast<Actor**>(&pPlayer_View))
         {
             if (delta > 0.0)
             {
@@ -5552,7 +5552,7 @@ float PlayerActorValueMethods::GetCurrentActorValue(ActorValue::Index aiWhich)
     float fResult = 0.0f;
     if (fnv_0093ad60::ActorValue_IsSkill(aiWhich))
     {
-        fResult = fnv_0093ad60::AiFormulas_AVDeriveSkill(static_cast<ActorValueOwner*>(g_thePlayer), aiWhich, true) +
+        fResult = fnv_0093ad60::AiFormulas_AVDeriveSkill(static_cast<ActorValueOwner*>(pPlayer), aiWhich, true) +
                   reinterpret_cast<SkillBonusFunction>((*reinterpret_cast<void***>(this))[0x123])(this, aiWhich, &bFlag) + GetDamageActorValue((ActorValue::Index)aiWhich);
     }
     else
@@ -5570,7 +5570,7 @@ struct Stage
 };
 Stage* __cdecl FUN_00592220(float);
 
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 extern Setting DAT_011d3384, DAT_011d40a8, DAT_011d3ebc, DAT_011d29ac;
 bool __cdecl QueueUIMessage(const char*, int, const char*, const char*, float, bool);
@@ -5583,7 +5583,7 @@ void OnActorValueStageChange(ActorValueOwner* owner, int aiActorValue, float old
         return;
     float value = actor->GetCurrentActorValue((ActorValue::Index)aiActorValue);
     if (actor->IsPlayerRef() && delta != 0.0)
-        ((PlayerCharacter*)DAT_011dea3c)->UpdateRadiationEffects();
+        ((PlayerCharacter*)pPlayer_View)->UpdateRadiationEffects();
     Stage* oldStage = FUN_00592220(oldValue);
     Stage* newStage = FUN_00592220(value);
     if (oldStage != newStage)
@@ -5592,7 +5592,7 @@ void OnActorValueStageChange(ActorValueOwner* owner, int aiActorValue, float old
             actor->FUN_00824400(static_cast<MagicItem*>(oldStage->FUN_00441110()), 0, 0);
         if (newStage)
             actor->CastSpellAtLocation(newStage->FUN_00441110(), false);
-        if (actor == DAT_011dea3c)
+        if (actor == pPlayer_View)
         {
             char buffer[256];
             if (delta > 0.0)
@@ -5761,7 +5761,7 @@ SightActor* __cdecl TESObjectREFR_FindReferenceFor3D(void*);
 
 extern Setting originalRuntimeFloatSetting103;
 extern unsigned char DAT_011df678;
-extern SightActor* _g_thePlayer;
+extern SightActor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern float runtimeInitializationFloat3647;
 extern float DAT_011a32dc;
 extern int DAT_011dea34;
@@ -6843,7 +6843,7 @@ bool SightActor::Actor_LineOfSight(bool abRunFormula, SightActor* pTarget, bool 
                 SightScene* source = 0;
                 SightBase* base = GetActorBase();
                 void* race = base->Race();
-                if (race && this != _g_thePlayer)
+                if (race && this != pPlayer_View2)
                     source = process->Head();
                 if (source)
                     start = source->NiAVObject_GetWorldTranslate();
@@ -6892,7 +6892,7 @@ bool SightActor::Actor_LineOfSight(bool abRunFormula, SightActor* pTarget, bool 
                     float baseZ = end.z;
                     int count = 1;
                     int unusedState = Unk428();
-                    if ((actor && actor == _g_thePlayer) || actor == target || this == _g_thePlayer)
+                    if ((actor && actor == pPlayer_View2) || actor == target || this == pPlayer_View2)
                         count = 3;
                     void* buffer = 0;
                     SightWorld* world = cell->TESObjectCELL_GetbhkWorld();
@@ -6988,7 +6988,7 @@ extern Setting DAT_011d2fac;
 extern Setting DAT_011d33b4;
 extern Setting DAT_011d3ebc;
 extern Setting DAT_011d40d8;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // When the player's sleep deprivation stage changes, remove the old stage spell, cast the new one, and show a message sink notification.
 // @fnv 0x008c5b10
@@ -7012,7 +7012,7 @@ void OnSleepDeprivationStageChanged(ActorValueOwner* pOwner, int eAV, float fOld
             pActor4->FUN_00824400(pOldStage->FUN_00441110(), 0, 0);
         if (pNewStageB)
             pActor4->CastSpellAtLocation(pNewStageB->FUN_00441110(), false);
-        if (pActor4 == DAT_011dea3c)
+        if (pActor4 == pPlayer_View)
         {
             char aAcBuffer[256];
 

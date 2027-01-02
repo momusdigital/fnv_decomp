@@ -31,7 +31,7 @@ bool ActorValue_IsAttribute(ActorValue::Index);
 #include "../../../include/EffectItem.h"
 #include "../../../include/TESSaveLoadGame.h"
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #include "../../../include/InventoryStackRecord.h"
 class MagicItemComponent
 {
@@ -159,7 +159,7 @@ void ValueModifierEffect::Update(float afSecondsElapsed)
         if (IsFlagged() || fDuration > 0.0 || m_eSpellType == 4 || m_eSpellType == 1)
         {
             ApplyActorValueModifier(actor, m_fElapsedTime * afSecondsElapsed, ActorValue::ActorValue__Index_VALUE_NONE);
-            if (eWhichActorValue == 16 && actor == (Actor*)g_thePlayer)
+            if (eWhichActorValue == 16 && actor == (Actor*)pPlayer)
             {
                 MagicItem* object = (MagicItem*)((InventoryStackRecord*)this)->GetObject();
                 if (object && ((MagicItemComponent*)((char*)object + 0xc))->HasFoodEffect())
@@ -186,7 +186,7 @@ void ValueModifierEffect::Update(float afSecondsElapsed)
 void ValueModifierEffect::ShowAttributeReductionMessage()
 {
     if ((MagicTarget*)((ActorMover*)this)->GetCurrentMoveModeType() ==
-            (g_thePlayer ? (MagicTarget*)((char*)g_thePlayer + (sizeof(MobileObject) + sizeof(MagicCaster))) : 0) &&
+            (pPlayer ? (MagicTarget*)((char*)pPlayer + (sizeof(MobileObject) + sizeof(MagicCaster))) : 0) &&
         (ActorValue_IsAttribute((ActorValue::Index)pEffect->GetAffectedActorValue()) ||
          ActorValue::IsSkill((ActorValue::Index)pEffect->GetAffectedActorValue())) &&
         pEffect->IsHostile())
@@ -237,7 +237,7 @@ void ValueModifierEffect::ApplyActorValueModifier(Actor* apActor, float afModifi
         {
             if (caster && afModifier < 0.0 && value == 16 && caster->IsPlayerRef() && apActor != caster &&
                 apActor->GetProcess() && !apActor->IsEssentialActor())
-                apActor->GetProcess()->ApplyDamageToActor(g_thePlayer, -afModifier);
+                apActor->GetProcess()->ApplyDamageToActor(pPlayer, -afModifier);
             apActor->DamageActorValue(value, afModifier, caster);
             if (afModifier < 0.0 && value == 16)
                 TaskQueueInterface_QueueScriptFunctionCall(TaskQueueInterface::GetSingleton(), 0x116c, apActor, -afModifier);
@@ -394,10 +394,10 @@ struct LocalEffect
 void LocalEffect::ValueModifierEffect_Continue()
 {
     Actor* target = FUN_0059bb30() ? FUN_0059bb30()->FUN_00822b40() : 0;
-    if (target == (Actor*)g_thePlayer && effect && effect->GetDuration() > 0 && which == 16)
+    if (target == (Actor*)pPlayer && effect && effect->GetDuration() > 0 && which == 16)
     {
-        float missing = g_thePlayer->GetPermanentActorValueAdjustment((ActorValue::Index)16) -
-                        g_thePlayer->GetCurrentActorValue((ActorValue::Index)16);
+        float missing = pPlayer->GetPermanentActorValueAdjustment((ActorValue::Index)16) -
+                        pPlayer->GetCurrentActorValue((ActorValue::Index)16);
         MagicItem* pMagicItem = FUN_0044ddc0();
         bool potion = pMagicItem->GetSpellType() == 7;
         AlchemyItem* item = potion ? dynamic_cast<AlchemyItem*>(pMagicItem) : 0;
@@ -501,8 +501,8 @@ void Cls::ApplyEffect()
             {
                 pActor->GetProcess()->SetMovementTimer(((NiQuatTransform*)this)->GetFloatAtOffset1C());
             }
-            if (pActor == (Actor*)g_thePlayer)
-                g_thePlayer->UpdateRadiationEffects();
+            if (pActor == (Actor*)pPlayer)
+                pPlayer->UpdateRadiationEffects();
         }
     }
 }
@@ -1031,11 +1031,11 @@ void FUN_0082c000_shell::ValueModifierEffect_Start()
     {
         *(float*)((char*)this + 0x1c) =
             ((ValueModifierEffect*)this)->GetModifiedMagnitude(*(float*)((char*)this + 0x1c));
-        if (*(int*)((char*)this + 0x48) == 16 && pActor == (Actor*)g_thePlayer)
+        if (*(int*)((char*)this + 0x48) == 16 && pActor == (Actor*)pPlayer)
         {
             float fPlayerHealthDiff =
-                g_thePlayer->GetPermanentActorValueAdjustment((ActorValue::Index)16) -
-                g_thePlayer->GetCurrentActorValue((ActorValue::Index)16);
+                pPlayer->GetPermanentActorValueAdjustment((ActorValue::Index)16) -
+                pPlayer->GetCurrentActorValue((ActorValue::Index)16);
             MagicItem* pMagicItem = (MagicItem*)((InventoryStackRecord*)this)->GetObject();
             bool bpotion = pMagicItem->GetSpellType() == 7;
             AlchemyItem* ppotion = bpotion ? dynamic_cast<AlchemyItem*>(pMagicItem) : 0;
@@ -1057,12 +1057,12 @@ void FUN_0082c000_shell::ValueModifierEffect_Start()
         ((ValueModifierEffect*)this)
             ->ApplyActorValueModifier(pActor, *(float*)((char*)this + 0x1c), (ActorValue::Index)-1);
     }
-    else if (pActor == (Actor*)g_thePlayer && (*(EffectItem**)((char*)this + 0xc))->GetDuration() > 0 &&
+    else if (pActor == (Actor*)pPlayer && (*(EffectItem**)((char*)this + 0xc))->GetDuration() > 0 &&
              *(int*)((char*)this + 0x48) == 16)
     {
         float fPlayerHealthDiff =
-            g_thePlayer->GetPermanentActorValueAdjustment((ActorValue::Index)16) -
-                g_thePlayer->GetCurrentActorValue((ActorValue::Index)16);
+            pPlayer->GetPermanentActorValueAdjustment((ActorValue::Index)16) -
+                pPlayer->GetCurrentActorValue((ActorValue::Index)16);
         MagicItem* pMagicItem = (MagicItem*)((InventoryStackRecord*)this)->GetObject();
         bool bpotion = pMagicItem->GetSpellType() == 7;
         AlchemyItem* ppotion = bpotion ? dynamic_cast<AlchemyItem*>(pMagicItem) : 0;
@@ -1084,8 +1084,8 @@ void FUN_0082c000_shell::ValueModifierEffect_Start()
     {
         if (pActor && pActor->GetProcess())
             ((ProcessRads*)pActor->GetProcess())->SetRadsSec(::GetFloatAtOffset1C((char*)this));
-        if (pActor == (Actor*)g_thePlayer)
-            g_thePlayer->UpdateRadiationEffects();
+        if (pActor == (Actor*)pPlayer)
+            pPlayer->UpdateRadiationEffects();
     }
     ((ValueModifierEffect*)this)->ShowAttributeReductionMessage();
 }

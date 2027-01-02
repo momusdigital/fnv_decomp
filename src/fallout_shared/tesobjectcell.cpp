@@ -5386,7 +5386,7 @@ namespace fnv_00550340 {
 namespace fnv_00558ba0 {
 
 
-extern TESObjectCELL* _g_thePlayer;
+extern TESObjectCELL* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 // @fnv 0x00558ba0
 // pdb: TESObjectCELL::RemoveAutoWaterReferenceFromReferencesCurrentWater | TESObjectCELL.obj | debug, upstream name already matches, high
 // pdb params: apThis
@@ -5406,8 +5406,8 @@ void TESObjectCELL::RemoveAutoWaterReferenceFromReferencesCurrentWater(int apThi
             item3->TESObjectREFR_SetCurrentWaterObject(0);
         list = list->GetNext();
     }
-    if (reinterpret_cast<BGSPerkEntry*>(_g_thePlayer)->GetInnerValue() == apThis)
-        reinterpret_cast<BGSPerkEntry*>(_g_thePlayer)->TESObjectREFR_SetCurrentWaterObject(0);
+    if (reinterpret_cast<BGSPerkEntry*>(pPlayer_View)->GetInnerValue() == apThis)
+        reinterpret_cast<BGSPerkEntry*>(pPlayer_View)->TESObjectREFR_SetCurrentWaterObject(0);
 }
 
 namespace fnv_00558ba0 {
@@ -9496,7 +9496,7 @@ void CellStub::TESObjectCELL_CullChildrenOfMultibounds(bool abCull, int aeAsProx
 }
 
 extern float DAT_0118b694;
-extern void* DAT_011dea3c;
+extern void* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct FUN_00557c40_vt
 {
@@ -9548,7 +9548,7 @@ void FUN_00557c40_cls::TESObjectCELL_FadeToLowDetail()
     {
         void* item = *(void**)Node_ItemRef(node);
         node = Node_Next(node);
-        if (item != 0 && item != DAT_011dea3c)
+        if (item != 0 && item != pPlayer)
         {
             FUN_00557c40_vt* p = (FUN_00557c40_vt*)Item_Get(item);
             if (p != 0)
@@ -10059,7 +10059,7 @@ struct WorkerLock
     void Unlock();
 };
 extern WorkerLock DAT_011f11a0;
-extern WorkerMobile* g_thePlayer;
+extern WorkerMobile* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct WorkerQueue
 {
     void ProcessArray_RemoveActor_0096aaf0(WorkerMobile*, int);
@@ -10099,7 +10099,7 @@ void WorkerManager::ProcessWorkerList(WorkerList* pWorkerList, bool enabled)
                 }
                 else
                 {
-                    if (actor != g_thePlayer && actor->FUN_008d8520() && !actor->v152())
+                    if (actor != pPlayer_View2 && actor->FUN_008d8520() && !actor->v152())
                         pWorkerList = start;
                 }
             }
@@ -12339,7 +12339,7 @@ struct Settings
 extern Settings settings;
 extern Form* markerA;
 extern Form* markerB;
-extern Ref* player;
+extern Ref* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: player)
 extern Manager* manager;
 struct Pending
 {
@@ -12444,8 +12444,8 @@ void Cell::UpdateRefPlacement(Ref* apRef, bool abForceRoomTest, bool abMultipleR
     if (enabled || abForceRoomTest)
     {
         Ptr object10(apRef->Get3D());
-        if (apRef == player)
-            object10 = player->PlayerNode();
+        if (apRef == pPlayer_View3)
+            object10 = pPlayer_View3->PlayerNode();
         bool success4 = false;
         seenFlag = false;
         blocked2 = false;
@@ -12931,7 +12931,7 @@ struct Refr54
     virtual void RemoveCell(int a, int b);
 };
 
-extern Refr54* g_011dea3c;
+extern Refr54* pPlayer_View4; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_011dea3c)
 
 struct Claim54b750
 {
@@ -12955,7 +12955,7 @@ void Claim54b750::TESObjectCELL_ClearReference3D()
     {
         Refr54* refr = (Refr54*)*_ref_006815c0(node);
         node = _ref_00726070(node);
-        if (refr != 0 && refr != g_011dea3c)
+        if (refr != 0 && refr != pPlayer_View4)
         {
             X54* extra = refr->TESObjectREFR_Get3D();
             if (extra != 0)
@@ -13705,7 +13705,7 @@ struct DH
     bool TESDataHandler_GetClearingData();
 };
 
-extern RefX* g_thePlayer;
+extern RefX* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void ReleaseRef(RefX* apRef);
 
 
@@ -13717,7 +13717,7 @@ void TESObjectCELL::ProcessCellRefs()
     using namespace fnv_0054cd20;
     using fnv_0054cd20::RefX;
     using fnv_0054cd20::DH;
-    using fnv_0054cd20::g_thePlayer;
+    using fnv_0054cd20::pPlayer_View2;
     CellRefLockEnter();
     Prepare();
     *(unsigned short*)((char*)this + 0xa8) = 0;
@@ -13725,7 +13725,7 @@ void TESObjectCELL::ProcessCellRefs()
     while (list && !list->IsEmpty())
     {
         RefX* ref = *list->Head();
-        if (ref != g_thePlayer)
+        if (ref != pPlayer_View2)
         {
             bool skip = false;
             if (IsAttached() && g_dataHandler && !((DH*)g_dataHandler)->TESDataHandler_GetClearingData())
@@ -15965,7 +15965,7 @@ struct FUN_0099e040_Obj
     float BSSceneGraph_GetCameraFOV();
 };
 
-extern void* DAT_011dea3c;
+extern void* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __fastcall BSFadeNode_TurnFadeNodeOn(BSFadeNode* p);
 void __cdecl RecursiveSetPropertyFadeAlpha(BSFadeNode* apNode, float afAlpha);
 
@@ -15983,7 +15983,7 @@ void TESObjectCELL::ForceLODFadeIn()
     {
         void* item = *((FUN_006815c0_Obj*)node)->FUN_006815c0();
         node = ((FUN_00726070_Obj*)node)->FUN_00726070();
-        if (item && item != DAT_011dea3c)
+        if (item && item != pPlayer)
         {
             FUN_00557ae0_Av* obj = reinterpret_cast<FUN_00557ae0_Av*>(reinterpret_cast<TESObjectREFR*>(item)->Get3DSimple());
             if (obj)
@@ -16649,7 +16649,7 @@ extern FNV_Form* DAT_011ca234;
 extern FNV_Form* DAT_011ca238;
 extern FNV_Form* DAT_011ca23c;
 extern FNV_Form* DAT_011ca240;
-extern FNV_Ref* DAT_011dea3c;
+extern FNV_Ref* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern void* DAT_011ddf38;
 extern float DAT_01016970;
 extern float DAT_0118b694;
@@ -17640,15 +17640,15 @@ void FNV_Cell::TESObjectCELL_AttachReference3D(FNV_Ref* apRef, int abOnTop)
     {
         FNV_Render* EntryLoc;
         FNV_Render* Diff2;
-        if (apRef == DAT_011dea3c)
+        if (apRef == pPlayer)
         {
-            Dir2->vdc(DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(0, 1));
-            DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(0)->UpdateProperties();
-            Diff2 = DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(0)->v10();
+            Dir2->vdc(pPlayer->PlayerCharacter_Get3D_00950bb0(0, 1));
+            pPlayer->PlayerCharacter_Get3D_00950bb0(0)->UpdateProperties();
+            Diff2 = pPlayer->PlayerCharacter_Get3D_00950bb0(0)->v10();
             if (Diff2)
                 Diff2->BSFadeNode_TurnFadeNodeOn();
-            Dir2->vdc(DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(1, 1));
-            DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(1)->UpdateProperties();
+            Dir2->vdc(pPlayer->PlayerCharacter_Get3D_00950bb0(1, 1));
+            pPlayer->PlayerCharacter_Get3D_00950bb0(1)->UpdateProperties();
         }
         else
         {
@@ -18528,7 +18528,7 @@ struct Player5538
 {
     float TESObjectREFR_GetDistanceFromReference(Ref5538*, int, int);
 };
-extern "C" char DAT_011dea3c;
+extern "C" char pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern "C" char DAT_010179e0;
 bool __cdecl FUN_004dff00(float);
 struct Cell5538
@@ -18560,7 +18560,7 @@ void Cell5538::TESObjectCELL_UpdateRefSounds()
                 if (sound4 && FUN_004dff00(sound4->TESSound_GetRandomPercentChance() / *(double*)&DAT_010179e0) && *sound4->TESSound_GetFilename())
                 {
                     unsigned int range = sound4->GetField45() * 100;
-                    float distance = (*(Player5538**)&DAT_011dea3c)->TESObjectREFR_GetDistanceFromReference(ref, 0, 0);
+                    float distance = (*(Player5538**)&pPlayer)->TESObjectREFR_GetDistanceFromReference(ref, 0, 0);
                     if (range > (unsigned int)distance)
                     {
                         Handle5538 a2 = Audio5538::BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(sound4->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x2102);
@@ -19709,7 +19709,7 @@ struct PlayerS
     NiPoint3* FUN_00436aa0();
     CellS* FUN_008d6f30();
 };
-extern PlayerS* DAT_011dea3c;
+extern PlayerS* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Setting DAT_011ca094;
 extern const float DAT_01016970;
 void SnapToGridCell(NiPoint3& pos);
@@ -19725,14 +19725,14 @@ extern "C" void* memset(void* dst, int val, size_t count);
 void TESObjectCELL_UpdateSeenDataForPlayer()
 {
     static NiPoint3 lastPos(DAT_01016970, DAT_01016970, DAT_01016970);
-    if (DAT_011dea3c)
+    if (pPlayer)
     {
-        NiPoint3 pos2 = *DAT_011dea3c->FUN_00436aa0();
+        NiPoint3 pos2 = *pPlayer->FUN_00436aa0();
         SnapToGridCell(pos2);
         if (pos2 == lastPos)
         {
             lastPos = pos2;
-            CellS* cellB = DAT_011dea3c->FUN_008d6f30();
+            CellS* cellB = pPlayer->FUN_008d6f30();
             if (cellB)
             {
                 if (!FUN_00425fd0(cellB))
@@ -20217,7 +20217,7 @@ struct CellOffsets
     void TESObjectCELL_AddEmittanceRef(FNV_Ref* apRef);
 };
 
-extern FNV_Ref* DAT_011dea3c;
+extern FNV_Ref* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl BSShaderManager_CloneMaterialPropertyRecurse(FNV_Node*);
 void __cdecl BSShaderManager_SetExternalEmittanceRecurse(FNV_Node*, FNV_Node*);
 
@@ -20242,7 +20242,7 @@ void CellOffsets::TESObjectCELL_AddEmittanceRef(FNV_Ref* apRef)
         object->UpdateProperties();
         FNV_Target* target = apRef->FUN_00569580();
         if (!target)
-            target = DAT_011dea3c->PlayerCharacter_GetCurrentRegion();
+            target = pPlayer->PlayerCharacter_GetCurrentRegion();
         if (target)
         {
             FNV_Node* node = target->v_c0();
@@ -21823,7 +21823,7 @@ bool TESObjectCELL::IsActorCellOwner(Actor* apActor)
                 TESNPC* pactnpc =
                     dynamic_cast<TESNPC*>((TESBoundObject*)_FNV_GetObjectReference((CellLightingTemplate*)apActor));
                 int iactrank =
-                    ((CellOwnerNpcView*)pactnpc)->actorBase.GetFactionRank(pfaction, apActor == (Actor*)DAT_011dea3c);
+                    ((CellOwnerNpcView*)pactnpc)->actorBase.GetFactionRank(pfaction, apActor == (Actor*)pPlayer);
                 if (iactrank >= irank)
                 {
                     bHasResultObj = true;
@@ -22374,9 +22374,9 @@ __if_not_exists(DAT_01184704)
     extern const type_info DAT_01184704;
 }
 extern "C" void* __cdecl _FNV_DynamicCast(void*, long, const void*, const void*, int);
-__if_not_exists(_g_thePlayer)
+__if_not_exists(pPlayer_View)
 {
-    extern void* _g_thePlayer;
+    extern void* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 }
 
 
@@ -22637,7 +22637,7 @@ bool TESObjectCELL::IsActorTrespassing(Actor* apActor)
                 int irank = ((TESObjectCELL*)this)->TESObjectCELL_GetOwnershipRank();
                 TrespassNpcView* pactnpc =
                     (TrespassNpcView*)dynamic_cast<TESNPC*>(((TrespassReferenceView*)apActor)->BGSSaveFormBuffer_GetForm());
-                int iactrank = pactnpc->actorData.GetFactionRank(pfaction, apActor == (void*)_g_thePlayer);
+                int iactrank = pactnpc->actorData.GetFactionRank(pfaction, apActor == (void*)pPlayer_View);
                 if (iactrank < irank)
                     bHasResultObj = true;
             }

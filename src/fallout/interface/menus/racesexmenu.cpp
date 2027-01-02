@@ -627,7 +627,7 @@ struct FUN_007fd660_shell
 {
     void FORenderedMenuRaceSex_SetupLights(float);
 };
-extern PC_00605d70* g_thePlayer;
+extern PC_00605d70* pPlayer_View5; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct FUN_007b1ae0_shell
 {
     void RaceSexMenu_NiUpdatePlayer3D();
@@ -639,7 +639,7 @@ struct FUN_007b1ae0_shell
 // pdb locals: data
 void FUN_007b1ae0_shell::RaceSexMenu_NiUpdatePlayer3D()
 {
-    NiAdditionalGeometryData::GetShadowSceneNodeForIndex(3)->RemoveSceneObject(g_thePlayer->GetNode(false), false);
+    NiAdditionalGeometryData::GetShadowSceneNodeForIndex(3)->RemoveSceneObject(pPlayer_View5->GetNode(false), false);
     NiUpdateData data(0.0f, false, false);
     reinterpret_cast<NiNode*>(NiAdditionalGeometryData::GetShadowSceneNodeForIndex(3))->Update((const NiUpdateData&)data);
     if (InterfaceManager_GetSingleton()->GetActiveRenderedMenu())
@@ -1163,7 +1163,7 @@ struct RSPlayer
 extern RSMenu* g_raceSexMenu;
 extern RSItem* g_raceSexItems[20];
 extern bool g_raceSexFlag;
-extern RSPlayer* g_thePlayerRS;
+extern RSPlayer* pPlayer_View4; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayerRS)
 
 char __cdecl ConsumeByteAtE4();
 bool __cdecl RS_IsSomething();
@@ -1217,13 +1217,13 @@ void __cdecl UpdateRaceSexMenu()
             {
                 if (g_raceSexItems[i])
                 {
-                    g_thePlayerRS->EquipObject(g_raceSexItems[i]->GetForm(), 1, 0, true, false, true);
+                    pPlayer_View4->EquipObject(g_raceSexItems[i]->GetForm(), 1, 0, true, false, true);
                     delete g_raceSexItems[i];
                     g_raceSexItems[i] = 0;
                 }
             }
-            g_thePlayerRS->SetFlagX(g_raceSexFlag);
-            g_thePlayerRS->Finish(true);
+            pPlayer_View4->SetFlagX(g_raceSexFlag);
+            pPlayer_View4->Finish(true);
         }
     }
 }
@@ -2974,7 +2974,7 @@ struct InitPlayer
 {
     TESBoundObject* BGSSaveFormBuffer_GetForm();
 };
-extern InitPlayer* DAT_011dea3c;
+extern InitPlayer* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct InitSetting
 {
@@ -3458,7 +3458,7 @@ void InitRaceMenu::RaceSexMenu__Create(int aeContext)
     ((InitRootManager*)InterfaceManager_GetSingleton())->messages.InterfaceManager_TutorialManager_ShowMessage(15, (void*)RaceSexMenu_GetClassStatic(), 0x200);
     FUN_00726070()->Tile_Set_00a01350(0x1005, DAT_01063ab4, true);
     FUN_00726070()->Tile_Set_00a01350(0x1006, DAT_010692d0, true);
-    npc = dynamic_cast<TESNPC*>(DAT_011dea3c->BGSSaveFormBuffer_GetForm());
+    npc = dynamic_cast<TESNPC*>(pPlayer_View3->BGSSaveFormBuffer_GetForm());
     display->Tile_Set_00a01350(0xfc4, DAT_011da6f4.Modelloader_GetReferencedThis(), true);
     {
         ::BSStringT<char> aLabelStrings[4];
@@ -5094,7 +5094,7 @@ bool RaceSexMenuCamera::RaceSexMenu_ZoomPlayer(float afDelta, bool abForce)
         return false;
     ((PosTarget*)m_spTargetObject)
         ->NiAVObject_SetTranslate_004bc1f0((fEndX - fStartX) * fProgress + fStartX, (fEndY - fStartY) * fProgress + fStartY,
-                       ((PlayerStandIn*)g_thePlayer)->GetActorHeight() * ((fEndZ - fStartZ) * fProgress + fStartZ));
+                       ((PlayerStandIn*)pPlayer_View5)->GetActorHeight() * ((fEndZ - fStartZ) * fProgress + fStartZ));
     RaceSexMenu_NiUpdatePlayer3D();
     return true;
 }
@@ -5395,7 +5395,7 @@ struct TexturePointer
     operator void*();
 };
 FaceModel* __cdecl BSFaceGenManager_GetFaceGenModelExtraData(AppearanceObject*);
-extern AppearancePlayer* appearancePlayer;
+extern AppearancePlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: appearancePlayer)
 extern "C" size_t __cdecl strlen(const char*);
 int __cdecl _mbsnicmp(const char*, const char*, unsigned int);
 void __cdecl RecurseAndRemoveObjectsFromPalette(SkinRoot*, void*);
@@ -5487,43 +5487,43 @@ struct AppearanceMenu
 // pdb locals: tempAutoPause, pbip, proot, pobj, pskin, premove, ppal, ptmpPal, pfacenode, currcord, diffcoord, a, isizeArray, ichild, pfgmodel, ptri, pmodelExtraData, pshaderprop, sptexBaseMod, pshaderpropLighting
 void AppearanceMenu::RaceSexMenu_UpdatePlayerHead(bool abChangeRace, bool abShape, bool abTone)
 {
-    if (!appearancePlayer->RootA(0) || !appearancePlayer->RootB(0))
+    if (!pPlayer_View->RootA(0) || !pPlayer_View->RootB(0))
         return;
     npc->SetFlags(0x800);
     if (abChangeRace)
     {
-        AppearanceObject* second = appearancePlayer->GetNode(false);
+        AppearanceObject* second = pPlayer_View->GetNode(false);
         AppearanceObject* root = second ? second->AsNode() : 0;
         if (root)
         {
             void* manager = 0;
-            if (appearancePlayer->GetAnimation(false) && appearancePlayer->GetAnimation(false)->GetControllerManager_00496940())
-                manager = appearancePlayer->GetAnimation(false)->GetControllerManager_00496940()->GetStringAtOffset();
+            if (pPlayer_View->GetAnimation(false) && pPlayer_View->GetAnimation(false)->GetControllerManager_00496940())
+                manager = pPlayer_View->GetAnimation(false)->GetControllerManager_00496940()->GetStringAtOffset();
             SkinRoot* controller;
             void* skin = manager;
-            controller = appearancePlayer->RootB(0);
+            controller = pPlayer_View->RootB(0);
             if (controller && controller->NiAVObject_GetParent())
             {
                 RecurseAndRemoveObjectsFromPalette(controller, skin);
-                appearancePlayer->GetCurrentProcess()->SetFaceGenHeadNode(0);
+                pPlayer_View->GetCurrentProcess()->SetFaceGenHeadNode(0);
                 controller->NiAVObject_GetParent()->Remove(controller);
             }
-            controller = appearancePlayer->RootA(0);
+            controller = pPlayer_View->RootA(0);
             if (controller && controller->NiAVObject_GetParent())
             {
                 RecurseAndRemoveObjectsFromPalette(controller, skin);
-                appearancePlayer->GetCurrentProcess()->AttachFaceGenerationNode(0);
-                appearancePlayer->GetCurrentProcess()->SetAnimationNode(0);
+                pPlayer_View->GetCurrentProcess()->AttachFaceGenerationNode(0);
+                pPlayer_View->GetCurrentProcess()->SetAnimationNode(0);
                 controller->NiAVObject_GetParent()->Remove(controller);
             }
         }
-        if (appearancePlayer->GetCurrentProcess())
-            appearancePlayer->GetCurrentProcess()->InitializeProcessState();
+        if (pPlayer_View->GetCurrentProcess())
+            pPlayer_View->GetCurrentProcess()->InitializeProcessState();
         npc->FUN_005dd560();
         int first = 0;
         int node = first;
         npc->InitHead(&node, &first);
-        npc->AttachHead(appearancePlayer, appearancePlayer->GetBipedAnim(false), node, first);
+        npc->AttachHead(pPlayer_View, pPlayer_View->GetBipedAnim(false), node, first);
     }
     else
     {
@@ -5532,7 +5532,7 @@ void AppearanceMenu::RaceSexMenu_UpdatePlayerHead(bool abChangeRace, bool abShap
         npc->FUN_00603ad0(coordinates);
         if (abShape)
             BSFaceGenManager_OffsetFaceGenCoord(&faceData, coordinates, modified, 0);
-        SkinRoot* controller = appearancePlayer->RootA(0);
+        SkinRoot* controller = pPlayer_View->RootA(0);
         for (int pass = 0; pass < 2; pass++)
         {
             if (abShape)
@@ -5569,7 +5569,7 @@ void AppearanceMenu::RaceSexMenu_UpdatePlayerHead(bool abChangeRace, bool abShap
                     (*(SetHairTextureFn**)generated)[63](generated, 1, pkTexture);
                 }
             }
-            controller = appearancePlayer->RootB(0);
+            controller = pPlayer_View->RootB(0);
         }
     }
     RaceSexMenu_NiUpdatePlayer3D();
@@ -5715,7 +5715,7 @@ class Player511
     Node511* PlayerCharacter_Get3D_00950bb0(bool);
     Matrix TESObjectREFR_MultipleMatrixByRace(const Matrix&);
 };
-extern "C" Player511* _g_thePlayer;
+extern "C" Player511* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern bool DAT_011c5cb4;
 extern Matrix DAT_011a9448;
 
@@ -5812,24 +5812,24 @@ struct RaceMenuFaceRefreshState
 // pdb locals: tempAutoPause, p1stPerson, p1stNode, pskeleton, rot, queuedHead
 void RaceMenuFaceRefreshState::RaceSexMenu_UpdatePlayerBody()
 {
-    BSFaceGenManager_ClearBodyTexturesFromPalette(_g_thePlayer->BGSSaveFormBuffer_GetForm());
+    BSFaceGenManager_ClearBodyTexturesFromPalette(pPlayer_View2->BGSSaveFormBuffer_GetForm());
     DAT_011c5cb4 = true;
-    _g_thePlayer->FUN_008d8520()->InitializeProcessState();
-    ((BaseProcess*)_g_thePlayer->FUN_008d8520())->ResetActorModel((RESET_3D_FLAGS)3);
-    _g_thePlayer->FUN_008d8520()->Update3DModel((Actor*)_g_thePlayer);
-    if (!_g_thePlayer->HasStateB(0) && !_g_thePlayer->HasStateA(0))
+    pPlayer_View2->FUN_008d8520()->InitializeProcessState();
+    ((BaseProcess*)pPlayer_View2->FUN_008d8520())->ResetActorModel((RESET_3D_FLAGS)3);
+    pPlayer_View2->FUN_008d8520()->Update3DModel((Actor*)pPlayer_View2);
+    if (!pPlayer_View2->HasStateB(0) && !pPlayer_View2->HasStateA(0))
     {
         QHeadLocal head(npc, 0);
         head.QueuedHead_Run();
         head.RunVirtualMethod28();
-        head.QueuedHead_Attach(_g_thePlayer, _g_thePlayer->GetBiped(false));
+        head.QueuedHead_Attach(pPlayer_View2, pPlayer_View2->GetBiped(false));
     }
     DAT_011c5cb4 = false;
-    Node511* node = _g_thePlayer->PlayerCharacter_Get3D_00950bb0(true);
+    Node511* node = pPlayer_View2->PlayerCharacter_Get3D_00950bb0(true);
     Node511* matrix = node;
     NiAVObject* object = matrix->FUN_0043b4a0(0);
     Matrix node2 = DAT_011a9448;
-    object->SetRotate_0043fa80(&_g_thePlayer->TESObjectREFR_MultipleMatrixByRace(node2));
+    object->SetRotate_0043fa80(&pPlayer_View2->TESObjectREFR_MultipleMatrixByRace(node2));
     DAT_01202d98->IOManager_LoadAllQueuedPriorities();
     RaceSexMenu_NiUpdatePlayer3D();
     Interface_GetPipboy()->Update();
@@ -6623,9 +6623,9 @@ void HCMenuView::RaceSexMenu_DoClick(int aiID, Tile* apTarget)
                 if (pkOption->FUN_00726070() == 0x17)
                 {
                     m_pkNPC->TESNPC_GetRace()->ClearFaceGenUndo();
-                    ((HCPlayer*)DAT_011dea3c)->PlayerCharacter_RemoveRaceSpells();
-                    ((HCPlayer*)DAT_011dea3c)->m_kSub94.MagicTarget_DispelAllSpells(0);
-                    ((HCPlayer*)DAT_011dea3c)->Actor_DispelPermanentMagic();
+                    ((HCPlayer*)pPlayer_View3)->PlayerCharacter_RemoveRaceSpells();
+                    ((HCPlayer*)pPlayer_View3)->m_kSub94.MagicTarget_DispelAllSpells(0);
+                    ((HCPlayer*)pPlayer_View3)->Actor_DispelPermanentMagic();
                     m_pkNPC->SetRace(pkOption->FUN_0044ddc0(), 0);
                 }
                 else
@@ -6639,7 +6639,7 @@ void HCMenuView::RaceSexMenu_DoClick(int aiID, Tile* apTarget)
                 RaceSexMenu_ValidateHairAndEyes();
                 bChangedTmp = true;
                 if (bUpdatePlayer)
-                    ((HCPlayer*)DAT_011dea3c)->Actor_QueueReplacementLocomotions(1);
+                    ((HCPlayer*)pPlayer_View3)->Actor_QueueReplacementLocomotions(1);
             }
             break;
         case 0x19:
@@ -6749,7 +6749,7 @@ class _FakeNiNode
     NiAVObject* FUN_0043b4a0(unsigned int);
 };
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 extern TES* g_TES;
 
@@ -6826,18 +6826,18 @@ bool RSMenuTarget::RaceSexMenu_UpdatePlayerEyes()
     NiPointer_007b27c0<NiNode> spEyeLeft2;
     NiPointer_007b27c0<NiNode> spEyeRight;
 
-    if (!reinterpret_cast<_FakeNiNode*>(_g_thePlayer->vfn_1ac(false)))
+    if (!reinterpret_cast<_FakeNiNode*>(pPlayer_View2->vfn_1ac(false)))
     {
         return false;
     }
 
     this->m_npc->MarkAsModified(0x800);
 
-    unsigned int childCount3 = reinterpret_cast<_FakeNiNode*>(_g_thePlayer->vfn_1ac(false))->FUN_0043b480();
+    unsigned int childCount3 = reinterpret_cast<_FakeNiNode*>(pPlayer_View2->vfn_1ac(false))->FUN_0043b480();
     NiAVObject* child;
     for (unsigned int aI = 0; aI < childCount3; ++aI)
     {
-        child = reinterpret_cast<_FakeNiNode*>(_g_thePlayer->vfn_1ac(false))->FUN_0043b4a0(aI);
+        child = reinterpret_cast<_FakeNiNode*>(pPlayer_View2->vfn_1ac(false))->FUN_0043b4a0(aI);
         if (BSstrcmp(child->GetName(), "FaceGenEyeLeft") == 0)
         {
             spEyeLeft2 = reinterpret_cast<NiNode*>(child->IsTriBasedGeometry());
@@ -7729,7 +7729,7 @@ struct PlayerStub
     virtual void vde();
     virtual Proc613* GetProc();
 };
-extern PlayerStub* g_player;
+extern PlayerStub* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_player)
 
 struct Item7ac700
 {
@@ -7815,7 +7815,7 @@ struct FUN_007ac560 : ::Menu
 FUN_007ac560::~FUN_007ac560()
 {
     GetInterfaceMgr()->Fn7181(0);
-    g_player->GetProc()->Fn613();
+    pPlayer->GetProc()->Fn613();
     for (int i = 0; i < 20; i++)
         delete m_items[i];
     m_arrdc.Clear(true);

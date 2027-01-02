@@ -895,7 +895,7 @@ struct EventStatus
     bool GetHasExplosionDetonates_005de080();
 };
 
-extern Ref* DAT_011dea3c;
+extern Ref* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 extern Ref* DAT_011f21e8;
 
@@ -1094,9 +1094,9 @@ bool ImpactProjectile::ProcessHits()
                         hit->reference->ApplyTime(delay, 0);
                     }
 
-                    if (aTarget->FUN_00477ba0() && Projectile_GetShooter() == DAT_011dea3c)
+                    if (aTarget->FUN_00477ba0() && Projectile_GetShooter() == pPlayer)
 
-                        DAT_011dea3c->SetEffectValue(10, DAT_0102918c, 0);
+                        pPlayer->SetEffectValue(10, DAT_0102918c, 0);
                 }
 
                 if (oldState != aTarget->TESObjectREFR_Get3D())

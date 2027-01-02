@@ -28,7 +28,7 @@ InvisibilityEffect::InvisibilityEffect(void* apCaster, void* apSpell, void* apEf
 }
 
 extern float DAT_0107a214;
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 bool __cdecl BSShaderManager_IsRefractionEnabled(void);
 // @fnv 0x0080e540
 // pdb: InvisibilityEffect::FinishInitLoadGame | InvisibilityEffect.obj | retail, vtable slot, high
@@ -36,7 +36,7 @@ bool __cdecl BSShaderManager_IsRefractionEnabled(void);
 void __thiscall InvisibilityEffect::ApplyInvisibility(Actor* apActor)
 {
     ValueModifierEffect_FinishInitLoadGame(apActor);
-    if (BSShaderManager_IsRefractionEnabled() && apActor == g_thePlayer)
+    if (BSShaderManager_IsRefractionEnabled() && apActor == pPlayer)
     {
         apActor->SetAlpha(1.0f);
         apActor->Unk_E1(1, DAT_0107a214);
@@ -53,7 +53,7 @@ void __thiscall InvisibilityEffect::ApplyInvisibility(Actor* apActor)
 void InvisibilityEffect::RevertInvisibility(Actor* apActor)
 {
     reinterpret_cast<TESForm*>(this)->TESForm::Revert(reinterpret_cast<BGSLoadFormBuffer*>(apActor));
-    if (BSShaderManager_IsRefractionEnabled() && apActor == g_thePlayer)
+    if (BSShaderManager_IsRefractionEnabled() && apActor == pPlayer)
         apActor->Unk_E1(1, 0.0f);
     else
         apActor->UpdateActorPresentation();
@@ -111,7 +111,7 @@ void Effect::InvisibilityEffect_Start()
     ValueModifierEffect_Start();
     if (actor && actor->GetActorValue(static_cast<ActorValue::Index>(unk48)) > 0.0)
     {
-        if (BSShaderManager_IsRefractionEnabled() && actor == g_thePlayer)
+        if (BSShaderManager_IsRefractionEnabled() && actor == pPlayer)
         {
             actor->SetAlpha(1.0f);
             actor->Unk_E1(1, DAT_0107a214);
@@ -245,7 +245,7 @@ struct MVProcessLists
     void ProcessLists_AddTempEffect(MVActiveEffect* apTempEffect);
 };
 
-extern Actor* g_pMVPlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pMVPlayer)
 extern MVProcessLists g_kMVProcessLists;
 extern const float g_fMVEffectArg;
 bool __cdecl BSShaderManager_IsRefractionEnabled();
@@ -291,7 +291,7 @@ void MVEffect::InvisibilityEffect_Finish()
     Actor* pTarget = GetTarget() ? GetTarget()->GetActor() : 0;
     if (pTarget && pTarget->GetActorValue(static_cast<ActorValue::Index>(m_eAssociatedActorValue)) == 0.0)
     {
-        if (BSShaderManager_IsRefractionEnabled() && pTarget == g_pMVPlayer)
+        if (BSShaderManager_IsRefractionEnabled() && pTarget == pPlayer)
         {
             pTarget->Unk_E1(1, 0.0f);
         }

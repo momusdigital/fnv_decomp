@@ -188,7 +188,7 @@ bool __thiscall TESDescription::IsEqualToBase(BaseFormComponent* apCompareFC)
     return false;
 }
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 
 int BSStringT_char_SPrintF(::BSStringT<char>* apStr, const char* apFmt, ...);
@@ -260,9 +260,9 @@ struct TermHack : TermHackBase0, TermHackBase70
 // pdb locals: strmsg
 void TermHack::BGSTerminal_HandleOpenFinish(TESObjectREFR* apItemActivated, PlayerCharacter* apActionRef)
 {
-    if (apItemActivated && apActionRef == g_thePlayer)
+    if (apItemActivated && apActionRef == pPlayer)
     {
-        switch (g_thePlayer->GetTerminalAccessResult(apItemActivated))
+        switch (pPlayer->GetTerminalAccessResult(apItemActivated))
         {
         case 0:
         case 1:

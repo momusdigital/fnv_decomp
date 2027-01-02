@@ -254,7 +254,7 @@ struct Entry
     unsigned int unk60;
     ~Entry();
 };
-extern Player* DAT_011dea3c;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern MenuRef* DAT_011da880;
 extern Cache* DAT_011c3b3c;
 extern Pointer DAT_011da8d0, DAT_011da8a0;
@@ -347,7 +347,7 @@ struct FUN_007b9020 : Base
 // pdb locals: shadowname, tempstr, j, i
 FUN_007b9020::~FUN_007b9020()
 {
-    DAT_011dea3c->SetLastAntiCheatTime();
+    pPlayer->SetLastAntiCheatTime();
     DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_011da880->TESCasino_GetModel(9)->Name());
     DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_01075ff8);
     DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_01075fc4);
@@ -514,7 +514,7 @@ struct PlayerForRoulette
     int GetAntiCheatTimeRemaining();
     int FUN_00575610(void*);
 };
-extern PlayerForRoulette* DAT_011dea3c;
+extern PlayerForRoulette* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 // pdb: structure CasinoData, size 0xc (here 0x2c), 3 members
 struct CasinoData
 {

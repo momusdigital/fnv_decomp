@@ -1023,7 +1023,7 @@ struct CreditPlayer
     virtual bool HasPerk(BGSPerk*, int);
 };
 extern CreditInputManager* DAT_011dea0c;
-extern CreditPlayer* DAT_011dea3c;
+extern CreditPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 TESForm* TESForm_GetFormByNumericID(unsigned int);
 int FUN_004b7220();
 const char* GetLanguageStr(int);
@@ -1330,7 +1330,7 @@ void CreditsMenu::InitCreditsRoot()
 {
     CreditInput* input9 = DAT_011dea0c->Main_GetControls();
     BGSPerk* perk3 = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(0xed568));
-    bool wacky = input9->Controls_GetKeyboardButton(0x1d, 0) || input9->Controls_GetKeyboardButton(0x9d, 0) || DAT_011dea3c->HasPerk(perk3, 0);
+    bool wacky = input9->Controls_GetKeyboardButton(0x1d, 0) || input9->Controls_GetKeyboardButton(0x9d, 0) || pPlayer->HasPerk(perk3, 0);
     if (DAT_011c3f3c && DAT_011c3f3c->GetValue() == 2.0)
         wacky = true;
     char path_40[260];

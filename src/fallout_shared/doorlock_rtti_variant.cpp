@@ -30,7 +30,7 @@ FNV_STATIC_ASSERT(offsetof(DoorAccessData, m_pKeyForm) == 12);
 FNV_STATIC_ASSERT(offsetof(DoorAccessData, m_iLockLevel) == 16);
 FNV_STATIC_ASSERT(offsetof(DoorAccessData, m_pLockLevelGlobal) == 20);
 
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x005021c0
 // src: XBOX_PDB 0x005021c0
@@ -67,7 +67,7 @@ bool DoorAccessData::DoorLock_IsAnOwner(Actor* ref, bool b)
             }
             if (fac && base)
             {
-                rank5 = base->GetFactionRank(fac, ref == g_thePlayer);
+                rank5 = base->GetFactionRank(fac, ref == pPlayer);
                 if (rank5 < m_iLockLevel)
                     r7 = false;
             }

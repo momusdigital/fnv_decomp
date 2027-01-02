@@ -262,7 +262,7 @@ struct AtmosphereSceneGraph
     virtual void v3f();
     virtual float v40();
 };
-extern Probe* DAT_011dea3c;
+extern Probe* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Param DAT_011ff8e0;
 extern Param DAT_011ff8f0;
 extern Param DAT_011ff900;
@@ -316,9 +316,9 @@ void Atmosphere::UpdateAtmosphere(Sky* apSky, float afSecondsPassed)
                                         {
                                             if (!(spAtmosphere.operator->()))
                                                 return;
-                                            if (DAT_011dea3c != 0 && DAT_011dea3c->FUN_008d6f30() &&
+                                            if (pPlayer != 0 && pPlayer->FUN_008d6f30() &&
                                                 NiAVObject_GetWorldTranslate(BSSceneGraph_GetCameraRoot(fnv_006335d0::Main_GetWorldSceneGraph()))->unk08 <
-                                                    DAT_011dea3c->TESObjectREFR_GetRelevantWaterHeight())
+                                                    pPlayer->TESObjectREFR_GetRelevantWaterHeight())
                                             {
                                                 DAT_011ff8e0 = *pData.FUN_00414430(reinterpret_cast<Node*>(apSky)->GetExtraPartList()->x,
                                                                                    reinterpret_cast<Node*>(apSky)->GetExtraPartList()->y,

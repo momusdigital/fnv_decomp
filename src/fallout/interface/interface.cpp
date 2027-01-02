@@ -201,7 +201,7 @@ typedef NiTListItem<Tile* > InterfaceTileListItem;
 #include "../../../include/TypedData.h"
 #include "interface_rebase_types_MenuManager.h"
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #include "../../../include/BSSystemUtility.h"
 #include "../../../include/BSThread.h"
 #include "../../../include/BGSLoadGameBuffer.h"
@@ -438,7 +438,7 @@ bool InterfaceInterfaceView::Interface_ContainerIsBarter()
 // pdb params: apObject
 void InterfaceInterfaceView::Interface_SetCrosshairTargetType(TESObjectREFR* apObject)
 {
-    if (g_thePlayer && g_thePlayer->GetNiNode())
+    if (pPlayer && pPlayer->GetNiNode())
         HUDMainMenu::SetTargetType(apObject, false);
 }
 
@@ -2084,7 +2084,7 @@ struct Im7181
 {
     void SetRenderedMenu(int);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern unsigned char DAT_011d8a85;
 InterfaceManager* InterfaceManager_GetSingleton();
 MobileObject* Interface_InDialogWith();
@@ -2106,7 +2106,7 @@ void ResetInterfaceState()
     ResetHUDMainMenu();
     if (DialogH::IsInDialog())
     {
-        ((FocusH*)g_thePlayer)->FocusOnActor(Interface_InDialogWith(), 0.0f, true);
+        ((FocusH*)pPlayer)->FocusOnActor(Interface_InDialogWith(), 0.0f, true);
         MenuTopicManager_Destroy();
     }
     VATSCameraData_Accept();
@@ -4241,7 +4241,7 @@ extern Helper* __cdecl CreatePackageByType(int);
 extern DialogObject* __cdecl FUN_00ec43fb(Helper*, int, void*, void*, int);
 extern int DAT_011846a0;
 extern int DAT_011a32e0;
-extern int DAT_011dea3c;
+extern int pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Player
 {
     virtual void Unknown000();
@@ -4458,7 +4458,7 @@ void Player::OpenDialogMenu()
     DialogObject* dialog = FUN_00ec43fb(menuContext, 0, &DAT_011846a0, &DAT_011a32e0, 0);
     if (dialog)
     {
-        dialog->BackUpPackage_InitializeBackUpPackage(this, FUN_008d6f30(DAT_011dea3c));
+        dialog->BackUpPackage_InitializeBackUpPackage(this, FUN_008d6f30(pPlayer_View));
     }
     menuContext->FUN_00984f60(48);
     FUN_008d8520()->Release();
@@ -5289,27 +5289,27 @@ bool __cdecl Interface_FindTextReplacementString(const char* apString, char* apO
         }
         if (!bFound && CompareInterfaceStringsIgnoreCase(apString, "PCName") == 0)
         {
-            CopyInterfaceString(apOutBuffer, aiBufferSize, ((Player_StandIn*)g_thePlayer)->GetFullName());
+            CopyInterfaceString(apOutBuffer, aiBufferSize, ((Player_StandIn*)pPlayer)->GetFullName());
             bFound = true;
         }
         if (!bFound && CompareInterfaceStringsIgnoreCase(apString, "PCRace") == 0)
         {
-            CopyInterfaceString(apOutBuffer, aiBufferSize, ((Player_StandIn*)g_thePlayer)->Actor_GetRaceFullName());
+            CopyInterfaceString(apOutBuffer, aiBufferSize, ((Player_StandIn*)pPlayer)->Actor_GetRaceFullName());
             bFound = true;
         }
         if (!bFound && CompareInterfaceStringsIgnoreCase(apString, "PCSex") == 0)
         {
-            CopyInterfaceString(apOutBuffer, aiBufferSize, DAT_0119b354[((Player_StandIn*)g_thePlayer)->GetSex()]->String());
+            CopyInterfaceString(apOutBuffer, aiBufferSize, DAT_0119b354[((Player_StandIn*)pPlayer)->GetSex()]->String());
             bFound = true;
         }
         if (!bFound && CompareInterfaceStringsIgnoreCase(apString, "PCSexPronoun") == 0)
         {
-            CopyInterfaceString(apOutBuffer, aiBufferSize, DAT_0119b364[((Player_StandIn*)g_thePlayer)->GetSex()]->String());
+            CopyInterfaceString(apOutBuffer, aiBufferSize, DAT_0119b364[((Player_StandIn*)pPlayer)->GetSex()]->String());
             bFound = true;
         }
         if (!bFound && CompareInterfaceStringsIgnoreCase(apString, "PCSexPossessive") == 0)
         {
-            CopyInterfaceString(apOutBuffer, aiBufferSize, DAT_0119b35c[((Player_StandIn*)g_thePlayer)->GetSex()]->String());
+            CopyInterfaceString(apOutBuffer, aiBufferSize, DAT_0119b35c[((Player_StandIn*)pPlayer)->GetSex()]->String());
             bFound = true;
         }
         if (!bFound)
@@ -5376,7 +5376,7 @@ NiNode* Interface_LoadModelFile(const char* apFilename, bool* arbFromModelLoader
 const char* __fastcall GetNPCFullName(const TESFullName*);
 
 
-extern PlayerCharacter* g_pkB7AB690Player;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkB7AB690Player)
 extern Setting g_kB7AB690NamePrompt;
 
 void __cdecl Object_GetGlobalValue_007ab7c0();
@@ -5400,7 +5400,7 @@ class FUN_007ab690_cls : public Menu
 // pdb: PlayerNameEntryMenu::PlayerNameEntryMenu | PlayerNameEntryMenu.obj | retail, object-file run extension, low
 FUN_007ab690_cls::FUN_007ab690_cls()
 {
-    m_pkNPC = g_pkB7AB690Player ? dynamic_cast<TESNPC*>(g_pkB7AB690Player->GetObjectReference()) : 0;
+    m_pkNPC = pPlayer ? dynamic_cast<TESNPC*>(pPlayer->GetObjectReference()) : 0;
     if (m_pkNPC)
     {
         Object_GetGlobalValue_007ab7c0();
@@ -5490,7 +5490,7 @@ int Interface_CreateContainerMenu(TESObjectREFR* apContainer, int aeMode)
         if (aeMode == 1)
         {
             if (!((TESObjectREFRMine*)apContainer)->IsActor() && ((TESObjectREFRMine*)apContainer)->GetOwner() &&
-                !((TESObjectREFRMine*)apContainer)->CanBeUsed(g_thePlayer, true))
+                !((TESObjectREFRMine*)apContainer)->CanBeUsed(pPlayer, true))
             {
                 aeMode = 2;
             }
@@ -5765,7 +5765,7 @@ struct FUN_004a7800
 };
 typedef FUN_004a7800 NiCol;
 
-// object reached from DAT_011dea3c through virtual slot 0x1f4 (index 125, __thiscall)
+// object reached from pPlayer_View through virtual slot 0x1f4 (index 125, __thiscall)
 struct C125
 {
     virtual void v000();
@@ -6244,7 +6244,7 @@ struct C39
     virtual unsigned int v039(int);
 };
 
-// chain objects reached through DAT_011dea3c members
+// chain objects reached through pPlayer_View members
 struct Local12;
 struct Mesh34;
 struct V3Maker;
@@ -6567,11 +6567,11 @@ void __cdecl MapMenu_RenderLocalMapGrid(char abSaveToDisk)
         !MapMenu_ShouldRenderLocalMap())
         return;
 
-    pos15 = *static_cast<Position*>(reinterpret_cast<C125*>(DAT_011dea3c)->v125());
+    pos15 = *static_cast<Position*>(reinterpret_cast<C125*>(pPlayer_View)->v125());
     pos15.z += DBL_01020758;
 
     /* world size: 0x800 when flagged, else 0x400 */
-    bWide9 = reinterpret_cast<ObjD_11dea3c*>(DAT_011dea3c)->TESObjectREFR_GetInterior() != 0;
+    bWide9 = reinterpret_cast<ObjD_11dea3c*>(pPlayer_View)->TESObjectREFR_GetInterior() != 0;
     size27 = bWide9 ? 0x800 : 0x400;
 
     n2 = 0x10;
@@ -6594,17 +6594,17 @@ void __cdecl MapMenu_RenderLocalMapGrid(char abSaveToDisk)
     Obj16 objB83(0.0f, 0.0f, 0.0f, 0.0f);
     ColorSingleton()->ReadColor(4, &objB83);
     cFlag7151 = 1;
-    if (reinterpret_cast<ObjD_11dea3c*>(DAT_011dea3c)->TESObjectREFR_GetWorldSpace() != 0)
+    if (reinterpret_cast<ObjD_11dea3c*>(pPlayer_View)->TESObjectREFR_GetWorldSpace() != 0)
     {
-        if (static_cast<ChainObj*>(reinterpret_cast<ObjD_11dea3c*>(DAT_011dea3c)->TESObjectREFR_GetWorldSpace())
+        if (static_cast<ChainObj*>(reinterpret_cast<ObjD_11dea3c*>(pPlayer_View)->TESObjectREFR_GetWorldSpace())
                 ->FUN_00586170()
                 ->NiObjectNET_GetControllers() != 0)
         {
-            cFlag7151 = static_cast<ChainObj*>(reinterpret_cast<ObjD_11dea3c*>(DAT_011dea3c)->TESObjectREFR_GetWorldSpace())
+            cFlag7151 = static_cast<ChainObj*>(reinterpret_cast<ObjD_11dea3c*>(pPlayer_View)->TESObjectREFR_GetWorldSpace())
                             ->FUN_00586170()
                             ->NiObjectNET_GetControllers()
                             ->GetAppCulled_00456610();
-            static_cast<ChainObj*>(reinterpret_cast<ObjD_11dea3c*>(DAT_011dea3c)->TESObjectREFR_GetWorldSpace())
+            static_cast<ChainObj*>(reinterpret_cast<ObjD_11dea3c*>(pPlayer_View)->TESObjectREFR_GetWorldSpace())
                 ->FUN_00586170()
                 ->NiObjectNET_GetControllers()
                 ->FUN_00450f90(1);
@@ -6623,9 +6623,9 @@ void __cdecl MapMenu_RenderLocalMapGrid(char abSaveToDisk)
     pSub10 = 0;
     base9c33 = DAT_011f426c;
 
-    if (reinterpret_cast<ObjD_11dea3c*>(DAT_011dea3c)->TESObjectREFR_GetInterior())
+    if (reinterpret_cast<ObjD_11dea3c*>(pPlayer_View)->TESObjectREFR_GetInterior())
     {
-        pSub10 = reinterpret_cast<ObjD_11dea3c*>(DAT_011dea3c)->FUN_008d6f30();
+        pSub10 = reinterpret_cast<ObjD_11dea3c*>(pPlayer_View)->FUN_008d6f30();
         if (pSub10 != 0)
         {
             int insideTileX1;
@@ -6656,7 +6656,7 @@ void __cdecl MapMenu_RenderLocalMapGrid(char abSaveToDisk)
         int outsideTileY1;
         int outsideTileX2;
         int wy1;
-        void* pReg8 = reinterpret_cast<ObjD_11dea3c*>(DAT_011dea3c)->TESObjectREFR_GetWorldSpace();
+        void* pReg8 = reinterpret_cast<ObjD_11dea3c*>(pPlayer_View)->TESObjectREFR_GetWorldSpace();
         wx5 = FloatToInt(pos15.x) >> 0xc;
         wy1 = FloatToInt(pos15.y) >> 0xc;
         outsideTileX2 = wx5 + cellX17 - (gridSize13 >> 1);
@@ -6833,8 +6833,8 @@ void __cdecl MapMenu_RenderLocalMapGrid(char abSaveToDisk)
 
     if (cFlag7151 == '\0')
     {
-        if (reinterpret_cast<ObjD_11dea3c*>(DAT_011dea3c)->TESObjectREFR_GetWorldSpace() != 0)
-            static_cast<ChainObj*>(reinterpret_cast<ObjD_11dea3c*>(DAT_011dea3c)->TESObjectREFR_GetWorldSpace())
+        if (reinterpret_cast<ObjD_11dea3c*>(pPlayer_View)->TESObjectREFR_GetWorldSpace() != 0)
+            static_cast<ChainObj*>(reinterpret_cast<ObjD_11dea3c*>(pPlayer_View)->TESObjectREFR_GetWorldSpace())
                 ->FUN_00586170()
                 ->NiObjectNET_GetControllers()
                 ->FUN_00450f90(cFlag7151);
@@ -7722,7 +7722,7 @@ void Interface_PopulateItemStatsDisplay(DisplayItem* apCurrItem, Tile* apDisplay
 
         float _worth = apCurrItem->FUN_004bd400();
         float weight =
-            FUN_0048ebc0(apCurrItem->FUN_0044ddc0(), reinterpret_cast<DisplayPlayer*>(g_thePlayer)->PlayerCharacter_IsHardcore());
+            FUN_0048ebc0(apCurrItem->FUN_0044ddc0(), reinterpret_cast<DisplayPlayer*>(pPlayer)->PlayerCharacter_IsHardcore());
 
         Tile* tiles3[13];
         char worthBufTmp[16];
@@ -7788,16 +7788,16 @@ void Interface_PopulateItemStatsDisplay(DisplayItem* apCurrItem, Tile* apDisplay
                 DisplayForm* ammoForm = 0;
                 DisplayPlayer* actor_11 = 0;
 
-                if (reinterpret_cast<DisplayPlayer*>(g_thePlayer)->FUN_008d8520() &&
-                    reinterpret_cast<DisplayPlayer*>(g_thePlayer)->FUN_008d8520()->Weapon() &&
-                    weapon == reinterpret_cast<DisplayPlayer*>(g_thePlayer)->FUN_008d8520()->Weapon()->FUN_0044ddc0())
+                if (reinterpret_cast<DisplayPlayer*>(pPlayer)->FUN_008d8520() &&
+                    reinterpret_cast<DisplayPlayer*>(pPlayer)->FUN_008d8520()->Weapon() &&
+                    weapon == reinterpret_cast<DisplayPlayer*>(pPlayer)->FUN_008d8520()->Weapon()->FUN_0044ddc0())
                 {
 
                     ammoForm =
-                        reinterpret_cast<DisplayPlayer*>(g_thePlayer)->FUN_008d8520()->Ammo()
-                            ? reinterpret_cast<DisplayPlayer*>(g_thePlayer)->FUN_008d8520()->Ammo()->FUN_0044ddc0()
+                        reinterpret_cast<DisplayPlayer*>(pPlayer)->FUN_008d8520()->Ammo()
+                            ? reinterpret_cast<DisplayPlayer*>(pPlayer)->FUN_008d8520()->Ammo()->FUN_0044ddc0()
                             : 0;
-                    actor_11 = reinterpret_cast<DisplayPlayer*>(g_thePlayer);
+                    actor_11 = reinterpret_cast<DisplayPlayer*>(pPlayer);
                 }
 
                 weight = weapon->FUN_004be380(apCurrItem->HasEffect(4));
@@ -7805,7 +7805,7 @@ void Interface_PopulateItemStatsDisplay(DisplayItem* apCurrItem, Tile* apDisplay
                 if (weight >= 10.0)
                 {
                     float multiplier = 1.0f;
-                    FUN_005e58f0(0x49, reinterpret_cast<DisplayPlayer*>(g_thePlayer), &multiplier);
+                    FUN_005e58f0(0x49, reinterpret_cast<DisplayPlayer*>(pPlayer), &multiplier);
                     weight *= multiplier;
                 }
 
@@ -7814,7 +7814,7 @@ void Interface_PopulateItemStatsDisplay(DisplayItem* apCurrItem, Tile* apDisplay
                 float damage3 = 0.0f;
                 float kDps = 0.0f;
 
-                kDps = FUN_00645380(reinterpret_cast<DisplayPlayer*>(g_thePlayer), weapon, conditionB, true, apCurrItem, 0, 0,
+                kDps = FUN_00645380(reinterpret_cast<DisplayPlayer*>(pPlayer), weapon, conditionB, true, apCurrItem, 0, 0,
                                     -1, 0.0f, 0.0f, 0, 0, ammoForm);
 
                 if (conditionB <= 0.0)
@@ -7841,7 +7841,7 @@ void Interface_PopulateItemStatsDisplay(DisplayItem* apCurrItem, Tile* apDisplay
                 tiles3[4]->Tile_Set(value, BSMIN(conditionB, 1.0f), true);
 
                 float reduction = 0.0f;
-                FUN_005e58f0(0x35, reinterpret_cast<DisplayPlayer*>(g_thePlayer), weapon, &reduction);
+                FUN_005e58f0(0x35, reinterpret_cast<DisplayPlayer*>(pPlayer), weapon, &reduction);
                 unsigned int reduced = (unsigned int)reduction;
                 ap_10 -= reduced;
                 if (ap_10 < 0)
@@ -7855,11 +7855,11 @@ void Interface_PopulateItemStatsDisplay(DisplayItem* apCurrItem, Tile* apDisplay
                 {
 
                     DisplayItem* currentWeapon =
-                        reinterpret_cast<DisplayPlayer*>(g_thePlayer)->FUN_008d8520()->Weapon();
-                    DisplayItem* currentAmmo2 = reinterpret_cast<DisplayPlayer*>(g_thePlayer)->FUN_008d8520()->Ammo();
+                        reinterpret_cast<DisplayPlayer*>(pPlayer)->FUN_008d8520()->Weapon();
+                    DisplayItem* currentAmmo2 = reinterpret_cast<DisplayPlayer*>(pPlayer)->FUN_008d8520()->Ammo();
 
                     const char* name2 = weapon->TESObjectWEAP_GetCurrentAmmo(actor_11)->GetStringAtOffsetC4();
-                    int total = FUN_004bf220(reinterpret_cast<DisplayPlayer*>(g_thePlayer))
+                    int total = FUN_004bf220(reinterpret_cast<DisplayPlayer*>(pPlayer))
                                     ->FUN_004c8f30(weapon->TESObjectWEAP_GetCurrentAmmo(actor_11));
                     int loaded = 0;
 
@@ -8063,7 +8063,7 @@ void Interface_PopulateItemStatsDisplay(DisplayItem* apCurrItem, Tile* apDisplay
 
             tiles3[3]->Tile_Set_00a01350(text3, worthBufTmp, true);
             perk = 0.0f;
-            FUN_005e58f0(0x37, reinterpret_cast<DisplayPlayer*>(g_thePlayer), &perk);
+            FUN_005e58f0(0x37, reinterpret_cast<DisplayPlayer*>(pPlayer), &perk);
 
             if (perk > 0.0 && weight <= *DAT_011c6478.Setting_Float_00403e20())
                 weight *= *DAT_011c64a8.Setting_Float_00403e20();

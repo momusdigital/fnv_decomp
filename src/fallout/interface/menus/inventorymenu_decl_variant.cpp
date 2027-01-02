@@ -56,7 +56,7 @@ class InputManager
     int Controls_GetMouseButton(int, int);
 };
 extern OSGlobals* g_osGlobals;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 
 extern Setting DAT_011d3810;
@@ -400,7 +400,7 @@ struct PlayerCharacterShell
     virtual void DropInventoryObject(TESBoundObject*, ExtraDataList*, int, NiPoint3*, bool) = 0;
     void __thiscall PlayerCharacter_GetDropPoint(TESBoundObject*, NiPoint3*, int, int);
 };
-extern PlayerCharacterShell* _g_thePlayer;
+extern PlayerCharacterShell* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern int _NiPoint3_ZERO;
 extern int _DAT_011f4270;
 extern int _DAT_011f4274;
@@ -438,7 +438,7 @@ struct InputInterface
     virtual int Reserved6();
     virtual int GetSecondValue(int index);
 };
-extern char* DAT_011dea3c;
+extern char* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool __cdecl IsDrBagUsable();
 namespace InventorySelection {
 struct Item;
@@ -493,7 +493,7 @@ extern Setting DAT_011db2f0, DAT_011db358, DAT_011d3dcc, DAT_011d1f2c, DAT_011d3
 extern Setting* DAT_011d5168;
 extern int DAT_011d9f34, DAT_011d9ebc;
 extern Item* DAT_011d9ea8;
-extern Player* DAT_011dea3c;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_0102f0f8, DAT_0101b268, DAT_01050280, DAT_01072e3c, DAT_01073af0, DAT_0104f754;
 extern double DAT_01073ae8, DAT_01073ae0;
 extern const char DAT_01020764[], DAT_0106eb24[], DAT_01073aac[];
@@ -536,7 +536,7 @@ void InventoryMenu::UpdateItemDisplay(int aiID, Tile* apTarget)
                 m_pTiles[8]->Tile_Set_00a01350(0xfc4, InventorySelection::DAT_011d1f2c.FUN_00403df0(), 1);
             InventorySelection::Interface_PopulateItemStatsDisplay(InventorySelection::DAT_011d9ea8, m_pTiles[12]);
             m_pTiles[12]->FUN_00700320(0xfa3, true);
-            FUN_00726070()->FUN_00700320(InventorySelection::DAT_011d9ebc, InventorySelection::DAT_011dea3c->PlayerCharacter_CanEquipOrUseObject(InventorySelection::DAT_011d9ea8));
+            FUN_00726070()->FUN_00700320(InventorySelection::DAT_011d9ebc, InventorySelection::pPlayer->PlayerCharacter_CanEquipOrUseObject(InventorySelection::DAT_011d9ea8));
             m_pTiles[11]->Tile_Set_00a01350(0xfcc, InventorySelection::DAT_011d9ea8->GetIconFilename(0), 1);
             InventorySelection::Form* ammo = 0;
             if (InventorySelection::DAT_011d9ea8->FUN_0044ddc0()->FUN_00401170() == 40)

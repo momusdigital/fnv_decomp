@@ -134,7 +134,7 @@ class ActivationMenuState
 };
 extern ActivationMenuState DAT_011f2250;
 BSAudio* GetAudioSystem();
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 bool CompanionWheelMenu_GetShouldCompanionWheelOpen(Actor*);
 void OpenDialogueMenu(int, TESObjectREFR*, TESTopic*, void*, int, bool);
 bool ShowMessage(const char*, int, const char*, const char*, float, bool);
@@ -729,8 +729,8 @@ bool TESNPC::Load(TESFile* file)
                 break;
         }
     }
-    if (GetFormID() == 7 && g_thePlayer && !g_thePlayer->GetObjectReference())
-        g_thePlayer->ClearReferenceState(this);
+    if (GetFormID() == 7 && pPlayer && !pPlayer->GetObjectReference())
+        pPlayer->ClearReferenceState(this);
     if (!TESActorBaseData::GetShortAtOffset12())
         Warning("MASTERFILE: Speed multiplier is zero on NPC '%s' (%08X).", GetName(), GetFormID());
     return true;
@@ -835,7 +835,7 @@ void TESNPC::CopyActorBaseData(TESNPC* apNPC)
         node = node->GetNext();
     }
     BSFaceGenManager::CopyFaceGenCoordinates(apNPC->GetOffsetFaceCoord(), GetOffsetFaceCoord(), 0, 0);
-    if (!g_thePlayer || this != g_thePlayer->GetObjectReference())
+    if (!pPlayer || this != pPlayer->GetObjectReference())
         SetField1F0(apNPC);
 }
 
@@ -861,7 +861,7 @@ void TESNPC::GetFaceGenCoords(FaceGenMatrix<float> (&aOutCoord)[2][2])
 TESHair* TESNPC::GetHair()
 {
     TESHair* hair = m_pHair;
-    if (m_pAssignedRace && this != g_thePlayer->GetObjectReference())
+    if (m_pAssignedRace && this != pPlayer->GetObjectReference())
         hair = GetFormRace()->TESRace_GetDefaultHair(TESActorBase::GetSex());
     return hair;
 }
@@ -1174,7 +1174,7 @@ void TESNPC::RebuildHeadModel(TESObjectREFR* apRef, BipedAnim* apBipedAnim, bool
         if (!apRef->Get3DSimple() || abForceInitDefaultWorn)
         {
             bool defaults = ShouldUseDefaultAppearance(apRef) | abForceInitDefaultWorn;
-            if (this == g_thePlayer->GetObjectReference())
+            if (this == pPlayer->GetObjectReference())
             {
                 InventoryChanges* inventory = InventoryChanges::GetOrAddInventoryChanges(apRef);
                 if (inventory)
@@ -1203,7 +1203,7 @@ void TESNPC::RebuildHeadModel(TESObjectREFR* apRef, BipedAnim* apBipedAnim, bool
             UpdateBodyModel(apRef, apBipedAnim);
         UpdateHeadParts(apRef, apBipedAnim);
         bFixHead = true;
-        if (apBipedAnim == g_thePlayer->GetBipedAnim(true))
+        if (apBipedAnim == pPlayer->GetBipedAnim(true))
             bFixHead = false;
         if (bFixHead)
             AttachHeadParts(apRef, 0);
@@ -1448,14 +1448,14 @@ void TESNPCSceneUpdates::TESNPC_ReplaceRefModel(TESObjectREFR* apRef)
     pbiped = reinterpret_cast<BipedAnim*>(apRef->GetValidBip01Names());
     pobj = reinterpret_cast<NiAVObject*>(apRef->Get3DSimple());
     iPasses = 1;
-    if (apRef == g_thePlayer)
+    if (apRef == pPlayer)
         iPasses = 2;
     while (iPasses != 0)
     {
-        if (apRef == g_thePlayer && iPasses == 1)
+        if (apRef == pPlayer && iPasses == 1)
         {
-            pbiped = g_thePlayer->GetBipedAnim(((PC_00605d70*)g_thePlayer)->PlayerCharacter_Is3rdPerson());
-            pobj = reinterpret_cast<NiAVObject*>(((PC_00605d70*)g_thePlayer)->GetNode(true));
+            pbiped = pPlayer->GetBipedAnim(((PC_00605d70*)pPlayer)->PlayerCharacter_Is3rdPerson());
+            pobj = reinterpret_cast<NiAVObject*>(((PC_00605d70*)pPlayer)->GetNode(true));
         }
         RebuildHeadModel(apRef, pbiped, false);
         ((BA_00605d70*)pbiped)->BipedAnim_LoadBipedParts(0);
@@ -2333,7 +2333,7 @@ void* GetFaceGenManagerValue();
 // pdb locals: filename, sptex
 void TESNPCPartTextures::CreatePartTexture(int aePart, void* aspTexture)
 {
-    if (*g_011d5adc.Bool() || (TESObject*)this == ((TESObject*)g_thePlayer)->GetNext())
+    if (*g_011d5adc.Bool() || (TESObject*)this == ((TESObject*)pPlayer)->GetNext())
     {
         *(GO*)aspTexture = 0;
         return;
@@ -2460,7 +2460,7 @@ struct FUN_006046a0_shell
     TESForm* GetHeadPartForm();
 };
 
-extern FUN_006047a0_shell* _g_thePlayer;
+extern FUN_006047a0_shell* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // For the player actor, picks a default head part form by sex and FUN_006047a0 state, then returns the stored form or resolves one from the list at +0xdc.
 // @fnv 0x006046a0
@@ -2468,11 +2468,11 @@ extern FUN_006047a0_shell* _g_thePlayer;
 // pdb locals: prace
 TESForm* FUN_006046a0_shell::GetHeadPartForm()
 {
-    if (reinterpret_cast<TESObject*>(reinterpret_cast<char*>(this) - 0x30) == _g_thePlayer->GetNext())
+    if (reinterpret_cast<TESObject*>(reinterpret_cast<char*>(this) - 0x30) == pPlayer->GetNext())
     {
         if (reinterpret_cast<TESActorBase*>(reinterpret_cast<char*>(this) - 0x30)->GetSex() == 0)
         {
-            if (!_g_thePlayer->PlayerCharacter_IsPCYoung())
+            if (!pPlayer->PlayerCharacter_IsPCYoung())
                 *reinterpret_cast<TESForm**>(reinterpret_cast<char*>(this) + 0x20) =
                     reinterpret_cast<TESForm*>(BGSDefaultObjectManager::GetDefaultObjectByIndex(0x0e));
             else
@@ -2481,7 +2481,7 @@ TESForm* FUN_006046a0_shell::GetHeadPartForm()
         }
         else
         {
-            if (!_g_thePlayer->PlayerCharacter_IsPCYoung())
+            if (!pPlayer->PlayerCharacter_IsPCYoung())
                 *reinterpret_cast<TESForm**>(reinterpret_cast<char*>(this) + 0x20) =
                     reinterpret_cast<TESForm*>(BGSDefaultObjectManager::GetDefaultObjectByIndex(0x10));
             else
@@ -2678,7 +2678,7 @@ struct NpcFaceGenQueue
     int HasQueuedTextures();
     void QueueNPC(TESNPC* apNPC);
 };
-extern NpcFaceGenQueue* DAT_011dea3c;
+extern NpcFaceGenQueue* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 class NpcLoadShell : public TESNPC
 {
@@ -3033,8 +3033,8 @@ bool NpcLoadShell::TESNPC_Load(TESFile* apFile)
             break;
     }
 
-    if (GetFormID() == 7 && DAT_011dea3c && !DAT_011dea3c->HasQueuedTextures())
-        DAT_011dea3c->QueueNPC(this);
+    if (GetFormID() == 7 && pPlayer_View && !pPlayer_View->HasQueuedTextures())
+        pPlayer_View->QueueNPC(this);
 
     if (!GetShortAtOffset12())
         MasterFileWarning("MASTERFILE: Speed multiplier is zero on NPC '%s' (%08X).", GetName(), GetFormID());
@@ -3057,7 +3057,7 @@ struct FUN_00603280_Api
 };
 
 extern int DAT_011c3f2c;
-extern int DAT_011dea3c;
+extern int pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 int PresetIndexSortFunction(char** a, char** b);
 
 // @fnv 0x00603280
@@ -3085,7 +3085,7 @@ void TESNPC_FillCharGenPresetList(int apRace, int aeSex, int apOutList)
                 {
                     if (!flag || ((FUN_00603280_Api*)(item + 0x30))->FUN_00461580(4))
                     {
-                        if (item != ((FUN_00603280_Api*)DAT_011dea3c)->BGSSaveFormBuffer_GetForm())
+                        if (item != ((FUN_00603280_Api*)pPlayer_View)->BGSSaveFormBuffer_GetForm())
                         {
                             ((FUN_00603280_Api*)apOutList)->FUN_007cb2e0(&item);
                         }
@@ -3518,7 +3518,7 @@ struct OutBuf
 };
 
 extern unsigned char DAT_011c5cb4;
-extern int DAT_011dea3c;
+extern int pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern unsigned char DAT_011a9448;
 
 struct VirtHolder
@@ -3828,19 +3828,19 @@ void ProcessHost::TESNPC_InitLoadFaceGen(int apCharacter)
     DAT_011c5cb4 = 1;
     ((VirtHolder*)((ProcessHost*)apCharacter)->FUN_008d8520())->vfn_119(apCharacter);
     DAT_011c5cb4 = 0;
-    if (apCharacter == DAT_011dea3c)
+    if (apCharacter == pPlayer_View)
     {
         OutBuf out;
         int x;
         int y;
         int p;
-        x = (int)((ProcessHost*)DAT_011dea3c)->PlayerCharacter_Get3D_00950bb0(1);
+        x = (int)((ProcessHost*)pPlayer_View)->PlayerCharacter_Get3D_00950bb0(1);
         y = x != 0 ? x : 0;
         p = y != 0 ? (int)((ProcessHost*)y)->NiNode_GetAtChecked(0) : 0;
         blob = *(CopyBlob9*)&DAT_011a9448;
         if (p != 0)
         {
-            ((ProcessHost*)p)->SetRotate_0043fa80(((ProcessHost*)DAT_011dea3c)->TESObjectREFR_MultipleMatrixByRace(&out, &blob));
+            ((ProcessHost*)p)->SetRotate_0043fa80(((ProcessHost*)pPlayer_View)->TESObjectREFR_MultipleMatrixByRace(&out, &blob));
         }
     }
 }
@@ -5733,7 +5733,7 @@ void HeadNPC::TESNPC_LinearFaceGenHeadLoad(TESObjectREFR* ref, NiPointer<BipedAn
 {
     NiPointer<NiAVObject> copiedData(0);
     if (FUN_00651b30() && (BipedAnim*)*apBipedAnim && BSFaceGenManager_GetUseFaceGenHeads() &&
-        (ref != (TESObjectREFR*)DAT_011dea3c || !((HeadPlayerCheck*)DAT_011dea3c)->PlayerCharacter_Is1stPersonBiped(apBipedAnim)))
+        (ref != (TESObjectREFR*)pPlayer_View || !((HeadPlayerCheck*)pPlayer_View)->PlayerCharacter_Is1stPersonBiped(apBipedAnim)))
     {
         FaceObject* node1_2 = (FaceObject*)ref->Get3DSimple();
         FaceObject* aNode2 = 0;
@@ -6387,7 +6387,7 @@ void NPC_Helper::InitAttributesAndSkills(bool abPC)
 }
 
 namespace fnv_00606540 {
-extern "C" char DAT_011846d4, DAT_011841cc, DAT_011dea3c;
+extern "C" char DAT_011846d4, DAT_011841cc, pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Part
 {
     bool a, b;
@@ -6509,7 +6509,7 @@ void Shell::TESNPC_InitParts(Ref* apRef, Biped* apBipedAnim, bool abForceInitDef
     if (!apRef->TESObjectREFR_Get3D() || abForceInitDefaultWorn)
     {
         bool update = FUN_005f1590(apRef) | abForceInitDefaultWorn;
-        if (this == (*(Player**)&DAT_011dea3c)->BGSSaveFormBuffer_GetForm())
+        if (this == (*(Player**)&pPlayer_View)->BGSSaveFormBuffer_GetForm())
         {
             Inventory* inv = FUN_004bf220(apRef);
             if (inv)
@@ -6540,7 +6540,7 @@ void Shell::TESNPC_InitParts(Ref* apRef, Biped* apBipedAnim, bool abForceInitDef
         TESNPC_LinearFaceGenHeadLoad(apRef, apBipedAnim);
     InitWornObjects(apRef, apBipedAnim);
     bool other = true;
-    if (apBipedAnim == (*(Player**)&DAT_011dea3c)->GetBiped(true))
+    if (apBipedAnim == (*(Player**)&pPlayer_View)->GetBiped(true))
         other = false;
     if (other)
         UpdateFaceGenHairVisibility(apRef, 0);
@@ -7146,7 +7146,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
     TESPackage* pTargetCurrentPackage = static_cast<const BaseProcess*>(pProcess)->GetOneTimePackage();
     char szLine[300];
 
-    if (pTarget == g_thePlayer && g_thePlayer->bResting)
+    if (pTarget == pPlayer && pPlayer->bResting)
     {
         if (pTarget->Unk_C1() && pTarget->IsInDeadState())
             SetProcessLastTimeProcessed(pProcess, g_calendar.GetGameTime() - 1.0);
@@ -7165,8 +7165,8 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
         else if (static_cast<ActorQueries*>(pTarget)->IsFleeingFrom(false))
         {
             CombatController* m_pCombatController = pTarget->GetCombatController();
-            if (!m_pCombatController || !m_pCombatController->SetActive(g_thePlayer) ||
-                g_thePlayer->GetBlocked())
+            if (!m_pCombatController || !m_pCombatController->SetActive(pPlayer) ||
+                pPlayer->GetBlocked())
             {
                 sprintf(szLine, "%s %s", pTarget->GetFullName(), DAT_011d2538.IsContentAvailable());
                 ShowMessage(szLine, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds", 0, 2.0f,
@@ -7176,7 +7176,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
         }
     }
 
-    if (pTarget->IsPlayerTeammate() && apActionRef == g_thePlayer)
+    if (pTarget->IsPlayerTeammate() && apActionRef == pPlayer)
     {
         if (CompanionWheelMenu_GetShouldCompanionWheelOpen(pTarget))
             OpenDialogueMenu(8, apItemActivated, 0, 0, 0, false);
@@ -7186,7 +7186,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
     if (pActivator)
     {
         TESPackage* pPackage = pActivator->GetExtraData()->GetPackageOverride();
-        if (pActivator != g_thePlayer && pPackage && pPackage->GetPackType() == 15)
+        if (pActivator != pPlayer && pPackage && pPackage->GetPackType() == 15)
         {
             ExtraDataList* pTargetExtra = pTarget->GetExtraData();
             pActivator->GetExtraData()->SetPackageOverride(pPackage, 4, pTargetExtra->GetTalkingActor(), true, true,
@@ -7196,17 +7196,17 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             pTarget->GetProcess()->OnPackageEnd(pActivator, pPackage);
             pTarget->MarkAsModified(0x80000000);
         }
-        if (pActivator != g_thePlayer && pActivator->GetProcess())
+        if (pActivator != pPlayer && pActivator->GetProcess())
             pActivator->GetProcess()->SetProcessConditionMet(true);
 
-        if (pTarget->Actor_IsInCombat() && pActivator == g_thePlayer &&
+        if (pTarget->Actor_IsInCombat() && pActivator == pPlayer &&
             pTarget->IsPlayerTeammate())
         {
             DAT_011f2250.SetEquipmentState(0, 0);
             OpenDialogueMenu(4, pTarget, 0, 0, 1, false);
         }
         else if (pTarget && (!pTarget->Actor_IsInCombat() || pTarget->GetHasKnockedState()) &&
-                 (pActivator != g_thePlayer || !pTarget->GetSitSleepState() || pTarget->GetSitSleepState() == 9 ||
+                 (pActivator != pPlayer || !pTarget->GetSitSleepState() || pTarget->GetSitSleepState() == 9 ||
                   pTarget->GetSitSleepState() == 4 ||
                   (pTarget->GetProcess()->GetFurnitureMarkerData() &&
                    pTarget->GetProcess()->GetFurnitureMarkerData()->cNumber > 19)))
@@ -7219,7 +7219,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                 int iAttackReason = 0;
                 if (!pTarget->Actor_IsRestrained() && !pTarget->GetIsParalyzed())
                 {
-                    if (pActivator != g_thePlayer && pActivator->IsHostileToActor(pTarget, 0, &iAttackReason, false))
+                    if (pActivator != pPlayer && pActivator->IsHostileToActor(pTarget, 0, &iAttackReason, false))
                     {
                         if (pActivator->GetProcess()->ShouldAttackTarget(pActivator, pTarget, false, true, 0, false,
                                                                          false, true, 0, false, false, true, 0))
@@ -7234,18 +7234,18 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                     }
                 }
 
-                if (pActivator == g_thePlayer && pTarget->GetHasKnockedState() && pTarget->IsEssentialActor())
+                if (pActivator == pPlayer && pTarget->GetHasKnockedState() && pTarget->IsEssentialActor())
                 {
                     return false;
                 }
-                else if (pActivator == g_thePlayer ||
-                         (pTarget == g_thePlayer && (pActivator->MobileObject::GetCurrentPackage()->IsPackageBlockingGreeting() ||
+                else if (pActivator == pPlayer ||
+                         (pTarget == pPlayer && (pActivator->MobileObject::GetCurrentPackage()->IsPackageBlockingGreeting() ||
                                                      !pActivator->MobileObject::GetCurrentPackage()->GetPackType() ||
                                                      pActivator->MobileObject::GetCurrentPackage()->GetPackType() == 9)))
                 {
-                    if (pActivator == g_thePlayer &&
+                    if (pActivator == pPlayer &&
                         (pTarget->GetHasKnockedState() ||
-                         (g_thePlayer->IsSneaking() && !pTarget->IsPlayerTeammate())) &&
+                         (pPlayer->IsSneaking() && !pTarget->IsPlayerTeammate())) &&
                         !pTarget->GetGhost())
                     {
                         if (!pTarget->GetHasKnockedState() && pTarget->GetProcess()->HasCaughtPlayerPickpocketing())
@@ -7263,15 +7263,15 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                     else
                     {
                         TESTopic* pTopic = 0;
-                        if (pActivator == g_thePlayer || pActivator->GetProcess()->IsCurrentlyDetected())
+                        if (pActivator == pPlayer || pActivator->GetProcess()->IsCurrentlyDetected())
                             pTopic = TESTopic::GetAudioBackendData(0, 0);
                         DialogueItem* pDialogueItem = 0;
                         if (pTopic)
                         {
-                            if (pActivator == g_thePlayer)
-                                pDialogueItem = pTopic->CreateDialogueItem(pTarget, g_thePlayer, 0, 0, false);
+                            if (pActivator == pPlayer)
+                                pDialogueItem = pTopic->CreateDialogueItem(pTarget, pPlayer, 0, 0, false);
                             else if (pActivator->GetProcess()->IsCurrentlyDetected())
-                                pDialogueItem = pTopic->CreateDialogueItem(pActivator, g_thePlayer, 0, 0, false);
+                                pDialogueItem = pTopic->CreateDialogueItem(pActivator, pPlayer, 0, 0, false);
                         }
                         if (pDialogueItem && pDialogueItem->Deallocate()->IsRemappedRumors() &&
                             pDialogueItem->SelectDefaultResponseList() && !pDialogueItem->NextResponse())
@@ -7282,7 +7282,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                                 pTarget->Unk_106();
                                 return true;
                             }
-                            else if (pTarget == g_thePlayer)
+                            else if (pTarget == pPlayer)
                             {
                                 pActivator->SetReferenceState(pTopic, false, false);
                             }
@@ -7301,7 +7301,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
 
                             TESTopic* pMenuTopic = 0;
                             TESObjectREFR* pDialogueReference = 0;
-                            if (pActivator == g_thePlayer)
+                            if (pActivator == pPlayer)
                             {
                                 if (!pTarget->HasEssentialStatus() && !pTarget->IsMovementActive())
                                     pTarget->GetProcess()->StopActorMovement(pTarget);
@@ -7312,7 +7312,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                                 if (pDialoguePackage)
                                     pMenuTopic = reinterpret_cast<TESTopic*>(pDialoguePackage->topic);
                                 pDialogueReference = apItemActivated;
-                                if (pTarget->GetPackageTargetRef() == g_thePlayer && pTargetCurrentPackage &&
+                                if (pTarget->GetPackageTargetRef() == pPlayer && pTargetCurrentPackage &&
                                     !pTargetCurrentPackage->GetPackType())
                                 {
                                     if (pTargetCurrentPackage->TESPackage_GetPackageSchedule() &&
@@ -7326,7 +7326,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                                 if (pTarget->GetSitSleepState() != 9)
                                 {
                                     TESObjectREFR* pMenuOwner = pActivator;
-                                    if (pMenuOwner == g_thePlayer)
+                                    if (pMenuOwner == pPlayer)
                                         pMenuOwner = pTarget;
                                     DAT_011f2250.SetEquipmentState(0, 0);
                                     OpenDialogueMenu(4, pMenuOwner, pMenuTopic, 0, 1, false);
@@ -7339,7 +7339,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                             }
                             else if (Interface_GetMenuModeType() != 0x3f1)
                             {
-                                if (!g_thePlayer->GetProcess()->IsAimingAtActor(pActivator))
+                                if (!pPlayer->GetProcess()->IsAimingAtActor(pActivator))
                                     return false;
                                 BSAudio::GetSingleton()->SetAudioState(4);
                                 pActivator->Actor_StopAttack();
@@ -7358,17 +7358,17 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                                 else
                                     pActivator->GetProcess()->SetProcessTarget(pActivator, 1);
                                 pTarget->InterruptCast();
-                                if (pTarget == g_thePlayer)
+                                if (pTarget == pPlayer)
                                     pTarget->Actor_ForceIdleAnimation();
                                 else
                                     pTarget->GetProcess()->AddPostAnimAction(BaseProcess::_PostAnimAction::FORCE_IDLE_ANIMATION);
-                                if (pActivator == g_thePlayer)
+                                if (pActivator == pPlayer)
                                     pActivator->Actor_ForceIdleAnimation();
                                 else
                                     pActivator->GetProcess()->AddPostAnimAction(BaseProcess::_PostAnimAction::FORCE_IDLE_ANIMATION);
                                 DAT_011f2250.SetEquipmentState(0, 0);
                                 TESObjectREFR* m_pDialogueSpeaker = pActivator;
-                                if (m_pDialogueSpeaker == g_thePlayer)
+                                if (m_pDialogueSpeaker == pPlayer)
                                     m_pDialogueSpeaker = pTarget;
                                 OpenDialogueMenu(4, m_pDialogueSpeaker, pMenuTopic, 0, 1, false);
                             }
@@ -7396,7 +7396,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                     {
                         if (pActivator->MobileObject::GetCurrentPackage() && pActivator->MobileObject::GetCurrentPackage()->GetPackType() != 1)
                             pActivator->GetProcess()->SetProcessTarget(pActivator, 1);
-                        if (pTarget != g_thePlayer)
+                        if (pTarget != pPlayer)
                         {
                             if (pTarget != pActivator && pTarget->MobileObject::GetCurrentPackage() &&
                                 pTarget->MobileObject::GetCurrentPackage()->GetPackType() != 1 &&
@@ -7430,7 +7430,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             }
             else
             {
-                if (pActivator == g_thePlayer)
+                if (pActivator == pPlayer)
                 {
                     OpenDialogueMenu(1, apItemActivated, 0, 0, 1, false);
                 }
@@ -7442,7 +7442,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                 }
             }
         }
-        else if (pTarget && pTarget->GetCombatController() && pActivator == g_thePlayer &&
+        else if (pTarget && pTarget->GetCombatController() && pActivator == pPlayer &&
                  pTarget->GetCombatController()->GetLoading())
         {
             char szMessage[200];

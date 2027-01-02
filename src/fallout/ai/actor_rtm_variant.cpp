@@ -411,7 +411,7 @@ extern ProfileMarker DAT_011df69e;
 extern Clock DAT_011f6394;
 extern ActorList DAT_011f2250;
 extern Actor* DAT_011f21cc;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern NiPoint3 DAT_011f426c;
 extern NiPoint3 DAT_011a9484;
 extern CameraNode* DAT_011e07d4;
@@ -463,7 +463,7 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
             fTimeSinceScaleStart = DAT_011f6394.FUN_0084d030();
     }
     UpdateFlag800State();
-    if (this != DAT_011dea3c)
+    if (this != pPlayer)
     {
         NiPoint3 kTarget = DAT_011f426c;
         int iTargetFlags = 0;
@@ -478,7 +478,7 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
             }
         }
         LookTarget* pLook = FUN_008d6f30();
-        if (pLook && pLook->TESObjectCELL_GetAttached() && !DAT_011dea3c->FUN_0094df60())
+        if (pLook && pLook->TESObjectCELL_GetAttached() && !pPlayer->FUN_0094df60())
         {
             Move(fTimeSinceScaleStart, &kTarget, iTargetFlags);
         }
@@ -492,19 +492,19 @@ void Actor::UpdateMovement_00886cb0(float afDelta, int aiUnused)
     if (Actor_IsInCombat())
         UpdateControllerFlag();
     CombatController* pCombat = pCurrentProcess ? ((Process*)pCurrentProcess)->FUN_vt28c() : 0;
-    if (this != DAT_011dea3c)
+    if (this != pPlayer)
     {
         NiNode* p3D = GetNiNode();
-        if (this != DAT_011dea3c && p3D)
+        if (this != pPlayer && p3D)
         {
             NiPoint3 kCameraPos;
-            if (DAT_011dea3c->PlayerCharacter_Is3rdPerson() && DAT_011e07d4)
+            if (pPlayer->PlayerCharacter_Is3rdPerson() && DAT_011e07d4)
                 kCameraPos = *DAT_011e07d4->NiAVObject_GetWorldTranslate();
             else if (DAT_011e07d0)
                 kCameraPos = *DAT_011e07d0->NiAVObject_GetWorldTranslate();
             else
-                kCameraPos = DAT_011dea3c->FUN_00436aa0()->FUN_00439e90(
-                    FUN_004a3760(DAT_011dea3c->Actor_GetEyeLevel(), DAT_011a9484));
+                kCameraPos = pPlayer->FUN_00436aa0()->FUN_00439e90(
+                    FUN_004a3760(pPlayer->Actor_GetEyeLevel(), DAT_011a9484));
             // Preserve the original trivial snapshot copy of the bound.
             __declspec(align(4)) unsigned char boundStorage[sizeof(NiBound)];
             memcpy(boundStorage, p3D->NiAVObject_GetWorldBound(), sizeof(boundStorage));

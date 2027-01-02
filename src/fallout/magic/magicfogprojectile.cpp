@@ -879,7 +879,7 @@ void FogProjectileLoad::LoadProjectile(int aiFlags, int aiOldFlags)
     }
 }
 
-extern unsigned int DAT_011dea3c;
+extern unsigned int pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Setting DAT_011d15f8;
 void __cdecl _11DC778_Subtract(float);
 
@@ -916,7 +916,7 @@ struct FUN_008196e0 : public FUN_0081de70, public MagicFogIface8196
 FUN_008196e0::~FUN_008196e0()
 {
     unsigned int uiValue = FUN_009185e0() ? (unsigned int)((MagicCaster*)FUN_009185e0())->GetCasterReference() : 0;
-    if (uiValue != DAT_011dea3c)
+    if (uiValue != pPlayer)
         _11DC778_Subtract(*DAT_011d15f8.Setting_Float_00403e20());
     ClearTargetList();
     if (m_kSound.IsValid())
@@ -955,7 +955,7 @@ FogRace* __cdecl FindFirstCollisionObject(void* ap3D);
 int __cdecl bhkCollisionFilter_GetNewSystemGroup();
 void __cdecl MagicProjectile_AddTrackedProjectile(float fValue);
 
-extern Actor* g_thePlayer_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer_011dea3c)
 
 struct FogShader
 {
@@ -1132,6 +1132,6 @@ void FogProjectileImpl::MagicFogProjectile_FinishInitLoadGameTES(int aiFlags, in
         pkShaderZ->bhkCharacterController_SetCollisionFilter(kColor);
     }
     TESObjectREFR* _pkCaster = FUN_009185e0() ? FUN_009185e0()->GetCasterReference() : 0;
-    if (_pkCaster != g_thePlayer_011dea3c)
+    if (_pkCaster != pPlayer_View)
         MagicProjectile_AddTrackedProjectile(*g_s_011d15f8.Setting_Float_00403e20());
 }

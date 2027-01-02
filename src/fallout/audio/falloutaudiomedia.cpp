@@ -736,7 +736,7 @@ class PlayerMedia
     virtual bool IsInCombat(bool);
     MediaLocationController* GetMediaLocationController();
 };
-extern PlayerMedia* g_thePlayer;
+extern PlayerMedia* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern MediaLocationController* DAT_011dd374;
 extern MediaSet* DAT_011dd378;
 extern MediaLocationRecord* DAT_011dd380;
@@ -772,8 +772,8 @@ void FalloutAudioMedia_Update()
     {
         if (DAT_011dd378)
             DAT_011dd378 = 0;
-        if (g_thePlayer &&
-            (!g_thePlayer->GetMediaLocationController() || !g_thePlayer->GetMediaLocationController()->Update(combat)))
+        if (pPlayer &&
+            (!pPlayer->GetMediaLocationController() || !pPlayer->GetMediaLocationController()->Update(combat)))
         {
             DAT_011dd374 = 0;
             if (DAT_011dcfb4 && DAT_011dcfb4->FUN_006733e0())
@@ -801,9 +801,9 @@ void FalloutAudioMedia_Update()
                 }
             }
         }
-        else if (g_thePlayer)
+        else if (pPlayer)
         {
-            if (g_thePlayer->IsInCombat(false))
+            if (pPlayer->IsInCombat(false))
                 StartFade(1000, 0);
             else if (FalloutAudioMedia_MediaIsPlaying(0, true) && !FUN_00830ad0() && !DAT_011dd374)
             {

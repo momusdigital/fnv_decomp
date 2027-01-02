@@ -249,7 +249,7 @@ struct SetMgrC
     void BlackJackMenu_ZeroFlags();
 };
 extern SetMgr* DAT_011d9058;
-extern SetMgrB* DAT_011dea3c;
+extern SetMgrB* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern void* DAT_011d9044;
 extern void* DAT_011d9048;
 void* __cdecl Tile_AddUserTrait(const char*, int);
@@ -1914,17 +1914,17 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
             FUN_00726070()->FUN_00700320(0x1772, 1);
             FUN_00a1d910();
             int difference =
-                balance - ((PlayerUpdate*)DAT_011dea3c)->FUN_00575610(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType());
+                balance - ((PlayerUpdate*)pPlayer)->FUN_00575610(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType());
             if (difference < 0)
             {
-                ((PlayerUpdate*)DAT_011dea3c)
+                ((PlayerUpdate*)pPlayer)
                     ->Remove(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType(), 0, -difference, 0, 0, 0, 0, 0, 1, 0);
                 BlackjackStringT<char> msg;
                 BSStringT_char_SPrintF(&msg, DAT_0101c178, -difference,
                              TESFullName_GetFullName(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType()), DAT_011d3114.FUN_00403df0(),
                              DAT_011d3db4.FUN_00403df0());
                 DispatchMessageToSink(msg, 0, DAT_010208a0,
-                                      (int)((PlayerUpdate*)DAT_011dea3c)
+                                      (int)((PlayerUpdate*)pPlayer)
                                           ->Actor_GetPickUpSoundName(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType(), 1, false),
                                       DAT_010162c0, 0);
             }
@@ -1933,16 +1933,16 @@ void BlackjackUpdate::BlackJackMenu_DoIdle()
                 TESContainer inventory;
                 inventory.FUN_004818e0(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType(), difference, 0);
                 if (DAT_011d9054->amount < ((CasinoUpdate*)DAT_011d9058)->GetFieldAt210())
-                    inventory.AddContainerToReference(DAT_011dea3c, false);
+                    inventory.AddContainerToReference(pPlayer, false);
                 else
                 {
-                    inventory.AddContainerToReference(DAT_011dea3c, true);
+                    inventory.AddContainerToReference(pPlayer, true);
                     BlackjackStringT<char> msg2;
                     BSStringT_char_SPrintF(&msg2, DAT_01070d8c, difference,
                                  TESFullName_GetFullName(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType()),
                                  DAT_011d3114.FUN_00403df0(), DAT_011d4e7c.FUN_00403df0(), DAT_011d3abc.FUN_00403df0());
                     DispatchMessageToSink(msg2, 0, DAT_0103a830,
-                                          (int)((PlayerUpdate*)DAT_011dea3c)
+                                          (int)((PlayerUpdate*)pPlayer)
                                               ->Actor_GetPickUpSoundName(((CasinoUpdate*)DAT_011d9058)->TESCasino_GetChipType(), 1, false),
                                           DAT_010162c0, 0);
                 }

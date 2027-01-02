@@ -21,7 +21,7 @@ NightEyeEffect::NightEyeEffect(void* apCaster, void* apSpell, void* apEffect)
 {}
 
 struct PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void UpdateImageSpaceEffectFromPlayerState();
 
 // The shared base does not declare this helper used by Start.
@@ -39,7 +39,7 @@ void NightEyeEffect::Start()
 {
     ActiveEffect_SetMagnitude(1.0f);
     ((void (__thiscall*)(ValueModifierEffect*))StartValueModifierEffect)(this);
-    if (((VirtualObj*)ActiveEffect::FUN_0059bb30())->f1() == g_thePlayer)
+    if (((VirtualObj*)ActiveEffect::FUN_0059bb30())->f1() == pPlayer)
         UpdateImageSpaceEffectFromPlayerState();
 }
 
@@ -48,7 +48,7 @@ void NightEyeEffect::Start()
 void NightEyeEffect::Finish()
 {
     ApplyEffect();
-    if (((VirtualObj*)ActiveEffect::FUN_0059bb30())->f1() == g_thePlayer)
+    if (((VirtualObj*)ActiveEffect::FUN_0059bb30())->f1() == pPlayer)
         UpdateImageSpaceEffectFromPlayerState();
 }
 
@@ -59,7 +59,7 @@ void NightEyeEffect::Finish()
 void NightEyeEffect::InitLoadGame(Actor* apActor)
 {
     ActiveEffect::InitLoadGame(apActor);
-    if ((void*)apActor == (void*)g_thePlayer)
+    if ((void*)apActor == (void*)pPlayer)
         UpdateImageSpaceEffectFromPlayerState();
 }
 
@@ -73,7 +73,7 @@ extern TESSaveLoadGame* g_TESSaveLoadGame;
 void NightEyeEffect::Revert(Actor* apActor)
 {
     ((TESForm*)this)->Revert(reinterpret_cast<unsigned int>(apActor));
-    if (fnv_00825950::g_TESSaveLoadGame->TESSaveLoadGame_GetRevertBefore() && (void*)apActor == (void*)g_thePlayer)
+    if (fnv_00825950::g_TESSaveLoadGame->TESSaveLoadGame_GetRevertBefore() && (void*)apActor == (void*)pPlayer)
         UpdateImageSpaceEffectFromPlayerState();
 }
 
@@ -172,7 +172,7 @@ struct FUN_00825990_PlayerData
 
 extern FUN_00825990_ImageSpaceManager* __cdecl BSShaderManager_GetImageSpaceManager();
 extern float* __fastcall Setting_Float_00403e20(float*);
-extern FUN_00825990_PlayerData* DAT_011dea3c;
+extern FUN_00825990_PlayerData* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_011d1668;
 extern float DAT_011f947c;
 
@@ -188,7 +188,7 @@ void UpdateImageSpaceEffectFromPlayerState()
         effect = manager->GetEffect_004ebbc0(3);
     }
 
-    if (DAT_011dea3c->unkA4.vf08(0x32) > 0)
+    if (pPlayer_View->unkA4.vf08(0x32) > 0)
     {
         DAT_011f947c = *Setting_Float_00403e20(&DAT_011d1668);
         effect->vf2C(1);

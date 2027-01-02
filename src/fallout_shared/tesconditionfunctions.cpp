@@ -437,7 +437,7 @@ FNV_STATIC_ASSERT(offsetof(TESFaction, data) == 52);
 #include "tesconditionfunctions_packet.h"
 #include "tesconditionfunctions_conditionfn_dep_TESObjectREFR.h"
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct PlayerCharacterMovingStateView
 {
@@ -470,7 +470,7 @@ bool __cdecl IsPlayerEnteringSpaceConditionFunction(TESObjectREFR* reference, vo
                                                     double& result)
 {
     result = 0.0;
-    if (((PlayerCharacterMovingStateView*)g_thePlayer)->movingIntoNewSpace)
+    if (((PlayerCharacterMovingStateView*)pPlayer)->movingIntoNewSpace)
         result = 1.0;
     return true;
 }
@@ -515,7 +515,7 @@ bool BGSQuestObjective::GetDisplayed() const
 // pdb params: apRefObject, apParam1, apParam2, afReturnValue
 bool __cdecl Script::GetPCIsSexConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, double& afReturnValue)
 {
-    return IsSexConditionFunction((TESObjectREFR*)g_thePlayer, apParam1, apParam2, afReturnValue);
+    return IsSexConditionFunction((TESObjectREFR*)pPlayer, apParam1, apParam2, afReturnValue);
 }
 
 // @fnv 0x005a2270
@@ -4467,7 +4467,7 @@ struct FUN_008b8290_shell
 };
 int __fastcall _FNV_GetFormType(void*);
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void DebugLog(const char*, ...);
 extern __declspec(thread) unsigned char g_tlsFlag;
 // @fnv 0x0059fc50
@@ -4488,7 +4488,7 @@ bool Script_GetFactionRankConditionFunction(TESObjectREFR* apRefObject, void* ap
     if (apParam1 && _FNV_GetFormType(apParam1) == 8)
         pfac = (TESFaction*)apParam1;
     if (pact && pfac)
-        *afReturnValue = (double)((FUN_008b8290_shell*)pact)->Actor_GetFactionRank(pfac, (void*)pact == (void*)g_thePlayer);
+        *afReturnValue = (double)((FUN_008b8290_shell*)pact)->Actor_GetFactionRank(pfac, (void*)pact == (void*)pPlayer);
     if (g_tlsFlag)
         DebugLog("GetFactionRank >> %0.2f", *afReturnValue);
     return true;
@@ -4736,7 +4736,7 @@ bool Script_GetLockedConditionFunction(TESObjectREFR* apRefObject, void* apParam
         }
         else if (_FNV_GetFormType(((P01ObjA*)apRefObject)->GetNext()) == 0x17)
         {
-            if (((PlayerCharacter*)g_thePlayer)->GetTerminalAccessResult(apRefObject) == 2)
+            if (((PlayerCharacter*)pPlayer)->GetTerminalAccessResult(apRefObject) == 2)
             {
                 *afReturnValue = 2.0;
             }
@@ -4884,7 +4884,7 @@ struct PCH
     bool HasCombatState();
 };
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // Sets the return value to 1.0 if the reference is an actor in combat, or to the player's combat check result, and logs the state when debug flags are set.
 // @fnv 0x005a3180
@@ -4901,8 +4901,8 @@ bool __cdecl Script_IsInCombatConditionFunction(TESObjectREFR* apRefObject, void
     if (pact && ((PCH*)pact)->HasCombatState())
         *afReturnValue = 1.0;
     bool bsearch = false;
-    if ((PlayerCharacter*)pact == g_thePlayer)
-        *afReturnValue = (double)((ConditionPlayerCharacter*)g_thePlayer)->CheckCombatState(&bsearch);
+    if ((PlayerCharacter*)pact == pPlayer)
+        *afReturnValue = (double)((ConditionPlayerCharacter*)pPlayer)->CheckCombatState(&bsearch);
     if (g_tlsDebugFlags[0x268])
     {
         if (*afReturnValue != 0.0)
@@ -4922,7 +4922,7 @@ bool __cdecl Script_SameFactionConditionFunction(TESObjectREFR* reference, void*
 // pdb params: apRefObject, apParam1, apParam2, afReturnValue
 bool __cdecl Cmd_SameFactionAsPC_Eval(void* apReference, void* apUnused, void* apUnused2, double* result)
 {
-    return Script_SameFactionConditionFunction((TESObjectREFR*)apReference, g_thePlayer, 0, *result);
+    return Script_SameFactionConditionFunction((TESObjectREFR*)apReference, pPlayer, 0, *result);
 }
 
 struct ConditionWeather : TESWeather
@@ -4944,7 +4944,7 @@ extern bool __cdecl Script_GetIsClassConditionFunction(PlayerCharacter* referenc
 // pdb params: apRefObject, apParam1, apParam2, afReturnValue
 bool __cdecl Cmd_GetPCIsClass_Eval(TESObjectREFR* reference, void* arg1, void* arg2, double& result)
 {
-    return Script_GetIsClassConditionFunction(g_thePlayer, arg1, arg2, result);
+    return Script_GetIsClassConditionFunction(pPlayer, arg1, arg2, result);
 }
 
 bool __cdecl Script_GetIsRaceConditionFunction(PlayerCharacter* reference, void* arg1, void* arg2, double& result);
@@ -4954,7 +4954,7 @@ bool __cdecl Script_GetIsRaceConditionFunction(PlayerCharacter* reference, void*
 // pdb params: apRefObject, apParam1, apParam2, afReturnValue
 bool __cdecl Cmd_GetPCIsRace_Eval(TESObjectREFR* reference, void* arg1, void* arg2, double& result)
 {
-    return Script_GetIsRaceConditionFunction(g_thePlayer, arg1, arg2, result);
+    return Script_GetIsRaceConditionFunction(pPlayer, arg1, arg2, result);
 }
 
 extern NiFixedString* DAT_011c61b4;
@@ -4997,7 +4997,7 @@ void __cdecl DebugLog(char const*, ...);
 // pdb params: apRefObject, apParam1, apParam2, afReturnValue
 bool __cdecl Script_IsTimePassingConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, double& afReturnValue)
 {
-    if (((PlayerCharacter*)g_thePlayer)->IsSleepingOrResting())
+    if (((PlayerCharacter*)pPlayer)->IsSleepingOrResting())
     {
         afReturnValue = 1.0;
     }
@@ -5038,7 +5038,7 @@ bool __cdecl Cmd_WhichServiceMenu_Eval(TESObjectREFR* apRefObject, void* apParam
 bool __cdecl Script_IsPC1stPersonConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, double& afReturnValue)
 {
     afReturnValue = 0.0;
-    if (!((ConditionPlayerCharacter*)g_thePlayer)->IsDisabledForConditions())
+    if (!((ConditionPlayerCharacter*)pPlayer)->IsDisabledForConditions())
         afReturnValue = 1.0;
     return 1;
 }
@@ -5087,7 +5087,7 @@ extern bool __cdecl Script_SameRaceConditionFunction(void* ref, void* arg1, void
 // pdb params: apRefObject, apParam1, apParam2, afReturnValue
 bool __cdecl Cmd_SameRaceAsPC_Eval(void* ref, void* arg1, void* arg2, double& result)
 {
-    return Script_SameRaceConditionFunction(ref, g_thePlayer, 0, &result);
+    return Script_SameRaceConditionFunction(ref, pPlayer, 0, &result);
 }
 
 // Sets afReturnValue to 1.0 if apRefObject is an actor, otherwise 0.0, and returns true.
@@ -5215,7 +5215,7 @@ bool ConditionFaction::IsFlag40Set()
 bool __cdecl Script_GetLastPlayerActionConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, double& afReturnValue)
 {
     afReturnValue = 0.0;
-    afReturnValue = ((ConditionPlayerCharacter*)g_thePlayer)->GetActionObjectItemId();
+    afReturnValue = ((ConditionPlayerCharacter*)pPlayer)->GetActionObjectItemId();
     return true;
 }
 
@@ -5986,7 +5986,7 @@ bool Script_SameFactionConditionFunction(TESObjectREFR* apRefObject, void* apPar
         {
             pfac1 = (*pCurrentElementNext->_ref_006815c0())->pFaction;
             if (pfac1 && ((TESActorBaseData*)((char*)pactorbase2 + 0x30))
-                                 ->GetFactionRank(pfac1, pacttar == (XActor*)g_thePlayer) != -1)
+                                 ->GetFactionRank(pfac1, pacttar == (XActor*)pPlayer) != -1)
                 afReturnValue = 1.0;
             pCurrentElementNext = FUN_00726070(pCurrentElementNext);
         }
@@ -6613,8 +6613,8 @@ bool Script_GetDetectedConditionFunction(TESObjectREFR* apRefObject, void* apPar
         bool bsearch;
         bincombat = false;
         bsearch = false;
-        if (pdetector == (Actor*)g_thePlayer)
-            bincombat = ((ConditionPlayerCharacter*)g_thePlayer)->CheckCombatState(&bsearch);
+        if (pdetector == (Actor*)pPlayer)
+            bincombat = ((ConditionPlayerCharacter*)pPlayer)->CheckCombatState(&bsearch);
         else
             bincombat = ((PCH*)pdetector)->HasCombatState();
         iCount =
@@ -6836,7 +6836,7 @@ namespace fnv_005a02f0 {
 
 
 void __cdecl _DebugLog(const char* fmt, ...);
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern int DAT_0118c608[7];
 __declspec(thread) unsigned char pDebugLog;
 
@@ -6850,12 +6850,12 @@ bool __cdecl Script_GetPlayerControlsDisabledConditionFunction(TESObjectREFR* ap
 {
     afReturnValue = 0.0;
     unsigned int ibit = (unsigned int)apParam1;
-    if (((ConditionPlayerCharacter*)_g_thePlayer)->TestConditionFlags(ibit))
+    if (((ConditionPlayerCharacter*)pPlayer)->TestConditionFlags(ibit))
         afReturnValue = 1.0;
     if (pDebugLog)
     {
         _DebugLog("GetPlayerControlsDisabled: %0.2f", afReturnValue);
-        signed char cDisabledFlags = ((ConditionPlayerCharacter*)_g_thePlayer)->GetConditionFlags();
+        signed char cDisabledFlags = ((ConditionPlayerCharacter*)pPlayer)->GetConditionFlags();
         for (int iIndex = 0; iIndex < 7; ++iIndex)
         {
             if (cDisabledFlags & 1)
@@ -7599,7 +7599,7 @@ bool __cdecl Script_GetAnimActionConditionFunction(TESObjectREFR* apRefObject, v
 namespace fnv_005a48a0 {
 extern "C" void _DebugLog(const char*, ...);
 
-extern ConditionPlayerCharacter* _g_thePlayer;
+extern ConditionPlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 __declspec(thread) bool g_bDebugLoggingEnabled = false;
 
@@ -7611,7 +7611,7 @@ __declspec(thread) bool g_bDebugLoggingEnabled = false;
 bool Script_GetPlayerTeammateCountConditionFunction(TESObjectREFR* reference, void* arg1, void* arg2, double& result)
 {
     result = 0.0;
-    result = _g_thePlayer->GetFieldD68();
+    result = pPlayer->GetFieldD68();
     if (g_bDebugLoggingEnabled)
         _DebugLog("Player teammate count  >> %d", (int)result);
     return true;
@@ -7807,7 +7807,7 @@ bool __cdecl Script_GetForceHitReactionConditionFunction(TESObjectREFR* apRefObj
 
 namespace fnv_005a5ff0 {
 
-extern ConditionPlayerCharacter* _g_thePlayer;
+extern ConditionPlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 void _DebugLog(const char*, ...);
 __declspec(thread) unsigned char g_tlsFlag;
 
@@ -7818,8 +7818,8 @@ __declspec(thread) unsigned char g_tlsFlag;
 // pdb params: apRefObject, apParam1, apParam2, afReturnValue
 bool __cdecl Script_IsAlwaysHardcoreConditionalFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, double& afReturnValue)
 {
-    if (_g_thePlayer)
-        afReturnValue = _g_thePlayer->GetField();
+    if (pPlayer)
+        afReturnValue = pPlayer->GetField();
     if (g_tlsFlag)
         _DebugLog("GetAlwaysHardcore? >> %f", afReturnValue);
     return true;
@@ -7980,7 +7980,7 @@ bool __cdecl Script_GetFriendHitConditionFunction(TESObjectREFR* apRefObject, vo
         return true;
     afReturnValue = (double)ExtraDataList_GetFriendHitCount(((TESObjectREFR*)actor)->GetExtraData());
     if (FUN_005a30c0_tlsVar.bDebug)
-        _DebugLog("%s has hit %s %0.2f times", GetFullName(g_thePlayer), GetFullName(actor), afReturnValue);
+        _DebugLog("%s has hit %s %0.2f times", GetFullName(pPlayer), GetFullName(actor), afReturnValue);
     return true;
 }
 }  // namespace fnv_005a30c0
@@ -8797,7 +8797,7 @@ bool __cdecl Script_GetLockLevelConditionFunction(TESObjectREFR* reference, void
 }
 }  // namespace fnv_0059d100
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 bool __cdecl Script_SameSexConditionFunction(TESObjectREFR*, void*, void*, double&);
 
 // @fnv 0x0059d3e0
@@ -8806,7 +8806,7 @@ bool __cdecl Script_SameSexConditionFunction(TESObjectREFR*, void*, void*, doubl
 // pdb params: apRefObject, apParam1, apParam2, afReturnValue
 bool __cdecl Cmd_SameSexAsPC_Eval(TESObjectREFR* reference, void* arg1, void* arg2, double& result)
 {
-    return Script_SameSexConditionFunction(reference, _g_thePlayer, 0, result);
+    return Script_SameSexConditionFunction(reference, pPlayer, 0, result);
 }
 
 class TESRace;
@@ -8982,8 +8982,8 @@ bool __cdecl Script_GetFactionRankDifferenceConditionFunction(TESObjectREFR* apR
 
     if (pact && irank2 && pfac)
     {
-        irank1 = reinterpret_cast<TESActorBaseData*>(reinterpret_cast<char*>(pact) + 0x30)->GetFactionRank(pfac, pactorbase2 == (Actor*)g_thePlayer);
-        pactorbase1 = reinterpret_cast<TESActorBaseData*>(reinterpret_cast<char*>(irank2) + 0x30)->GetFactionRank(pfac, pacttar == (Actor*)g_thePlayer);
+        irank1 = reinterpret_cast<TESActorBaseData*>(reinterpret_cast<char*>(pact) + 0x30)->GetFactionRank(pfac, pactorbase2 == (Actor*)pPlayer);
+        pactorbase1 = reinterpret_cast<TESActorBaseData*>(reinterpret_cast<char*>(irank2) + 0x30)->GetFactionRank(pfac, pacttar == (Actor*)pPlayer);
 
         if (irank1 != -1 && pactorbase1 != -1)
             afReturnValue = (double)(irank1 - pactorbase1);
@@ -12943,7 +12943,7 @@ bool __cdecl Script_GetMajorCrimeCountConditionFunction(TESObjectREFR* apRefObje
     {
         pactor = (Actor*)apRefObject;
 
-        if (pactor == (Actor*)g_thePlayer)
+        if (pactor == (Actor*)pPlayer)
         {
             {
                 int majorCrimeCount = (int)((const ConditionActorCrime*)pactor)->GetMaskedCrimeCount();
@@ -12974,7 +12974,7 @@ struct FUN_0089f4e0_shell
     TESObjectREFR* PlayerCharacter_GetGrabObject(void);
 };
 
-extern FUN_0089f4e0_shell* _g_thePlayer;
+extern FUN_0089f4e0_shell* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // Sets result to 1.0 when arg1 equals the player reference, otherwise leaves it at 0.0, and returns true.
 // @fnv 0x005a4c20
@@ -12988,7 +12988,7 @@ bool IsPlayerReference(TESObjectREFR* reference, void* apReference, void* apUnus
     ref = (TESObjectREFR*)apReference;
     if (ref != 0)
     {
-        if (_g_thePlayer->PlayerCharacter_GetGrabObject() == ref)
+        if (pPlayer->PlayerCharacter_GetGrabObject() == ref)
             result = 1.0;
     }
     return true;
@@ -13475,7 +13475,7 @@ struct PlayerStatAccess
 
 void __cdecl _DebugLog(const char* format, ...);
 
-extern Actor* _g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern GlobalObject_0045cfe0 g_011d0c60;
 extern int __tls_index;
 extern __declspec(thread) unsigned char g_005a58c0_tlsFlag;
@@ -13499,7 +13499,7 @@ bool __cdecl Script_GetXPForNextLevelConditionFunction(TESObjectREFR* apRefObjec
 
     afReturnValue = 0.0;
 
-    iplayerLevel = reinterpret_cast<ActorLevelAccess*>(_g_thePlayer)->GetLevel();
+    iplayerLevel = reinterpret_cast<ActorLevelAccess*>(pPlayer)->GetLevel();
 
     if (iplayerLevel >= *g_011d0c60.Int())
     {
@@ -13510,7 +13510,7 @@ bool __cdecl Script_GetXPForNextLevelConditionFunction(TESObjectREFR* apRefObjec
     }
 
     icurrentXP =
-        reinterpret_cast<PlayerStatAccess*>(reinterpret_cast<unsigned char*>(_g_thePlayer) + 0xa4)->GetStat(0x18);
+        reinterpret_cast<PlayerStatAccess*>(reinterpret_cast<unsigned char*>(pPlayer) + 0xa4)->GetStat(0x18);
     inextThreshold = ActorValueUtility_tesconditionfunctions::GamePlayFormulas_GetRequiredExperiencePoints(iplayerLevel + 1);
     afReturnValue = inextThreshold - icurrentXP;
 
@@ -14398,7 +14398,7 @@ __declspec(thread) bool g_DebugLogFlag;
 bool Script_IsPCAMurdererConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, double& afReturnValue)
 {
     afReturnValue = 0.0;
-    afReturnValue = ((ConditionPlayerCharacter*)g_thePlayer)->IsMurderer() ? 1.0f : 0.0f;
+    afReturnValue = ((ConditionPlayerCharacter*)pPlayer)->IsMurderer() ? 1.0f : 0.0f;
     if (g_DebugLogFlag)
         _DebugLog("IsPlayerAMurderer >> %0.2f", afReturnValue);
     return true;
@@ -14419,7 +14419,7 @@ __declspec(thread) unsigned char g_tlsFlag;
 bool __cdecl Script_GetAmountStolenSoldConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, double& afReturnValue)
 {
     afReturnValue = 0.0;
-    afReturnValue = (double)((ConditionPlayerCharacter*)g_thePlayer)->GetField6dc();
+    afReturnValue = (double)((ConditionPlayerCharacter*)pPlayer)->GetField6dc();
     if (g_tlsFlag)
         Interface_PrintLine(str_010359b4, afReturnValue);
     return true;
@@ -14448,12 +14448,12 @@ class BGSAction;
 
 
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern __declspec(thread) bool tls_conditionEcho;
 
 void DebugLog(const char* fmt, ...);
 
-// Sets result to 0.0, then stores g_thePlayer->HasAction(action) into result, logs it if tls_conditionEcho is set, and returns true.
+// Sets result to 0.0, then stores pPlayer->HasAction(action) into result, logs it if tls_conditionEcho is set, and returns true.
 // @fnv 0x005a3b20
 // src: XBOX_PDB 0x005a3b20
 // pdb: Script::IsPlayerActionActiveConditionFunction | TESConditionFunctions.obj | retail, string-set bridge, high
@@ -14463,7 +14463,7 @@ bool __cdecl Script_IsPlayerActionActiveConditionFunction(TESObjectREFR* apRefOb
 {
     afReturnValue = 0.0;
     void* action = apParam1;
-    afReturnValue = g_thePlayer->HasAction(action);
+    afReturnValue = pPlayer->HasAction(action);
     if (tls_conditionEcho)
     {
         DebugLog("IsActionInList >> %0.2f", afReturnValue);
@@ -14898,7 +14898,7 @@ bool __cdecl Script_GetRadiationLevelConditionFunction(TESObjectREFR* reference,
 }
 }  // namespace fnv_005a50f0
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern __declspec(thread) bool tls_conditionEcho;
 
 namespace ActorValue {
@@ -14926,7 +14926,7 @@ bool __cdecl Script_IsPlayerTagSkillConditionFunction(TESObjectREFR* apRefObject
         void* skillArg = apParam1;
         TESObjectREFR* ref = apRefObject;
         ActorValue::Index skill = static_cast<ActorValue::Index>(reinterpret_cast<int>(skillArg));
-        if (ActorValue::IsSkill(skill) && reinterpret_cast<PC7d*>(g_thePlayer)->GetClass()->IsTagSkill(skill))
+        if (ActorValue::IsSkill(skill) && reinterpret_cast<PC7d*>(pPlayer)->GetClass()->IsTagSkill(skill))
         {
             afReturnValue = 1.0;
         }
@@ -14938,7 +14938,7 @@ bool __cdecl Script_IsPlayerTagSkillConditionFunction(TESObjectREFR* apRefObject
     return true;
 }
 
-extern char* DAT_011dea3c;
+extern char* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern double DAT_010290b0;
 unsigned int __fastcall PlayerCharacter_GetCasinoDataList(char*);
 extern "C" void* __fastcall FUN_006815c0(void*);
@@ -14966,7 +14966,7 @@ bool __cdecl Cmd_GetCasinoWinningStage_Eval(int unused, void* subject, int unuse
     void* target = subject;
     if (target != 0)
     {
-        void* current = (void*)PlayerCharacter_GetCasinoDataList(DAT_011dea3c);
+        void* current = (void*)PlayerCharacter_GetCasinoDataList(pPlayer_View);
         while (current != 0 && ((EntryHolder*)FUN_006815c0(current))->record != 0)
         {
             if (((EntryHolder*)FUN_006815c0(current))->record->formId == GetHavokWorldObjectCountInSceneGraph_0084e3a0(target))
@@ -16506,7 +16506,7 @@ class VatsH
     TgtH* VATS_GetCurrentAction();
 };
 extern VatsH DAT_011f2250;
-extern RefH* DAT_011dea3c;
+extern RefH* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool ActionPoints_IsAttackAction(int);
 // Returns the vertical height difference between the current VATS target's position and the player, using limb position when available.
 // @fnv 0x005a25f0
@@ -16556,7 +16556,7 @@ bool Script_GetVATSTargetHeightConditionFunction(void* apRefObject, void* apPara
                     else
                         kPos = *dst->GetPos();
                 }
-                afReturnValue = kPos.z - DAT_011dea3c->GetPos()->z;
+                afReturnValue = kPos.z - pPlayer_View->GetPos()->z;
             }
         }
     }
@@ -16801,7 +16801,7 @@ struct TlsData
 extern __declspec(thread) TlsData DAT_0126fd98;
 void Interface_PrintLine(const char*, ...);
 
-extern PlayerS* DAT_011dea3c;
+extern PlayerS* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 // Checks if the given PlayerS is the global player and in Sandman, logs the result in debug mode, and always returns true.
 // @fnv 0x005a2810
 // src: XBOX_PDB 0x005a2810
@@ -16810,8 +16810,8 @@ extern PlayerS* DAT_011dea3c;
 bool Script_GetSandmanConditionFunction(PlayerS* apRefObject, void* apParam1, void* apParam2, double& afReturnValue)
 {
     afReturnValue = 0;
-    if (apRefObject == DAT_011dea3c)
-        afReturnValue = DAT_011dea3c->IsInSandman();
+    if (apRefObject == pPlayer_View)
+        afReturnValue = pPlayer_View->IsInSandman();
     if (DAT_0126fd98.bDebug)
         Interface_PrintLine("Player is in Sandman action >> %0.2f", afReturnValue);
     return true;
@@ -17105,7 +17105,7 @@ extern SettingT_GameSettingCollection_ DAT_011d0844;
 
 
 
-// Sets result to 1 when the actor's vfn_344 value against g_thePlayer is at least the DAT_011d0844 setting; otherwise it remains 0.
+// Sets result to 1 when the actor's vfn_344 value against pPlayer is at least the DAT_011d0844 setting; otherwise it remains 0.
 // @fnv 0x005a3e90
 // src: XBOX_PDB 0x005a3e90
 // pdb: Script::HasFriendDispositionConditionFunction | TESConditionFunctions.obj | retail, upstream name already matches, high
@@ -17119,7 +17119,7 @@ bool __cdecl Script_HasFriendDispositionConditionFunction(TESObjectREFR* apRefOb
         TESObjectREFR* actor = apRefObject;
         // The shared Actor slot 0x344 is still declared void with no arguments.
         typedef int (__thiscall* GetDispositionFunction)(TESObjectREFR*, PlayerCharacter*, int);
-        int value = reinterpret_cast<GetDispositionFunction>((*reinterpret_cast<void***>(actor))[0x344 / 4])(actor, g_thePlayer, 0);
+        int value = reinterpret_cast<GetDispositionFunction>((*reinterpret_cast<void***>(actor))[0x344 / 4])(actor, pPlayer, 0);
         if (value >= *reinterpret_cast<int*>(DAT_011d0844.Int()))
             afReturnValue = 1;
     }
@@ -17565,7 +17565,7 @@ bool Script_IsWaterObjectConditionFunction(void* reference, void* apParam1, void
 namespace fnv_005a4aa0 {
 extern unsigned int DAT_0126fd98;
 extern void __cdecl DebugLog(char const* fmt, ...);
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 __declspec(thread) unsigned char tlsCrimeFlags[0x269];
 
@@ -17739,7 +17739,7 @@ bool __cdecl Script_GetMinorCrimeCountConditionFunction(int apRefObject, unsigne
     {
         FUN_005a4b40Class* object = (FUN_005a4b40Class*)apRefObject;
 
-        if (object == (FUN_005a4b40Class*)_g_thePlayer)
+        if (object == (FUN_005a4b40Class*)pPlayer)
         {
             int value = (int)object->Actor_GetMinorCrimesNumber();
             afReturnValue = (double)value;
@@ -18795,7 +18795,7 @@ bool __cdecl Script_GetLOSConditionFunction(TESObjectREFR* reference, void* apPa
         bool visible = false;
         if (actor && other)
         {
-            if (actor == reinterpret_cast<VisibilityRef*>(g_thePlayer))
+            if (actor == reinterpret_cast<VisibilityRef*>(pPlayer))
             {
                 bool inView = false;
                 SceneObject* cameraNode = Main_GetWorldSceneGraph()->BSSceneGraph_GetCameraRoot();
@@ -18827,7 +18827,7 @@ bool __cdecl Script_GetLOSConditionFunction(TESObjectREFR* reference, void* apPa
                     Pos3 destination = *reinterpret_cast<Pos3*>(other->GetPos());
                     rayQuery.bhkPickData_SetFrom(reinterpret_cast<NiPoint3*>(&origin));
                     unsigned int playerFilter;
-                    reinterpret_cast<VisibilityRef*>(g_thePlayer)->FUN_00931ed0(&playerFilter);
+                    reinterpret_cast<VisibilityRef*>(pPlayer)->FUN_00931ed0(&playerFilter);
                     Filter rayFilter;
                     rayFilter.FUN_008c71b0(0);
                     rayFilter.CFilter_SetLayer(0x25);
@@ -19370,7 +19370,7 @@ static bool __cdecl InFactionConditionForPlayerCallee(TESObjectREFR* reference, 
 // pdb params: apRefObject, apParam1, apParam2, afReturnValue
 bool __cdecl Cmd_GetPCInFaction_Eval(TESObjectREFR* reference, void* arg1, void* arg2, double& result)
 {
-    return InFactionConditionForPlayerCallee((TESObjectREFR*)g_thePlayer, arg1, arg2, result);
+    return InFactionConditionForPlayerCallee((TESObjectREFR*)pPlayer, arg1, arg2, result);
 }
 
 class ActorBarterGoldEntry5A : public Actor

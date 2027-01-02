@@ -261,7 +261,7 @@ struct RepairPlayer
 {
     void Actor_PayGoldToActor(void*, int);
 };
-extern RepairPlayer* DAT_011dea3c;
+extern RepairPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern void* DAT_011da7f4;
 extern int DAT_011da7e4;
 extern char DAT_01075d38, DAT_01073a94;
@@ -280,7 +280,7 @@ void RepairServicesMenu::HandleRepairAction(int aiID, RepairTile* apTarget)
         if (reinterpret_cast<Tile*>(apTarget)->IsTraitNonZero(DAT_011da7dc))
         {
             RepairItem(kRepairList.FUN_007a1910());
-            DAT_011dea3c->Actor_PayGoldToActor(DAT_011da7f4, (int)reinterpret_cast<Tile*>(apTarget)->FUN_00a011b0(DAT_011da7e4));
+            pPlayer->Actor_PayGoldToActor(DAT_011da7f4, (int)reinterpret_cast<Tile*>(apTarget)->FUN_00a011b0(DAT_011da7e4));
             BSAudio::GetSingleton()->GetSoundHandleByEditorID(&DAT_01075d38, 0x121).Play(false);
             RefreshRepairMenu();
         }
@@ -291,7 +291,7 @@ void RepairServicesMenu::HandleRepairAction(int aiID, RepairTile* apTarget)
         break;
     case 14:
         kRepairList.ListBox_ItemChange_Traverse(RepairServicesMenu_RepairAllFunc, 0, 0x7fffffff);
-        DAT_011dea3c->Actor_PayGoldToActor(DAT_011da7f4, totalCost);
+        pPlayer->Actor_PayGoldToActor(DAT_011da7f4, totalCost);
         BSAudio::GetSingleton()->GetSoundHandleByEditorID(&DAT_01075d38, 0x121).Play(false);
         RefreshRepairMenu();
         break;
@@ -428,7 +428,7 @@ struct RSPlayer
 };
 
 extern RepairServicesMenu* g_pRepairServicesMenu;
-extern RSPlayer* g_pRSPlayer;
+extern RSPlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pRSPlayer)
 int __cdecl TESValueForm_GetFormValue(RSItemForm* apForm);
 int __cdecl GamePlayFormulas_GetRepairCost(int aiVendorRepairSkill, float afCondition, float afValue);
 
@@ -443,7 +443,7 @@ void __cdecl UpdateRepairMenuTile(Tile* apTile, RSItem* apItem)
 
     int iCost = GamePlayFormulas_GetRepairCost(g_pRepairServicesMenu->iSkill, apItem->GetConditionPercent(true),
                                      TESValueForm_GetFormValue(apItem->GetType()));
-    float fAlpha4 = (iCost > 0 && iCost <= g_pRSPlayer->GetCaps()) ? 255.0f : 128.0f;
+    float fAlpha4 = (iCost > 0 && iCost <= pPlayer_View->GetCaps()) ? 255.0f : 128.0f;
     apTile->SetInt(0xfaa, 0x11);
     apTile->SetInt(DAT_011da7e4, iCost);
     g_pRepairServicesMenu->iTotalCost += iCost;
@@ -494,14 +494,14 @@ void RepairServicesMenu::RefreshRepairMenu()
     {
         ((RepairServicesMenu*)DAT_011da7f0)->totalCost = 0;
         ((RepairServicesMenu*)DAT_011da7f0)->HandleMouseoverTileAlt(17, 0);
-        DAT_011da7f0->kRepairList.PopulateInventoryList(DAT_011dea3c, RepairServicesMenu_ShouldHideItem, 0, 0, 1, 0);
+        DAT_011da7f0->kRepairList.PopulateInventoryList(pPlayer, RepairServicesMenu_ShouldHideItem, 0, 0, 1, 0);
         DAT_011da7f0->kRepairList.ListBox_ItemChange_Traverse(UpdateRepairMenuTile, -1, 0x7fffffff);
         ((RepairListView*)&((RepairServicesMenu*)DAT_011da7f0)->kRepairList)->Sort(RepairServicesMenu_Compare);
-        if (((RepairPlayerView*)DAT_011dea3c)->Actor_GetGoldAmount() > *DAT_011d3a08.Setting_Int())
+        if (((RepairPlayerView*)pPlayer)->Actor_GetGoldAmount() > *DAT_011d3a08.Setting_Int())
             BSsprintf(szText, 64, &DAT_01075f34, DAT_011d25b0.FUN_00403df0(), *DAT_011d3a08.Setting_Int());
         else
             BSsprintf(szText, 64, &DAT_01070854, DAT_011d25b0.FUN_00403df0(),
-                         ((RepairPlayerView*)DAT_011dea3c)->Actor_GetGoldAmount());
+                         ((RepairPlayerView*)pPlayer)->Actor_GetGoldAmount());
         ((Tile*)tiles[1])->Tile_Set_00a01350(0xfc4, szText, true);
         BSsprintf(szText, 64, &DAT_01070854, DAT_011d4030.FUN_00403df0(), displayedCost);
         ((Tile*)tiles[0])->Tile_Set_00a01350(0xfc4, szText, true);
@@ -510,7 +510,7 @@ void RepairServicesMenu::RefreshRepairMenu()
         ((Tile*)((RepairServicesMenu*)DAT_011da7f0)->tiles[14])
             ->Set(0xfaf,
                   ((RepairServicesMenu*)DAT_011da7f0)->totalCost > 0 &&
-                      ((RepairServicesMenu*)DAT_011da7f0)->totalCost <= ((RepairPlayerView*)DAT_011dea3c)->Actor_GetGoldAmount());
+                      ((RepairServicesMenu*)DAT_011da7f0)->totalCost <= ((RepairPlayerView*)pPlayer)->Actor_GetGoldAmount());
     }
 }
 
@@ -705,7 +705,7 @@ void RepairServicesMenu::RepairItem(RepairEntry* apBrokenItem)
         fHealthPercent *= pWeapon->GetModdedValue(apBrokenItem->HasEffect(10));
     else
         fHealthPercent *= FUN_004873d0(apBrokenItem->FUN_0044ddc0());
-    pPlayerEntry = RepairInventory::GetOrAddInventoryChanges(DAT_011dea3c)->FUN_004bfba0(apBrokenItem->FUN_0044ddc0(), 1, 0);
+    pPlayerEntry = RepairInventory::GetOrAddInventoryChanges(pPlayer)->FUN_004bfba0(apBrokenItem->FUN_0044ddc0(), 1, 0);
     pOldListOut = apBrokenItem->GetExtraLists() ? *apBrokenItem->GetExtraLists()->GetItem() : 0;
     pNewList4 = new ExtraDataList;
     iCount8 = -1;

@@ -773,7 +773,7 @@ struct SetMgrC
 };
 
 extern SetMgr* DAT_011d9058;
-extern SetMgrB* DAT_011dea3c;
+extern SetMgrB* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern void* DAT_011d9044;
 extern void* DAT_011d9048;
 void* __cdecl Tile_AddUserTrait(const char*, int);
@@ -823,7 +823,7 @@ FUN_007315e0::FUN_007315e0()
     unk28 = 10;
     m7C = 0;
     if (DAT_011d9058->TESCasino_GetChipType() != 0)
-        m74 = (void*)DAT_011dea3c->FUN_00575610((int)DAT_011d9058->TESCasino_GetChipType());
+        m74 = (void*)pPlayer->FUN_00575610((int)DAT_011d9058->TESCasino_GetChipType());
     BlackJackMenu_ZeroFlags();
 }
 
@@ -866,7 +866,7 @@ struct PlayerStub
 {
     void SetLastAntiCheatTime();
 };
-extern PlayerStub* g_thePlayer;
+extern PlayerStub* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 using ::NiPointer;
 extern NiPointer<NiNode> g_rootA;
@@ -1058,7 +1058,7 @@ struct FUN_00731800 : MenuBase
 // pdb locals: i, shadowname, tempstr, j
 FUN_00731800::~FUN_00731800()
 {
-    g_thePlayer->SetLastAntiCheatTime();
+    pPlayer->SetLastAntiCheatTime();
     g_rootA = 0;
     g_modelLoader->ModelLoader_ReleaseFile(DAT_011d9058->TESCasino_GetModel(8)->GetPath());
     g_modelLoader->ModelLoader_ReleaseFile(str_010709c0);
@@ -1563,7 +1563,7 @@ struct PlayerStandIn
     int GetField630();
     int FUN_00575610(TESForm*);
 };
-extern PlayerStandIn* g_thePlayer;
+extern PlayerStandIn* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct FormHolder
 {
     TESForm* TESCasino_GetChipType();
@@ -1654,10 +1654,10 @@ FUN_007c06f0::FUN_007c06f0()
     g_traitX = Tile_AddUserTrait("_x", -1);
     unk28 = 0;
     unkF4 = 0;
-    unk154 = g_thePlayer->GetField630();
+    unk154 = pPlayer->GetField630();
     unkFC = 1;
     if (g_formHolder->TESCasino_GetChipType())
-        unkD4 = g_thePlayer->FUN_00575610(g_formHolder->TESCasino_GetChipType());
+        unkD4 = pPlayer->FUN_00575610(g_formHolder->TESCasino_GetChipType());
 }
 }  // namespace fnv_007c06f0
 
@@ -2989,7 +2989,7 @@ Tile* BlackJackMenu_Create(SetMgr* casino, int minimum, int maximum, int require
     DAT_0119fe40 = minimum;
     DAT_0119fe3c = maximum;
     DAT_011d9054 = 0;
-    Node129* node = ((Player129*)DAT_011dea3c)->PlayerCharacter_GetCasinoDataList();
+    Node129* node = ((Player129*)pPlayer)->PlayerCharacter_GetCasinoDataList();
     while (node && *node->FUN_006815c0())
     {
         if (((Casino129*)DAT_011d9058)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == (*node->FUN_006815c0())->id)
@@ -3006,18 +3006,18 @@ Tile* BlackJackMenu_Create(SetMgr* casino, int minimum, int maximum, int require
         FUN_00733f50* entry = new FUN_00733f50;
         entry->id = ((Casino129*)DAT_011d9058)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
         entry->amount = 0;
-        node = ((Player129*)DAT_011dea3c)->PlayerCharacter_GetCasinoDataList();
+        node = ((Player129*)pPlayer)->PlayerCharacter_GetCasinoDataList();
         if (!node || node->FUN_008256d0())
             node->FUN_00726c60(entry);
         else
             node->FUN_005ae3d0(entry);
         DAT_011d9054 = entry;
     }
-    if (((Player129*)DAT_011dea3c)->IsCasinoAntiCheat())
+    if (((Player129*)pPlayer)->IsCasinoAntiCheat())
     {
         char message[260];
         BSsprintf(message, 260, DAT_01070c58, DAT_011d451c.FUN_00403df0(),
-                     ((Player129*)DAT_011dea3c)->GetAntiCheatTimeRemaining());
+                     ((Player129*)pPlayer)->GetAntiCheatTimeRemaining());
         DispatchMessageToSink(message, 0, DAT_01049638, 0, DAT_010162c0, 0);
         BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(DAT_01025cc4, 0x121).Play(false);
         return 0;
@@ -3030,7 +3030,7 @@ Tile* BlackJackMenu_Create(SetMgr* casino, int minimum, int maximum, int require
         BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(DAT_01025cc4, 0x121).Play(false);
         return 0;
     }
-    if (DAT_011dea3c->FUN_00575610((int)DAT_011d9058->TESCasino_GetChipType()) < DAT_0119fe40)
+    if (pPlayer->FUN_00575610((int)DAT_011d9058->TESCasino_GetChipType()) < DAT_0119fe40)
     {
         char message[260];
         BSsprintf(message, 260, DAT_011d2424.FUN_00403df0());
@@ -3061,7 +3061,7 @@ Tile* BlackJackMenu_Create(SetMgr* casino, int minimum, int maximum, int require
         if (pTile->FUN_00a011b0(0xfa7) == DAT_010704f0 || pTile->FUN_00a011b0(0xfa7) == DAT_010704e8)
             pTile->Tile_Set(0xfad, FUN_00a01530(1));
         BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName(DAT_01070bc0, 0x121).Play(false);
-        ((BlackJackMenu*)DAT_011d9050)->setting = ((Player129*)DAT_011dea3c)->mode.FUN_0066ef20(11);
+        ((BlackJackMenu*)DAT_011d9050)->setting = ((Player129*)pPlayer)->mode.FUN_0066ef20(11);
         ((BlackJackMenu*)DAT_011d9050)->bet = DAT_0119fe40;
         ((BlackJackMenu*)DAT_011d9050)->tile34->Tile_Set_00a01350((int)DAT_011d9044, DAT_011d3804.FUN_00403df0(), true);
         ((BlackJackMenu*)DAT_011d9050)->tile34->SetTraitFloat((int)DAT_011d9048, 1.0f);
@@ -3069,7 +3069,7 @@ Tile* BlackJackMenu_Create(SetMgr* casino, int minimum, int maximum, int require
         ((BlackJackMenu*)DAT_011d9050)->tile38->Tile_Set_00a01350((int)DAT_011d9044, DAT_011d3300.FUN_00403df0(), true);
         ((BlackJackMenu*)DAT_011d9050)->tile38->SetTraitFloat((int)DAT_011d9048, 1.0f);
         ((BlackJackMenu*)DAT_011d9050)
-            ->tile38->FUN_00700320((int)DAT_011d9048, DAT_011dea3c->FUN_00575610((int)DAT_011d9058->TESCasino_GetChipType()));
+            ->tile38->FUN_00700320((int)DAT_011d9048, pPlayer->FUN_00575610((int)DAT_011d9058->TESCasino_GetChipType()));
         char label[64];
         if (BSstrlen(((Casino129*)DAT_011d9058)->name.TESModel_GetModel()))
             BSsprintf(label, 64, DAT_01012058, ((Casino129*)DAT_011d9058)->name.TESModel_GetModel(),

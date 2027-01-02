@@ -869,7 +869,7 @@ struct SettingString
     const char* FUN_00403df0();
 };
 extern SettingString DAT_011d4e7c, DAT_011d3114;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 Script* TESScriptableForm_GetFormScript(TESForm*);
 void* GetHealthForm(TESForm*);
 const char* TESFullName_GetFullName(TESForm*);
@@ -935,7 +935,7 @@ void TESContainer::AddContainerToReference(TESObjectREFR* apRef, bool abSilent)
             }
             node = node->FUN_00726070();
         }
-        if (last == DAT_011dea3c && actor && !abSilent)
+        if (last == pPlayer && actor && !abSilent)
         {
             BSStringT<char> text;
             if (actor->count > 1)
@@ -958,11 +958,11 @@ void TESContainer::AddContainerToReference(TESObjectREFR* apRef, bool abSilent)
             case 115:
             case 116:
                 QueueUIMessage(text.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_giftbox.dds",
-                               abSilent ? 0 : DAT_011dea3c->Actor_GetPickUpSoundName(actor->form, 1, 0), 2.0f, false);
+                               abSilent ? 0 : pPlayer->Actor_GetPickUpSoundName(actor->form, 1, 0), 2.0f, false);
                 break;
             case 24:
                 QueueUIMessage(text.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_giftbox.dds",
-                               abSilent ? 0 : DAT_011dea3c->Actor_GetPickUpSoundName(actor->form, 1, 0), 2.0f, false);
+                               abSilent ? 0 : pPlayer->Actor_GetPickUpSoundName(actor->form, 1, 0), 2.0f, false);
                 break;
             }
         }
@@ -1458,7 +1458,7 @@ struct WeaponFormOps
 
 extern RecipeMenuState* DAT_011d8e90;
 extern ActiveRecipe* DAT_011d8e94;
-extern FUN_004f2770_Class* _g_thePlayer;
+extern FUN_004f2770_Class* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern float DAT_01030ff0;
 extern float DAT_010162c0;
 extern const char str_0101c178[];
@@ -1529,7 +1529,7 @@ void CraftRecipe(int count)
                                     if (actor != 0 && actor->Actor_GetCurrentWeapon() != 0)
                                     {
                                         isCurrentAmmo =
-                                            (((WeaponFormOps*)actor->Actor_GetCurrentWeapon())->TESObjectWEAP_GetCurrentAmmo(_g_thePlayer) ==
+                                            (((WeaponFormOps*)actor->Actor_GetCurrentWeapon())->TESObjectWEAP_GetCurrentAmmo(pPlayer_View) ==
                                              (*node->FUN_006815c0())->FUN_00726070());
                                     }
                                     if (itemForm->FUN_00401170() == 0x28)
@@ -1611,7 +1611,7 @@ void CraftRecipe(int count)
                                                  DAT_011d4e7c.FUN_00403df0());
                                 }
                                 QueueUIMessage(msgStr.String(), 0, str_0101c140,
-                                               _g_thePlayer->Actor_GetPickUpSoundName(itemForm, 1, 0), DAT_010162c0, 0);
+                                               pPlayer_View->Actor_GetPickUpSoundName(itemForm, 1, 0), DAT_010162c0, 0);
                             }
                             node = node->FUN_00726070();
                         }

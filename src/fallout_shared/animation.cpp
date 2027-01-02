@@ -2756,7 +2756,7 @@ struct FUN_00495740_shell : public Animation
 
 
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct AnimGroupInfo
 {
     const char* name;
@@ -2791,7 +2791,7 @@ unsigned short FUN_00495740_shell::ResolveAnimGroup(unsigned short asAnimGroup, 
             return sreturnGroup;
     }
 
-    if (((Animation*)this)->pActorRef == g_thePlayer && (Animation*)this == g_thePlayer->GetAnimation(true) &&
+    if (((Animation*)this)->pActorRef == pPlayer && (Animation*)this == pPlayer->GetAnimation(true) &&
         (asAnimGroup & 0x7000))
     {
         switch (DAT_011977d8[asAnimGroup & 0xff].sequenceType)
@@ -4095,7 +4095,7 @@ struct FUN_00451530_shell
 {
     bool TES_CellTestRunning();
 };
-extern PC_00605d70* g_thePlayer;
+extern PC_00605d70* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern GlobalObject_0045cfe0 g_011c5778;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 extern FUN_00451530_shell* g_TES;
@@ -4107,13 +4107,13 @@ bool FUN_00490e60_shell::ShouldQueueAnimations()
 {
     bool bqueueAnims = false;
     bqueueAnims = true;
-    if (!g_thePlayer || !g_thePlayer->GetNode(false) || !*g_011c5778.Int())
+    if (!pPlayer || !pPlayer->GetNode(false) || !*g_011c5778.Int())
     {
         bqueueAnims = false;
     }
-    else if ((NiNode*)(unsigned int)*(Flt*)((char*)this + 8) == g_thePlayer->GetNode(false) ||
-             (NiNode*)(unsigned int)*(Flt*)((char*)this + 8) == g_thePlayer->GetNode(true) ||
-             *(const _FUN_00822510_Class*)((char*)this + 8) == g_thePlayer->PlayerCharacter_GetInventory3D())
+    else if ((NiNode*)(unsigned int)*(Flt*)((char*)this + 8) == pPlayer->GetNode(false) ||
+             (NiNode*)(unsigned int)*(Flt*)((char*)this + 8) == pPlayer->GetNode(true) ||
+             *(const _FUN_00822510_Class*)((char*)this + 8) == pPlayer->PlayerCharacter_GetInventory3D())
     {
         if (!AnimationInterfaceView::IsMenuActive((AnimationInterfaceView::enumMenus)0x40c, 0))
             bqueueAnims = false;
@@ -5647,7 +5647,7 @@ extern IntSettingStub g_011c5778;
 extern GlobalObject_0044f440 g_011c5724;
 extern unsigned int DAT_011c56e8;
 extern bool DAT_011e0783;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TESAnimGroupActionEntry DAT_011977e4[];
 extern "C" const NiRTTI g_011f36ec;
 extern GlobalObjectO2_00a7b610 g_011f36fc;
@@ -5702,8 +5702,8 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
             if (((Actor*)pActorRef)->IsWeaponDrawn())
             {
                 PlayGroupEx(sQueuedReloadGroup, 1, -1, -1);
-                if (ownerObject == g_thePlayer)
-                    ((PlayerStub*)g_thePlayer)->QueueReloadGroup(sQueuedReloadGroup, true);
+                if (ownerObject == pPlayer)
+                    ((PlayerStub*)pPlayer)->QueueReloadGroup(sQueuedReloadGroup, true);
                 Actor* pReloader = (Actor*)ownerObject;
                 bool bSpecial = false;
                 if (pReloader->GetCurrentAIProcess())
@@ -5940,7 +5940,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
                             BaseProcess* pProcess = pRefActor->GetCurrentAIProcess();
                             if (pProcess)
                             {
-                                if ((Actor*)pRefActor != (Actor*)g_thePlayer)
+                                if ((Actor*)pRefActor != (Actor*)pPlayer)
                                     pProcess->AddPostAnimAction((BaseProcess::PostAnimAction)0x4000);
                                 else
                                     ((AnimationActorOperations*)pRefActor)->ClearQueuedAttack();
@@ -5991,7 +5991,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
                     action[i] = (ANIM_GROUP_ACTION)(action[i] + 1);
                 if (action[i] == 2 && pRefActor && pRefActor->GetCurrentAIProcess() &&
                     ((pRefActor->GetCurrentAIProcess()->GetSustainedFire() && pRefActor->GetAnimAction_008a7570() == 2) ||
-                     (pActorRef == g_thePlayer && DAT_011f2250.GetFlags() == 4 &&
+                     (pActorRef == pPlayer && DAT_011f2250.GetFlags() == 4 &&
                       DAT_011f2250.GetTarget())) &&
                     pSequence->GetAnimGroup()->GetActionTime(2) >= afPrevTimes[i])
                 {
@@ -6260,7 +6260,7 @@ void FUN_00491180_shell::Animation_Update(TESObjectREFR* ownerObject, float fSec
     if (!bTalks)
     {
         if (!((AccumRootStub*)(NiNode*)pAnimRoot)->IsCulled() ||
-            (this == ((PlayerStub*)g_thePlayer)->GetAnimationEx(true) && IsVATSCameraActive()))
+            (this == ((PlayerStub*)pPlayer)->GetAnimationEx(true) && IsVATSCameraActive()))
         {
             for (i = 0; i < 8; i++)
             {
@@ -6712,7 +6712,7 @@ struct BlendMain
     bool TES_CellTestRunning();
 };
 extern BlendMain* DAT_011dea10;
-extern BlendActor* DAT_011dea3c;
+extern BlendActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern const double DAT_0101db88, DAT_01011588, DAT_01016408;
 extern const float DAT_01016248;
 extern const char DAT_0101dc58[], DAT_0101dbe8[], DAT_0101db90[];
@@ -6819,7 +6819,7 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
     {
         if (section3 == 4 || section3 == 5 || section3 == 6)
         {
-            if (actor == DAT_011dea3c && this == DAT_011dea3c->FUN_00950a60(1))
+            if (actor == pPlayer && this == pPlayer->FUN_00950a60(1))
             {
                 apSeq->NiControllerSequence_SetSequenceWeight(section3 == 4 ? 1.0f : 0.0f);
             }
@@ -6852,11 +6852,11 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
             apSeq->SetNegatedGlobal();
             return apSeq;
         }
-        if (Interface_IsInMenuMode() && node.Modelloader_GetReferencedThis() == DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(0) && !DAT_011de45c->FUN_0047c850() &&
+        if (Interface_IsInMenuMode() && node.Modelloader_GetReferencedThis() == pPlayer->PlayerCharacter_Get3D_00950bb0(0) && !DAT_011de45c->FUN_0047c850() &&
             !DAT_011f2250.FUN_0044ddc0())
         {
         }
-        else if (Interface_IsInPipboyMenu() && node.Modelloader_GetReferencedThis() == DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(1) && type4 == 1 &&
+        else if (Interface_IsInPipboyMenu() && node.Modelloader_GetReferencedThis() == pPlayer->PlayerCharacter_Get3D_00950bb0(1) && type4 == 1 &&
                  aeSection == 0 && previous2)
         {
             Animation_ClearGroup(originalSection, 0.0f);
@@ -6876,7 +6876,7 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
         {
             if (state != 1)
             {
-                if (actor != DAT_011dea3c && section3 == 1)
+                if (actor != pPlayer && section3 == 1)
                     return 0;
                 Animation_ClearGroup(originalSection, 0.0f);
                 previous2 = 0;
@@ -6893,7 +6893,7 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
         }
         groups[section3] = asNewGroup;
         sequences[section3] = apSeq;
-        if ((!Interface_IsInMenuMode() || node.Modelloader_GetReferencedThis() != DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(0)) && apSeq && previous2)
+        if ((!Interface_IsInMenuMode() || node.Modelloader_GetReferencedThis() != pPlayer->PlayerCharacter_Get3D_00950bb0(0)) && apSeq && previous2)
         {
             BlendGroupPtr newGroup3(apSeq->FUN_0048f7f0());
             BlendGroupPtr oldGroup(previous2->FUN_0048f7f0());
@@ -6929,9 +6929,9 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
             priority = apSeq->FUN_0048f7f0()->GetMaxOfTwoBytes();
         if (priority)
             duration = priority / DAT_0101db88;
-        if ((Interface_IsInMenuMode() && node.FUN_00822510(DAT_011dea3c->PlayerCharacter_GetInventory3D())) || Interface_IsMenuIDVisible(1036, 0))
+        if ((Interface_IsInMenuMode() && node.FUN_00822510(pPlayer->PlayerCharacter_GetInventory3D())) || Interface_IsMenuIDVisible(1036, 0))
             duration = *DAT_011c5740.Setting_Float_00403e20();
-        if (type4 >= 177 && type4 <= 199 && previous2 && owner2 != DAT_011dea3c && duration < DAT_01011588)
+        if (type4 >= 177 && type4 <= 199 && previous2 && owner2 != pPlayer && duration < DAT_01011588)
         {
             switch (apSeq->FUN_0048f7f0()->GetMoveAnimGroup())
             {
@@ -6945,7 +6945,7 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSeq, unsign
                 break;
             }
         }
-        if (FUN_005f2540((unsigned short)previousType) && type4 >= 173 && type4 <= 199 && owner2 == DAT_011dea3c)
+        if (FUN_005f2540((unsigned short)previousType) && type4 >= 173 && type4 <= 199 && owner2 == pPlayer)
             duration = 0.0f;
         if (force)
             duration = 0.0f;
@@ -7749,7 +7749,7 @@ struct BlendGroup : TESAnimGroup
     ANIM_GROUP_ENUM GetType() const;
 };
 bool __cdecl IsIronSightsAction(ANIM_GROUP_ENUM);
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern "C" TESDataHandler* DAT_011c3f2c;
 extern "C" int DAT_011c56fc;
 extern "C" int DAT_011c5724;
@@ -7796,7 +7796,7 @@ void FUN_004994f0_shell::Animation_BlendOut(int aeSection, bool abIronSightsTogg
         if (kIndex == 4)
         {
             allowed = false;
-            if ((GetAnimAction_008a7570(actor) == 9 || GetAnimAction_008a7570(actor) == 17) && actor != g_thePlayer && timeTmp < 0.5)
+            if ((GetAnimAction_008a7570(actor) == 9 || GetAnimAction_008a7570(actor) == 17) && actor != pPlayer && timeTmp < 0.5)
             {
                 switch (static_cast<BlendGroup*>(FUN_0048f7f0(sequence_))->GetMoveAnimGroup())
                 {
@@ -8625,7 +8625,7 @@ void SetSequenceProgress(float afPercent, NiControllerManager* apManager, NiCont
 }  // namespace fnv_0049bf10
 
 namespace fnv_004939d0 {
-extern TESObjectREFR* g_thePlayer;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 
 
@@ -8711,7 +8711,7 @@ void AnimationShell::Animation_UpdateMovementNoWorldUpdate(TESObjectREFR* apRef)
     if (reinterpret_cast<FUN_00493b90_shell*>(this)->Animation_GetMoved())
         return;
 
-    bool bOther = apRef != g_thePlayer;
+    bool bOther = apRef != pPlayer;
     bool bNearLimit2 = false;
 
     NiNode* pNode5 = apRef->GetNiNode();

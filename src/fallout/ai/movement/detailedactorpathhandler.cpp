@@ -2103,7 +2103,7 @@ extern const double DAT_01026998;
 extern double DAT_0106b798;
 extern float DAT_011a5cf4;
 extern float DAT_011a5cfc;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern unsigned int DAT_011f2aa0;
 extern GlobalObject_0044f440 g_011f2b8c;
 extern GlobalObject_0044f440 g_011f2b98;
@@ -2201,9 +2201,9 @@ void EvaluateAvoidance(Actor* apActor, PathingRequest* apRequest, unsigned int a
         }
     }
 
-    if (DetailedActorPathHandler_CheckDetection(apActor, apData, g_thePlayer, &((NiPoint3&)akStart), &kIntersectionOffset, fAheadDist, fCosThreshold,
+    if (DetailedActorPathHandler_CheckDetection(apActor, apData, pPlayer, &((NiPoint3&)akStart), &kIntersectionOffset, fAheadDist, fCosThreshold,
                      &fDistance, false))
-        apList->AppendElement(ActorAvoidanceData(g_thePlayer, fDistance));
+        apList->AppendElement(ActorAvoidanceData(pPlayer, fDistance));
 }
 }  // namespace fnv_009e5690
 
@@ -2620,7 +2620,7 @@ struct TESHelper
 };
 extern TESHelper* g_TES;
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct FUN_009e3110_t : public DetailedActorPathHandler
 {
@@ -2646,8 +2646,8 @@ bool FUN_009e3110_t::IsPathReachableToPlayer() const
     inumNodes = ((PathingSolution*)(unsigned int)*(const Flt*)&pCurrentPathingSolution)->GetObjectFlags();
     iscanNodes = iCurrentNodeIndex + 1;
     bcompareCells = true;
-    pplayerCell = (TESObjectCELL*)g_thePlayer->GetParentCell();
-    pplayerWorld = (TESWorldSpace*)g_thePlayer->GetParentWorldSpace();
+    pplayerCell = (TESObjectCELL*)pPlayer->GetParentCell();
+    pplayerWorld = (TESWorldSpace*)pPlayer->GetParentWorldSpace();
     if (!pplayerCell)
     {
         pplayerCell = g_TES->IsCellInterior();
@@ -3537,7 +3537,7 @@ struct PathHandlerOps : public ActorPathHandler
 float __cdecl GetDirectionAngle(const NiPoint3& dir);
 bool __cdecl NavMeshMath_SegmentCircleIntersection(const NiPoint3* aSegmentStart, const NiPoint3* aSegmentEnd, const NiPoint3* aCircleCenter, float afCircleRadius);
 
-extern PlayerOps_9e6ba0* g_thePlayer;
+extern PlayerOps_9e6ba0* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern Setting g_011f2b68;
 extern double DAT_01011588;
 
@@ -3551,7 +3551,7 @@ void FUN_009e6ba0_shell::UpdatePathingOrigin(PathingRequest* apRequest)
     if (!(PathingSolution*)(NiPointerOps<PathingSolution>&)((DetailedActorPathHandler*)this)->pCurrentPathingSolution ||
         !((PathingSolution*)(NiPointerOps<PathingSolution>&)((DetailedActorPathHandler*)this)->pCurrentPathingSolution)
              ->IsValid() ||
-        g_thePlayer->IsSleepingOrResting())
+        pPlayer->IsSleepingOrResting())
     {
         ((DetailedActorPathHandler*)this)->eState = 0;
         return;
@@ -4354,7 +4354,7 @@ struct UpdatePlayer
 {
     bool IsSleepingOrResting();
 };
-extern UpdatePlayer* _g_thePlayer;
+extern UpdatePlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct UpdateFloatSetting
 {
     float* Float();
@@ -4457,7 +4457,7 @@ int UpdateHandler::UpdateMovementState(float afDeltaT)
         Clear();
         return 0;
     }
-    if (_g_thePlayer->IsSleepingOrResting())
+    if (pPlayer->IsSleepingOrResting())
         return SleepingUpdate(afDeltaT);
 
     if (e->Mode() == 2)
@@ -5989,7 +5989,7 @@ extern AvoidSetting g_011f2bd0, g_011f2b1c, g_011f2b74, g_011f2b2c, g_011f2b3c, 
 struct AvoidPlayer : AvoidActor
 {
 };
-extern AvoidPlayer* g_thePlayer;
+extern AvoidPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct AvoidTime
 {
     float FUN_0084d030();
@@ -6060,14 +6060,14 @@ int AvoidHandler::UpdateAvoidance(float afDeltaT)
     {
         AvoidActor* obstacle = (AvoidActor*)contacts.GetElement(i).pActor;
         float weight = contacts.GetElement(i).fValue;
-        if (obstacle == g_thePlayer)
+        if (obstacle == pPlayer)
         {
-            if (g_thePlayer != destination)
+            if (pPlayer != destination)
             {
                 if ((AvoidPath*)path)
                 {
                     AvoidLocation end(*((AvoidPath*)path)->PathingSolution_GetLastNode()->FUN_00717e50());
-                    if (end.IsWithinDistanceOfSameLocation(&AvoidLocation(g_thePlayer, g_thePlayer->FUN_008be1b0())))
+                    if (end.IsWithinDistanceOfSameLocation(&AvoidLocation(pPlayer, pPlayer->FUN_008be1b0())))
                     {
                         if (((AvoidRequest*)request)->bhkPickData_GetPickFailed())
                             return 3;
@@ -6076,7 +6076,7 @@ int AvoidHandler::UpdateAvoidance(float afDeltaT)
                     }
                 }
                 detectionValue += weight * afDeltaT;
-                nearbyActors.Add((Actor*)g_thePlayer);
+                nearbyActors.Add((Actor*)pPlayer);
                 includesPlayer = true;
             }
         }
@@ -7401,9 +7401,9 @@ bool __cdecl DetailedActorPathHandler_CheckDetection(Ref* apActor, Group* apHand
 }
 }  // namespace fnv_009e6900
 
-__if_not_exists(_g_thePlayer)
+__if_not_exists(pPlayer)
 {
-    extern TESObjectREFR* _g_thePlayer;
+    extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 }
 extern const double _DAT_01012640;
 
@@ -7489,7 +7489,7 @@ int DetailedPathGoalUpdate::DetailedActorPathHandler_UpdateWhilePlayerWaits(int 
 
     {
 
-        ((::Actor*)pActor)->SetTarget((TESObjectREFR*)_g_thePlayer);
+        ((::Actor*)pActor)->SetTarget((TESObjectREFR*)pPlayer);
 
         return 0;
 

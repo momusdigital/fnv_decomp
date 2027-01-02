@@ -616,7 +616,7 @@ int __cdecl SPECIALBookMenu_GetClassStatic()
     return (int)1060u;
 }
 
-extern char* DAT_011dea3c;
+extern char* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern int* DAT_011daa38;
 
 struct FUN_007ca700_Virt
@@ -651,7 +651,7 @@ bool __cdecl InterfaceManager_Has360Controller();
 void __cdecl Object_UpdateFields_007ca700(void* pObject)
 {
     int iValue = *(int*)((char*)pObject + 0x24);
-    if (((FUN_007ca700_Virt*)(DAT_011dea3c + 0xa4))->v07(iValue) > 1)
+    if (((FUN_007ca700_Virt*)(pPlayer + 0xa4))->v07(iValue) > 1)
     {
         ((FUN_00559450_Owner*)((char*)pObject + 8))->Modelloader_GetReferencedThis(0)->FUN_00450f90();
     }
@@ -1251,7 +1251,7 @@ class CA4D0Player
     int unkA0;
     CA4D0AVOwner m_kAVOwner;
 };
-extern CA4D0Player* g_pkCA4D0Player;
+extern CA4D0Player* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkCA4D0Player)
 
 class CA4D0Title
 {
@@ -1446,7 +1446,7 @@ struct CA4D0Entry
 // pdb locals: iav
 void __cdecl UpdateEntryRankText(CA4D0Entry* pkEntry)
 {
-    int m_iRank = g_pkCA4D0Player->m_kAVOwner.GetRank(pkEntry->m_iActorValue);
+    int m_iRank = pPlayer_View->m_kAVOwner.GetRank(pkEntry->m_iActorValue);
     pkEntry->m_pkTile->SetText(0, 0, g_pkCA4D0RankData->m_akTitles[m_iRank].GetText());
 }
 
@@ -1482,7 +1482,7 @@ struct CsParam
     int unk20;
     int unk24;
 };
-extern char* DAT_011dea3c;
+extern char* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // @fnv 0x007ca7a0
 // src: GUESS 0x007ca7a0 (confidence: low)
@@ -1492,7 +1492,7 @@ extern char* DAT_011dea3c;
 void __cdecl Object_UpdateFields_007ca7a0(CsParam* param_1)
 {
     int iValue = param_1->unk24;
-    if (((CsVObj*)(DAT_011dea3c + 0xa4))->vf07(iValue) < 10 &&
+    if (((CsVObj*)(pPlayer + 0xa4))->vf07(iValue) < 10 &&
         (DAT_011daa38 == 0 || SPECIALBookMenu_GetTotalPointsUsed(DAT_011daa38) < *(int*)((char*)DAT_011daa38 + 0x58)))
     {
         param_1->sub08.Modelloader_GetReferencedThis(0)->FUN_00450f90();
@@ -2066,14 +2066,14 @@ void __cdecl Object_ProcessAndReturnValue_007ca960(void* apSelf)
     int m_uiSoundID = ((int*)apSelf)[9];
     if (m_uiSoundID != -1)
     {
-        int iCount = ((FUN_007ca960_Owner*)DAT_011dea3c)->kSub.v07(m_uiSoundID);
+        int iCount = ((FUN_007ca960_Owner*)pPlayer)->kSub.v07(m_uiSoundID);
         if (iCount > 1)
         {
             BSSoundHandle kSound;
             kSound = BSAudio::GetSingleton()->BSAudio_GetSoundHandleByEditorName("OBJBookSpecialNumber", 0x121);
             kSound.Play(false);
         }
-        ((FUN_007ca960_Owner*)DAT_011dea3c)->PlayerCharacter_SetActorBaseValue(m_uiSoundID, BSMAX_00647b70(iCount - 1, 1));
+        ((FUN_007ca960_Owner*)pPlayer)->PlayerCharacter_SetActorBaseValue(m_uiSoundID, BSMAX_00647b70(iCount - 1, 1));
     }
     ((BookMenu*)DAT_011daa38)->SPECIALBookMenu_RefreshPage();
 }

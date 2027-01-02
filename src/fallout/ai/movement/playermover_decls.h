@@ -11,7 +11,7 @@ class Animation
     NiControllerSequence* GetControllerSequence(int);
     void BlendOut(int, bool);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #include "../../../../include/SETTING_VALUE.h"
 #include "../../../../include/SettingT_GameSettingCollection_.h"
 extern SettingT_GameSettingCollection_ DAT_011cdf28;

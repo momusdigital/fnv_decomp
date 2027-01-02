@@ -126,7 +126,7 @@ class hkpCharacterContext
 float BSTimer_QGlobalTimeMultiplierTarget();
 
 extern TimeGlobal g_timeGlobal;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern VATS DAT_011f2250;
 extern bool DAT_011f21d0;
 extern SettingT_GameSettingCollection_ DAT_011cf374;

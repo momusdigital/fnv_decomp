@@ -42,7 +42,7 @@ class ChallengeManager
 class INISettingCollection;
 extern SettingT<INISettingCollection> DAT_011cb4d4;
 class PlayerCharacter;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 class TopicMenuController
 {

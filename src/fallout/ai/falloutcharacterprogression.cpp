@@ -148,7 +148,7 @@ struct Snd_
     void FUN_00ad7fa0(char const*, int);
 };
 // The shared audio header does not yet declare FUN_00ad7fa0(const char*, int).
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void __cdecl Interface_CreateLevelUpMenu();
 // If the flag is set, plays the UILevelUp sound, raises the player's actor base level by one and calls FUN_00706270.
 // @fnv 0x008d5210
@@ -158,7 +158,7 @@ void Flt::LevelUpPlayer()
     if (!*(unsigned char*)(unsigned int)(*this))
         return;
     BSAudio::GetSingleton()->FUN_00ad7fa0("UILevelUp", 0x121);
-    ((TESActorBaseData*)((char*)g_thePlayer->Actor::GetActorBase() + 0x30))->SetLevel(g_thePlayer->Actor::GetLevel() + 1);
+    ((TESActorBaseData*)((char*)pPlayer_View2->Actor::GetActorBase() + 0x30))->SetLevel(pPlayer_View2->Actor::GetLevel() + 1);
     Interface_CreateLevelUpMenu();
 }
 }  // namespace fnv_008d5210
@@ -173,13 +173,13 @@ struct PC7d
 {
     void TESForm_SaveGameDataOLD(unsigned int, int);
 };
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // @fnv 0x008d5510
 // src: GUESS 0x008d5510 (confidence: medium)
 void Flt::SaveValueAndFollowingBytes(int aiUnused)
 {
-    g_thePlayer->TESForm_SaveGameDataOLD((unsigned int)*this, 1);
-    g_thePlayer->TESForm_SaveGameDataOLD((unsigned int)*this + 4, 4);
+    pPlayer_View2->TESForm_SaveGameDataOLD((unsigned int)*this, 1);
+    pPlayer_View2->TESForm_SaveGameDataOLD((unsigned int)*this + 4, 4);
 }
 
 namespace fnv_008d5550 {
@@ -193,16 +193,16 @@ struct PC7d
 {
     void TESForm_LoadGameDataOLD(unsigned int, int);
 };
-extern PC7d* g_thePlayer;
-// Calls FUN_00484d00 on g_thePlayer twice, passing the value of *this and *this + 4 with sizes 1 and 4.
+extern PC7d* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
+// Calls FUN_00484d00 on pPlayer_View2 twice, passing the value of *this and *this + 4 with sizes 1 and 4.
 // @fnv 0x008d5550
 // src: COMMUNITY 0x008d5550
 // pdb: CharacterProgression::LoadGame | FalloutCharacterProgression.obj | debug, call graph, low
 // pdb params: aiFlags, aiCurrentFlags
 void Flt::CharacterProgression_LoadGameTES(int, int)
 {
-    g_thePlayer->TESForm_LoadGameDataOLD((unsigned int)*this, 1);
-    g_thePlayer->TESForm_LoadGameDataOLD((unsigned int)*this + 4, 4);
+    pPlayer_View2->TESForm_LoadGameDataOLD((unsigned int)*this, 1);
+    pPlayer_View2->TESForm_LoadGameDataOLD((unsigned int)*this + 4, 4);
 }
 }  // namespace fnv_008d5550
 
@@ -227,7 +227,7 @@ struct FUN_008d55e0_shell
     bool CharacterProgressionData_CheckCanLevelUp(int);
 };
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 extern TESDataHandler* g_dataHandler;
 
@@ -253,7 +253,7 @@ extern G7d1 g_011e0a30;
 void CharacterProgression::CharacterProgression_FinishLevelUp()
 {
     using namespace fnv_008d5270;
-    if (!((fnv_008d5270::FUN_008d55e0_shell*)pData.operator->())->CharacterProgressionData_CheckCanLevelUp(_g_thePlayer->Actor::GetLevel() + 1))
+    if (!((fnv_008d5270::FUN_008d55e0_shell*)pData.operator->())->CharacterProgressionData_CheckCanLevelUp(pPlayer_View->Actor::GetLevel() + 1))
     {
         *(char*)pData.operator->() = 0;
         g_dataHandler->UpdateAutoCalcNPCs();
@@ -264,7 +264,7 @@ void CharacterProgression::CharacterProgression_FinishLevelUp()
         }
         if (g_011e0a30.GetBoolValue())
         {
-            _g_thePlayer->ExportProgressData(0);
+            pPlayer_View->ExportProgressData(0);
         }
     }
 }
@@ -275,7 +275,7 @@ using ::PlayerCharacter;
 
 void __cdecl StatsMenu_UpdatePlayerName();
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 struct FUN_008d5300_shell
 {
@@ -288,7 +288,7 @@ struct FUN_008d5300_shell
 // pdb locals: irequiredXP, pinfo, idelta, pdata, icurrentXP
 void FUN_008d5300_shell::SetPlayerLevel(int aLevel)
 {
-    if (aLevel == _g_thePlayer->Actor::GetLevel())
+    if (aLevel == pPlayer_View->Actor::GetLevel())
         return;
 
     int currentXP;
@@ -296,11 +296,11 @@ void FUN_008d5300_shell::SetPlayerLevel(int aLevel)
     int diff;
 
     {
-        CharacterProgression* prog = (CharacterProgression*)reinterpret_cast<::PlayerCharacter*>(_g_thePlayer)->GetCharacterProgressionInfo();
+        CharacterProgression* prog = (CharacterProgression*)reinterpret_cast<::PlayerCharacter*>(pPlayer_View)->GetCharacterProgressionInfo();
         data = (char*)prog->pData.operator->();
     }
 
-    currentXP = reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(_g_thePlayer) + 0xa4)->GetActorValue((ActorValue::Index)0x18);
+    currentXP = reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer_View) + 0xa4)->GetActorValue((ActorValue::Index)0x18);
 
     {
         int reqXP = ActorValueUtility_falloutcharacterprogression::GamePlayFormulas_GetRequiredExperiencePoints(aLevel - 1);
@@ -308,12 +308,12 @@ void FUN_008d5300_shell::SetPlayerLevel(int aLevel)
     }
 
     data[8] = 1;
-    _g_thePlayer->ModActorValueInt((ActorValue::Index)0x18, diff, 0);
+    pPlayer_View->ModActorValueInt((ActorValue::Index)0x18, diff, 0);
     data[8] = 0;
     data[0] = 0;
     *(int*)(data + 4) = ActorValueUtility_falloutcharacterprogression::GamePlayFormulas_GetRequiredExperiencePoints(aLevel + 1);
 
-    ((TESActorBaseData*)((char*)reinterpret_cast<::Actor*>(_g_thePlayer)->GetActorBase() + 0x30))->SetLevel(aLevel);
+    ((TESActorBaseData*)((char*)reinterpret_cast<::Actor*>(pPlayer_View)->GetActorBase() + 0x30))->SetLevel(aLevel);
     reinterpret_cast<CharacterProgression*>(this)->CharacterProgression_FinishLevelUp();
     StatsMenu_UpdatePlayerName();
     StatsMenu::UpdatePlayerTitle();
@@ -336,7 +336,7 @@ struct FUN_008d55e0_shell
     bool CharacterProgressionData_CheckCanLevelUp(int);
 };
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // @fnv 0x008d53f0
 // src: COMMUNITY 0x008d53f0
@@ -348,16 +348,16 @@ void AV_XP_HandleChange(void* apTarget, int a2, int aiUnused, float afValue)
     Actor* pActor = apTarget ? (Actor*)((char*)apTarget - 0xa4) : 0;
     if (pActor && pActor->IsPlayerRef())
     {
-        CharacterProgression* prog = (CharacterProgression*)_g_thePlayer->GetCharacterProgressionInfo();
+        CharacterProgression* prog = (CharacterProgression*)pPlayer_View->GetCharacterProgressionInfo();
         if (*(bool*)((char*)prog->pData.operator->() + 8))
             return;
         if (a2 == 0x18 && afValue > _gModifierZero)
         {
             if ((int)afValue > 0)
                 HUDMainMenu_ShowExperienceMeter((int)afValue);
-            if (_g_thePlayer->Actor::GetLevel() < *g_011d0c60.Int())
+            if (pPlayer_View->Actor::GetLevel() < *g_011d0c60.Int())
                 ((FUN_008d55e0_shell*)prog->pData.operator->())
-                    ->CharacterProgressionData_CheckCanLevelUp(_g_thePlayer->Actor::GetLevel() + 1);
+                    ->CharacterProgressionData_CheckCanLevelUp(pPlayer_View->Actor::GetLevel() + 1);
         }
     }
 }

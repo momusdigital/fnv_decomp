@@ -1709,7 +1709,7 @@ unsigned int bhkCollisionFilter_GetNewSystemGroup();
 void MagicProjectile_AddTrackedProjectile(float);
 
 extern SettingObj DAT_011d1c28;
-extern Refr2* DAT_011dea3c;
+extern Refr2* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct Cls
 {
@@ -1878,7 +1878,7 @@ void Cls::MagicBallProjectile_FinishInitLoadGameTES(int aiFlags, int aiOldFlags)
     }
     Refr2* tailObjVal;
     tailObjVal = FUN_009185e0() ? FUN_009185e0()->tv11() : 0;
-    if (tailObjVal != DAT_011dea3c)
+    if (tailObjVal != pPlayer)
     {
         MagicProjectile_AddTrackedProjectile(*DAT_011d1c28.Setting_Float_00403e20());
     }

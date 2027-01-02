@@ -592,7 +592,7 @@ struct HUDProcessLists
     HUDList* GetOffset70Ptr();
 };
 
-extern PlayerCharacter* g_pHUDPlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pHUDPlayer)
 extern HUDSetting g_kHUDSetting;
 extern HUDProcessLists g_kHUDProcessLists;
 
@@ -615,7 +615,7 @@ struct FUN_00811e10 : HUDBase
 // @fnv 0x00811e10
 FUN_00811e10::~FUN_00811e10()
 {
-    if (GetTarget() != g_pHUDPlayer)
+    if (GetTarget() != pPlayer)
         _11DC778_Subtract(*g_kHUDSetting.Float());
 
     HUDList* pList = g_kHUDProcessLists.GetOffset70Ptr();
@@ -1215,7 +1215,7 @@ struct AimOwner
 
 float __cdecl AimAtan2(float fNumerator, float fDenominator);
 
-extern PlayerCharacter* g_pAimPlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pAimPlayer)
 extern double g_dAimZero;
 
 struct AimProjectile
@@ -1287,7 +1287,7 @@ bool AimProjectile::UpdateProjectileAimNode()
 
     if (pSource && aPTarget && (AimNode*)m_pController)
     {
-        if (GetField90Float() < 0.5 && pActor2 == reinterpret_cast<AimFullActor*>(g_pAimPlayer) && !g_pAimPlayer->PlayerCharacter_Is3rdPerson())
+        if (GetField90Float() < 0.5 && pActor2 == reinterpret_cast<AimFullActor*>(pPlayer) && !pPlayer->PlayerCharacter_Is3rdPerson())
         {
             AimPoint3 kPos = *pSource->GetWorldTranslate();
             ((AimNode*)m_pController)->SetLocalTranslate(kPos);
@@ -1948,7 +1948,7 @@ struct Clock
 
 extern Clock DAT_011d1758;
 
-extern GameObject* DAT_011dea3c;
+extern GameObject* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 extern GameObject* __cdecl FindFirstCollisionObject(int);
 
@@ -2132,7 +2132,7 @@ void Root::UpdatePending(int aiFlags, int aiOldFlags)
 
     GameObject* candidate = FUN_009185e0() ? FUN_009185e0()->child() : 0;
 
-    if (candidate != DAT_011dea3c)
+    if (candidate != pPlayer_View)
     {
 
         MagicProjectile_AddTrackedProjectile(*DAT_011d1758.Setting_Float_00403e20());
@@ -2514,7 +2514,7 @@ class AEActor : public AERefr
 };
 
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct AEFlags
 {
@@ -2647,7 +2647,7 @@ void AEProjectile::Impact(AEPoint3 aContactPoint, int apTargetBody, AERefr* apCo
 
     if (apCollidee)
     {
-        if (apCollidee != reinterpret_cast<AERefr*>(g_thePlayer) || g_thePlayer->PlayerCharacter_Is3rdPerson())
+        if (apCollidee != reinterpret_cast<AERefr*>(pPlayer) || pPlayer->PlayerCharacter_Is3rdPerson())
         {
             m_pkSource = apCollidee;
             AENode* pkTargetNode = m_pkSource->GetNode3D();

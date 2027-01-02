@@ -1418,7 +1418,7 @@ struct Entry
     EntryData data;
     SndForm* pForm;
 };
-extern Ref* g_pPlayer;
+extern Ref* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pPlayer)
 extern double g_dPercent;
 extern float g_fVolume;
 extern double g_dZero;
@@ -1883,7 +1883,7 @@ struct ChallengeReward
 };
 extern ChallengeNode DAT_011cb448;
 extern GlobalObject_0045cf30 g_011cb4d4;
-extern void* DAT_011dea3c;
+extern void* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl FUN_004d5c60(int);
 int __cdecl BSsprintf(char*, int, const char*, ...);
 const char* __cdecl TESTexture_GetTextureName(ChallengeView*, int);
@@ -1909,7 +1909,7 @@ struct SoundDataHandler
 {
     TESSound* GetSound(const char*);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern SoundDataHandler* DAT_011c3f2c;
 const char* __cdecl GetStringByIndex(const char*);
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);

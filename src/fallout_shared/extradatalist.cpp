@@ -18299,7 +18299,7 @@ TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void* __cdecl GetMagicItemByNumericID(void*);
 void* __cdecl FUN_00825550(void*);
 void __cdecl ActiveEffect_InitLoadActiveEffectList(FixupStream*, FixupNode*);
-extern TESObjectREFR* DAT_011dea3c;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern unsigned int DAT_01183da0;
 extern unsigned int DAT_01183d64;
 extern unsigned int DAT_01183ee0;
@@ -18479,7 +18479,7 @@ void FixupList::FixupReferences(FixupStream* stream, TESForm* base)
                         }
                     }
                     if (stream->Version() < 0xe)
-                        ExtraDataList_RemoveFollower(DAT_011dea3c);
+                        ExtraDataList_RemoveFollower(pPlayer);
                 }
             }
             if (stream->FUN_00428110().Test(DAT_01183ef0))

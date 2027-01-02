@@ -62,7 +62,7 @@ unsigned int NiShadeProperty_GetType();
 NiAVObject* NiDynamicCast(const NiRTTI*, NiAVObject*);
 extern NiRTTI DAT_011f4428;
 extern SettingT_GameSettingCollection_ DAT_011db33c, DAT_011db34c;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 union INISettingValue
 {
     bool b;
@@ -104,45 +104,45 @@ extern SettingT_GameSettingCollection_ DAT_011db514;
 // pdb locals: pMesh, pGeometry
 void FOPipboyManager::InitButtons()
 {
-    NiAVObject* button = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton01"));
+    NiAVObject* button = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton01"));
     if (!button)
-        button = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton01:0"));
+        button = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton01:0"));
     if (button)
     {
         NiNode* node;
         node = (NiNode*)NiDynamicCast(&DAT_011f4428,
-                                      ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton01")));
+                                      ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton01")));
         if (!node)
             node = (NiNode*)NiDynamicCast(
-                &DAT_011f4428, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton01:0")));
+                &DAT_011f4428, ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton01:0")));
         m_cPipBoyButtonAvailability[0] = node->NiNode_GetAtChecked(0u);
         node = (NiNode*)NiDynamicCast(&DAT_011f4428,
-                                      ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton02")));
+                                      ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton02")));
         if (!node)
             node = (NiNode*)NiDynamicCast(
-                &DAT_011f4428, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton02:0")));
+                &DAT_011f4428, ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton02:0")));
         m_cPipBoyButtonAvailability[1] = node->NiNode_GetAtChecked(0u);
         node = (NiNode*)NiDynamicCast(&DAT_011f4428,
-                                      ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton03")));
+                                      ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton03")));
         if (!node)
             node = (NiNode*)NiDynamicCast(
-                &DAT_011f4428, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton03:0")));
+                &DAT_011f4428, ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("PipBoyButton03:0")));
         m_cPipBoyButtonAvailability[2] = node->NiNode_GetAtChecked(0u);
     }
-    button = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("StatsGlow"));
+    button = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("StatsGlow"));
     if (!button)
-        button = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("StatsGlow:0"));
+        button = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("StatsGlow:0"));
     if (button)
     {
-        spButtonGlow[0] = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("StatsGlow"));
+        spButtonGlow[0] = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("StatsGlow"));
         if (!spButtonGlow[0])
-            spButtonGlow[0] = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("StatsGlow:0"));
-        spButtonGlow[1] = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("ItemsGlow"));
+            spButtonGlow[0] = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("StatsGlow:0"));
+        spButtonGlow[1] = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("ItemsGlow"));
         if (!spButtonGlow[1])
-            spButtonGlow[1] = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("ItemsGlow:0"));
-        spButtonGlow[2] = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("DataGlow"));
+            spButtonGlow[1] = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("ItemsGlow:0"));
+        spButtonGlow[2] = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("DataGlow"));
         if (!spButtonGlow[2])
-            spButtonGlow[2] = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("DataGlow:0"));
+            spButtonGlow[2] = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("DataGlow:0"));
         SetDataGlowEnabled(false);
     }
 }
@@ -153,17 +153,17 @@ void FOPipboyManager::InitButtons()
 // pdb locals: pGeometry, ftabKnobIncrement, tmp, prn, i
 void FOPipboyManager::InitKnobs()
 {
-    NiAVObject* pObject = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("ScrollKnob"));
+    NiAVObject* pObject = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("ScrollKnob"));
     if (!pObject)
-        pObject = ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("ScrollKnob:0"));
+        pObject = ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("ScrollKnob:0"));
     if (pObject && pObject->IsSceneNode())
         m_pGaugeObjects[0] = (NiGeometry*)(pObject->IsSceneNode()->GetAt(0));
-    m_pGaugeObjects[1] = (NiGeometry*)(((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("RadNeedle")));
+    m_pGaugeObjects[1] = (NiGeometry*)(((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("RadNeedle")));
     if (!m_pGaugeObjects[1])
-        m_pGaugeObjects[1] = (NiGeometry*)(((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("RadNeedle:0")));
-    m_pGaugeObjects[2] = (NiGeometry*)(((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("TabKnob")));
+        m_pGaugeObjects[1] = (NiGeometry*)(((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("RadNeedle:0")));
+    m_pGaugeObjects[2] = (NiGeometry*)(((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("TabKnob")));
     if (!m_pGaugeObjects[2])
-        m_pGaugeObjects[2] = (NiGeometry*)(((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("TabKnob:0")));
+        m_pGaugeObjects[2] = (NiGeometry*)(((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("TabKnob:0")));
     fTabKnobPositions[0] = DAT_011db33c.Float()->f;
     fTabKnobPositions[4] = DAT_011db34c.Float()->f;
     float fStep = (fTabKnobPositions[4] - fTabKnobPositions[0]) / 4.0;
@@ -172,7 +172,7 @@ void FOPipboyManager::InitKnobs()
     fKnobPositions[2] = fTabKnobPositions[0];
     fKnobTargets[2] = fTabKnobPositions[0];
     fKnobRates[2] = 0.0f;
-    fKnobTargets[1] = g_thePlayer ? 1.5707963267948966 - g_thePlayer->GetCurrentActorValue((ActorValue::Index)54) /
+    fKnobTargets[1] = pPlayer ? 1.5707963267948966 - pPlayer->GetCurrentActorValue((ActorValue::Index)54) /
                                                                     StatsMenu::GetChartScale() * 3.1415927410125732
                                          : 0.0;
     fKnobPositions[1] = fKnobTargets[1];
@@ -198,7 +198,7 @@ void FOPipboyManager::InitKnobs()
 void FOPipboyManager::OnMenuOpen()
 {
     NiNode* screenNode;
-    if (DAT_011db2cc.Bool()[0] && !IsUnk28Set() && g_thePlayer && g_thePlayer->GetNode(true))
+    if (DAT_011db2cc.Bool()[0] && !IsUnk28Set() && pPlayer && pPlayer->GetNode(true))
     {
         {
             struct Screens
@@ -210,10 +210,10 @@ void FOPipboyManager::OnMenuOpen()
             screenObjects.firstPerson = 0;
             screenNode = 0;
             screenNode = (NiNode*)NiDynamicCast(
-                &DAT_011f4428, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen")));
+                &DAT_011f4428, ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen")));
             if (!screenNode)
                 screenNode = (NiNode*)NiDynamicCast(
-                    &DAT_011f4428, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen:0")));
+                    &DAT_011f4428, ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen:0")));
             FORenderedMenu::OnMenuOpen();
             SetTarget_00705fc0(PipboyInterface::InterfaceManager_GetSingleton()->GetRoot());
             if (screenNode)
@@ -224,11 +224,11 @@ void FOPipboyManager::OnMenuOpen()
             else
             {
                 screenObjects.firstPerson = NiDynamicCast(
-                    &DAT_011f4acc, ((const NiNode*)g_thePlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen:0")));
+                    &DAT_011f4acc, ((const NiNode*)pPlayer->GetNode(true))->GetObjectByName(NiFixedString("pipboyscreen:0")));
                 if (screenObjects.firstPerson)
                     spPipboyRoot = screenObjects.firstPerson->GetParent();
             }
-            NiTexturingProperty_Map_SetTexture(g_thePlayer->GetNode(true));
+            NiTexturingProperty_Map_SetTexture(pPlayer->GetNode(true));
             if (screenNode)
             {
                 screenObjects.thirdPerson = NiDynamicCast(&DAT_011f4acc, screenNode->NiNode_GetAtChecked(0u));
@@ -613,13 +613,13 @@ void PipboyAnimationMethods::FOPipboyManager_UpdateIdleAnims()
         return;
     if (((FUN_00424940_shell*)PipboyInterface::InterfaceManager_GetSingleton())->InterfaceManager_GetMenuMode() == 4)
         return;
-    panim = (Animation*)((const ::PlayerCharacter*)g_thePlayer)->GetAnimation(true);
+    panim = (Animation*)((const ::PlayerCharacter*)pPlayer)->GetAnimation(true);
     pIdleSequence = (BSAnimGroupSequence*)panim->GetControllerSequence(0);
     if (pIdleSequence && pIdleSequence->GetAnimGroup()->GetType() != 1 && panim->IsGroupQueued(1))
         panim->PlayGroup(1, (ACTION_FLAGS)1, -1, (ANIM_GROUP_SECTION)-1);
     panim->Animation_SkipUpdate(0x17);
-    panim->Update((Actor*)g_thePlayer, g_timeGlobal.GetStoredFloatValue(), -1.0f);
-    panim->UpdateMovement((Actor*)g_thePlayer);
+    panim->Update((Actor*)pPlayer, g_timeGlobal.GetStoredFloatValue(), -1.0f);
+    panim->UpdateMovement((Actor*)pPlayer);
 }
 }  // namespace fnv_007fa220
 
@@ -653,7 +653,7 @@ void FOPipboyManager::UpdatePipboyLightFade(float afTime)
     ffade = BSMAX_00404010(0.0f, ffade);
     if (fLightEffectFadeTarget == 0.0)
         ffade = 1.0f - ffade;
-    plightref = ProcessAndReturnValue_0057bd40(g_thePlayer);
+    plightref = ProcessAndReturnValue_0057bd40(pPlayer);
     if (plightref && plightref->m_pMenuLight)
         ((NiPointLight*)plightref->m_pMenuLight)->NiLight_SetDimmer(ffade);
 }
@@ -1074,7 +1074,7 @@ struct Obj
 };
 
 extern unsigned int DAT_01202d98;
-extern unsigned int DAT_011dea3c;
+extern unsigned int pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // The shared header does not yet declare this pipboy open helper.
 class PipboyOpenMethods : public FOPipboyManager
@@ -1084,7 +1084,7 @@ class PipboyOpenMethods : public FOPipboyManager
     void BSShaderAccumulator_SetRenderDecals(int a);
 };
 
-// Calls FUN_00c3dfa0(5) on DAT_01202d98, obtains an object from DAT_011dea3c, invokes v092, v282(1) and v281 on it, then FUN_007fadf0, OnMenuOpen and FUN_005db4c0(0).
+// Calls FUN_00c3dfa0(5) on DAT_01202d98, obtains an object from pPlayer_View, invokes v092, v282(1) and v281 on it, then FUN_007fadf0, OnMenuOpen and FUN_005db4c0(0).
 // @fnv 0x007fa990
 // src: XBOX_PDB 0x007fa990
 // pdb: FOPipboyManager::ResetPipBoyManager | FOPipboyManager.obj | retail, upstream name already matches, high
@@ -1092,10 +1092,10 @@ class PipboyOpenMethods : public FOPipboyManager
 void PipboyOpenMethods::FOPipboyManager_ResetPipBoyManager()
 {
     reinterpret_cast<G02d98*>(DAT_01202d98)->LoadQueuedPriority(5);
-    Obj* obj = reinterpret_cast<G11dea3c*>(DAT_011dea3c)->FUN_008d8520();
-    obj->v092(reinterpret_cast<G11dea3c*>(DAT_011dea3c));
+    Obj* obj = reinterpret_cast<G11dea3c*>(pPlayer_View)->FUN_008d8520();
+    obj->v092(reinterpret_cast<G11dea3c*>(pPlayer_View));
     obj->v282(1);
-    obj->v281(reinterpret_cast<G11dea3c*>(DAT_011dea3c));
+    obj->v281(reinterpret_cast<G11dea3c*>(pPlayer_View));
     ResetNifs();
     OnMenuOpen();
     BSShaderAccumulator_SetRenderDecals(0);

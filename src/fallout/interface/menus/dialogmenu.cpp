@@ -128,7 +128,7 @@ LocalDialogMenu::DialogState LocalDialogMenu::DialogMenu_LoadNextScreen(bool abS
             TESTopicInfo* follow;
             bool bDispositionFailure;
             follow = FindFollowupTopicInfo(DAT_011d9518, &bDispositionFailure,
-                                           reinterpret_cast<LocalDialogueItem*>(pDialogueItem)->GetInfo(), g_thePlayer,
+                                           reinterpret_cast<LocalDialogueItem*>(pDialogueItem)->GetInfo(), pPlayer,
                                            false, false);
             if (follow && topic)
             {
@@ -154,7 +154,7 @@ LocalDialogMenu::DialogState LocalDialogMenu::DialogMenu_LoadNextScreen(bool abS
                     {
                         if ((int)reinterpret_cast<TimeGlobal*>(pDialogueItem)->GetTimeStamp() > 0)
                         {
-                            g_thePlayer->RewardXP(reinterpret_cast<TimeGlobal*>(pDialogueItem)->GetTimeStamp());
+                            pPlayer->RewardXP(reinterpret_cast<TimeGlobal*>(pDialogueItem)->GetTimeStamp());
                             TopicMenuController::IncrementMiscStat(12);
                         }
                         else
@@ -180,7 +180,7 @@ LocalDialogMenu::DialogState LocalDialogMenu::DialogMenu_LoadNextScreen(bool abS
                         {
                             ActorValue::Index value = function->actorValue;
                             int required = (int)pConditionItem->GetItem()->GetComparisonValue();
-                            int current = g_thePlayer->actorValueOwner.GetActorValueAsInteger(value);
+                            int current = pPlayer->actorValueOwner.GetActorValueAsInteger(value);
                             if (current < required)
                                 TopicMenuController::IncrementMiscStat(31);
                             else
@@ -268,8 +268,8 @@ void LocalDialogMenu::DialogMenu_LoadTopicsList()
                 sprintf_s(
                     text, 512, "%s, %i", text,
                     GamePlayFormulas_GetSpeechChallengeChance(
-                        g_thePlayer->actorValueOwner.GetActorValueFloatByIndex(ActorValue::ActorValue__Index_SPEECH),
-                        m_pDialogueSpeaker->IsActor() ? (float)static_cast<ActorView*>(m_pDialogueSpeaker)->CalculateDisposition(g_thePlayer, 0)
+                        pPlayer->actorValueOwner.GetActorValueFloatByIndex(ActorValue::ActorValue__Index_SPEECH),
+                        m_pDialogueSpeaker->IsActor() ? (float)static_cast<ActorView*>(m_pDialogueSpeaker)->CalculateDisposition(pPlayer, 0)
                                                       : *DAT_011d0a24.Float(),
                         reinterpret_cast<TESTopicInfo*>(reinterpret_cast<NiAVObject*>(pTopic)->GetParent())
                             ->GetNextSpeakerType()));
@@ -290,7 +290,7 @@ void LocalDialogMenu::DialogMenu_LoadTopicsList()
                     {
                         ActorValue::Index value = function->actorValue;
                         int required = (int)cursor->GetItem()->GetComparisonValue();
-                        int current = g_thePlayer->actorValueOwner.GetActorValueAsInteger(value);
+                        int current = pPlayer->actorValueOwner.GetActorValueAsInteger(value);
                         if (current < required)
                         {
                             sprintf_s(text, 512, "%s %d/%d", text, current, required);
@@ -398,17 +398,17 @@ Tile* LocalDialogMenu::DialogMenu_Create(MobileObjectView* apSpeaker, TESTopic* 
             if (extra && extra->GetPackType() == 15)
                 DAT_011a008c = extra->GetPackageFloatValue();
         }
-        if (!pCurrentPackage || pCurrentPackage->GetPackType() != 28 || apSpeaker->vfn_2c8() != g_thePlayer)
+        if (!pCurrentPackage || pCurrentPackage->GetPackType() != 28 || apSpeaker->vfn_2c8() != pPlayer)
         {
             if (apSpeaker->IsActor() && !apSpeaker->vfn_274(true))
                 reinterpret_cast<ActorView*>(apSpeaker)->SetSpeakingState(false);
             if (apSpeaker->vfn_274(true))
             {
                 reinterpret_cast<ActorView*>(apSpeaker)->StopMoving();
-                apSpeaker->vfn_280(g_thePlayer, 0, 0, true, false, true, false, false, false);
+                apSpeaker->vfn_280(pPlayer, 0, 0, true, false, true, false, false, false);
             }
             else
-                apSpeaker->vfn_280(g_thePlayer, 0, 0, true, false, true, false, false, false);
+                apSpeaker->vfn_280(pPlayer, 0, 0, true, false, true, false, false, false);
         }
         MobileObjectView* pTopicSpeaker = apSpeaker;
         if (apSpeakas)
@@ -418,28 +418,28 @@ Tile* LocalDialogMenu::DialogMenu_Create(MobileObjectView* apSpeaker, TESTopic* 
         if (DAT_011d9510->pDialogueItem->GetFirstTopic())
             DAT_011d9518 = reinterpret_cast<TESTopicInfo*>(
                 reinterpret_cast<NiAVObject*>(DAT_011d9510->pDialogueItem->GetFirstTopic())->GetParent());
-        g_thePlayer->vfn_278(true);
+        pPlayer->vfn_278(true);
         if (apSpeaker->IsActor())
         {
             reinterpret_cast<BaseProcess*>(reinterpret_cast<PlayerQuestData*>(apSpeaker)->GetLogDate())
                 ->SetProcessTarget(reinterpret_cast<MobileObject*>(apSpeaker), 2);
             apSpeaker->vfn_278(true);
         }
-        DAT_011d9510->m_bPauseRequested = g_thePlayer->PlayerCharacter_Is3rdPerson();
+        DAT_011d9510->m_bPauseRequested = pPlayer->PlayerCharacter_Is3rdPerson();
         if (DAT_011d9510->m_eGoodbyeState != eForceGoodbye)
         {
-            g_thePlayer->Show1stPerson(true);
-            g_thePlayer->FocusOnActor(apSpeaker, 0.0f, true);
+            pPlayer->Show1stPerson(true);
+            pPlayer->FocusOnActor(apSpeaker, 0.0f, true);
         }
         if (!DAT_011d9510->m_pDialogueDepthOfFieldModifier)
         {
-            float distance = (*apSpeaker->GetPos() - *g_thePlayer->GetPos()).Length();
+            float distance = (*apSpeaker->GetPos() - *pPlayer->GetPos()).Length();
             DAT_011d9510->m_pDialogueDepthOfFieldModifier = ImageSpaceModifierInstanceDOF::CreateAndRegister(
                 distance, *originalRuntimeFloatSetting1222.Float(), ImageSpaceModifierInstanceDOF::DOF_BACK, 0.0f, 0.0f, 0.0f);
             DAT_011d9510->m_pDialogueDepthOfFieldModifier->ImageSpaceModifierInstance_SetPermanent(true);
         }
-        g_thePlayer->SetAimingWeapon(false, false, false);
-        g_thePlayer->UpdatePlayerInventory();
+        pPlayer->SetAimingWeapon(false, false, false);
+        pPlayer->UpdatePlayerInventory();
         DAT_011d9510->m_kResponseListBox.Initialize(DAT_011d9510->m_pTiles[3], "DM_TopicTemplate");
         DAT_011d9510->m_pTiles[3]->GetNamedChild("lb_scrollbar")->Set(0xFA2, 40);
         DAT_011d9510->m_pTiles[3]->GetNamedChild("lb_highlight_box")->Set(0xFA1, 40);
@@ -585,20 +585,20 @@ void LocalDialogMenu::UpdateDialog()
         {
             DAT_011f21d0 = true;
             DAT_011f21d1 = !m_bPauseRequested;
-            g_thePlayer->FocusOnActor(m_pDialogueSpeaker, 0.0f, true);
-            g_thePlayer->UpdateCamera(false, false);
+            pPlayer->FocusOnActor(m_pDialogueSpeaker, 0.0f, true);
+            pPlayer->UpdateCamera(false, false);
             m_pDialogueDepthOfFieldModifier->FUN_0063f790(0.0f);
             delete reinterpret_cast<Tile*>(reinterpret_cast<BSSimpleList<TESTopic*>*>(this)->GetNext());
             return;
         }
         break;
     }
-    if (g_thePlayer->IsInThirdPerson())
+    if (pPlayer->IsInThirdPerson())
         m_pDialogueSpeaker->vfn_264(g_timeGlobal.FUN_0084d030(), 0, false);
-    g_thePlayer->FocusOnActor(m_pDialogueSpeaker,
+    pPlayer->FocusOnActor(m_pDialogueSpeaker,
                               (float)(m_fCameraTransitionAlpha * (DAT_011a008c == 0.0 ? 1.0 : DAT_011a008c / 100.0)),
                               m_eDialogState == eCameraZoomOut);
-    g_thePlayer->UpdateCamera(false, false);
+    pPlayer->UpdateCamera(false, false);
     m_pDialogueDepthOfFieldModifier->FUN_0063f790(*originalRuntimeFloatSetting1223.Float() * m_fCameraTransitionAlpha);
 }
 
@@ -625,7 +625,7 @@ void LocalDialogMenu::DialogMenu_Close()
             speaker->GetFaceGenNodeSkinned(0)->StopMoving(false);
         speaker->MobileObject_StopCurrentDialogue();
         speaker->vfn_278(false);
-        g_thePlayer->vfn_278(false);
+        pPlayer->vfn_278(false);
         speaker->vfn_288();
         DAT_011d9514 = false;
         if (reinterpret_cast<PlayerQuestData*>(speaker)->GetLogDate())
@@ -643,8 +643,8 @@ void LocalDialogMenu::DialogMenu_Close()
                 ->UpdateActorProcess(*DAT_011cd450.Float());
         if (actor)
             actor->StopMoving();
-        g_thePlayer->UpdatePlayerState();
-        reinterpret_cast<BaseProcess*>(reinterpret_cast<PlayerQuestData*>(g_thePlayer)->GetLogDate())->RestorePreviousReference(true);
+        pPlayer->UpdatePlayerState();
+        reinterpret_cast<BaseProcess*>(reinterpret_cast<PlayerQuestData*>(pPlayer)->GetLogDate())->RestorePreviousReference(true);
         if (pInfo && runEndScript && !pInfo->IsGoodbye())
         {
             pInfo->RunResultScript(true, reinterpret_cast<MobileObject*>(speaker));
@@ -694,7 +694,7 @@ void LocalDialogMenu::HandleSelection(int aiID, Tile* apTarget)
             {
                 if ((int)reinterpret_cast<TimeGlobal*>(DAT_011d9510->pDialogueItem)->GetTimeStamp() > 0)
                 {
-                    g_thePlayer->RewardXP(reinterpret_cast<TimeGlobal*>(DAT_011d9510->pDialogueItem)->GetTimeStamp());
+                    pPlayer->RewardXP(reinterpret_cast<TimeGlobal*>(DAT_011d9510->pDialogueItem)->GetTimeStamp());
                     TopicMenuController::IncrementMiscStat(12);
                 }
                 else
@@ -717,7 +717,7 @@ void LocalDialogMenu::HandleSelection(int aiID, Tile* apTarget)
                 {
                     ActorValue::Index value = function->actorValue;
                     int required = (int)pConditionItem->GetItem()->GetComparisonValue();
-                    int current = g_thePlayer->actorValueOwner.GetActorValueAsInteger(value);
+                    int current = pPlayer->actorValueOwner.GetActorValueAsInteger(value);
                     if (current < required)
                     {
                         if (wasNew)
@@ -1116,7 +1116,7 @@ void DialogMenu_ServiceEnd(TESTopic* apTopic)
         DAT_011d9510->m_bServiceDialogue = false;
         if (apTopic)
         {
-            TESTopicInfo* info4 = ((TopicStandIn*)apTopic)->FindInfo(DAT_011d9510->m_pDialogueSpeaker, g_thePlayer);
+            TESTopicInfo* info4 = ((TopicStandIn*)apTopic)->FindInfo(DAT_011d9510->m_pDialogueSpeaker, pPlayer);
             MenuTopic* menuTopic = new MenuTopic(((TopicStandIn*)apTopic)->GetQuestForInfo(info4), apTopic, info4,
                                                  DAT_011d9510->m_pDialogueSpeaker, false);
             menuTopic->FillResponseList();

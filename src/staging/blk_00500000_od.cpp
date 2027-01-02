@@ -936,7 +936,7 @@ struct LockExtraData
 
 
 
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TESBoundObject* g_pLockpickItem;
 
 struct FUN_00516cd0_class
@@ -963,7 +963,7 @@ bool __thiscall FUN_00516cd0_class::TESObjectCONT_CanActivate(TESObjectREFR* apI
         return true;
 
     pActor = apActionRef;
-    if (apActionRef != g_thePlayer && apItemActivated->CanBeUsed(pActor, true))
+    if (apActionRef != pPlayer_View && apItemActivated->CanBeUsed(pActor, true))
         return true;
 
     pLock = 0;
@@ -2195,7 +2195,7 @@ struct PlayerSelection
     unsigned char Previous(Selector*);
     void Record(Selector*, unsigned char);
 };
-extern PlayerSelection* selectionPlayer;
+extern PlayerSelection* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: selectionPlayer)
 unsigned int DialogueRandom();
 void* FindSelection(void*, Region*, void**);
 // Picks a random unvisited entry from the selector's list, resolves it via FindSelection against the reference's region, and records the chosen index.
@@ -2219,7 +2219,7 @@ void* Selector::FindRandomSelection(Reference* apReference, int unused)
             unsigned int uiListSize = List()->Size();
             unsigned int previous = -1;
             unsigned int index = -1;
-            int size = selectionPlayer->Previous(this);
+            int size = pPlayer->Previous(this);
             while (attempts < uiListSize && !fallback)
             {
                 attempts++;
@@ -2258,7 +2258,7 @@ void* Selector::FindRandomSelection(Reference* apReference, int unused)
                 visitedMap.Set(entry, true);
             }
             if (previous != -1)
-                selectionPlayer->Record(this, (unsigned char)previous);
+                pPlayer->Record(this, (unsigned char)previous);
         }
     }
     return fallback;

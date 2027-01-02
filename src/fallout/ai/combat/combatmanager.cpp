@@ -76,7 +76,7 @@ extern "C" void ActorCombatGroup_SetQuantity();           // 0x00537e90
 class CombatCoverMap;
 
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting413;
 
 typedef ActorCombatGroup*(__thiscall* ActorGetCombatGroupProc)(Actor* actor);
@@ -288,8 +288,8 @@ void FUN_00991770_shell::CombatManager_UpdateDebugGeometry()
             ->RemoveObject(reinterpret_cast<NiAVObject*>(static_cast<unsigned int>(*reinterpret_cast<Flt*>(reinterpret_cast<char*>(this) + 0x38))));
     }
     *reinterpret_cast<NP_0081c630*>(reinterpret_cast<char*>(this) + 0x38) = 0;
-    if (!reinterpret_cast<TESObjectREFR*>(g_thePlayer)->GetParentCell() ||
-        !TESObjectCELL_GetMarkerNode(reinterpret_cast<TESObjectREFR*>(g_thePlayer)->GetParentCell()))
+    if (!reinterpret_cast<TESObjectREFR*>(pPlayer)->GetParentCell() ||
+        !TESObjectCELL_GetMarkerNode(reinterpret_cast<TESObjectREFR*>(pPlayer)->GetParentCell()))
     {
         return;
     }
@@ -305,7 +305,7 @@ void FUN_00991770_shell::CombatManager_UpdateDebugGeometry()
         {
             MobileObject* pMobileObject =
                 (i == iHighActorCount)
-                    ? reinterpret_cast<MobileObject*>(g_thePlayer)
+                    ? reinterpret_cast<MobileObject*>(pPlayer)
                     : reinterpret_cast<const MobileObjectProcessArray*>(&DAT_011e0e80.GetPosition())->GetItem(i);
             if (pMobileObject && reinterpret_cast<TESForm*>(pMobileObject)->IsActor())
             {
@@ -345,7 +345,7 @@ void FUN_00991770_shell::CombatManager_UpdateDebugGeometry()
         BSShaderManager::UpdateObjectTypeRecurse(reinterpret_cast<NiAVObject*>(static_cast<unsigned int>(
                                                      *reinterpret_cast<Flt*>(reinterpret_cast<char*>(this) + 0x38))),
                                                  false, false);
-        reinterpret_cast<NiNode*>(TESObjectCELL_GetMarkerNode(reinterpret_cast<TESObjectREFR*>(g_thePlayer)->GetParentCell()))
+        reinterpret_cast<NiNode*>(TESObjectCELL_GetMarkerNode(reinterpret_cast<TESObjectREFR*>(pPlayer)->GetParentCell()))
             ->AttachChildInAvailableSlot(reinterpret_cast<NiAVObject*>(static_cast<unsigned int>(
                                              *reinterpret_cast<Flt*>(reinterpret_cast<char*>(this) + 0x38))),
                                          true);
@@ -445,7 +445,7 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
     bool bplayCombatMusic = false;
     float fnearbyGroupCombatStrength = 0.0f;
     bool bnearbyGroupDetected = false;
-    float fplayerCombatStrength = static_cast<Actor*>(g_thePlayer)->GetCombatRating(-1.0f);
+    float fplayerCombatStrength = static_cast<Actor*>(pPlayer)->GetCombatRating(-1.0f);
     for (unsigned int i = 0; i < reinterpret_cast<NiTPrimitiveArray<ActorCombatGroup*>*>(this)->GetSize(); ++i)
     {
         ActorCombatGroup* pgroup = reinterpret_cast<NiTPrimitiveArray<ActorCombatGroup*>*>(this)->GetAt(i);
@@ -457,12 +457,12 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
             {
                 continue;
             }
-            if (pgroup->ContainsActor(reinterpret_cast<Actor*>(g_thePlayer)))
+            if (pgroup->ContainsActor(reinterpret_cast<Actor*>(pPlayer)))
             {
                 float flastDetectedTimeStampStorage;
                 reinterpret_cast<void (__thiscall*)(ActorCombatGroup*, CombatTargetTimestamp*, Actor*)>(
                     &ActorCombatGroup_GetTimestampResult)(pgroup, reinterpret_cast<CombatTargetTimestamp*>(&flastDetectedTimeStampStorage),
-                                                        reinterpret_cast<Actor*>(g_thePlayer));
+                                                        reinterpret_cast<Actor*>(pPlayer));
                 if (reinterpret_cast<CombatTargetTimestamp*>(&flastDetectedTimeStampStorage)->GetElapsedTime() <
                     originalRuntimeFloatSetting413.Float()->f)
                 {
@@ -477,7 +477,7 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
                         for (unsigned int i = 0; i < imemberCount; ++i)
                         {
                             Actor* pmember = pgroup->GetIntAt(static_cast<int>(i));
-                            if (reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&Actor_FUN_009670f0)(g_thePlayer, pmember))
+                            if (reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&Actor_FUN_009670f0)(pPlayer, pmember))
                             {
                                 CombatController* pcombatController = pmember->GetCombatController();
                                 if (pcombatController)
@@ -503,7 +503,7 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
                 if (bplayingMusic)
                 {
                     if (reinterpret_cast<int (__thiscall*)(ActorCombatGroup*, Actor*, float)>(&ActorCombatGroup_FUN_00989880)(pgroup, 
-                            reinterpret_cast<Actor*>(g_thePlayer),
+                            reinterpret_cast<Actor*>(pPlayer),
                             originalRuntimeFloatSetting485.Float()->f))
                     {
                         bplayCombatMusic = true;
@@ -512,7 +512,7 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
                 else
                 {
                     if (reinterpret_cast<int (__thiscall*)(ActorCombatGroup*, Actor*, float)>(&ActorCombatGroup_FUN_00989880)(pgroup, 
-                            reinterpret_cast<Actor*>(g_thePlayer),
+                            reinterpret_cast<Actor*>(pPlayer),
                             originalRuntimeFloatSetting484.Float()->f))
                     {
                         if (!bnearbyGroupDetected)
@@ -521,7 +521,7 @@ bool FUN_00992d90_shell::UpdateCombatMusic()
                             for (unsigned int i = 0; i < imemberCount; ++i)
                             {
                                 Actor* pmember = pgroup->GetIntAt(static_cast<int>(i));
-                                if (reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&Actor_FUN_009670f0)(g_thePlayer, pmember))
+                                if (reinterpret_cast<bool (__thiscall*)(Actor*, Actor*)>(&Actor_FUN_009670f0)(pPlayer, pmember))
                                 {
                                     bnearbyGroupDetected = true;
                                     break;
@@ -1249,7 +1249,7 @@ struct FUN_009931c0_shell : public CombatManager
     unsigned int CombatManager_GetCombatantCount(Actor*, unsigned int*);
 };
 
-extern Actor* _g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 // @fnv 0x009931c0
 // src: XBOX_RETAIL_PDB 0x009931c0
 // pdb: CombatManager::GetCombatantCount | CombatManager.obj | retail, call graph, high
@@ -1266,7 +1266,7 @@ unsigned int FUN_009931c0_shell::CombatManager_GetCombatantCount(Actor* apActor,
         if (pgroup && (!apActor || pgroup->ContainsActor(apActor)))
         {
             unsigned int igroupCount = pgroup->GetCount();
-            if (igroupCount > 0 && pgroup == _g_thePlayer->GetCombatGroup())
+            if (igroupCount > 0 && pgroup == pPlayer->GetCombatGroup())
                 igroupCount--;
             icount += igroupCount;
             if (apActor && apNumLost)
@@ -1504,15 +1504,15 @@ struct FUN_00991f80_shell : CombatManager
 // pdb locals: pnewMemberGroup, pplayerGroup, poldPlayerGroup, i, pmember
 FUN_00985d10* FUN_00991f80_shell::CombatManager_SplitPlayerCombatGroup(Actor* apMember)
 {
-    ActorCombatGroup* pGroup = g_thePlayer->GetCombatGroup();
+    ActorCombatGroup* pGroup = pPlayer->GetCombatGroup();
     reinterpret_cast<void (__thiscall*)(ActorCombatGroup*, Actor*)>(&ActorCombatGroup_RemoveActor)(pGroup, apMember);
     if (pGroup->GetCount() > 1)
     {
         ActorCombatGroup* pOldGroup = pGroup;
-        reinterpret_cast<void (__thiscall*)(ActorCombatGroup*, Actor*)>(&ActorCombatGroup_RemoveActor)(pOldGroup, (Actor*)g_thePlayer);
+        reinterpret_cast<void (__thiscall*)(ActorCombatGroup*, Actor*)>(&ActorCombatGroup_RemoveActor)(pOldGroup, (Actor*)pPlayer);
         pGroup = (ActorCombatGroup*)((FUN_00991e80_shell*)this)->CombatManager_CreateCombatGroup();
-        reinterpret_cast<bool (__thiscall*)(ActorCombatGroup*, Actor*)>(&ActorCombatGroup_AddActor)(pGroup, (Actor*)g_thePlayer);
-        ((SetCombatGroupProc_00991f80)(*(void***)g_thePlayer)[0xff])((Actor*)g_thePlayer, pGroup);
+        reinterpret_cast<bool (__thiscall*)(ActorCombatGroup*, Actor*)>(&ActorCombatGroup_AddActor)(pGroup, (Actor*)pPlayer);
+        ((SetCombatGroupProc_00991f80)(*(void***)pPlayer)[0xff])((Actor*)pPlayer, pGroup);
         pGroup->CombatGroup_CopyTargets(pOldGroup);
         for (unsigned int uStack_14 = 0; uStack_14 < pOldGroup->GetCount(); uStack_14++)
         {

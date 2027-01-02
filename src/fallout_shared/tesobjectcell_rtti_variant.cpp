@@ -117,7 +117,7 @@ class CellPlayer
   public:
     bool FUN_0094df60();
 };  // IsSleepingOrResting
-extern CellPlayer* DAT_011dea3c;
+extern CellPlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 class CellSaveLoad
 {
   public:
@@ -219,7 +219,7 @@ void TESObjectCELL::AddReference(RefX* apRef, bool abOnTop)
             {
                 if (!apRef->IsActor())
                     bQueue = true;
-                else if (!DAT_011dea3c->FUN_0094df60() && !static_cast<CellReferenceAccess*>(this)->TESObjectCELL_IsLoading())
+                else if (!pPlayer_View->FUN_0094df60() && !static_cast<CellReferenceAccess*>(this)->TESObjectCELL_IsLoading())
                     bQueue = true;
                 if (bQueue)
                 {
@@ -239,7 +239,7 @@ void TESObjectCELL::AddReference(RefX* apRef, bool abOnTop)
         else
         {
             DAT_011ca0f4.RemoveKey(apRef->GetNiNode());
-            if (apRef->IsActor() && !DAT_011dea3c->FUN_0094df60() && !DAT_011de45c->FUN_0047c850())
+            if (apRef->IsActor() && !pPlayer_View->FUN_0094df60() && !DAT_011de45c->FUN_0047c850())
             {
                 if (!AILinearTaskThreadManager_ShouldQueue3DTask())
                     apRef->Set3D(0, false);
@@ -368,7 +368,7 @@ struct RefList550
     TESObjectREFR*& FUN_006815c0();
     RefList550* FUN_00726070();
 };
-extern TESObjectREFR* g_thePlayer;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void TESObjectCELL_UpdateSeenDataForPlayer();
 // @fnv 0x0054b5b0
 // src: COMMUNITY 0x0054b5b0
@@ -381,22 +381,22 @@ void TESObjectCELL::SaveGameTest()
     while (position)
     {
         TESObjectREFR* reference = position->FUN_006815c0();
-        if (reference && reference != g_thePlayer)
+        if (reference && reference != pPlayer)
         {
             Actor* actor = dynamic_cast<Actor*>(reference);
             ContainerChanges550* changes =
                 reinterpret_cast<ContainerChanges550*>(
                     static_cast<ReferenceAccess550*>(reference)->BSFile_GetDevice()->FUN_00418520());
             if (changes)
-                changes->InventoryChanges_RemoveAllItems(reference, g_thePlayer, false, false, true, false, -1, 0);
+                changes->InventoryChanges_RemoveAllItems(reference, pPlayer, false, false, true, false, -1, 0);
             // Actor.h still declares slot 0x460 without its reference and float parameters.
             if (actor && !actor->FUN_00440da0() && !actor->FUN_00440d80())
                 reinterpret_cast<void (__thiscall*)(Actor*, TESObjectREFR*, float)>(
-                    (*reinterpret_cast<void***>(actor))[0x118])(actor, g_thePlayer, 10.0f);
+                    (*reinterpret_cast<void***>(actor))[0x118])(actor, pPlayer, 10.0f);
             if (actor && !actor->GetEssential() && !actor->FUN_00440da0() && !actor->FUN_00440d80() &&
                 !actor->HasHealth(false))
             {
-                actor->Alert(reinterpret_cast<PlayerCharacter*>(g_thePlayer), 0, 0, 0, 0, 0, 1, 0);
+                actor->Alert(reinterpret_cast<PlayerCharacter*>(pPlayer), 0, 0, 0, 0, 0, 1, 0);
                 actor->Actor_Kill(0, 0.0f);
             }
             if (static_cast<ReferenceAccess550*>(reference)->TESObjectREFR_GetLock())
@@ -1040,7 +1040,7 @@ void CellUpdateAccess::TESObjectCELL_UpdateManagedNodes(float afTime, bool abLar
                     NiColor kColor = DAT_011a9b7c;
                     LightForm* pkSource = pkLightRefTmp->FUN_00569580();
                     if (!pkSource)
-                        pkSource = ((PlayerLightView*)DAT_011dea3c)->PlayerCharacter_GetCurrentRegion();
+                        pkSource = ((PlayerLightView*)pPlayer_View)->PlayerCharacter_GetCurrentRegion();
                     if (pkSource)
                     {
                         switch (pkSource->FUN_00401170())

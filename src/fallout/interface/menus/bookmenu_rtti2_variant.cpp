@@ -378,7 +378,7 @@ struct VT_0073b0f0
     virtual void v243();
     virtual void vSlot(Obj30_0073b0f0*, int);
 };
-extern VT_0073b0f0* DAT_011dea3c;
+extern VT_0073b0f0* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct FUN_0073b0f0_cls
 {
     char _pad[0x30];

@@ -111,7 +111,7 @@ struct Master
     void MagicCaster_ExplodeRigidBody(TargetInterface* apRigidBody, NiPoint3 aSourceLoc, RangeManager* apDominantEffect, float afSpellCost);
     void MagicCaster_ExplodeActor(TargetInterface* apTargetActor, NiPoint3 aSourceLoc, RangeManager* apDominantEffect, float afSpellCost);
 };
-extern TargetInterface* DAT_011dea3c;
+extern TargetInterface* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Setting originalRuntimeFloatSetting1112;
 extern const double DAT_01012060;
 extern const double DAT_01011588;
@@ -190,15 +190,15 @@ void Master::MagicCaster_DoExplosion(NiPoint3 aSourceLoc, ListHandle* apCell, vo
                     }
                 node = node->FUN_00726070();
             }
-            if (DAT_011dea3c && DAT_011dea3c != skip && ((TargetActive)DAT_011dea3c->vtable[116])(DAT_011dea3c))
+            if (pPlayer && pPlayer != skip && ((TargetActive)pPlayer->vtable[116])(pPlayer))
             {
-                float distance = DAT_011dea3c->TESObjectREFR_GetDistanceFromPoint(&aSourceLoc);
-                if (distance <= range && !((TargetDisabled)DAT_011dea3c->vtable[139])(DAT_011dea3c, 0) &&
-                    !DAT_011dea3c->GetGhost_008ace90())
+                float distance = pPlayer->TESObjectREFR_GetDistanceFromPoint(&aSourceLoc);
+                if (distance <= range && !((TargetDisabled)pPlayer->vtable[139])(pPlayer, 0) &&
+                    !pPlayer->GetGhost_008ace90())
                 {
-                    if (CheckHealthDamageKill(DAT_011dea3c ? &DAT_011dea3c->origin94 : 0, apSpell))
+                    if (CheckHealthDamageKill(pPlayer ? &pPlayer->origin94 : 0, apSpell))
                     {
-                        MagicCaster_ExplodeActor(DAT_011dea3c, aSourceLoc, apDominantEffect, attenuation);
+                        MagicCaster_ExplodeActor(pPlayer, aSourceLoc, apDominantEffect, attenuation);
                     }
                 }
             }

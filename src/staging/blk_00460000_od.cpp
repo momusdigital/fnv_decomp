@@ -2551,7 +2551,7 @@ struct FUN_0047ead0_cls
     void TESActorBaseData_SetPCFactionFlags(int aeflag);
 };
 
-extern FUN_0047ead0_cls* DAT_011dea3c;
+extern FUN_0047ead0_cls* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // @fnv 0x0047ead0
 // src: XBOX_PDB 0x0047ead0
@@ -2568,7 +2568,7 @@ void FUN_0047ead0_cls::TESActorBaseData_SetPCFactionFlags(int aeflag)
             FUN_0047ead0_cls* vt = *(FUN_0047ead0_cls**)obj;
             if (obj != 0)
             {
-                if (((FUN_0047ead0_cls*)((char*)DAT_011dea3c->FUN_004181e0(vt, 1) + 0x30))->GetFactionRank() != -1)
+                if (((FUN_0047ead0_cls*)((char*)pPlayer->FUN_004181e0(vt, 1) + 0x30))->GetFactionRank() != -1)
                 {
                     switch (aeflag)
                     {
@@ -3269,7 +3269,7 @@ struct ArmorStub : ItemForm
 };
 
 struct PlayerStub;
-extern PlayerStub* g_thePlayer;
+extern PlayerStub* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void __cdecl ApplyPerkModifiers(int id, PlayerStub* actor, ...);
 extern double _gModifierZero;
 
@@ -3293,7 +3293,7 @@ bool __cdecl IsItemEquivalent(ItemForm* a, ItemForm* pItemB)
             else
             {
                 float fValue = 0.0f;
-                ApplyPerkModifiers(0x30, g_thePlayer, &fValue);
+                ApplyPerkModifiers(0x30, pPlayer_View, &fValue);
                 if (fValue > _gModifierZero && pItemB->FNV_GetFormType() == a->FNV_GetFormType() && !a->IsQuestItem())
                 {
                     switch (pItemB->FNV_GetFormType())

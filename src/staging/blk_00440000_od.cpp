@@ -4917,7 +4917,7 @@ struct ShutdownPlayer
     virtual void slot114();
     virtual void Reset(int, int);
 };
-extern ShutdownPlayer* _g_thePlayer;
+extern ShutdownPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct ShutdownScene
 {
     void RemoveAllLights();
@@ -4977,7 +4977,7 @@ FUN_00450770::~FUN_00450770()
     ((ShutdownDataHandler*)g_dataHandler)->TESDataHandler_SetClearingData(1);
     g_011de7b8.ZeroSixInts();
     ExteriorCellLoader_Release();
-    _g_thePlayer->Reset(0, 0);
+    pPlayer->Reset(0, 0);
     g_TESSaveLoadGame->SetLoading(false);
     field20 = 0;
     field1c = 0;

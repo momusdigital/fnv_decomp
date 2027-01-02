@@ -1186,7 +1186,7 @@ struct xPlayer
     xMid* FUN_008d8520();
     void* FUN_009306d0();
 };
-extern xPlayer* xg_player_11dea3c;
+extern xPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 struct xQty
 {
     void FUN_00537e90(unsigned int);
@@ -1283,10 +1283,10 @@ bool xCaster::CameraCaster_KeepOutOfCharacter(xRef* apController, const NiPoint3
     bool RESULT = false;
     hkVector4 POSV;
     hkVector4 DIRV;
-    if (apController->bhkCharacterController_QChaseBip() && xg_player_11dea3c && xg_player_11dea3c->FUN_008d8520() &&
-        xg_player_11dea3c->FUN_008d8520()->FUN_6d4())
+    if (apController->bhkCharacterController_QChaseBip() && pPlayer && pPlayer->FUN_008d8520() &&
+        pPlayer->FUN_008d8520()->FUN_6d4())
     {
-        NiPoint3 DIFF = arPoint - *xFUN_0045bb80(xg_player_11dea3c->FUN_008d8520()->FUN_6d4());
+        NiPoint3 DIFF = arPoint - *xFUN_0045bb80(pPlayer->FUN_008d8520()->FUN_6d4());
         if (DIFF.FUN_00457990() < *xg_11cc188.Setting_Float_00403e20())
             RESULT = true;
         return RESULT;
@@ -1294,7 +1294,7 @@ bool xCaster::CameraCaster_KeepOutOfCharacter(xRef* apController, const NiPoint3
     xFUN_004a3e00(&POSV, arPoint);
     DIRV = *static_cast<const hkVector4*>(apController->bhkCharacterProxy_GethkPosition());
     xBody* BODY = 0;
-    if (apController == xg_player_11dea3c->FUN_009306d0())
+    if (apController == pPlayer->FUN_009306d0())
     {
         BODY = m_iWordAt00.Modelloader_GetReferencedThis();
         if (POSV.getComponent(2).getReal() > DIRV.getComponent(2).getReal())

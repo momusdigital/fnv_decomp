@@ -587,7 +587,7 @@ float TermHack::BGSTerminal_GetMinSkillRequiredToHack(TESObjectREFR* apItemActiv
 
 extern "C" void ApplyPerkModifiers(int, void*, ...);
 extern double _gModifierZero;
-extern void* g_thePlayer;
+extern void* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // Checks the script's referenced object state: returns false for state 0, compares a perk modifier against _gModifierZero for state 1, and true otherwise.
 // @fnv 0x00501990
@@ -606,7 +606,7 @@ bool __cdecl BGSTerminal_IsLockedOut(Script* apRef)
             return false;
         case 1: {
             float fPerkModifier = 0.0f;
-            ApplyPerkModifiers(0x14, g_thePlayer, &fPerkModifier);
+            ApplyPerkModifiers(0x14, pPlayer_View, &fPerkModifier);
             return fPerkModifier == _gModifierZero;
         }
         default:
@@ -930,7 +930,7 @@ struct Player
     int Check(Ref*);
     void Penalize(int);
 };
-extern Player* _g_thePlayer;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 bool Interface_IsPipboyOpening();
 struct Open
 {
@@ -1056,14 +1056,14 @@ bool TerminalActivationAccess::ActivateTerminal(Ref* apItemActivated, Ref* apAct
     {
         HandleOpenAnimationFinish(reinterpret_cast<TESObjectREFR*>(apItemActivated), reinterpret_cast<TESObjectREFR*>(apActionRef));
     }
-    else if (apActionRef == (Ref*)_g_thePlayer && _g_thePlayer->Check(apItemActivated) == 4)
+    else if (apActionRef == (Ref*)pPlayer && pPlayer->Check(apItemActivated) == 4)
     {
         BSStringT<char> message;
         message.PrintfString( g_011c8394.GetString(), GetActorValueName(40), (int)Clamp(BGSTerminal_GetMinSkillRequiredToHack(apItemActivated), 1.0f));
         QueueUIMessage(message, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_angry.dds", 0, 2.0f, false);
         Audio::GetSingleton()->GetSoundHandleByEditorID("UIPopUpMessageGeneral", 0x121).Play(false);
     }
-    else if (apActionRef == (Ref*)_g_thePlayer && BGSTerminal_IsTerminalRefInUse(apItemActivated))
+    else if (apActionRef == (Ref*)pPlayer && BGSTerminal_IsTerminalRefInUse(apItemActivated))
     {
         QueueUIMessage(g_011d4810.String(), 0, 0, 0, 2.0f, false);
         return false;
@@ -1093,7 +1093,7 @@ bool TerminalActivationAccess::ActivateTerminal(Ref* apItemActivated, Ref* apAct
                 }
             }
             if (crime)
-                _g_thePlayer->Penalize((int)*originalRuntimeFloatSetting282.Float());
+                pPlayer->Penalize((int)*originalRuntimeFloatSetting282.Float());
         }
         BGSOpenCloseForm_HandleActivate(apItemActivated, apActionRef, 0);
     }
@@ -1109,7 +1109,7 @@ BGSTerminal::BGSTerminal()
 }
 
 extern float DAT_011c83c4;
-extern void* DAT_011dea3c;
+extern void* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 float* __fastcall Setting_Float_00403e20(float*);
 unsigned short __fastcall GetLevel_0087f9f0(void*);
 
@@ -1125,7 +1125,7 @@ int __thiscall TerminalStateAccess::BGSTerminal_GetHackDifficultyLockLevel(TESOb
     if (IsFlagSet())
     {
         unsigned int level =
-            apRef ? apRef->GetReferenceLevel(false) : GetLevel_0087f9f0(DAT_011dea3c);
+            apRef ? apRef->GetReferenceLevel(false) : GetLevel_0087f9f0(pPlayer_View);
         result += (unsigned int)((double)level * *Setting_Float_00403e20(&DAT_011c83c4));
         if (result > 4)
             result = 4;

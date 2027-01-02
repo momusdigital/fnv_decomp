@@ -120,7 +120,7 @@ void __fastcall TESWeightForm_UpdateState_0048eaf0(void* pThis)
 }
 
 class PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void __cdecl Interface_QueueMenuCreate(int, int, int, int, int, int);
 void __cdecl BGSOpenCloseForm_HandleActivate(int, PC7d*, int);
 struct S00517380
@@ -134,7 +134,7 @@ struct S00517380
 // pdb params: apItemActivated, apActionRef
 void S00517380::TESObjectCONT_HandleOpenFinish(int apItemActivated, PC7d* apActionRef)
 {
-    if (apItemActivated != 0 && apActionRef == g_thePlayer)
+    if (apItemActivated != 0 && apActionRef == pPlayer)
     {
         Interface_QueueMenuCreate(1, apItemActivated, 0, 0, 1, 0);
         BGSOpenCloseForm_HandleActivate(apItemActivated, apActionRef, 0);

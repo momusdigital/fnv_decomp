@@ -2933,7 +2933,7 @@ struct CloneProcessLists
     void ProcessLists_AddReference(CloneRef* pRef, int iLevel, bool a, bool b, bool c);
 };
 extern CloneProcessLists DAT_011e0e80;
-extern "C" CloneRef* g_thePlayer;
+extern "C" CloneRef* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct CloneFactory
 {
@@ -2971,7 +2971,7 @@ CloneRef* CloneFactory::ExtraTalkingActor_CreateLocalMobileObjectCopy(void* apTa
             else
                 pRef->SetParentCell(apRef->FUN_008d6f30());
         }
-        CloneProcess* pPlayerProcess = g_thePlayer->FUN_008d8520();
+        CloneProcess* pPlayerProcess = pPlayer->FUN_008d8520();
         if (pPlayerProcess)
         {
             CloneProcess* pProcess = 0;

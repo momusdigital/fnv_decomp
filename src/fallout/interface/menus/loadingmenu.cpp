@@ -1097,7 +1097,7 @@ extern TESGlobalValueReader* DAT_011c3f3c;
 extern BGSMoviePlayer* DAT_0126fac4;
 extern LoadingFloatSetting originalRuntimeFloatSetting1218;
 struct PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct NiRendererH
 {
@@ -1134,7 +1134,7 @@ void LoadingMenu::_Create(TESForm* apLocation)
     HUDMainMenu::UpdateTargetReference(0, false, false);
     InterfaceH_loadingmenu::Interface_SetCrosshairTargetType(0);
 
-    if (fnv_007890e0::g_thePlayer && !fnv_007890e0::DAT_0126fac4->IsPlaying())
+    if (fnv_007890e0::pPlayer && !fnv_007890e0::DAT_0126fac4->IsPlaying())
         fnv_007890e0::DAT_0126fac4->RequestInterruption();
 
     psleep = Tile::FindMenuById(0x3f4);
@@ -1880,7 +1880,7 @@ void __cdecl FalloutAudio_SetNewGameMusic(unsigned char);
 unsigned char __cdecl FalloutAudio_GetNewGameMusic();
 void __fastcall LoadingMenu_FlushLoadScreenList(char*);
 bool __cdecl BSTexturePalette_RemoveTexture(const void*);
-extern char* _g_thePlayer;
+extern char* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 struct Flt
 {
@@ -1986,10 +1986,10 @@ LoadingMenu::~LoadingMenu()
     ((fnv_007887a0::SndX*)&m_kFirstDate)->PausePlayback();
     pLocation = 0;
     BSSystemUtility::s_iUpdateEnabled = 0;
-    if (fnv_007887a0::_g_thePlayer && *(TESQuest**)(fnv_007887a0::_g_thePlayer + 0xe4c))
+    if (fnv_007887a0::pPlayer && *(TESQuest**)(fnv_007887a0::pPlayer + 0xe4c))
     {
-        (*(TESQuest**)(fnv_007887a0::_g_thePlayer + 0xe4c))->SetEnabled(true);
-        *(TESQuest**)(fnv_007887a0::_g_thePlayer + 0xe4c) = 0;
+        (*(TESQuest**)(fnv_007887a0::pPlayer + 0xe4c))->SetEnabled(true);
+        *(TESQuest**)(fnv_007887a0::pPlayer + 0xe4c) = 0;
     }
 }
 

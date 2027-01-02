@@ -73,7 +73,7 @@ class LowProcessTimer
     bool IsBoundItem();
 };
 extern Calendar g_calendar;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern LowProcessTimer DAT_011e0361;
 extern int* DAT_011a3ff0[];
 extern const char* g_packageTypeNames[];
@@ -312,7 +312,7 @@ void LowProcess::Update(MobileObject* mobile)
         update.actor = static_cast<Actor*>(mobile);
     if (update.actor)
     {
-        if (update.actor->vfn_274(true) && g_thePlayer->IsSleepingOrResting())
+        if (update.actor->vfn_274(true) && pPlayer->IsSleepingOrResting())
             update.actor->Unk_10D(false);
         struct PackageState
         {
@@ -471,7 +471,7 @@ void LowProcess::Update(MobileObject* mobile)
             case 17:
                 if (!pTarget)
                     FindPackageTarget(update.actor);
-                if (pTarget && pTarget != g_thePlayer && pTarget->IsActor())
+                if (pTarget && pTarget != pPlayer && pTarget->IsActor())
                     SetPackageForActor(update.actor, GetCurrentPackage(), true);
                 SetProcessTarget(update.actor, 1);
                 break;
@@ -541,8 +541,8 @@ void LowProcess::Update(MobileObject* mobile)
                     SetProcessTarget(update.actor, 1);
                 else if (package->HasEssentialStatus())
                 {
-                    if (!g_thePlayer->IsPlayerFollower(update.actor) &&
-                        g_thePlayer->GetCharacterLevel() < DAT_011cdad0.Int()->i)
+                    if (!pPlayer->IsPlayerFollower(update.actor) &&
+                        pPlayer->GetCharacterLevel() < DAT_011cdad0.Int()->i)
                         GetCurrentPackage()->SetWaiting(false);
                 }
                 else if (package->GetPackType() != 28 && !package->HasEssentialStatus())
@@ -791,7 +791,7 @@ bool LowProcess::CheckForNewPackage(Actor* apActor, bool abFlag)
                 if (context.previous && context.previous != current &&
                     (!current || !current->IsPackageBlockingGreeting()))
                 {
-                    if (context.previous->TESPackage_GetPCContinue() && g_thePlayer->GetParentCell() == apActor->GetParentCell())
+                    if (context.previous->TESPackage_GetPCContinue() && pPlayer->GetParentCell() == apActor->GetParentCell())
                     {
                         if (static_cast<const BaseProcess*>(this)->GetPackageInfoValue())
                             SetAnimationEnabled(true);
@@ -989,7 +989,7 @@ void LowProcess::SetMobileObjectState(MobileObject* mobile, bool runEvents)
                                                              context.package->GetTarget()->GetTargetObjectType()))
                         {
                             TESObjectREFR* reference = context.package->GetTarget()->GetReferenceTarget();
-                            if (reference && !reference->IsDeleted() && reference != g_thePlayer)
+                            if (reference && !reference->IsDeleted() && reference != pPlayer)
                             {
                                 actor->SetLocationOnReference(*static_cast<const TESObjectREFR*>(reference)->GetPos());
                                 state.cell = reference->GetParentCell();
@@ -1328,9 +1328,9 @@ bool LowProcess::ProcessActivate(Actor* apActor, bool abInterateindex)
                 }
                 else if (pTarget->IsActor())
                 {
-                    if (pTarget == g_thePlayer && g_thePlayer->IsSleepingOrResting() && !g_thePlayer->bResting)
+                    if (pTarget == pPlayer && pPlayer->IsSleepingOrResting() && !pPlayer->bResting)
                     {
-                        g_thePlayer->FUN_005c1a00(false, 0);
+                        pPlayer->FUN_005c1a00(false, 0);
                         return false;
                     }
                     else if (pAcquireObject)
@@ -1345,7 +1345,7 @@ bool LowProcess::ProcessActivate(Actor* apActor, bool abInterateindex)
                             SetTarget(0);
                         }
                     }
-                    else if (pTarget != g_thePlayer)
+                    else if (pTarget != pPlayer)
                     {
                         SetProcessTarget(apActor, 2);
                         return false;
@@ -1357,9 +1357,9 @@ bool LowProcess::ProcessActivate(Actor* apActor, bool abInterateindex)
             else if (package->GetPackType() == 2)
                 reinterpret_cast<Actor*>(apActor)->GetProcess()
                     ->SetProcessTarget(apActor, 2);
-            else if (pTarget == g_thePlayer && g_thePlayer->IsSleepingOrResting() && !g_thePlayer->bResting)
+            else if (pTarget == pPlayer && pPlayer->IsSleepingOrResting() && !pPlayer->bResting)
             {
-                g_thePlayer->FUN_005c1a00(false, 1);
+                pPlayer->FUN_005c1a00(false, 1);
                 return false;
             }
             else
@@ -1481,7 +1481,7 @@ float LowProcess::ProcessPatrolTravelingToNextRef(Actor* apActor, PatrolActorPac
             context.pActorCell = apActor->GetParentCell();
             context.pTargetCell = pPatrolRef->GetParentCell();
             bSameCell = context.pActorCell && context.pActorCell == context.pTargetCell;
-            if (g_thePlayer->IsSleepingOrResting())
+            if (pPlayer->IsSleepingOrResting())
                 teleportActor = true;
             else
                 teleportActor = !(context.pActorCell && g_TES->IsCellBuffered(context.pActorCell, false)) &&
@@ -1610,9 +1610,9 @@ void LowProcess::UpdateActorPackage(Actor* actor, bool flag, unsigned int value,
 {
     if (GetCurrentPackage() && GetCurrentPackage()->HasEssentialStatus())
     {
-        if (!g_thePlayer->IsPlayerFollower(actor))
+        if (!pPlayer->IsPlayerFollower(actor))
         {
-            if (g_thePlayer->GetCharacterLevel() < DAT_011cdad0.Int()->i)
+            if (pPlayer->GetCharacterLevel() < DAT_011cdad0.Int()->i)
                 GetCurrentPackage()->SetWaiting(false);
             else
                 return;
@@ -1676,7 +1676,7 @@ void LowProcess::ProcessPatrolStartTravelToNextRef(Actor* apActor, PatrolActorPa
     }
     SetTarget(pPatrolRef);
     bool bSkipRequest = false;
-    if (g_thePlayer->IsSleepingOrResting())
+    if (pPlayer->IsSleepingOrResting())
         bSkipRequest = true;
     else if (!apActor->GetNiNode())
     {
@@ -3217,8 +3217,8 @@ void LowProcess::ProcessAlarm_0090d240(Actor* apActor)
         {
             SetProcessTarget(apActor, 1);
             EvaluatePackage(apActor, 0, 1, 0x101);
-            if (apActor->GetDistanceToReference(g_thePlayer, false, false) > DAT_01088f48 &&
-                g_thePlayer->GetParentWorldSpace() && g_thePlayer->GetParentWorldSpace() == apActor->GetParentWorldSpace())
+            if (apActor->GetDistanceToReference(pPlayer, false, false) > DAT_01088f48 &&
+                pPlayer->GetParentWorldSpace() && pPlayer->GetParentWorldSpace() == apActor->GetParentWorldSpace())
                 apActor->SetSpeakingState(false);
         }
     }
@@ -4824,7 +4824,7 @@ struct ArgActor
 void LowProcess::CreateFollowforEscort(Actor* apActor, TESObjectREFR* apEscort, int abCheck)
 {
     Actor* pTargetActor2 = dynamic_cast<Actor*>(pTarget);
-    if (pTargetActor2 == apActor || !pTargetActor2 || pTargetActor2 == (Actor*)g_thePlayer)
+    if (pTargetActor2 == apActor || !pTargetActor2 || pTargetActor2 == (Actor*)pPlayer)
         return;
     if (((ArgActor*)apActor)->vfn_214())
         ((ArgActor*)apActor)->vfn_418();
@@ -5411,7 +5411,7 @@ struct Inventory57
 };
 bool __cdecl MatchesObjectType(Form57*, unsigned int);
 Inventory57* __cdecl FUN_004bf220(Ref57*);
-extern Ref57* DAT_011dea3c;
+extern Ref57* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 // Checks whether ref matches the target's package by category, object, condition and type, appending matching inventory records to the package list.
 // @fnv 0x0090dd80
 bool __cdecl CheckPackageMatch(Ref57* ref, long aTargetRef)
@@ -5523,7 +5523,7 @@ bool __cdecl CheckPackageMatch(Ref57* ref, long aTargetRef)
         inventoryCategory12 = true;
         break;
     }
-    if ((inventoryCategory12 && actor19 && ref != DAT_011dea3c) || type23 == 27)
+    if ((inventoryCategory12 && actor19 && ref != pPlayer_View) || type23 == 27)
     {
         Inventory57* inventory27 = ref->BSFile_GetDevice()->FUN_00418520();
         if (inventory27)
@@ -6370,9 +6370,9 @@ void LowProcess::ProcessCombat(Actor* apActor)
             return;
         }
     }
-    if (pTarget == g_thePlayer && g_thePlayer->IsSleepingOrResting() && !g_thePlayer->bResting)
+    if (pTarget == pPlayer && pPlayer->IsSleepingOrResting() && !pPlayer->bResting)
     {
-        g_thePlayer->FUN_005c1a00(false, 1);
+        pPlayer->FUN_005c1a00(false, 1);
         SetProcessTarget(apActor, -1);
         return;
     }
@@ -6484,7 +6484,7 @@ bool LowProcess_EvaluateGenericLocation(TESObjectREFR* apRef, long aiFilterData)
         apRef->TESObjectREFR_SetTargeted(true);
         pLowProcess->TempLocList.AddTail(apRef);
     }
-    if ((isActor && apRef != g_thePlayer) || formType3 == 0x1b)
+    if ((isActor && apRef != pPlayer) || formType3 == 0x1b)
     {
         int iItemCount = ((RefExt9*)apRef)->TESObjectREFR_GetInventoryCount(0, 1);
         for (int iIndex = 0; iIndex < iItemCount; iIndex++)
@@ -7287,9 +7287,9 @@ void LowProcess::BuildMulitTargetObjectList(TESObjectREFR* apActor, TESObjectREF
 
 namespace fnv_00911b00 {
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" TESObjectREFR* DAT_011dea3c __asm__("_DAT_011dea3c");
+extern "C++" TESObjectREFR* pPlayer_View __asm__("_pPlayer_View"); // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 #else
-extern "C" TESObjectREFR* DAT_011dea3c;
+extern "C" TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 #endif
 
 class List_009e03e0;
@@ -7528,7 +7528,7 @@ void LowProcess::UpdateFollowerList(TESObjectREFR* pRef, float time)
             {
                 pCopiedFollowerList->AddHead(pRef2);
             }
-            else if (pRef2 != 0 && pRef2 != fnv_00911b00::DAT_011dea3c)
+            else if (pRef2 != 0 && pRef2 != fnv_00911b00::pPlayer_View)
             {
                 bool bOk4 = false;
                 void* pA_2 = ((RefShell*)pRef)->Actor_GetPackageSetAsPcurrent();

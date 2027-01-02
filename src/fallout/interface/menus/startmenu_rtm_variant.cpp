@@ -54,7 +54,7 @@ extern StartMenu* DAT_011daac0;
 extern bool DAT_011daacd;
 extern OSGlobals* g_osGlobals;
 extern TES* g_TES;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x007d0a70
 // src: XBOX_PDB 0x007d0a70
@@ -69,7 +69,7 @@ void StartMenu_ChooseMainMenu()
     ((MainMenuAudioAccess*)BSAudio_QInstance())->BSAudio_KillAllOfType(-1, false);
     FalloutAudioMedia_MediaClear();
     {
-        int bIsChild = ((PlayerMediaAccessor)&GetMediaLocationController)(g_thePlayer);
+        int bIsChild = ((PlayerMediaAccessor)&GetMediaLocationController)(pPlayer);
         bIsChild = 0;
     }
     if (XGamerProfile_Instance())

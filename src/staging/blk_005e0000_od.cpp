@@ -2870,7 +2870,7 @@ struct Entry
     SndForm* pForm;
 };
 
-extern Ref* g_pPlayer;
+extern Ref* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pPlayer)
 extern double g_dPercent;
 extern float g_fVolume;
 extern double g_dZero;
@@ -2924,8 +2924,8 @@ void FUN_005f2b60_cls::ProcessSoundEntries(Ref* ref, float fFrom, float fTo, Scr
                         fMultVal *= ref->GetExt()->GetMult();
                     AudioPlaybackHandle snd = AudioMgr_BSAudio::Get()->Make(
                         pEntry7->pForm->GetSoundId((bLoopTmp ? 1 : 2) | 0x100 |
-                                                   ((ref == g_pPlayer && !g_pPlayer->IsSomething()) ? 0x40000 : 0) |
-                                                   (ref != g_pPlayer ? 0 : 0x200000) | iBits7 | 0x40000000),
+                                                   ((ref == pPlayer && !pPlayer->IsSomething()) ? 0x40000 : 0) |
+                                                   (ref != pPlayer ? 0 : 0x200000) | iBits7 | 0x40000000),
                         pEntry7->pForm);
                     snd.SetPos(pos3.x, pos3.y, pos3.z);
                     snd.SetVolume((float)(pEntry7->ucType / g_dPercent));
@@ -2939,7 +2939,7 @@ void FUN_005f2b60_cls::ProcessSoundEntries(Ref* ref, float fFrom, float fTo, Scr
                 switch (pEntry7->ucType)
                 {
                 case 0xd:
-                    g_pPlayer->HandleRef(ref);
+                    pPlayer->HandleRef(ref);
                     break;
                 case 0xc: {
                     int iFoundB;
@@ -2983,7 +2983,7 @@ void FUN_005f2b60_cls::ProcessSoundEntries(Ref* ref, float fFrom, float fTo, Scr
                             if (pSnd2 != 0 && SoundDistanceTest(pSnd2, pos7, 1.0f))
                             {
                                 AudioPlaybackHandle snd2 = AudioMgr_BSAudio::Get()->Make2(
-                                    pSnd2->GetId2((ref != g_pPlayer ? 0 : 0x200000) | 0x40000102));
+                                    pSnd2->GetId2((ref != pPlayer ? 0 : 0x200000) | 0x40000102));
                                 if (pExt6 != 0 && GetKind() >= 0xb1 && GetKind() <= 0xc7)
                                     fMultVal *= ref->GetExt()->GetMult();
                                 snd2.SetPos(pos7.x, pos7.y, pos7.z);
@@ -3013,7 +3013,7 @@ void FUN_005f2b60_cls::ProcessSoundEntries(Ref* ref, float fFrom, float fTo, Scr
                             if (pSnd3 != 0 && SoundDistanceTest(pSnd3, pos, 1.0f))
                             {
                                 AudioPlaybackHandle snd3;
-                                if (ref == g_pPlayer)
+                                if (ref == pPlayer)
                                 {
                                     snd3 = AudioMgr_BSAudio::Get()->Make2(pSnd3->GetId2(0x40200101));
                                 }
@@ -3048,7 +3048,7 @@ void FUN_005f2b60_cls::ProcessSoundEntries(Ref* ref, float fFrom, float fTo, Scr
                             if (pSnd4 != 0)
                             {
                                 AudioPlaybackHandle snd5 = AudioMgr_BSAudio::Get()->Make2(
-                                    pSnd4->GetId2((ref != g_pPlayer ? 0 : 0x200000) | 0x40000102));
+                                    pSnd4->GetId2((ref != pPlayer ? 0 : 0x200000) | 0x40000102));
                                 NiPoint3 pos_ = *ref->GetPos();
                                 snd5.SetPos(pos_.x, pos_.y, pos_.z);
                                 snd5.SetNode(ref->GetNode());
@@ -3815,7 +3815,7 @@ struct ChallengeReward
 };
 extern ChallengeNode DAT_011cb448;
 extern GlobalObject_0045cf30 g_011cb4d4;
-extern void* DAT_011dea3c;
+extern void* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl FUN_004d5c60(int);
 int __cdecl BSsprintf(char*, int, const char*, ...);
 const char* __cdecl TESTexture_GetTextureName(ChallengeView*, int);
@@ -3856,7 +3856,7 @@ bool __cdecl IncrementScriptedChallenge(ChallengeView* pSourceChallenge, int amo
             if (found->FUN_005e3fa0() >= found->FUN_006286d0())
             {
                 if (reinterpret_cast<ChallengeNode*>(reinterpret_cast<char*>(found) + sizeof(TESForm) + sizeof(TESFullName) + sizeof(TESDescription))->FUN_00726070())
-                    ((ChallengeReward*)reinterpret_cast<ChallengeNode*>(reinterpret_cast<char*>(found) + sizeof(TESForm) + sizeof(TESFullName) + sizeof(TESDescription))->FUN_00726070())->RunScriptEffectStart(DAT_011dea3c, 0);
+                    ((ChallengeReward*)reinterpret_cast<ChallengeNode*>(reinterpret_cast<char*>(found) + sizeof(TESForm) + sizeof(TESFullName) + sizeof(TESDescription))->FUN_00726070())->RunScriptEffectStart(pPlayer_View2, 0);
                 if (found->GetField54() != 11 || found->GetShortAtOffset64() != 27)
                     FUN_004d5c60(27);
                 if (reinterpret_cast<ChallengeName*>(reinterpret_cast<char*>(found) + sizeof(TESForm))->TESModel_GetModel() && reinterpret_cast<ChallengeDescription*>(reinterpret_cast<char*>(found) + sizeof(TESForm) + sizeof(TESFullName))->GetText(0, 0x43534544) && *g_011cb4d4.Bool())
@@ -3967,7 +3967,7 @@ struct SoundDataHandler
 {
     TESSound* GetSound(const char*);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern SoundDataHandler* DAT_011c3f2c;
 const char* __cdecl GetStringByIndex(const char*);
 int __cdecl _sprintf_s(char*, unsigned int, const char*, ...);
@@ -3982,15 +3982,15 @@ TESSound* TESSound_GetPassThroughSound(const char* index)
 {
     char soundName[40];
     char fallbackName[40];
-    if (g_thePlayer)
+    if (pPlayer_View)
     {
         const char* pcMotion;
-        if (g_thePlayer->IsSneaking())
+        if (pPlayer_View->IsSneaking())
             pcMotion = "Sneak";
         else
         {
             const char* pcRegularMotion;
-            if (g_thePlayer->MovingCheck())
+            if (pPlayer_View->MovingCheck())
                 pcRegularMotion = "Run";
             else
                 pcRegularMotion = "Walk";

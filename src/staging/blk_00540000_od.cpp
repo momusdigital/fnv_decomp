@@ -1713,7 +1713,7 @@ struct Player68
 {
     Cell68* __thiscall FUN_008d6f30();
 };
-extern Player68* DAT_011dea3c;
+extern Player68* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 int __cdecl FloatToInt(float f);
 void __cdecl WorldToCellOffset(float* pos, int a, int* outY, int* outX);
 
@@ -1728,7 +1728,7 @@ int __cdecl TESObjectCELL_GetSeenValue(float* aCoord)
     unsigned int outX2;
     outX2 = 0;
     Cell68* n;
-    n = DAT_011dea3c->FUN_008d6f30();
+    n = pPlayer->FUN_008d6f30();
     if (n)
     {
         if (n->FUN_00425fd0())

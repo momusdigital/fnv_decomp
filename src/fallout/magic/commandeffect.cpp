@@ -936,7 +936,7 @@ struct B850Actor
     B850Process* GetProcess();
 };
 
-extern "C" B850Actor* g_thePlayer;
+extern "C" B850Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // Adds 100 hostility toward pkTarget, sets it as combat target, raises disposition, and calls get() on the target's current package if not the player.
 // @fnv 0x0080b850
@@ -951,7 +951,7 @@ void __cdecl CommandEffect_InitCommandedActor(B850Actor* apTarget, B850Actor* ap
     pkProcess->SetCombatTarget(apCaster);
     apTarget->ModifyDisposition(1, 100, 0);
     B850Package* pkPackage3 = 0;
-    if (apCaster != g_thePlayer)
+    if (apCaster != pPlayer_View)
         pkPackage3 = apCaster->GetProcess()->GetCurrentPackage();
     if (pkPackage3)
         pkPackage3->get();
@@ -1306,7 +1306,7 @@ struct ResultRef
     int FUN_0041ca90();
 };
 
-extern int DAT_011dea3c;
+extern int pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // @fnv 0x0080b8f0
 // src: XBOX_PDB 0x0080b8f0
@@ -1334,7 +1334,7 @@ void CommandEffect_UpdateCommandedActor(void* apTarget, void* apCaster)
     if (reinterpret_cast<ActorRef*>(apTarget)->Actor_IsInCombat() == 0)
     {
         w3 = 0;
-        if ((int)apCaster != DAT_011dea3c)
+        if ((int)apCaster != pPlayer)
         {
             w5 = reinterpret_cast<ActorRef*>(apCaster)->FUN_008d8520();
             w3 = w5->v27c();

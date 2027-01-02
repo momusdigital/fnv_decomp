@@ -8,5 +8,5 @@ void* __cdecl operator new(unsigned int);
 extern SettingT_GameSettingCollection_ DAT_011d1ba4;
 extern SettingT_GameSettingCollection_ DAT_011cf834;
 extern bool DAT_011dbe50;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #endif

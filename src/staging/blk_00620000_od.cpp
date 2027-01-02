@@ -6020,7 +6020,7 @@ struct RainPlayer
     RainCell* FUN_008d6f30();
     float TESObjectREFR_GetRelevantWaterHeight();
 };
-extern RainPlayer* DAT_011dea3c;
+extern RainPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct RainVector
 {
     float x, y, z;
@@ -6112,9 +6112,9 @@ void RainSystem::Precipitation_Update(float afSecondsPassed)
     if (current.Modelloader_GetReferencedThis() || previous.Modelloader_GetReferencedThis())
     {
         AddToGlobal(afSecondsPassed);
-        if (DAT_011dea3c && DAT_011dea3c->FUN_008d6f30() && DAT_011dea3c->FUN_008d6f30()->FUN_004518e0())
+        if (pPlayer && pPlayer->FUN_008d6f30() && pPlayer->FUN_008d6f30()->FUN_004518e0())
         {
-            if (Main_GetWorldSceneGraph()->BSSceneGraph_GetCameraRoot()->NiAVObject_GetWorldTranslate()->z < DAT_011dea3c->TESObjectREFR_GetRelevantWaterHeight())
+            if (Main_GetWorldSceneGraph()->BSSceneGraph_GetCameraRoot()->NiAVObject_GetWorldTranslate()->z < pPlayer->TESObjectREFR_GetRelevantWaterHeight())
                 hide10 = true;
         }
         if (current.Modelloader_GetReferencedThis())

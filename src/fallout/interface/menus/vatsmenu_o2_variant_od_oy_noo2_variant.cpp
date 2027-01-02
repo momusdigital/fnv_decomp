@@ -269,7 +269,7 @@ struct Player007f6af0
     void FUN_00931ed0(PlayerFilter007f6af0*);
     void* GetTarget();
 };
-extern Player007f6af0* DAT_011dea3c;
+extern Player007f6af0* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 World007f6af0* __fastcall TESObjectCELL_GetbhkWorld(void*);
 void FUN_00c82870(int, unsigned __int64);
 void* GetAVObjectForCollidable(void*);
@@ -299,7 +299,7 @@ bool __fastcall VATSMenu_PickNewTarget(Owner007f6af0* self)
     unsigned int mask = 0x140;
     FUN_00c82870(0x27, mask);
     PlayerFilter007f6af0 playerFilter;
-    DAT_011dea3c->FUN_00931ed0(&playerFilter);
+    pPlayer->FUN_00931ed0(&playerFilter);
     Filter007f6af0 filter(0);
     filter.CFilter_SetLayer(0x27);
     filter.CFilter_SetGroup(playerFilter.CFilter_GetGroup());
@@ -308,7 +308,7 @@ bool __fastcall VATSMenu_PickNewTarget(Owner007f6af0* self)
     ray.bhkPickData_SetLength(direction * distance);
     Collector007f6af0 collector;
     ray.bhkPickData_SetAllCollector(&collector);
-    World007f6af0* world = TESObjectCELL_GetbhkWorld(DAT_011dea3c->GetTarget());
+    World007f6af0* world = TESObjectCELL_GetbhkWorld(pPlayer->GetTarget());
     world->v50(&ray);
     int unused = 0;
     for (int i = 0; i < ray.DialoguePackage_GetCurrentDialogItem()->GetVoiceFilePath()->FUN_00726070(); ++i)

@@ -3707,7 +3707,7 @@ void __fastcall BSShaderProperty_SetFlag(char* aiFlag, UW abSetFlag, BW abSet)
 struct Struct_008b7b70;
 bool __fastcall Actor_IsCrippled(Struct_008b7b70*);
 struct PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct A9
 {
     int Actor_CheckHighDetail();
@@ -3732,7 +3732,7 @@ void __fastcall QueuedActor_QueueMe(char* self)
     bool b;
     ((void(__thiscall*)(void*))(*(void***)a)[0x260 / 4])(a);
     b = ((MLa*)g_modelLoader)->IsLoadTexturesDegraded();
-    if ((void*)a != g_thePlayer && !((A9*)a)->Actor_CheckHighDetail())
+    if ((void*)a != pPlayer_View2 && !((A9*)a)->Actor_CheckHighDetail())
         ((MLa*)g_modelLoader)->SetTlsFlag(true);
     if (Actor_IsCrippled((Struct_008b7b70*)a))
         ((A9*)a)->Actor_QueueReplacementLocomotion(1, self);
@@ -4545,7 +4545,7 @@ struct PC7d
 {
     void LoadIdleAnimations(IO_TASK_PRIORITY, FUN_00441ba0_shell*);
 };
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern int _data_011c16bc;
 
 struct Q441560
@@ -4561,7 +4561,7 @@ void FUN_00441ba0_shell::QueuedPlayer_QueueModels()
 {
     AutoMemHelper tempMemContext(*(int*)((char*)this + 0x18), true,
                                  "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x94e);
-    g_thePlayer->LoadIdleAnimations(((IOTask*)this)->IOTask_GetIOTaskPriority(), this);
+    pPlayer_View2->LoadIdleAnimations(((IOTask*)this)->IOTask_GetIOTaskPriority(), this);
     ((Q441560*)this)->LoadBipedModel();
 }
 
@@ -6958,7 +6958,7 @@ struct FUN_00440780_shell : public QueuedReference
 };
 
 extern TES* g_TES;
-extern TESObjectREFR* g_thePlayer;
+extern TESObjectREFR* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct Flt
 {
     operator unsigned int();
@@ -7131,7 +7131,7 @@ void FUN_00440780_shell::QueuedReference_CheckFinished()
             ((GO*)((char*)this + 0x30))
                 ->FUN_0044aed0(((CtlV*)(unsigned int)*(Flt*)((char*)this + 0x2c))->GetNext());
         bool bbackgroundClone = false;
-        if (*(Flt*)((char*)this + 0x30) && *(TESObjectREFR**)((char*)this + 0x28) != g_thePlayer &&
+        if (*(Flt*)((char*)this + 0x30) && *(TESObjectREFR**)((char*)this + 0x28) != pPlayer_View2 &&
             g_TES->IsCellBuffered(((::TESObjectREFR*)*(TESObjectREFR**)((char*)this + 0x28))->GetParentCell(), false) &&
             g_TES->IsRefUsable((TESObjectREFR*)*(TESObjectREFR**)((char*)this + 0x28)) &&
             !((RefA*)*(TESObjectREFR**)((char*)this + 0x28))->GetReferenceType())
@@ -10853,7 +10853,7 @@ struct TaskE
 int FUN_0040fc90();
 bool Interface_IsInMenuMode();
 extern Mgr* DAT_011ddf38;
-extern Ref* DAT_011dea3c;
+extern Ref* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern G1* DAT_011dea0c;
 
 struct ML
@@ -10891,7 +10891,7 @@ void ML::ModelLoader_QueueReference(Ref* apRef, int aePriority, bool abAllowQueu
         return;
     }
     AutoMemHelper memCtx(0x31, 1, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0xc4e);
-    if (apRef == DAT_011dea3c)
+    if (apRef == pPlayer_View)
     {
         AutoMemHelper c2(0x34, 1, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0xc53);
         p.AssignTaskReference(new TaskA(aePriority));
@@ -13172,7 +13172,7 @@ struct RefActor
     AnimationManager* BGSSaveFormBuffer_GetForm();
     const char* GetHavokWorldObjectCountInSceneGraph_0084e3a0();
 };
-extern RefActor* DAT_011dea3c;
+extern RefActor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl SetReferenceIDOnScenegraph(LoadedNode*, const char*);
 struct AttachTask
 {
@@ -13202,7 +13202,7 @@ void AttachTask::QueuedHead_Attach(RefActor* apRef, int apBipedAnim)
                              "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\ModelLoader.cpp", 0x613);
     AnimationManager* scope = apRef->BGSSaveFormBuffer_GetForm();
     scope->AttachHead(apRef, apBipedAnim, first.Modelloader_GetReferencedThis(), second.Modelloader_GetReferencedThis());
-    if (apRef != DAT_011dea3c)
+    if (apRef != pPlayer_View)
     {
         SetReferenceIDOnScenegraph(first.Modelloader_GetReferencedThis(), apRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
         if (second.Modelloader_GetReferencedThis())
@@ -13473,7 +13473,7 @@ void FnvRoot::QueuedHelmet_CheckFinished()
     FnvGuard fileAccess(0x32, true, DAT_01016840, 0x690);
     {
         FnvHandle current(0);
-        if (BSTask_int64_GetTaskFinished() && QueuedFile_GetAllChildrenFinished() && !BSTask_int64_GetTaskCanceled() && (void*)p11c != DAT_011dea3c)
+        if (BSTask_int64_GetTaskFinished() && QueuedFile_GetAllChildrenFinished() && !BSTask_int64_GetTaskCanceled() && (void*)p11c != pPlayer_View)
         {
             for (int index = 0; index < 20; ++index)
             {
@@ -16800,7 +16800,7 @@ extern Save3* g_BGSSaveLoadGame;
 extern Load3* g_TESSaveLoadGame;
 extern World3 DAT_011e0e80;
 extern Vats3 DAT_011f2250;
-extern Ref3* _g_thePlayer;
+extern Ref3* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 void FNV_Warning(const char*, ...);
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 Queue3* FUN_004537b0();
@@ -16969,7 +16969,7 @@ void Ref3::TESObjectREFR_Set3D(Obj3* apObject, bool abTestProcessLevel)
             if (ArrowProjectile_GetArrowCount() > 0)
                 ArrowProjectile_DeleteAttachedArrows(this, true);
         }
-        if (actor17 && actor17 != _g_thePlayer)
+        if (actor17 && actor17 != pPlayer_View3)
         {
             Proc3* process = actor17->Process();
             if (process && process->Level() <= 1)

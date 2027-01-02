@@ -283,7 +283,7 @@ bool CaravanMenu::IsFlagSet_00740f10(unsigned int aFlag)
 int __cdecl MinInt(int, int);
 int __cdecl BSMAX_00647b70(int, int);
 extern int DAT_011d9174;
-extern char* _g_thePlayer;
+extern char* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // @fnv 0x0074a090
 // src: COMMUNITY 0x0074a090
@@ -300,7 +300,7 @@ void __cdecl CaravanMenu_QuantityMenuCallback(int aiAmount)
     DAT_011d917c->SetFlag(1, 0);
     int iMax = (int)((*(int*)((char*)DAT_011d917c + 0x110)) * (*(float*)((char*)DAT_011d917c + 0x10c)) +
                      (*(int*)((char*)DAT_011d917c + 0x110)) * (*(float*)((char*)DAT_011d917c + 0x10c)) *
-                         (((ActorValueOwner*)(_g_thePlayer + 0xa4))->GetActorValueFloatByIndex(0x20) / 100.0));
+                         (((ActorValueOwner*)(pPlayer_View + 0xa4))->GetActorValueFloatByIndex(0x20) / 100.0));
     iMax = MinInt(iMax, (*(int*)((char*)DAT_011d917c + 0x110)));
     if ((*(int*)((char*)DAT_011d917c + 0xadc)) > (*(int*)((char*)DAT_011d917c + 0xae0)))
     {
@@ -554,9 +554,9 @@ bool CaravanMenu::RebuildCardLists()
     TESCaravanCard* pCard;
 
     inactivelist =
-        reinterpret_cast<BSSimpleListTESRaceSize*>(reinterpret_cast<FUN_0073cba0_shell*>(_g_thePlayer)->GetField614());
+        reinterpret_cast<BSSimpleListTESRaceSize*>(reinterpret_cast<FUN_0073cba0_shell*>(pPlayer_View)->GetField614());
     activelist =
-        reinterpret_cast<BSSimpleListTESRaceSize*>(reinterpret_cast<FUN_0073cbc0_shell*>(_g_thePlayer)->GetField618());
+        reinterpret_cast<BSSimpleListTESRaceSize*>(reinterpret_cast<FUN_0073cbc0_shell*>(pPlayer_View)->GetField618());
 
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0xaec) = activelist->GetSize();
     *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0xaf0) =
@@ -612,7 +612,7 @@ struct Manager
     CardArray* GetField618();
     CardArray* GetField614();
 };
-extern Manager* DAT_011dea3c;
+extern Manager* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 int CaravanMenu_GetClassStatic();
 void* Tile_GetMenuByClass(int value);
 // If the menu exists, sets its selection to 23 and, when state is 1, splits its cards into two arrays by FUN_0073cb80's result.
@@ -633,8 +633,8 @@ void __cdecl UpdateCardSelection()
             return;
             break;
         case 1:
-            CardArray* second = DAT_011dea3c->GetField618();
-            CardArray* first = DAT_011dea3c->GetField614();
+            CardArray* second = pPlayer->GetField618();
+            CardArray* first = pPlayer->GetField614();
             second->FUN_00470470();
             first->FUN_00470470();
             for (unsigned int index = 0; index < (*(CardArray*)((char*)DAT_011d917c + 0xa6c)).FUN_0044ddc0(); ++index)
@@ -2368,7 +2368,7 @@ struct CurrencyHandler
     CurrencyList* TESDataHandler_GetBarterContainer();
 };
 extern CurrencyHandler* g_011c3f2c;
-extern CurrencyReference* g_011dea3c;
+extern CurrencyReference* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_011dea3c)
 int TESValueForm_GetFormValue(CurrencyForm* form);
 struct CurrencyQuery
 {
@@ -3080,7 +3080,7 @@ struct CurrencyQuery
 void CurrencyQuery::ComputePlayerAndTargetTotals()
 {
     playerTotal = 0;
-    g_011c3f2c->UpdateInventoryForReference(g_011dea3c);
+    g_011c3f2c->UpdateInventoryForReference(pPlayer_View2);
     CurrencyList* list = g_011c3f2c->TESDataHandler_GetBarterContainer();
     playerTotal = list->GetCountableItemCount();
     CurrencyLink* link5 = list->head;
@@ -3230,7 +3230,7 @@ struct Player
 {
     PlayerName* GetField618();
 };
-extern Player* DAT_011dea3c;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Setting DAT_011d2e68;
 extern Setting DAT_011d3d48;
 extern Setting DAT_011d2f70;
@@ -3393,7 +3393,7 @@ void CaravanMenu::PrepareDeckMenu()
     (*(Tile**)((char*)this + 0x54))->SetTraitFloat(CaravanSetup::DAT_011d9174, 1.0f);
     (*(Tile**)((char*)this + 0x54))->Set(CaravanSetup::DAT_011d9174, (*(unsigned int*)((char*)this + 0xaf0)));
     (*(Tile**)((char*)this + 0x50))->SetTraitFloat(CaravanSetup::DAT_011d9174, 1.0f);
-    (*(Tile**)((char*)this + 0x50))->Set(CaravanSetup::DAT_011d9174, (unsigned int)CaravanSetup::DAT_011dea3c->GetField618()->FUN_005ae380());
+    (*(Tile**)((char*)this + 0x50))->Set(CaravanSetup::DAT_011d9174, (unsigned int)CaravanSetup::pPlayer->GetField618()->FUN_005ae380());
     char labelText[260];
     BSsprintf(labelText, 260, DAT_01012058, DAT_011d3d48.FUN_00403df0(), DAT_011d2e68.FUN_00403df0());
     (*(Tile**)((char*)this + 0x58))->Tile_Set_00a01350(4036, labelText, true);
@@ -3520,13 +3520,13 @@ void CaravanMenu::PrepareResultsMenu()
     if (IsFlagSet_00740f10(0x400))
     {
 
-        ((CaravanState*)DAT_011dea3c)->PlayerCharacter_SetCaravanCapWinnings(((CaravanState*)DAT_011dea3c)->GetFieldAtOffset61C() + (*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
+        ((CaravanState*)pPlayer)->PlayerCharacter_SetCaravanCapWinnings(((CaravanState*)pPlayer)->GetFieldAtOffset61C() + (*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
 
-        ((CaravanState*)DAT_011dea3c)->SetField624(((CaravanState*)DAT_011dea3c)->GetRegionDataManager() + 1);
+        ((CaravanState*)pPlayer)->SetField624(((CaravanState*)pPlayer)->GetRegionDataManager() + 1);
 
-        if ((*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))) > ((CaravanState*)DAT_011dea3c)->GetMember62C())
+        if ((*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))) > ((CaravanState*)pPlayer)->GetMember62C())
 
-            ((CaravanState*)DAT_011dea3c)->PlayerCharacter_SetCaravanLargestWinning((*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
+            ((CaravanState*)pPlayer)->PlayerCharacter_SetCaravanLargestWinning((*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
 
         FUN_004d5c60(0x25);
 
@@ -3535,9 +3535,9 @@ void CaravanMenu::PrepareResultsMenu()
     else
     {
 
-        ((CaravanState*)DAT_011dea3c)->PlayerCharacter_SetCaravanCapLosses(((CaravanState*)DAT_011dea3c)->GetField620() + (*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
+        ((CaravanState*)pPlayer)->PlayerCharacter_SetCaravanCapLosses(((CaravanState*)pPlayer)->GetField620() + (*reinterpret_cast<unsigned int*>((reinterpret_cast<char*>(this) + 0xae8))));
 
-        ((CaravanState*)DAT_011dea3c)->SetField628(((CaravanState*)DAT_011dea3c)->TESDataHandler_GetBarterContainer() + 1);
+        ((CaravanState*)pPlayer)->SetField628(((CaravanState*)pPlayer)->TESDataHandler_GetBarterContainer() + 1);
 
         FUN_004d5c60(0x26);
 
@@ -3557,16 +3557,16 @@ void CaravanMenu::PrepareResultsMenu()
         }
     }
 
-    BSsprintf(buffer, 0x104, UNK_010714ec, ((CaravanState*)DAT_011dea3c)->GetRegionDataManager(),
-                 ((CaravanState*)DAT_011dea3c)->TESDataHandler_GetBarterContainer());
+    BSsprintf(buffer, 0x104, UNK_010714ec, ((CaravanState*)pPlayer)->GetRegionDataManager(),
+                 ((CaravanState*)pPlayer)->TESDataHandler_GetBarterContainer());
 
     (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xac)))->SetTraitAndReset(DAT_011d9174, 1.0f);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xac)))->FUN_00715c60(DAT_011d9174, ((CaravanState*)DAT_011dea3c)->GetFieldAtOffset61C());
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xac)))->FUN_00715c60(DAT_011d9174, ((CaravanState*)pPlayer)->GetFieldAtOffset61C());
 
     (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb0)))->SetTraitAndReset(DAT_011d9174, 1.0f);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb0)))->FUN_00715c60(DAT_011d9174, ((CaravanState*)DAT_011dea3c)->GetField620());
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb0)))->FUN_00715c60(DAT_011d9174, ((CaravanState*)pPlayer)->GetField620());
 
     (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb4)))->SetTraitAndReset(DAT_011d9174, 1.0f);
 
@@ -3574,7 +3574,7 @@ void CaravanMenu::PrepareResultsMenu()
 
     (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb8)))->SetTraitAndReset(DAT_011d9174, 1.0f);
 
-    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb8)))->FUN_00715c60(DAT_011d9174, ((CaravanState*)DAT_011dea3c)->GetMember62C());
+    (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xb8)))->FUN_00715c60(DAT_011d9174, ((CaravanState*)pPlayer)->GetMember62C());
 
     (*reinterpret_cast<TileNode**>((reinterpret_cast<char*>(this) + 0xbc)))->Tile_Set_00a01350(0xfc4, IsFlagSet_00740f10(0x400) ? DAT_011d4b58.FUN_00403df0() : DAT_011d1e6c.FUN_00403df0(), 1);
 
@@ -4658,8 +4658,8 @@ int __cdecl CaravanMenu_Create(int apNPCChallenger, int apNPCDeck, int aiDiffLev
     IFace* p4 = CdeclFns::Tile_GetMenuByClass(0x43b);
     Mid2* mid5;
     DAT_011d9180 = (InterfaceManager*)_FUN_004b7210();
-    int sum4 = ((Handle*)(size_t)((SysObj*)DAT_011dea3c)->GetField614())->FUN_005ae380() +
-               ((Handle*)(size_t)((SysObj*)DAT_011dea3c)->GetField618())->FUN_005ae380();
+    int sum4 = ((Handle*)(size_t)((SysObj*)pPlayer)->GetField614())->FUN_005ae380() +
+               ((Handle*)(size_t)((SysObj*)pPlayer)->GetField618())->FUN_005ae380();
     if (sum4 < 0x1e)
     {
         char buf[0x104];
@@ -7286,7 +7286,7 @@ struct Handler74
     void TESDataHandler_RemoveItemBarterContainer(Entry74*, int, void*);
 };
 extern Handler74* g_dataHandler;
-extern char* _g_thePlayer;
+extern char* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 int __cdecl Value74(Form74*);
 Form74* __cdecl Lookup74(int);
 struct Container74
@@ -8040,7 +8040,7 @@ void Menu74::TransferBarterItems(bool abPlayerReceives)
                     {
                         Container74 transferA;
                         transferA.Add(listA, countA, 0);
-                        transferA.Give((Ref74*)_g_thePlayer, 0);
+                        transferA.Give((Ref74*)pPlayer_View, 0);
                         g_dataHandler->TESDataHandler_RemoveItemBarterContainer(*formA->Data(), countA, partner->Owner());
                         remaining -= countA * valueA;
                     }
@@ -8054,7 +8054,7 @@ void Menu74::TransferBarterItems(bool abPlayerReceives)
         {
             Container74 entryA;
             entryA.Add(Lookup74(15), remaining, 0);
-            entryA.Give((Ref74*)_g_thePlayer, 0);
+            entryA.Give((Ref74*)pPlayer_View, 0);
             TempEntry74 capsA(Lookup74(15), 0);
             if (nodeA->Caps() > remaining)
                 g_dataHandler->TESDataHandler_RemoveItemBarterContainer((Entry74*)&capsA, remaining, partner->Owner());
@@ -8067,7 +8067,7 @@ void Menu74::TransferBarterItems(bool abPlayerReceives)
     }
     else
     {
-        g_dataHandler->Set((Ref74*)_g_thePlayer);
+        g_dataHandler->Set((Ref74*)pPlayer_View);
         List74* formB = g_dataHandler->List();
         Form74* listB = 0;
         Node74* nodeB = formB->head;
@@ -8088,7 +8088,7 @@ void Menu74::TransferBarterItems(bool abPlayerReceives)
                         Container74 transferB;
                         transferB.Add(listB, countB, 0);
                         transferB.Give(partner, 0);
-                        ((Ref74*)_g_thePlayer)->Remove(listB, 0, countB, 0, 0, 0, 0, 0, 1, 0);
+                        ((Ref74*)pPlayer_View)->Remove(listB, 0, countB, 0, 0, 0, 0, 0, 1, 0);
                         remaining -= countB * valueB;
                     }
                 }
@@ -8102,10 +8102,10 @@ void Menu74::TransferBarterItems(bool abPlayerReceives)
             Container74 capsB;
             capsB.Add(Lookup74(15), remaining, 0);
             capsB.Give(partner, 0);
-            if (((Ref74*)_g_thePlayer)->Caps() > remaining)
-                ((Ref74*)_g_thePlayer)->Remove(Lookup74(15), 0, remaining, 0, 0, 0, 0, 0, 1, 0);
+            if (((Ref74*)pPlayer_View)->Caps() > remaining)
+                ((Ref74*)pPlayer_View)->Remove(Lookup74(15), 0, remaining, 0, 0, 0, 0, 0, 1, 0);
             else
-                ((Ref74*)_g_thePlayer)->Remove(Lookup74(15), 0, ((Ref74*)_g_thePlayer)->Caps(), 0, 0, 0, 0, 0, 1, 0);
+                ((Ref74*)pPlayer_View)->Remove(Lookup74(15), 0, ((Ref74*)pPlayer_View)->Caps(), 0, 0, 0, 0, 0, 1, 0);
         }
     }
 }
@@ -16186,7 +16186,7 @@ struct IntArray
     int unk0, unk4, unk8, unkC;
     unsigned FUN_007cb2e0(const int&);
 };
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // Loads currency NIFs, resets state, computes bet totals, updates UI labels and controls, and places bills and coins.
 // @fnv 0x0073d020
@@ -16207,7 +16207,7 @@ void CaravanMenu::PrepareAnteMenu()
     using fnv_0073d020::DAT_011d4168;
     using fnv_0073d020::DAT_011d44ec;
     using fnv_0073d020::DAT_011d4954;
-    using fnv_0073d020::DAT_011dea3c;
+    using fnv_0073d020::pPlayer;
     using fnv_0073d020::IntArray;
     using fnv_0073d020::Loader;
     using fnv_0073d020::MenuTile;
@@ -16273,7 +16273,7 @@ void CaravanMenu::PrepareAnteMenu()
             (*reinterpret_cast<IntArray*>((reinterpret_cast<char*>(this) + 0x174))).FUN_007cb2e0(card);
         amount = (int)((*reinterpret_cast<int*>((reinterpret_cast<char*>(DAT_011d917c) + 0x110))) * (*reinterpret_cast<float*>((reinterpret_cast<char*>(DAT_011d917c) + 0x10c))) +
                        (*reinterpret_cast<int*>((reinterpret_cast<char*>(DAT_011d917c) + 0x110))) * (*reinterpret_cast<float*>((reinterpret_cast<char*>(DAT_011d917c) + 0x10c))) *
-                           (DAT_011dea3c->GetActorValueFloatByIndex(32) / 100.0));
+                           (pPlayer->GetActorValueFloatByIndex(32) / 100.0));
         UpdateBettingUI(amount, (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xae0))));
     }
 }
@@ -18039,7 +18039,7 @@ struct xPlayer
     char m_auiShapeKeys[0xa4];
     xAVOwner m_av;
 };
-extern xPlayer* xg_player_11dea3c;
+extern xPlayer* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 struct xTrack
 {
     int m_iWordAt00, m_iWordAt04, m_8;
@@ -18165,7 +18165,7 @@ bool xCaravan::CaravanMenu_DoGamepad(int aiButton, int afValue)
             handled = true;
             int CAPS =
                 (int)(xg_11d917c->m_110 * xg_11d917c->m_10c +
-                      xg_11d917c->m_110 * xg_11d917c->m_10c * (xg_player_11dea3c->m_av.FUN_0066ef50(0x20) / 100.0));
+                      xg_11d917c->m_110 * xg_11d917c->m_10c * (pPlayer_View3->m_av.FUN_0066ef50(0x20) / 100.0));
             CaravanMenu_UpdateBettingUI(CAPS, m_adc - OLDBET);
             CaravanMenu_UpdateCaravanFlags();
             UpdateTileAlpha(-1);
@@ -18807,7 +18807,7 @@ struct SlotState
     int iC;
 };
 
-extern CaravanGame* DAT_011dea3c;
+extern CaravanGame* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern ModelLoader* DAT_011c3b3c;
 extern SceneRoot DAT_011d91e4;
 extern char DAT_011f36ac;
@@ -18859,7 +18859,7 @@ void CaravanMenu::PrepareGameMenu()
     using fnv_0073ea90::DAT_011d4204;
     using fnv_0073ea90::DAT_011d4d80;
     using fnv_0073ea90::DAT_011d91e4;
-    using fnv_0073ea90::DAT_011dea3c;
+    using fnv_0073ea90::pPlayer;
     using fnv_0073ea90::DAT_011f36ac;
     using fnv_0073ea90::BSsprintf;
     using fnv_0073ea90::FUN_00944460;
@@ -18871,8 +18871,8 @@ void CaravanMenu::PrepareGameMenu()
     using fnv_0073ea90::SceneRoot;
     using fnv_0073ea90::SlotState;
     using fnv_0073ea90::UiTile;
-    CardList* pPlayerList = DAT_011dea3c->GetField618();
-    CardList* pOpponent = DAT_011dea3c->GetField614();
+    CardList* pPlayerList = pPlayer->GetField618();
+    CardList* pOpponent = pPlayer->GetField614();
     pPlayerList->FUN_00470470();
     pOpponent->FUN_00470470();
 
@@ -19064,11 +19064,11 @@ void CaravanMenu::PrepareGameMenu()
     SetFlag(1, 1);
 
     char szCountBuf[0x104];
-    BSsprintf(szCountBuf, 0x104, "%i/%i", DAT_011dea3c->GetRegionDataManager(), DAT_011dea3c->TESDataHandler_GetBarterContainer());
+    BSsprintf(szCountBuf, 0x104, "%i/%i", pPlayer->GetRegionDataManager(), pPlayer->TESDataHandler_GetBarterContainer());
     (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x70)))->SetTraitAndReset(DAT_011d9174, 1.0f);
     (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x70)))->FUN_00700320(DAT_011d9174, (*reinterpret_cast<int*>((reinterpret_cast<char*>(this) + 0xae8))) * 2);
     (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x74)))->SetTraitAndReset(DAT_011d9174, 1.0f);
-    int nLeft = DAT_011dea3c->GetFieldAtOffset61C() - DAT_011dea3c->GetField620();
+    int nLeft = pPlayer->GetFieldAtOffset61C() - pPlayer->GetField620();
     (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x74)))->FUN_00700320(DAT_011d9174, nLeft);
     (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x78)))->SetTraitAndReset(DAT_011d9174, 1.0f);
     (*reinterpret_cast<UiTile**>((reinterpret_cast<char*>(this) + 0x78)))->Tile_Set_00a01350(DAT_011d9174, szCountBuf, 1);

@@ -140,7 +140,7 @@ class TaskQueueInterface
 bool IsConditionMet();
 float BSMAX_00404010(float, float);
 extern "C" int sprintf_s(char*, size_t, const char*, ...);
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern ModelLoader* g_modelLoader;
 extern TES* g_TES;
 extern unsigned char DAT_011a9448;
@@ -173,9 +173,9 @@ bool MagicShaderHitEffect::Init()
     bool bTargetIsActor = false;
     scenegraph.extent = 0.0f;
     bool bResetParticles = false;
-    if (pTarget == g_thePlayer && g_thePlayer->GetNode(false))
+    if (pTarget == pPlayer && pPlayer->GetNode(false))
     {
-        bool bThirdPerson = !g_thePlayer->GetNode(false)->GetAppCulled_00456610();
+        bool bThirdPerson = !pPlayer->GetNode(false)->GetAppCulled_00456610();
         bResetParticles = m_fFirstFloatValue > 0.0 && bThirdPerson != b3rdPerson;
         b3rdPerson = bThirdPerson;
     }
@@ -198,7 +198,7 @@ bool MagicShaderHitEffect::Init()
         {
             if (((Actor*)pTarget)->GetProcess()->IsAnimationActive())
                 bParticles = false;
-            if (!((Actor*)pTarget)->GetProcess()->IsAdditionalActorFlagSet() && g_thePlayer->GetField6A4() != this)
+            if (!((Actor*)pTarget)->GetProcess()->IsAdditionalActorFlagSet() && pPlayer->GetField6A4() != this)
                 bParticles = false;
         }
         if (bParticles && !m_pEffectShader->IsFlagSet_00507040(8))
@@ -246,7 +246,7 @@ bool MagicShaderHitEffect::Init()
                     TESObjectACTI* activator = dynamic_cast<TESObjectACTI*>(pTarget->GetObjectReference());
                     if (bTargetIsActor || activator)
                     {
-                        if (pTarget == g_thePlayer && !b3rdPerson)
+                        if (pTarget == pPlayer && !b3rdPerson)
                             property->ClearField64();
                         else
                             property->ParticleShaderProperty_SetEmitterTypeCollision();
@@ -370,12 +370,12 @@ void MagicShaderHitEffect::GetSceneGraphData(bool& isActor, bool& isWeapon, floa
     BipedAnim* pBiped = 0;
     if (pTargetActor)
     {
-        if (pTargetActor != g_thePlayer)
+        if (pTargetActor != pPlayer)
             pBiped = reinterpret_cast<BipedAnim*>(pTargetActor->GetValidBip01Names());
-        else if (g_thePlayer->PlayerCharacter_GetInventory3D() && g_thePlayer->GetField6A4() == this)
+        else if (pPlayer->PlayerCharacter_GetInventory3D() && pPlayer->GetField6A4() == this)
             bWeapon = true;
         else
-            pBiped = g_thePlayer->GetBipedAnimation(!b3rdPerson);
+            pBiped = pPlayer->GetBipedAnimation(!b3rdPerson);
     }
     if (m_bUseActorParticleEffects || bParticles)
     {
@@ -408,8 +408,8 @@ void MagicShaderHitEffect::GetSceneGraphData(bool& isActor, bool& isWeapon, floa
         pObject = pTarget->GetNiNode();
         if (pTarget->IsActor())
         {
-            if (pTarget == g_thePlayer)
-                pObject = g_thePlayer->GetNode(!b3rdPerson);
+            if (pTarget == pPlayer)
+                pObject = pPlayer->GetNode(!b3rdPerson);
             isActor = true;
         }
         else
@@ -1161,9 +1161,9 @@ MagicShaderHitEffect::MagicShaderHitEffect(TESObjectREFR* apTarget, TESEffectSha
     m_pAffectedArmorObject = 0;
     m_fAddonModelTimer = 1.0f;
     m_fAddonModelScale = 1.0f;
-    if (pTarget == g_thePlayer)
+    if (pTarget == pPlayer)
     {
-        b3rdPerson = g_thePlayer->GetNode(false) && !g_thePlayer->GetNode(false)->GetAppCulled_00456610();
+        b3rdPerson = pPlayer->GetNode(false) && !pPlayer->GetNode(false)->GetAppCulled_00456610();
     }
     else
     {
@@ -1268,8 +1268,8 @@ MagicShaderHitEffect::MagicShaderHitEffect(TESObjectREFR* apTarget, ActiveEffect
     m_pAffectedArmorObject = 0;
     m_fAddonModelTimer = 1.0f;
     m_fAddonModelScale = 1.0f;
-    if (pTarget == (TESObjectREFR*)g_thePlayer)
-        b3rdPerson = g_thePlayer->GetNode(false) && !g_thePlayer->GetNode(false)->GetAppCulled_00456610();
+    if (pTarget == (TESObjectREFR*)pPlayer)
+        b3rdPerson = pPlayer->GetNode(false) && !pPlayer->GetNode(false)->GetAppCulled_00456610();
     else
         b3rdPerson = false;
 
@@ -1446,16 +1446,16 @@ extern "C" int __cdecl sprintf_s(char* buf, size_t size, const char* fmt, ...);
 // pdb locals: spTempSourceTextureTile, tempMemContext
 FUN_0081f770::~FUN_0081f770()
 {
-    if (!GetID() & (m_pReference != g_thePlayer))
+    if (!GetID() & (m_pReference != pPlayer))
         m_pReference = 0;
     if (m_spRootNode)
     {
-        if (m_pReference == g_thePlayer)
+        if (m_pReference == pPlayer)
         {
-            NiNode* pkNode = g_thePlayer->GetNode(1);
+            NiNode* pkNode = pPlayer->GetNode(1);
             if (pkNode)
                 static_cast<ShaderTreeCleanup*>(m_pForm)->ClearItemRef(pkNode, reinterpret_cast<BSShaderPPLightingProperty::TextureEffectData*>((NiNode*)m_spRootNode));
-            pkNode = g_thePlayer->GetNode(0);
+            pkNode = pPlayer->GetNode(0);
             if (pkNode)
                 static_cast<ShaderTreeCleanup*>(m_pForm)->ClearItemRef(pkNode, reinterpret_cast<BSShaderPPLightingProperty::TextureEffectData*>((NiNode*)m_spRootNode));
         }
@@ -1696,12 +1696,12 @@ void MagicShaderHitEffect::ApplyAndCleanup()
 
     if (spTexEffectData)
     {
-        if (pTarget == g_thePlayer)
+        if (pTarget == pPlayer)
         {
-            NiNode* pNode = g_thePlayer->GetNode(true);
+            NiNode* pNode = pPlayer->GetNode(true);
             if (pNode)
                 static_cast<ShaderTreeCleanup*>(m_pEffectShader)->ClearItemRef(pNode, spTexEffectData);
-            pNode = g_thePlayer->GetNode(false);
+            pNode = pPlayer->GetNode(false);
             if (pNode)
                 static_cast<ShaderTreeCleanup*>(m_pEffectShader)->ClearItemRef(pNode, spTexEffectData);
         }
@@ -1756,10 +1756,10 @@ class EffView : public MagicShaderHitEffect
 // pdb locals: bplayer, ptarget, b1stPerson, binventory, pparticleTarget, pmembraneTarget, bunused, funused, targetRot, pnode, UpdateData
 void __fastcall UpdateEffectNode(EffView* pEffectView)
 {
-    bool bInitTmp = (pEffectView->GetTarget() == g_thePlayer);
-    bool pTargetObj5 = (bInitTmp && g_thePlayer != 0 && g_thePlayer->GetField6A4() == pEffectView) ? 1 : 0;
-    bool pActor1 = (bInitTmp && g_thePlayer != 0 && g_thePlayer->GetNode(false) != 0 &&
-                    g_thePlayer->GetNode(false)->GetAppCulled_00456610())
+    bool bInitTmp = (pEffectView->GetTarget() == pPlayer);
+    bool pTargetObj5 = (bInitTmp && pPlayer != 0 && pPlayer->GetField6A4() == pEffectView) ? 1 : 0;
+    bool pActor1 = (bInitTmp && pPlayer != 0 && pPlayer->GetNode(false) != 0 &&
+                    pPlayer->GetNode(false)->GetAppCulled_00456610())
                        ? 1
                        : 0;
     NiAVObject* pRef4 = 0;
@@ -1767,7 +1767,7 @@ void __fastcall UpdateEffectNode(EffView* pEffectView)
     {
         if (bInitTmp)
         {
-            pRef4 = g_thePlayer->GetNode(false);
+            pRef4 = pPlayer->GetNode(false);
         }
         else
         {
@@ -1793,9 +1793,9 @@ void __fastcall UpdateEffectNode(EffView* pEffectView)
         }
         else
         {
-            if (pActor1 && g_thePlayer->GetNode(true) != 0)
+            if (pActor1 && pPlayer->GetNode(true) != 0)
             {
-                NiNode* pCastNode = NiObject_DynamicCast(&DAT_011f4428, g_thePlayer->GetNode(true));
+                NiNode* pCastNode = NiObject_DynamicCast(&DAT_011f4428, pPlayer->GetNode(true));
                 if (pCastNode != 0 && pCastNode != pEffectView->m_pParticleShaderNode->GetParent())
                 {
                     pCastNode->AttachChildInAvailableSlot(static_cast<NiAVObject*>(pEffectView->m_pParticleShaderNode), true);

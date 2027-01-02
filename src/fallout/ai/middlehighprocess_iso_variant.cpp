@@ -725,7 +725,7 @@ struct V1f4
     virtual NiP3* v1f4();
 };
 
-extern "C" Actor* g_thePlayer;
+extern "C" Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern "C" TimeGlobal DAT_011f6394;
 extern "C" Setting DAT_011cd2c4;
 extern "C" double DAT_010179e0;
@@ -740,7 +740,7 @@ void MidProc::MiddleHighProcess_ProcessPursue(Actor* apActor, int abNewpackage, 
     if (this->pTarget == 0)
         this->v035(apActor);
 
-    if (this->pTarget == g_thePlayer && ((FUN_005a03f0_obj*)g_thePlayer)->FUN_005a03f0(8))
+    if (this->pTarget == pPlayer && ((FUN_005a03f0_obj*)pPlayer)->FUN_005a03f0(8))
     {
         this->v165(apActor);
         return;
@@ -805,24 +805,24 @@ void MidProc::MiddleHighProcess_ProcessPursue(Actor* apActor, int abNewpackage, 
 
     if (apActor->IsInDeadState() && pA2)
     {
-        if (pChr == g_thePlayer)
+        if (pChr == pPlayer)
         {
-            if (this->pTarget == g_thePlayer && ((PlayerS*)g_thePlayer)->IsSleepingOrResting() &&
-                !((Pl20c*)g_thePlayer)->b)
+            if (this->pTarget == pPlayer && ((PlayerS*)pPlayer)->IsSleepingOrResting() &&
+                !((Pl20c*)pPlayer)->b)
             {
-                ((FUN_005c1a00*)g_thePlayer)->Set(0, 1);
+                ((FUN_005c1a00*)pPlayer)->Set(0, 1);
                 return;
             }
-            if (!this->v182() && !g_thePlayer->GetByteAt7C4())
+            if (!this->v182() && !pPlayer->GetByteAt7C4())
             {
-                if (g_thePlayer->TESObjectREFR::Activate(apActor, 0, (TESBoundObject*)0, 1))
+                if (pPlayer->TESObjectREFR::Activate(apActor, 0, (TESBoundObject*)0, 1))
                     this->v162(apActor, 1);
             }
             else
             {
-                if (g_thePlayer->GetByteAt7C4())
+                if (pPlayer->GetByteAt7C4())
                 {
-                    bool bCombat = this->v207(apActor, g_thePlayer, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+                    bool bCombat = this->v207(apActor, pPlayer, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
                 }
             }
             if (0)

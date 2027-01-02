@@ -1197,7 +1197,7 @@ class RefT8
     AVOwnerT8 m_kAVOwner;
     void Actor_DoTrap(HitT8* apTrap, WeapT8* apTarget);
 };
-extern RefT8* g_pkPlayerT8;
+extern RefT8* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayerT8)
 extern const double g_dMaxDeathPushBackT8;
 
 // @fnv 0x00890610
@@ -1216,7 +1216,7 @@ void RefT8::Actor_DoTrap(HitT8* apTrap, WeapT8* apTarget)
     RefT8* pkAttacker = apTrap->m_kSub.GetReferenceWrapper();
     ScriptHostT8* pkHost = pkAttacker->GetHost();
     ScriptVarsT8* pkVars = pkHost->GetScriptVars();
-    if (this == g_pkPlayerT8 && pkAttacker && pkAttacker == g_pkPlayerT8->GetPlayerTarget())
+    if (this == pPlayer && pkAttacker && pkAttacker == pPlayer->GetPlayerTarget())
         return;
     if (pkVars)
     {
@@ -1356,7 +1356,7 @@ void RefT8::Actor_DoTrap(HitT8* apTrap, WeapT8* apTarget)
             {
                 if (fDeathPushBack > g_dMaxDeathPushBackT8)
                     fDeathPushBack = 200.0f;
-                if (bKilled && this != g_pkPlayerT8)
+                if (bKilled && this != pPlayer)
                 {
                     bhkWorld_SetMotion(Get3D(), 1, 1, 0, 1);
                     bhkForceController_RemoveForce(Get3D());
@@ -1424,7 +1424,7 @@ extern GetterObj DAT_011cc77c;
 extern GetterObj DAT_011cc86c;
 extern GetterObj DAT_011cc860;
 extern GetterObj DAT_011cc7dc;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct NormObj
 {
     void Unitize_004a0c10();
@@ -1778,7 +1778,7 @@ void HostShell::Actor_HitMeAlt(ParamObj* apAttacker, float afDamage, float afBlo
         if (primary != 0.0 || amount != 0.0)
         {
             bool enabled = true;
-            if (this == DAT_011dea3c)
+            if (this == pPlayer_View3)
                 enabled = ((ImpactNode*)this)->IsActive();
             if (!GetHasKnockedState() && enabled)
             {
@@ -2811,7 +2811,7 @@ struct xPlayer
 {
     xCell* FUN_008d6f30();
 };
-extern xPlayer* xg_player_11dea3c;
+extern xPlayer* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 void* xFUN_004b5820(void*);
 struct xActor;
 xActor* xFUN_0056f930(void*);
@@ -3036,7 +3036,7 @@ float xActor::Actor_GetVATSAreaFree(int apTarget, float afAngle)
     PICK.bhkPickData_SetFilter(FILTER);
     xAllHits HITS;
     PICK.bhkPickData_SetAllCollector(&HITS);
-    xWorld* WORLD = xFUN_004543c0(xg_player_11dea3c->FUN_008d6f30());
+    xWorld* WORLD = xFUN_004543c0(pPlayer_View2->FUN_008d6f30());
     WORLD->FUN_c8(&PICK);
     for (int I = 0; !HIT && I < PICK.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->FUN_00726070(); I++)
     {
@@ -3202,7 +3202,7 @@ struct xPlayer
 {
     xCell* FUN_008d6f30();
 };
-extern xPlayer* xg_player_11dea3c;
+extern xPlayer* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 void* xFUN_004b5820(void*);
 struct xActor;
 xActor* xFUN_0056f930(void*);
@@ -3438,7 +3438,7 @@ float xActor::Actor_GetVATSTargetVisible(xActor* apTarget, float afAngle)
             void* LINE = xFUN_004b3890(TPOS, COLOR, START, COLOR, 1);
             xg_TES_11dea10->FUN_00458e20(LINE, 10.0f);
         }
-        xWorld* WORLD = xFUN_004543c0(xg_player_11dea3c->FUN_008d6f30());
+        xWorld* WORLD = xFUN_004543c0(pPlayer_View2->FUN_008d6f30());
         WORLD->FUN_c8(&PICK);
         for (int J = 0; !DONE && J < PICK.DialoguePackage_GetCurrentDialogItem()->TESDataHandler_GetWorldSpaceList()->FUN_00726070(); J++)
         {
@@ -4361,7 +4361,7 @@ class ActorC7 : public RefC7
     MiddleC7* m_pkMiddle;
     RagdollC7* m_pkRagdoll;
 };
-extern RefC7* g_pkPlayerC7;
+extern RefC7* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayerC7)
 
 // @fnv 0x00930c70
 // src: XBOX_PDB 0x00930c70
@@ -4476,14 +4476,14 @@ void RefC7::MobileObject_InitHavok()
         if (pkActor && !pkActor->IsDead(0))
         {
             pkActor->Actor_CreateRagdollInstance(pvTarget, 1, 1, 0);
-            if (this == g_pkPlayerC7 && pkActor->m_pkMiddle)
+            if (this == pPlayer_View && pkActor->m_pkMiddle)
             {
                 pkActor->m_pkMiddle->SetMode(0);
                 pkActor->m_pkMiddle->SetFlag(1);
             }
         }
     }
-    if (m_pkProcess && !m_pkProcess->GetLevel() && this != g_pkPlayerC7 && pkActor && pkActor->GetOwner() &&
+    if (m_pkProcess && !m_pkProcess->GetLevel() && this != pPlayer_View && pkActor && pkActor->GetOwner() &&
         !pkActor->IsBusy())
     {
         ProcessC7* pkHigh = m_pkProcess;

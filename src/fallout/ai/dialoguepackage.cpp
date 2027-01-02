@@ -72,7 +72,7 @@ struct PC7d
     BSBound* GetObjectBounds();
     void SetBoundingBox(BSBound*);
 };
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // Retained: the checked DialoguePackage header lacks an explicit destructor and
 // the owning members needed for its implicit cleanup and exception unwinding.
 struct FUN_009edf40 : public TESPackage
@@ -85,10 +85,10 @@ struct FUN_009edf40 : public TESPackage
 // pdb: DialoguePackage::~DialoguePackage | DialoguePackage.obj | debug, object-file run extension, low
 FUN_009edf40::~FUN_009edf40()
 {
-    if (this == g_thePlayer->f208)
-        g_thePlayer->f208 = 0;
-    if ((void*)this == (void*)g_thePlayer->GetObjectBounds())
-        g_thePlayer->SetBoundingBox(0);
+    if (this == pPlayer->f208)
+        pPlayer->f208 = 0;
+    if ((void*)this == (void*)pPlayer->GetObjectBounds())
+        pPlayer->SetBoundingBox(0);
     delete p;
 }
 
@@ -1007,7 +1007,7 @@ struct Player114
     unsigned int unk204;
     void* process;
 };
-extern Player114* DAT_011dea3c;
+extern Player114* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl Warning_005b5e40(const char*, ...);
 void __cdecl FUN_00406d30(char*, unsigned int, void*);
 Manager114* __cdecl BSAudio_QInstance();
@@ -1259,7 +1259,7 @@ void PackageDialogueSupport::DialoguePackage_Speak(bool abUseSound)
                         reinterpret_cast<Handle114&>(unk80).FUN_00ad8870(1, 0);
                     }
                 }
-                if ((this == DAT_011dea3c->process || DAT_011f122d) && reinterpret_cast<Obj114*&>(conversation)->FUN_0083c820() &&
+                if ((this == pPlayer_View->process || DAT_011f122d) && reinterpret_cast<Obj114*&>(conversation)->FUN_0083c820() &&
                     reinterpret_cast<Obj114*&>(conversation)->FUN_0083c820()->FUN_0083c820() &&
                     reinterpret_cast<Obj114*&>(conversation)->FUN_0083c820()->FUN_0083c820()->FUN_006815c0()->Modelloader_GetReferencedThis())
                 {

@@ -505,8 +505,8 @@ struct VT_0073b0f0
     virtual void v243();
     virtual void vSlot(Obj30_0073b0f0*, int);
 };
-extern VT_0073b0f0* DAT_011dea3c;
-// Handles message 0x1f by calling UpdateMenuTile; for 0x20, passes a value from unk30 to DAT_011dea3c's vSlot, then calls UpdateMenuTile.
+extern VT_0073b0f0* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
+// Handles message 0x1f by calling UpdateMenuTile; for 0x20, passes a value from unk30 to pPlayer's vSlot, then calls UpdateMenuTile.
 // @fnv 0x0073b0f0
 // pdb: BookMenu::DoClick | BookMenu.obj | retail, vtable slot, high
 // pdb params: aiID, apTarget
@@ -520,7 +520,7 @@ void __thiscall BookMenu::HandleMessage(int aiID, int apTarget)
     if (aiID == 0x20)
     {
 
-        DAT_011dea3c->vSlot(reinterpret_cast<Obj30_0073b0f0*>(unk30), reinterpret_cast<Obj30_0073b0f0*>(unk30)->BSFile_GetDevice(0)->ExtraDataList_GetCount());
+        pPlayer->vSlot(reinterpret_cast<Obj30_0073b0f0*>(unk30), reinterpret_cast<Obj30_0073b0f0*>(unk30)->BSFile_GetDevice(0)->ExtraDataList_GetCount());
         Close();
     }
 }

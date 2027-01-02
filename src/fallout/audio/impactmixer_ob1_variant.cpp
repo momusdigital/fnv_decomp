@@ -70,7 +70,7 @@ struct BGSImpactDataEntry
 };
 extern BGSImpactDataEntry g_akImpactData_011dd670[];
 struct TESWorldSpace;
-extern Actor* g_player_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_player_011dea3c)
 struct MaterialRecord
 {
     int GetField1C();
@@ -313,7 +313,7 @@ struct S_0083a930_Setting
     float* Setting_Float_00403e20();
 };
 extern S_0083a930_Setting DAT_011dd900;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern const float DAT_010231a8;
 bool FUN_0082eca0(TESSound* sound, Point3 pos, float volume);
 void ImpactMixer_PlayEquipSound(TESObjectREFR* apRef, int aiType);

@@ -39,7 +39,7 @@ class MemoryLevelManager
 };
 void MemoryLevelManager_FreeReleasedObjects(bool);
 void MemoryLevelManager_EndMemoryFree(ActorReferenceArray::ActorReferenceSetupData&);
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 class TESReputation;
 template <class T> class BSSimpleList;
@@ -61,7 +61,7 @@ void MemoryLevelManager::SetupActorReferences()
     ActorReferenceSetupData data;
     TESObjectCELL::InitializeTESResources(data, true, true, true);
     MemoryLevelManager_FreeReleasedObjects(data.c);
-    if (g_thePlayer->GetAllowEGMCacheClear() && BSFaceGenManager::GetModelMap() &&
+    if (pPlayer->GetAllowEGMCacheClear() && BSFaceGenManager::GetModelMap() &&
         BSFaceGenManager::GetModelMap()->HasModels() && !Tile::FindMenuById(0x40c))
         BSFaceGenManager::GetModelMap()->PurgeUnusedModels(false);
     MemoryLevelManager_EndMemoryFree(data);
@@ -172,15 +172,15 @@ void MemoryLevelManager::ResetActorReferences()
                         }
                     }
                 }
-                local.process = g_thePlayer->GetProcess();
-                local.playerDistance = g_thePlayer->GetDistanceToReference(local.source, false, true);
+                local.process = pPlayer->GetProcess();
+                local.playerDistance = pPlayer->GetDistanceToReference(local.source, false, true);
                 local.playerValue = ScaleByInverseRatio(local.amount, local.radius, local.playerDistance);
                 if (local.playerValue > 0.0)
                 {
-                    local.playerScale = g_thePlayer->Actor_GetRadiationResistanceMult();
+                    local.playerScale = pPlayer->Actor_GetRadiationResistanceMult();
                     local.playerValue *= local.playerScale;
                 }
-                if (g_thePlayer && local.playerValue > 0.0 && local.playerValue > local.process->GetField440())
+                if (pPlayer && local.playerValue > 0.0 && local.playerValue > local.process->GetField440())
                     local.process->HighProcess_SetRadiationLevel(local.playerValue);
                 if (local.maximum < local.playerValue)
                     local.maximum = local.playerValue;
@@ -203,7 +203,7 @@ void MemoryLevelManager::ResetActorReferences()
                     maximum->SetWaterLevel(0.0f);
             }
         }
-        local.playerProcess = g_thePlayer->GetProcess();
+        local.playerProcess = pPlayer->GetProcess();
         if (local.playerProcess)
             local.playerProcess->SetWaterLevel(0.0f);
     }

@@ -480,7 +480,7 @@ struct TESObjectCELLH
 
 
 extern TES* g_TES;
-extern TESObjectREFR* g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // The legacy flag constructor must build directly in the argument slot.
 // The shared buffer declares only the FormChangeMask overload.
 struct LoadFormBufferLegacyFlags
@@ -591,7 +591,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(::SaveLoadFile* apFile, BGSLoadFo
                 apLoadGameBuffer->SetFormPending(true);
             }
         }
-        else if (!pref || (!pref->GetReferencePersistence() && pref != g_thePlayer))
+        else if (!pref || (!pref->GetReferencePersistence() && pref != pPlayer_View))
         {
             if (pcell && ((TESObjectCELLH*)pcell)->IsInterior())
             {
@@ -2104,7 +2104,7 @@ struct FinalizeMethods
     void Menu_SetRenderedMenu();
 };
 extern GlobalTask* DAT_01202d98;
-extern PlayerMethods* DAT_011dea3c;
+extern PlayerMethods* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern FinalizeMethods DAT_011de7b8;
 extern const char DAT_0107f048[], DAT_0107efd0[], DAT_0107efb0[];
 extern void* __cdecl operator new(unsigned int);
@@ -2166,7 +2166,7 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
         ((LoadManagerMethods*)DAT_011de134)->StartLoadGame();
         DAT_01202d98->IOManager_Pause();
         SetDeferInitForms(true);
-        DAT_011dea3c->FUN_00848e10();
+        pPlayer->FUN_00848e10();
         {
             LoadHeader header;
             {
@@ -2321,7 +2321,7 @@ bool BGSSaveLoadGame::LoadGame(SaveLoadFile* apFile, bool abIgnoreMissingContent
                                 delete current;
                                 (*(BufferArray*)FormBufferArray).BSSimpleArray_TESAmmo_1024_SetAt(index2, (BGSLoadFormBuffer*)0);
                                 (*(BufferArray*)FormBufferArray).FUN_008454f0(true);
-                                DAT_011dea3c->FinalizeLoad(false);
+                                pPlayer->FinalizeLoad(false);
                                 ((SaveLoadGameLoadStages*)this)->BGSSaveLoadGame_SetGlobalAllowChanges(true);
                                 SetDeferInitForms(false);
                                 return false;
@@ -2379,7 +2379,7 @@ class LoadBufferArray
 extern IOManager* DAT_01202d98;
 
 extern TES* g_TES;
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 class CellPhysics
 {
   public:
@@ -2449,7 +2449,7 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels)
         g_TES->TES_QueueReferencesForAttachedCells();
         fnv_008492b0::DAT_01202d98->IOManager_Resume();
         fnv_008492b0::DAT_01202d98->IOManager_LoadAllQueuedPriorities();
-        TESObjectCELL* cell = _g_thePlayer->GetParentCell();
+        TESObjectCELL* cell = pPlayer_View2->GetParentCell();
         PhysicsWorld* world = cell ? (PhysicsWorld*)((CellPhysics*)cell)->TESObjectCELL_GetbhkWorld() : 0;
         if (world)
             world->bhkWorld_DeactivateAllIslands();
@@ -2585,7 +2585,7 @@ struct Ref84 : TESForm
     BoundObj84* GetObjectReference84();
 };
 
-extern Ref84* g_thePlayer;
+extern Ref84* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 
 // @fnv 0x0084a3a0
@@ -2594,7 +2594,7 @@ extern Ref84* g_thePlayer;
 // pdb locals: pref, pactor
 bool BGSSaveLoadGame::FindFormByID(TESForm** arpForm, unsigned int aiUnrevertibleChanges, bool abRevertOnly)
 {
-    if ((*(Ref84**)arpForm) == g_thePlayer)
+    if ((*(Ref84**)arpForm) == pPlayer_View)
         return true;
     if (((*(Ref84**)arpForm))->GetIsReference())
     {

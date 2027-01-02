@@ -252,7 +252,7 @@ bool HighProcess::FadeUpdate(Actor* apActor)
             return false;
         }
     }
-    if (apActor == (Actor*)g_thePlayer)
+    if (apActor == (Actor*)pPlayer)
         delta = (float)(((const NiBound*)&g_timeGlobal)->FUN_0084d030() / *originalRuntimeFloatSetting109.Float());
     else
         delta = (float)(((const NiBound*)&g_timeGlobal)->FUN_0084d030() / *originalRuntimeFloatSetting108.Float());
@@ -298,7 +298,7 @@ bool HighProcess::FadeUpdate(Actor* apActor)
     }
     else if (eFadeState == BaseProcess::FADE_TELEPORT_OUT)
     {
-        if (apActor == (Actor*)g_thePlayer)
+        if (apActor == (Actor*)pPlayer)
         {
             fFadeAlpha = 1.0f;
             TESObjectREFR* teleport = pTeleportFadeRef;
@@ -318,7 +318,7 @@ bool HighProcess::FadeUpdate(Actor* apActor)
                 pTeleportFadeRef = 0;
                 if (teleportOther)
                     teleportOther->Activate((TESObjectREFR*)apActor, false, (TESBoundObject*)0, 1);
-                if (apActor == (Actor*)g_thePlayer || !apActor->GetProcessTier())
+                if (apActor == (Actor*)pPlayer || !apActor->GetProcessTier())
                     ProcessActorWithFlag(apActor, true);
                 else
                 {
@@ -796,7 +796,7 @@ void HighProcess::InitLoadGame(BGSLoadFormBuffer* buffer)
     }
     if (pActorsGeneratedDetectionEvent)
         pActorsGeneratedDetectionEvent->SetTargetReference(buffer);
-    if (pBoneLOD && loadedActor && loadedActor != (Actor*)g_thePlayer && loadedActor->GetNiNode())
+    if (pBoneLOD && loadedActor && loadedActor != (Actor*)pPlayer && loadedActor->GetNiNode())
     {
         NiAVObject* model = (NiAVObject*)loadedActor->GetNiNode();
         model->SetTaskFlag(false);
@@ -820,7 +820,7 @@ bool HighProcess::StartIdleAnimation(Actor* object, TESIdleForm* idle, ANIM_IDLE
         context.pActor = (Actor*)object;
     if (!context.pActor || !context.pCurrentAnimation)
         return false;
-    if (context.pActor == (Actor*)g_thePlayer && DAT_011f2250.GetSize() == 4)
+    if (context.pActor == (Actor*)pPlayer && DAT_011f2250.GetSize() == 4)
         return false;
     switch (context.pActor->GetSitSleepState())
     {
@@ -837,7 +837,7 @@ bool HighProcess::StartIdleAnimation(Actor* object, TESIdleForm* idle, ANIM_IDLE
         return false;
     if (context.pActor->MobileObject::GetCurrentPackage() && context.pActor->MobileObject::GetCurrentPackage()->TESPackage_GetNoIdlesFlag())
         return false;
-    if (((Actor*)context.pCurrentAnimation)->IsCombatEngaged() || idle || (Actor*)g_thePlayer == context.pActor ||
+    if (((Actor*)context.pCurrentAnimation)->IsCombatEngaged() || idle || (Actor*)pPlayer == context.pActor ||
         force)
     {
         if (abCheckConditions && idle && ((TESTopicInfo*)idle)->GetAddTopicList())
@@ -855,10 +855,10 @@ bool HighProcess::StartIdleAnimation(Actor* object, TESIdleForm* idle, ANIM_IDLE
             pIdleToPlay = idle;
             eSpecialIdleType = aePlayType;
             this->SetPlayedState(false);
-            if (context.pActor == (Actor*)g_thePlayer)
+            if (context.pActor == (Actor*)pPlayer)
             {
                 if (start)
-                    this->UpdateActorReferences(g_thePlayer);
+                    this->UpdateActorReferences(pPlayer);
                 pIdleToPlay = 0;
             }
             else
@@ -895,7 +895,7 @@ void HighProcess::PlayRandomIdle(Actor* actor)
     context.scale = 1.0f;
     context.radius = ((NiAVObject*)actor->GetNiNode())->GetBoundingVolume().FUN_0084d030();
     context.scale = context.radius / DAT_010240c0;
-    if (pIdleToPlay || ((AIFormulas*)actor)->CalculateDetectionValue((TESObjectREFR*)g_thePlayer, false, true) >
+    if (pIdleToPlay || ((AIFormulas*)actor)->CalculateDetectionValue((TESObjectREFR*)pPlayer, false, true) >
                                    *originalRuntimeFloatSetting246.Float() * context.scale)
         return;
     if (context.package && (((BGSCameraPath*)context.package)->GetPrevPath() || context.package->GetPackType() == 26))
@@ -975,8 +975,8 @@ void HighProcess::UpdateReferenceTime(Actor* actor, float elapsed)
     if (!actor->IsPlayerRef() && !actor->IsCreature())
         return;
     fRadiationTimer += elapsed;
-    if (actor == (Actor*)g_thePlayer)
-        g_thePlayer->UpdateRadiationEffects();
+    if (actor == (Actor*)pPlayer)
+        pPlayer->UpdateRadiationEffects();
     fRadiationTimer = BSMIN(fRadiationTimer, 1.0f + *originalRuntimeFloatSetting1045.Float());
     if (fHighestRadiation == 0.0)
         return;
@@ -1833,7 +1833,7 @@ void HighProcess::ProcessActorGroupState(Actor* actor)
             int reaction;
             crime = false;
             reaction = actor->GetReactionToActor(state->actor, &crime);
-            if ((!actor->ProcessActorAppearance() || state->actor != g_thePlayer) && !crime &&
+            if ((!actor->ProcessActorAppearance() || state->actor != pPlayer) && !crime &&
                 actor->IsHostileToActor(state->actor, 0, &reaction, false))
                 flag = true;
         }
@@ -2070,7 +2070,7 @@ bool HighProcess::IsCurrentPackageTarget(Actor* actor)
                                                 break;
                                             target = state->pActor;
                                             if (target && !target->TESForm_GetDisabledOrDeleted() && state->m_eDetectionLevel == 3 &&
-                                                scan && target != actor && target != g_thePlayer &&
+                                                scan && target != actor && target != pPlayer &&
                                                 target->GetProcess()->IsCombatTargetForActor(target, actor) && this->IsCombatTargetForActor(actor, target))
                                             {
                                                 TESPackage* other = target->MobileObject::GetCurrentPackage();
@@ -2128,7 +2128,7 @@ bool HighProcess::IsCurrentPackageTarget(Actor* actor)
                                     }
                                 }
                             }
-                            if (target && target != g_thePlayer)
+                            if (target && target != pPlayer)
                             {
                                 actor->vfn_280((PlayerCharacter*)target, 0, 0, true, directed, false, false, directed, false);
                                 fCheckToTalkTimer = CombatDamageCalculator::GetDamageMultiplier(
@@ -2251,9 +2251,9 @@ void HighProcess::RefreshActorState(Actor* actor)
                     }
                     else
                         actor->UpdateActorPresentation();
-                    if (actor == g_thePlayer && Interface::IsPipBoyOpen())
+                    if (actor == pPlayer && Interface::IsPipBoyOpen())
                     {
-                        ((ActorMover*)g_thePlayer)->RefreshMovementState();
+                        ((ActorMover*)pPlayer)->RefreshMovementState();
                     }
                     else
                     {
@@ -2264,13 +2264,13 @@ void HighProcess::RefreshActorState(Actor* actor)
                         } lighting;
                         lighting.object = (NiAVObject*)actor->GetNiNode();
                         lighting.node = (NiNode*)lighting.object;
-                        if (actor == g_thePlayer && !g_thePlayer->PlayerCharacter_Is3rdPerson())
+                        if (actor == pPlayer && !pPlayer->PlayerCharacter_Is3rdPerson())
                         {
                             lighting.object = lighting.node->NiNode_GetAtChecked(0);
                             lighting.node = (NiNode*)lighting.object;
                         }
                         actor->SetLightingNode((NiAVObject*)lighting.node);
-                        if (actor != g_thePlayer)
+                        if (actor != pPlayer)
                             SetReferenceIDOnScenegraph((NiAVObject*)actor->GetNiNode(), actor->GetFormID());
                     }
                 }
@@ -2281,7 +2281,7 @@ finished:
     if (flags & 16)
         actor->SetScale(actor->GetScale());
     this->ClearDetectionFlag();
-    if (actor != g_thePlayer)
+    if (actor != pPlayer)
         actor->SetReferenceFlag(false);
 }
 
@@ -2410,11 +2410,11 @@ void HighProcess::ActorEntity(TESObjectREFR* reference, Actor* observer, bool& c
                                                                     observer, perceptionContext.target))
                                                             {
                                                                 bool help = true;
-                                                                if (g_thePlayer->GetPlayerLevel() >=
+                                                                if (pPlayer->GetPlayerLevel() >=
                                                                         DAT_011cf414.Int()->i &&
-                                                                    targetGroup->ContainsActor(g_thePlayer) &&
+                                                                    targetGroup->ContainsActor(pPlayer) &&
                                                                     (!origin.observerGroup ||
-                                                                     !origin.observerGroup->ContainsActor(g_thePlayer)))
+                                                                     !origin.observerGroup->ContainsActor(pPlayer)))
                                                                     help = false;
                                                                 if (help)
                                                                 {
@@ -2669,7 +2669,7 @@ void HighProcess::RunDetection(Actor* apActor, float fnumber)
                                                                                                                                     if (((AIFormulas*)
                                                                                                                                              apActor)
                                                                                                                                             ->CalculateDetectionValue(
-                                                                                                                                                (TESObjectREFR*)g_thePlayer,
+                                                                                                                                                (TESObjectREFR*)pPlayer,
                                                                                                                                                 0,
                                                                                                                                                 0) >=
                                                                                                                                         DAT_01084d28)
@@ -2694,7 +2694,7 @@ void HighProcess::RunDetection(Actor* apActor, float fnumber)
                                                                                                                                         *originalRuntimeFloatSetting87
                                                                                                                                             .Float();
                                                                                                                                     main.target =
-                                                                                                                                        g_thePlayer;
+                                                                                                                                        pPlayer;
                                                                                                                                     if (!((HighProcessDetectionActor*)
                                                                                                                                               main.target)
                                                                                                                                              ->vfn_22c(
@@ -2720,12 +2720,12 @@ void HighProcess::RunDetection(Actor* apActor, float fnumber)
                                                                                                                                             apActor =
                                                                                                                                                 this->GetCurrentTalkTarget();
                                                                                                                                             if (apActor ==
-                                                                                                                                                g_thePlayer)
+                                                                                                                                                pPlayer)
                                                                                                                                             {
                                                                                                                                                 apActor =
                                                                                                                                                     main.target;
                                                                                                                                                 main.target =
-                                                                                                                                                    g_thePlayer;
+                                                                                                                                                    pPlayer;
                                                                                                                                             }
                                                                                                                                         }
                                                                                                                                         apActor =
@@ -2951,7 +2951,7 @@ void HighProcess::RunDetection(Actor* apActor, float fnumber)
                                                                                                                                                     ->m_abyActorState =
                                                                                                                                                     timestamp;
                                                                                                                                                 if (playerHostile)
-                                                                                                                                                    g_thePlayer
+                                                                                                                                                    pPlayer
                                                                                                                                                         ->FUN_008c8bb0(
                                                                                                                                                             1);
                                                                                                                                             }
@@ -2959,7 +2959,7 @@ void HighProcess::RunDetection(Actor* apActor, float fnumber)
                                                                                                                                         else
                                                                                                                                         {
                                                                                                                                             this->SetActorDetectionLevel(
-                                                                                                                                                g_thePlayer,
+                                                                                                                                                pPlayer,
                                                                                                                                                 (BaseProcess::DetectionListType)(0));
                                                                                                                                             main.target
                                                                                                                                                 ->GetProcess()
@@ -3013,7 +3013,7 @@ void HighProcess::RunDetection(Actor* apActor, float fnumber)
                                                                                                                                                         0);
                                                                                                                                             if (inCombat &&
                                                                                                                                                 apActor !=
-                                                                                                                                                    g_thePlayer &&
+                                                                                                                                                    pPlayer &&
                                                                                                                                                 !IsActorFriendlyToActor(
                                                                                                                                                     apActor,
                                                                                                                                                     main.target))
@@ -3023,7 +3023,7 @@ void HighProcess::RunDetection(Actor* apActor, float fnumber)
                                                                                                                                                 ((AIFormulas*)main
                                                                                                                                                      .target)
                                                                                                                                                         ->CalculateDetectionValue(
-                                                                                                                                                            (TESObjectREFR*)g_thePlayer,
+                                                                                                                                                            (TESObjectREFR*)pPlayer,
                                                                                                                                                             0,
                                                                                                                                                             0) <=
                                                                                                                                                     DAT_01084d28)
@@ -3035,9 +3035,9 @@ void HighProcess::RunDetection(Actor* apActor, float fnumber)
                                                                                                                                                 loopSpecialCombat =
                                                                                                                                                     false;
                                                                                                                                                 if (main.target ==
-                                                                                                                                                    g_thePlayer)
+                                                                                                                                                    pPlayer)
                                                                                                                                                     loopTargetCombat =
-                                                                                                                                                        g_thePlayer
+                                                                                                                                                        pPlayer
                                                                                                                                                             ->PlayerCharacter_IsPlayerCharacterInCombat(
                                                                                                                                                                 &loopSpecialCombat);
                                                                                                                                                 else
@@ -3396,7 +3396,7 @@ bool HighProcess::ShouldProcessActor(Actor* actor)
                                                                                                             DAT_011e0280
                                                                                                                 .RemoveAll();
                                                                                                             target =
-                                                                                                                g_thePlayer;
+                                                                                                                pPlayer;
                                                                                                             detectionLevel =
                                                                                                                 -100;
                                                                                                             forceFlee =
@@ -3468,7 +3468,7 @@ bool HighProcess::ShouldProcessActor(Actor* actor)
                                                                                                                     true;
                                                                                                             else if (
                                                                                                                 actor->IsHostileToActor(
-                                                                                                                    g_thePlayer,
+                                                                                                                    pPlayer,
                                                                                                                     0,
                                                                                                                     &reaction,
                                                                                                                     false))
@@ -3582,15 +3582,15 @@ bool HighProcess::ShouldProcessActor(Actor* actor)
                                                                                                                                                                                                                             state
                                                                                                                                                                                                                                 ->iLevel;
                                                                                                                                                                                                                     if (((HighProcessDetectionActor*)
-                                                                                                                                                                                                                             g_thePlayer)
+                                                                                                                                                                                                                             pPlayer)
                                                                                                                                                                                                                             ->vfn_22c(
                                                                                                                                                                                                                                 false) &&
-                                                                                                                                                                                                                        !g_thePlayer
+                                                                                                                                                                                                                        !pPlayer
                                                                                                                                                                                                                              ->GetIsDying() &&
-                                                                                                                                                                                                                        !g_thePlayer
+                                                                                                                                                                                                                        !pPlayer
                                                                                                                                                                                                                              ->GetProcess()
                                                                                                                                                                                                                              ->IsDetecting() &&
-                                                                                                                                                                                                                        ((HighProcessPlayerAlpha*)g_thePlayer)
+                                                                                                                                                                                                                        ((HighProcessPlayerAlpha*)pPlayer)
                                                                                                                                                                                                                                 ->alpha <=
                                                                                                                                                                                                                             0.0)
                                                                                                                                                                                                                         bCheckDeadTalk =
@@ -3626,7 +3626,7 @@ bool HighProcess::ShouldProcessActor(Actor* actor)
                                                                                                                                                                                                                                         static_cast<
                                                                                                                                                                                                                                             TESTopicInfo* const&>(
                                                                                                                                                                                                                                             (TESTopicInfo*)
-                                                                                                                                                                                                                                                g_thePlayer)));
+                                                                                                                                                                                                                                                pPlayer)));
                                                                                                                                                                                                                             }
                                                                                                                                                                                                                             else
                                                                                                                                                                                                                             {
@@ -3641,7 +3641,7 @@ bool HighProcess::ShouldProcessActor(Actor* actor)
                                                                                                                                                                                                                                     {
                                                                                                                                                                                                                                         start =
                                                                                                                                                                                                                                             true;
-                                                                                                                                                                                                                                        if (g_thePlayer
+                                                                                                                                                                                                                                        if (pPlayer
                                                                                                                                                                                                                                                     ->GetPlayerLevel() >=
                                                                                                                                                                                                                                                 DAT_011cf414
                                                                                                                                                                                                                                                     .Int()
@@ -3675,7 +3675,7 @@ bool HighProcess::ShouldProcessActor(Actor* actor)
                                                                                                                                                                                                                                                     (TESTopicInfo*&)
                                                                                                                                                                                                                                                         combatState1);
                                                                                                                                                                                                                                             plastDetected = (TESObjectREFR*)
-                                                                                                                                                                                                                                                g_thePlayer;
+                                                                                                                                                                                                                                                pPlayer;
                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                 }
@@ -3693,7 +3693,7 @@ bool HighProcess::ShouldProcessActor(Actor* actor)
                                                                                                                                                                                                                                             static_cast<
                                                                                                                                                                                                                                                 TESTopicInfo* const&>(
                                                                                                                                                                                                                                                 (TESTopicInfo*)
-                                                                                                                                                                                                                                                    g_thePlayer)));
+                                                                                                                                                                                                                                                    pPlayer)));
                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                             }
                                                                                                                                                                                                                             targetGroup =
@@ -3730,7 +3730,7 @@ bool HighProcess::ShouldProcessActor(Actor* actor)
                                                                                                                                                                                                                     if (detectionLevel >
                                                                                                                                                                                                                             0 &&
                                                                                                                                                                                                                         (target ==
-                                                                                                                                                                                                                             g_thePlayer ||
+                                                                                                                                                                                                                             pPlayer ||
                                                                                                                                                                                                                          target->GetActorValue(
                                                                                                                                                                                                                                      (ActorValue::
                                                                                                                                                                                                                                           Index)42) <
@@ -3913,7 +3913,7 @@ bool HighProcess::ShouldProcessActor(Actor* actor)
                                                                                                                                                                                                                     }
                                                                                                                                                                                                                     playerCombat =
                                                                                                                                                                                                                         false;
-                                                                                                                                                                                                                    if (g_thePlayer
+                                                                                                                                                                                                                    if (pPlayer
                                                                                                                                                                                                                             ->PlayerCharacter_IsPlayerCharacterInCombat(
                                                                                                                                                                                                                                 &playerCombat))
                                                                                                                                                                                                                         ProcessDetectionTarget(
@@ -6037,18 +6037,18 @@ void HighProcess::ProcessTakeBackItem(Actor* apActor)
     if (((TESObjectREFR*)apActor)->GetSitSleepState())
         ((Actor*)apActor)->Unk_106();
     if (!*(int*)((char*)this + 0x40))
-        ((LowProcess*)this)->SetTarget(g_thePlayer);
+        ((LowProcess*)this)->SetTarget(pPlayer);
     if (*(float*)((char*)this + 0x448) == -1.0)
         *(float*)((char*)this + 0x448) = *(float*)originalRuntimeFloatSetting251.Float();
     else
         *(float*)((char*)this + 0x448) = *(float*)((char*)this + 0x448) - ((NiBound*)&g_timeGlobal)->FUN_0084d030();
     if (*(float*)((char*)this + 0x448) <= 0.0)
     {
-        ((Actor*)apActor)->Alert(g_thePlayer, 0, 1, 0, 0, 0, 1, 0);
+        ((Actor*)apActor)->Alert(pPlayer, 0, 1, 0, 0, 0, 1, 0);
     }
     else if (pObj && !pObj->IsActorInPackageRadius(apActor, 0))
     {
-        if (((AIFormulas*)apActor)->CalculateDetectionValue((TESObjectREFR*)g_thePlayer, false, false) > 1000.0)
+        if (((AIFormulas*)apActor)->CalculateDetectionValue((TESObjectREFR*)pPlayer, false, false) > 1000.0)
             this->UpdateActorStateWithOptions(apActor, 0, 0, 0x201, 0);
         else
             this->UpdateActorStateWithOptions(apActor, 0, 0, 0x101, 0);
@@ -6057,12 +6057,12 @@ void HighProcess::ProcessTakeBackItem(Actor* apActor)
     {
         XList* pIter;
         ((LowProcess*)this)->SetAnimationComplete(1);
-        ((S8bb520*)apActor)->Actor_RequestRotate(*((const MobileObject*)g_thePlayer)->GetPos(), 0);
+        ((S8bb520*)apActor)->Actor_RequestRotate(*((const MobileObject*)pPlayer)->GetPos(), 0);
         TESTopic* pTopic = GetAudioBackendData(2, 9);
-        ((fnv_008f21f0::PlayerQuestData*)apActor)->SetNextQuest((fnv_008f21f0::TESQuest*)g_thePlayer);
+        ((fnv_008f21f0::PlayerQuestData*)apActor)->SetNextQuest((fnv_008f21f0::TESQuest*)pPlayer);
         ((HighProcess*)apActor->GetProcess())->ProcessDialogueTopic(apActor, pTopic, 0, 0, 1, 0);
         *((char*)this + 0x375) = 1;
-        FindSpecialIdletoPlay(apActor, (int)((P01ObjA*)g_thePlayer)->GetNext(), g_thePlayer);
+        FindSpecialIdletoPlay(apActor, (int)((P01ObjA*)pPlayer)->GetNext(), pPlayer);
         pIter = ((FUN_0041cf00_shell*)apActor->GetExtraData())->ExtraDataList_GetPlayerCrimeList();
         while (pIter && *pIter->_ref_006815c0())
         {
@@ -6074,9 +6074,9 @@ void HighProcess::ProcessTakeBackItem(Actor* apActor)
                     pOwner = ((X421400*)apActor->GetExtraData())->FUN_00421400();
                 else
                     pOwner = (TESObjectREFR*)apActor;
-                ((XExtraList*)((TESObjectREFR*)g_thePlayer)->GetExtraData())
+                ((XExtraList*)((TESObjectREFR*)pPlayer)->GetExtraData())
                     ->GetContainerChangeData()
-                    ->RemoveStolenItems(g_thePlayer, pOwner, ((BSThread*)pItem)->GetThreadID());
+                    ->RemoveStolenItems(pPlayer, pOwner, ((BSThread*)pItem)->GetThreadID());
                 pIter->RemoveMatchingItem(pItem);
                 g_processLists.ProcessLists_RemoveCrimeGlobalCrimeList(pItem);
                 delete (fnv_008f21f0::Unk_8f25e0*)pItem;
@@ -6097,7 +6097,7 @@ void HighProcess::ProcessTakeBackItem(Actor* apActor)
         }
         else
         {
-            ((LowProcess*)this)->SetTarget(g_thePlayer);
+            ((LowProcess*)this)->SetTarget(pPlayer);
             ((LowProcess*)this)->UpdateActorPackage(apActor, 0, 0x101, 0);
         }
     }
@@ -6377,16 +6377,16 @@ void ProcessAnimationState::HighProcess_FadeAndDisable(Actor* apActor)
     if (((float*)((char*)this + 0x3ec))[0] <= 0.0)
         ((float*)((char*)this + 0x3ec))[0] = 1.0f;
     bool b3rdPerson = true;
-    if (apActor == g_thePlayer)
+    if (apActor == pPlayer)
     {
-        b3rdPerson = ((PlayerCharacter*)g_thePlayer)->PlayerCharacter_Is3rdPerson();
+        b3rdPerson = ((PlayerCharacter*)pPlayer)->PlayerCharacter_Is3rdPerson();
         if (!b3rdPerson)
-            g_thePlayer->PlayerCharacter_SetFirstPerson(false);
+            pPlayer->PlayerCharacter_SetFirstPerson(false);
     }
     apActor->StopMoving();
     ((Actor*)apActor)->PickAnimations(1.0f, 1.0f);
     if (!b3rdPerson)
-        g_thePlayer->PlayerCharacter_SetFirstPerson(true);
+        pPlayer->PlayerCharacter_SetFirstPerson(true);
 }
 
 namespace fnv_008d7070 {
@@ -6543,7 +6543,7 @@ bool HighProcessStandIn::HighProcess_CheckTargetCombatDetectionState(Actor* apAc
 
 namespace fnv_008ffd10 {
 extern bool DAT_011a3784[];
-extern Actor* _g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 struct FUN_008ffdc0_Class
 {
@@ -6568,7 +6568,7 @@ bool FUN_008ffdc0_Class::IsTargetDetectable(Actor* apActor, Actor* apTarget)
 
     buseConeCheck = DAT_011a3784[m_field * 8];
 
-    if (apTarget == _g_thePlayer)
+    if (apTarget == pPlayer_View2)
         buseConeCheck = false;
 
     if (!HighProcess_CheckTargetCombatDetectionState(apActor, apTarget))
@@ -10726,9 +10726,9 @@ bool Target8da::HighProcess_CanAttack()
     }
     if (animation && animation->Animation_ReloadAnimQueued())
         return false;
-    if (this == ((Player8da*)g_thePlayer)->FUN_008d8520())
+    if (this == ((Player8da*)pPlayer)->FUN_008d8520())
     {
-        if (PlayerCharacter_IsPipboyActive(g_thePlayer))
+        if (PlayerCharacter_IsPipboyActive(pPlayer))
             return false;
     }
     else if (animation)
@@ -10804,7 +10804,7 @@ struct TimerX
     float FUN_0084d030();
 };
 
-extern Actor* xDAT_011dea3c;
+extern Actor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xDAT_011dea3c)
 extern SettingX xDAT_011cd450;
 extern TimerX xDAT_011f6394;
 extern int* xDAT_011a3ff0[];
@@ -10849,7 +10849,7 @@ void HighProcess::UpdateDialogue(Actor* apActor, TopicX* apTopic, TESObjectREFR*
     }
     if (pTargetB0)
     {
-        xDAT_011dea3c->FUN_008dd880();
+        pPlayer_View3->FUN_008dd880();
     }
     if (bWaitingForLipFile)
     {
@@ -11332,7 +11332,7 @@ void HighProcess::UpdateDialogue(Actor* apActor, TopicX* apTopic, TESObjectREFR*
             bStop = 0;
             bGreetingFlag = 0;
             PackX* pEndPackageZ3 = (PackX*)this->GetOneTimePackage();
-            if (pEndPackageZ3 && pEndPackageZ3->GetPackType() == 0xf && pTarget == xDAT_011dea3c)
+            if (pEndPackageZ3 && pEndPackageZ3->GetPackType() == 0xf && pTarget == pPlayer_View3)
             {
                 PackX* pDialoguePackage = pEndPackageZ3;
                 if (pDialoguePackage->FUN_00672710())
@@ -11340,14 +11340,14 @@ void HighProcess::UpdateDialogue(Actor* apActor, TopicX* apTopic, TESObjectREFR*
                     this->SetProcessTarget(apActor, 3);
                 }
             }
-            xDAT_011dea3c->PlayerCharacter_ResetPlayerGreetFlag();
+            pPlayer_View3->PlayerCharacter_ResetPlayerGreetFlag();
             TESObjectREFR* pTalkerM32 = apActor->GetHeadingTarget();
             Actor* pTalkerActorNew = 0;
             if (pTalkerM32 && pTalkerM32->IsActor())
             {
                 pTalkerActorNew = (Actor*)pTalkerM32;
             }
-            if (pTalkerActorNew && pTalkerActorNew->FUN_008d8520() && pTalkerActorNew != xDAT_011dea3c)
+            if (pTalkerActorNew && pTalkerActorNew->FUN_008d8520() && pTalkerActorNew != pPlayer_View3)
             {
                 pTalkerActorNew->FUN_008d8520()->SetActorTargetReference(0);
                 pTalkerActorNew->FUN_008d8520()->ClearCachedTargetReferences(1);
@@ -11882,7 +11882,7 @@ void HighProcess::RefreshActorMovement(Actor* actor, bool reset)
     aCreated->SetPackageTarget((PackageTargetRecord*)target);
     delete target;
     ((TargetOps*)aCreated->FUN_00671d10())->FUN_006800b0(0);
-    ((TargetOps*)aCreated->FUN_00671d10())->FUN_00680110((Actor*)g_thePlayer);
+    ((TargetOps*)aCreated->FUN_00671d10())->FUN_00680110((Actor*)pPlayer);
     if (reset)
         ((TargetOps*)aCreated->FUN_00671d10())->FUN_00403550(3000);
     else
@@ -11894,7 +11894,7 @@ void HighProcess::RefreshActorMovement(Actor* actor, bool reset)
     }
     aCreated->SetProcedureType(45);
     actor->Unk_BD(aCreated, true, true);
-    this->SetActorProcessState((Actor*)g_thePlayer);
+    this->SetActorProcessState((Actor*)pPlayer);
     if (reset)
         fAwarePlayerTimer = *originalRuntimeFloatSetting191.Float();
 }
@@ -12782,7 +12782,7 @@ void FUN_008fe960_cls::HighProcess_FadeOut(int apUnused, int a2, bool a3)
     }
 }
 
-extern int DAT_011dea3c;
+extern int pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern const double DAT_01012060;
 
 struct Cl_008b3ab0
@@ -12821,19 +12821,19 @@ void FUN_008feab0_cls::HighProcess_FadeAndDelete(Actor* apActor)
         m_3ec = 1.0f;
     }
     bool bOk = true;
-    if ((int)apActor == DAT_011dea3c)
+    if ((int)apActor == pPlayer_View)
     {
-        bOk = reinterpret_cast<PlayerCharacter*>(DAT_011dea3c)->PlayerCharacter_Is3rdPerson();
+        bOk = reinterpret_cast<PlayerCharacter*>(pPlayer_View)->PlayerCharacter_Is3rdPerson();
         if (!bOk)
         {
-            reinterpret_cast<Cl_00950110*>(DAT_011dea3c)->PlayerCharacter_SetFirstPerson(false);
+            reinterpret_cast<Cl_00950110*>(pPlayer_View)->PlayerCharacter_SetFirstPerson(false);
         }
     }
     reinterpret_cast<Cl_008b3ab0*>(apActor)->StopMoving_008b3ab0();
     reinterpret_cast<Cl_00895110*>(apActor)->Actor_PickAnimations(1.0f, 1.0f);
     if (!bOk)
     {
-        reinterpret_cast<Cl_00950110*>(DAT_011dea3c)->PlayerCharacter_SetFirstPerson(true);
+        reinterpret_cast<Cl_00950110*>(pPlayer_View)->PlayerCharacter_SetFirstPerson(true);
     }
 }
 
@@ -13616,7 +13616,7 @@ struct HostController
 {
     void __thiscall HighProcess_SayGoodBye(Actor* apActor);
 };
-extern unsigned int DAT_011dea3c;
+extern unsigned int pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 int __cdecl GetTopicSubTypeName(int category, int type);
 // @fnv 0x00901740
 // src: XBOX_PDB 0x00901740
@@ -13626,7 +13626,7 @@ int __cdecl GetTopicSubTypeName(int category, int type);
 void __thiscall HostController::HighProcess_SayGoodBye(Actor* apActor)
 {
     int topic = GetTopicSubTypeName(1, 2);
-    apActor->EffectSetting_SetLight((Actor*)DAT_011dea3c);
+    apActor->EffectSetting_SetLight((Actor*)pPlayer_View);
     if (topic != 0)
     {
         apActor->GetProcess()->ProcessDialogueTopic(apActor, (TESTopic*)topic, 0, 1, 0, 0);   // BaseProcess slot 169
@@ -13665,14 +13665,14 @@ extern double DAT_0101db88;
 // pdb locals: ptargeteditorpack, peditorpack, pstate, ppack, ptheirProcess
 bool HighProcess::IsCombatTargetForActor(Actor* a1, Actor* a2) const
 {
-    if (((PlayerCharacter*)g_thePlayer)->PlayerCharacter_IsImportantConversationRunning() || ((PlayerCharacter*)g_thePlayer)->FUN_008defe0())
+    if (((PlayerCharacter*)pPlayer)->PlayerCharacter_IsImportantConversationRunning() || ((PlayerCharacter*)pPlayer)->FUN_008defe0())
         return false;
     void* pTarget3 = this->GetOneTimePackage();
     if (pTarget3 == 0)
         return false;
     if (!a1->Actor_CanSpeak() || a1->Actor_IsSleeping())
         return false;
-    if (fTalkTimer > 0.0 || a1->UpdateActorPackageState(true) || a2 == a1 || (void*)a2 == (void*)g_thePlayer || !a2->Actor_CanSpeak() ||
+    if (fTalkTimer > 0.0 || a1->UpdateActorPackageState(true) || a2 == a1 || (void*)a2 == (void*)pPlayer || !a2->Actor_CanSpeak() ||
         !a2->GetNiNode() || !a2->Actor_ShouldTalkTo(a1))
         return false;
     int iVal1 = (int)a1->GetCurrentAIPackage();
@@ -13819,7 +13819,7 @@ void HighProcess::ChangeWeapon(Actor* other, TESObjectWEAP* weap)
 // pdb locals: ptargPack
 bool HighProcess::IsValidCombatTarget(Actor* source, Actor* target)
 {
-    if (!target || target->TESForm_GetDisabledOrDeleted() || target == source || target == g_thePlayer || !this->IsCombatTargetForActor(source, target))
+    if (!target || target->TESForm_GetDisabledOrDeleted() || target == source || target == pPlayer || !this->IsCombatTargetForActor(source, target))
         return false;
     TESPackage* package = target->MobileObject::GetCurrentPackage();
     if (package && package->GetProcedureType() == 0x25 && !package->IsFlag4Clear())
@@ -13875,8 +13875,8 @@ void HighProcess::ProcessCannibal(Actor* apActor)
             package->Actor_AttackAlarm(apActor, 0, true);
             package->FUN_008d8520()->AssignRunOncePackage(0, package);
         }
-        apActor->FUN_008d8520()->AssignRunOncePackage(0, g_thePlayer);
-        g_thePlayer->PlayerCharacter_SetAIControlledPackage(false);
+        apActor->FUN_008d8520()->AssignRunOncePackage(0, pPlayer);
+        pPlayer->PlayerCharacter_SetAIControlledPackage(false);
     }
 }
 
@@ -13886,7 +13886,7 @@ class B9054Holder;
 class B9054List;
 class B9054Mgr;
 
-extern B9054Mgr* DAT_011dea3c;
+extern B9054Mgr* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 class B9054Mgr
 {
@@ -13927,7 +13927,7 @@ int HighProcess::PlayerCharacter_GetNumberOfFollowers()
 {
     using namespace fnv_00962620;
     unsigned int count = 0;
-    B9054List* list3 = fnv_00962620::DAT_011dea3c->GetHolder()->GetList();
+    B9054List* list3 = fnv_00962620::pPlayer_View->GetHolder()->GetList();
     BSSimpleList<Actor*>* node2;
     Actor* item;
     if (list3 != 0 && list3->m_pHead != 0)
@@ -13938,7 +13938,7 @@ int HighProcess::PlayerCharacter_GetNumberOfFollowers()
             item = node2->GetItem();
             if (item != 0 && item->FUN_008d8520() != 0 && item->FUN_009344a0() != 0 &&
                 ((B9054Ref*)item->FUN_009344a0())->TestC() == 1 &&
-                (unsigned int)item->GetPackageTargetRef() == (unsigned int)fnv_00962620::DAT_011dea3c)
+                (unsigned int)item->GetPackageTargetRef() == (unsigned int)fnv_00962620::pPlayer_View)
             {
                 count = count + 1;
                 node2 = node2->GetNext();
@@ -14041,9 +14041,9 @@ void Actor::DoDeathStuff()
             Actor_MurderAlarm(pMyKiller);
         }
     }
-    if ((void*)pMyKiller == (void*)g_thePlayer)
+    if ((void*)pMyKiller == (void*)pPlayer)
         pMyKiller->FUN_008d8520()->AddDetectionEvent(pMyKiller, *((const MobileObject*)this)->GetPos(), (SOUND_LEVEL)0, 4, 0);
-    if ((void*)pMyKiller == (void*)g_thePlayer && bMurderAlarm)
+    if ((void*)pMyKiller == (void*)pPlayer && bMurderAlarm)
     {
         FUN_004181e0_base* pBase = (FUN_004181e0_base*)(FUN_004181e0());
         if (pBase)
@@ -14601,7 +14601,7 @@ struct CleanData
 {
     bool TESDataHandler_GetClearingData();
 };
-extern CleanPlayer* _g_thePlayer;
+extern CleanPlayer* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern CleanData* cleanData;
 void __cdecl FNV_Warning(const char*);
 struct FUN_008d98e0 : CleanBase
@@ -14734,7 +14734,7 @@ struct FUN_008d98e0 : CleanBase
 // pdb locals: plist, n
 FUN_008d98e0::~FUN_008d98e0()
 {
-    if (_g_thePlayer->FUN_008d8520() == this && !cleanData->TESDataHandler_GetClearingData())
+    if (pPlayer_View2->FUN_008d8520() == this && !cleanData->TESDataHandler_GetClearingData())
         FNV_Warning("AI: Don't kill the PlayerCharacter HighProcess until we exit the game. The game will now crash.");
     if (healthBar)
     {
@@ -14912,7 +14912,7 @@ void HighProcess::ProcessWarning(Actor* apActor)
             }
             if (((PackageTimer*)special)->BGSProjectile_GetExplosionTimer() <= 0.0)
             {
-                SetTlsInt((int)((DoorCell*)g_thePlayer->GetParentCell())->GetOwner());
+                SetTlsInt((int)((DoorCell*)pPlayer->GetParentCell())->GetOwner());
                 TESPackage* replacement = GetTopicSubTypeName(2, 20);
                 SetTlsInt(0);
                 if (replacement)
@@ -14998,7 +14998,7 @@ void HighProcess::SelectTarget(Actor* apActor)
     List8db4* i = cf;
     bool h;
     {
-        Actor* player = g_thePlayer;
+        Actor* player = pPlayer;
         h = i->actors.BSSimpleList_TESLevSpell_IsInList(player);
     }
     // a: remaining count; b: iteration limit; i: pTarget list; h: player membership.
@@ -15014,7 +15014,7 @@ void HighProcess::SelectTarget(Actor* apActor)
             if (s)
             {
                 if (h)
-                    ((LowProcess*)this)->SetTarget(g_thePlayer);
+                    ((LowProcess*)this)->SetTarget(pPlayer);
                 if (!((Actor*)apActor)->FUN_008b3bb0())
                     ((HighProcess*)this)->StopActorMovement(apActor);
                 ((HighProcess*)this)->SetProcessTarget(apActor, true);
@@ -15024,7 +15024,7 @@ void HighProcess::SelectTarget(Actor* apActor)
         }
         if (pTarget && pTarget->IsActor())
         {
-            if (pTarget != g_thePlayer)
+            if (pTarget != pPlayer)
             {
                 ((LowProcess*)this)->SetPackageForActor(apActor, (TESPackage*)p, 0);
                 j = (List8db4*)this->GetCurrentPackageData();
@@ -15040,7 +15040,7 @@ void HighProcess::SelectTarget(Actor* apActor)
         }
     }
     if (h)
-        ((LowProcess*)this)->SetTarget(g_thePlayer);
+        ((LowProcess*)this)->SetTarget(pPlayer);
     if (a > 0)
         a -= i->GetNumEscortedActorsOfType(apActor, l);
     Time8db4* ba;
@@ -15292,7 +15292,7 @@ void HighProcess::UpdatePackageExecution(Actor* actor)
         fallback2 = (Actor*)package38->TESPackage::FUN_00671d10()->GetReferenceTarget();
     Actor* detected32 = 0;
     if (((!fallback2 || fallback2->IsActor()) && !isPlayer1 && !package38) ||
-        (package38->ShouldShutDown() && !actor->IsHostileToActor(((Actor*)DAT_011dea3c), 0, (int*)&detected32, 0)))
+        (package38->ShouldShutDown() && !actor->IsHostileToActor(((Actor*)pPlayer_View), 0, (int*)&detected32, 0)))
     {
         this->SetProcessTarget(actor, 1);
         return;
@@ -15330,8 +15330,8 @@ void HighProcess::UpdatePackageExecution(Actor* actor)
             Animation* weapon = (Animation*)actor->GetAnimData();
             if (weapon && weapon->Animation_SpecialIdleDonePlaying())
                 this->StartIdleAnimation(actor, 0, (ANIM_IDLE_PLAY_TYPE)2, 1, 0, 1);
-            if (fIdleChatterTimer <= 0.0 && !((PlayerCharacter*)DAT_011dea3c)->PlayerCharacter_IsImportantConversationRunning() &&
-                !((PlayerCharacter*)DAT_011dea3c)->FUN_008defe0())
+            if (fIdleChatterTimer <= 0.0 && !((PlayerCharacter*)pPlayer_View)->PlayerCharacter_IsImportantConversationRunning() &&
+                !((PlayerCharacter*)pPlayer_View)->FUN_008defe0())
             {
                 int roll = FUN_00476c00(0, 100)->IntInRange();
                 if (roll <= *DAT_011cd838.Setting_Int())
@@ -15398,7 +15398,7 @@ void HighProcess::UpdatePackageExecution(Actor* actor)
             if (package38->FUN_008df040())
             {
                 Actor* follow = package38->FUN_005e3fc0();
-                if (follow == ((Actor*)DAT_011dea3c))
+                if (follow == ((Actor*)pPlayer_View))
                     follow = 0;
                 if (!follow)
                 {
@@ -15466,7 +15466,7 @@ void HighProcess::UpdatePackageExecution(Actor* actor)
                                   actor->pActorMover->GetDistanceRemaining() < 128.0))
     {
         Actor* follow = package38->FUN_005e3fc0();
-        if (follow == ((Actor*)DAT_011dea3c))
+        if (follow == ((Actor*)pPlayer_View))
         {
             follow = 0;
             package38->FUN_00994ef0(0);
@@ -15613,7 +15613,7 @@ struct Manager65
     void FUN_006eb9d0(QueryPtr65, QueuePtr65, int);
 };
 Manager65* GetPathManager();
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Setting65 DAT_011cdbac, DAT_011cd82c, DAT_011cd1c8;
 extern double DAT_01088140;
 }  // namespace fnv_008df1e0
@@ -15632,7 +15632,7 @@ bool HighProcess::ShouldWaitForEscortTarget(Actor* apActor, Actor* apEscortedAct
     if (configuredRange18 <= 200)
         configuredRange18 = 200;
     float range19;
-    if (pTarget == fnv_008df1e0::DAT_011dea3c)
+    if (pTarget == fnv_008df1e0::pPlayer_View)
         range19 = (float)configuredRange18;
     else if (((Cell65*)apActor->FUN_008d6f30())->FUN_00425fd0())
         range19 = *DAT_011cdbac.Setting_Float_00403e20();
@@ -15840,7 +15840,7 @@ struct FollowPlayer : Actor
     bool SetFollowing(Actor*);
     void ClearFollowing(Actor*);
 };
-extern FollowPlayer* _g_thePlayer;
+extern FollowPlayer* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct FollowSetting
 {
     float* Float();
@@ -15932,8 +15932,8 @@ void HighProcess::UpdateActorPackage(Actor* actor, bool complete, unsigned int d
         packageTmp = (TESPackage*)(this->GetOneTimePackage());
     if (packageTmp && packageTmp->TESPackage_GetWaiting())
         return;
-    if (fnv_008e0f80::_g_thePlayer->SetFollowing(actor))
-        fnv_008e0f80::_g_thePlayer->ClearFollowing(actor);
+    if (fnv_008e0f80::pPlayer_View2->SetFollowing(actor))
+        fnv_008e0f80::pPlayer_View2->ClearFollowing(actor);
     if (((TESObjectREFR*)actor)->GetSitSleepState() == 4 || ((TESObjectREFR*)actor)->GetSitSleepState() == 9)
     {
         ((Actor*)actor)->Unk_106();
@@ -16009,7 +16009,7 @@ void HighProcess::UpdateActorPackage(Actor* actor, bool complete, unsigned int d
             }
         }
         if (targetActorVal->GetCurrentProcessLevel() == 3 && !((TESObjectREFR*)targetActorVal)->HasHealth(false) && !targetActorVal->GetDisabled() &&
-            targetActorVal != actor && targetActorVal != fnv_008e0f80::_g_thePlayer &&
+            targetActorVal != actor && targetActorVal != fnv_008e0f80::pPlayer_View2 &&
             (!((TESObjectREFR*)targetActorVal)->GetNiNode() || !targetActorVal->IsVisible(7)) && (!((TESObjectREFR*)actor)->GetNiNode() || !actor->IsVisible(7)))
         {
             actor->Actor_MoveActorAndFollowers(*((const MobileObject*)targetActorVal)->GetPos(), targetActorVal->FUN_00430830()->z,
@@ -16024,7 +16024,7 @@ void HighProcess::UpdateActorPackage(Actor* actor, bool complete, unsigned int d
         if (current && current->TESPackage_GetPCContinue() && current->IsFlagBitSet() && actor->GetParentCell() &&
             ((FollowCell*)actor->GetParentCell())->Contains(actor))
         {
-            ((HighProcess*)this)->SetActorProcessState(fnv_008e0f80::_g_thePlayer);
+            ((HighProcess*)this)->SetActorProcessState(fnv_008e0f80::pPlayer_View2);
             if (actor->Actor_LineOfSight(0, targetRef4, 1, 0, 0) || !this->GetDetectionState(targetRef4, (BaseProcess::DetectionListType)0))
             {
                 if (!actor->HasEssentialStatus())
@@ -16052,7 +16052,7 @@ void HighProcess::UpdateActorPackage(Actor* actor, bool complete, unsigned int d
     }
     bool specialTarget8 = targetActorVal && targetActorVal->IsMoving_004938e0();
     float radius4 = 0.0f;
-    if (targetRef4 == fnv_008e0f80::_g_thePlayer || packageTmp->FUN_00671d10())
+    if (targetRef4 == fnv_008e0f80::pPlayer_View2 || packageTmp->FUN_00671d10())
         radius4 = packageTmp->GetPackageResult(actor, false);
     if (radius4 < 1.0)
         radius4 = (float)*followDefaultRadius.Int();
@@ -16104,7 +16104,7 @@ void HighProcess::UpdateActorPackage(Actor* actor, bool complete, unsigned int d
             minMove = *followMinMove.Float();
         float extraDistance = actorPackage ? 0.0f : 50.0f;
         float stopDistance = FollowStop(radius4);
-        if (targetActorVal && targetActorVal == fnv_008e0f80::_g_thePlayer)
+        if (targetActorVal && targetActorVal == fnv_008e0f80::pPlayer_View2)
         {
             float pointRadius2 = 100.0f;
             FollowQueue* queue = ((FollowData*)actor->BSFile_GetDevice())->ExtraDataList_GetOrCreateExtraFollowerSwimBreadcrumbs();
@@ -16285,7 +16285,7 @@ Movement:
         actor->Actor_SetWalkSpeed(angleX);
     }
     if (!queued7 && distance_2 < nearDistance3 &&
-        (targetRef4 != fnv_008e0f80::_g_thePlayer || actor->Actor_LineOfSight(0, targetRef4, 1, 0, 0)) && !actor->HasEssentialStatus() &&
+        (targetRef4 != fnv_008e0f80::pPlayer_View2 || actor->Actor_LineOfSight(0, targetRef4, 1, 0, 0)) && !actor->HasEssentialStatus() &&
         !actor->IsMovementActive())
     {
         BaseProcess* process = 0;
@@ -16294,7 +16294,7 @@ Movement:
         FollowForm* form3 = FollowGetForm(6, 2);
         if (actor->Actor_IsContinuingPackageforPC() && process)
         {
-            actor->EffectSetting_SetLight(fnv_008e0f80::_g_thePlayer);
+            actor->EffectSetting_SetLight(fnv_008e0f80::pPlayer_View2);
             if (form3)
                 process->ProcessDialogueTopic(actor, (TESTopic*)form3, 0, 0, 1, 0);
             else if (this->IsDetecting())
@@ -16855,7 +16855,7 @@ struct Mode
 {
     bool FUN_00867d60();
 };
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Queue* DAT_011c3f2c;
 extern Mode DAT_011de7b8;
 extern Setting DAT_011cd950;
@@ -16886,7 +16886,7 @@ void HighProcess::ProcessActorMovement(Actor* actor)
     destination->GetVector80((*reinterpret_cast<NiPoint3*>(pointSlot1)));
     float distanceSlot1 = actor->GetLightLevelAtPoint((*reinterpret_cast<NiPoint3*>(pointSlot1)));
     bool reachedSlot10 = false;
-    if (actor->FUN_008b3bb0() || actor == PackageMovement::DAT_011dea3c)
+    if (actor->FUN_008b3bb0() || actor == PackageMovement::pPlayer_View)
         reachedSlot10 = actor->IsWithinDistance((NiPoint3*)pointSlot1, DAT_0102f0f8, true, false);
     float radiusSlot11 = package->FUN_00678670(actor, 0);
     if (forcedSlot12)
@@ -16973,7 +16973,7 @@ void HighProcess::ProcessActorMovement(Actor* actor)
                 lastSeenPostion = (*((const MobileObject*)target)->GetPos());
             }
         }
-        if (actor != PackageMovement::DAT_011dea3c)
+        if (actor != PackageMovement::pPlayer_View)
         {
             int action = -1;
             if (package->GetAlwaysRun())
@@ -17015,7 +17015,7 @@ struct InteractionPoint
     void Subtract(InteractionPoint*);
     float FUN_004a7290();
 };
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 TESPackage* __cdecl GetTopicSubTypeName(int, int);
 }  // namespace fnv_008e8600
 
@@ -17027,7 +17027,7 @@ bool HighProcess::vfn_840(Actor* actor)
     TESPackage* packageCurrent = (TESPackage*)(this->GetOneTimePackage());
     if (!((Actor*)pTarget))
         ((LowProcess*)this)->FindPackageTarget(actor);
-    if (packageCurrent->FUN_00672710() && ((Actor*)pTarget) == fnv_008e8600::DAT_011dea3c)
+    if (packageCurrent->FUN_00672710() && ((Actor*)pTarget) == fnv_008e8600::pPlayer_View)
     {
         if (this->IsTalking(actor))
             return true;
@@ -17071,12 +17071,12 @@ bool HighProcess::vfn_840(Actor* actor)
             {
                 ((HighProcess*)this)->StopActorMovement(actor);
             }
-            if ((actor->IsPathing() && !actor->IsMovementActive()) || !actor->Actor_LineOfSight(0, fnv_008e8600::DAT_011dea3c, 1, 0, 0))
+            if ((actor->IsPathing() && !actor->IsMovementActive()) || !actor->Actor_LineOfSight(0, fnv_008e8600::pPlayer_View, 1, 0, 0))
                 return true;
             TESPackage* fallback = packageCurrent->TESPackage_GetDialogueTopic();
             if (!fallback)
                 fallback = fnv_008e8600::GetTopicSubTypeName(1, 0);
-            if (contact && ((Actor*)pTarget) != fnv_008e8600::DAT_011dea3c && !packageCurrent->TESPackage_GetDialogueNoHeadtrack())
+            if (contact && ((Actor*)pTarget) != fnv_008e8600::pPlayer_View && !packageCurrent->TESPackage_GetDialogueNoHeadtrack())
             {
                 contact->FUN_008d8520()->SetCombatActive(0);
                 contact->FUN_008d8520()->SetActorProcessState(actor);
@@ -17140,7 +17140,7 @@ bool HighProcess::vfn_840(Actor* actor)
     }
     if (!aDialog->FUN_008e95a0())
     {
-        if (speaker != fnv_008e8600::DAT_011dea3c)
+        if (speaker != fnv_008e8600::pPlayer_View)
         {
             if (speaker == actor)
             {
@@ -17191,8 +17191,8 @@ bool HighProcess::vfn_840(Actor* actor)
         }
         else
         {
-            if ((actor == fnv_008e8600::DAT_011dea3c && fnv_008e8600::DAT_011dea3c->FUN_009344a0() &&
-                 ((MobileObject*)fnv_008e8600::DAT_011dea3c)->GetCurrentPackage()->FUN_0041ca90() == 6) ||
+            if ((actor == fnv_008e8600::pPlayer_View && fnv_008e8600::pPlayer_View->FUN_009344a0() &&
+                 ((MobileObject*)fnv_008e8600::pPlayer_View)->GetCurrentPackage()->FUN_0041ca90() == 6) ||
                 (((TESObjectREFR*)actor)->GetSitSleepState() != 0 && ((TESObjectREFR*)actor)->GetSitSleepState() != 4))
             {
                 if (((TESObjectREFR*)actor)->GetSitSleepState() == 9)
@@ -17220,8 +17220,8 @@ bool HighProcess::vfn_840(Actor* actor)
             {
                 actor->StopMoving_008b3ab0();
                 aDialog->FUN_008e9600(1);
-                actor->FUN_008d8520()->SetTargetReferenceByIndex((BaseProcess::HeadTrackType)4, fnv_008e8600::DAT_011dea3c);
-                ((TESForm*)fnv_008e8600::DAT_011dea3c->BGSSaveFormBuffer_GetForm())->Activate(fnv_008e8600::DAT_011dea3c, actor, 0, 0, 1);
+                actor->FUN_008d8520()->SetTargetReferenceByIndex((BaseProcess::HeadTrackType)4, fnv_008e8600::pPlayer_View);
+                ((TESForm*)fnv_008e8600::pPlayer_View->BGSSaveFormBuffer_GetForm())->Activate(fnv_008e8600::pPlayer_View, actor, 0, 0, 1);
             }
         }
         return true;
@@ -17256,8 +17256,8 @@ bool HighProcess::vfn_840(Actor* actor)
     }
     else
     {
-        if (speaker == fnv_008e8600::DAT_011dea3c && ((actor == fnv_008e8600::DAT_011dea3c && fnv_008e8600::DAT_011dea3c->FUN_009344a0() &&
-                                         ((MobileObject*)fnv_008e8600::DAT_011dea3c)->GetCurrentPackage()->FUN_0041ca90() == 6) ||
+        if (speaker == fnv_008e8600::pPlayer_View && ((actor == fnv_008e8600::pPlayer_View && fnv_008e8600::pPlayer_View->FUN_009344a0() &&
+                                         ((MobileObject*)fnv_008e8600::pPlayer_View)->GetCurrentPackage()->FUN_0041ca90() == 6) ||
                                         (((TESObjectREFR*)actor)->GetSitSleepState() != 0 && ((TESObjectREFR*)actor)->GetSitSleepState() != 4)))
             return true;
         packageCurrent = (TESPackage*)(this->GetOneTimePackage());
@@ -17636,8 +17636,8 @@ void HighProcess::HandleActorInteraction(Actor* target)
     Actor* actor = currentX->FUN_008d80e0();
     Actor* actorTmp = currentX->DialoguePackage_GetActorStartedConversation();
     if (!actor || !actorTmp || !actor->FUN_008d8520() || !actorTmp->FUN_008d8520() ||
-        (actorTmp == reinterpret_cast<Actor*>(DAT_011dea3c) &&
-         actor != reinterpret_cast<Actor*>(DAT_011dea3c) &&
+        (actorTmp == reinterpret_cast<Actor*>(pPlayer_View) &&
+         actor != reinterpret_cast<Actor*>(pPlayer_View) &&
          ((int)actorTmp->FUN_009344a0() != reinterpret_cast<int>(currentX) ||
           (int)actor->FUN_009344a0() != reinterpret_cast<int>(currentX))))
     {
@@ -17660,8 +17660,8 @@ void HighProcess::HandleActorInteraction(Actor* target)
     {
         int flags = currentX->TESPackage_GetDialogueTopic();
         Node* newNode = 0;
-        if (actor != reinterpret_cast<Actor*>(DAT_011dea3c) &&
-            actorTmp != reinterpret_cast<Actor*>(DAT_011dea3c))
+        if (actor != reinterpret_cast<Actor*>(pPlayer_View) &&
+            actorTmp != reinterpret_cast<Actor*>(pPlayer_View))
         {
             Actor* source = actor;
             if (actor->MobileObject_IsTalkingActivator())
@@ -17932,7 +17932,7 @@ struct ResponseActorType
 {
     bool FUN_005f6e60();
 };
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern const double DAT_0101a6b0;
 extern float DAT_01012054;
 struct ResponseHandle
@@ -17971,7 +17971,7 @@ void HighProcess::ProcessAlarm(Actor* apActor)
     bool playerCrime = false;
     Actor* target = context_6->FUN_00671d10()->FUN_00680020();
     TESPackage* initialPackage2 = ((ExtraDataList*)apActor->BSFile_GetDevice())->GetPackageOverride();
-    if (target == fnv_008ecf20::DAT_011dea3c && fnv_008ecf20::DAT_011dea3c->FUN_005a03f0(8))
+    if (target == fnv_008ecf20::pPlayer_View && fnv_008ecf20::pPlayer_View->FUN_005a03f0(8))
     {
         ((HighProcess*)this)->StopActorMovement(apActor);
         return;
@@ -18001,7 +18001,7 @@ void HighProcess::ProcessAlarm(Actor* apActor)
                 if (entry->TESAnimGroup_GetDecal())
                     allUnreported = false;
                 else if ((!entry->FUN_00726070() || entry->FUN_00726070() == 1) &&
-                         entry->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == fnv_008ecf20::DAT_011dea3c)
+                         entry->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == fnv_008ecf20::pPlayer_View)
                 {
                     TESForm* owner2 = entry->FUN_0059bb30();
                     TESForm* faction = 0;
@@ -18009,7 +18009,7 @@ void HighProcess::ProcessAlarm(Actor* apActor)
                         faction = owner2;
                     if (entry->FUN_00726070() == 1 || (TESForm*)apActor->BGSSaveFormBuffer_GetForm() == entry->FUN_0059bb30() ||
                         (faction &&
-                         ((ResponseBase*)apActor->FUN_004181e0())->ranks.GetFactionRank(faction, apActor == fnv_008ecf20::DAT_011dea3c) > fnv_008ecf20::DAT_0101a6b0))
+                         ((ResponseBase*)apActor->FUN_004181e0())->ranks.GetFactionRank(faction, apActor == fnv_008ecf20::pPlayer_View) > fnv_008ecf20::DAT_0101a6b0))
                         playerCrime = true;
                 }
                 if (!combat_1)
@@ -18058,14 +18058,14 @@ void HighProcess::ProcessAlarm(Actor* apActor)
                 return;
             }
             TESPackage* package2 = ((ExtraDataList*)apActor->BSFile_GetDevice())->GetPackageOverride();
-            if (target != fnv_008ecf20::DAT_011dea3c &&
+            if (target != fnv_008ecf20::pPlayer_View &&
                 (!package2 || package2->FUN_0041ca90() != 4 || !package2->IsActorWithinPackageRadius(apActor, false, fnv_008ecf20::DAT_01012054, false)))
                 ((HighProcess*)this)->SetProcessTarget(apActor, 4);
             else
             {
-                if (target == fnv_008ecf20::DAT_011dea3c && target->IsDisabled())
+                if (target == fnv_008ecf20::pPlayer_View && target->IsDisabled())
                 {
-                    ((LowProcess*)this)->SetTarget(fnv_008ecf20::DAT_011dea3c);
+                    ((LowProcess*)this)->SetTarget(fnv_008ecf20::pPlayer_View);
                     ((LowProcess*)this)->UpdateActorPackage(apActor, 0, 0x101, 0);
                 }
                 else
@@ -18637,7 +18637,7 @@ bool HighProcess::ProcessEscortOneHour(Actor* apActor, float afTimeDelta)
         j = true;
         Actor* target = (Actor*)pTarget;
         TESPackage* targetPackage = ((const BaseProcess*)target->FUN_008d8520())->GetCurrentPackage();
-        if (pTarget != (TESObjectREFR*)DAT_011dea3c &&
+        if (pTarget != (TESObjectREFR*)pPlayer_View &&
             (!targetPackage || (targetPackage->FUN_0041ca90() != 1 && !targetPackage->FUN_00674d40())))
         {
             this->SetAnimationState(0u);
@@ -18658,7 +18658,7 @@ bool HighProcess::ProcessEscortOneHour(Actor* apActor, float afTimeDelta)
         int radius = k->FUN_00671d10()->GetTargValue();
         if (radius <= 0)
             radius = 200;
-        if (pTarget == (TESObjectREFR*)DAT_011dea3c && cf == 0.0)
+        if (pTarget == (TESObjectREFR*)pPlayer_View && cf == 0.0)
             cf = (float)radius;
         else if (cf == 0.0 && apActor->FUN_008d6f30() && ((TESObjectCELL*)apActor->FUN_008d6f30())->IsInterior())
             cf = *DAT_011cdbac.Setting_Float_00403e20();
@@ -18781,7 +18781,7 @@ bool HighProcess::ProcessEscortOneHour(Actor* apActor, float afTimeDelta)
         return false;
     }
     float b = k->GetPackageResult(apActor, false);
-    if (pTarget == (TESObjectREFR*)DAT_011dea3c)
+    if (pTarget == (TESObjectREFR*)pPlayer_View)
         apActor->ClearPath();
     else if (!pTarget || !pTarget->IsActor() || b < apActor->TESObjectREFR_GetDistanceFromReference((Actor*)pTarget, 0, 0))
     {
@@ -18825,7 +18825,7 @@ struct AICombatGroup
 
 
 
-extern PlayerCharacter* g_pAIPlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pAIPlayer)
 extern AISetting g_kCombatSetting;
 extern const float g_fReachDistance;
 
@@ -18847,9 +18847,9 @@ bool HighProcess::ProcessFollowOneHour(Actor* apActor, float afTimeDelta, bool a
 
     if (pPackage2 && pPackage2->HasEssentialStatus())
     {
-        if (!g_pAIPlayer->IsPlayerFollower(apActor))
+        if (!pPlayer->IsPlayerFollower(apActor))
         {
-            if (g_pAIPlayer->GetCharacterLevel() < *g_kCombatSetting.Int())
+            if (pPlayer->GetCharacterLevel() < *g_kCombatSetting.Int())
                 pPackage2->SetWaiting(false);
             else
                 return false;
@@ -18912,7 +18912,7 @@ bool HighProcess::ProcessFollowOneHour(Actor* apActor, float afTimeDelta, bool a
     fDistance_2 = pPackage2->GetPackageResult(apActor, false);
     if (pTarget && fDistance_2 < apActor->TESObjectREFR_GetDistanceFromReference((Actor*)pTarget, 0, 0))
     {
-        if (pTarget != g_pAIPlayer || !apActor->IsPathing())
+        if (pTarget != pPlayer || !apActor->IsPathing())
             apActor->IsAtPosition(pPackage2->GetPackageLocationPosition(apActor), pPackage2->GetPackageLocationCell(apActor),
                                    pPackage2->GetPackageWorldSpace(apActor), fDistance_2, 0);
     }
@@ -19048,10 +19048,10 @@ bool HighProcess::CanPerformActorAction(Actor* apActor, float afTimeDelta)
             }
             else
             {
-                if (((Actor*)pTarget) == *(Actor**)&DAT_011dea3c && (*(Actor**)&DAT_011dea3c)->FUN_0094df60() &&
-                    !(*reinterpret_cast<PlayerCharacter**>(&DAT_011dea3c))->bResting)
+                if (((Actor*)pTarget) == *(Actor**)&pPlayer_View && (*(Actor**)&pPlayer_View)->FUN_0094df60() &&
+                    !(*reinterpret_cast<PlayerCharacter**>(&pPlayer_View))->bResting)
                 {
-                    (*reinterpret_cast<PlayerCharacter**>(&DAT_011dea3c))->FUN_005c1a00(false, 1);
+                    (*reinterpret_cast<PlayerCharacter**>(&pPlayer_View))->FUN_005c1a00(false, 1);
                     this->SetProcessTarget(apActor, -2);
                     return false;
                 }
@@ -19074,7 +19074,7 @@ bool HighProcess::CanPerformActorAction(Actor* apActor, float afTimeDelta)
                     if (iNumberItemsActivate <= 0)
                         this->SetProcessTarget(apActor, 2);
                 }
-                else if (((Actor*)pTarget) != *(Actor**)&DAT_011dea3c)
+                else if (((Actor*)pTarget) != *(Actor**)&pPlayer_View)
                 {
                     this->SetProcessTarget(apActor, 2);
                     return false;
@@ -19167,7 +19167,7 @@ void HighProcess::Update_008f4020(Actor* ref, float time)
         actor18->DoDeathStuff();
         this->FinishDying(actor18);
     }
-    ((Actor*)DAT_011dea3c)->PlayerCharacter_ResetPlayerGreetFlag();
+    ((Actor*)pPlayer_View)->PlayerCharacter_ResetPlayerGreetFlag();
     bool again11 = true;
     ClearTrackedActorEntries();
     if (actor18 && actor18->TESObjectREFR_GetRefPersists_005653d0())
@@ -19355,7 +19355,7 @@ void HighProcess::Update_008f4020(Actor* ref, float time)
                         this->SetProcessTarget(actor18, 1);
                     else if (package14->FUN_0041ca90() == 1)
                     {
-                        if (((PlayerCharacter*)DAT_011dea3c)->PlayerCharacter_GetNumberOfFollowers() < *DAT_011cdad0.Setting_Int())
+                        if (((PlayerCharacter*)pPlayer_View)->PlayerCharacter_GetNumberOfFollowers() < *DAT_011cdad0.Setting_Int())
                             this->SetProcessTarget(actor18, 1);
                         else
                             again11 = false;
@@ -19718,7 +19718,7 @@ struct GlobalState
 extern FloatSetting DAT_011cd674;
 extern IntSetting DAT_011cda1c;
 extern GlobalState DAT_011e043c, DAT_011f6394;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Form* DAT_011ca248;
 extern const float DAT_01012054;
 extern const double DAT_01023128, DAT_01016978, DAT_01020998;
@@ -19742,7 +19742,7 @@ bool HighProcess::ProcessUseItemAt(Actor* apActor)
     using namespace BehaviorUpdate;
     TESPackage* packageSlot2 = 0;
     packageSlot2 = (TESPackage*)(this->GetOneTimePackage());
-    if (apActor->TESObjectREFR_GetDistanceFromReference(BehaviorUpdate::DAT_011dea3c, 0, 0) > *DAT_011cd674.Setting_Float_00403e20())
+    if (apActor->TESObjectREFR_GetDistanceFromReference(BehaviorUpdate::pPlayer_View, 0, 0) > *DAT_011cd674.Setting_Float_00403e20())
         return true;
     BehaviorUpdate::Form* formSlot25 = 0;
     TESObjectREFR* reference = 0;
@@ -20535,7 +20535,7 @@ void This::Load(int aiFlags, int aiCurrentFlags, Actor* pmob)
         item5c->f00 = kIterU;
         m_25c->FUN_005ae3d0(&item5c);
     }
-    if (pmob == (Actor*)DAT_011dea3c)
+    if (pmob == (Actor*)pPlayer_View)
     {
         ListNode* b42;
         b42 = m_25c;
@@ -22590,7 +22590,7 @@ bool Owner8ffe50::AddTargetIfEligible(Actor* apActor, Actor* pactor)
     if (((ActorShell8ffe50*)apActor)->Actor_GetShouldHelp(pactor) ||
         (pObj && ((ActorShell8ffe50*)apActor)->CheckTarget8b06d0(pObj, 0, &iCheckResult, 0)))
         return false;
-    if (pactor == (Actor*)g_thePlayer ||
+    if (pactor == (Actor*)pPlayer ||
         (((Actor*)pactor)->GetCombatController() && ((Actor*)pactor)->GetCombatTarget()))
     {
         if (!((ActorShell8ffe50*)apActor)->Check8a78f0(2) && !((ActorShell8ffe50*)apActor)->Check8a61b0() &&
@@ -22621,11 +22621,11 @@ void HighProcess::vfn_800(Actor* apTarget)
     {
         bool bResult = false;
         if (((Actor*)pCommandingActor)->Actor_IsInCombat() ||
-            (pCommandingActor == g_thePlayer && g_thePlayer->PlayerCharacter_IsPlayerCharacterInCombat(&bResult)))
+            (pCommandingActor == pPlayer && pPlayer->PlayerCharacter_IsPlayerCharacterInCombat(&bResult)))
         {
-            if (pCommandingActor == g_thePlayer)
+            if (pCommandingActor == pPlayer)
             {
-                BSSimpleList<Actor*>* pIter = g_processLists.CollectActorsByPackage(g_thePlayer, 0x12, true);
+                BSSimpleList<Actor*>* pIter = g_processLists.CollectActorsByPackage(pPlayer, 0x12, true);
                 Actor* pActor = 0;
                 while (pIter && pIter->GetItem())
                 {
@@ -22642,7 +22642,7 @@ void HighProcess::vfn_800(Actor* apTarget)
                 }
             }
         }
-        else if (pCommandingActor != g_thePlayer)
+        else if (pCommandingActor != pPlayer)
         {
             ProcessAccompany(apTarget);   // slot 499
         }
@@ -22716,7 +22716,7 @@ void HighProcess::SetActorProcessTime(Actor* apRef, float afTime)
         {
             unsigned int ItemUpdateArray = g_processLists.GetProcessArray()->GetTail(PROCESS_TYPE_PROCESS_TYPE_HIGH);
             Actor* pActor = *pIter->FUN_006815c0();
-            if (pActor && pActor != (Actor*)g_thePlayer)
+            if (pActor && pActor != (Actor*)pPlayer)
             {
                 if (!pActor->Actor_CouldBeFollowing(apRef))
                     pRemove2->AddHead(pActor);
@@ -23686,7 +23686,7 @@ void HighProcess::ProcessSandman(Actor* apActor)
         visibleVal = true;
     if (!visibleVal)
     {
-        if (apActor != ((Actor*)g_thePlayer))
+        if (apActor != ((Actor*)pPlayer))
         {
             apActor->Actor_SetPathfindingGoal(&(*(NiPoint3*)&FurnitureMarker), scale->TESPackage_GetLocationCell(apActor, scale->FUN_00675a50(apActor), 40.0f, 0));
         }
@@ -23704,15 +23704,15 @@ void HighProcess::ProcessSandman(Actor* apActor)
         {
             if (!this->GetFurnitureReference() || !this->IsActorProcessable(apActor))
             {
-                if (((Actor*)g_thePlayer)->FUN_00905230() > 0)
+                if (((Actor*)pPlayer)->FUN_00905230() > 0)
                     value->Actor_Kill(apActor, 0.0f);
                 else
                     value->Actor_Kill(0, 0.0f);
                 this->SetProcessTarget(apActor, true);
                 value->FUN_008d8520()->AssignRunOncePackage(0, value);
                 apActor->FUN_008d8520()->AssignRunOncePackage(0, apActor);
-                ((PlayerCharacter*)g_thePlayer)->PlayerCharacter_SetAIControlledPackage(0);
-                ((PlayerCharacter*)g_thePlayer)->PlayerCharacter_Sneak();
+                ((PlayerCharacter*)pPlayer)->PlayerCharacter_SetAIControlledPackage(0);
+                ((PlayerCharacter*)pPlayer)->PlayerCharacter_Sneak();
                 return;
             }
         }
@@ -23721,7 +23721,7 @@ void HighProcess::ProcessSandman(Actor* apActor)
             this->SetProcessTarget(apActor, true);
             value->FUN_008d8520()->AssignRunOncePackage(0, value);
             this->SetProcessConditionMet(1);
-            ((PlayerCharacter*)g_thePlayer)->PlayerCharacter_SetAIControlledPackage(0);
+            ((PlayerCharacter*)pPlayer)->PlayerCharacter_SetAIControlledPackage(0);
             value->Actor_AttackAlarm(apActor, 0, true);
         }
     }
@@ -23935,15 +23935,15 @@ bool ConvoCheckOwner::CanStartConversation(TargetActor* apTarget)
 {
     if (((VatsView*)&DAT_011f2250)->VATS_IsInVats())
         return false;
-    if (!apTarget->IsTargetIn360View(g_thePlayer))
+    if (!apTarget->IsTargetIn360View(pPlayer))
         return false;
-    if ((((Actor*)g_thePlayer)->FUN_009344a0() &&
-         ((TESPackage*)((Actor*)g_thePlayer)->FUN_009344a0())->FUN_0041ca90() == 6) ||
-        (((Actor*)g_thePlayer)->GetSitSleepState() && ((Actor*)g_thePlayer)->GetSitSleepState() != 4))
+    if ((((Actor*)pPlayer)->FUN_009344a0() &&
+         ((TESPackage*)((Actor*)pPlayer)->FUN_009344a0())->FUN_0041ca90() == 6) ||
+        (((Actor*)pPlayer)->GetSitSleepState() && ((Actor*)pPlayer)->GetSitSleepState() != 4))
         return false;
-    float fDist = ((Actor*)g_thePlayer)
-                      ->FUN_00885560(((Actor*)g_thePlayer)->FUN_00436aa0()->z,
-                                             (int)((Actor*)g_thePlayer)->FUN_008d6f30());
+    float fDist = ((Actor*)pPlayer)
+                      ->FUN_00885560(((Actor*)pPlayer)->FUN_00436aa0()->z,
+                                             (int)((Actor*)pPlayer)->FUN_008d6f30());
     bool bSignificant = fDist >= DAT_01016408;
     bool bMid = fDist >= DAT_0104ee98;
     bool bMost = fDist >= DAT_01073828;
@@ -23957,7 +23957,7 @@ bool ConvoCheckOwner::CanStartConversation(TargetActor* apTarget)
     case 2:
     case 4:
     case 5:
-        if ((void*)apTarget == (void*)g_thePlayer)
+        if ((void*)apTarget == (void*)pPlayer)
             DAT_011e07a9 = 1;
         return false;
     default:
@@ -23998,7 +23998,7 @@ struct Obj64;
 struct Out20;
 extern int DAT_011ca244;
 extern int DAT_011ca248;
-extern int DAT_011dea3c;
+extern int pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_01012054;
 struct P30T
 {
@@ -24126,7 +24126,7 @@ void HighProcess::vfn_7b4(Actor* apRefr)
         p1cLocal57 = (Actor*)(pTarget);
         L0bc7Local0 = (Actor*)(pTarget);
         tmp1bcLocal0 = (fnv_008dfa10::P30T*)(L0bc7Local0->FUN_008d8520()->GetCurrentPackage());
-        if (pTarget != (Actor*)fnv_008dfa10::DAT_011dea3c)
+        if (pTarget != (Actor*)fnv_008dfa10::pPlayer_View)
         {
             if (tmp1bcLocal0 == 0 || (tmp1bcLocal0->FUN_0041ca90() != 1 && !tmp1bcLocal0->FUN_00674d40()))
             {
@@ -24355,7 +24355,7 @@ void HighProcess::vfn_7b4(Actor* apRefr)
         }
         if (v90Local13)
         {
-            if (p20Local8 || ((int)p1cLocal57 != fnv_008dfa10::DAT_011dea3c && p1cLocal57->FUN_009344a0() != 0 &&
+            if (p20Local8 || ((int)p1cLocal57 != fnv_008dfa10::pPlayer_View && p1cLocal57->FUN_009344a0() != 0 &&
                               ((MobileObject*)p1cLocal57)->GetCurrentPackage()->FUN_00678610()))
             {
                 if (!apRefr->FUN_008b3bb0())
@@ -24392,7 +24392,7 @@ void HighProcess::vfn_7b4(Actor* apRefr)
                 apRefr->PathToLocation(
                     &tmp34, p18Local4->GetPackageLocationPosition(apRefr), p18Local4->GetPackageLocationCell(apRefr),
                     p18Local4->GetPackageWorldSpace(apRefr), out1b4Local2, 0);
-                ((PathingRequestWalkOptions&)tmp34).SetCanWalk((int)p1cLocal57 == fnv_008dfa10::DAT_011dea3c);
+                ((PathingRequestWalkOptions&)tmp34).SetCanWalk((int)p1cLocal57 == fnv_008dfa10::pPlayer_View);
                 if (!apRefr->SetPathingRequestAvoidNodes(tmp34))
                     return;
             }
@@ -24682,7 +24682,7 @@ struct WalkHandler
 };
 extern WalkFloatSetting pathDistanceSetting, pathFollowSetting;
 extern WalkIntSetting pathAngleSetting;
-extern Actor* pathPlayer;
+extern Actor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: pathPlayer)
 extern WalkForm* pathMarkerBase;
 extern WalkCalendar pathCalendar;
 extern WalkHandler* pathDataHandler;
@@ -24759,7 +24759,7 @@ void HighProcess::UpdateActorStateWithOptions(Actor* subject, bool force, bool u
             ((HighProcess*)this)->StopActorMovement(subject);
             return;
         }
-        else if (!((TESObjectREFR*)subject)->GetSitSleepState() && subject->FUN_008b3bb0() && subject != pathPlayer && m_pFurnitureReference &&
+        else if (!((TESObjectREFR*)subject)->GetSitSleepState() && subject->FUN_008b3bb0() && subject != pPlayer_View3 && m_pFurnitureReference &&
                  m_pFurnitureReference->TESObjectREFR_GetMarkerUsed(currentMarker4, true))
         {
             if (update)
@@ -24776,7 +24776,7 @@ void HighProcess::UpdateActorStateWithOptions(Actor* subject, bool force, bool u
     }
     if (reference2_2 && reference2_2->TESObjectREFR_IsFurniture() && !subject->FUN_008b3bb0() && !m_pFurnitureReference && cCurrentFurnitureIndex != 127)
         cCurrentFurnitureIndex = 127;
-    if (subject->FUN_008b3bb0() || subject == pathPlayer ||
+    if (subject->FUN_008b3bb0() || subject == pPlayer_View3 ||
         (reference2_2 && m_pFurnitureReference != reference2_2 && reference2_2->TESObjectREFR_IsFurniture()))
     {
         if (reference2_2 && reference2_2->TESObjectREFR_IsFurniture())
@@ -24793,11 +24793,11 @@ void HighProcess::UpdateActorStateWithOptions(Actor* subject, bool force, bool u
                 int nextMarker = 0;
                 if (m_pFurnitureReference->TESObjectREFR_GetClosestFreeMarker(&markerPosition6, true, true, &FurnitureMarker, &nextMarker, true))
                 {
-                    if (subject == pathPlayer)
+                    if (subject == pPlayer_View3)
                     {
-                        ((MobileObject*)pathPlayer)->SetPos(FurnitureMarker.FUN_006815c0());
-                        ((MobileObject*)pathPlayer)->SetFurnitureHeading(FurnitureMarker.GetCurrentTargetDistance());
-                        pathPlayer->StopMoving_008b3ab0();
+                        ((MobileObject*)pPlayer_View3)->SetPos(FurnitureMarker.FUN_006815c0());
+                        ((MobileObject*)pPlayer_View3)->SetFurnitureHeading(FurnitureMarker.GetCurrentTargetDistance());
+                        pPlayer_View3->StopMoving_008b3ab0();
                         cCurrentFurnitureIndex = (unsigned char)nextMarker;
                     }
                     else
@@ -25101,7 +25101,7 @@ void HighProcess::UpdateActorStateWithOptions(Actor* subject, bool force, bool u
                 lastSeenPostion = *((const MobileObject*)movingTarget3)->GetPos();
             }
         }
-        if (subject != pathPlayer)
+        if (subject != pPlayer_View3)
         {
             if (package->GetAlwaysRun())
             {
@@ -25724,8 +25724,8 @@ bool HighProcess::ProcessActivate(Actor* apActor, bool abInterateindex)
         Actor* pOldTarget = (Actor*)pTarget;
         if (pPackage->FUN_0041ca90() == 0x1c)
         {
-            if (pTarget == (Actor*)g_thePlayer && this->IsDetectionEnabled() && ((Actor*)g_thePlayer)->TESObjectREFR_GetDistanceFromReference(apActor, 0, 0) > 800.0 &&
-                ((Actor*)g_thePlayer)->FUN_008b3bb0())
+            if (pTarget == (Actor*)pPlayer && this->IsDetectionEnabled() && ((Actor*)pPlayer)->TESObjectREFR_GetDistanceFromReference(apActor, 0, 0) > 800.0 &&
+                ((Actor*)pPlayer)->FUN_008b3bb0())
             {
                 if (pPkgData != 0)
                 {
@@ -25898,7 +25898,7 @@ bool HighProcess::ProcessActivate(Actor* apActor, bool abInterateindex)
                 if (apActor->FUN_008d8220() || pPackage->GetAlwaysRun() || apActor->Actor_IsInCombat() ||
                     pPackage->FUN_0041ca90() == 0x15 || (this->GetCurrentPackage() != 0 && this->GetCurrentPackage()->FUN_0041ca90() == 0x12))
                     apActor->Actor_SetMoveMode(0x200);
-                if (apActor->FUN_005ce8f0() || (apActor->IsPlayerTeammate() && ((Actor*)g_thePlayer)->FUN_004997b0()))
+                if (apActor->FUN_005ce8f0() || (apActor->IsPlayerTeammate() && ((Actor*)pPlayer)->FUN_004997b0()))
                 {
                     if (!apActor->FUN_004997b0())
                         apActor->SetWalkRunFlagDirty();
@@ -25927,7 +25927,7 @@ bool HighProcess::ProcessActivate(Actor* apActor, bool abInterateindex)
             bool b13d = true;
             if (abInterateindex)
             {
-                if (pTarget != 0 && pTarget == (Actor*)g_thePlayer && !bFollow)
+                if (pTarget != 0 && pTarget == (Actor*)pPlayer && !bFollow)
                 {
                     Actor* p148 = (Actor*)pTarget;
                     if (!p148->FUN_008d8520()->IsAimingAtActor(apActor))
@@ -26337,7 +26337,7 @@ struct PackageClock
     float FUN_0084d030();
 };
 
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern PackageFloatSetting DAT_011cd55c;
 extern PackageClock DAT_011f6394;
 extern float DAT_010236e0;
@@ -26370,11 +26370,11 @@ void HighProcess::ProcessAmbushWait(Actor* apActor)
     int iMaxNodes = 200;
     int iResult = 0;
     bool bFlagPos = false;
-    if (apActor->IsHostileToActor(PackageApproach::DAT_011dea3c, 0, &iResult, 0) &&
-        apActor->CalculateDetectionLevel(0, PackageApproach::DAT_011dea3c, &bFlagPos, 0, 0, 0, 0) > 0 &&
-        PackageApproach::DAT_011dea3c->TESObjectREFR_GetDistanceFromReference(apActor, 0, 0) <= *DAT_011cd55c.Setting_Float_00403e20())
+    if (apActor->IsHostileToActor(PackageApproach::pPlayer_View, 0, &iResult, 0) &&
+        apActor->CalculateDetectionLevel(0, PackageApproach::pPlayer_View, &bFlagPos, 0, 0, 0, 0) > 0 &&
+        PackageApproach::pPlayer_View->TESObjectREFR_GetDistanceFromReference(apActor, 0, 0) <= *DAT_011cd55c.Setting_Float_00403e20())
     {
-        ((Actor*)apActor)->Alert((PlayerCharacter*)PackageApproach::DAT_011dea3c, 0, 1, 1, 0, 0, 1, 0);
+        ((Actor*)apActor)->Alert((PlayerCharacter*)PackageApproach::pPlayer_View, 0, 1, 1, 0, 0, 1, 0);
         apActor->SetForceSneak(false);
         bHiding = false;
     }
@@ -26451,7 +26451,7 @@ void HighProcess::ProcessAmbushWait(Actor* apActor)
     {
         bool bReferencePresent = false;
         bReferencePresent = pProcessVal->IsTargetInRange(apActor, PackageApproach::DAT_01012054);
-        if (bReferencePresent && ((Actor*)pTarget)->IsActor() && (pTarget != PackageApproach::DAT_011dea3c || !((PlayerCharacter*)PackageApproach::DAT_011dea3c)->bResting))
+        if (bReferencePresent && ((Actor*)pTarget)->IsActor() && (pTarget != PackageApproach::pPlayer_View || !((PlayerCharacter*)PackageApproach::pPlayer_View)->bResting))
         {
             if (!apActor->FUN_008b3bb0())
                 ((HighProcess*)this)->StopActorMovement(apActor);
@@ -26732,23 +26732,23 @@ void HighProcess::Update(MobileObject* aArg)
                 }
             }
             {
-                if (!((PlayerCharacter*)g_thePlayer)->PlayerCharacter_IsImportantConversationRunning() && !pActorY->Actor_IsInCombat() &&
+                if (!((PlayerCharacter*)pPlayer)->PlayerCharacter_IsImportantConversationRunning() && !pActorY->Actor_IsInCombat() &&
                     !pActorY->Actor_IsFleeing(false) && !pActorY->Actor_IsUnConscious() && !((TESObjectREFR*)pActorY)->GetHasKnockedState() &&
-                    !this->GetActorSoundHandle(0).IsValid() && !this->IsDetecting() && !((PlayerCharacter*)g_thePlayer)->FUN_008defe0())
+                    !this->GetActorSoundHandle(0).IsValid() && !this->IsDetecting() && !((PlayerCharacter*)pPlayer)->FUN_008defe0())
                 {
 
-                    iResult = pActorY->CalculateDetectionLevel(0, ((PlayerCharacter*)g_thePlayer), &bOutA0, bIsBusy3, 0, 0, 0);
-                    if (iResult > 0 && !pActorY->Actor_IsSleeping() && !((PlayerCharacter*)g_thePlayer)->FUN_004997b0() &&
-                        !((PlayerCharacter*)g_thePlayer)->IsDisabled() &&
-                        (((MobileObject*)pActorY)->GetPackageTargetRef() != (TESObjectREFR*)((PlayerCharacter*)g_thePlayer) || Actor_IsRunningRunOnce(pActorY)) &&
+                    iResult = pActorY->CalculateDetectionLevel(0, ((PlayerCharacter*)pPlayer), &bOutA0, bIsBusy3, 0, 0, 0);
+                    if (iResult > 0 && !pActorY->Actor_IsSleeping() && !((PlayerCharacter*)pPlayer)->FUN_004997b0() &&
+                        !((PlayerCharacter*)pPlayer)->IsDisabled() &&
+                        (((MobileObject*)pActorY)->GetPackageTargetRef() != (TESObjectREFR*)((PlayerCharacter*)pPlayer) || Actor_IsRunningRunOnce(pActorY)) &&
                         ((HighProcess*)this)->HasNoPendingEntries() &&
-                        ((PlayerCharacter*)g_thePlayer)->TESObjectREFR_GetDistanceFromReference(pActorY, 0, 0) <= *DAT_011cd414.Setting_Float_00403e20())
+                        ((PlayerCharacter*)pPlayer)->TESObjectREFR_GetDistanceFromReference(pActorY, 0, 0) <= *DAT_011cd414.Setting_Float_00403e20())
                     {
                         bFlag45 = false;
-                        if (!((PlayerCharacter*)g_thePlayer)->PlayerCharacter_IsPlayerCharacterInCombat(&bFlag45) && !pActorY->UpdateActorPackageState(false) &&
+                        if (!((PlayerCharacter*)pPlayer)->PlayerCharacter_IsPlayerCharacterInCombat(&bFlag45) && !pActorY->UpdateActorPackageState(false) &&
                             !pActorY->Actor_IsContinuingPackageforPC() && !bIsBusy3 && !pActorY->IsInDeadState() &&
                             !(pActorY->FUN_009336c0() && !pActorY->IsMoving_004938e0()) &&
-                            ((const LowProcess*)this)->GetTarget() != (void*)((PlayerCharacter*)g_thePlayer) && this->GetMovementTimer() <= fnv_008eeec0::DAT_01012060)
+                            ((const LowProcess*)this)->GetTarget() != (void*)((PlayerCharacter*)pPlayer) && this->GetMovementTimer() <= fnv_008eeec0::DAT_01012060)
                         {
                             iRand = fnv_008eeec0::GetTopicSubTypeName(1, 0);
                             pActorY->Actor_StartGreetingPlayer(iRand);
@@ -26779,8 +26779,8 @@ void HighProcess::Update(MobileObject* aArg)
                     bFlag51A8 = this->GetLipQueued();
                     ((HighProcess*)this)->ProcessDialogueTopic(pActorY, 0, 0, bFlag522, bFlag51A8, 0);
                 }
-                if (!((PlayerCharacter*)g_thePlayer)->PlayerCharacter_IsImportantConversationRunning() && !this->IsDetecting() &&
-                    !((PlayerCharacter*)g_thePlayer)->FUN_008defe0())
+                if (!((PlayerCharacter*)pPlayer)->PlayerCharacter_IsImportantConversationRunning() && !this->IsDetecting() &&
+                    !((PlayerCharacter*)pPlayer)->FUN_008defe0())
                     ((HighProcess*)this)->IsCurrentPackageTarget(pActorY);
                 {
 
@@ -26808,7 +26808,7 @@ void HighProcess::Update(MobileObject* aArg)
                             bDone6 = this->GetCurrentPackage()->IsFlag10000Set();
                         }
                     }
-                    if (pActorY != (Actor*)((PlayerCharacter*)g_thePlayer))
+                    if (pActorY != (Actor*)((PlayerCharacter*)pPlayer))
                     {
                         if (this->GetRunOncePackage() == 0)
                         {
@@ -26817,7 +26817,7 @@ void HighProcess::Update(MobileObject* aArg)
                         }
                     }
                     after7e = this->GetOneTimePackage();
-                    if (aArg != (Actor*)((PlayerCharacter*)g_thePlayer))
+                    if (aArg != (Actor*)((PlayerCharacter*)pPlayer))
                     {
                         if (bChanged8 || (after7e == 0 && !pActorY->FUN_008b3bb0()))
                         {
@@ -26950,7 +26950,7 @@ void HighProcess::Update(MobileObject* aArg)
                                 goto swVal;
                             }
                         }
-                        if (pActorY != (Actor*)((PlayerCharacter*)g_thePlayer) && !pActorY->Actor_IsInCombat() && this->IsAdditionalActorFlagSet() &&
+                        if (pActorY != (Actor*)((PlayerCharacter*)pPlayer) && !pActorY->Actor_IsInCombat() && this->IsAdditionalActorFlagSet() &&
                             this->IsFirstActorFlagSet())
                         {
                             pActorY->Actor_SetWantWeaponDrawn(0);
@@ -27129,7 +27129,7 @@ void HighProcess::Update(MobileObject* aArg)
                                 {
                                     TESPackage* pPkg = after7e;
                                     Actor* m_pDialogueSpeaker = (Actor*)((DialoguePackage*)pPkg)->First();
-                                    if (pTarget == (TESObjectREFR*)((PlayerCharacter*)g_thePlayer))
+                                    if (pTarget == (TESObjectREFR*)((PlayerCharacter*)pPlayer))
                                     {
                                         pActorY->Actor_EndInterruptPackage(false);
                                         return;
@@ -27173,7 +27173,7 @@ void HighProcess::Update(MobileObject* aArg)
                                                 *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(p9c) + 0x08)))
                                             ((HighProcess*)this)->SetProcessTarget(pActorY, 1);
                                     }
-                                    else if (((PlayerCharacter*)g_thePlayer)->GetCharacterLevel() < *DAT_011cdad0.Setting_Int())
+                                    else if (((PlayerCharacter*)pPlayer)->GetCharacterLevel() < *DAT_011cdad0.Setting_Int())
                                     {
                                         ((HighProcess*)this)->SetProcessTarget(pActorY, 1);
                                     }
@@ -27227,7 +27227,7 @@ void HighProcess::Update(MobileObject* aArg)
                                             }
                                             if (after34 != 0)
                                             {
-                                                if (after34 == (Actor*)((PlayerCharacter*)g_thePlayer))
+                                                if (after34 == (Actor*)((PlayerCharacter*)pPlayer))
                                                 {
                                                     // NiPoint3 var114;
                                                     PathingLocation objD0(after7e->GetPackageLocationPosition(pActorY),
@@ -27424,7 +27424,7 @@ void HighProcess::Update(MobileObject* aArg)
                             if (after7e->GetProcedureType() == 0)
                             {
                                 if (!((TESPackage*)after7e)->IsActorWithinPackageRadius(pActorY, 0, -1.0f, 1) &&
-                                    pActorY != (Actor*)((PlayerCharacter*)g_thePlayer))
+                                    pActorY != (Actor*)((PlayerCharacter*)pPlayer))
                                 {
                                     ((HighProcess*)this)->SetProcessTarget(pActorY, -1);
                                     return;
@@ -27592,7 +27592,7 @@ struct UWAttackChoice
 bool HighProcess::ProcessUseWeapon(Actor* apActor)
 {
     TESPackage* package = this->GetOneTimePackage();
-    if (apActor->GetDistanceToReference(g_thePlayer, false, false) > *gs_fUseWeaponMaxDistance.Float())
+    if (apActor->GetDistanceToReference(pPlayer, false, false) > *gs_fUseWeaponMaxDistance.Float())
         return true;
 
     int roll2 = DialogueRandom() % 100;
@@ -28323,7 +28323,7 @@ void HighProcess::EvaluateBoneLod(Actor* apRef)
         lod = -1;
     else if (apRef->GetNiNode() && reinterpret_cast<FadeNodeOps*>(apRef->GetNiNode())->NiNode_QNotVisible() && !bDialoguewithPlayer)
         lod = -1;
-    else if (apRef != g_thePlayer)
+    else if (apRef != pPlayer)
     {
         bool visible = true;
         NiNode* parent = (NiNode*)((NiNode*)apRef->GetNiNode())->GetParent();

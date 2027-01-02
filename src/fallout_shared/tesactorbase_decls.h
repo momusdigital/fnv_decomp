@@ -21,7 +21,7 @@ extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
 
 extern ProcessLists g_kProcessLists;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern "C" void* DAT_01047670;
 class GlobalObject_008c71b0
 {

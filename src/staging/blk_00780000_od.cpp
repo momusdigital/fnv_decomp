@@ -251,7 +251,7 @@ struct Player
     virtual void v2();
     virtual float v3(int);
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern GlobalObject_0045cfe0 g_011d0c60;
 void FNV_Warning(int a, const char* format, int b, int c, double d);
 
@@ -262,15 +262,15 @@ void FNV_Warning(int a, const char* format, int b, int c, double d);
 // pdb locals: fhave, ilow, ihigh, ilevel
 float LoadingMenu_GetPlayerLevelProgress()
 {
-    if (g_thePlayer->GetLevel() >= *g_011d0c60.Int())
+    if (pPlayer->GetLevel() >= *g_011d0c60.Int())
         return 0.0f;
 
     int lowXP;
     int highXP;
-    int level = g_thePlayer->GetLevel();
+    int level = pPlayer->GetLevel();
     lowXP = ActorValueUtility_blk_00780000_od::GamePlayFormulas_GetRequiredExperiencePoints(level);
     highXP = ActorValueUtility_blk_00780000_od::GamePlayFormulas_GetRequiredExperiencePoints(level + 1);
-    float currentXP = ((Player*)(char*)g_thePlayer + 0xa4 / 4)->v3(0x18);
+    float currentXP = ((Player*)(char*)pPlayer + 0xa4 / 4)->v3(0x18);
     if (currentXP < lowXP)
         FNV_Warning(0x12, "Loading Menu:  Invalid Level Progress Values\n  LowXP=%d, HighXP=%d, CurrXP=%.2f", lowXP,
                     highXP, currentXP);

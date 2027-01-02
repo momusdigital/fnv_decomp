@@ -3,7 +3,7 @@
 #include "PlayerCharacter.h"
 #include "Script.h"
 #include "original_script.h"
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // Extracts an experience argument and grants it to the player via GrantExperience, returning success.
 // @fnv 0x005d5140
 bool Cmd_RewardXP_Execute(const ScriptParameter* paramInfo, const char* scriptData, TESObjectREFR* thisObject,
@@ -15,6 +15,6 @@ bool Cmd_RewardXP_Execute(const ScriptParameter* paramInfo, const char* scriptDa
     {
         return false;
     }
-    g_thePlayer->GrantExperience(experience);
+    pPlayer->GrantExperience(experience);
     return true;
 }

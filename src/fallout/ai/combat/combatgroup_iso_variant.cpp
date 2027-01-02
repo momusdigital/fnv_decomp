@@ -1353,7 +1353,7 @@ struct ActorVirtual
     virtual void f266();
     virtual int GetID();
 };
-extern Actor* _g_thePlayer;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct FUN_0098cf70_shell
 {
     void CountActorsPerNode();
@@ -2704,7 +2704,7 @@ class B8EB30GroupInfo
   public:
     B8EB30Group* GetGroup();
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 class B8EB30Group
 {
   public:
@@ -3657,7 +3657,7 @@ struct DebugActor
     DebugScene* FUN_008d6f30();
     float FUN_008be1b0();
 };
-extern DebugActor* DAT_011dea3c;
+extern DebugActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern DebugActor* DAT_011dea24;
 struct DebugSetting
 {
@@ -4245,7 +4245,7 @@ struct Process
     virtual void v500();
     virtual Sense* v504(Actor*, int);
 };
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl Script_SetActionFlag(void*, void*, int);
 struct Manager
 {
@@ -4445,7 +4445,7 @@ void Group::CombatGroup_GetTargetDetectionLevel(Actor* apAttacker, Actor* apTarg
                     for (index2Local31 = 0; index2Local31 < countLocal20; index2Local31++)
                     {
                         member2Local23 = GetIntAt(index2Local31);
-                        if (member2Local23 != DAT_011dea3c)
+                        if (member2Local23 != pPlayer)
                             Script_SetActionFlag(member2Local23->GetCombatTarget(), member2Local23->BSFile_GetDevice(), 0x8000);
                     }
                     DAT_011f1708->TryStartDialogue(bestLocal4, apTarget, 4, 3, 1, 0);
@@ -4788,7 +4788,7 @@ struct ShapePtr
 extern Setting DAT_011ce9b4, DAT_011ce528, DAT_011cf870, DAT_011cf42c, DAT_011ce43c;
 extern double DAT_0106d508;
 extern float DAT_0108d540;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Manager
 {
     void TryStartDialogue(Actor*, Actor*, int, int, int, int);
@@ -5013,7 +5013,7 @@ void Group::CombatGroup_UpdateSearch()
             unsigned int chosenSlot40 = FUN_00944460(0, actorCountSlot3);
             Actor* actor = GetIntAt(chosenSlot40);
             Actor* otherSlot37 = actor->GetCombatTarget();
-            if (actor != DAT_011dea3c && otherSlot37)
+            if (actor != pPlayer && otherSlot37)
             {
                 Target* target = CombatGroup_GetCombatTargetForActor(otherSlot37);
                 if (target && target->point.AStarSearch_EvaluateValue_006a7f50() != -DAT_0108d540)

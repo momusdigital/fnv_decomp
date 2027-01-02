@@ -86,7 +86,7 @@ class Date
 };
 
 extern Calendar g_calendar;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern "C" ScriptVariableInfo* DAT_011cb8ec;
 
 int __cdecl Warning();

@@ -238,36 +238,36 @@ struct xActor
     bool Projectile_CheckShotBehindWall();
 };
 
-extern xActor* xg_player_11dea3c;
+extern xActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 // @fnv 0x009c40c0
 // src: XBOX_PDB 0x009c40c0
 // pdb: Projectile::CheckShotBehindWall | Projectile.obj | retail, upstream name already matches, high
 // pdb locals: pcollector, bhit, dir, origin, arrowPos, fwaterHitRatio, pcon, filter, pd
 bool xActor::Projectile_CheckShotBehindWall()
 {
-    if (m_fc != xg_player_11dea3c)
+    if (m_fc != pPlayer)
         return false;
     xPick PICK;
     xP3 PLPOS;
     xP3 MYPOS;
     xP3 DIR;
     MYPOS = *FUN_1f4();
-    PLPOS = *xg_player_11dea3c->FUN_1f4();
-    PLPOS.z = PLPOS.z + xFUN_0070c3b0(xg_player_11dea3c) * xg_player_11dea3c->TESObjectREFR_GetScale_00567400();
+    PLPOS = *pPlayer->FUN_1f4();
+    PLPOS.z = PLPOS.z + xFUN_0070c3b0(pPlayer) * pPlayer->TESObjectREFR_GetScale_00567400();
     DIR = MYPOS - PLPOS;
     xOwner* OWNER = FUN_009306d0();
     xFilter FILTER(0);
     if (OWNER)
         FILTER = OWNER->bhkCharacterController_GetCollisionFilter();
     else
-        FILTER = xg_player_11dea3c->FUN_00931ed0();
+        FILTER = pPlayer->FUN_00931ed0();
     FILTER.CFilter_SetLayer(6);
     PICK.bhkPickData_SetFilter(FILTER);
     PICK.bhkPickData_SetFrom(&PLPOS);
     PICK.bhkPickData_SetLength(&DIR);
     xAllHits HITS;
     PICK.bhkPickData_SetAllCollector(&HITS);
-    xWorld* WORLD = xFUN_004543c0(xg_player_11dea3c->FUN_008d6f30());
+    xWorld* WORLD = xFUN_004543c0(pPlayer->FUN_008d6f30());
     bool RES = WORLD->FUN_c8(&PICK);
     float DIST = 3.402823466e+38F;
     RES = RES | Projectile_PickAutoWater(&PICK, &DIST);

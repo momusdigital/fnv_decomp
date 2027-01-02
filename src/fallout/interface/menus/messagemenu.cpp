@@ -892,7 +892,7 @@ extern Setting DAT_011c3ea4;
 extern Setting DAT_011d2280, DAT_011d3708, DAT_011d4f48, DAT_011d38dc, DAT_011d45a0, DAT_011d22b0,
     DAT_011d29f4;
 extern Setting* DAT_011d5160[];
-extern TESObjectREFR* DAT_011dea3c;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern const char DAT_01011584[], DAT_01020770[], DAT_01063d7c[];
 extern const unsigned DAT_010173f0;
 void BSSimpleArray_UpdateState_007aae70();
@@ -966,8 +966,8 @@ bool BuildActionMenu(ActionMenuList* apChoiceList, TESObjectREFR* apActivationTa
     else if (action3 == 8 && type22 == 28)
     {
         bool isChair = FUN_0047b250(apActivationTarget) == 1 || FUN_0047b250(apActivationTarget) == 2;
-        if (owner15 && owner15->FUN_005021a0() && !reinterpret_cast<bool (__thiscall*)(TESObjectREFR*, TESObjectREFR*, bool)>(TESObjectREFR_IsAnOwner)(apActivationTarget, DAT_011dea3c, true) &&
-            (!base7 || !FUN_00518f00(apActivationTarget, DAT_011dea3c, 0, 1)))
+        if (owner15 && owner15->FUN_005021a0() && !reinterpret_cast<bool (__thiscall*)(TESObjectREFR*, TESObjectREFR*, bool)>(TESObjectREFR_IsAnOwner)(apActivationTarget, pPlayer, true) &&
+            (!base7 || !FUN_00518f00(apActivationTarget, pPlayer, 0, 1)))
         {
             FUN_00406d30(label58, 260, DAT_011d45a0.FUN_00403df0());
         }

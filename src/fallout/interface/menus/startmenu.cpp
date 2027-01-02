@@ -438,7 +438,7 @@ struct PC7d
     int PlayerCharacter_GetDifficultyLevel();
     void PlayerCharacter_SetGameDifficulty(int);
 };
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern StartMenu* DAT_011daac0;
 struct Arg7d
 {
@@ -456,11 +456,11 @@ void SettingsMenu_Difficulty(Arg7d* a)
     {
         int* p = g_011e0940.Int();
         *p = a->f14;
-        g_thePlayer->PlayerCharacter_SetGameDifficulty(*p);
+        pPlayer->PlayerCharacter_SetGameDifficulty(*p);
     }
     else
     {
-        a->f14 = g_thePlayer->PlayerCharacter_GetDifficultyLevel();
+        a->f14 = pPlayer->PlayerCharacter_GetDifficultyLevel();
         a->f18 = 2;
     }
 }
@@ -476,7 +476,7 @@ struct PC7d
     int PlayerCharacter_GetDifficultyLevel();
     void PlayerCharacter_SetGameDifficulty(int);
 };
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern StartMenu* DAT_011daac0;
 struct Arg7d
 {
@@ -492,11 +492,11 @@ void SettingsMenu_ToggleKillCamMode(Arg7d* a)
     {
         int* p = g_011e0940.Int();
         *p = a->f14;
-        g_thePlayer->PlayerCharacter_SetGameDifficulty(*p);
+        pPlayer->PlayerCharacter_SetGameDifficulty(*p);
     }
     else
     {
-        a->f14 = g_thePlayer->PlayerCharacter_GetDifficultyLevel();
+        a->f14 = pPlayer->PlayerCharacter_GetDifficultyLevel();
         a->f18 = 2;
     }
 }
@@ -514,7 +514,7 @@ struct P13a0
     int a;
     int b;
 };
-extern PC13a0* g_thePlayer;
+extern PC13a0* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern StartMenu* DAT_011daac0;
 // If the start menu has the save-options flag set, forwards p->a to the player; otherwise stores the player's boolean result in p->a and clears p->b.
 // @fnv 0x007d13a0
@@ -523,11 +523,11 @@ void SettingsMenu_ToggleHardcore(P13a0* pState)
 {
     if (DAT_011daac0 && DAT_011daac0->IsFlagSet(StartMenu::FLAG_SAVE_OPTIONS))
     {
-        g_thePlayer->PlayerCharacter_SetHardcore_(pState->a);
+        pPlayer->PlayerCharacter_SetHardcore_(pState->a);
     }
     else
     {
-        pState->a = g_thePlayer->PlayerCharacter_IsHardcore() ? 1 : 0;
+        pState->a = pPlayer->PlayerCharacter_IsHardcore() ? 1 : 0;
         pState->b = 0;
     }
 }
@@ -3525,7 +3525,7 @@ struct PC_r7d32b0
     TESBoundObject* GetNext();
 };
 struct PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void __cdecl StartMenu_ChooseBack();
 BGSSaveLoadUI_startmenu* __cdecl XGamerProfile_Instance();
 struct MenuSetting_r7d32b0
@@ -3574,10 +3574,10 @@ void __cdecl StartMenu_ConfirmNewGame()
     TESForm* pform = TESForm::GetFormByID(icharGenQuest);
     TESNPC* pplayerBase;
     pcharGenQuest = 0;
-    if (g_thePlayer)
+    if (pPlayer)
     {
-        ((PC_r7d32b0*)g_thePlayer)->PlayerCharacter_SetDisableFastTravelResetsOnCellChange(false);
-        ((PC_r7d32b0*)g_thePlayer)->PlayerCharacter_SetHasScriptNotDisabledFastTravel(true);
+        ((PC_r7d32b0*)pPlayer)->PlayerCharacter_SetDisableFastTravelResetsOnCellChange(false);
+        ((PC_r7d32b0*)pPlayer)->PlayerCharacter_SetHasScriptNotDisabledFastTravel(true);
     }
     if (pform && pform->GetFormType() == 0x47)
         pcharGenQuest = dynamic_cast<TESQuest*>(pform);
@@ -3586,8 +3586,8 @@ void __cdecl StartMenu_ConfirmNewGame()
         CloseStartMenu(0);
         nullsub_330();
         DAT_011d8907 = true;
-        ((PC_r7d32b0*)g_thePlayer)->SetAllow(false);
-        pplayerBase = dynamic_cast<TESNPC*>(((PC_r7d32b0*)g_thePlayer)->GetNext());
+        ((PC_r7d32b0*)pPlayer)->SetAllow(false);
+        pplayerBase = dynamic_cast<TESNPC*>(((PC_r7d32b0*)pPlayer)->GetNext());
         ((TESFullName*)((char*)pplayerBase + 0xd0))->SetFullName(g_011d4f78.GetString());
         pcharGenQuest->SetEnabled(true);
         DAT_011da0c0->m_pTiles[11]->Set(0xfa3, 1);
@@ -6546,7 +6546,7 @@ struct Scratch
 extern ArrT DAT_011dab50;
 extern ArrT DAT_011dab88;
 extern SetObj DAT_011d42f4;
-extern PlayerT* DAT_011dea3c;
+extern PlayerT* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 bool __cdecl InterfaceManager_Has360Controller();
 bool __cdecl StartMenu_MainMenuIsActive();
@@ -6614,7 +6614,7 @@ void OptionListPopulation::StartMenu_PopulateOptionsListBox(int aiModes)
                     }
                     if ((*DAT_011dab50.FUN_00877a30(p))->f2c == (int)SettingsMenu_ToggleHardcore)
                     {
-                        node = !StartMenu_MainMenuIsActive() && 0 != DAT_011dea3c && !DAT_011dea3c->FUN_005a03f0(4);
+                        node = !StartMenu_MainMenuIsActive() && 0 != pPlayer_View && !pPlayer_View->FUN_005a03f0(4);
                         res->FUN_00700320(0xfaf, (int)node);
                         res->FUN_00700320((int)DAT_011daac0->unk1d0, (int)node);
                         flag = reinterpret_cast<ListObj*>(&res->xChildren)->Modelloader_GetReferencedThis();
@@ -7865,7 +7865,7 @@ struct P01ObjA
 };
 
 struct PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TES* g_TES;
 extern StartMenu* DAT_011daac0;
 int __cdecl BSstrcmp(const char*, const char*);
@@ -7886,9 +7886,9 @@ void StartMenu_ConfirmLoadGame()
     {
         nullsub_330();
         psavegame = *(BGSSaveLoadFileEntry**)((char*)DAT_011daac0 + 0x1b0);
-        if (g_thePlayer && PlayerCharacter::UpdatePlayerStatus())
+        if (pPlayer && PlayerCharacter::UpdatePlayerStatus())
         {
-            TESNPC* tempPlayer = dynamic_cast<TESNPC*>(((P01ObjA*)g_thePlayer)->GetNext());
+            TESNPC* tempPlayer = dynamic_cast<TESNPC*>(((P01ObjA*)pPlayer)->GetNext());
             if (tempPlayer && ((TESFullName*)((char*)tempPlayer + 0xd0))->GetFullName() &&
                 BGSSaveLoadFileEntry_GetPlayerName(psavegame) &&
                 BSstrcmp(((TESFullName*)((char*)tempPlayer + 0xd0))->GetFullName(),

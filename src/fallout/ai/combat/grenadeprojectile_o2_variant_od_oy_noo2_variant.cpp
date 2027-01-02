@@ -32,7 +32,7 @@ class GameModeState9B4
 };
 extern GameModeState9B4 g_kGameMode9B4;
 
-extern PlayerCharacter* g_pkPlayer9B4;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayer9B4)
 
 // 0x00517630 queries a bhkRigidBody motion type; 0x00560d80/0x00561690 read/write its velocity, not NiAVObject material.
 class RigidBodyMotionAccess
@@ -233,7 +233,7 @@ bool GrenadeImpactState::GrenadeProjectile_AddImpact(TESObjectREFR* apCollidee, 
                 {
                     ProjectileVelocityVector kVelocity;
                     float fAlpha = g_fBaseAlpha9B4;
-                    fAlpha = (100 - g_pkPlayer9B4->GetActorValue(static_cast<ActorValue::Index>(0x23))) / 100.0 * fAlpha;
+                    fAlpha = (100 - pPlayer->GetActorValue(static_cast<ActorValue::Index>(0x23))) / 100.0 * fAlpha;
                     fAlpha = fAlpha + (double)0.1f;
                     kVelocity.Set(fAlpha, fAlpha, fAlpha, 0.0f);
                     kVelocity.Multiply(pkObject->GetLinearVelocity());

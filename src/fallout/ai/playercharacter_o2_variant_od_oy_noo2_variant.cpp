@@ -1408,7 +1408,7 @@ struct RefHandle
 {
     VObj* Get();
 };
-extern VObj* DAT_011dea3c;
+extern VObj* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Setting DAT_011d0664;
 extern Setting DAT_011cffc4;
 extern Setting DAT_011d1308;
@@ -1465,13 +1465,13 @@ void Projectile::PlayerCharacter_UpdateMouseSpring(int afTimeDelta)
     VObj* weapon = (*reinterpret_cast<RefHandle*>(reinterpret_cast<char*>(this) + 0x634)).Get()->GetBase();
     VObj* shooter = GetPf8(weapon);
     Handle owner = shooter->GetHandle();
-    owner.Assign(DAT_011dea3c->GetHandle2().Get());
+    owner.Assign(pPlayer->GetHandle2().Get());
     ray.SetHandle(owner);
     ray.SetOrigin(&pos);
     ray.SetDir(dir.Scale(speed));
     Obj430 hits;
     ray.Run(&hits);
-    VObj* world = DAT_011dea3c->GetCombat()->GetNode();
+    VObj* world = pPlayer->GetCombat()->GetNode();
     if (world->vTest(&ray))
     {
         float frac = 1.0f;
@@ -1482,7 +1482,7 @@ void Projectile::PlayerCharacter_UpdateMouseSpring(int afTimeDelta)
             if (form != 0)
             {
                 VObj* actor = AsActor(form);
-                if (actor != 0 && actor != (*reinterpret_cast<VObj**>(reinterpret_cast<char*>(this) + 0x638)) && actor != DAT_011dea3c)
+                if (actor != 0 && actor != (*reinterpret_cast<VObj**>(reinterpret_cast<char*>(this) + 0x638)) && actor != pPlayer)
                 {
                     frac = hit.fValue;
                 }
@@ -1501,9 +1501,9 @@ void Projectile::PlayerCharacter_UpdateMouseSpring(int afTimeDelta)
         ray2.SetOrigin(&pos);
         NiPoint3 tgt = *(*reinterpret_cast<VObj**>(reinterpret_cast<char*>(this) + 0x638))->vGet1D0()->Get3D()->GetPos();
         ray2.SetTarget(&tgt);
-        if (DAT_011dea3c->GetCombat() != 0)
+        if (pPlayer->GetCombat() != 0)
         {
-            VObj* world2 = DAT_011dea3c->GetCombat()->GetNode();
+            VObj* world2 = pPlayer->GetCombat()->GetNode();
             if (world2->vTest(&ray2))
             {
                 VObj* hitId = ray2.GetHit();

@@ -1031,7 +1031,7 @@ struct FUN_0047ead0_cls
     void ForwardCall_0047eb90(int v);
     void TESActorBaseData_SetPCFactionFlags(int aeflag);
 };
-extern FUN_0047ead0_cls* DAT_011dea3c;
+extern FUN_0047ead0_cls* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct FUN_0047fe80_class : BaseFormComponent
 {
     virtual void FUN_0047fe80_v1();
@@ -1531,7 +1531,7 @@ struct ArmorStub : ItemForm
     bool GetArmorWeight();
 };
 struct PlayerStub;
-extern PlayerStub* g_thePlayer;
+extern PlayerStub* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void __cdecl ApplyPerkModifiers(int id, PlayerStub* actor, ...);
 extern double _gModifierZero;
 bool __cdecl IsItemEquivalent(ItemForm* a, ItemForm* b);

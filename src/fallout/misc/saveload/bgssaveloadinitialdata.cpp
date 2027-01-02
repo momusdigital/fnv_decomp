@@ -112,7 +112,7 @@ INITIAL_DATA_TYPE BGSSaveLoadInitialData::LoadInitialDataForForm(BGSLoadFormBuff
         }
         case INITIAL_DATA_TYPE_INITIAL_DATA_REFERENCE_LOCATION:
         case INITIAL_DATA_TYPE_INITIAL_DATA_MOVED_REFERENCE:
-            if (m_pWorldReferenceInfo == g_thePlayer)
+            if (m_pWorldReferenceInfo == pPlayer)
             {
                 if (!g_BGSSaveLoadGame->BGSSaveLoadGame_GetPlayerLocationInvalid())
                 {
@@ -126,7 +126,7 @@ INITIAL_DATA_TYPE BGSSaveLoadInitialData::LoadInitialDataForForm(BGSLoadFormBuff
                 m_pWorldReferenceInfo->SetLocationOnReference(kRefData.Location);
             }
             m_pWorldReferenceInfo->PostLoad();
-            if (m_pWorldReferenceInfo != g_thePlayer)
+            if (m_pWorldReferenceInfo != pPlayer)
             {
                 if (pLocationCell && pLocationCell->IsCellInterior())
                 {
@@ -659,10 +659,10 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
         {
             if (!pRefr->GetStartingPosition(&pos3, &rot_2, &cell, 0))
             {
-                cell = (TESForm*)TESObjectREFR_GetWorldSpace((TESObjectREFR*)g_thePlayer);
+                cell = (TESForm*)TESObjectREFR_GetWorldSpace((TESObjectREFR*)pPlayer);
                 if (!cell)
                 {
-                    cell = (TESForm*)((TESObjectREFR*)g_thePlayer)->GetParentCell();
+                    cell = (TESForm*)((TESObjectREFR*)pPlayer)->GetParentCell();
                 }
                 pos3 = *pRefr->GetPos();
                 rot_2 = *pRefr->FUN_00430830();
@@ -727,10 +727,10 @@ INITIAL_DATA_TYPE __cdecl BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuff
         {
             if (!pRefr->GetStartingPosition(&pos3, &rot_2, &locMain, 0))
             {
-                locMain = (TESForm*)TESObjectREFR_GetWorldSpace((TESObjectREFR*)g_thePlayer);
+                locMain = (TESForm*)TESObjectREFR_GetWorldSpace((TESObjectREFR*)pPlayer);
                 if (!locMain)
                 {
-                    locMain = (TESForm*)((TESObjectREFR*)g_thePlayer)->GetParentCell();
+                    locMain = (TESForm*)((TESObjectREFR*)pPlayer)->GetParentCell();
                 }
                 pos3 = *pRefr->GetPos();
                 rot_2 = *pRefr->FUN_00430830();

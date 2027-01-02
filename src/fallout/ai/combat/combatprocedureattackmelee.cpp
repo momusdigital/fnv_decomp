@@ -1362,7 +1362,7 @@ struct Obj04
     Mid1 CombatController_GetCombatState();
 };
 extern Setting DAT_011cea38;
-extern ActorMeleeCalls* DAT_011dea3c;
+extern ActorMeleeCalls* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct GlobalObj
 {
     void CombatDialogueManager_StartDialogue(void*, int, int, int);
@@ -1464,7 +1464,7 @@ void This::CombatProcedureAttackMelee_MeleeDecision()
                                      GetCurrentWeapon((int)m_04) == 0, s5, t45->GetHasKnockedState(), r14);
         if (m_04->CombatController_GetCombatState().GetHandle()->FUN_00435e00() > 5.0 && n44 != 0.0)
             n44 += 100.0;
-        if (!s44 && t45 != DAT_011dea3c)
+        if (!s44 && t45 != pPlayer)
             n44 += 100.0;
         m2 = CombatFormulas_ChooseBlock(m_04->GetCurrentCombatStyle(), 50, 50, false, s33);
         v29 = t45->GetIsParalyzed() || t45->GetHasKnockedState() || t45->Actor_IsUnConscious() || t45->Actor_IsSleeping() || t45->Actor_IsRestrained();
@@ -2265,7 +2265,7 @@ namespace CombatReaction {
 struct Animation
 {
 };
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Config
 {
     float GetField60Float();
@@ -2355,7 +2355,7 @@ void Procedure::EvaluateReaction()
         chance += DAT_0104f2f0;
     if (FUN_00825c00() == 2)
         chance += DAT_01020758;
-    if (target != DAT_011dea3c && !target->Actor_IsInCombat())
+    if (target != pPlayer && !target->Actor_IsInCombat())
         chance -= DAT_01017a40;
     if (actor2->IsSwimming_005a2030())
         chance = 0.0f;

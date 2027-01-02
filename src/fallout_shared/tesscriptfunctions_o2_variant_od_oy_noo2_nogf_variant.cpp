@@ -1307,7 +1307,7 @@ class PlayerDF
     NiPoint3DF& GetEyePos();
     HandleDF GetHandle();
 };
-extern PlayerDF* g_pkPlayerDF;
+extern PlayerDF* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayerDF)
 
 class PickFlagsDF
 {
@@ -1364,7 +1364,7 @@ bool __cdecl Cmd_ObjectUnderReticle_Execute(const ScriptParameter* paramInfo, co
     fDistance = BSMIN(fDistance, 50000.0f);
     PickQueryDF kQuery;
     NiPoint3DF kEnd(0.0f, fDistance, 0.0f);
-    NiPoint3DF kStart = *g_pkPlayerDF->GetLookAt();
+    NiPoint3DF kStart = *pPlayer->GetLookAt();
     SceneNodeDF* pkNode = Main_GetWorldSceneGraph()->GetNode();
     NiMatrix3DF kRotate = pkNode->GetRotate();
     NiMatrix3DF kSwizzled;
@@ -1375,12 +1375,12 @@ bool __cdecl Cmd_ObjectUnderReticle_Execute(const ScriptParameter* paramInfo, co
     kSwizzled.SetRow(1, kRow);
     kRotate.GetRow(2, kRow.y, kRow.z, kRow.x);
     kSwizzled.SetRow(2, kRow);
-    kStart = g_pkPlayerDF->GetEyePos();
+    kStart = pPlayer->GetEyePos();
     kEnd = kSwizzled * kEnd + kStart;
-    HandleDF kHandle = g_pkPlayerDF->GetHandle();
+    HandleDF kHandle = pPlayer->GetHandle();
     PickFlagsDF kFlags(0);
     kFlags.SetType(6);
-    kFlags.SetTarget(g_pkPlayerDF->GetHandle().Get());
+    kFlags.SetTarget(pPlayer->GetHandle().Get());
     kQuery.SetFlags(kFlags);
     kQuery.SetOrigin(kStart);
     kQuery.SetEnd(kEnd);

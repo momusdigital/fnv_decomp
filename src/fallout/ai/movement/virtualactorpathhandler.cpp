@@ -56,7 +56,7 @@ class FullNameCall
 void* __stdcall FUN_004537b0(Actor*);
 void* __stdcall FUN_004537b0(Actor*, NiPoint3&);
 extern const double DAT_0102f078;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 int Warning(const char*, ...);
 
 // Resets two members to 0 and clears a third member by setting it to 0.
@@ -134,7 +134,7 @@ int VirtualActorPathHandler::UpdatePathMovement(float afDeltaT)
     BaseProcess* pprocess = pActor->GetCurrentProcess();
     if (pprocess && pprocess->GetSitSleepState())
         return 0;
-    if (((PlayerS*)g_thePlayer)->IsSleepingOrResting() || ((PlayerComparisonCall*)pActor)->Actor_IsFollowing_008bc7f0(g_thePlayer))
+    if (((PlayerS*)pPlayer)->IsSleepingOrResting() || ((PlayerComparisonCall*)pActor)->Actor_IsFollowing_008bc7f0(pPlayer))
     {
         fdelta = _DAT_01012640 / g_calendar.GetGameTimeScale();
     }
@@ -185,7 +185,7 @@ int VirtualActorPathHandler::UpdatePathMovement(float afDeltaT)
             {
                 pActor->TESObjectREFR::Actor_MoveActorAndFollowers(currentLoc, fangle, pActor->GetParentCell(),
                                    pActor->GetParentWorldSpace(), 1, 0);
-                if (pActor->GetProcessTier() == 0 && !((PlayerS*)g_thePlayer)->IsSleepingOrResting())
+                if (pActor->GetProcessTier() == 0 && !((PlayerS*)pPlayer)->IsSleepingOrResting())
                     return 0;
                 m_uiPathPointIndex++;
             }
@@ -205,7 +205,7 @@ int VirtualActorPathHandler::UpdatePathMovement(float afDeltaT)
     pActor->SetFurnitureHeading(fangle);
     pActor->TESObjectREFR::Actor_MoveActorAndFollowers(currentLoc, fangle, pActor->GetParentCell(), pActor->GetParentWorldSpace(), 1,
                        0);
-    if (pActor->GetProcessTier() == 0 && !((PlayerS*)g_thePlayer)->IsSleepingOrResting())
+    if (pActor->GetProcessTier() == 0 && !((PlayerS*)pPlayer)->IsSleepingOrResting())
         return 0;
     if (pCurrentPathingSolution &&
         m_uiPathPointIndex + 1 == ((PathingSolution*)pCurrentPathingSolution)->PathingSolution_GetVirtualNodeCount() &&
@@ -453,7 +453,7 @@ int VirtualActorPathHandler::UseDoorAtNode(NiPoint3& aNewLoc)
         }
     }
     aNewLoc = *static_cast<const TESObjectREFR*>(pActor)->GetPos();
-    if (!((DoorReference*)pActor)->GetCellLoadState() && !((PlayerS*)g_thePlayer)->IsSleepingOrResting())
+    if (!((DoorReference*)pActor)->GetCellLoadState() && !((PlayerS*)pPlayer)->IsSleepingOrResting())
     {
         ++m_uiPathPointIndex;
         fDistanceTraveled = 0.0f;

@@ -791,7 +791,7 @@ struct SubtitleSettingFloat
 };
 extern SubtitleSettingBool g_011d8928;
 extern SubtitleSettingFloat originalRuntimeFloatSetting1229;
-extern TESObjectREFR* g_thePlayer;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // HUDMainMenu.h does not yet declare this subtitle method. Keep its declaration
 // here while inheriting the shared HUD layout without adding any fields.
 class SubtitleHUD : public HUDMainMenu
@@ -819,7 +819,7 @@ bool SubtitleHUD::HUDMainMenu_ShowSubtitle(const char* apString, BSSoundHandle a
             record->duration = strlen(apString) * (*originalRuntimeFloatSetting1229.Float());
         if (abForceShow)
             record->visibility = 0x7fffffff;
-        else if (apTarget == g_thePlayer)
+        else if (apTarget == pPlayer)
             record->visibility = 0;
         else if (apTarget)
             record->visibility = 2;

@@ -69,7 +69,7 @@ class TesobjectdoorInterfaceView
     static bool ShowMessage(const char*, int, const char*, const char*, float, bool);
     static void PlayUISound(int);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TES* g_TES;
 extern TESBoundObject* g_pLockpickItem;
 extern TESObjectREFR* DAT_011c9350;
@@ -483,7 +483,7 @@ bool __cdecl CanActivateDoor(LockExtraData* apDoorLock, Actor* apActor, TESObjec
     bool bretval = false;
     if (apActor && apDoorLock)
     {
-        if ((apActor->Actor_IsFollowing() && (((ProcessVtbl0x128*)apActor->GetProcess())->v74() == g_thePlayer) &&
+        if ((apActor->Actor_IsFollowing() && (((ProcessVtbl0x128*)apActor->GetProcess())->v74() == pPlayer) &&
              apDoorRef->Set3DObject()) ||
             apActor->IsDisabled())
         {
@@ -731,7 +731,7 @@ struct S_00518f80_Ref : TESObjectREFR
 };
 // These operations are not yet declared by the shared classes.
 extern "C" void SetDoorActivationReference();
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 S_00518f80_Ref* __cdecl TESObjectREFR_FindReferenceFor3D(unsigned int id);
 // @fnv 0x00518f80
 // src: XBOX_PDB 0x00518f80
@@ -747,11 +747,11 @@ void __cdecl TESObjectDOOR_AutoDoorCallback(unsigned int apDoor3D)
         {
             if (!ref->FUN_00477ba0())
             {
-                HighProcess* pHighProcess = dynamic_cast<HighProcess*>(DAT_011dea3c->GetProcess());
+                HighProcess* pHighProcess = dynamic_cast<HighProcess*>(pPlayer->GetProcess());
                 if (pHighProcess)
                 {
                     if (static_cast<BaseProcess*>(pHighProcess)->GetCurrentFadeState() != 4)
-                        ((void(__thiscall*)(PlayerCharacter*, TESObjectREFR*)) &SetDoorActivationReference)(DAT_011dea3c, ref);
+                        ((void(__thiscall*)(PlayerCharacter*, TESObjectREFR*)) &SetDoorActivationReference)(pPlayer, ref);
                 }
             }
         }
@@ -1363,8 +1363,8 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
     {
         if (reinterpret_cast<ActivateProcess*>(actor->FUN_008d8520())->Active() && actor->GetSitSleepState())
             return false;
-        if (actor == (TESObjectREFR*)DAT_011dea3c)
-            DAT_011dea3c->activationState = 0;
+        if (actor == (TESObjectREFR*)pPlayer)
+            pPlayer->activationState = 0;
         bool alreadyOpen = FUN_00518f00(apItemActivated, actor, 1, 1);
         if (lockA && lockA->FUN_005021a0() && !alreadyOpen)
         {
@@ -1375,11 +1375,11 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
             {
                 if (!DAT_011c9350 && !actor->Actor_HasObjects(reinterpret_cast<TESBoundObject*>(lockA->key), 0, 1, 0, reinterpret_cast<int&>(usedKey2)))
                 {
-                    if (actor == (TESObjectREFR*)DAT_011dea3c)
+                    if (actor == (TESObjectREFR*)pPlayer)
                     {
                         ExtraLock* statePart1 = ((ExtraLock*(__thiscall*)(TESObjectREFR*)) &GetDoorExtraLock)(apItemActivated);
                         float skillPart1 = 0.0f;
-                        FUN_005e58f0(32, (TESObjectREFR*)DAT_011dea3c, &skillPart1);
+                        FUN_005e58f0(32, (TESObjectREFR*)pPlayer, &skillPart1);
                         if (statePart1 &&
                             (statePart1->pLock->GetLockLevel(reinterpret_cast<TESObjectREFR*>(apItemActivated)) == 5 || statePart1->pLock->MeetsMinimumLockLevel()))
                         {
@@ -1414,7 +1414,7 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
                         }
                     }
                 }
-                else if (actor == (TESObjectREFR*)DAT_011dea3c && !DAT_011c9350)
+                else if (actor == (TESObjectREFR*)pPlayer && !DAT_011c9350)
                 {
                     DAT_011c9350 = (TESObjectREFR*)apItemActivated;
                     ExtraLock* statePart3 = ((ExtraLock*(__thiscall*)(TESObjectREFR*)) &GetDoorExtraLock)(apItemActivated);
@@ -1429,18 +1429,18 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
                                  lockA->key->name.GetFullName());
                     DispatchMessageToSink(message, 0, "Interface\\Icons\\Message Icons\\glow_message_key.dds", 0, 2.0f,
                                           0);
-                    ((bool(__thiscall*)(TESObjectREFR*, TESObjectREFR*, int, int, int)) &ActivateDoorReference)(DAT_011c9350, DAT_011dea3c, 0, 0, 1);
+                    ((bool(__thiscall*)(TESObjectREFR*, TESObjectREFR*, int, int, int)) &ActivateDoorReference)(DAT_011c9350, pPlayer, 0, 0, 1);
                     DAT_011c9350 = 0;
                     return true;
                 }
             }
             else
             {
-                if (actor == (TESObjectREFR*)DAT_011dea3c)
+                if (actor == (TESObjectREFR*)pPlayer)
                 {
                     ExtraLock* statePart4 = ((ExtraLock*(__thiscall*)(TESObjectREFR*)) &GetDoorExtraLock)(apItemActivated);
                     float skillPart2_2 = 0.0f;
-                    FUN_005e58f0(32, (TESObjectREFR*)DAT_011dea3c, &skillPart2_2);
+                    FUN_005e58f0(32, (TESObjectREFR*)pPlayer, &skillPart2_2);
                     if (statePart4 &&
                         (statePart4->pLock->GetLockLevel(reinterpret_cast<TESObjectREFR*>(apItemActivated)) == 5 || statePart4->pLock->MeetsMinimumLockLevel()))
                     {
@@ -1478,27 +1478,27 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
     }
     if (teleport && actor)
     {
-        if (!DAT_011dea3c->FUN_0094df60() && !process1->FUN_0045cd60() && process1->State() != 4)
+        if (!pPlayer->FUN_0094df60() && !process1->FUN_0045cd60() && process1->State() != 4)
         {
             if (GetEffectShader_00407820() && apItemActivated && apItemActivated->GetNiNode())
             {
                 BSSoundHandle sound;
-                if (actor == (TESObjectREFR*)DAT_011dea3c)
+                if (actor == (TESObjectREFR*)pPlayer)
                     sound = BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(GetEffectShader_00407820()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x80000121);
                 else
                     sound = BSAudio::GetSingleton()->GetSoundHandleByFormID_00ad73b0(GetEffectShader_00407820()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), 0x102u);
-                if (actor != (TESObjectREFR*)DAT_011dea3c)
+                if (actor != (TESObjectREFR*)pPlayer)
                 {
                     NiPoint3 position = *static_cast<const TESObjectREFR*>(apItemActivated)->GetPos();
                     sound.SetPosition(position.x, position.y, position.z);
                 }
                 sound.Play(0);
-                if (actor == (TESObjectREFR*)DAT_011dea3c && !BSAudio::GetSingleton()->TESRegionData_GetPriority())
+                if (actor == (TESObjectREFR*)pPlayer && !BSAudio::GetSingleton()->TESRegionData_GetPriority())
                     for (int i = 0; i < 4; ++i)
                         BSAudio::GetSingleton()->Update(false);
             }
             process1->HighProcess_FadeOut(actor, apItemActivated, true);
-            if (actor == (TESObjectREFR*)DAT_011dea3c)
+            if (actor == (TESObjectREFR*)pPlayer)
                 return true;
             else
                 return false;
@@ -1506,14 +1506,14 @@ bool DoorActivation::ActivateDoor(TESObjectREFR* apItemActivated, TESObjectREFR*
         void* cell = teleport->DoorTeleportData_GetTeleportCell();
         void* world = teleport->FUN_0043a320();
         reinterpret_cast<ActivateProcess*>(actor->FUN_008d8520())->SetTarget(apItemActivated);
-        if (actor == (TESObjectREFR*)DAT_011dea3c)
+        if (actor == (TESObjectREFR*)pPlayer)
         {
-            if (!((bool(__thiscall*)(PlayerCharacter*)) &GetDoorPlayerState)(DAT_011dea3c))
-                DAT_011dea3c->lastExteriorDoor = apItemActivated;
-            DAT_011dea3c->movingThroughDoor = 1;
-            DAT_011dea3c->ProcessAllActions();
+            if (!((bool(__thiscall*)(PlayerCharacter*)) &GetDoorPlayerState)(pPlayer))
+                pPlayer->lastExteriorDoor = apItemActivated;
+            pPlayer->movingThroughDoor = 1;
+            pPlayer->ProcessAllActions();
             QueueDoorTeleport(apItemActivated);
-            DAT_011dea3c->movingThroughDoor = 0;
+            pPlayer->movingThroughDoor = 0;
         }
         else
         {
@@ -1598,8 +1598,8 @@ void TESObjectDOOR::QueueDoorTeleport(TESObjectREFR* apRef)
                 pRequest->pCell = pDestinationCell;
             else
                 pRequest->m_pContainingWorldspace = pWorld8;
-            ((void(__thiscall*)(PlayerCharacter*, FastTravelRequest*)) &QueueDoorTeleportRequest)(g_thePlayer, pRequest);
-            TESObjectCELL* pPlayerCell = reinterpret_cast<TESObjectCELL*>(g_thePlayer->FUN_008d6f30());
+            ((void(__thiscall*)(PlayerCharacter*, FastTravelRequest*)) &QueueDoorTeleportRequest)(pPlayer, pRequest);
+            TESObjectCELL* pPlayerCell = reinterpret_cast<TESObjectCELL*>(pPlayer->FUN_008d6f30());
             DAT_011c9354 = pPlayerCell ? ((CellShell*)pPlayerCell)->IsInterior() : false;
         }
     }
@@ -1792,9 +1792,9 @@ void __cdecl PlaySoundForRef(unsigned int id)
     if (ref)
     {
         TESObjectDOOR_PlayerPullFollower();
-        if (reinterpret_cast<Proc*>(DAT_011dea3c->FUN_008d6f30()) && reinterpret_cast<Proc*>(DAT_011dea3c->FUN_008d6f30())->FUN_00425fd0())
+        if (reinterpret_cast<Proc*>(pPlayer->FUN_008d6f30()) && reinterpret_cast<Proc*>(pPlayer->FUN_008d6f30())->FUN_00425fd0())
         {
-            reinterpret_cast<Proc*>(DAT_011dea3c->FUN_008d6f30())->LockAndProcessPerks();
+            reinterpret_cast<Proc*>(pPlayer->FUN_008d6f30())->LockAndProcessPerks();
         }
         Obj* obj = ref->BGSSaveFormBuffer_GetForm();
         if (obj->FUN_00407840())
@@ -1810,7 +1810,7 @@ void __cdecl PlaySoundForRef(unsigned int id)
             }
         }
     }
-    Proc* tailProc = reinterpret_cast<Proc*>(DAT_011dea3c->FUN_008d6f30());
+    Proc* tailProc = reinterpret_cast<Proc*>(pPlayer->FUN_008d6f30());
     if (tailProc && !tailProc->FUN_00425fd0())
     {
         tailProc->TESObjectCELL_ForceLODFadeInLoadedCells();
@@ -1850,7 +1850,7 @@ extern Calendar g_calendar;
 // pdb locals: pfollow, plist, pTempList, ptemp, ptarget
 void __cdecl TESObjectDOOR_PlayerPullFollower()
 {
-    ExtraFollower* followers = reinterpret_cast<FollowerExtraData*>(g_thePlayer->TESObjectREFR::BSFile_GetDevice())->ExtraDataList_GetFollowerExtra();
+    ExtraFollower* followers = reinterpret_cast<FollowerExtraData*>(pPlayer->TESObjectREFR::BSFile_GetDevice())->ExtraDataList_GetFollowerExtra();
     if (followers)
     {
         BSSimpleList<Actor*>* removed = new BSSimpleList<Actor*>;
@@ -1866,7 +1866,7 @@ void __cdecl TESObjectDOOR_PlayerPullFollower()
             Actor* actor = source->GetItem();
             if (actor)
             {
-                if (!((bool(__thiscall*)(Actor*, PlayerCharacter*)) &CanFollowerUseDoor)(actor, g_thePlayer))
+                if (!((bool(__thiscall*)(Actor*, PlayerCharacter*)) &CanFollowerUseDoor)(actor, pPlayer))
                 {
                     removed->AddHead(actor);
                 }
@@ -1883,14 +1883,14 @@ void __cdecl TESObjectDOOR_PlayerPullFollower()
         while (source && source->GetItem())
         {
             Actor* actorToRemove = source->GetItem();
-            reinterpret_cast<FollowerExtraData*>(g_thePlayer->TESObjectREFR::BSFile_GetDevice())->ExtraDataList_RemoveFollower(actorToRemove);
+            reinterpret_cast<FollowerExtraData*>(pPlayer->TESObjectREFR::BSFile_GetDevice())->ExtraDataList_RemoveFollower(actorToRemove);
             source = source->GetNext();
         }
         reinterpret_cast<FollowerListOps*>(removed)->FUN_00470470();
         delete removed;
         if (followers->list->IsEmpty())
         {
-            reinterpret_cast<FollowerExtraData*>(g_thePlayer->TESObjectREFR::BSFile_GetDevice())->ExtraDataList_RemoveFollowerExtra();
+            reinterpret_cast<FollowerExtraData*>(pPlayer->TESObjectREFR::BSFile_GetDevice())->ExtraDataList_RemoveFollowerExtra();
         }
     }
 }

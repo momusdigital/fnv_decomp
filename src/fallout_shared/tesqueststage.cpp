@@ -137,7 +137,7 @@ void QuestStage::MarkDone(bool done)
         Warning(DAT_0104af30);
         return;
     }
-    if (done || reinterpret_cast<PlayerQuestData*>(this)->GetConditions()->ContainsTrait(g_thePlayer, 0))
+    if (done || reinterpret_cast<PlayerQuestData*>(this)->GetConditions()->ContainsTrait(pPlayer, 0))
     {
         m_pCompletionDate = new Date(g_calendar.GetGameHour(), g_calendar.GetCurrentMonth(), g_calendar.Calendar_GetYear());
 
@@ -146,8 +146,8 @@ void QuestStage::MarkDone(bool done)
             if (m_pSharedOwner)
             {
                 m_pSharedOwner->MarkCompleted(true);
-                if (m_pSharedOwner == g_thePlayer->PlayerCharacter_GetActiveQuest())
-                    g_thePlayer->SetActiveQuest(0);
+                if (m_pSharedOwner == pPlayer->PlayerCharacter_GetActiveQuest())
+                    pPlayer->SetActiveQuest(0);
             }
         }
         if (IsFlag2Set())
@@ -155,18 +155,18 @@ void QuestStage::MarkDone(bool done)
             if (m_pSharedOwner)
             {
                 m_pSharedOwner->SetQuestCompleted(true);
-                if (m_pSharedOwner == g_thePlayer->PlayerCharacter_GetActiveQuest())
-                    g_thePlayer->SetActiveQuest(0);
+                if (m_pSharedOwner == pPlayer->PlayerCharacter_GetActiveQuest())
+                    pPlayer->SetActiveQuest(0);
             }
         }
         if (m_bCompleteObjective)
-            g_thePlayer->CompleteQuestObjective(reinterpret_cast<PlayerQuestData*>(this));
+            pPlayer->CompleteQuestObjective(reinterpret_cast<PlayerQuestData*>(this));
 
         Script* script = GetOffsetC();
         if (FUN_005ac740() && script && script->GetHeader()->dataSize)
         {
             script->GetHeader()->m_bQuest = false;
-            script->Run(g_thePlayer, g_thePlayer->BSFile_GetDevice(false, true)->ExtraDataList_GetScriptLocals());
+            script->Run(pPlayer, pPlayer->BSFile_GetDevice(false, true)->ExtraDataList_GetScriptLocals());
         }
     }
 }

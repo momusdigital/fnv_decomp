@@ -8075,7 +8075,7 @@ struct fnv_006dcbb0
 };
 void __fastcall _ref_006815c0(void* pThis);
 extern TES* g_TES;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // @fnv 0x006dcd70
 // src: XBOX_RETAIL_PDB 0x006dcd70
 // pdb: PathingLocation::PathingLocation | PathingLocation.obj | retail, call graph, high
@@ -8085,7 +8085,7 @@ PathingLocation* __fastcall PathingLocation_ctor(PathingLocation* pPathingLocati
     _ref_006815c0((char*)pPathingLocation + 4);
     int pcell = ((BSOcclusionPlane*)aRefArg.p)->GetCullResult();
     TESWorldSpace* pworld = aRefArg.p->GetParentWorldSpace();
-    if (pcell == 0 && pworld == 0 && (PC7d*)aRefArg.p == g_thePlayer)
+    if (pcell == 0 && pworld == 0 && (PC7d*)aRefArg.p == pPlayer_View2)
     {
         pcell = (int)((BGSCameraPath*)g_TES)->GetPrevPath();
         if (pcell == 0)
@@ -15997,7 +15997,7 @@ struct RefX
     void* GetAcousticSpace();
     void FUN_00567ad0(void*);
 };
-extern RefX* g_thePlayer;
+extern RefX* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern void* DAT_011c3f40;
 using ::TESObjectCELL;
 
@@ -16016,9 +16016,9 @@ RefX* TESObjectCELL::CreateLootBagAtRef(RefX* apRef)
         pos = *apRef->GetPos();
         found = true;
     }
-    else if (g_thePlayer->GetParentCell() == this)
+    else if (pPlayer_View2->GetParentCell() == this)
     {
-        pos = *g_thePlayer->GetPos();
+        pos = *pPlayer_View2->GetPos();
         found = true;
     }
     if (!found)
@@ -16029,7 +16029,7 @@ RefX* TESObjectCELL::CreateLootBagAtRef(RefX* apRef)
     RefX* newRef = new RefX;
     newRef->SetLocationOnReference(pos);
     newRef->TESObjectREFR_SetObjectReference(DAT_011c3f40);
-    newRef->FUN_00567ad0(g_thePlayer->GetAcousticSpace());
+    newRef->FUN_00567ad0(pPlayer_View2->GetAcousticSpace());
     TESObjectCELL_FillLootBag(newRef);
     AddReference(newRef, false);
     return newRef;
@@ -17957,7 +17957,7 @@ class B56ACB0Ref
     B56ACB0ExtraList* GetExtraData();
 };
 
-extern B56ACB0Ref* g_pkB56ACB0Player;
+extern B56ACB0Ref* pPlayer_View6; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkB56ACB0Player)
 
 // @fnv 0x0056acb0
 // src: XBOX_PDB 0x0056acb0
@@ -17965,7 +17965,7 @@ extern B56ACB0Ref* g_pkB56ACB0Player;
 // pdb params: apDropper, apDroppedItem
 void __cdecl TESObjectREFR_SetDroppedItemData(B56ACB0Ref* apDropper, B56ACB0Ref* apDroppedItem)
 {
-    if (apDroppedItem && apDropper && apDropper != g_pkB56ACB0Player && !apDroppedItem->TESObjectREFR_GetRefPersists_005653d0() && !apDroppedItem->IsDeleted())
+    if (apDroppedItem && apDropper && apDropper != pPlayer_View6 && !apDroppedItem->TESObjectREFR_GetRefPersists_005653d0() && !apDroppedItem->IsDeleted())
     {
         apDropper->GetExtraData()->ExtraDataList_AddDroppedItem(apDroppedItem);
         apDroppedItem->GetExtraData()->ExtraDataList_SetItemDropper(apDropper);
@@ -19649,7 +19649,7 @@ struct PkgLoc
     Ref* GetLocRef();
 };
 
-extern Ref* g_thePlayer;
+extern Ref* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct Pkg
 {
@@ -19741,7 +19741,7 @@ Cell* Pkg::TESPackage_GetSecondLocationCell(Ref* apActor)
                 else
                     cell = apActor->GetParentCell();
             }
-            else if (apActor == g_thePlayer && GetPackType() == 0x1c)
+            else if (apActor == pPlayer_View2 && GetPackType() == 0x1c)
             {
                 PkgSub* sub = (PkgSub*)this;
                 if (sub->unk9c)
@@ -21556,7 +21556,7 @@ struct Player
     void PlayerCharacter_ClearGrabObject();
     Cls* PlayerCharacter_GetGrabObject();
 };
-extern Player* DAT_011dea3c;
+extern Player* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct ObjA10
 {
     Obj905* TES_GetBedChairList(Cls**);
@@ -21773,11 +21773,11 @@ Cls::~FUN_0055a430()
                 {
                 case 0x3b:
                 case 0x3c:
-                    DAT_011dea3c->PlayerCharacter_RemoveAllActionsForObject(this);
+                    pPlayer_View->PlayerCharacter_RemoveAllActionsForObject(this);
                     break;
                 default:
                     DAT_011e0e80.ProcessLists_ReferDestructorNullOut(this);
-                    DAT_011dea3c->PlayerCharacter_RemoveAllActionsForObject(this);
+                    pPlayer_View->PlayerCharacter_RemoveAllActionsForObject(this);
                     DAT_011e0e80.ProcessLists_NullOutTargetRef(this, 1);
                     DAT_011e0e80.ProcessLists_NullOutActorInCrimeList(this);
                     DAT_011e0e80.ProcessLists_RemoveReferenceMuzzleFlash(this);
@@ -21791,7 +21791,7 @@ Cls::~FUN_0055a430()
         }
         if (TESForm_IsRecentPCDrop())
         {
-            DAT_011dea3c->PlayerCharacter_ClearDroppedReference(this);
+            pPlayer_View->PlayerCharacter_ClearDroppedReference(this);
         }
         if (!DAT_011c3f2c->TESDataHandler_GetClearingData())
         {
@@ -21874,14 +21874,14 @@ Cls::~FUN_0055a430()
         {
             FUN_007038b0(0);
         }
-        if (DAT_011dea3c != 0)
+        if (pPlayer_View != 0)
         {
-            DAT_011dea3c->PlayerCharacter_RemoveConflictingObject(this);
+            pPlayer_View->PlayerCharacter_RemoveConflictingObject(this);
         }
     }
-    if (DAT_011dea3c->PlayerCharacter_GetGrabObject() == this)
+    if (pPlayer_View->PlayerCharacter_GetGrabObject() == this)
     {
-        DAT_011dea3c->PlayerCharacter_ClearGrabObject();
+        pPlayer_View->PlayerCharacter_ClearGrabObject();
     }
     DAT_011de45c->ExtraDismemberedLimbs_SetEaten(saved3);
 }
@@ -22775,7 +22775,7 @@ struct InitToggle
     void FUN_004534f0(bool);
 };
 extern InitToggle* DAT_011de45c;
-extern InitReference* DAT_011dea3c;
+extern InitReference* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 float GamePlayFormulas_GetActorRunSpeed(void*, int, int, int, int, int, int);
 float FUN_004b1480(float);
 struct InitSelection
@@ -22882,9 +22882,9 @@ void InitReference::TESObjectREFR_InitItem()
         if (actorBase->data.FUN_0047cdb0() && !TESObjectREFR_HasLeveledCreatureCalced())
             actorBase->data.CalcTemplateForRef(this);
         actor103->SetEssential(actorBase->data.TESActorBaseData_GetRunsInLow());
-        if (actor103 == DAT_011dea3c)
+        if (actor103 == pPlayer_View)
         {
-            float value = GamePlayFormulas_GetActorRunSpeed(DAT_011dea3c ? (char*)DAT_011dea3c + 0xa4 : 0, 0, 0, 0, 1, 0, 0);
+            float value = GamePlayFormulas_GetActorRunSpeed(pPlayer_View ? (char*)pPlayer_View + 0xa4 : 0, 0, 0, 0, 1, 0, 0);
             bhkCharacterController_SetGravFrictDampSpeed(value);
         }
     }
@@ -26576,7 +26576,7 @@ struct Actor79
     Extra79* BSFile_GetDevice();
     void TESObjectREFR_InitAnimation();
 };
-extern Actor79* DAT_011dea3c;
+extern Actor79* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern int DAT_011f36bc;
 extern const char* DAT_011977d8;
 extern const char* DAT_01197820;
@@ -26798,7 +26798,7 @@ void Actor79::TESObjectREFR_InitAnimation()
                 break;
             }
         }
-        if (process39 && this != DAT_011dea3c && !DAT_011ddf38->IsLoading())
+        if (process39 && this != pPlayer_View && !DAT_011ddf38->IsLoading())
         {
             Inventory79* inventory4 = FUN_004bf220(this);
             Item79* item2 = inventory4 ? inventory4->InventoryChanges_GetWornItem(5, 0) : 0;
@@ -26825,8 +26825,8 @@ void Actor79::TESObjectREFR_InitAnimation()
                 void* state = process39->State();
                 if (actor19->Actor_GetWantWeaponDrawn())
                     process39->SetDrawn(actor19, 1);
-                if (this == DAT_011dea3c && biped5 == DAT_011dea3c->GetBiped(1))
-                    actor19->FUN_008d8520()->Equip(actor19->IsWeaponDrawn(), biped5, DAT_011dea3c->FUN_00950a60(1),
+                if (this == pPlayer_View && biped5 == pPlayer_View->GetBiped(1))
+                    actor19->FUN_008d8520()->Equip(actor19->IsWeaponDrawn(), biped5, pPlayer_View->FUN_00950a60(1),
                                                    actor19);
                 else
                     actor19->FUN_008d8520()->Equip(actor19->IsWeaponDrawn(), biped5, actor19->Actor_GetAnimation(), actor19);
@@ -31173,7 +31173,7 @@ struct ActPlayer : ActRef
 
 extern ActForm* g_pActDummyActivator1;
 extern ActForm* g_pActDummyActivator2;
-extern ActPlayer* g_pActPlayer;
+extern ActPlayer* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pActPlayer)
 extern bool g_bActActivated;
 extern int g_iActRecursion;
 extern float g_fActMessageTime;
@@ -31213,13 +31213,13 @@ bool ActRef::TESObjectREFR_Activate(ActRef* apActionRef, bool abIdFlag, ActForm*
         apActionRef->GetCurrentProcess()->GetKnockedState() == 4)
         bUnconscious = true;
 
-    if (apActionRef == g_pActPlayer)
+    if (apActionRef == pPlayer_View3)
     {
         if (ActIsMenuMode())
             return true;
-        if (g_pActPlayer->IsWaitingOrSleeping() != g_pActPlayer->IsInPipboy())
+        if (pPlayer_View3->IsWaitingOrSleeping() != pPlayer_View3->IsInPipboy())
             return false;
-        else if (g_pActPlayer->IsInCombatOrSneaking(0) && !g_pActPlayer->CanActivate(this))
+        else if (pPlayer_View3->IsInCombatOrSneaking(0) && !pPlayer_View3->CanActivate(this))
         {
             ActQueueUIMessage(g_kActSettingCantActivate.GetString(), 0, 0, 0, g_fActMessageTime, 0);
             return true;
@@ -31233,7 +31233,7 @@ bool ActRef::TESObjectREFR_Activate(ActRef* apActionRef, bool abIdFlag, ActForm*
         !*GetFullName())
         return false;
 
-    if (apActionRef == g_pActPlayer && !*GetFullName() && GetBaseForm()->GetFormType() != 0x23 &&
+    if (apActionRef == pPlayer_View3 && !*GetFullName() && GetBaseForm()->GetFormType() != 0x23 &&
         GetBaseForm()->GetFormType() != 0x16)
         return false;
 
@@ -31242,7 +31242,7 @@ bool ActRef::TESObjectREFR_Activate(ActRef* apActionRef, bool abIdFlag, ActForm*
 
     if (GetExtraList()->HasLock() && !GetExtraList()->CanUnlock(apActionRef))
     {
-        if (apActionRef == g_pActPlayer)
+        if (apActionRef == pPlayer_View3)
             ActQueueUIMessage(g_kActSettingLocked.GetString(), 0,
                               "Interface\\Icons\\Message Icons\\glow_message_vaultboy_thinking.dds", 0,
                               g_fActMessageTime, 0);
@@ -31257,7 +31257,7 @@ bool ActRef::TESObjectREFR_Activate(ActRef* apActionRef, bool abIdFlag, ActForm*
                     ActPrepareScriptMessage(GetBaseForm()->GetEditorName(), 0), ActGetFullName(GetBaseForm()));
             ActDebugLog(acBuffer_);
         }
-        if (this != g_pActPlayer && !GetAction(1))
+        if (this != pPlayer_View3 && !GetAction(1))
         {
             PerformAction(2);
             RunActivateScript(apActionRef);
@@ -31292,7 +31292,7 @@ bool ActRef::TESObjectREFR_Activate(ActRef* apActionRef, bool abIdFlag, ActForm*
         return true;
     case 0x1c: {
         ActTeleport* pTeleportA = GetTeleportData();
-        if (pTeleportA && apActionRef == g_pActPlayer && g_pActPlayer->GetCurrentProcess()->GetKnockedState() != 4)
+        if (pTeleportA && apActionRef == pPlayer_View3 && pPlayer_View3->GetCurrentProcess()->GetKnockedState() != 4)
         {
             ActCell* pDestinationCell = pTeleportA->GetDestinationCell();
             if (pDestinationCell && pDestinationCell->IsInterior())
@@ -31307,8 +31307,8 @@ bool ActRef::TESObjectREFR_Activate(ActRef* apActionRef, bool abIdFlag, ActForm*
             {
                 ActActor* pActivatorActor3 = (ActActor*)apActionRef;
                 pActivatorActor3->OnActivated(this, apObjecttoGet, aiCount, false);
-                if (apActionRef != g_pActPlayer)
-                    g_pActPlayer->OnActivateRef(apActionRef);
+                if (apActionRef != pPlayer_View3)
+                    pPlayer_View3->OnActivateRef(apActionRef);
             }
             g_bActActivated = true;
             return true;
@@ -31709,7 +31709,7 @@ struct MoveBGSSave
 {
     void BGSSaveLoadGame_UnloadForm(MoveRef*, int);
 };
-extern MoveRef* _g_thePlayer;
+extern MoveRef* pPlayer_View5; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 bool __fastcall cellReady(MoveCell*);
 int TruncateFloatToInt(float);
 // Moves ref to dest cell or world cell, updating cell membership, controller position, animation, queues and save state.
@@ -31825,7 +31825,7 @@ void __cdecl TESObjectREFR_MoveRefToNewSpace(MoveRef* ref, MoveCell* apInterior,
             {
                 if (kOldCell)
                     kOldCell->remove(ref);
-                if (!ref->player() || !_g_thePlayer->sleeping())
+                if (!ref->player() || !pPlayer_View5->sleeping())
                 {
                     if (!g_TESSaveLoadGame->loading())
                         ref->unload(0, 0);
@@ -31879,7 +31879,7 @@ void __cdecl TESObjectREFR_MoveRefToNewSpace(MoveRef* ref, MoveCell* apInterior,
                     ref->update(0);
             }
         }
-        if (ref->cell() != kOldCell && !ref->persistent() && ref != _g_thePlayer)
+        if (ref->cell() != kOldCell && !ref->persistent() && ref != pPlayer_View5)
             ref->changed(8);
     }
     if (kRestore && ref->body())
@@ -32127,7 +32127,7 @@ struct RefOps
     bool TESObjectREFR_GetRefPersists_005653d0();
     void TESObjectREFR_AddReferenceItem(RefOps*, int, bool, bool);
 };
-extern RefOps* DAT_011dea3c;
+extern RefOps* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl FUN_005f5950(int, int, void*, int, int, int, int);
 void __cdecl Script_SetActionFlag(RefOps*, void*, int);
 ListOps* __cdecl FUN_004bf220(RefOps*);
@@ -32144,7 +32144,7 @@ void RefOps::TESObjectREFR_AddReferenceItem(RefOps* apObject, int aiNumber, bool
     {
         if ((!v100() || FUN_00440da0()) && FUN_008d6f30() && apObject->TESObjectREFR_HasScript() && !TESObjectREFR_HasScript())
             FUN_008d6f30()->TESObjectCELL_AddScriptedRef(this);
-        if (this == DAT_011dea3c)
+        if (this == pPlayer_View)
         {
             FUN_005f5950(10, aiNumber, apObject->BGSSaveFormBuffer_GetForm(), 0, 0, 0, 0);
             FUN_005f5950(6, aiNumber, apObject->BGSSaveFormBuffer_GetForm(), 0, 0, 0, 0);
@@ -32881,7 +32881,7 @@ class F5BB0Actor
     void TESObjectREFR_SetParentCell(TESObjectCELL* apCell);
 };
 
-extern F5BB0Actor* g_pkF5BB0Player;
+extern F5BB0Actor* pPlayer_View7; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkF5BB0Player)
 
 // Sets m_pkParentCell to pkCell, updates water data and player cell, then notifies the process and updates cell state if not mounted.
 // @fnv 0x00575bb0
@@ -32896,7 +32896,7 @@ void F5BB0Actor::TESObjectREFR_SetParentCell(TESObjectCELL* apCell)
         if (m_pkWaterData)
             m_pkWaterData->m_fWaterValue =
                 (apCell && ((bool (__thiscall *)(const TESObjectCELL*))FNV2062_Cell_IsInteriorConst)(apCell)) ? ((float (__thiscall *)(TESObjectCELL*))FNV2062_Cell_UpdateTESState)(apCell) : g_f5BB0DefaultWaterHeight;
-        if (this == g_pkF5BB0Player)
+        if (this == pPlayer_View7)
             F5BB0UpdatePlayerCell(0);
     }
     if (IsActor() && GetProcess())
@@ -35064,7 +35064,7 @@ struct QObj
 using ::TESAnimGroup;
 
 extern SaveShell* DAT_011ddf38;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern LoaderShell* DAT_011c3b3c;
 extern int DAT_0118a838[];
 
@@ -35086,7 +35086,7 @@ void Actor::TESObjectREFR_AttachWeapon(TESObjectWEAP* apWeapon)
     using namespace fnv_00571760;
     using fnv_00571760::Warning_005b5e40;
     using fnv_00571760::DAT_011ddf38;
-    using fnv_00571760::DAT_011dea3c;
+    using fnv_00571760::pPlayer_View;
     using fnv_00571760::DAT_011c3b3c;
     using fnv_00571760::BipedAnim;
     if (!Get3DSimple())
@@ -35105,13 +35105,13 @@ void Actor::TESObjectREFR_AttachWeapon(TESObjectWEAP* apWeapon)
             reinterpret_cast<Proc*>(pRefG->GetProcess())->V278(pRefG, 0);
     }
     BipedAnim* biped2;
-    if (this == DAT_011dea3c)
-        biped2 = reinterpret_cast<BipedAnim*>(DAT_011dea3c->GetBipedAnim(true));
+    if (this == pPlayer_View)
+        biped2 = reinterpret_cast<BipedAnim*>(pPlayer_View->GetBipedAnim(true));
     else
         biped2 = (BipedAnim*)GetValidBip01Names();
-    if (this == DAT_011dea3c)
+    if (this == pPlayer_View)
     {
-        Obj14* obj5 = (Obj14*)reinterpret_cast<Proc*>(DAT_011dea3c->GetProcess())->V82();
+        Obj14* obj5 = (Obj14*)reinterpret_cast<Proc*>(pPlayer_View->GetProcess())->V82();
         if (obj5)
         {
             flagB7 = obj5->ItemChange_GetModSlots();
@@ -35119,10 +35119,10 @@ void Actor::TESObjectREFR_AttachWeapon(TESObjectWEAP* apWeapon)
         }
         if (biped2)
             biped2->BipedAnim_AttachBipedWeapon(apWeapon, flagB7);
-        biped2 = reinterpret_cast<BipedAnim*>(DAT_011dea3c->GetBipedAnim(false));
+        biped2 = reinterpret_cast<BipedAnim*>(pPlayer_View->GetBipedAnim(false));
         if (apWeapon->GetHasScope())
         {
-            if (this == DAT_011dea3c)
+            if (this == pPlayer_View)
             {
                 if (!apWeapon->FUN_004ad030() || flagA9)
                     Interface_InitGunScope((int)apWeapon->TESCasino_GetData());
@@ -39068,7 +39068,7 @@ struct ScaleReference
     void PlayerCharacter_ResetShapeCasterInfo();
     void TESObjectREFR_SetScale(float newscale);
 };
-extern ScaleReference* g_thePlayer;
+extern ScaleReference* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern unsigned int DAT_010a2720;
 struct ScrapHeapBuffer
 {
@@ -39107,16 +39107,16 @@ void ScaleReference::TESObjectREFR_SetScale(float newscale)
     MarkChanged(16);
     newscale = TESObjectREFR_GetScale_00567400();
     NiAVObject* node1;
-    if (this == g_thePlayer)
+    if (this == pPlayer_View2)
     {
-        node1 = g_thePlayer->PlayerCharacter_Get3D_00950bb0(true);
+        node1 = pPlayer_View2->PlayerCharacter_Get3D_00950bb0(true);
         if (node1)
         {
             (FNV2062_NiAVObject_FUN_00440490)(node1, newscale);
             NiUpdateData update(0.0f, false, false);
             node1->Update(update);
         }
-        node1 = g_thePlayer->PlayerCharacter_Get3D_00950bb0(false);
+        node1 = pPlayer_View2->PlayerCharacter_Get3D_00950bb0(false);
     }
     else
     {
@@ -39148,8 +39148,8 @@ void ScaleReference::TESObjectREFR_SetScale(float newscale)
                 controller8->saved550 = first4;
                 controller8->saved554 = secondVal;
             }
-            if (actor_ == g_thePlayer)
-                g_thePlayer->PlayerCharacter_ResetShapeCasterInfo();
+            if (actor_ == pPlayer_View2)
+                pPlayer_View2->PlayerCharacter_ResetShapeCasterInfo();
         }
     }
     ((ScrapHeapBuffer*)MemoryManager_Instance()->GetGeneralAllocator())->ScrapHeap_Deallocate(s);
@@ -39225,7 +39225,7 @@ int Owner::TESObjectREFR_GetOwnershipRank()
 namespace fnv_00567e10 {
 using ::PlayerCharacter;
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 class GlobalObject2_0040c150
 {
@@ -39265,7 +39265,7 @@ unsigned int FUN_00567e10_shell::TESObjectREFR_GetCalcLevel(bool abAllowShift)
     if (object != 0 && object != (LevelObj*)BGSEncounterZone_GetNoZone())
         result = object->BGSEncounterZone_QZoneLevel();
     else
-        result = g_thePlayer->GetLevel();
+        result = pPlayer_View2->GetLevel();
 
     if (abAllowShift)
     {
@@ -42085,7 +42085,7 @@ int Actor::TESObjectREFR_GetCauseofDeath()
 
 
 namespace fnv_00573f40 {
-extern "C" char DAT_011ca27c, DAT_011ca280, DAT_011e0e80, DAT_011dea10, DAT_011c3b3c, DAT_011dea3c;
+extern "C" char DAT_011ca27c, DAT_011ca280, DAT_011e0e80, DAT_011dea10, DAT_011c3b3c, pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct R;
 struct P
 {
@@ -42385,7 +42385,7 @@ void R::TESObjectREFR_Enable()
                     actor2->v151(0.0f);
             }
         }
-        (*(Q**)&DAT_011dea3c)->PlayerCharacter_CheckForQuestTargetUpdate(this);
+        (*(Q**)&pPlayer_View)->PlayerCharacter_CheckForQuestTargetUpdate(this);
         if (TESObjectREFR_GetRadioStationRadius() > 0.0)
             FalloutRadio_NewCellEntered();
         L* a = TESObjectREFR_GetEnableStateChildList();
@@ -42451,7 +42451,7 @@ struct Inv
 {
     int kCreateReferenceCallAddr(S*, Item*, bool, int, void*, bool, int, int, int, bool, bool, int);
 };
-extern "C" char DAT_011dea3c;
+extern "C" char pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern bool Script_SetActionFlag(S*, void*, int);
 extern Inv* FUN_004bf220(S*);
 extern bool Interface_ContainerIsBarter();
@@ -42527,9 +42527,9 @@ int S::TESObjectREFR_RemoveItem(Item* apObject, void* apExtra, int aiNumber, boo
             {
                 Weapon* weapon = (Weapon*)apObject;
                 if (weapon->part.BGSAmmoForm_IsRockItLauncher() && !FUN_00575610(weapon))
-                    (*(S**)&DAT_011dea3c)->PlayerCharacter_ReturnRockItAmmo();
+                    (*(S**)&pPlayer_View)->PlayerCharacter_ReturnRockItAmmo();
             }
-            if (actor && actor->FUN_008d8520() && !actor->dead(0) && this != *(S**)&DAT_011dea3c && !Interface_ContainerIsBarter() &&
+            if (actor && actor->FUN_008d8520() && !actor->dead(0) && this != *(S**)&pPlayer_View && !Interface_ContainerIsBarter() &&
                 !Interface_ContainerIsRecipe())
             {
                 actor->FUN_008d8520()->update(apObject, apExtra);
@@ -42751,7 +42751,7 @@ extern void FNV2062_PlayerCharacter_FUN_00577310_target();
 #undef FNV2062_PlayerCharacter_FUN_00577310
 #define FNV2062_PlayerCharacter_FUN_00577310 ((float (__thiscall *)(PlayerCharacter*))FNV2062_PlayerCharacter_FUN_00577310_target)
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 class ItemData
 {
@@ -42866,7 +42866,7 @@ float FUN_00577250_shell::TESObjectREFR_GetWeightInContainer(bool abIsHardcore)
 
     if (FUN_00vfn100())
     {
-        if (this != (FUN_00577250_shell*)g_thePlayer)
+        if (this != (FUN_00577250_shell*)pPlayer_View2)
         {
             FUN_00577250_shell* self = this;
             if (value > self->Actor_GetMaxCarryWeight())
@@ -42874,7 +42874,7 @@ float FUN_00577250_shell::TESObjectREFR_GetWeightInContainer(bool abIsHardcore)
         }
         else
         {
-            value = (FNV2062_PlayerCharacter_FUN_00577310)(g_thePlayer) + value;
+            value = (FNV2062_PlayerCharacter_FUN_00577310)(pPlayer_View2) + value;
         }
     }
     return value;
@@ -43401,7 +43401,7 @@ class ReferenceView
     ActorBaseData* FUN_004181e0();
     int TESObjectREFR_GetTargetType();
 };
-extern ReferenceView* g_thePlayer;
+extern ReferenceView* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 unsigned int BSstrlen(const char* text);
 int TESFullName_GetFullNameLength(BoundForm* apObj);
 
@@ -43455,13 +43455,13 @@ int ReferenceView::TESObjectREFR_GetTargetType()
         ReferenceView* actor = 0;
         if (IsActor())
             actor = this;
-        if (actor == g_thePlayer)
+        if (actor == pPlayer_View2)
             return 0;
         if (IsDead(0) && actor->GameSettingCollection_File() != 6)
         {
             return 2;
         }
-        else if (actor && actor->Actor_IsSleeping() && g_thePlayer->FUN_0047c850())
+        else if (actor && actor->Actor_IsSleeping() && pPlayer_View2->FUN_0047c850())
         {
             return 11;
         }
@@ -43469,7 +43469,7 @@ int ReferenceView::TESObjectREFR_GetTargetType()
         {
             return 10;
         }
-        else if (g_thePlayer->FUN_004997b0() && BGSSaveFormBuffer_GetForm()->FUN_00401170() != 22)
+        else if (pPlayer_View2->FUN_004997b0() && BGSSaveFormBuffer_GetForm()->FUN_00401170() != 22)
         {
             return 1;
         }
@@ -43494,7 +43494,7 @@ int ReferenceView::TESObjectREFR_GetTargetType()
                 {
                     return 10;
                 }
-                else if (g_thePlayer->FUN_004997b0())
+                else if (pPlayer_View2->FUN_004997b0())
                 {
                     return 1;
                 }
@@ -43922,7 +43922,7 @@ bool FUN_0057b4b0_shell::TESObjectREFR_GetIsHiddenDoor()
 namespace fnv_0057b7c0 {
 // 0x0057b7c0  Actor dialogue helper  /MT /Od /Oy- /GS /EHsc /Gy
 extern "C" int sprintf(char*, const char*, ...);
-extern "C" void* DAT_011dea3c;
+extern "C" void* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct Set57
 {
@@ -44484,9 +44484,9 @@ void Actor57::StartDialog(Topic57* apTopic, unsigned char arg2, int iUnused)
     {
         if (actor2->GetProcess() && !actor2->v22c(0))
         {
-            DialogItem57* dlgTmp = apTopic->TESTopic_CreateDialogueItem(actor2, DAT_011dea3c, 0, 0, 1);
+            DialogItem57* dlgTmp = apTopic->TESTopic_CreateDialogueItem(actor2, pPlayer_View, 0, 0, 1);
             actor2->b7f = 1;
-            actor2->EffectSetting_SetLight(DAT_011dea3c);
+            actor2->EffectSetting_SetLight(pPlayer_View);
             if (!actor2->v214())
             {
                 if (actor2->GetProcess()->v30c())
@@ -44516,11 +44516,11 @@ void Actor57::StartDialog(Topic57* apTopic, unsigned char arg2, int iUnused)
                     if (Interface_GetFullHelp())
                     {
                         sprintf(buf, "'%s' :%s", this->GetFullName(), resp4->FUN_006815c0()->Modelloader_GetReferencedThis());
-                        Interface_ShowSubtitle(buf, S12(0), *this->v1f4(), DAT_011dea3c, 0);
+                        Interface_ShowSubtitle(buf, S12(0), *this->v1f4(), pPlayer_View, 0);
                     }
                     else
                     {
-                        Interface_ShowSubtitle(resp4->FUN_006815c0()->Modelloader_GetReferencedThis(), S12(0), *this->v1f4(), DAT_011dea3c, 0);
+                        Interface_ShowSubtitle(resp4->FUN_006815c0()->Modelloader_GetReferencedThis(), S12(0), *this->v1f4(), pPlayer_View, 0);
                     }
                     actor2->GetProcess()->v24c(0);
                 }
@@ -44544,7 +44544,7 @@ void Actor57::StartDialog(Topic57* apTopic, unsigned char arg2, int iUnused)
                 {
                     this->TESObjectREFR_SetSayToTopicInfo(d4->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
                 }
-                L150 _obj = this->v13c(apTopic, DAT_011dea3c, 0, 0, 0, 0, 0);
+                L150 _obj = this->v13c(apTopic, pPlayer_View, 0, 0, 0, 0, 0);
                 _obj.FUN_00ad8e60((void*)&TESObjectREFR_SayToCallBack, this->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
             }
         }
@@ -45218,7 +45218,7 @@ struct DlgBoolSetting
 {
     unsigned char* FUN_00408d60();
 };
-extern DlgActor* DAT_011dea3c;
+extern DlgActor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern DlgIntSetting DAT_011cd378;
 extern DlgBoolSetting DAT_011d8928;
 extern unsigned char DAT_011f122d;
@@ -45268,7 +45268,7 @@ void DlgActor::MobileObject_UpdateSoundCallBack()
         bWasPlaying = 1;
         bSpoken = 1;
         if (bFinishNew)
-            DAT_011dea3c->PlayerCharacter_ResetPlayerGreetFlag();
+            pPlayer_View->PlayerCharacter_ResetPlayerGreetFlag();
     }
     else if (pProcessData == 1)
     {
@@ -45306,10 +45306,10 @@ void DlgActor::MobileObject_UpdateSoundCallBack()
         int iVolumeOld = FUN_vt2d8();
         bool bIsPlayerTmp = false;
         int iSound;
-        if (this == DAT_011dea3c)
+        if (this == pPlayer_View)
             bIsPlayerTmp = true;
-        if (TESObjectREFR_GetDistanceFromReference(DAT_011dea3c, 0, 0) < *DAT_011cd378.Setting_Int() &&
-            (!bIsPlayerTmp || (bIsPlayerTmp && DAT_011dea3c->PlayerCharacter_Is3rdPerson())))
+        if (TESObjectREFR_GetDistanceFromReference(pPlayer_View, 0, 0) < *DAT_011cd378.Setting_Int() &&
+            (!bIsPlayerTmp || (bIsPlayerTmp && pPlayer_View->PlayerCharacter_Is3rdPerson())))
             pTopic = FUN_vt1b8(0);
         if (FUN_008d8520()->FUN_vt30c())
         {
@@ -45347,12 +45347,12 @@ void DlgActor::MobileObject_UpdateSoundCallBack()
                         char acSubtitle[260];
                         FUN_00ec623a(acSubtitle, s_szSubtitleFormat, TESObjectREFR_GetFullName(),
                                      pLine->FUN_006815c0()->Modelloader_GetReferencedThis());
-                        Interface_ShowSubtitle(acSubtitle, FUN_008d8520()->FUN_vt48c(0), *GetPos(), DAT_011dea3c, 0);
+                        Interface_ShowSubtitle(acSubtitle, FUN_008d8520()->FUN_vt48c(0), *GetPos(), pPlayer_View, 0);
                     }
                     else
                     {
                         Interface_ShowSubtitle(pLine->FUN_006815c0()->Modelloader_GetReferencedThis(), FUN_008d8520()->FUN_vt48c(0), *GetPos(),
-                                     DAT_011dea3c, 0);
+                                     pPlayer_View, 0);
                     }
                 }
                 FUN_008d8520()->FUN_vt24c(0);
@@ -45389,8 +45389,8 @@ void DlgActor::MobileObject_UpdateSoundCallBack()
             }
             if (pDialogue)
             {
-                DAT_011dea3c->PlayerCharacter_CheckForClosestConversation(pDialogue->DialoguePackage_GetActorStartedConversation(), pDialogue->FUN_008d80e0(), pDialogue);
-                if (pDialogue == DAT_011dea3c->pDialoguePackage || DAT_011f122d)
+                pPlayer_View->PlayerCharacter_CheckForClosestConversation(pDialogue->DialoguePackage_GetActorStartedConversation(), pDialogue->FUN_008d80e0(), pDialogue);
+                if (pDialogue == pPlayer_View->pDialoguePackage || DAT_011f122d)
                 {
                     DlgNode* pTopicInfo = pDialogue->FUN_005e3fc0();
                     if (pTopicInfo && pTopicInfo->FUN_0083c820() && pTopicInfo->FUN_0083c820()->FUN_0083c820() &&
@@ -45398,7 +45398,7 @@ void DlgActor::MobileObject_UpdateSoundCallBack()
                     {
                         if (*DAT_011d8928.FUN_00408d60() || (IsActor() && BSSoundHandle_BSSoundHandle_008c1bc0()))
                             Interface_ShowSubtitle(pTopicInfo->FUN_0083c820()->FUN_0083c820()->FUN_006815c0()->Modelloader_GetReferencedThis(),
-                                         FUN_008d8520()->FUN_vt48c(0), *GetPos(), DAT_011dea3c, 0);
+                                         FUN_008d8520()->FUN_vt48c(0), *GetPos(), pPlayer_View, 0);
                     }
                 }
             }
@@ -46487,7 +46487,7 @@ struct xPlayerX : xRefr
     bool IsSneakingX();
 };
 
-extern xPlayerX* xg_pPlayer;
+extern xPlayerX* pPlayer_View4; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_pPlayer)
 bool xIsPlayerOwner(xRefr* pkRef, xPlayerX* pkPlayer, int a, int b);
 
 // Determines if using this reference constitutes a crime based on form type, ownership, lock state, cell interior/public status, and player sneak/combat state.
@@ -46499,14 +46499,14 @@ bool xRefr::TESObjectREFR_IsCrimeToActivate()
 {
     bool bResult = false;
     xLock* pkLock = GetLockX();
-    if (xg_pPlayer->IsInCombat(0))
+    if (pPlayer_View4->IsInCombat(0))
         return false;
     if (((CrimeFormTypeView*)GetBaseX())->GetFormType() == 0x1c)
     {
         TESBoundObject* pkBase = GetBaseX();
-        if (pkBase && !CanBeUsedX(xg_pPlayer, true) && GetOwnerX())
+        if (pkBase && !CanBeUsedX(pPlayer_View4, true) && GetOwnerX())
         {
-            if (xIsPlayerOwner(this, xg_pPlayer, 0, 0))
+            if (xIsPlayerOwner(this, pPlayer_View4, 0, 0))
                 return false;
             if (pkLock && pkLock->IsLocked())
             {
@@ -46570,7 +46570,7 @@ bool xRefr::TESObjectREFR_IsCrimeToActivate()
                     }
                 }
                 if (!pkCell2 || !pkOwner2 || !pkCell2->IsInterior() || pkCell2->TESObjectCELL_GetPublicState() || bPublic2 ||
-                    pkCell2->IsOwnedBy(xg_pPlayer))
+                    pkCell2->IsOwnedBy(pPlayer_View4))
                     bResult = false;
                 else
                     bResult = true;
@@ -46584,23 +46584,23 @@ bool xRefr::TESObjectREFR_IsCrimeToActivate()
     else if (((CrimeFormTypeView*)GetBaseX())->GetFormType() == 0x27)
     {
         xFormX* pkBase3 = (xFormX*)GetBaseX();
-        if (pkBase3->IsSecret() && GetOwnerX() && !CanBeUsedX(xg_pPlayer, true))
+        if (pkBase3->IsSecret() && GetOwnerX() && !CanBeUsedX(pPlayer_View4, true))
             bResult = true;
         else
             bResult = false;
     }
-    else if (((CrimeFormTypeView*)GetBaseX())->GetFormType() == 0x2a && xg_pPlayer->IsSneakingX() && !IsInCombat(0))
+    else if (((CrimeFormTypeView*)GetBaseX())->GetFormType() == 0x2a && pPlayer_View4->IsSneakingX() && !IsInCombat(0))
     {
         bResult = true;
     }
-    else if (((CrimeFormTypeView*)GetBaseX())->GetFormType() == 0x2b && xg_pPlayer->IsSneakingX())
+    else if (((CrimeFormTypeView*)GetBaseX())->GetFormType() == 0x2b && pPlayer_View4->IsSneakingX())
     {
         TESCreature* pkCreature = dynamic_cast<TESCreature*>(GetBaseX());
         if (pkCreature && static_cast<const TESCreature*>(pkCreature)->GetNoVATSranged() && !IsInCombat(0))
             bResult = true;
     }
     if (!bResult && ((CrimeFormTypeView*)GetBaseX())->GetFormType() != 0x2b && GetOwnerX() &&
-        !CanBeUsedX(xg_pPlayer, true))
+        !CanBeUsedX(pPlayer_View4, true))
         bResult = true;
     return bResult;
 }
@@ -47400,7 +47400,7 @@ class EqActorView
     bool IsRefractive();
     bool Actor_AddWornItem(TESForm* apObject, int aiNumber, EqExtraList* apExtra, bool abForceEquip);
 };
-extern EqActorView* DAT_011dea3c;
+extern EqActorView* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // Processes pkItem by checking biped slots, handling selected form types, updating changes, and invoking related helpers.
 // @fnv 0x0088db20
@@ -47410,7 +47410,7 @@ extern EqActorView* DAT_011dea3c;
 // pdb locals: pinventory, pBipedAnim, pmodel, baddflag, bleft, penchant, bReturn, pchangeItem, i, n, psearchForm, psearchModel, pextra, pchange, ioldslot, apWeap, bUseModValue, pbiped, pextraDataList
 bool EqActorView::Actor_AddWornItem(TESForm* apObject, int aiNumber, EqExtraList* apExtra, bool abForceEquip)
 {
-    EqBiped* pkBiped = (this == DAT_011dea3c) ? DAT_011dea3c->GetBiped(0) : GetBipedAnim();
+    EqBiped* pkBiped = (this == pPlayer_View) ? pPlayer_View->GetBiped(0) : GetBipedAnim();
     bool bResultNew = true;
     TESBipedModelForm* pkBipedItem = FUN_00480db0(apObject);
     EqChanges* pkChangesSample = FUN_004bf220(this);
@@ -47479,7 +47479,7 @@ bool EqActorView::Actor_AddWornItem(TESForm* apObject, int aiNumber, EqExtraList
                 if (!Unk_390())
                     Actor_ReloadTargets(0);
             }
-            else if (this == DAT_011dea3c)
+            else if (this == pPlayer_View)
                 m_pkProcess->Unk_458(this, 0);
             bool bAlt = false;
             TESForm* pkWeapon = apObject;
@@ -47507,7 +47507,7 @@ bool EqActorView::Actor_AddWornItem(TESForm* apObject, int aiNumber, EqExtraList
     }
     pkChangesSample = FUN_004bf220(this);
     pkChangesSample->FUN_004bffe0(apObject, aiNumber, this, apExtra, bFadeQueuedCur, abForceEquip);
-    if (Unk_218() && this != DAT_011dea3c && ((EqFormView*)apObject)->FUN_00401170() != 0x28)
+    if (Unk_218() && this != pPlayer_View && ((EqFormView*)apObject)->FUN_00401170() != 0x28)
     {
         EqBiped* pkWornBiped = GetBipedAnim();
         if (pkWornBiped)
@@ -48568,7 +48568,7 @@ struct AddBoundItemRef
 void* __cdecl TESScriptableForm_GetFormScript(TESBoundObject*);
 
 namespace AddBoundItemData {
-extern TESObjectREFR* DAT_011dea3c;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 }
 
 struct RefH
@@ -48667,7 +48667,7 @@ struct StandIn_Vtbl100
     virtual bool Unk_100();
 };
 
-// Adds apObject through InventoryChanges and updates challenge progress when this matches DAT_011dea3c.
+// Adds apObject through InventoryChanges and updates challenge progress when this matches pPlayer_View.
 // @fnv 0x00574fa0
 // src: XBOX_PDB 0x00574fa0
 // pdb: TESObjectREFR::AddBoundObjectItem | TESObjectREFR.obj | retail, upstream name already matches, high
@@ -48687,7 +48687,7 @@ void AddBoundItemRef::TESObjectREFR_AddBoundObjectItem(TESBoundObject* apObject,
                     ->TESObjectCELL_AddScriptedRef((TESObjectREFR*)(void*)this);
             }
         }
-        if ((void*)this == (void*)AddBoundItemData::DAT_011dea3c)
+        if ((void*)this == (void*)AddBoundItemData::pPlayer_View)
         {
             ChallengeManager::UpdateChallengeProgress((CHALLENGE_TYPE)10, aiNumber, apObject, 0, 0, 0, 0);
             ChallengeManager::UpdateChallengeProgress((CHALLENGE_TYPE)6, aiNumber, apObject, 0, 0, 0, 0);
@@ -48717,7 +48717,7 @@ struct InventoryRefView
     bool TESObjectREFR_LoadEquipedItem3D(TESBoundObject* apObject, int aiNumber, ExtraDataList* apExtra, TESObjectREFR* abForceEquip);
 };
 
-TESObjectREFR* _g_thePlayer;
+TESObjectREFR* pPlayer_View5;
 
 // Removes aiNumber copies of apObject from the container's inventory, updating challenges if the container is the player.
 // @fnv 0x00574a80
@@ -48737,7 +48737,7 @@ bool InventoryRefView::TESObjectREFR_LoadEquipedItem3D(TESBoundObject* apObject,
         {
             ::InventoryChanges* pinventory = ::InventoryChanges::CreateForReference((TESObjectREFR*)this);
 
-            if ((TESObjectREFR*)this == _g_thePlayer)
+            if ((TESObjectREFR*)this == pPlayer_View5)
             {
                 ChallengeManager::UpdateChallengeProgress((CHALLENGE_TYPE)10, aiNumber, (TESForm*)apObject, 0, 0, 0, 0);
                 ChallengeManager::UpdateChallengeProgress((CHALLENGE_TYPE)6, aiNumber, (TESForm*)apObject, 0, 0, 0, 0);

@@ -32,7 +32,7 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority, NiPointer<QueuedHel
                 }
                 else
                 {
-                    if (m_pActor == g_thePlayer)
+                    if (m_pActor == pPlayer)
                     {
                         TESModel* firstPersonModel = Get1stPersonModel((BIPED_OBJECT)i, object[i].m_pModel);
                         if (firstPersonModel != object[i].m_pModel)

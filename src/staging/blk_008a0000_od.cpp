@@ -2122,7 +2122,7 @@ struct Player
 {
     void PlayerCharacter_ModPickPocketWarning();
 };
-extern Player* g_thePlayer;
+extern Player* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct Me : MeBase
 {
     int unk04;
@@ -2191,7 +2191,7 @@ void Me::Actor_InitiatePickPocketWarning(void* apActor)
     FUN_008d8520()->v10();
     FUN_008d8520()->v452(this);
     v189(pNewPkg, 0, 1);
-    g_thePlayer->PlayerCharacter_ModPickPocketWarning();
+    pPlayer_View->PlayerCharacter_ModPickPocketWarning();
 }
 
 struct X38
@@ -2559,7 +2559,7 @@ typedef unsigned int size_t_;
 
 struct RefObj;
 
-extern "C" Actor* DAT_011dea3c;
+extern "C" Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern "C" char DAT_011cd6fc;
 extern "C" char DAT_011cdf84;
 extern "C" char DAT_011cde20;
@@ -3239,15 +3239,15 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
     bool c;         /* -0x41  bOk    bucket  2 */
     int e;          /* -0x48  mask   bucket  1 */
 
-    if (this != DAT_011dea3c)
+    if (this != pPlayer)
         return;
-    if (static_cast<TheftAlarmRuntimeCalls*>(DAT_011dea3c)->GetField228() < ((SettingColl*)&DAT_011cd6fc)->Int()->i)
+    if (static_cast<TheftAlarmRuntimeCalls*>(pPlayer)->GetField228() < ((SettingColl*)&DAT_011cd6fc)->Int()->i)
     {
-        if (this == DAT_011dea3c)
+        if (this == pPlayer)
             h = true;
     }
-    if (this == DAT_011dea3c)
-        static_cast<TheftAlarmRuntimeCalls*>(DAT_011dea3c)->AddToField(0, ainumb);
+    if (this == pPlayer)
+        static_cast<TheftAlarmRuntimeCalls*>(pPlayer)->AddToField(0, ainumb);
     else if (this->GetActorValue(static_cast<ActorValue::Index>(0x2a)) >= 100)
         return;
     i = 0;
@@ -3257,7 +3257,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
     s = apowner;
     if (!s && i)
         s = i->GetOwner();
-    a = FUN_0048ebc0(apObj, PlayerCharacter_IsHardcore(DAT_011dea3c));
+    a = FUN_0048ebc0(apObj, PlayerCharacter_IsHardcore(pPlayer));
     if (a > DAT_01012060)
     {
         a = a * ((FloatSetting*)&DAT_011cdf84)->Float()->f;
@@ -3284,7 +3284,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
         }
     }
     if (f)
-        static_cast<PlayerCharacter*>(DAT_011dea3c)->ModifyKarmaForTheft((int)((FloatSetting*)&DAT_011cde20)->Float()->f);
+        static_cast<PlayerCharacter*>(pPlayer)->ModifyKarmaForTheft((int)((FloatSetting*)&DAT_011cde20)->Float()->f);
     if (p && !p->r200() && (b = p->Actor_GetDetectionLevelAgainstActor(0, this, &ak, 0, 0, 0, 0)) > 0)
     {
         k = 0;
@@ -3311,13 +3311,13 @@ void Actor::StealAlarm(TESObjectREFR* apRef, int apObj, int ainumb, int aiTotal,
             }
             if (c)
             {
-                p->r265(DAT_011dea3c, 0, 1, 0, 0, 0, 1, 0);
+                p->r265(pPlayer, 0, 1, 0, 0, 0, 1, 0);
                 return;
             }
         }
         else
         {
-            if (!static_cast<TheftAlarmRuntimeCalls*>(DAT_011dea3c)->PlayerCharacter_GetPlayerAction(5))
+            if (!static_cast<TheftAlarmRuntimeCalls*>(pPlayer)->PlayerCharacter_GetPlayerAction(5))
             {
                 this->bAttackOnNextTheft = 1;
                 this->iThiefCrimeStamp = (((G67*)&DAT_011de7b8)->FUN_00867d20() << 9) |

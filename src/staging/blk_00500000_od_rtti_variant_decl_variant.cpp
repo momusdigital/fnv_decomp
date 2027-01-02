@@ -424,7 +424,7 @@ struct P01RefA
     virtual ~P01RefA();  // the original class is polymorphic (rtti_variants.py)
     LockExtraData* GetLock();
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TESBoundObject* g_pLockpickItem;
 struct FUN_00516cd0_class
 {
@@ -1214,7 +1214,7 @@ struct PlayerSelection
     unsigned char Previous(Selector*);
     void Record(Selector*, unsigned char);
 };
-extern PlayerSelection* selectionPlayer;
+extern PlayerSelection* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: selectionPlayer)
 unsigned int DialogueRandom();
 void* FindSelection(void*, Region*, void**);
 
@@ -1255,12 +1255,12 @@ bool SkillBookEffect552::TESObjectBOOK_Read(TESObjectREFR* apActionRef)
     ActorValue::Index skill2 = TESObjectBOOK_GetTeaches();
     if (ActorValue::IsSkill(skill2))
     {
-        if (g_thePlayer->GetPermanentActorValue(skill2) < 200)
+        if (pPlayer->GetPermanentActorValue(skill2) < 200)
         {
             float amount5 = *g_011c9284.Setting_Float_00403e20();
             StrMem message;
-            ApplyPerkModifiers(11, g_thePlayer, &amount5);
-            g_thePlayer->ForceActorValue(skill2, amount5, 0);
+            ApplyPerkModifiers(11, pPlayer, &amount5);
+            pPlayer->ForceActorValue(skill2, amount5, 0);
             FUN_004d5c60(15);
             BSStringT_char_SPrintF(&message, g_011d49c0.FUN_00403df0(), ActorValue::GetActorValueName(skill2),
                          static_cast<int>(amount5));

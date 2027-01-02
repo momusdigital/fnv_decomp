@@ -265,7 +265,7 @@ class CellPlayer
     bool FUN_0094df60();
 };
 // IsSleepingOrResting
-extern CellPlayer* DAT_011dea3c;
+extern CellPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 class CellSaveLoad
 {
   public:

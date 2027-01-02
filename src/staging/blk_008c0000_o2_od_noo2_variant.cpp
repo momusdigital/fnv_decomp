@@ -415,7 +415,7 @@ extern FloatSetting8 DAT_011cf624;
 extern IntSetting8 DAT_011cf510;
 extern NiPoint3 DAT_011a9478, DAT_011f426c;
 extern NiMatrix3 DAT_011a9448;
-extern Ref8* DAT_011dea3c;
+extern Ref8* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_01085910, DAT_01085c58, DAT_010231a0, DAT_010162c0, DAT_0102226c, DAT_01047224;
 extern double DAT_010356f0, DAT_01011590;
 void FUN_00458620(void*, const void*);
@@ -473,7 +473,7 @@ void Ref8::ArrowProjectile_CollideActor(const NiPoint3* aContactPoint, const NiP
         Script_SetActionFlag(BGSSaveFormBuffer_GetForm(), state->victim->BSFile_GetDevice(), 0x100);
         if (actor)
         {
-            if (actor != DAT_011dea3c && !actor->Actor_IsInCombat())
+            if (actor != pPlayer && !actor->Actor_IsInCombat())
                 goto sceneReady;
             bool blocked = apCollidee->v22c(0);
             if (!blocked && apCollidee->v22c(0) && (!apCollidee->v21c() || apCollidee->v38c()))
@@ -498,8 +498,8 @@ void Ref8::ArrowProjectile_CollideActor(const NiPoint3* aContactPoint, const NiP
     sceneReady:
         Link8* linked = 0;
         Node8* victimScene;
-        if (apCollidee == DAT_011dea3c)
-            victimScene = DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(0);
+        if (apCollidee == pPlayer)
+            victimScene = pPlayer->PlayerCharacter_Get3D_00950bb0(0);
         else
             victimScene = apCollidee->TESObjectREFR_Get3D();
         float range = DAT_010231a0;

@@ -145,7 +145,7 @@ void FUN_008c8430_shell::SetVtableAndProcessState_008c8430()
     FUN_008c83a0();
 }
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void __fastcall PlayerCharacter_UpdateAutoAimActor(void*);
 extern ActorTaskManager UpdatingDetection; // src: XBOX_RETAIL_PDB 0x011dfbe8 (old: g_011dfbe8)
 extern ActorTaskManager UpdatingMovement; // src: XBOX_RETAIL_PDB 0x011dfc04 (old: g_011dfc04)
@@ -153,14 +153,14 @@ struct FUN_008c8490_shell
 {
     void DetectionTaskData_HandleEndMessage(unsigned int);
 };
-// Calls FUN_00964260 on g_thePlayer, then waits for rendering tasks on g_011dfc04 and g_011dfbe8.
+// Calls FUN_00964260 on pPlayer, then waits for rendering tasks on g_011dfc04 and g_011dfbe8.
 // @fnv 0x008c8490
 // src: XBOX_PDB 0x008c8490
 // pdb: DetectionTaskData::HandleEndMessage | AITaskManager.obj | retail, upstream name already matches, high
 // pdb params: aiThread
 void FUN_008c8490_shell::DetectionTaskData_HandleEndMessage(unsigned int)
 {
-    PlayerCharacter_UpdateAutoAimActor(g_thePlayer);
+    PlayerCharacter_UpdateAutoAimActor(pPlayer);
     UpdatingMovement.WaitForTasksDuringRendering();
     UpdatingDetection.WaitForTasksDuringRendering();
 }
@@ -1428,7 +1428,7 @@ FUN_008c8ae0::FUN_008c8ae0(int a) : FUN_008c82e0(a)
 namespace fnv_008c8b70 {
 
 extern ActorTaskManager UpdatingDetection; // src: XBOX_RETAIL_PDB 0x011dfbe8 (old: g_011dfbe8)
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void HighProcess_ClearWanderStarted();
 
 // @fnv 0x008c8b70
@@ -1444,7 +1444,7 @@ void ResetPackageTaskMethods::Run(unsigned int auiUnused)
     iUpdated = 0;
     iNotUpdated = 0;
     HighProcess_ClearWanderStarted();
-    g_thePlayer->FUN_008c8bb0(0);
+    pPlayer->FUN_008c8bb0(0);
     UpdatingDetection.QueryPerformanceCounter(0);
 }
 }  // namespace fnv_008c8b70
@@ -1678,7 +1678,7 @@ void __cdecl QuestUpdateManager_AddQuestNamesTail(char*);
 extern int DAT_011d96ac;
 extern int _pme;
 extern ActorTaskManager g_011d96cc;
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 struct Task
 {
@@ -1707,20 +1707,20 @@ void __cdecl HUDMainMenu_ShowQuestName(TESQuest* apQuest)
     if (apQuest->HasFlag40())
     {
         task->state = 2;
-        if (_g_thePlayer->PlayerCharacter_GetActiveQuest() == apQuest)
-            _g_thePlayer->SetActiveQuest(0);
+        if (pPlayer->PlayerCharacter_GetActiveQuest() == apQuest)
+            pPlayer->SetActiveQuest(0);
     }
     else if (apQuest->GetCompleted())
     {
         task->state = 1;
-        if (_g_thePlayer->PlayerCharacter_GetActiveQuest() == apQuest)
-            _g_thePlayer->SetActiveQuest(0);
+        if (pPlayer->PlayerCharacter_GetActiveQuest() == apQuest)
+            pPlayer->SetActiveQuest(0);
     }
     else
     {
         task->state = 0;
-        if (_g_thePlayer->PlayerCharacter_GetActiveQuest() == 0)
-            _g_thePlayer->SetActiveQuest(reinterpret_cast<int>(apQuest));
+        if (pPlayer->PlayerCharacter_GetActiveQuest() == 0)
+            pPlayer->SetActiveQuest(reinterpret_cast<int>(apQuest));
     }
 
     QuestUpdateManager_AddQuestNamesTail(reinterpret_cast<char*>(task));
@@ -1805,7 +1805,7 @@ void MovementTaskData::UpdateMovementTask(HighProcess* apMob)
         Actor* pActor = static_cast<Actor*>(pCurrentObject);
         if (pActor->bProcessMe)
         {
-            pActor->Virtual_348(0.0f, g_thePlayer->IsSleepingOrResting());
+            pActor->Virtual_348(0.0f, pPlayer->IsSleepingOrResting());
         }
     }
     else
@@ -2165,7 +2165,7 @@ class S4
     void ProcessLists_InsertActorCloseToPlayer(ActorProjectileMethods* a);
 };
 
-extern ActorProjectileMethods* DAT_011dea3c;
+extern ActorProjectileMethods* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern S3* DAT_011d8804;
 // 0x011de45c holds the TESSaveLoadGame singleton; its GetLoading() is 0x0047c850 (xor al, al; ret: folded return false).
 extern TESSaveLoadGame* DAT_011de45c;
@@ -2205,8 +2205,8 @@ void Owner::UpdateProjectile(ActorProjectileMethods* apMob)
         ActorProjectileMethods* aQ = p;
         if (aQ->bProcessMe && !aQ->GetProjectileBase()->m30.a20())
         {
-            float v3 = aQ->TESObjectREFR_GetDistanceFromReference(DAT_011dea3c, 0, 0);
-            if (aQ != DAT_011dea3c && !DAT_011de45c->GetLoading())
+            float v3 = aQ->TESObjectREFR_GetDistanceFromReference(pPlayer, 0, 0);
+            if (aQ != pPlayer && !DAT_011de45c->GetLoading())
             {
                 if (reinterpret_cast<float (__thiscall*)(ActorProjectileMethods*)>((*reinterpret_cast<void***>(p))[0xad])(p) < 0.0 && !aQ->Actor_IsUnConscious() && !reinterpret_cast<unsigned char (__thiscall*)(ActorProjectileMethods*, int)>((*reinterpret_cast<void***>(p))[0x8b])(p, 0))
                 {
@@ -2218,10 +2218,10 @@ void Owner::UpdateProjectile(ActorProjectileMethods* apMob)
                             unsigned char v16 = 0;
                             unsigned char v1e2 = p->Actor_IsInCombat();
                             unsigned char v1d = 0;
-                            int aV14 = DAT_011dea3c->Actor_GetDetectionLevelAgainstActor(1, p, &v16, v1e2, 0, 0, &v1d);
+                            int aV14 = pPlayer->Actor_GetDetectionLevelAgainstActor(1, p, &v16, v1e2, 0, 0, &v1d);
                             unsigned char v15 = 0;
                             int v1c2 = 0;
-                            if (p->IsHostileToActor(DAT_011dea3c, 0, &v1c2, false) || p->Actor_IsInCombatWithActor(DAT_011dea3c))
+                            if (p->IsHostileToActor(pPlayer, 0, &v1c2, false) || p->Actor_IsInCombatWithActor(pPlayer))
                             {
                                 v15 = 1;
                             }
@@ -2238,15 +2238,15 @@ void Owner::UpdateProjectile(ActorProjectileMethods* apMob)
                             }
                             if ((double)aV14 >= *DAT_011d13c8.Float())
                             {
-                                DAT_011dea3c->PlayerCharacter_InsertPerceivedActor(p, v15, 0);
+                                pPlayer->PlayerCharacter_InsertPerceivedActor(p, v15, 0);
                             }
                             else if (v1d || v16)
                             {
-                                DAT_011dea3c->PlayerCharacter_InsertPerceivedActor(p, v15, 1);
+                                pPlayer->PlayerCharacter_InsertPerceivedActor(p, v15, 1);
                             }
                             else
                             {
-                                DAT_011dea3c->PlayerCharacter_RemovePerceivedActor(p);
+                                pPlayer->PlayerCharacter_RemovePerceivedActor(p);
                             }
                         }
                     }
@@ -2254,7 +2254,7 @@ void Owner::UpdateProjectile(ActorProjectileMethods* apMob)
                 else
                 {
                     if (reinterpret_cast<float (__thiscall*)(ActorProjectileMethods*)>((*reinterpret_cast<void***>(p))[0xad])(p) < 0.0)
-                        DAT_011dea3c->PlayerCharacter_RemovePerceivedActor(p);
+                        pPlayer->PlayerCharacter_RemovePerceivedActor(p);
                     p->Unk_AE();
                 }
             }
@@ -2283,7 +2283,7 @@ struct FollowerExtra : ExtraDataList
 // This view supplies the float-taking update slot at vtable index 0x97.
 
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 class UpdateManager
 {
   public:
@@ -2342,7 +2342,7 @@ void UpdateManager::UpdateMobileObject(MobileObject* apMob)
             reinterpret_cast<void (__thiscall*)(MobileObject*, float)>((*reinterpret_cast<void***>(current))[0x97])(current, 0.0f);
             ++updatedObjects;
         }
-        if (actorTmp && g_thePlayer->IsSleepingOrResting())
+        if (actorTmp && pPlayer->IsSleepingOrResting())
         {
             actorTmp->RestoreHealth(2.0f);
             Actor_RestoreFatigue(actorTmp, 2.0f);
@@ -2367,7 +2367,7 @@ void UpdateManager::UpdateMobileObject(MobileObject* apMob)
                 while (nodeVal && nodeVal->GetItem())
                 {
                     Actor* actorA = nodeVal->GetItem();
-                    if (actorA && actorA != g_thePlayer && !static_cast<FollowerActorMethods*>(actorA)->IsFollowerOf(actorTmp))
+                    if (actorA && actorA != pPlayer && !static_cast<FollowerActorMethods*>(actorA)->IsFollowerOf(actorTmp))
                         listVal->AddHead(actorA);
                     nodeVal = nodeVal->GetNext();
                 }

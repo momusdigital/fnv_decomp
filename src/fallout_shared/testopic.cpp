@@ -31,7 +31,7 @@ class INFO_LINK_ELEMENT
 #include "../../include/NavMeshPtr.h"
 #include "../../include/StrMem.h"
 #include "../../include/SL.h"
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern unsigned int DialogueRandom();
 
 // @fnv 0x0061a790
@@ -130,7 +130,7 @@ TESTopicInfo* TESTopic::FindMatchingTopicInfo(const TESTopic* originalTopic, boo
                                 if (!filter && topicNode && topicNode->IsEmpty())
                                     select = true;
                             }
-                            else if (!conversationData->GetLinkFromList()->IsEmpty() && listener != g_thePlayer)
+                            else if (!conversationData->GetLinkFromList()->IsEmpty() && listener != pPlayer)
                                 select = false;
                         }
                         if (select)
@@ -1619,7 +1619,7 @@ bool FUN_00935a40_cls::HasEntryWithKey(int key)
 }
 
 namespace fnv_00619030 {
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 extern TESForm* TESForm_GetFormByNumericID(unsigned int formID);
 extern void ResolveFormID(unsigned int* formID, TESFile* file);
@@ -1761,7 +1761,7 @@ void TESTopic_Shell::InitializeTopic()
 
     if (IsRandom())
     {
-        ((PlayerCharacter_Helper*)g_thePlayer)->NotifyTopic(this, 0, 0);
+        ((PlayerCharacter_Helper*)pPlayer)->NotifyTopic(this, 0, 0);
     }
     SetInitializationState(true);
 }

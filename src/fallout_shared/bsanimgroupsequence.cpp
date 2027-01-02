@@ -55,7 +55,7 @@ class AnimationInterpolatorNode : public NiMultiTargetTransformController
 };
 
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TESDataHandler* g_dataHandler;
 // No shared declaration is available for the sound-distance predicate.
 bool SoundDistanceTest(TESSound*, NiPoint3, float);
@@ -470,7 +470,7 @@ bool __cdecl BSAnimGroupSequence_PlaySounds(NiControllerSequence* apSeq, TESObje
                             BSAudio::GetSingleton()->BSAudio_StopMovingSounds(node9, 1.0f, 0x40000000u);
                     }
                     else if (!_strnicmp("Enum: HitShader", text_2, 15))
-                        g_thePlayer->ApplyHitShaderToReference(apRef);
+                        pPlayer->ApplyHitShaderToReference(apRef);
                 }
                 TESSound* sound2 = 0;
                 char* space8 = 0;
@@ -498,7 +498,7 @@ bool __cdecl BSAnimGroupSequence_PlaySounds(NiControllerSequence* apSeq, TESObje
                     unsigned int flags2 = TESSound::GetPlaybackFlags(sound2->CopyBig().iFlags);
                     bool special2 = (sound2->CopyBig().iFlags & 0x40) && !(sound2->CopyBig().iFlags & 0x800);
                     bool looping5 = (flags2 & 0x10) != 0;
-                    flags2 |= apRef == g_thePlayer ? 0x200000 : 0;
+                    flags2 |= apRef == pPlayer ? 0x200000 : 0;
                     if (apRef && apRef->GetNiNode())
                     {
                         if (objectName3[0])

@@ -880,7 +880,7 @@ class PlayerSkyWeatherMethods : public PlayerCharacter
   public:
     void PlayerCharacter_SetOccupiedRegion(int);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 }  // namespace fnv_0063d0e0
 
 // @fnv 0x0063d0e0
@@ -906,7 +906,7 @@ void Sky::UpdateFields_0063d0e0(TESWeather* apWeather, bool abOverride)
     SetAcceleration(0);
     fCurrentWeatherPct = 1.0f;
     fLastWeatherUpdate = fCurrentGameHour;
-    static_cast<PlayerSkyWeatherMethods*>(g_thePlayer)->PlayerCharacter_SetOccupiedRegion(0);
+    static_cast<PlayerSkyWeatherMethods*>(pPlayer)->PlayerCharacter_SetOccupiedRegion(0);
     flags |= 2;
     flags &= ~1;
     UpdateHDRValues();
@@ -955,7 +955,7 @@ NiNode* __cdecl Main_GetWorldSceneGraph();
 NiAVObject* __fastcall BSSceneGraph_GetCameraRoot(NiNode*);
 const NiPoint3& __fastcall NiAVObject_GetWorldTranslate(NiAVObject*);
 bool __cdecl FUN_006368f0(const Sky*);
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern Calendar g_calendar;
 extern AnimIdle g_timeGlobal;
 extern SettingT_GameSettingCollection_ originalRuntimeFloatSetting74;
@@ -974,13 +974,13 @@ void Sky::Update_0063ac70(float afSecondsPassed)
                                  0x1d8);
     bool bnewPhase;
 
-    if (!reinterpret_cast<const BSOcclusionPlane*>(g_thePlayer)->GetCullResult())
+    if (!reinterpret_cast<const BSOcclusionPlane*>(pPlayer)->GetCullResult())
         return;
 
     fCurrentGameHour = g_calendar.GetGameTime();
 
-    if (g_thePlayer && reinterpret_cast<const BSOcclusionPlane*>(g_thePlayer)->GetCullResult() &&
-        NiAVObject_GetWorldTranslate(BSSceneGraph_GetCameraRoot(Main_GetWorldSceneGraph())).z < ((MobileObject*)g_thePlayer)->GetRelevantWaterHeight())
+    if (pPlayer && reinterpret_cast<const BSOcclusionPlane*>(pPlayer)->GetCullResult() &&
+        NiAVObject_GetWorldTranslate(BSSceneGraph_GetCameraRoot(Main_GetWorldSceneGraph())).z < ((MobileObject*)pPlayer)->GetRelevantWaterHeight())
         flags |= 4;
     else
         flags &= ~4;
@@ -1633,7 +1633,7 @@ FogCamera* Main_GetWorldSceneGraph();
 float TESWaterListener_GetWaterHeight();
 unsigned char BGSTerrainManager_IsEnabled();
 float BSMIN(float, float);
-extern FogPlayer* DAT_011dea3c;
+extern FogPlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern FogEnvironment* DAT_011dea10;
 extern float DAT_011ccc60;
 extern Setting DAT_01203144;
@@ -1649,14 +1649,14 @@ void Sky::UpdateFog()
     if (TESWaterSystem_GetPlayerUnderwater() || TESWaterListener_GetUnderwater())
     {
         float height = Main_GetWorldSceneGraph()->BSSceneGraph_GetCameraRoot()->NiAVObject_GetWorldTranslate().z;
-        if (water && (TESWaterListener_GetUnderwater() || height < DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetWaterHeight()))
+        if (water && (TESWaterListener_GetUnderwater() || height < pPlayer_View->FUN_008d6f30()->TESObjectCELL_GetWaterHeight()))
         {
             fFogDistances[0] = water->Animation_GetGlobalTimeMultiplier();
             fFogDistances[1] = water->FUN_00507b20();
             fFogPower = 1.0f;
             float level8 = TESWaterListener_GetWaterHeight();
-            if (height < DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetWaterHeight())
-                level8 = DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetWaterHeight();
+            if (height < pPlayer_View->FUN_008d6f30()->TESObjectCELL_GetWaterHeight())
+                level8 = pPlayer_View->FUN_008d6f30()->TESObjectCELL_GetWaterHeight();
             float blend8 = (level8 - height) * DAT_011ccc60;
             if (blend8 > DAT_01012070)
                 blend8 = 1.0f;
@@ -2574,7 +2574,7 @@ class WeatherCell
     TESWeather* FUN_0059bb30();
 };
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting71;
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting72;
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting73;
@@ -2611,7 +2611,7 @@ void Sky::UpdateWeather_0063d1d0()
     if (useDefault)
     {
         p = pDefaultWeather;
-        WeatherCell* cell = g_thePlayer->PlayerCharacter_GetCurrentRegion();
+        WeatherCell* cell = pPlayer->PlayerCharacter_GetCurrentRegion();
         if (cell && cell->FUN_0059bb30() && eMode != 2)
             p = cell->FUN_0059bb30();
     }

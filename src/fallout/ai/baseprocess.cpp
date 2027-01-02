@@ -678,7 +678,7 @@ void BaseProcess::SetProcessTarget(MobileObject*, int aiValue)
 
 extern char DAT_01184920[];
 extern char DAT_011846d4[];
-extern void* DAT_011dea3c;
+extern void* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 void* __cdecl FUN_00ec43fb(void*, int, char*, char*, int);
 
@@ -695,7 +695,7 @@ struct FUN_008a6ce0_shell
 void BaseProcess::FinishLoadGameTES(unsigned int aiUnused1, unsigned int aiUnused2, MobileObject* p3)
 {
     void* t = FUN_00ec43fb(p3, 0, DAT_01184920, DAT_011846d4, 0);
-    if (t != 0 && t != DAT_011dea3c && this->GetCurrentPackage() == 0 && static_cast<const BaseProcess*>(this)->GetPackageInfoValue() == -1)
+    if (t != 0 && t != pPlayer && this->GetCurrentPackage() == 0 && static_cast<const BaseProcess*>(this)->GetPackageInfoValue() == -1)
     {
         this->SetAnimationState(0u);
         ((FUN_008a6ce0_shell*)t)->Actor_EvaluatePackage(1, 1);

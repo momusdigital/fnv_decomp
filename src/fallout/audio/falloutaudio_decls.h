@@ -69,7 +69,7 @@ bool RandomBoolean(float);
 void* __cdecl operator new(size_t);
 void __cdecl operator delete(void*);
 extern TESDataHandler* g_dataHandler;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TES* g_TES;
 extern bool DAT_011dcfa6, DAT_011dcfa7, DAT_011dcfb0, DAT_011dcfb1;
 extern TESSound* DAT_011dcfa8;

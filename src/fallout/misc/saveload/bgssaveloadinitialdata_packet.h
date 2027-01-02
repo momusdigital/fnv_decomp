@@ -92,7 +92,7 @@ int TruncateFloatToInt(float afValue);
 extern TESDataHandler* g_dataHandler;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 extern TES* g_TES;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern const char DAT_01015890[];
 extern const char DAT_0107f86c[];
 extern const char DAT_0107f894[];

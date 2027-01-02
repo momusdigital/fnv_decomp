@@ -5900,7 +5900,7 @@ extern P029BoolSetting DAT_011f1764;
 extern P029FloatSetting DAT_011ce4c8, DAT_011cfb20, DAT_011cfcbc, DAT_011ced40, DAT_011cf898, DAT_011cf858,
     DAT_011ce248, DAT_011ceba4, DAT_011ce35c, DAT_011cf24c, DAT_011cfa4c, DAT_011cf0b0;
 extern unsigned DAT_011f170c;
-extern P029Actor* DAT_011dea3c;
+extern P029Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_0108d24c;
 extern const char DAT_0108d250[];
 unsigned gm_GetTickCount();
@@ -5977,7 +5977,7 @@ bool P029Manager::TryStartDialogue(P029Actor* apSpeaker, void* apTarget, int aiD
         action = a->FUN_008d8520()->GetAction();
         if (action && (action->FUN_0041ca90() == 28 || action->FUN_0041ca90() == 26))
             return false;
-        if (a == DAT_011dea3c && DAT_011dea3c->GetByteAt608())
+        if (a == pPlayer && pPlayer->GetByteAt608())
             return false;
     }
     else
@@ -6040,7 +6040,7 @@ bool P029Manager::TryStartDialogue(P029Actor* apSpeaker, void* apTarget, int aiD
         for (unsigned i = 0; i < nearest; i++)
         {
             P029Actor* candidate = combat->GetIntAt(i);
-            if (candidate == a || candidate == DAT_011dea3c)
+            if (candidate == a || candidate == pPlayer)
                 continue;
             if (candidate->FUN_008d8520()->IsBlocked())
                 continue;
@@ -6064,7 +6064,7 @@ bool P029Manager::TryStartDialogue(P029Actor* apSpeaker, void* apTarget, int aiD
     P029Topic* d = GetTopicSubTypeName(aiDialogueType, aiDialogueTopic);
     if (!d)
         return false;
-    if (a == DAT_011dea3c)
+    if (a == pPlayer)
     {
         P029Item* item = d->TESTopic_CreateDialogueItem(apSpeaker, apTarget, d, 0, true);
         if (item)
@@ -6074,7 +6074,7 @@ bool P029Manager::TryStartDialogue(P029Actor* apSpeaker, void* apTarget, int aiD
                 P029Ref* ref = item->FUN_0083c820();
                 if (ref)
                 {
-                    DAT_011dea3c->PlayerCharacter_SetSpeaking(1);
+                    pPlayer->PlayerCharacter_SetSpeaking(1);
                     P029Sound sound = a->FUN_008d8520()->GetSoundByEditorID(0);
                     a->Play(Modelloader_GetReferencedThis(ref->TESDataHandler_GetWorldSpaceList()), &sound, ref->FUN_0044ddc0(), ref->GetHavokWorldObjectCountInSceneGraph_0084e3a0(),
                             BSStringT_char_Length(ref->FUN_006815c0()), 0, 0, 0, 0, 0, 0, 0, 1);
@@ -7103,7 +7103,7 @@ struct Manager_98d030
 {
     void Notify(Target_98d030* target, Actor* apTarget, int aiDialogueType, int aiDialogueTopic, int abInterrupt, int apCombatController);
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern float DAT_0108cb00;
 struct Group_98d030
 {
@@ -7136,7 +7136,7 @@ void Group_98d030::CombatGroup_UpdateTargets()
                 {
                     Target_98d030* target = FindTarget(member2->actor, DAT_0108cb00);
                     if (target == 0)
-                        target = FindTarget(g_thePlayer, DAT_0108cb00);
+                        target = FindTarget(pPlayer_View, DAT_0108cb00);
                     if (target != 0 && !member2->actor->HasHealth(false))
                     {
                         if (member2->stamp.AStarSearch_EvaluateValue_006a7f50() != -DAT_0108d540)

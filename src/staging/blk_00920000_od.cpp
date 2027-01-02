@@ -1776,7 +1776,7 @@ struct PlayerVirtual
     virtual void v124();
     virtual unsigned int GetCurrentValue();
 };
-extern PlayerVirtual* g_011dea3c;
+extern PlayerVirtual* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_011dea3c)
 struct GlobalScalar
 {
     float* Setting_Float_00403e20();
@@ -1787,14 +1787,14 @@ struct FUN_00936ef0_Class
     float TESObjectREFR_GetDistanceFromPoint(unsigned int value);
     int Actor_CheckHighDetail();
 };
-// Reads the current value from g_011dea3c, converts it via FUN_00572380, and returns whether the result is at or below the value from g_011cd2f4.FUN_00403e20().
+// Reads the current value from pPlayer_View, converts it via FUN_00572380, and returns whether the result is at or below the value from g_011cd2f4.FUN_00403e20().
 // @fnv 0x00936ef0
 // src: COMMUNITY 0x00936ef0
 // pdb: MobileObject::CheckHighDetail | MobileObject.obj | debug, object-file run extension, low
 // pdb locals: ihigh, fdist
 int FUN_00936ef0_Class::Actor_CheckHighDetail()
 {
-    float currentValue = TESObjectREFR_GetDistanceFromPoint(g_011dea3c->GetCurrentValue());
+    float currentValue = TESObjectREFR_GetDistanceFromPoint(pPlayer_View->GetCurrentValue());
     int bAtOrBelow = currentValue <= *g_011cd2f4.Setting_Float_00403e20();
     return bAtOrBelow;
 }
@@ -6107,7 +6107,7 @@ struct TickPlayer : VSlot<AV17, 0>
     void PlayerCharacter_UpdateAutoAimActor();
 };
 extern TickGlobals* DAT_011dea0c;
-extern TickPlayer* DAT_011dea3c;
+extern TickPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern TickVATS DAT_011f2250;
 extern float xfAlarmTimer;
 extern bool DAT_011f21d0, DAT_011f21d1;
@@ -6227,9 +6227,9 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     if (DAT_011f21d0)
     {
         if (DAT_011f21d1)
-            DAT_011dea3c->PlayerCharacter_SetFirstPerson(true);
+            pPlayer->PlayerCharacter_SetFirstPerson(true);
         else
-            DAT_011dea3c->PlayerCharacter_SetFirstPerson(false);
+            pPlayer->PlayerCharacter_SetFirstPerson(false);
         DAT_011f21d0 = false;
     }
     switch (DAT_011f2250.FUN_0044ddc0())
@@ -6391,7 +6391,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     if (weaponDrawn && !unke2e && DAT_011f2250.FUN_0044ddc0() != 4)
     {
         float perk = 0.0f;
-        FUN_005e58f0(0x46, DAT_011dea3c, &perk);
+        FUN_005e58f0(0x46, pPlayer, &perk);
         if (perk > 0.0)
         {
             unke2e = true;
@@ -6411,7 +6411,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
         unke2d = false;
     }
     float perk = 0.0f;
-    FUN_005e58f0(0x47, DAT_011dea3c, &perk);
+    FUN_005e58f0(0x47, pPlayer, &perk);
     unke30 -= afDelta;
     if (perk > 0.0 && unke30 <= 0.0 && weaponDrawn)
     {
@@ -6554,7 +6554,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
             if (ammoWeapon)
             {
                 bool enoughAmmo = true;
-                if (ammoWeapon->TESObjectWEAP_GetCurrentAmmo(DAT_011dea3c))
+                if (ammoWeapon->TESObjectWEAP_GetCurrentAmmo(pPlayer))
                 {
                     TickAmmoList* ammo = unk68->vf14c();
                     if (!ammo)
@@ -6686,7 +6686,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
                 else
                 {
                     BSSoundHandle repeatSound;
-                    DAT_011dea3c->BSFile_GetDevice()->ExtraDataList_GetActivateLoopSound(&repeatSound);
+                    pPlayer->BSFile_GetDevice()->ExtraDataList_GetActivateLoopSound(&repeatSound);
                     repeatSound.Stop();
                     vf1e4()->Animation_SetLoopCount(7, 0);
                     repeatDelay = *DAT_011cd5c8.Setting_Float_00403e20();
@@ -6803,10 +6803,10 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
     }
     else
     {
-        if (DAT_011dea3c->unk68->vf22c())
-            DAT_011dea3c->unk68->vf234();
-        if (DAT_011dea3c->unk68->vf20c())
-            DAT_011dea3c->unk68->vf214();
+        if (pPlayer->unk68->vf22c())
+            pPlayer->unk68->vf234();
+        if (pPlayer->unk68->vf20c())
+            pPlayer->unk68->vf214();
     }
 
     PlayerCharacter_ModPlayerGreetTimer();
@@ -6838,7 +6838,7 @@ void TickPlayer::PlayerCharacter_Update(float afDelta)
             {
                 if (!DAT_011e0bc1 &&
                     (DAT_011e07e0 > *DAT_011cdfcc.Setting_Float_00403e20() || !weapon ||
-                     !weapon->TESObjectWEAP_GetCurrentAmmo(DAT_011dea3c) && !weapon->unka4.BGSAmmoForm_IsRockItLauncher()) &&
+                     !weapon->TESObjectWEAP_GetCurrentAmmo(pPlayer) && !weapon->unka4.BGSAmmoForm_IsRockItLauncher()) &&
                     Actor_GetWantWeaponDrawn())
                 {
                     weaponToggled = true;
@@ -7239,17 +7239,17 @@ axesDone:
             DispatchMessageToSink(DAT_011d28b0.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
         else if (Actor_IsPointDeepUnderWater(vf1f4(), FUN_008d6f30(), DAT_01084d20))
             DispatchMessageToSink(DAT_011d4948.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
-        else if (((TickLists*)&DAT_011e0e80)->ProcessLists_AreHostilActorsNear(DAT_011dea3c->TESObjectREFR_GetInterior()))
+        else if (((TickLists*)&DAT_011e0e80)->ProcessLists_AreHostilActorsNear(pPlayer->TESObjectREFR_GetInterior()))
             DispatchMessageToSink(DAT_011d2e50.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
-        else if (DAT_011dea3c->FUN_009306d0()->bhkCharacterController_GetState() == 1 || DAT_011dea3c->FUN_009306d0()->bhkCharacterController_GetState() == 2)
+        else if (pPlayer->FUN_009306d0()->bhkCharacterController_GetState() == 1 || pPlayer->FUN_009306d0()->bhkCharacterController_GetState() == 2)
             DispatchMessageToSink(DAT_011d3e20.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
-        else if (DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetCantWaitHere() || !DAT_011dea3c->GetByteAt66E())
+        else if (pPlayer->FUN_008d6f30()->TESObjectCELL_GetCantWaitHere() || !pPlayer->GetByteAt66E())
             DispatchMessageToSink(DAT_011d20ac.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
         else if (((TickLists*)&DAT_011e0e80)->IsFlagged())
             DispatchMessageToSink(DAT_011d4b10.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
         else if (FUN_008d8520() && FUN_008d8520()->vf764() != 0.0)
             DispatchMessageToSink(DAT_011d4b10.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
-        else if (DAT_011dea3c->unk94.MagicTarget_HasDamageHealthEffect())
+        else if (pPlayer->unk94.MagicTarget_HasDamageHealthEffect())
             DispatchMessageToSink(DAT_011d47d4.FUN_00403df0(), 0, DAT_010208a0, 0, DAT_010162c0, false);
         else
             Interface_CreateSleepMenu(0);
@@ -7299,7 +7299,7 @@ axesDone:
         if (VATSMenu_BuildTargetList())
         {
             if (povPressed)
-                DAT_011f21d1 = !DAT_011dea3c->PlayerCharacter_Is3rdPerson();
+                DAT_011f21d1 = !pPlayer->PlayerCharacter_Is3rdPerson();
             bool switchNow = false;
             switch (GetAnimAction_008a7570())
             {
@@ -7421,7 +7421,7 @@ axesDone:
             TickProc* targetProcess = actor->FUN_008d8520();
             if (!actor->vf22c(0) &&
                 (actor->Actor_IsPointDeepUnderWater(actor->vf1f4(), actor->FUN_008d6f30(), DAT_01084d20) ||
-                 DAT_011dea3c->Actor_IsPointDeepUnderWater(DAT_011dea3c->vf1f4(), FUN_008d6f30(), DAT_01084d20) ||
+                 pPlayer->Actor_IsPointDeepUnderWater(pPlayer->vf1f4(), FUN_008d6f30(), DAT_01084d20) ||
                  (targetProcess && targetProcess->vf610() == 5) || (targetProcess && targetProcess->vf610() == 6)))
                 blocked = true;
         }
@@ -7592,7 +7592,7 @@ axesDone:
         unk68->vf104();
     PlayerCharacter_UpdatePlayerCombat(afDelta);
 
-    if (DAT_011dea3c->Actor_IsAttacking())
+    if (pPlayer->Actor_IsAttacking())
     {
         if (DAT_011e0bac < 1.0)
         {
@@ -7635,9 +7635,9 @@ axesDone:
             else if (TESNPC_GetHeight() <= 0.0)
             {
                 TESContainer container;
-                container.FUN_004818e0(weapon->TESObjectWEAP_GetCurrentAmmo(DAT_011dea3c), 1, 0);
-                container.AddContainerToReference(DAT_011dea3c, 1);
-                DAT_011dea3c->Actor_EquipObject(weapon->TESObjectWEAP_GetCurrentAmmo(DAT_011dea3c), 1, 0, true, false, false);
+                container.FUN_004818e0(weapon->TESObjectWEAP_GetCurrentAmmo(pPlayer), 1, 0);
+                container.AddContainerToReference(pPlayer, 1);
+                pPlayer->Actor_EquipObject(weapon->TESObjectWEAP_GetCurrentAmmo(pPlayer), 1, 0, true, false, false);
             }
         }
     }

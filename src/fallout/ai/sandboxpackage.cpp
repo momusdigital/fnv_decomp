@@ -1578,7 +1578,7 @@ struct ChoiceContext
     SandboxPackageOperations* FUN_00726070();
     ChoiceTargetRef* Modelloader_GetReferencedThis();
 };
-extern ChoiceTargetRef* DAT_011dea3c;
+extern ChoiceTargetRef* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 // Validates the target and actor, then adds a planner choice based on the target's form type and permission checks; always returns false.
 // @fnv 0x009f5070
 bool __cdecl AddActivationChoice(ChoiceTargetRef* target, ChoiceContext* pContext)
@@ -1613,7 +1613,7 @@ bool __cdecl AddActivationChoice(ChoiceTargetRef* target, ChoiceContext* pContex
         break;
     case 42:
     case 43:
-        if (permissions->IsFlag4Clear() && target->IsActorSlot() && target != DAT_011dea3c && target != actor)
+        if (permissions->IsFlag4Clear() && target->IsActorSlot() && target != pPlayer && target != actor)
             reinterpret_cast<ChoiceCollection*>(&planner->PotentialTargets)->AppendElement(FUN_009f3800(reinterpret_cast<TESObjectREFRHelper*>(target), 5, 1));
         break;
     case 39: {

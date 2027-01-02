@@ -134,10 +134,10 @@ void BGSLoadGameSubBuffer::RestoreAnimation(TESForm* apForm)
     BGSLoadFormBuffer* loadBuffer;
     {
         bool firstPerson = false;
-        if (apForm == reinterpret_cast<TESForm*>(g_thePlayer->GetObjectReference()))
+        if (apForm == reinterpret_cast<TESForm*>(pPlayer->GetObjectReference()))
         {
             firstPerson = true;
-            apForm = g_thePlayer;
+            apForm = pPlayer;
         }
         loadBuffer = CreateLoadFormBuffer(apForm);
         if (apForm->GetIsReference())
@@ -146,8 +146,8 @@ void BGSLoadGameSubBuffer::RestoreAnimation(TESForm* apForm)
             if (reference->IsActor())
             {
                 Animation* animation = 0;
-                if (reference == g_thePlayer)
-                    animation = g_thePlayer->GetAnimation(firstPerson);
+                if (reference == pPlayer)
+                    animation = pPlayer->GetAnimation(firstPerson);
                 else
                 {
                     animation = reinterpret_cast<Animation*>(static_cast<TESObjectREFR*>(reference)->GetAnimData());

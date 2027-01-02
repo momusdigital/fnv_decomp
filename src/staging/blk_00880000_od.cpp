@@ -1112,7 +1112,7 @@ struct FloatSetting
 };
 extern BoolSetting DAT_011df7f8;
 extern FloatSetting DAT_011df748;
-extern SpellActor* DAT_011dea3c;
+extern SpellActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 float BSMAX_00404010(float, float);
 float FUN_00476b70(float, float);
 float FUN_00406cc0(float);
@@ -1149,17 +1149,17 @@ void SpellActor::Actor_CreateBloodOnWeapon(float afDamage, HitSource* apHitData,
             NodeView* other_2 = 0;
             NiPoint3 point, playerNormal4, FlushUsageData;
             float scale = 0.0f;
-            if (this == DAT_011dea3c)
+            if (this == pPlayer)
             {
-                NodeView* bipedNode5 = DAT_011dea3c->GetBiped(true, true)->FUN_004ab230();
+                NodeView* bipedNode5 = pPlayer->GetBiped(true, true)->FUN_004ab230();
                 memcpy(&point, &(node2->NiAVObject_GetWorldTranslate() - GetNodePosition(true)).ProcessAndReturnValue_0053d280(2.0f), sizeof(point));
-                other_2 = DAT_011dea3c->PlayerCharacter_Is3rdPerson() ? bipedNode5 : node2;
-                node2 = DAT_011dea3c->PlayerCharacter_Is3rdPerson() ? node2 : bipedNode5;
+                other_2 = pPlayer->PlayerCharacter_Is3rdPerson() ? bipedNode5 : node2;
+                node2 = pPlayer->PlayerCharacter_Is3rdPerson() ? node2 : bipedNode5;
                 Bound bound = node2->NiAVObject_GetWorldBound();
                 scale = bound.FUN_0084d030() / node2->NiAVObject_GetWorldScale();
                 NiPoint3 origin6 = bound.FUN_006815c0() - node2->NiAVObject_GetWorldTranslate();
                 int h = 0;
-                AnimView* s = DAT_011dea3c->PlayerCharacter_GetAnimation();
+                AnimView* s = pPlayer->PlayerCharacter_GetAnimation();
                 if (s)
                 {
                     AnimSequence* sequence = s->Animation_GetCurrentSequence(4);
@@ -1196,7 +1196,7 @@ void SpellActor::Actor_CreateBloodOnWeapon(float afDamage, HitSource* apHitData,
             float global = RandomFloatTwoPi();
             float size = FUN_00476b70(_projectile->BGSImpactData_GetDecalMinWidth(), _projectile->BGSImpactData_GetDecalMaxWidth());
             NiPoint3 normal9;
-            if (this == DAT_011dea3c)
+            if (this == pPlayer)
                 memcpy(&normal9, &playerNormal4, sizeof(normal9));
             else
                 memcpy(&normal9, &apHitData->normal.GetNegatedVector(), sizeof(normal9));

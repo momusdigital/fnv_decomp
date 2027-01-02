@@ -18,7 +18,7 @@
 #include "../../../../include/MagicCaster.h"
 #include "../../../../include/Setting.h"
 #include "../../../../include/BSSoundHandle.h"
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 bool CompanionWheelMenu_GetShouldCompanionWheelOpen(Actor* apCompanion);
 int __cdecl return_1075();
 extern "C" float __cdecl LogFloat(float);
@@ -90,7 +90,7 @@ struct ActorLock
 {
     bool FUN_0047c850();
 };
-extern Actor* interactionPlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: interactionPlayer)
 struct DialogueDisplay
 {
     void QuitVATSPlayback(int, int);
@@ -880,7 +880,7 @@ struct Process
     virtual int GetState(int);
     int FUN_0045cd60();
 };
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Setting DAT_011cd378;
 extern const float DAT_01012054;
 extern const char DAT_011846d4, DAT_011841cc;
@@ -945,7 +945,7 @@ bool Cmd_Say_Execute(void* paramInfo, void* scriptData, Reference* source, void*
                     events.FUN_00ad8e60(TESObjectREFR_SayToCallBack, source->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
                     return true;
                 }
-                if (DAT_011dea3c->FUN_0094df60() || reinterpret_cast<Process*>(actor->FUN_008d8520())->FUN_0045cd60() != 0 ||
+                if (pPlayer->FUN_0094df60() || reinterpret_cast<Process*>(actor->FUN_008d8520())->FUN_0045cd60() != 0 ||
                     (actor->GetEssential() && GetActorAnimationAction(actor) == 6))
                 {
                     Sequence* selected = idleVal->TESTopic_CreateDialogueItem(reinterpret_cast<Reference*>(actor), 0, 0, 0, 1);
@@ -1059,7 +1059,7 @@ struct HealingInventoryEntry
     TESBoundObject* FUN_0044ddc0();
     void* FUN_004459e0(unsigned int);
 };
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern char DAT_01183108, DAT_01183028, DAT_011830cc;
 extern double DAT_01012060, DAT_01012070;
 extern float DAT_01013974;

@@ -3087,7 +3087,7 @@ struct CurrentState
 {
     void* __thiscall PlayerCharacter_GetGrabObject();
 };
-extern CurrentState* DAT_011dea3c;
+extern CurrentState* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern int DAT_011841cc;
 extern int DAT_011846d4;
 extern LiveCallback* __fastcall FUN_008d8520(LiveCallback*);
@@ -3140,7 +3140,7 @@ void __cdecl bhkCharacterListenerArrow_ProcessCollision(TargetOwner* apProjectil
     state.FUN_008c71b0(apCollidee->hkpCollidable_getCollisionFilterInfo());
     if (state.CFilter_GetGroup() == GetCachedValue())
         return;
-    if (owner && owner == DAT_011dea3c->PlayerCharacter_GetGrabObject())
+    if (owner && owner == pPlayer->PlayerCharacter_GetGrabObject())
         return;
     ArgumentData first;
     first.FUN_006815c0();

@@ -1083,7 +1083,7 @@ bool __fastcall PlayerCharacter_IsActually3rdPerson(void* p);
 void* __cdecl BSAudio_QInstance();
 unsigned int __cdecl Cmd_GetSessionTime_Execute();
 bool __cdecl FUN_0082eca0(void* snd, NiPoint3 pos, float v);
-extern Player* DAT_011dea3c;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern NiPoint3 DAT_011f426c;
 extern const float DAT_01016970;
 extern SettingObj DAT_011dd008;
@@ -1156,7 +1156,7 @@ struct ProcessRegistry
     MobileObjectProcessArray* FUN_00717e50();
 };
 extern ProcessRegistry DAT_011e0e80;
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct CasterUpdate : BE, BCaster_S
 {
     void UpdateCasters();

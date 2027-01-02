@@ -1827,7 +1827,7 @@ struct RefX
     unsigned char GetByteAtOffsetD9();
     void UpdateExplosion();
 };
-extern RefX* DAT_011dea3c;
+extern RefX* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct ExtraX
 {
     void ExtraDataList_SetRadius(float);
@@ -1867,7 +1867,7 @@ void RefX::UpdateExplosion()
     bool newProcess2 = (bool)(unsigned char)(process == 0);
     if (newProcess2)
         process = new HighProcess;
-    float distance = (DAT_011dea3c->GetPosition() - GetPosition()).Length();
+    float distance = (pPlayer->GetPosition() - GetPosition()).Length();
     float scaled = ComputeSquaredRatioComplement(Explosion_GetRadius(), distance);
     if (scaled > *DAT_011d0520.Setting_Float_00403e20() && !disabled)
         FUN_005299a0(TESImageSpaceModifier_GetExplosionInFace(), 1.0f, 0);
@@ -1925,7 +1925,7 @@ void RefX::UpdateExplosion()
             float size_2 = Explosion_GetRadius() / *DAT_011d0da4.Setting_Float_00403e20();
             MatrixWater rotationA;
             rotationA.FUN_004a0c90(RandomFloatTwoPi());
-            BSTempEffectParticle_Spawn_00689210(DAT_011dea3c->FUN_008d6f30(), 1.0f, DAT_011d0ce4.FUN_00403df0(), rotationA, position8, size_2,
+            BSTempEffectParticle_Spawn_00689210(pPlayer->FUN_008d6f30(), 1.0f, DAT_011d0ce4.FUN_00403df0(), rotationA, position8, size_2,
                          7, 0);
             IdFlagState sound;
             sound = BSAudio_QInstance()->BSAudio_GetSoundHandleByEditorName("CWaterExplosionSplash", 0x102);

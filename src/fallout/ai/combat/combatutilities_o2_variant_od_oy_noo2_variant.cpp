@@ -99,7 +99,7 @@ extern LockObj DAT_011f1c7c;
 extern GameSettingCollection DAT_011f1c4c;
 extern GameSettingCollection DAT_011cfd7c;
 extern int DAT_011dea24;
-extern int DAT_011dea3c;
+extern int pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_011f1c00;
 extern const double DAT_01011590;
 extern "C" double gModifierZero;
@@ -160,7 +160,7 @@ bool __cdecl CombatUtilities_CalculateProjectileLOS(void* a0, void* a1, float a2
         v30 = ((FUN_00553ee0_shell*)((TESObjectREFR*)a0)->GetTarget(&obj410))->TESObjectCELL_Pick();
         v34 = Projectile_ProcessTargetPick(&obj410, 0, a1, &frac, 0, 3.4028234663852886e38f);
         if (*(unsigned char*)DAT_011f1c4c.Bool() &&
-            (DAT_011dea24 == 0 || DAT_011dea24 == DAT_011dea3c || DAT_011dea24 == (int)a0))
+            (DAT_011dea24 == 0 || DAT_011dea24 == pPlayer || DAT_011dea24 == (int)a0))
         {
             DrawDebugLine(&vecStart, &pos, v34, frac, 0, 0);
         }
@@ -198,7 +198,7 @@ bool __cdecl CombatUtilities_CalculateProjectileLOS(void* a0, void* a1, float a2
             v30 = ((FUN_00553ee0_shell*)((TESObjectREFR*)a0)->GetTarget(&obj410))->TESObjectCELL_Pick();
             v34 = Projectile_ProcessTargetPick(&obj410, 0, a1, &frac, 0, 3.4028234663852886e38f);
             if (*(unsigned char*)DAT_011f1c4c.Bool() &&
-                (DAT_011dea24 == 0 || DAT_011dea24 == DAT_011dea3c || DAT_011dea24 == (int)a0))
+                (DAT_011dea24 == 0 || DAT_011dea24 == pPlayer || DAT_011dea24 == (int)a0))
             {
                 DrawDebugLine(&vecStart, &pos, v34, frac, 0, 0);
             }

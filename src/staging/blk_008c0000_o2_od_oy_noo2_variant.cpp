@@ -1581,7 +1581,7 @@ struct FUN_0089f4e0_shell
 {
     void* PlayerCharacter_GetGrabObject();
 };
-extern FUN_0089f4e0_shell* DAT_011dea3c;
+extern FUN_0089f4e0_shell* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Holder00807080
 {
     const char* bhkCharacterProxy_GethkLinearVelocity();
@@ -1614,7 +1614,7 @@ void Holder00807080::ProcessEntries_008d1180(FUN_00807770_Class* nodes, Data08* 
         else
         {
             void* ref = GetReferenceFromObject(node->collision);
-            if (ref && ref == DAT_011dea3c->PlayerCharacter_GetGrabObject())
+            if (ref && ref == pPlayer->PlayerCharacter_GetGrabObject())
             {
                 record->b.SetValue(bhkCharacterProxy_GethkLinearVelocity());
                 Quat08 q;

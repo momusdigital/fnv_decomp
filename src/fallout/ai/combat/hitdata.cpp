@@ -907,7 +907,7 @@ struct Ctx
     Info* m_54;
 };
 }
-extern n9b::Mgr* DAT_011dea3c;
+extern n9b::Mgr* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool __cdecl ActionPoints_IsMeleeAttackAction(int v);
 void __cdecl InitHitData(n9b::Ctx* ctx, n9b::Mgr* mgr, n9b::Tgt* t, int v, bool flag);
 // @fnv 0x009b5050
@@ -920,5 +920,5 @@ void __cdecl SetContextInfo(n9b::Ctx* apData, n9b::Info* apVATSCommand)
         return;
     apData->m_54 = apVATSCommand;
     bool flag = ActionPoints_IsMeleeAttackAction(apVATSCommand->m_iWordAt00) && apVATSCommand->m_iWordAt04;
-    InitHitData(apData, DAT_011dea3c, apVATSCommand->m_iThirdValue->v40() ? apVATSCommand->m_iThirdValue : 0, DAT_011dea3c->FUN_008d8520()->v52(), flag);
+    InitHitData(apData, pPlayer, apVATSCommand->m_iThirdValue->v40() ? apVATSCommand->m_iThirdValue : 0, pPlayer->FUN_008d8520()->v52(), flag);
 }

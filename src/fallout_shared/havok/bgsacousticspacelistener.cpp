@@ -55,7 +55,7 @@ void BGSAcousticSpaceListener::DequeueAllRemovals(bool abDoRemoval)
     RemovalQueueMap.RemoveAll();
 }
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct W_0043b4f0
 {
     unsigned int GetSourceFilesFromObject();
@@ -68,17 +68,17 @@ TESObjectREFR* __cdecl TESHavokUtilities_FindCollidableRef(void*);
 bool BGSAcousticSpaceListener::CheckAcousticSpaceListener(RootContactPoint* CPoint)
 {
     TESObjectREFR* apTestRef = 0;
-    if (_g_thePlayer->PlayerCharacter_Is3rdPerson())
+    if (pPlayer->PlayerCharacter_Is3rdPerson())
     {
         if (CPoint->m_pRootCollidableB ==
-            reinterpret_cast<void*>(reinterpret_cast<W_0043b4f0*>(_g_thePlayer->QCameraRigidBody())
+            reinterpret_cast<void*>(reinterpret_cast<W_0043b4f0*>(pPlayer->QCameraRigidBody())
                 ->GetSourceFilesFromObject()))
             apTestRef = TESHavokUtilities_FindCollidableRef((void*)CPoint->m_pRootCollidableA);
     }
     else
     {
         TESObjectREFR* pAcousticSpaceLeft = TESHavokUtilities_FindCollidableRef((void*)CPoint->m_pRootCollidableB);
-        if (pAcousticSpaceLeft == reinterpret_cast<TESObjectREFR*>(_g_thePlayer))
+        if (pAcousticSpaceLeft == reinterpret_cast<TESObjectREFR*>(pPlayer))
             apTestRef = TESHavokUtilities_FindCollidableRef((void*)CPoint->m_pRootCollidableA);
     }
     if (apTestRef)
@@ -136,18 +136,18 @@ struct TgtOps
 // pdb locals: apTestRef
 void BGSAcousticSpaceListener::CheckPlayerReference(TESObjectREFR* apEntity)
 {
-    if (!_g_thePlayer)
+    if (!pPlayer)
         return;
-    if (_g_thePlayer->PlayerCharacter_Is3rdPerson())
+    if (pPlayer->PlayerCharacter_Is3rdPerson())
     {
         if (((TgtOps*)apEntity)->GetSourceFiles() ==
-            (void*)((W_0043b4f0*)(_g_thePlayer->QCameraRigidBody()))->GetSourceFilesFromObject())
+            (void*)((W_0043b4f0*)(pPlayer->QCameraRigidBody()))->GetSourceFilesFromObject())
             SoundPlaybackManager::ClearAcousticSpace(0);
     }
     else
     {
         TESObjectREFR* apTestRef = TESHavokUtilities_FindCollidableRef(((TgtOps*)apEntity)->GetSourceFiles());
-        if (apTestRef == (TESObjectREFR*)_g_thePlayer)
+        if (apTestRef == (TESObjectREFR*)pPlayer)
             SoundPlaybackManager::ClearAcousticSpace(0);
     }
 }
@@ -170,9 +170,9 @@ bool __thiscall BGSAcousticSpaceListener::CheckAcousticSpaceEntered(RootContactP
 {
     TESObjectREFR* pAcousticSpaceRef = 0;
 
-    if (_g_thePlayer->PlayerCharacter_Is3rdPerson())
+    if (pPlayer->PlayerCharacter_Is3rdPerson())
     {
-        if (CPoint->m_pRootCollidableB == reinterpret_cast<void*>(reinterpret_cast<W_0043b4f0*>(_g_thePlayer->QCameraRigidBody())->GetSourceFilesFromObject()))
+        if (CPoint->m_pRootCollidableB == reinterpret_cast<void*>(reinterpret_cast<W_0043b4f0*>(pPlayer->QCameraRigidBody())->GetSourceFilesFromObject()))
         {
             pAcousticSpaceRef = TESHavokUtilities_FindCollidableRef((void*)CPoint->m_pRootCollidableA);
         }
@@ -180,7 +180,7 @@ bool __thiscall BGSAcousticSpaceListener::CheckAcousticSpaceEntered(RootContactP
     else
     {
         TESObjectREFR* apTestRef = TESHavokUtilities_FindCollidableRef((void*)CPoint->m_pRootCollidableB);
-        if (apTestRef == reinterpret_cast<TESObjectREFR*>(_g_thePlayer))
+        if (apTestRef == reinterpret_cast<TESObjectREFR*>(pPlayer))
         {
             pAcousticSpaceRef = TESHavokUtilities_FindCollidableRef((void*)CPoint->m_pRootCollidableA);
         }

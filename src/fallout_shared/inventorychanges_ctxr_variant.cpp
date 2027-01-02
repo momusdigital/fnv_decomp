@@ -1609,7 +1609,7 @@ struct OwnerProduct
     Product* InventoryChanges_StartOEIFastInventoryIteration();
 };
 extern const double DAT_01020758;
-extern char* DAT_011dea3c;
+extern char* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern char DAT_01183128[];
 extern char DAT_01183a34[];
 bool __fastcall PlayerCharacter_IsHardcore(char*);
@@ -2760,7 +2760,7 @@ struct W20Ref
     float GetScale();
     bool TESObjectREFR_GetRefPersists_005653d0();
 };
-extern W20Ref* g_thePlayer;
+extern W20Ref* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct W20Inventory
 {
     W20EntryList* entries;
@@ -3011,7 +3011,7 @@ struct AddInventory
     AddContainer* FUN_004bffb0();
     void InventoryChanges_AddItem(AddForm*, AddExtra*, int);
 };
-extern AddRef* addPlayer;
+extern AddRef* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: addPlayer)
 extern float DAT_01012054;
 bool __cdecl Interface_ContainerIsBarter();
 bool __cdecl Interface_ContainerIsRecipe();
@@ -3689,7 +3689,7 @@ struct MoveOwner
     void* TESObjectREFR_GetOwner();
     unsigned int Actor_GetPickUpSoundName(TESBoundObject*, bool, bool);
 };
-extern MoveOwner* inventoryPlayer;
+extern MoveOwner* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: inventoryPlayer)
 struct MoveFilterResult
 {
     bool BSSimpleList_TESLevSpell_IsInList();
@@ -7637,9 +7637,9 @@ void InventoryChanges::RemoveStolenItems(TESObjectREFR* apRef, TESObjectREFR* ap
                                 }
                                 char message4[260];
                                 BSsprintf(message4, 260, DAT_0101dcc4, DAT_010207c0,
-                                             TESTexture_GetTextureName(form, inventoryPlayer));
+                                             TESTexture_GetTextureName(form, pPlayer));
                                 DispatchMessageToSink(formattedItem.String(), 0, DAT_010208e0,
-                                                      inventoryPlayer->Actor_GetPickUpSoundName(form, false, false), DAT_010162c0,
+                                                      pPlayer->Actor_GetPickUpSoundName(form, false, false), DAT_010162c0,
                                                       0);
                             }
                             RemoveItem(apRef, form, false, extra->ExtraDataList_GetCount(), (ExtraDataList*)extra, 0, apStolenContainer, 0, 0, true,

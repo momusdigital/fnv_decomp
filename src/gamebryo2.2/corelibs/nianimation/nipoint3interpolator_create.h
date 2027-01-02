@@ -44,7 +44,7 @@ class TimeGlobal
 };
 extern GlobalObject_009c6a30 g_011f2250;
 extern TimeGlobal g_timeGlobal;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern OSGlobals* g_osGlobals;
 ShadowSceneNode* FUN_00450b80(int);
 class TemporaryEffect

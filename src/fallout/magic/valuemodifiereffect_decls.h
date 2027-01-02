@@ -302,7 +302,7 @@ class EffectItem
     bool IsHostile();
 };
 class PlayerCharacter;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 class TESBoundObject;
 class InventoryStackRecord
 {

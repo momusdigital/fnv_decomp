@@ -4861,7 +4861,7 @@ struct CombatSetting
 };
 extern CombatSetting DAT_011cf45c, DAT_011cfbcc, DAT_011ceed8;
 extern CombatHazardHolder* DAT_011f1958;
-extern CombatActor* DAT_011dea3c;
+extern CombatActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern bool DAT_011f1ae4, DAT_011a4d34;
 extern float DAT_011a5310, DAT_011a530c, DAT_011a5308, DAT_0108df70;
 float CombatTimer_GetTimer();
@@ -5208,7 +5208,7 @@ void CombatUpdate::CombatState_UpdateImmediateData()
                         {
                             if (!stanceTimer.CombatTimer_IsSet())
                             {
-                                if (follow == DAT_011dea3c)
+                                if (follow == pPlayer)
                                     stanceTimer.FUN_008d7f40(FUN_00476b70(0.5f, 1.0f));
                                 else
                                     stanceTimer.FUN_008d7f40(FUN_00476b70(0.1f, 0.5f));

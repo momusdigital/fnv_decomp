@@ -154,7 +154,7 @@ class GlobalObject_009c6a30
     void QuitVATSPlayback(bool, bool);
 };
 extern GlobalObject_009c6a30 g_011f2250;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TES* g_TES;
 extern ModelLoader* g_modelLoader;
 BGSSaveLoadUI_bgssaveloadmanager* __cdecl XGamerProfile_Instance();
@@ -470,9 +470,9 @@ void BGSSaveLoadManager::EndLoadGame()
     reinterpret_cast<GridCellArray*>(reinterpret_cast<BSSimpleArray<unsigned int, 1024>*>(g_TES)->GetSize())
         ->ReleaseGridCells();
     reinterpret_cast<VATS*>(&g_011f2250)->ProcessVATSCommands();
-    TESWorldSpace* world = g_thePlayer->GetParentWorldSpace();
+    TESWorldSpace* world = pPlayer->GetParentWorldSpace();
     if (world)
-        world->GetWorldTerrainManager()->Update(*static_cast<const TESObjectREFR*>(g_thePlayer)->GetPos(), 15);
+        world->GetWorldTerrainManager()->Update(*static_cast<const TESObjectREFR*>(pPlayer)->GetPos(), 15);
     if (XGamerProfile_Instance())
     {
         XGamerProfile_Instance()->XGamerProfile_SetPlayingFlag(true);
@@ -513,8 +513,8 @@ void BGSSaveLoadManager::StartLoadGame()
         reinterpret_cast<NiPoint3Interpolator*>(&g_011f2250)->CreateObject(0, false);
     }
     reinterpret_cast<GameTimerRecord*>(&g_timeGlobal)->SetGlobalTimeMultiplier(1.0f, true);
-    if (g_thePlayer)
-        reinterpret_cast<VATS*>(g_thePlayer)->Update(2, true);
+    if (pPlayer)
+        reinterpret_cast<VATS*>(pPlayer)->Update(2, true);
     g_TES->RefreshWorldState(1, 0, 0);
     while (!PathManager::GetRandomGenerator()->QIdle())
     {
@@ -563,12 +563,12 @@ bool BGSSaveLoadManager::CanLoadSaveGame(SaveLoadFile* apFile)
 // pdb locals: deviceData
 bool BGSSaveLoadManager::CanSave(bool aiDeviceID)
 {
-    if (g_thePlayer)
+    if (pPlayer)
     {
-        if ((unsigned int)((GameSettingCollection*)g_thePlayer)->GameSettingCollection_File() == 2 ||
-            (unsigned int)((GameSettingCollection*)g_thePlayer)->GameSettingCollection_File() == 1)
+        if ((unsigned int)((GameSettingCollection*)pPlayer)->GameSettingCollection_File() == 2 ||
+            (unsigned int)((GameSettingCollection*)pPlayer)->GameSettingCollection_File() == 1)
             return false;
-        if (g_thePlayer->GetUnderAIControl())
+        if (pPlayer->GetUnderAIControl())
             return false;
     }
     if (((HUDMainMenu*)&g_011f2250)->RefreshTargetDisplay())
@@ -628,7 +628,7 @@ bool BGSSaveLoadManager::IsSaveFileNameCustom(const char* apSaveFileName)
 // pdb locals: tempFile, ihistoryCount, ifileSize
 void BGSSaveLoadManager::BuildAutosaveName(char* name)
 {
-    sprintf_s(name, 260, DAT_01012058, g_autosaveName, g_thePlayer->GetFullName());
+    sprintf_s(name, 260, DAT_01012058, g_autosaveName, pPlayer->GetFullName());
     if (BSStringLength<char>(name) > 27)
         name[27] = 0;
     DAT_011de134->ScrubFileName(name);
@@ -861,7 +861,7 @@ struct FUN_00851cb0_shell
 // pdb locals: itotalPlayingTime, inumSeconds, inumMinutes, inumHours
 void BGSSaveLoadManager::GetPlayTimeString(char* apPlayTimeString, bool abDisplayOnly)
 {
-    unsigned int totalPlayingTime2 = ((FUN_00851cb0_shell*)g_thePlayer)->GetField790();
+    unsigned int totalPlayingTime2 = ((FUN_00851cb0_shell*)pPlayer)->GetField790();
     unsigned int hours2 = totalPlayingTime2 / 0x36ee80;
     totalPlayingTime2 -= hours2 * 0x36ee80;
     unsigned int minutes = totalPlayingTime2 / 0xea60;
@@ -897,7 +897,7 @@ int __cdecl _sprintf_s(char* output, unsigned int capacity, const char* format, 
 extern unsigned int _data_011c16bc;
 extern void __cdecl _ref_00ec408c(unsigned int value);
 
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern GlobalObject_0040c150 g_011d3ed4;
 
 }  // namespace fnv_008517c0
@@ -914,7 +914,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
     char pplayTimeString[260];
     char pplayerLocationName[260];
 
-    pplayerName = fnv_008517c0::_g_thePlayer->GetFullName();
+    pplayerName = fnv_008517c0::pPlayer->GetFullName();
 
     this->GetPlayerLocationName(pplayerLocationName);
     GetPlayTimeString(pplayTimeString, abDisplayOnly);
@@ -1072,7 +1072,7 @@ struct PlayerStandIn851
 {
     void GetName851(StrStandIn851* out);
 };
-extern PlayerStandIn851* DAT_011dea3c;
+extern PlayerStandIn851* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl StrCpyS851(char* dest, unsigned int size, const char* src);
 // Copies the player's name into dest (up to 0x104 bytes), or an empty string if the name is null.
 // @fnv 0x00851b40
@@ -1083,7 +1083,7 @@ void __cdecl StrCpyS851(char* dest, unsigned int size, const char* src);
 void BGSSaveLoadManager::GetPlayerLocationName(char* apLocationName)
 {
     StrStandIn851 name;
-    DAT_011dea3c->GetName851(&name);
+    pPlayer_View->GetName851(&name);
     if ((const char*)name)
         StrCpyS851(apLocationName, 0x104, name);
     else

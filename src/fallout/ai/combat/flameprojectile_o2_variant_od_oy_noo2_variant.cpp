@@ -257,7 +257,7 @@ struct Color4
     float r, g, b, a;
     Color4* FUN_00414430(float r, float g, float b, float a);
 };
-extern GameObject* DAT_011dea3c;
+extern GameObject* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern FlagSetting DAT_011f20ec;
 extern FloatSetting DAT_011f210c;
 extern ImpactManager* DAT_011dea10;
@@ -518,7 +518,7 @@ bool ProjectileEffect::FlameProjectile_RunTargetPick()
         visual.bhkPickData_SetLength(points[i] - position);
         ImpactData impact;
         visual.bhkPickData_SetAllCollector(&impact);
-        Tester* tester = (Tester*)DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
+        Tester* tester = (Tester*)pPlayer->FUN_008d6f30()->TESObjectCELL_GetbhkWorld();
         bool accepted = tester->Query(&visual);
         if (accepted)
             accepted = Projectile_ProcessTargetPick(&visual, this, 0, 0, 0, DAT_01016970) != 0;

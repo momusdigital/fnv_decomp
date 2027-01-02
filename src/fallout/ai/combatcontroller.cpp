@@ -1048,7 +1048,7 @@ struct CombatManagerSaveLoad
     ActorCombatGroup* CombatManager_SplitPlayerCombatGroup(Actor*);
 };
 
-extern void* _g_thePlayer;
+extern void* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern void* BGSSaveLoadGlobalDataWorldspacePtr;
 
 }  // namespace fnv_0097f930
@@ -1064,10 +1064,10 @@ void CombatController::AddTarget_0097f930(Actor* apTarget, int iPriority, bool a
     if (!apTarget)
         return;
 
-    if (apTarget == _g_thePlayer)
+    if (apTarget == pPlayer)
     {
-        reinterpret_cast<SetPlayerCombatActorFn>(SetPlayerCombatActor)((PlayerCharacter*)_g_thePlayer, (::Actor*)m_pkAttacker, 1);
-        if ((*reinterpret_cast<ActorCombatGroup**>(&m_pCombatData)) == (ActorCombatGroup*)((PlayerCharacter*)_g_thePlayer)->GetCombatGroup())
+        reinterpret_cast<SetPlayerCombatActorFn>(SetPlayerCombatActor)((PlayerCharacter*)pPlayer, (::Actor*)m_pkAttacker, 1);
+        if ((*reinterpret_cast<ActorCombatGroup**>(&m_pCombatData)) == (ActorCombatGroup*)((PlayerCharacter*)pPlayer)->GetCombatGroup())
         {
             (*reinterpret_cast<ActorCombatGroup**>(&m_pCombatData)) = ((CombatManagerSaveLoad*)fnv_0097f930::BGSSaveLoadGlobalDataWorldspacePtr)->CombatManager_SplitPlayerCombatGroup(m_pkAttacker);
         }

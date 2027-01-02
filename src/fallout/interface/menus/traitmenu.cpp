@@ -144,13 +144,13 @@ bool TraitMenu::HandleButton(int aiButton, float afValue)
 namespace fnv_007e76e0 {
 
 extern int DAT_011daf5c;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // @fnv 0x007e76e0
 // src: COMMUNITY 0x007e76e0
 void TraitMenu_IncreaseSelectedTraitRank(Tile* apTile, BGSPerk* apPerk)
 {
     if (apTile->ContainsTrait(DAT_011daf5c))
-        g_thePlayer->SetPerkRank(apPerk, g_thePlayer->GetPerkRank(apPerk, false) + 1, false);
+        pPlayer_View->SetPerkRank(apPerk, pPlayer_View->GetPerkRank(apPerk, false) + 1, false);
 }
 }  // namespace fnv_007e76e0
 
@@ -160,7 +160,7 @@ struct PerkCursor
     PerkCursor* GetNext();
 };
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 extern StartMenu g_011d35b8;
 extern int DAT_011daf78;
@@ -183,7 +183,7 @@ void TraitMenu::PopulatePerkList()
         Tile* pnew;
         int icurrRank;
         char strtemp[64];
-        icurrRank = g_thePlayer->GetPerkRank(*pcurrentPerk->GetItem(), false);
+        icurrRank = pPlayer_View->GetPerkRank(*pcurrentPerk->GetItem(), false);
         pnew = 0;
         GameStrcpyS(strtemp, 64, (*pcurrentPerk->GetItem())->TESFullName::GetFullName());
         if (!BSStringLength(strtemp))
@@ -201,7 +201,7 @@ struct ListBox_TESObjectREFR
     void Traverse(void(__cdecl*)(Tile*, void*), int, int);
 };
 
-extern Actor* _g_thePlayer;
+extern Actor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern void __cdecl StatsMenu_UpdatePlayerName();
 void __cdecl HUDMainMenu_ClearXPMeterFinishedMoving();
 void __cdecl TraitMenu_IncreaseSelectedTraitRank(Tile*, void*);
@@ -214,8 +214,8 @@ void __cdecl TraitMenu_Close()
     if (DAT_011daf74)
     {
         ((ListBox_TESObjectREFR*)((char*)DAT_011daf74 + 0x54))->Traverse(TraitMenu_IncreaseSelectedTraitRank, 0, 0x7fffffff);
-        if (((NiNodeBooleanState_traitmenu*)((PlayerCharacter*)_g_thePlayer)->GetCharacterProgressionInfo())->QReadyToLevelUp())
-            _g_thePlayer->ConfigureActorState(true, false);
+        if (((NiNodeBooleanState_traitmenu*)((PlayerCharacter*)pPlayer_View3)->GetCharacterProgressionInfo())->QReadyToLevelUp())
+            pPlayer_View3->ConfigureActorState(true, false);
         StatsMenu_UpdatePlayerName();
         StatsMenu::UpdatePlayerTitle();
         ((Menu*)DAT_011daf74)->FUN_00726070()->Set(0x1772, 1);
@@ -411,7 +411,7 @@ bool TraitMenu::HandleKey(int aiButton, int afValue)
     return handled;
 }
 
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern int DAT_011daf70;
 extern float DAT_01023cd8;
 extern float DAT_0101e704;
@@ -420,7 +420,7 @@ extern float DAT_0101e704;
 void Tile_UpdateState_007e7670(Tile* pDest, BGSPerk* pPlayer)
 {
     float fValue;
-    if (pPlayer->BGSPerk_IsPerkAvailable(DAT_011dea3c) && pPlayer->GetByteAt39() <= DAT_011dea3c->GetLevel())
+    if (pPlayer->BGSPerk_IsPerkAvailable(pPlayer_View2) && pPlayer->GetByteAt39() <= pPlayer_View2->GetLevel())
         fValue = DAT_01023cd8;
     else
         fValue = DAT_0101e704;
@@ -570,13 +570,13 @@ Tile* __cdecl TraitMenu_Create()
         for (PerkNode* node = DAT_011c3f2c->InterfaceManager_GetHUDEffects(); node && *node->FUN_006815c0(); node = node->FUN_00726070())
         {
             BGSPerk* perk = *node->FUN_006815c0();
-            if (perk->Level() > 0 && g_thePlayer->GetPerkRank(perk, false) < perk->BGSPerk_GetNumRanks() &&
-                perk->GetByteAtOffset56() && perk->IsPerkAttainable(g_thePlayer) && perk->CheckPlayerConditions())
+            if (perk->Level() > 0 && pPlayer_View->GetPerkRank(perk, false) < perk->BGSPerk_GetNumRanks() &&
+                perk->GetByteAtOffset56() && perk->IsPerkAttainable(pPlayer_View) && perk->CheckPlayerConditions())
             {
                 bool valid = true;
                 if (*DAT_011da034.Bool())
                 {
-                    if (!perk->BGSPerk_IsPerkAvailable(g_thePlayer) || perk->Level() > g_thePlayer->GetLevel())
+                    if (!perk->BGSPerk_IsPerkAvailable(pPlayer_View) || perk->Level() > pPlayer_View->GetLevel())
                         valid = false;
                 }
                 if (valid)

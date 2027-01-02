@@ -430,7 +430,7 @@ int SlotMachineMenu::SpinReels()
     return InterpretSpin();
 }
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct SlotModelSource
 {
@@ -533,7 +533,7 @@ struct NiNodeRef
 // pdb locals: i
 SlotMachineMenu::~SlotMachineMenu()
 {
-    g_thePlayer->SetLastAntiCheatTime();
+    pPlayer->SetLastAntiCheatTime();
     g_modelLoader->ModelLoader_ReleaseFile(((SlotModelList*)DAT_011da9ac)->TESCasino_GetModel(7)->GetModelPath());
     g_modelLoader->ModelLoader_ReleaseFile("Meshes\\terminals\\NV_SlotMachine\\NV_SlotMachine-Reel01.NIF");
     g_modelLoader->ModelLoader_ReleaseFile("Meshes\\terminals\\NV_SlotMachine\\NV_SlotMachine-Reel02.NIF");
@@ -761,7 +761,7 @@ int __cdecl BSstrlen(const char*);
 GameTile* __cdecl Tile_GetTileByName(GameTile*, const char*);
 float __stdcall FUN_00a01530(int);
 void __cdecl SlotMachineMenu_Close();
-extern Player* DAT_011dea3c;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern SlotMachineMenu* DAT_011da9a4;
 extern int DAT_011a0828;
 extern int DAT_011a082c;
@@ -804,7 +804,7 @@ GameTile* __cdecl SlotMachineMenu_Create(char* casino, int wager, int mode, int 
     DAT_011a082c = wager;
     DAT_011da9ac = casino;
     DAT_011da9a8 = 0;
-    RecordList* node = DAT_011dea3c->PlayerCharacter_GetCasinoDataList();
+    RecordList* node = pPlayer->PlayerCharacter_GetCasinoDataList();
     while (node && *node->FUN_006815c0())
     {
         if (!(*node->FUN_006815c0())->owner || !TESForm_GetFormByNumericID((*node->FUN_006815c0())->owner))
@@ -826,17 +826,17 @@ GameTile* __cdecl SlotMachineMenu_Create(char* casino, int wager, int mode, int 
         Record* pNewRecord = new Record;
         pNewRecord->owner = ((Casino*)DAT_011da9ac)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
         pNewRecord->count = 0;
-        node = DAT_011dea3c->PlayerCharacter_GetCasinoDataList();
+        node = pPlayer->PlayerCharacter_GetCasinoDataList();
         if (!node || node->FUN_008256d0())
             node->FUN_00726c60(&pNewRecord);
         else
             node->FUN_005ae3d0(&pNewRecord);
         DAT_011da9a8 = (int*)pNewRecord;
     }
-    if (DAT_011dea3c->IsCasinoAntiCheat())
+    if (pPlayer->IsCasinoAntiCheat())
     {
         char message[260];
-        _sprintf_s(message, 260, DAT_01070c58, DAT_011d2ac0.FUN_00403df0(), DAT_011dea3c->GetAntiCheatTimeRemaining());
+        _sprintf_s(message, 260, DAT_01070c58, DAT_011d2ac0.FUN_00403df0(), pPlayer->GetAntiCheatTimeRemaining());
         DispatchMessageToSink(message, 0, DAT_01049638, 0, DAT_010162c0, 0);
         BSAudio::GetSingleton()->GetSoundHandleByEditorID(DAT_01025cc4, 0x121).Play(false);
         return 0;
@@ -849,7 +849,7 @@ GameTile* __cdecl SlotMachineMenu_Create(char* casino, int wager, int mode, int 
         BSAudio::GetSingleton()->GetSoundHandleByEditorID(DAT_01025cc4, 0x121).Play(false);
         return 0;
     }
-    if (DAT_011dea3c->FUN_00575610(((Casino*)DAT_011da9ac)->TESCasino_GetChipType()) < DAT_011a082c)
+    if (pPlayer->FUN_00575610(((Casino*)DAT_011da9ac)->TESCasino_GetChipType()) < DAT_011a082c)
     {
         char message[260];
         _sprintf_s(message, 260, DAT_011d2424.FUN_00403df0());
@@ -880,7 +880,7 @@ GameTile* __cdecl SlotMachineMenu_Create(char* casino, int wager, int mode, int 
         if (manager->FUN_00a011b0(0xfa7) == 6006.0 || manager->FUN_00a011b0(0xfa7) == 102.0)
             manager->Tile_Set(0xfad, FUN_00a01530(1));
         BSAudio::GetSingleton()->GetSoundHandleByEditorID(DAT_01076600, 0x121).Play(false);
-        DAT_011da9a4->stat = DAT_011dea3c->stats.FUN_0066ef20(11);
+        DAT_011da9a4->stat = pPlayer->stats.FUN_0066ef20(11);
         DAT_011da9a4->wager = DAT_011a082c;
         DAT_011da9a4->tilea0->Tile_Set_00a01350(DAT_011da99c, DAT_011d3804.FUN_00403df0(), true);
         ((GameTile*)DAT_011da9a4->tilea0)->SetTraitAndReset(DAT_011da998, 1.0f);
@@ -888,7 +888,7 @@ GameTile* __cdecl SlotMachineMenu_Create(char* casino, int wager, int mode, int 
         DAT_011da9a4->tilea4->Tile_Set_00a01350(DAT_011da99c, DAT_011d3300.FUN_00403df0(), true);
         ((GameTile*)DAT_011da9a4->tilea4)->SetTraitAndReset(DAT_011da998, 1.0f);
         DAT_011da9a4->tilea4->FUN_00700320(DAT_011da998,
-                                           DAT_011dea3c->FUN_00575610(((Casino*)DAT_011da9ac)->TESCasino_GetChipType()));
+                                           pPlayer->FUN_00575610(((Casino*)DAT_011da9ac)->TESCasino_GetChipType()));
         char label[64];
         if (BSstrlen(((Casino*)DAT_011da9ac)->name.TESModel_GetModel()))
             _sprintf_s(label, 64, DAT_01012058, ((Casino*)DAT_011da9ac)->name.TESModel_GetModel(),
@@ -1132,7 +1132,7 @@ void __cdecl SlotMachineMenu_Close();
 extern Timer DAT_011f6394;
 extern float DAT_011daa30;
 extern int DAT_011daa2c;
-extern DataHandler* DAT_011dea3c;
+extern DataHandler* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern int DAT_011da998;
 extern SlotMachineMenu* DAT_011da9a4;
 extern ColorArray DAT_011da9fc;
@@ -1194,14 +1194,14 @@ void SlotMachineMenu::SlotMachineMenu_DoIdle()
             GetMenuTile()->SetInt(0x1772, 1);
             Refresh();
             int diff;
-            if ((diff = m_caps - fnv_007c2c70::DAT_011dea3c->GetItemCount(((Player*)DAT_011da9ac)->GetCaps())) < 0)
+            if ((diff = m_caps - fnv_007c2c70::pPlayer->GetItemCount(((Player*)DAT_011da9ac)->GetCaps())) < 0)
             {
-                fnv_007c2c70::DAT_011dea3c->AddItem(((Player*)DAT_011da9ac)->GetCaps(), 0, -diff, 0, 0, 0, 0, 0, 1, 0);
+                fnv_007c2c70::pPlayer->AddItem(((Player*)DAT_011da9ac)->GetCaps(), 0, -diff, 0, 0, 0, 0, 0, 1, 0);
                 BSStringT<char> msg;
                 msg.PrintfString("%i %s%s %s", -diff, GetItemName(((Player*)DAT_011da9ac)->GetCaps()),
                              fnv_007c2c70::DAT_011d3114.GetStr(), fnv_007c2c70::DAT_011d3db4.GetStr());
                 ShowMessage(msg.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds",
-                            fnv_007c2c70::DAT_011dea3c->GetName(((Player*)DAT_011da9ac)->GetCaps(), 1, 0), 2.0f, 0);
+                            fnv_007c2c70::pPlayer->GetName(((Player*)DAT_011da9ac)->GetCaps(), 1, 0), 2.0f, 0);
             }
             else if (diff > 0)
             {
@@ -1209,17 +1209,17 @@ void SlotMachineMenu::SlotMachineMenu_DoIdle()
                 change.Init(((Player*)DAT_011da9ac)->GetCaps(), diff, 0);
                 if (DAT_011da9a8[1] < ((Player*)DAT_011da9ac)->GetMaxCaps())
                 {
-                    change.Apply(fnv_007c2c70::DAT_011dea3c, 0);
+                    change.Apply(fnv_007c2c70::pPlayer, 0);
                 }
                 else
                 {
-                    change.Apply(fnv_007c2c70::DAT_011dea3c, 1);
+                    change.Apply(fnv_007c2c70::pPlayer, 1);
                     BSStringT<char> msg2;
                     msg2.PrintfString("%i %s%s %s\n%s", diff, GetItemName(((Player*)DAT_011da9ac)->GetCaps()),
                                  fnv_007c2c70::DAT_011d3114.GetStr(), fnv_007c2c70::DAT_011d4e7c.GetStr(), fnv_007c2c70::DAT_011d3abc.GetStr());
                     ShowMessage(msg2.String(), 0,
                                 "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds",
-                                fnv_007c2c70::DAT_011dea3c->GetName(((Player*)DAT_011da9ac)->GetCaps(), 1, 0), 2.0f, 0);
+                                fnv_007c2c70::pPlayer->GetName(((Player*)DAT_011da9ac)->GetCaps(), 1, 0), 2.0f, 0);
                 }
             }
             if (m_100)

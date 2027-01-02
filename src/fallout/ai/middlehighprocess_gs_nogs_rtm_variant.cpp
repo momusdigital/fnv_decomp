@@ -1127,7 +1127,7 @@ struct FUN_00915d20_shell : public MiddleHighProcess
 {
     void MiddleHighProcess_SetWantWeaponDrawn(unsigned char value);
 };
-extern "C" Actor* DAT_011dea3c;
+extern "C" Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct WeaponEquipmentAccess
 {
     unsigned char HasEffect(int operation, int value);
@@ -1181,7 +1181,7 @@ struct ProcessToken
 };
 extern GlobalCallContext* DAT_011f1958;
 extern TimingSettings DAT_011ccffc;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_01012054;
 extern double DAT_01012070;
 extern float DAT_0101786c;
@@ -1889,7 +1889,7 @@ struct SSActor
 };
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 void _bhkWorld_AdjustForceAddCount(NiAVObject* apObject, bool abIncrement, bool abRecurse, bool abForce);
-extern SSActor* g_thePlayer;
+extern SSActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct SSProcess : public MiddleHighProcess
 {
     void UpdateSitSleepState(SSActor* actor, int state, TESObjectREFR* furniture, unsigned char index);
@@ -1904,7 +1904,7 @@ struct FUN_00921250_Item
 {
     void Animation_SpecialIdleReplace(void* apIdleForm, void* apActor, int aeSection);
 };
-extern PlayerCharacter* g_pMgr;
+extern PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pMgr)
 extern FUN_00921250_Svc* g_pSvc;
 class FUN_00921250_cls
 {
@@ -2493,7 +2493,7 @@ struct CvActor
     CvState* GetState();
     void* Prepare(int a);
 };
-extern CvActor* g_cvPlayer;
+extern CvActor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_cvPlayer)
 extern CvTimer g_cvTimer;
 CvMgr* __cdecl CvGetMgr(int a);
 float __cdecl CvMax(float a, float b);
@@ -11162,7 +11162,7 @@ struct TimerStub
 };
 extern TimerStub g_timerStub;
 extern Setting g_settingStub;
-extern Actor* g_playerStub;
+extern Actor* pPlayer_View4; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_playerStub)
 extern Actor* g_vatsTargetStub;
 extern double g_zeroStub;
 struct AutoFireProcess : MiddleHighProcess
@@ -12915,7 +12915,7 @@ struct Setting91
 };
 extern Setting91 settingA91, settingB91, settingC91;
 
-extern PlayerCharacter* player91;
+extern PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: player91)
 struct Update91
 {
     float off00;
@@ -14652,7 +14652,7 @@ TESForm* xLookupForm(unsigned int id);
 int __cdecl xStrcmp(const char* a, const char* b);
 void xLoadActiveEffects(xBuf* apLoadGameBuffer, void* apActiveEffectList);
 extern xSaveLoad* xg_pSaveLoad;
-extern xActor* xg_pPlayer;
+extern xActor* pPlayer_View5; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_pPlayer)
 extern xSpinLock xg_kLock;
 struct CellStandIn_9294b0
 {
@@ -14774,7 +14774,7 @@ struct TESObjectREFRExt : public TESObjectREFR
 };
 
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 class FinishLoadSaveGameView
 {
   public:
@@ -15125,7 +15125,7 @@ struct Cls140
 
 
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 
 
@@ -15201,12 +15201,12 @@ void MiddleHighProcessExt::MiddleHighProcess_LoadSitSleepIdle(Actor* a1, Animati
             {
                 ((FurnEx*)m_pFurnitureReference)->TESObjectREFR_SetMarkerUsed(cCurrentFurnitureIndex, true);
                 bool b3 = false;
-                if (a1 == g_thePlayer)
+                if (a1 == pPlayer)
                 {
-                    b3 = g_thePlayer->PlayerCharacter_Is3rdPerson();
-                    if (a2 != reinterpret_cast<Animation*>(g_thePlayer->GetAnimation(!b3)))
+                    b3 = pPlayer->PlayerCharacter_Is3rdPerson();
+                    if (a2 != reinterpret_cast<Animation*>(pPlayer->GetAnimation(!b3)))
                     {
-                        g_thePlayer->PlayerCharacter_Force3rdPerson(!b3);
+                        pPlayer->PlayerCharacter_Force3rdPerson(!b3);
                     }
                 }
                 TESIdleForm* idle = DAT_011cb6a0->FUN_00600950(a1, m_pFurnitureReference);
@@ -15214,9 +15214,9 @@ void MiddleHighProcessExt::MiddleHighProcess_LoadSitSleepIdle(Actor* a1, Animati
                 {
                     a2->Animation_SpecialIdleReplace(idle, a1, idle->GetFlagsMasked());
                 }
-                if (a1 == g_thePlayer)
+                if (a1 == pPlayer)
                 {
-                    g_thePlayer->PlayerCharacter_Force3rdPerson(b3);
+                    pPlayer->PlayerCharacter_Force3rdPerson(b3);
                 }
             }
             cSitSleepState = savedState;
@@ -16245,7 +16245,7 @@ struct UseSetting
 };
 extern UseSetting DAT_011cdbac;
 extern UseSetting DAT_011cd82c;
-extern UseRef* DAT_011dea3c;
+extern UseRef* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern void* DAT_011ca244;
 extern void* DAT_011ca248;
 
@@ -16480,7 +16480,7 @@ bool UseProcess::MiddleHighProcess_ProcessEscortOneHour(UseRef* apActor)
         bTargetActor = true;
         UseRef* pTargetActor = (UseRef*)dynamic_cast<Actor*>((TESObjectREFR*)pTarget);
         UsePackage* pTargetPackageRes = pTargetActor->FUN_008d8520()->GetCurrentPackage();
-        if (pTarget != DAT_011dea3c &&
+        if (pTarget != pPlayer_View &&
             (!pTargetPackageRes || (pTargetPackageRes->FUN_0041ca90() != 1 && !pTargetPackageRes->FUN_00674d40())))
         {
             FUN_vt284(0);
@@ -16502,7 +16502,7 @@ bool UseProcess::MiddleHighProcess_ProcessEscortOneHour(UseRef* apActor)
         int iDistance = pPackage->FUN_00671d10()->FUN_0044ddc0();
         if (iDistance <= 0)
             iDistance = 200;
-        if (pTarget == DAT_011dea3c && fRangeEntry == 0.0)
+        if (pTarget == pPlayer_View && fRangeEntry == 0.0)
             fRangeEntry = iDistance;
         else if (fRangeEntry == 0.0 && apActor->FUN_008d6f30()->FUN_00425fd0())
             fRangeEntry = *DAT_011cdbac.Setting_Float_00403e20();

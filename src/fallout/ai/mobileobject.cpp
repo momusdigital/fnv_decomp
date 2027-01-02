@@ -1215,7 +1215,7 @@ struct CellStandIn
     bool GetLowestProcessMiddleLow();
 };
 extern TESSaveLoadGame* g_TESSaveLoadGame;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TES* g_TES;
 extern ModelLoader* g_modelLoader;
 // Returns a state code based on save-loading, sleeping/resting, the target cell, model loading and cell checks.
@@ -1225,7 +1225,7 @@ extern ModelLoader* g_modelLoader;
 int FUN_009334b0_shell::GetCellLoadState()
 {
     TESObjectCELL* pTargetCell;
-    if (!g_TESSaveLoadGame->GetLoading() && g_thePlayer->IsSleepingOrResting())
+    if (!g_TESSaveLoadGame->GetLoading() && pPlayer->IsSleepingOrResting())
         return ((MobileStandIn*)this)->GetCurrentProcessLevel();
     pTargetCell = ((MobileStandIn*)this)->GetTarget();
     if (g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading() || ((MobileStandIn*)this)->GetReferenceType() ||
@@ -1364,7 +1364,7 @@ struct FUN_0083b9a0_shell
     void Conversation_FirstItem();
 };
 struct FUN_009edd80;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct FUN_00967730_shell
 {
     void PlayerCharacter_CheckForClosestConversation(Actor* apActor, Actor* apTarget, FUN_009edd80* apPackage);
@@ -1424,7 +1424,7 @@ FUN_009edd80::FUN_009edd80(FUN_0083b9a0_shell* apTopic, Actor* apSpeaker, Actor*
     bUnkBC = true;
     bUnkC1 = false;
     iUnk9C = 0;
-    ((FUN_00967730_shell*)g_thePlayer)->PlayerCharacter_CheckForClosestConversation(apSpeaker, apTarget, this);
+    ((FUN_00967730_shell*)pPlayer)->PlayerCharacter_CheckForClosestConversation(apSpeaker, apTarget, this);
     iUnkC4 = 0;
     iUnkC8 = 50;
     iUnkB8 = aiUnk;
@@ -1564,7 +1564,7 @@ int Holder_00884aa0::Actor_Jump()
 
 namespace fnv_008a0270 {
 struct PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct FUN_008a0270_t
 {
     bool Actor_IsNPCInCombat(bool);
@@ -1574,7 +1574,7 @@ struct FUN_008a0270_t
 // src: COMMUNITY 0x008a0270
 bool FUN_008a0270_t::Actor_IsNPCInCombat(bool abFlag)
 {
-    if ((PC7d*)this == g_thePlayer)
+    if ((PC7d*)this == pPlayer)
         return false;
     if (*(int*)((char*)this + 0x68) != 0)
     {
@@ -3344,7 +3344,7 @@ struct FUN_00577330_cls
 extern RecursiveSpinLock DAT_011f11a0;
 extern ProcessLists DAT_011e0e80;
 extern Calendar g_calendar;
-extern MobileObject* g_thePlayer;
+extern MobileObject* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct Proc_00932520
 {
@@ -3735,7 +3735,7 @@ void FUN_00932520_shell::UpdateFlags(unsigned int aiFlags, unsigned int aiOldFla
             delete *(Proc_00932520**)((char*)this + 0x68);
             *(Proc_00932520**)((char*)this + 0x68) = 0;
         }
-        else if (!((FUN_00577330_cls*)this)->GetReferenceType() && this != g_thePlayer &&
+        else if (!((FUN_00577330_cls*)this)->GetReferenceType() && this != pPlayer &&
                  (!((Getter28View*)*(Proc_00932520**)((char*)this + 0x68))->GetNext() ||
                   ((Getter28View*)*(Proc_00932520**)((char*)this + 0x68))->GetNext() == 1))
         {
@@ -4812,7 +4812,7 @@ struct SetSayToTopic_helper
 {
     void SetDialogueTopic(TESTopic*);
 };
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 bool __fastcall TESTopicInfo_IsRunImmediately(char const*);
 // @fnv 0x00934250
 // src: XBOX_PDB 0x00934250
@@ -4838,7 +4838,7 @@ void FUN_00934250_shell::MobileObject_StopCurrentDialogue()
         *((unsigned char*)this + 0x84) = 0xff;
         pProcess->StopActorSound(0);
         pProcess->SetCombatAlerted(false);
-        _g_thePlayer->UpdatePlayerState();
+        pPlayer->UpdatePlayerState();
     }
     *((unsigned char*)this + 0x80) = 1;
     *((unsigned char*)this + 0x7f) = 1;
@@ -5172,7 +5172,7 @@ struct SetLoc_S
 {
     void SetLocationOnReference(const NiPoint3&);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 int _FNV_IsNaN(double);
 int _FNV_Finite(double);
 int _FNV_Warning(const char*, ...);
@@ -5716,7 +5716,7 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
         {
             float rot[3][3];
             FUN_006815c0(&rot);
-            if ((MobileObject*)this == (MobileObject*)g_thePlayer)
+            if ((MobileObject*)this == (MobileObject*)pPlayer)
                 reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
             else
                 reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
@@ -5732,7 +5732,7 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
                 *((const MobileObject*)this)->GetPos();
             float rot[3][3];
             FUN_006815c0(&rot);
-            if ((MobileObject*)this == (MobileObject*)g_thePlayer)
+            if ((MobileObject*)this == (MobileObject*)pPlayer)
                 reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
             else
                 reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
@@ -5751,13 +5751,13 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
                               : false;
 
     if (flengthSqr > *DAT_01267bd4.Float() && !((MobileObjectVT*)this)->vfn_224() && !bdynamicMotionActor &&
-        !bisImmobile && (MobileObject*)this != (MobileObject*)g_thePlayer)
+        !bisImmobile && (MobileObject*)this != (MobileObject*)pPlayer)
     {
         NiPoint3 tmpLoc = pos;
         NiPoint3 tmpMove = *arDeltaMove;
         float rot[3][3];
         FUN_006815c0(&rot);
-        if ((MobileObject*)this == (MobileObject*)g_thePlayer)
+        if ((MobileObject*)this == (MobileObject*)pPlayer)
             reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
         else
             reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
@@ -5827,7 +5827,7 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
 
     if (bshouldSitStateUpdate)
     {
-        if ((MobileObject*)this == (MobileObject*)g_thePlayer)
+        if ((MobileObject*)this == (MobileObject*)pPlayer)
             ((CharFlags*)((char*)pcon + 0x410))->bhkCharacterListener_SetFlag(0x8000000, bdynamicMotionActor);
         if (pcon && !((MobileObject*)this)->HasHealth(true))
         {
@@ -5838,7 +5838,7 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
             reinterpret_cast<NiPoint3&>(kMoveData.DeltaMove) = *arDeltaMove;
             kMoveData.iMoveDir = aiMoveDir;
             kMoveData.bFlag = true;
-            if ((MobileObject*)this != (MobileObject*)g_thePlayer && pactor)
+            if ((MobileObject*)this != (MobileObject*)pPlayer && pactor)
             {
                 NiAVObject* pNode = (NiAVObject*)((MobileObject*)this)->GetNiNode();
                 BSFadeNode* pfadeNode = pNode ? ((NiAVObjectVT*)pNode)->vfn_10() : 0;
@@ -5850,7 +5850,7 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
                 NiPoint3 oldPos;
                 float rot[3][3];
                 FUN_006815c0(&rot);
-                if ((MobileObject*)this == (MobileObject*)g_thePlayer)
+                if ((MobileObject*)this == (MobileObject*)pPlayer)
                     reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
                 else
                     reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
@@ -5870,9 +5870,9 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
             else
                 kMoveData.fSpeed = 0;
             if (bdynamicMotionActor &&
-                ((MobileObject*)this == (MobileObject*)g_thePlayer || !((MobileObjectVT*)pactor)->vfn_38C()))
+                ((MobileObject*)this == (MobileObject*)pPlayer || !((MobileObjectVT*)pactor)->vfn_38C()))
                 ((bhkCharControllerVT*)pcon)
-                    ->bhkCharacterController_MoveImmobile(&kMoveData, (MobileObject*)this == (MobileObject*)g_thePlayer);
+                    ->bhkCharacterController_MoveImmobile(&kMoveData, (MobileObject*)this == (MobileObject*)pPlayer);
             else
                 ((bhkCharControllerVT*)pcon)->vfn_C8(&kMoveData);
             if (((CharFlags*)((char*)pcon + 0x410))->HasFlag20())
@@ -5916,7 +5916,7 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
                 reinterpret_cast<NiMatrix3*>(&rot)->MakeXRotation(((MobileObject*)this)->GetLooking());
                 *arDeltaMove = (*reinterpret_cast<const NiMatrix3*>(&rot)) * *arDeltaMove;
             }
-            if ((MobileObject*)this == (MobileObject*)g_thePlayer)
+            if ((MobileObject*)this == (MobileObject*)pPlayer)
                 reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
             else
                 reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
@@ -5928,7 +5928,7 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
     {
         float rot[3][3];
         FUN_006815c0(&rot);
-        if ((MobileObject*)this == (MobileObject*)g_thePlayer)
+        if ((MobileObject*)this == (MobileObject*)pPlayer)
             reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
         else
             reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
@@ -5954,7 +5954,7 @@ bhkCharacterController* FUN_0092f260_shell::MobileObject_Move(float afDeltaTime,
         }
         float rot[3][3];
         FUN_006815c0(&rot);
-        if ((MobileObject*)this == (MobileObject*)g_thePlayer)
+        if ((MobileObject*)this == (MobileObject*)pPlayer)
             reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((FUN_0080f790_S*)this)->GetAngleZOnReference(false));
         else
             reinterpret_cast<NiMatrix3*>(&rot)->MakeZRotation(((MobileObjectVT*)this)->vfn_2BC(false));
@@ -8672,7 +8672,7 @@ bool ProcessLevelReferenceView::UpdateProcessLevel()
     TESObjectCELL* pCell4 = GetParentCell();
     if (unk8C == 2 && unk88 && unk88->unk28)
     {
-        if (unk88->unk28 == (RefStandIn*)g_thePlayer)
+        if (unk88->unk28 == (RefStandIn*)pPlayer)
         {
             if (iCurLevel4)
                 MoveToHighStandIn();
@@ -9070,11 +9070,11 @@ bool DialogueHost::MobileObject_StartConversation(MobileObject* apTarget, int pP
     int previous = 0;
     if (((MobileObject*)this)->IsTalkingActivator())
         conversation = GetDialogueSpeaker(apTarget, &previous);
-    if (apTarget != (MobileObject*)g_thePlayer)
+    if (apTarget != (MobileObject*)pPlayer)
         speaker = new Conversation((Character*)conversation, (PlayerCharacter*)apTarget, pTopic);
     MobileObject_StopCurrentDialogue();
     process->StopRunOncePackage();
-    if (apTarget == (MobileObject*)g_thePlayer || speaker->Conversation_FirstItem())
+    if (apTarget == (MobileObject*)pPlayer || speaker->Conversation_FirstItem())
     {
         ((MobileObject*)this)->GetCurrentAIProcess()->SetProcessReference((MobileObject*)this);
         ((MobileObject*)this)->GetCurrentAIProcess()->ClearCachedTargetReferences(true);
@@ -9904,7 +9904,7 @@ void MobileObject_SoundFileCallBack();
 void MobileObject_ChangeDialogueAnimation();
 struct Obj;
 extern Obj* DAT_011e0548;
-extern Obj* DAT_011dea3c;
+extern Obj* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Obj
 {
     virtual void v000();
@@ -10211,7 +10211,7 @@ void Obj::MobileObject_UpdateInDialogue(float afDelta, Obj* pResponse, bool abCh
         {
             float volumeA = v284(pResponse->TESDataHandler_GetWorldSpaceList()->Modelloader_GetReferencedThis(
                 &sound, pResponse->FUN_0044ddc0(), pResponse->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), pResponse->FUN_006815c0()->BSStringT_char_Length(),
-                pResponse->NiAVObject_GetParent(), pResponse->FUN_00441110(DAT_011dea3c), 1, 1, 0, 1, 1));
+                pResponse->NiAVObject_GetParent(), pResponse->FUN_00441110(pPlayer), 1, 1, 0, 1, 1));
             Audio* manager3 = BSAudioManager_QInstance_00ad9060();
             manager3->BSAudioManager_SetCompletionCallback(sound.Modelloader_GetReferencedThis((void*)MobileObject_ChangeDialogueAnimation, GetHavokWorldObjectCountInSceneGraph_0084e3a0()));
             unk80 = 0;
@@ -11176,7 +11176,7 @@ class xActorD
     xPkg* GetCurrentPackage();
     bool StartConversation(xInfo* pDialoguePackage);
 };
-extern xActorD* xThePlayer;
+extern xActorD* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xThePlayer)
 
 // On success, builds a package from pInfo, updates process state, and adds packages for the actors when applicable.
 // @fnv 0x00935480
@@ -11188,11 +11188,11 @@ bool xActorD::StartConversation(xInfo* pDialoguePackage)
     int qrEZrs = GetProcess()->GetStateX();
     xConv* qsSDDgz = 0;
     xActorD* qfTOqo = m_pkProc->GetTarget();
-    if (qfTOqo != xThePlayer)
+    if (qfTOqo != pPlayer_View)
         qsSDDgz = new xConv(this, qfTOqo, 0);
     StopTalk();
     m_pkProc->Refresh();
-    if (qfTOqo == xThePlayer || qsSDDgz->Start())
+    if (qfTOqo == pPlayer_View || qsSDDgz->Start())
     {
         if (!pDialoguePackage->IsSilent())
         {
@@ -11217,7 +11217,7 @@ bool xActorD::StartConversation(xInfo* pDialoguePackage)
         m_pkProc->SetTarget(qfTOqo);
         m_pkProc->Update();
         m_pkProc->Update();
-        if (qfTOqo != xThePlayer && qfTOqo != this)
+        if (qfTOqo != pPlayer_View && qfTOqo != this)
         {
             qfTOqo->GetProcess()->ClearPartner(qfTOqo);
             qfTOqo->AddPackage(GetCurrentPackage(), 0, 1);
@@ -12531,12 +12531,12 @@ float ActorObject::MobileObject_DoSpeechLoadLipFiles(const char* apSoundFile, So
                 return 0.0f;
             FUN_00406d30(text, 512, apSoundFile);
             MobileObject_StopCurrentDialogue();
-            unsigned char child = (unsigned char)(int)(this == (void*)_g_thePlayer);
+            unsigned char child = (unsigned char)(int)(this == (void*)pPlayer);
             float active = 0.0f;
             float timeMs;
             playFlag = child ? (unsigned char)1 : ab2D;
-            if (TESObjectREFR_GetDistanceFromReference(_g_thePlayer, 0, 0) < *g_011cd378.Setting_Int() &&
-                (!child || (child && ((PlayerCharacter*)_g_thePlayer)->PlayerCharacter_Is3rdPerson())))
+            if (TESObjectREFR_GetDistanceFromReference(pPlayer, 0, 0) < *g_011cd378.Setting_Int() &&
+                (!child || (child && ((PlayerCharacter*)pPlayer)->PlayerCharacter_Is3rdPerson())))
                 isPlayer = v110(0);
             if (!curItem)
             {
@@ -13093,7 +13093,7 @@ class FNVTreeRoot
     TopicInfoArray* FUN_00717e50();
 };
 extern int DAT_011e0e80;
-extern Actor* _g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 class FNVReferenceActions
 {
@@ -13202,32 +13202,32 @@ void FNVCurrent::MobileObject_CleanUpOtherMobileObjects(bool abMagicCaster)
             }
         }
     }
-    if (_g_thePlayer)
+    if (pPlayer)
     {
-        if (reinterpret_cast<FNVPoly*>(reinterpret_cast<Actor*>(_g_thePlayer)->GetProcess()))
+        if (reinterpret_cast<FNVPoly*>(reinterpret_cast<Actor*>(pPlayer)->GetProcess()))
         {
 
-            reinterpret_cast<FNVPoly*>(reinterpret_cast<Actor*>(_g_thePlayer)->GetProcess())->v664(this);
+            reinterpret_cast<FNVPoly*>(reinterpret_cast<Actor*>(pPlayer)->GetProcess())->v664(this);
         }
         if (abMagicCaster)
         {
 
-            reinterpret_cast<FNVReferenceActions*>(_g_thePlayer)
+            reinterpret_cast<FNVReferenceActions*>(pPlayer)
                 ->Actor_CheckDeletedCaster(reinterpret_cast<FNVPoly*>(this)->v198());
         }
-        if (reinterpret_cast<FNVPoly*>(reinterpret_cast<Actor*>(_g_thePlayer)->GetProcess()))
+        if (reinterpret_cast<FNVPoly*>(reinterpret_cast<Actor*>(pPlayer)->GetProcess()))
         {
 
-            if (reinterpret_cast<FNVPoly*>(reinterpret_cast<Actor*>(_g_thePlayer)->GetProcess())->v3d0() ==
+            if (reinterpret_cast<FNVPoly*>(reinterpret_cast<Actor*>(pPlayer)->GetProcess())->v3d0() ==
                 reinterpret_cast<FNVPoly*>(this)->v19c())
             {
 
-                reinterpret_cast<FNVPoly*>(reinterpret_cast<Actor*>(_g_thePlayer)->GetProcess())->v3d4(0);
+                reinterpret_cast<FNVPoly*>(reinterpret_cast<Actor*>(pPlayer)->GetProcess())->v3d4(0);
             }
         }
-        if (_g_thePlayer && reinterpret_cast<MobileObjectPlayerAccess*>(_g_thePlayer)->GetFieldD2C() == this)
+        if (pPlayer && reinterpret_cast<MobileObjectPlayerAccess*>(pPlayer)->GetFieldD2C() == this)
         {
-            reinterpret_cast<MobileObjectPlayerAccess*>(_g_thePlayer)->PlayerCharacter_ClearAutoAim();
+            reinterpret_cast<MobileObjectPlayerAccess*>(pPlayer)->PlayerCharacter_ClearAutoAim();
         }
     }
 }

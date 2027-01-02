@@ -2003,7 +2003,7 @@ struct PathHolder
     Path* value;
     Path* Modelloader_GetReferencedThis();
 };
-extern Owner* g_thePlayer;
+extern Owner* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // The shared Projectile header lacks these calls. Use their addresses with the original thiscall signatures.
 namespace projectile_update_calls {
 void __cdecl GetAge();                 // 0x00885bd0
@@ -2030,7 +2030,7 @@ void BeamProjectile::UpdateProjectile(float afDelta)
     SceneNode* parent = reinterpret_cast<SceneNode*>(GetNiNode());
     if (node && parent)
     {
-        if (reinterpret_cast<Owner*(__thiscall*)(Projectile*)>(&projectile_update_calls::GetOwner)(this) == g_thePlayer)
+        if (reinterpret_cast<Owner*(__thiscall*)(Projectile*)>(&projectile_update_calls::GetOwner)(this) == pPlayer_View)
         {
             parent->SetRotate_0043fa80(reinterpret_cast<Matrix&>(m_kImpactTransform.m_Rotate).FUN_0043f8d0(node->NiAVObject_GetWorldRotate()));
             reinterpret_cast<void(__thiscall*)(Projectile*, const Matrix&)>(&projectile_update_calls::SetRotation)(this, reinterpret_cast<Matrix&>(m_kImpactTransform.m_Rotate).FUN_0043f8d0(node->NiAVObject_GetWorldRotate()));
@@ -2188,7 +2188,7 @@ struct Player965
     virtual ObjX* GetTarget();
     void PlayerCharacter_ApplyAutoAimActor(void* apProjectile, ObjX* apReleaseObj, float* apHeading, float* apLooking, float* apOrigin, float afStartHeading, float afStartLooking);
 };
-extern Player965* g_thePlayer;
+extern Player965* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct ListEntryX
 {
@@ -2414,7 +2414,7 @@ struct ProjX
     void Projectile_AimProjectile();
 };
 
-// Chooses a target (player target or default), optionally sets a new object, spawns the visual via g_thePlayer when absent, then calls Finish(1, 0).
+// Chooses a target (player target or default), optionally sets a new object, spawns the visual via pPlayer_View when absent, then calls Finish(1, 0).
 // @fnv 0x009bd860
 // src: XBOX_PDB 0x009bd860
 // pdb: Projectile::AimProjectile | Projectile.obj | retail, upstream name already matches, high
@@ -2426,7 +2426,7 @@ void ProjX::Projectile_AimProjectile()
         bShouldUpdate = false;
     if (bShouldUpdate)
     {
-        ObjX* target = g_thePlayer->GetTarget();
+        ObjX* target = pPlayer_View->GetTarget();
         if (!target)
             target = GetDefTarget();
         if ((Projectile_IsFlagSet(0x40000) || !Projectile_IsFlagSet(4)) && DAT_011f2250.CallGetFlags() == 4 &&
@@ -2435,7 +2435,7 @@ void ProjX::Projectile_AimProjectile()
             SetObj(new ObjX9c5());
         }
         if (!visual)
-            g_thePlayer->PlayerCharacter_ApplyAutoAimActor(this, target, &f2c, &f24, &f30, 1.175494351e-38F, 1.175494351e-38F);
+            pPlayer_View->PlayerCharacter_ApplyAutoAimActor(this, target, &f2c, &f24, &f30, 1.175494351e-38F, 1.175494351e-38F);
         Finish(1, 0);
     }
 }
@@ -2653,7 +2653,7 @@ struct ProjData
     bool IsFlagB();
 };
 
-extern PlayerChar* g_thePlayer;
+extern PlayerChar* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern NiRTTI bhkCollisionBox_ms_RTTI; // src: XBOX_RETAIL_PDB 0x01268444 (old: DAT_01268444/g_01268444/g_kRTTI9C64/g_pcCBEA40Name)
 
 void* GetEntity(CdBody* body);
@@ -2679,9 +2679,9 @@ bool __cdecl Projectile_IsValidImpact(RefObj* apCollidee, CdBody* apTargetCollid
         else if (worldObj4->GetFilter().GetLayer() == 0x1e)
         {
             NiNode_S* node2 = apCollidee ? apCollidee->Get3D() : 0;
-            if (apCollidee == g_thePlayer)
+            if (apCollidee == pPlayer_View)
             {
-                node2 = g_thePlayer->GetNode(false);
+                node2 = pPlayer_View->GetNode(false);
             }
             ColObj* colObj = FindCollisionObject(node2);
             WorldObjF* refWorldVal = colObj ? colObj->GetWorldObject() : 0;
@@ -3467,7 +3467,7 @@ struct PrjMobile : PrjFormBase, PrjChildCell
 extern float g_fPrjMaxDistance;
 extern float g_fPrjDefault14C;
 extern const PrjPoint3 g_kPrjZero;
-extern PrjPlayer* g_pPrjPlayer;
+extern PrjPlayer* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pPrjPlayer)
 extern PrjSetting g_kPrjSpreadScale;
 extern PrjSetting g_kPrjSpreadBase;
 unsigned int __cdecl PrjGetItemCount(PrjItemForm* apForm);
@@ -3572,9 +3572,9 @@ FUN_009bbef0::FUN_009bbef0(void* apBaseForm, PrjRef* apSource, void* apWeaponEnt
             fBodyPartChance = fBodyPartChance * 1.3;
     }
 
-    if (GetShooter() == g_pPrjPlayer && GetLoadedForm() && GetLoadedForm()->kFlags.BGSAmmoForm_IsRockItLauncher())
+    if (GetShooter() == pPlayer_View3 && GetLoadedForm() && GetLoadedForm()->kFlags.BGSAmmoForm_IsRockItLauncher())
     {
-        PrjItemEntry* pAmmoInfo = g_pPrjPlayer->GetAmmoInfo();
+        PrjItemEntry* pAmmoInfo = pPlayer_View3->GetAmmoInfo();
         if (pAmmoInfo)
         {
             SetAmmo(pAmmoInfo);
@@ -3582,7 +3582,7 @@ FUN_009bbef0::FUN_009bbef0(void* apBaseForm, PrjRef* apSource, void* apWeaponEnt
             {
                 float fAmmoSpread =
                     *g_kPrjSpreadScale.Float() *
-                    PrjMax(*g_kPrjSpreadBase.Float(), PrjGetAmmoSpread(pAmmoInfo->GetType(), g_pPrjPlayer->IsAiming()));
+                    PrjMax(*g_kPrjSpreadBase.Float(), PrjGetAmmoSpread(pAmmoInfo->GetType(), pPlayer_View3->IsAiming()));
                 fBodyPartChance += PrjMax(0.0f, fAmmoSpread);
             }
         }
@@ -4010,7 +4010,7 @@ extern P062Setting DAT_011cf9c8;
 extern P062Setting DAT_011cf32c;
 extern P062Setting DAT_011cee00;
 extern P062Setting DAT_011f210c;
-extern P062Object* DAT_011dea3c;
+extern P062Object* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern bool DAT_011f20a4;
 struct P062World
 {
@@ -4072,15 +4072,15 @@ P062Object* __cdecl Projectile_Launch(P062Ammo* apProjectileBase, P062Object* ap
             break;
         }
     }
-    if (apShooter == DAT_011dea3c && apFromWeapon)
+    if (apShooter == pPlayer && apFromWeapon)
     {
-        P062Object* equipped = DAT_011dea3c->FUN_008d8520()->equipment();
+        P062Object* equipped = pPlayer->FUN_008d8520()->equipment();
         if (equipped && equipped->HasEffect(9))
             projectile->Projectile_SetSpeedMult(projectile->FUN_00453700() * apFromWeapon->GetEffectValue(9, 0));
         if (apFromWeapon->FUN_00446390() == 13)
         {
             int required = apFromWeapon->GetField19C();
-            int skill = DAT_011dea3c->values.value(5);
+            int skill = pPlayer->values.value(5);
             float multiplier = 1.0f + (skill - required) * *DAT_011cf9c8.Setting_Float_00403e20();
             projectile->Projectile_SetSpeedMult(projectile->FUN_00453700() * multiplier);
         }
@@ -4107,14 +4107,14 @@ P062Object* __cdecl Projectile_Launch(P062Ammo* apProjectileBase, P062Object* ap
         if (apShooter && apShooter->IsActor())
             projectile->SetCause((P062Cause*)new FUN_0066e010(apShooter));
         projectile->SetObject(apPickCache);
-        if (apShooter == DAT_011dea3c)
+        if (apShooter == pPlayer)
         {
             void* effect = FUN_0058db10(6);
             if (effect)
                 projectile->FUN_00567ad0(effect);
             if (apFromWeapon->TESObjectWEAP_IsThrownWeapon())
                 projectile->Projectile_SetPower(BSMIN(
-                    1.0f, *DAT_011cf32c.Setting_Float_00403e20() + *DAT_011cee00.Setting_Float_00403e20() * DAT_011dea3c->PlayerCharacter_GetProjectileReleaseTimer()));
+                    1.0f, *DAT_011cf32c.Setting_Float_00403e20() + *DAT_011cee00.Setting_Float_00403e20() * pPlayer->PlayerCharacter_GetProjectileReleaseTimer()));
         }
         if (apShooterCombatController)
             apShooterCombatController->FiredProjectile(projectile);
@@ -4727,7 +4727,7 @@ struct GameVector
     float x, y, z;
 };
 extern float DAT_011c3c08;
-extern int DAT_011dea3c;
+extern int pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern bool __cdecl BGSDestructibleObjectForm_IsDestructible(void*);
 extern void __cdecl RecursiveSetPropertyFadeAlpha(unsigned int, float);
 
@@ -4850,7 +4850,7 @@ void ProjectileRuntime::Projectile_Initialize()
     if (!skipUpdateB && !inactive)
     {
         Projectile_TestProjectileInTriggerZone();
-        if (Projectile_GetShooter(reinterpret_cast<char*>(this)) == DAT_011dea3c)
+        if (Projectile_GetShooter(reinterpret_cast<char*>(this)) == pPlayer)
             Projectile_AimProjectile();
         UpdateNodePlacement();
         if (Projectile_IsFlagSet(1))
@@ -6764,7 +6764,7 @@ struct ZObject
     ZProcess* FUN_008d8520();
     void Kill(ZObject*, float);
 };
-extern ZObject* _g_thePlayer;
+extern ZObject* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct ZResult
 {
     void Explosion_SetClosestPointNormal(ZPoint);
@@ -6933,10 +6933,10 @@ void ZProjectile::Projectile_CheckExplosion(float afDelta)
                 {
                     FUN_004d5c60(14);
                     if (victim->FUN_008d8520())
-                        victim->FUN_008d8520()->hit(_g_thePlayer, DAT_01022958);
+                        victim->FUN_008d8520()->hit(pPlayer_View2, DAT_01022958);
                 }
                 victim->Kill(killer3, 0.0f);
-                _g_thePlayer->FUN_008d8520()->event(_g_thePlayer, *victim->GetPosition(),
+                pPlayer_View2->FUN_008d8520()->event(pPlayer_View2, *victim->GetPosition(),
                                                     FUN_004181e0()->BGSProjectile_GetExplosion()->BGSExplosion_GetSoundLevelValue(), 2, victim);
             }
         }
@@ -8019,7 +8019,7 @@ class PVOwner
     bool Actor_GetIronSights();
     PVPoint CopyVectorAtOffsetD30();
 };
-extern PVOwner* DAT_011dea3c;
+extern PVOwner* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct PVWeaponStats
 {
@@ -8374,9 +8374,9 @@ void PVProjectile::ContinuousBeamProjectile_UpdateProjectile(float afDelta)
     {
         float fCurrentSpeed = pkActor->FUN_00931d70();
         float fYaw = pkActor->GetCurrentTargetDistance(0);
-        if (pkActor == DAT_011dea3c)
+        if (pkActor == pPlayer)
         {
-            PVPoint kWorldPosition = DAT_011dea3c->CopyVectorAtOffsetD30().SubtractIntoVector(m_kPos);
+            PVPoint kWorldPosition = pPlayer->CopyVectorAtOffsetD30().SubtractIntoVector(m_kPos);
             kWorldPosition.Unitize_004a0c10();
             fYaw = GetDirectionAngle(&kWorldPosition);
             fCurrentSpeed = -asinf_004b5530(kWorldPosition.z);
@@ -8425,7 +8425,7 @@ void PVProjectile::ContinuousBeamProjectile_UpdateProjectile(float afDelta)
     if (pkAimNode && pvNode3D)
     {
         bool bFirstPerson = false;
-        if (Sky_GetMode()->IsFlag4Set() && pkActor->Actor_GetIronSights() && pkActor == DAT_011dea3c)
+        if (Sky_GetMode()->IsFlag4Set() && pkActor->Actor_GetIronSights() && pkActor == pPlayer)
             bFirstPerson = true;
         PVCamera* pkCameraTmp = Main_WorldRootCamera();
         if (bFirstPerson && pkCameraTmp)
@@ -9226,7 +9226,7 @@ union SettingValue
 };
 
 extern Setting DAT_011cf7e0, DAT_011cf7ac;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Actors
 {
     unsigned int ProcessArray_GetProcessLevelTail(int);
@@ -9360,12 +9360,12 @@ bool Proj::Projectile_CheckExplosionProximity()
     }
     if (!Projectile_IsFlagSet(0x4000) && !found)
     {
-        candidate1 = DAT_011dea3c;
+        candidate1 = pPlayer;
         float distancePlayer = (*reinterpret_cast<const NiPoint3*>(static_cast<const MobileObject*>(candidate1)->GetPos())).SubtractIntoVector(Position()).FUN_004a7290();
-        if (distancePlayer < radiusSq2 && Projectile_GetMineReactsToTarget(DAT_011dea3c, ownerActor53, ownerForm4))
+        if (distancePlayer < radiusSq2 && Projectile_GetMineReactsToTarget(pPlayer, ownerActor53, ownerForm4))
         {
             float chance = 100.0f;
-            FUN_005e58f0(4, DAT_011dea3c, FUN_004181e0(), &chance);
+            FUN_005e58f0(4, pPlayer, FUN_004181e0(), &chance);
             if (FUN_00487f50() % 100 < (unsigned int)chance)
                 found = true;
             else
@@ -9374,7 +9374,7 @@ bool Proj::Projectile_CheckExplosionProximity()
     }
     if (found && candidate1)
     {
-        if (candidate1->IsCharacter() || candidate1 == DAT_011dea3c)
+        if (candidate1->IsCharacter() || candidate1 == pPlayer)
             unkE4 = *DAT_011cf7ac.Setting_Float_00403e20() +
                     FUN_004181e0()->BGSProjectile_GetExplosionTimer() * candidate1->GetActorValueAsInteger(35) / 100.0f;
         else

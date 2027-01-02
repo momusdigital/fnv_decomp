@@ -2771,7 +2771,7 @@ double abs(float afValue);
 Actor* Interface_GetTargetREFR();
 int _FNV_Finite(double adValue);
 int sprintf(char* apBuffer, const char* apFormat, ...);
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TESForm* DAT_011ca244;
 extern TESForm* DAT_011ca248;
 extern SettingFloat originalRuntimeFloatSetting804;
@@ -2853,7 +2853,7 @@ bool FUN_00676e40_Package::IsActorInPackageRadius(MobileObject* apMobileObject, 
         m_iSearchRadius = 10;
         bexactpos = true;
     }
-    else if (m_iSearchRadius <= 20 && ptargref->IsActor() && ptargref != reinterpret_cast<TESObjectREFR*>(g_thePlayer))
+    else if (m_iSearchRadius <= 20 && ptargref->IsActor() && ptargref != reinterpret_cast<TESObjectREFR*>(pPlayer_View))
     {
         Actor* pact = static_cast<Actor*>(ptargref);
         if (pact->GetSitSleepState() == 9)
@@ -5321,7 +5321,7 @@ struct _ref_006815c0
     char** GetItem();
     char* GetNext();
 };
-extern XActor* g_thePlayer;
+extern XActor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct FUN_00962720_shell
 {
     bool PlayerCharacter_IsPlayerFollower(char* apForm);
@@ -5334,7 +5334,7 @@ struct FUN_00962720_shell
 // pdb locals: pfollower, plist, pact
 bool FUN_00962720_shell::PlayerCharacter_IsPlayerFollower(char* apForm)
 {
-    ExtraFollower* pkFollower = ((FUN_00422700_shell*)g_thePlayer->GetExtra())->ExtraDataList_GetFollowerExtra();
+    ExtraFollower* pkFollower = ((FUN_00422700_shell*)pPlayer_View->GetExtra())->ExtraDataList_GetFollowerExtra();
     if (pkFollower && *(char**)((char*)pkFollower + 0xc))
     {
         _ref_006815c0* pkNode = *(_ref_006815c0**)((char*)pkFollower + 0xc);
@@ -7830,7 +7830,7 @@ World74* Package74::TESPackage_GetSecondLocationWorld(Ref74* apActor)
                 else
                     world = TESObjectREFR_GetWorldSpace(apActor);
             }
-            else if (apActor == reinterpret_cast<Ref74*>(g_thePlayer) && FUN_0041ca90() == 28)
+            else if (apActor == reinterpret_cast<Ref74*>(pPlayer_View) && FUN_0041ca90() == 28)
             {
                 PlayerPackage74* playerPackage = static_cast<PlayerPackage74*>(this);
                 if (playerPackage->target)
@@ -8373,7 +8373,7 @@ struct Special : PHost
     int unk98;
     Ref* target;
 };
-extern Ref* _g_thePlayer;
+extern Ref* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // @fnv 0x00675360
 // src: COMMUNITY 0x00675360
@@ -8426,7 +8426,7 @@ NiPoint3 PHost::TESPackage_GetSecondLocationCoord(Ref* apActor)
                 else
                     position = apActor->Position();
             }
-            else if (apActor == _g_thePlayer && GetPackType() == 28)
+            else if (apActor == pPlayer && GetPackType() == 28)
             {
                 Special* special = (Special*)this;
                 if (special->target)
@@ -11549,9 +11549,9 @@ class TESPackageExt : public TESPackage
     bool __thiscall FUN_00674d40();
 };
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" V* _g_thePlayer __asm__("__g_thePlayer");
+extern "C++" V* pPlayer __asm__("_pPlayer"); // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 #else
-extern "C" V* _g_thePlayer;
+extern "C" V* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 #endif
 extern "C" V* DAT_011d6580;
 extern "C" Setting originalRuntimeFloatSetting1307;
@@ -11612,9 +11612,9 @@ V* TESPackageExt::TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipEx
                     ctx.found = acoustic_;
                 }
             }
-            if (_g_thePlayer && acoustic_ == _g_thePlayer->GetAcousticSpace())
+            if (pPlayer && acoustic_ == pPlayer->GetAcousticSpace())
             {
-                secondary7 = _g_thePlayer;
+                secondary7 = pPlayer;
             }
             else
             {
@@ -11645,10 +11645,10 @@ V* TESPackageExt::TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipEx
         V* saved3 = secondary7;
         if (GetPackType() == (PTYPE)1 || GetPackType() == (PTYPE)7)
         {
-            if (secondary7 == _g_thePlayer &&
-                reinterpret_cast<V*>(((BSShaderNoLightingProperty*)apActor)->GetBaseTexture())->f14b() != (unsigned int)_g_thePlayer &&
-                !_g_thePlayer->PlayerCharacter_IsPlayerFollower(apActor) &&
-                _g_thePlayer->PlayerCharacter_GetNumberOfFollowers() > *DAT_011cdad0.Setting_Int())
+            if (secondary7 == pPlayer &&
+                reinterpret_cast<V*>(((BSShaderNoLightingProperty*)apActor)->GetBaseTexture())->f14b() != (unsigned int)pPlayer &&
+                !pPlayer->PlayerCharacter_IsPlayerFollower(apActor) &&
+                pPlayer->PlayerCharacter_GetNumberOfFollowers() > *DAT_011cdad0.Setting_Int())
             {
                 reinterpret_cast<V*>(((BSShaderNoLightingProperty*)apActor)->GetBaseTexture())->f0a2(apActor, -1);
                 QueueUIMessage(g_011d3d54.FUN_00403df0(), 0, 0, 0, DAT_010162c0, 0);
@@ -11658,7 +11658,7 @@ V* TESPackageExt::TESPackage_GetEscortTargetForPackage(V* apActor, bool abSkipEx
         }
         else if (GetPackType() == (PTYPE)2)
         {
-            if (saved3 != _g_thePlayer)
+            if (saved3 != pPlayer)
                 apActor->Actor_AddFollower(saved3);
         }
     }

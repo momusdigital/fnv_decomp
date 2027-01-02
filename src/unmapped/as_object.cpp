@@ -54,7 +54,7 @@ void GarbageCollector_Add_TESObjectREFR(TESObjectREFR*);
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 extern FUN_008d0370_shell* g_TESSaveLoadGame;
 extern BGSLoadedReferenceCollection* DAT_011c95c8;
-extern TESObjectREFR* g_thePlayer;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x005508b0
 // pdb: TESObjectCELL::UnLoadAllTempData | TESObjectCELL.obj | retail, call graph (shared callers), medium
@@ -109,7 +109,7 @@ void TESObjectCELL::RemoveNonPersistentRefs()
                         if (pBase->BGSPlaceableWater_IsAutomaticWater())
                             RemoveAutoWaterReferenceFromReferencesCurrentWater(pRef);
                     }
-                    if (bPrint && pRef != g_thePlayer)
+                    if (bPrint && pRef != pPlayer)
                         GarbageCollector_Add_TESObjectREFR(pRef);
                 }
                 else

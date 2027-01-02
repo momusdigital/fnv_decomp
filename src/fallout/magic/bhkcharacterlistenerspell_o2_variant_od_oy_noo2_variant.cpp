@@ -247,7 +247,7 @@ class Player807
   public:
     TESObjectREFR* GetRef();
 };
-extern Player807* g_pkPlayer807;
+extern Player807* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayer807)
 
 extern Setting g_kDebugSetting807;
 
@@ -706,7 +706,7 @@ void Listener807::bhkCharacterListenerSpell_contactPointAddedCallback(Event807* 
         else if (pkActor->GetSitSleepState() == 4 || pkActor->GetSitSleepState() == 9)
             return;
     }
-    if (pkHit && pkHit == g_pkPlayer807->GetRef())
+    if (pkHit && pkHit == pPlayer->GetRef())
         return;
     if (pkActor && pkActor->GetGhost())
         return;

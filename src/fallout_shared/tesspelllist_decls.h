@@ -17,7 +17,7 @@ class InventoryStackRecord;
 #include "../../include/TESAttributes.h"
 #include "../../include/TESSpellList.h"
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 int Warning(const char*, ...);
 
 #endif

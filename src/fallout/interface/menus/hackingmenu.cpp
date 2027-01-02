@@ -2662,7 +2662,7 @@ struct Player84
     Values84 values;
     int GetTerminalAccessResult(Ref84*);
 };
-extern Player84* DAT_011dea3c;
+extern Player84* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Keys84
 {
     bool InterfaceManager_TutorialManager_ShowMessage(int, int, int);
@@ -3076,7 +3076,7 @@ Tile84* HackingMenu_Create(Ref84* apTerminalRef)
         reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[6])->Tile_Set_00a01350(4036, DAT_011d31bc.FUN_00403df0(), 1);
         reinterpret_cast<Tile84*>(DAT_011d95b8->m_pTiles[7])->Tile_Set_00a01350(4036, DAT_011d30e4.FUN_00403df0(), 1);
         Base84* base14 = apTerminalRef ? apTerminalRef->BGSSaveFormBuffer_GetForm() : 0;
-        if (base14 && DAT_011dea3c->GetTerminalAccessResult(apTerminalRef) == 2)
+        if (base14 && pPlayer->GetTerminalAccessResult(apTerminalRef) == 2)
         {
             tile4->FUN_00700320(4102, 1);
             DAT_011d95b8->eStage = 4;
@@ -3090,8 +3090,8 @@ Tile84* HackingMenu_Create(Ref84* apTerminalRef)
                 reinterpret_cast<Base84*&>(DAT_011d95b8->pTerminal) ? reinterpret_cast<Base84*&>(DAT_011d95b8->pTerminal)->BGSTerminal_GetHackMiniGameValue(reinterpret_cast<Ref84*&>(DAT_011d95b8->pTerminalRef)) : 12;
             DAT_011d95b8->iWordLength = FUN_0042f5a0(12, DAT_011d95b8->iWordLength);
             DAT_011d95b8->bUsedReset[1] = DAT_011d95bc->keys.InterfaceManager_TutorialManager_ShowMessage(19, HackingMenu_GetClassStatic(), 512);
-            float skill5 = DAT_011dea3c->values.FUN_0066ef50(40);
-            FUN_005e58f0(30, DAT_011dea3c, &skill5);
+            float skill5 = pPlayer->values.FUN_0066ef50(40);
+            FUN_005e58f0(30, pPlayer, &skill5);
             unsigned int maximum12 = FUN_0042f5a0(20, *DAT_011d3318.Setting_Int());
             unsigned int minimum17 = FUN_0042f5a0(maximum12, *DAT_011d3c4c.Setting_Int());
             float difficulty4 =
@@ -3486,7 +3486,7 @@ struct HackPlayer
     virtual void Reward(int);
     void Actor_TrespassAlarm(HackRef*, HackForm*, int);
 };
-extern HackPlayer* g_thePlayer;
+extern HackPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern HackSetting g_011d26dc, g_011d1e78, g_011d430c, g_011d47e0, g_011d4f6c, g_011d2604, g_011d3444, g_011d4858,
     g_011d4ae0, g_011d2b2c, g_011d1f74, g_011d3144, g_011d339c, g_011d2e20;
 extern unsigned int DAT_011d95c0;
@@ -3588,7 +3588,7 @@ void HackingMenu::HandleSelection(int aiID, Tile* apTarget)
                 if (reinterpret_cast<HackTarget*>(pTerminal))
                 {
                     SuccessRef(reinterpret_cast<HackRef*>(pTerminalRef), true);
-                    g_thePlayer->Reward(ExperiencePoints_GetExperiencePoints(2, reinterpret_cast<HackTarget*>(pTerminal)->Difficulty(reinterpret_cast<HackRef*>(pTerminalRef))));
+                    pPlayer->Reward(ExperiencePoints_GetExperiencePoints(2, reinterpret_cast<HackTarget*>(pTerminal)->Difficulty(reinterpret_cast<HackRef*>(pTerminalRef))));
                     HackForm* owner = reinterpret_cast<HackRef*>(pTerminalRef)->Owner();
                     if (owner)
                     {
@@ -3601,7 +3601,7 @@ void HackingMenu::HandleSelection(int aiID, Tile* apTarget)
                         {
                             HackForm* npc = owner;
                         }
-                        g_thePlayer->Actor_TrespassAlarm(reinterpret_cast<HackRef*>(pTerminalRef), owner, -1);
+                        pPlayer->Actor_TrespassAlarm(reinterpret_cast<HackRef*>(pTerminalRef), owner, -1);
                     }
                 }
                 Finish(5);

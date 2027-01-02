@@ -3950,14 +3950,14 @@ bool Cmd_GetVatsTargetHeight_Execute(const ScriptParameter* apParam, const char*
 }
 
 class PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern "C" void __cdecl Interface_CreateRaceSexMenu(int);
 
 // @fnv 0x005cee30
 // src: EXE 0x005cee30
 bool Cmd_ShowBarberMenu_Execute()
 {
-    if (g_thePlayer) {
+    if (pPlayer_View3) {
         Interface_CreateRaceSexMenu(2);
     }
     return true;
@@ -3965,20 +3965,20 @@ bool Cmd_ShowBarberMenu_Execute()
 
 class PC7d;
 extern "C" void __cdecl Interface_CreateRaceSexMenu(int);
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x005cee50
 // src: EXE 0x005cee50
 bool __cdecl Cmd_ShowPlasticSurgeonMenu_Execute()
 {
-    if (g_thePlayer) {
+    if (pPlayer_View3) {
         Interface_CreateRaceSexMenu(3);
     }
     return true;
 }
 
 class PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 void __cdecl TraitSelectMenu_Create();
 
@@ -3986,20 +3986,20 @@ void __cdecl TraitSelectMenu_Create();
 // src: EXE 0x005cf640
 char __cdecl Cmd_ShowTraitSelectMenu_Execute()
 {
-    if (g_thePlayer)
+    if (pPlayer_View3)
         TraitSelectMenu_Create();
     return 1;
 }
 
 class PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void TraitMenu_Create();
 
 // @fnv 0x005cf660
 // src: EXE 0x005cf660
 char Cmd_ShowTraitMenu_Execute()
 {
-    if (g_thePlayer)
+    if (pPlayer_View3)
         TraitMenu_Create();
     return 1;
 }
@@ -4157,13 +4157,13 @@ class PC7d
 public:
     void PlayerCharacter_DebugResetAllTerminals();
 };
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x005d8b40
 // src: EXE 0x005d8b40
 bool Cmd_ResetAllTerminals_Execute()
 {
-    g_thePlayer->PlayerCharacter_DebugResetAllTerminals();
+    pPlayer_View3->PlayerCharacter_DebugResetAllTerminals();
     return 1;
 }
 
@@ -4205,7 +4205,7 @@ char __cdecl Cmd_ClearDestruction_Execute(void* a, void* b, void* c)
 }
 
 class PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 void __cdecl Interface_CloseConsole(void);
 void __cdecl Interface_QueueMenuCreate(int, int, int, int, int, int);
@@ -4218,7 +4218,7 @@ void __cdecl Interface_QueueMenuCreate(int, int, int, int, int, int);
 char __cdecl Cmd_GetPlayerName_Execute()
 {
     Interface_CloseConsole();
-    Interface_QueueMenuCreate(9, (int)g_thePlayer, 0, 0, 1, 0);
+    Interface_QueueMenuCreate(9, (int)pPlayer_View3, 0, 0, 1, 0);
     return 1;
 }
 
@@ -4495,14 +4495,14 @@ class PC7d
 public:
     void PlayerCharacter_DisableHardcoreTracking();
 };
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x005de9d0
 // src: EXE 0x005de9d0
 bool Cmd_DisableHardcoreTracking_Execute()
 {
-    if (g_thePlayer)
-        g_thePlayer->PlayerCharacter_DisableHardcoreTracking();
+    if (pPlayer_View3)
+        pPlayer_View3->PlayerCharacter_DisableHardcoreTracking();
     return 1;
 }
 }  // namespace fnv_005de9d0
@@ -4828,7 +4828,7 @@ void Actor::SetForceSneak(bool value)
 }
 
 class PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 char __cdecl Cmd_GetPlayerName_Execute(const ScriptParameter*, const char*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, double&, unsigned int&);
 
@@ -4836,7 +4836,7 @@ char __cdecl Cmd_GetPlayerName_Execute(const ScriptParameter*, const char*, TESO
 // src: EXE 0x005cee70
 char __cdecl Cmd_ShowNameMenu_Execute(const ScriptParameter* param1, const char* param2, TESObjectREFR* param3, TESObjectREFR* param4, Script* param5, ScriptLocals* param6, double& param7, unsigned int& param8)
 {
-    if (g_thePlayer)
+    if (pPlayer_View3)
         return Cmd_GetPlayerName_Execute(param1, param2, param3, param4, param5, param6, param7, param8);
     return 1;
 }
@@ -4844,7 +4844,7 @@ char __cdecl Cmd_ShowNameMenu_Execute(const ScriptParameter* param1, const char*
 extern "C" void SPECIALBookMenu_Create35();
 extern "C" void SPECIALBookMenu_Create(unsigned int);
 struct PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x005cefe0
 // src: EXE 0x005cefe0
@@ -4857,7 +4857,7 @@ bool __cdecl Cmd_Shared_Execute_5cefe0(const ScriptParameter* parameters, const 
                           unsigned int& opcodeOffset)
 {
     unsigned int count;
-    if (g_thePlayer) {
+    if (pPlayer_View3) {
         count = 0;
         if (!ExtractArgs(parameters, scriptData, &opcodeOffset, thisObject, container,
                          script, locals, &count)) {
@@ -5130,14 +5130,14 @@ struct PC7d {
 };
 
 
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TES* g_TES;
 
 // @fnv 0x005dad70
 // src: EXE 0x005dad70
 char Cmd_TriggerLODApocalypse_Execute()
 {
-    g_thePlayer->PlayerCharacter_SetMegatonDestroyed(1);
+    pPlayer_View3->PlayerCharacter_SetMegatonDestroyed(1);
     if (g_TES->GetHitSound())
     {
         if (g_TES->GetHitSound()->GetWorldTerrainManager())
@@ -5374,9 +5374,9 @@ bool __cdecl Cmd_GetVampire_Execute(const ScriptParameter*, const char*, TESObje
 
 namespace fnv_005c6990 {
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" void* g_thePlayer __asm__("_g_thePlayer");
+extern "C++" void* pPlayer_View3 __asm__("_pPlayer_View3"); // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #else
-extern "C" void* g_thePlayer;
+extern "C" void* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #endif
 bool __cdecl Script_SameRaceConditionFunction(void*, void*, void*, void*);
 // @fnv 0x005c6990
@@ -5388,7 +5388,7 @@ bool Cmd_SameRaceAsPC_Execute(TESObjectREFR* a1, TESObjectREFR* a2, TESObjectREF
     TESObjectREFR* a4, TESObjectREFR* a5, TESObjectREFR* a6, TESObjectREFR* a7,
     TESObjectREFR* a8)
 {
-    void* player = g_thePlayer;
+    void* player = pPlayer_View3;
     return Script_SameRaceConditionFunction(a3, player, 0, a7);
 }
 }  // namespace fnv_005c6990
@@ -5977,15 +5977,15 @@ void __cdecl Cmd_GetGroupTargetCount_Execute(int a, int b, int c, int d, int e, 
 }
 
 namespace fnv_005d8570 {
-extern void* g_thePlayer;
+extern void* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x005d8570
 // src: EXE 0x005d8570
 bool __cdecl Cmd_ClearLocationMarkers_Execute()
 {
-    if (((BSOcclusionPlane*)g_thePlayer)->GetCullResult())
+    if (((BSOcclusionPlane*)pPlayer_View3)->GetCullResult())
     {
-        ((BSOcclusionPlane*)((BSOcclusionPlane*)g_thePlayer)->GetCullResult())->TESObjectCELL_ClearLocationMarkers();
+        ((BSOcclusionPlane*)((BSOcclusionPlane*)pPlayer_View3)->GetCullResult())->TESObjectCELL_ClearLocationMarkers();
     }
     return true;
 }
@@ -6237,7 +6237,7 @@ class GridCell { public: TESObjectCELL* pCell; };
 struct GlobalObject_0045cfe0 { int* Int(); };
 
 
-extern BSOcclusionPlane* g_thePlayer;
+extern BSOcclusionPlane* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TES* g_TES;
 extern GlobalObject_0045cfe0 g_011c63cc;
 extern NiMatrix3 DAT_011a9448;
@@ -6252,13 +6252,13 @@ bool Cmd_TestSeenData_Execute(const ScriptParameter* paramInfo, const char* scri
 {
     NiNode* pNode = new NiNode(0);
     {
-        TESObjectCELL* pCell = reinterpret_cast<TESObjectCELL*>(g_thePlayer->GetCullResult());
+        TESObjectCELL* pCell = reinterpret_cast<TESObjectCELL*>(pPlayer_View3->GetCullResult());
         if (reinterpret_cast<TESObjectCELL_Ext*>(pCell)->IsInterior())
         {
             SeenData* pCellSeenData = reinterpret_cast<FUN_00555bc0_shell*>(pCell)->FindSeenData();
             if (pCellSeenData)
             {
-                NiPoint3 kPos(0.0f, 0.0f, ((const TESObjectREFR*)g_thePlayer)->GetPos()->z);
+                NiPoint3 kPos(0.0f, 0.0f, ((const TESObjectREFR*)pPlayer_View3)->GetPos()->z);
                 pCellSeenData->AddToNode((::NiNode*)pNode, (::NiPoint3&)kPos, true);
                 float fAngleDifference = -1.0 * reinterpret_cast<FUN_00555ad0_shell*>(pCell)->TESObjectCELL_GetNorthRotation();
                 if (fAngleDifference != _gModifierZero)
@@ -6281,7 +6281,7 @@ bool Cmd_TestSeenData_Execute(const ScriptParameter* paramInfo, const char* scri
                     SeenData* pGridSeenData = pGridCell ? reinterpret_cast<FUN_00555bc0_shell*>(pGridCell)->FindSeenData() : 0;
                     if (pGridSeenData)
                     {
-                        NiPoint3 kGridPos((float)(reinterpret_cast<CellH*>(pGridCell)->GetCellGridX() << 12), (float)(reinterpret_cast<CellH*>(pGridCell)->GetCellGridY() << 12), ((const TESObjectREFR*)g_thePlayer)->GetPos()->z);
+                        NiPoint3 kGridPos((float)(reinterpret_cast<CellH*>(pGridCell)->GetCellGridX() << 12), (float)(reinterpret_cast<CellH*>(pGridCell)->GetCellGridY() << 12), ((const TESObjectREFR*)pPlayer_View3)->GetPos()->z);
                         pGridSeenData->AddToNode((::NiNode*)pNode, (::NiPoint3&)kGridPos, true);
                     }
                 }
@@ -6372,7 +6372,7 @@ CalleeObj* CalleeObj::hkpWorldRayCastOutput_hasHit(CalleeObj* a)
 }
 
 bool __cdecl Script_SameFactionConditionFunction(TESObjectREFR*, void*, void*, double&);
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 // @fnv 0x005c6960
 // src: EXE 0x005c6960
 // pdb: Script::SameFactionAsPC | TESScriptFunctions.obj | debug, object-file gap fill, medium
@@ -6380,12 +6380,12 @@ extern TESObjectREFR* _g_thePlayer;
 // pdb locals: pTargActor
 bool __cdecl Cmd_SameFactionAsPC_Execute(const ScriptParameter* a1, const char* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double& a7, unsigned int& a8)
 {
-    TESObjectREFR* player = _g_thePlayer;
+    TESObjectREFR* player = pPlayer_View;
     return Script_SameFactionConditionFunction(a3, player, 0, a7);
 }
 
 bool __cdecl Script_SameSexConditionFunction(TESObjectREFR*, void*, void*, double&);
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 // @fnv 0x005c69c0
 // src: EXE 0x005c69c0
 // pdb: Script::SameSexAsPC | TESScriptFunctions.obj | debug, object-file gap fill, medium
@@ -6393,7 +6393,7 @@ extern TESObjectREFR* _g_thePlayer;
 // pdb locals: pTargActor
 bool __cdecl Cmd_SameSexAsPC_Execute(const ScriptParameter* a1, const char* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double& a7, unsigned int& a8)
 {
-    TESObjectREFR* player = _g_thePlayer;
+    TESObjectREFR* player = pPlayer_View;
     return Script_SameSexConditionFunction(a3, player, 0, a7);
 }
 
@@ -6411,7 +6411,7 @@ bool __cdecl Cmd_IsChild_Execute(const ScriptParameter* a1, const char* a2, TESO
 
 namespace fnv_005cad20 {
 struct CameraPathManager { void SetCameraPathEnabled(bool, unsigned int); };
-extern CameraPathManager* g_thePlayer;
+extern CameraPathManager* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // @fnv 0x005cad20
 // src: XBOX_RETAIL_PDB 0x005cad20 (was EXE)
 // pdb: Script::EnablePlayerControlsFunction | TESScriptFunctions.obj | retail, object-file run extension, high
@@ -6444,7 +6444,7 @@ bool Script_EnablePlayerControlsFunction(const ScriptParameter* apParameters, co
         iLooking |= 0x20;
     if (uiFlags)
         iLooking |= 0x40;
-    g_thePlayer->SetCameraPathEnabled(false, iLooking);
+    pPlayer_View3->SetCameraPathEnabled(false, iLooking);
     return true;
     }
 }
@@ -6487,7 +6487,7 @@ struct FUN_005cb8e0_Player {
     TESQuest* PlayerCharacter_GetActiveQuest();
     BSSimpleListTESRaceSize* PlayerCharacter_GetCurrentTargetList();
 };
-extern FUN_005cb8e0_Player* g_thePlayer;
+extern FUN_005cb8e0_Player* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void DebugLog(const char*, ...);
 struct SoundH { unsigned int Deallocate(); };
 
@@ -6499,10 +6499,10 @@ struct SoundH { unsigned int Deallocate(); };
 // pdb locals: pTargetList, iTargetCount, cDoorName, ptargref, porigtargref, pItem, cRefName, ptrackingRef
 bool Script_ShowQuestTargetsFunction(const ScriptParameter* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, double& afReturnValue, unsigned int& auiOffset)
 {
-    if (g_thePlayer->PlayerCharacter_GetActiveQuest())
+    if (pPlayer_View3->PlayerCharacter_GetActiveQuest())
     {
-        DebugLog("Active quest: %s", g_thePlayer->PlayerCharacter_GetActiveQuest()->GetEditorName());
-        BSSimpleListTESRaceSize* pActiveTargetList = g_thePlayer->PlayerCharacter_GetCurrentTargetList();
+        DebugLog("Active quest: %s", pPlayer_View3->PlayerCharacter_GetActiveQuest()->GetEditorName());
+        BSSimpleListTESRaceSize* pActiveTargetList = pPlayer_View3->PlayerCharacter_GetCurrentTargetList();
         if (!pActiveTargetList)
             DebugLog("No current targets");
         else
@@ -6563,12 +6563,12 @@ bool __cdecl Script_GetOpenStateFunction(const ScriptParameter*, const char*, TE
 
 namespace fnv_005cde00 {
 struct FUN_005cde20Class { unsigned int PlayerCharacter_GetSleepHours(); };
-extern FUN_005cde20Class * _g_thePlayer;
+extern FUN_005cde20Class * pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 // @fnv 0x005cde00
 // src: EXE 0x005cde00
 bool Cmd_GetPCSleepHours_Execute(const ScriptParameter * a1, const char * a2, TESObjectREFR * a3, TESObjectREFR * a4, Script * a5, ScriptLocals * a6, double & a7, unsigned int & a8)
 {
-    int v = _g_thePlayer->PlayerCharacter_GetSleepHours();
+    int v = pPlayer_View->PlayerCharacter_GetSleepHours();
     a7 = v;
     return true;
 }
@@ -6667,7 +6667,7 @@ bool __cdecl Cmd_SetActorFullName_Execute(const ScriptParameter* paramInfo, cons
 }  // namespace fnv_005d1920
 
 extern int DAT_011e0e80;
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 struct FUN_00974a50_shell { void ProcessLists_FinishMagicShaderHitEffect(void*, void*); };
 void _DebugLog(const char*, ...);
@@ -6686,7 +6686,7 @@ bool __cdecl Script_StopMagicShader(const ScriptParameter* apParameters, const c
                      apScript, apScriptLocals, &shader, &time))
         return false;
     if (!reference)
-        reference = _g_thePlayer;
+        reference = pPlayer_View;
     ((FUN_00974a50_shell*)&DAT_011e0e80)->ProcessLists_FinishMagicShaderHitEffect(reference, (void*)shader);
     if (((MobileObject*)reference)->GetFullName())
         _DebugLog("Shader effect has been removed from %s",
@@ -7149,7 +7149,7 @@ struct FUN_005e0560
     FUN_005e0560();
     ~FUN_005e0560();
 };
-extern ::Actor* _g_thePlayer;
+extern ::Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern const char* DAT_01199e8c[];
 extern __declspec(thread) bool g_bLogSexChange[0x269];
 void __cdecl _DebugLog(const char*);
@@ -7167,7 +7167,7 @@ bool __cdecl Script_SexChange(const ScriptParameter* apParameters, const char* a
     unsigned int bResetHead = 0;
     if (!ExtractArgs(apParameters, apCompiledParams, &auiOffset, thisObj, apContainer, apScript, apScriptLocals, &iSex_2, &bResetHead))
         return false;
-    pTarget3 = _g_thePlayer;
+    pTarget3 = pPlayer_View;
     if (thisObj && thisObj->IsCharacter())
         pTarget3 = (::Actor*)thisObj;
     if (pTarget3)
@@ -8133,7 +8133,7 @@ namespace fnv_005d9670 {
 struct PC7d {
     TESClass* GetClass();
 };
-extern PC7d* _g_thePlayer;
+extern PC7d* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern void __cdecl _DebugLog(const char*, ...);
 extern bool __cdecl ActorValueIsSkill(ActorValue::Index);
 extern int __tls_index;
@@ -8153,7 +8153,7 @@ bool Cmd_IsPlayerTagSkill_Execute(const ScriptParameter* parameters, const char*
                      container, script, locals, &skill))
         return false;
     result = 0.0;
-    if (ActorValueIsSkill(skill) && _g_thePlayer->GetClass()->IsTagSkill(skill))
+    if (ActorValueIsSkill(skill) && pPlayer_View->GetClass()->IsTagSkill(skill))
         result = 1.0;
     if (g_debugFlag)
         _DebugLog("IsPlayerTagSkill >> %.0f", result);
@@ -8369,7 +8369,7 @@ bool __cdecl Cmd_Log_Execute(const ScriptParameter* parameters, const char* scri
 
 namespace fnv_005de920 {
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 void _FNV_Warning(const char*);
 
 // @fnv 0x005de920
@@ -8386,10 +8386,10 @@ bool Script_SetHardcoreFunction(const ScriptParameter* apParameters, const char*
     if (!ExtractArgs(apParameters, apCompiledParams, &auiOffset, apRefObject,
                      apContainer, apScript, apScriptLocals, &value))
         return false;
-    if (_g_thePlayer && value >= 0 && value <= 1) {
-        reinterpret_cast<ScriptPlayerActions*>(_g_thePlayer)->PlayerCharacter_SetHardcore(value, 0);
+    if (pPlayer_View && value >= 0 && value <= 1) {
+        reinterpret_cast<ScriptPlayerActions*>(pPlayer_View)->PlayerCharacter_SetHardcore(value, 0);
         if (value != 1)
-            reinterpret_cast<ScriptPlayerActions*>(_g_thePlayer)->PlayerCharacter_DisableHardcoreTracking();
+            reinterpret_cast<ScriptPlayerActions*>(pPlayer_View)->PlayerCharacter_DisableHardcoreTracking();
     } else {
         _FNV_Warning("Attempting to set hardcore on an invalid player!");
         return false;
@@ -8580,7 +8580,7 @@ bool Cmd_GetDistance_Execute(const ScriptParameter* params, const char* scriptDa
 
 namespace fnv_005b5760 {
 
-extern TESObject* _g_thePlayer;
+extern TESObject* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct FUN_005a2e20 { static bool Script_GetOwnershipConditionFunction(TESObjectREFR*, void*, void*, double*); };
 // @fnv 0x005b5760
 // src: EXE 0x005b5760
@@ -8594,7 +8594,7 @@ bool Cmd_IsOwner_Execute(const ScriptParameter* a, const char* b, TESObjectREFR*
     if (!ExtractArgs(a, b, &h, c, d, e, f, &i))
         return false;
     if (!i)
-        i = (TESObjectREFR*)(unsigned int)_g_thePlayer->GetNext();
+        i = (TESObjectREFR*)(unsigned int)pPlayer_View->GetNext();
     FUN_005a2e20::Script_GetOwnershipConditionFunction(c, i, 0, &g);
     return true;
 }
@@ -8710,7 +8710,7 @@ bool Script_TestAllCellsFunction(const ScriptParameter* apParameters, const char
 namespace fnv_005b7250 {
 
 
-extern BSOcclusionPlane* _g_thePlayer;
+extern BSOcclusionPlane* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 void _DebugLog(const char*);
 void TESObjectCELL_RenderTestCell(int, int, int);
 
@@ -8720,9 +8720,9 @@ void TESObjectCELL_RenderTestCell(int, int, int);
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool Cmd_RenderTestCell_Execute()
 {
-    if (_g_thePlayer->GetCullResult())
+    if (pPlayer_View->GetCullResult())
     {
-        TESObjectCELL_RenderTestCell(_g_thePlayer->GetCullResult(), 0, 1);
+        TESObjectCELL_RenderTestCell(pPlayer_View->GetCullResult(), 0, 1);
         _DebugLog("RenderTestCell complete. Check warnings file for more info.");
     }
     else
@@ -9240,7 +9240,7 @@ bool __cdecl Cmd_GetIsSex_Execute(const ScriptParameter* parameters, const char*
 
 namespace fnv_005c7a30 {
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 bool __cdecl Script_GetIsClassConditionFunction(PlayerCharacter*, void*, void*, double&);
 // @fnv 0x005c7a30
 // src: XBOX_RETAIL_PDB 0x005c7a30 (was EXE)
@@ -9256,13 +9256,13 @@ bool Script_GetPCIsClass(const ScriptParameter* apParameters, const char* apComp
     if (!ExtractArgs(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer,
                      apScript, apScriptLocals, &form))
         return false;
-    return fnv_005c7a30::Script_GetIsClassConditionFunction(_g_thePlayer, form, 0, afReturnValue);
+    return fnv_005c7a30::Script_GetIsClassConditionFunction(pPlayer_View, form, 0, afReturnValue);
 }
 }  // namespace fnv_005c7a30
 
 namespace fnv_005c7a90 {
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 bool __cdecl Script_GetIsRaceConditionFunction(PlayerCharacter*, void*, void*, double&);
 // @fnv 0x005c7a90
 // src: XBOX_RETAIL_PDB 0x005c7a90 (was EXE)
@@ -9274,11 +9274,11 @@ bool Script_GetPCIsRace(const ScriptParameter* apParameters, const char* apCompi
     void* form = 0;
     if (!ExtractArgs(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &form))
         return false;
-    return Script_GetIsRaceConditionFunction(_g_thePlayer, form, 0, afReturnValue);
+    return Script_GetIsRaceConditionFunction(pPlayer_View, form, 0, afReturnValue);
 }
 }  // namespace fnv_005c7a90
 
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 struct SexHelper
 {
@@ -9299,10 +9299,10 @@ bool Script_GetPCIsSex(const ScriptParameter* apParameters, const char* apCompil
     if (!ExtractArgs(apParameters, apCompiledParams, &auiOffset, apRefObject,
                      apContainer, apScript, apScriptLocals, &form))
         return false;
-    return SexHelper::IsSexConditionFunction(_g_thePlayer, form, 0, afReturnValue);
+    return SexHelper::IsSexConditionFunction(pPlayer_View, form, 0, afReturnValue);
 }
 
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // @fnv 0x005c7b50
 // src: XBOX_RETAIL_PDB 0x005c7b50 (was EXE)
@@ -9318,7 +9318,7 @@ bool Script_GetPCInFaction(const ScriptParameter* apParameters, const char* apCo
     if (!ExtractArgs(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer,
                      apScript, apScriptLocals, &faction))
         return false;
-    return Script::GetScriptOperand(_g_thePlayer, faction, 0, afReturnValue);
+    return Script::GetScriptOperand(pPlayer_View, faction, 0, afReturnValue);
 }
 
 bool __cdecl Script_GetIsUsedItemTypeConditionFunction(TESObjectREFR*, void*, void*, double&);
@@ -9368,7 +9368,7 @@ bool Script_SetFactionReaction(const ScriptParameter* apParameters, const char* 
 
 namespace fnv_005c9610 {
 struct FUN_00952830_Class { bool PlayerCharacter_AddTopic(BSAudio*, unsigned int, unsigned int); };
-extern FUN_00952830_Class* _g_thePlayer;
+extern FUN_00952830_Class* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 // @fnv 0x005c9610
 // src: EXE 0x005c9610
 // pdb: Script::AddTopicFunction | TESScriptFunctions.obj | debug, object-file gap fill, medium
@@ -9379,7 +9379,7 @@ bool __cdecl Cmd_AddTopic_Execute(const ScriptParameter* parameters, const char*
     BSAudio* form = 0;
     if (!ExtractArgs(parameters, scriptData, &opcodeOffset, thisObject, container, script, locals, &form))
         return false;
-    _g_thePlayer->PlayerCharacter_AddTopic(form, 1, 0);
+    pPlayer_View->PlayerCharacter_AddTopic(form, 1, 0);
     return true;
 }
 }  // namespace fnv_005c9610
@@ -9418,7 +9418,7 @@ bool __cdecl Script_GetHeadingAngleFunction(const ScriptParameter* apParameters,
 namespace fnv_005cd5b0 {
 bool __fastcall PlayerCharacter_IsSleeping(bool const*);
 struct FUN_005c1a00 { void Set(int, char); };
-extern FUN_005c1a00* _g_thePlayer;
+extern FUN_005c1a00* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern "C" void __cdecl Object_UpdateFields_007055c0();
 // @fnv 0x005cd5b0
 // src: EXE 0x005cd5b0
@@ -9430,11 +9430,11 @@ bool Cmd_WakeUpPC_Execute(const ScriptParameter* parameters, const char* scriptD
     int value = 0;
     if (!ExtractArgs(parameters, scriptData, &opcodeOffset, thisObject, container, script, locals, &value))
         return false;
-    if (PlayerCharacter_IsSleeping((bool const*)_g_thePlayer))
+    if (PlayerCharacter_IsSleeping((bool const*)pPlayer_View))
     {
         if (value < 0)
             value = 0;
-        _g_thePlayer->Set(value, 1);
+        pPlayer_View->Set(value, 1);
         if (value == 0)
             Object_UpdateFields_007055c0();
     }
@@ -9444,7 +9444,7 @@ bool Cmd_WakeUpPC_Execute(const ScriptParameter* parameters, const char* scriptD
 
 namespace fnv_005cde40 {
 struct FUN_005c1a00 { void Set(int, char); };
-extern FUN_005c1a00* _g_thePlayer;
+extern FUN_005c1a00* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // @fnv 0x005cde40
 // src: EXE 0x005cde40
@@ -9457,7 +9457,7 @@ bool Cmd_SetPCSleepHours_Execute(const ScriptParameter* pParams, const char* pSc
     if (!ExtractArgs(pParams, pScriptData, &kOpcodeOffset, pThisObject, pContainer,
                      pScript, pLocals, &iHours))
         return false;
-    _g_thePlayer->Set(iHours, 1);
+    pPlayer_View->Set(iHours, 1);
     return true;
 }
 }  // namespace fnv_005cde40
@@ -9553,7 +9553,7 @@ bool Script_GetLinkedRefFunction(const ScriptParameter* apParameters, const char
 
 namespace fnv_005cedf0 {
 extern "C" void __cdecl Interface_CreateRaceSexMenu(int);
-extern TESObjectREFR* g_thePlayer;
+extern TESObjectREFR* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 __declspec(thread) bool tls_0268;
 // @fnv 0x005cedf0
 // src: EXE 0x005cedf0
@@ -9561,7 +9561,7 @@ __declspec(thread) bool tls_0268;
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool Cmd_ShowRaceMenu_Execute()
 {
-    if (g_thePlayer)
+    if (pPlayer_View3)
     {
         if (tls_0268)
             Interface_CreateRaceSexMenu(0);
@@ -9733,7 +9733,7 @@ bool __cdecl Script_IsActorFunction(const ScriptParameter*, const char*, TESObje
 namespace fnv_005d52a0 {
 struct FNStub { char* GetFullName(); };
 struct PlayerStub { void PlayerCharacter_RemoveNote(void*); };
-extern PlayerStub* _g_thePlayer;
+extern PlayerStub* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct DebugStub { bool bDebug; };
 extern __declspec(thread) DebugStub _g_theDebugStub;
 extern bool __cdecl _DebugLog(const char*, ...);
@@ -9748,7 +9748,7 @@ bool __cdecl Script_RemoveNoteFunction(const ScriptParameter* apParameters, cons
     if (!ExtractArgs(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pNote))
         return false;
     if (pNote)
-        _g_thePlayer->PlayerCharacter_RemoveNote(pNote);
+        pPlayer_View->PlayerCharacter_RemoveNote(pNote);
     if (_g_theDebugStub.bDebug)
         _DebugLog("Removed Note %s from Player ", ((FNStub*)((char*)pNote + 0x48))->GetFullName());
     return true;
@@ -9930,7 +9930,7 @@ bool Cmd_ClearFactionPlayerEnemyFlag_Execute(const ScriptParameter* parameters, 
 namespace fnv_005d9730 {
 struct FUN_0089f4e0_shell { TESObjectREFR* PlayerCharacter_GetGrabObject(); };
 
-extern TESObjectREFR* g_thePlayer;
+extern TESObjectREFR* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern void _DebugLog(const char*, ...);
 __declspec(thread) bool g_bDebugLogEnabled;
 void CopyIdentifierBitsToValue(const unsigned int&, double&);
@@ -9944,9 +9944,9 @@ bool Script_GetPlayerGrabbedRefFunction(const ScriptParameter* apParameters, con
     unsigned int iid;
     afReturnValue = 0.0;
     iid = 0;
-    if (((FUN_0089f4e0_shell*)g_thePlayer)->PlayerCharacter_GetGrabObject())
+    if (((FUN_0089f4e0_shell*)pPlayer_View3)->PlayerCharacter_GetGrabObject())
     {
-        iid = ((TESSound*)((FUN_0089f4e0_shell*)g_thePlayer)->PlayerCharacter_GetGrabObject())->Deallocate();
+        iid = ((TESSound*)((FUN_0089f4e0_shell*)pPlayer_View3)->PlayerCharacter_GetGrabObject())->Deallocate();
         CopyIdentifierBitsToValue(iid, afReturnValue);
     }
     if (g_bDebugLogEnabled)
@@ -10163,7 +10163,7 @@ bool Cmd_SetEmitterParticleMax_Execute(const ScriptParameter* params, const char
 namespace fnv_005de2d0 {
 
 
-extern Actor* _g_thePlayer;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 void Interface_SetRootMapSpace(int);
 // @fnv 0x005de2d0
 // src: EXE 0x005de2d0
@@ -10176,7 +10176,7 @@ bool Cmd_SetLastExtDoorActivated_Execute(const ScriptParameter* parameters, cons
     if (!ExtractArgs(parameters, scriptData, &opcodeOffset, thisObject,
             container, script, locals, &actor))
         return false;
-    *(Actor**)((char*)_g_thePlayer + 0x604) = actor;
+    *(Actor**)((char*)pPlayer_View + 0x604) = actor;
     if (actor && actor->GetParentWorldSpace())
         Interface_SetRootMapSpace((int)actor->GetParentWorldSpace());
     return true;
@@ -10604,7 +10604,7 @@ struct FUN_00952c30_stand
     void PlayerCharacter_CheckForQuestTargetUpdate(TESObjectREFR*);
 };
 
-FUN_00952c30_stand* _g_thePlayer;
+FUN_00952c30_stand* pPlayer_View;
 
 // @fnv 0x005b5690
 // src: EXE 0x005b5690
@@ -10638,7 +10638,7 @@ bool Cmd_RemoveAllItems_Execute(const ScriptParameter* scriptParameter, const ch
             pContainerChanges->InventoryChanges_RemoveAllItems(
                 reinterpret_cast<int>(actorRef), iItem, false,
                 bItemFoundTmp, false, iCount8 != 0, -1, 0);
-            _g_thePlayer->PlayerCharacter_CheckForQuestTargetUpdate(actorRef);
+            pPlayer_View->PlayerCharacter_CheckForQuestTargetUpdate(actorRef);
         }
     }
 
@@ -10683,7 +10683,7 @@ struct OwnershipTarget
     virtual void V18(int) {}
 };
 
-TESObject* _g_thePlayer;
+TESObject* pPlayer_View;
 
 // @fnv 0x005b57e0
 // src: EXE 0x005b57e0
@@ -10705,7 +10705,7 @@ bool Cmd_SetOwnership_Execute(const ScriptParameter* parameter, const char* func
 
     if (formID == 0)
     {
-        formID = reinterpret_cast<unsigned int>(_g_thePlayer->GetNext());
+        formID = reinterpret_cast<unsigned int>(pPlayer_View->GetNext());
     }
 
     if (object != 0)
@@ -10783,7 +10783,7 @@ bool Script_SaveIniFiles()
 }
 
 namespace fnv_005b72a0 {
-extern void* _g_thePlayer;
+extern void* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern void _DebugLog(const char*);
 int __cdecl TESObjectCELL_RenderTestCell(int, int, int);
 
@@ -10795,9 +10795,9 @@ int __cdecl TESObjectCELL_RenderTestCell(int, int, int);
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool Cmd_RenderTestHere_Execute(const ScriptParameter*, const char*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, double&, unsigned int&)
 {
-    if (reinterpret_cast<int>(reinterpret_cast<Actor*>(_g_thePlayer)->FUN_008d6f30()))
+    if (reinterpret_cast<int>(reinterpret_cast<Actor*>(pPlayer_View)->FUN_008d6f30()))
     {
-        TESObjectCELL_RenderTestCell(reinterpret_cast<int>(reinterpret_cast<Actor*>(_g_thePlayer)->FUN_008d6f30()), 0, 0);
+        TESObjectCELL_RenderTestCell(reinterpret_cast<int>(reinterpret_cast<Actor*>(pPlayer_View)->FUN_008d6f30()), 0, 0);
         _DebugLog("RenderTestCell complete. Check warnings file for more info.");
     }
     else
@@ -11658,7 +11658,7 @@ public:
     void PlayerCharacter_SetShowQuestItems(bool);
 };
 
-extern void* _g_thePlayer;
+extern void* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // @fnv 0x005c6ad0
 // src: EXE 0x005c6ad0
@@ -11671,9 +11671,9 @@ bool Cmd_SetShowQuestItems_Execute(const ScriptParameter* param1, const char* pa
     if (!ExtractArgs(param1, param2, (unsigned int*)&param8, param3, param4, param5, param6, &showItems))
         return false;
     if (showItems > 0)
-        ((FUN_005c6b40_Class*)_g_thePlayer)->PlayerCharacter_SetShowQuestItems(true);
+        ((FUN_005c6b40_Class*)pPlayer_View)->PlayerCharacter_SetShowQuestItems(true);
     else
-        ((FUN_005c6b40_Class*)_g_thePlayer)->PlayerCharacter_SetShowQuestItems(false);
+        ((FUN_005c6b40_Class*)pPlayer_View)->PlayerCharacter_SetShowQuestItems(false);
     return true;
 }
 }  // namespace fnv_005c6ad0
@@ -11816,7 +11816,7 @@ public:
 };
 
 
-extern BSOcclusionPlane* _g_thePlayer;
+extern BSOcclusionPlane* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // @fnv 0x005cdfb0
 // src: EXE 0x005cdfb0
@@ -11839,7 +11839,7 @@ bool Cmd_SetPCExpelled_Execute(const ScriptParameter* parameter, const char* nam
     {
         object->ForwardCall_005ce040(true);
 
-        int cullResult = _g_thePlayer->GetCullResult();
+        int cullResult = pPlayer_View->GetCullResult();
         if (cullResult)
             reinterpret_cast<DoorCell*>(cullResult)->GetOwner();
     }
@@ -11877,7 +11877,7 @@ namespace fnv_005cf1a0 {
 void __cdecl _FNV_Warning(const char*);
 void __cdecl RouletteMenu_Create(TESCasino*, int, int, int, int);
 
-TESObjectREFR* _g_thePlayer;
+TESObjectREFR* pPlayer_View;
 
 // @fnv 0x005cf1a0
 // src: XBOX_RETAIL_PDB 0x005cf1a0 (was EXE)
@@ -11889,7 +11889,7 @@ bool Script_ShowRouletteMenu(const ScriptParameter* apParameters, const char* ap
                  Script* apScript, ScriptLocals* apScriptLocals,
                  double& afReturnValue, unsigned int& auiOffset)
 {
-    if (_g_thePlayer)
+    if (pPlayer_View)
     {
         TESCasino* pCasinoObjectCur;
         int iFirstCasinoValue = 0;
@@ -12729,7 +12729,7 @@ struct Obj_009529d0
     void SetActiveQuest(TESQuest*);
 };
 
-extern Obj_009529d0* _g_thePlayer;
+extern Obj_009529d0* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // @fnv 0x005d9ac0
 // src: EXE 0x005d9ac0
@@ -12742,7 +12742,7 @@ bool Cmd_ForceActiveQuest_Execute(const ScriptParameter* param, const char* para
     if (!ExtractArgs(param, paramName, &flags, ref, ref2, script, locals, &quest))
         return false;
     if (quest)
-        _g_thePlayer->SetActiveQuest(quest);
+        pPlayer_View->SetActiveQuest(quest);
     return true;
 }
 }  // namespace fnv_005d9ac0
@@ -12955,7 +12955,7 @@ struct ScriptVirtual : ScriptVirtualBase
     virtual unsigned int slot76();
 };
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 unsigned int __fastcall _FNV_GetFormType(unsigned int);
 void __cdecl _FNV_Warning(const char*, unsigned int);
@@ -12985,7 +12985,7 @@ bool Script_SetMinimalUseFunction(const ScriptParameter* apParameters, const cha
             reinterpret_cast<TESObject*>(apRefObject)->GetNext()
         )->SetMinimalUse(iflag != 0);
 
-        reinterpret_cast<ScriptPlayerActions*>(_g_thePlayer)->PlayerCharacter_CheckForQuestTargetUpdate(_g_thePlayer);
+        reinterpret_cast<ScriptPlayerActions*>(pPlayer_View)->PlayerCharacter_CheckForQuestTargetUpdate(pPlayer_View);
     }
     else
     {
@@ -13014,7 +13014,7 @@ public:
 };
 
 extern int DAT_011e0e80;
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // @fnv 0x005de110
 // src: EXE 0x005de110
@@ -13037,7 +13037,7 @@ bool Cmd_DisableAllMines_Execute()
             mine = p;
 
             if (mine && reinterpret_cast<bool (__thiscall*)(MobileObject*)>((*reinterpret_cast<void***>(mine))[198])(mine))
-                reinterpret_cast<void (__thiscall*)(MobileObject*, TESObjectREFR*, bool)>((*reinterpret_cast<void***>(mine))[200])(mine, _g_thePlayer, true);
+                reinterpret_cast<void (__thiscall*)(MobileObject*, TESObjectREFR*, bool)>((*reinterpret_cast<void***>(mine))[200])(mine, pPlayer_View, true);
         }
     }
 
@@ -13164,7 +13164,7 @@ public:
     }
 };
 
-extern MobileObject* _g_thePlayer;
+extern MobileObject* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 class ProcessManager
 {
@@ -13208,8 +13208,8 @@ void ProcessManager::ProcessLists_UnloadAllActorPermanentMagic()
             pTarget2->Actor_UnloadPermanentMagic();
     }
 
-    if (_g_thePlayer)
-        _g_thePlayer->Actor_UnloadPermanentMagic();
+    if (pPlayer_View)
+        pPlayer_View->Actor_UnloadPermanentMagic();
 }
 }  // namespace fnv_00977540
 
@@ -13542,7 +13542,7 @@ extern ContextStack17 DAT_011f2250;
 Context17* VATSMenu_GetCurrentQueuedAction();
 struct FormListData17 { bool BSSimpleList_TESLevSpell_IsInList(Form17*const&); };
 struct FormList17 { FormListData17* FUN_00500940(); };
-extern void* DAT_011dea3c;
+extern void* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 float CombatUtilities_GetDistanceBetweenFacingActors(void*,TESObjectREFR*,int);
 bool Interface_IsConsoleVisible();
 void Interface_PrintLine(const char*,...);
@@ -13625,7 +13625,7 @@ bool FOScriptFunctions_GetVATSValueConditionFunction(void* apRefObject,int apPar
     break;
    }
    case 4:
-    afReturnValue=CombatUtilities_GetDistanceBetweenFacingActors(DAT_011dea3c,p->reference,0);
+    afReturnValue=CombatUtilities_GetDistanceBetweenFacingActors(pPlayer_View2,p->reference,0);
     break;
    case 11:
     afReturnValue=p->info->EffectSetting_IsFlagSetAny(0x10)?1.0f:0.0f;
@@ -13694,7 +13694,7 @@ public:
     void PlayerCharacter_CheckForQuestTargetUpdate(ScriptReferenceItemActions*);
 };
 
-extern RefManager* DAT_011dea3c;
+extern RefManager* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool __cdecl Interface_IsInMenuMode();
 void __cdecl Interface_UpdateInventory();
 
@@ -13708,7 +13708,7 @@ bool __cdecl Cmd_DropMe_Execute(const ScriptParameter*, const char*,
 {
     if (source != 0 && target != 0) {
         reinterpret_cast<void (__thiscall*)(TESObjectREFR*, void*)>((*reinterpret_cast<void***>(target))[0x5F])(target, source->BGSSaveFormBuffer_GetForm(0, 1, 0, 1, 0, 0, 0, 1, 0));
-        DAT_011dea3c->PlayerCharacter_CheckForQuestTargetUpdate(source);
+        pPlayer_View2->PlayerCharacter_CheckForQuestTargetUpdate(source);
         if (Interface_IsInMenuMode()) {
             Interface_UpdateInventory();
         }
@@ -13986,7 +13986,7 @@ struct SpellPlayer {
     virtual void V247();
     virtual bool AddSpell(SpellItem*);
 };
-extern SpellPlayer* DAT_011dea3c;
+extern SpellPlayer* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void DebugLog(const char*, ...);
 // @fnv 0x005b5bb0
 // src: XBOX_PDB 0x005b5bb0
@@ -14002,7 +14002,7 @@ bool Script_PlayerSpellBook()
             ((*list->FUN_006815c0())->GetSpellType() == 0 ||
              (*list->FUN_006815c0())->GetSpellType() == 2 ||
              (*list->FUN_006815c0())->GetSpellType() == 3) &&
-            DAT_011dea3c->AddSpell(*list->FUN_006815c0())) {
+            pPlayer_View2->AddSpell(*list->FUN_006815c0())) {
             ++count;
         }
         list = list->FUN_00726070();
@@ -14995,7 +14995,7 @@ public:
     bool PlayerCharacter_ToggleFlyCam(bool abFreezeTime);
 };
 
-extern FUN_005bc260_cls* DAT_011dea3c;
+extern FUN_005bc260_cls* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern "C" bool __cdecl Script_ParseParameters(ScriptParameter* parameter, const char* name, unsigned int* argument, TESObjectREFR* reference, TESObjectREFR* actor, Script* script, ScriptLocals* locals, int* count);
 extern "C" void __cdecl BSShaderProperty_PreviousTransform_SetFreeze(bool flag);
 
@@ -15018,7 +15018,7 @@ bool __cdecl Cmd_ToggleFlyCam_Execute(ScriptParameter* parameter, const char* na
         } else {
             flag4 = true;
         }
-        ok5 = DAT_011dea3c->PlayerCharacter_ToggleFlyCam(flag4);
+        ok5 = pPlayer_View2->PlayerCharacter_ToggleFlyCam(flag4);
     }
     {
     bool flag10;
@@ -15124,7 +15124,7 @@ struct PlayerStandIn5bd {
 extern TESStandIn5bd* g_TES5bd;
 extern DataHandlerStandIn* g_dataHandler5bd;
 extern QueuedCellManagerStandIn* g_queuedCellMgr5bd;
-extern PlayerStandIn5bd* g_player5bd;
+extern PlayerStandIn5bd* pPlayer_View7; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_player5bd)
 void __cdecl Interface_CloseConsole(void);
 
 // @fnv 0x005bd660
@@ -15149,9 +15149,9 @@ bool Cmd_CenterOnExterior_Execute(const ScriptParameter* parameters, const char*
         cell = g_dataHandler5bd->CreateExteriorCell(0, x, y4, worldSpace);
     if (cell) {
         Interface_CloseConsole();
-        g_player5bd->CenterOnCell(0, cell);
+        pPlayer_View7->CenterOnCell(0, cell);
     }
-    *((bool*)g_player5bd + 0x206) = true;
+    *((bool*)pPlayer_View7 + 0x206) = true;
     return true;
 }
 
@@ -15928,7 +15928,7 @@ public:
     int* GetCount();
 };
 extern FUN_005be870_glob DAT_011d0844;
-extern int DAT_011dea3c;
+extern int pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // @fnv 0x005be870
 // src: EXE 0x005be870
@@ -15940,9 +15940,9 @@ bool Cmd_FriendDispositionBoost_Execute(int a1, int a2, FUN_005be870_obj* obj)
     if (obj != 0) {
         if (obj->vSlot100()) {
             FUN_005be870_obj* o = obj;
-            int r = o->vSlot344(DAT_011dea3c, 0);
+            int r = o->vSlot344(pPlayer_View2, 0);
             if (r < *DAT_011d0844.GetCount()) {
-                o->vSlot460(DAT_011dea3c, (float)(*DAT_011d0844.GetCount() - r));
+                o->vSlot460(pPlayer_View2, (float)(*DAT_011d0844.GetCount() - r));
             }
         }
     }
@@ -16696,7 +16696,7 @@ public:
     void PlayerCharacter_SetInCharGen(int value);
 };
 
-extern FUN_005c7790_dat* DAT_011dea3c;
+extern FUN_005c7790_dat* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern unsigned char Script_ParseParameters(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int* out);
 
 // @fnv 0x005c7790
@@ -16711,9 +16711,9 @@ bool Cmd_SetInChargen_Execute(int a0, int a1, int a2, int a3, int a4, int a5, in
         return false;
     }
     if (flag != 0) {
-        DAT_011dea3c->PlayerCharacter_SetInCharGen(1);
+        pPlayer_View2->PlayerCharacter_SetInCharGen(1);
     } else {
-        DAT_011dea3c->PlayerCharacter_SetInCharGen(0);
+        pPlayer_View2->PlayerCharacter_SetInCharGen(0);
     }
     return true;
 }
@@ -16842,7 +16842,7 @@ struct CommandTarget {
 extern CommandTarget* __cdecl FUN_00ec43fb(TESObjectREFR*, int, const char*, const char*, int);
 extern const char DAT_011841cc[];
 extern const char DAT_011846d4[];
-extern CommandTarget* DAT_011dea3c;
+extern CommandTarget* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // @fnv 0x005c7f10
 // src: EXE 0x005c7f10
@@ -16868,7 +16868,7 @@ bool __cdecl Cmd_ModFactionRank_Execute(const ScriptParameter* parameters,
 
     int target = status->FUN_004181e0();
     if (status && form)
-        status->Actor_ModFactionRank(form, (unsigned char)value, status == DAT_011dea3c);
+        status->Actor_ModFactionRank(form, (unsigned char)value, status == pPlayer_View2);
     return true;
 }
 }  // namespace fnv_005c7f10
@@ -17044,7 +17044,7 @@ struct PlayerStub5cae30 {
     void SetControlFlags5cae30(int a, unsigned int aeDPC);
 };
 
-extern PlayerStub5cae30* g_player5cae30;
+extern PlayerStub5cae30* pPlayer_View12; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_player5cae30)
 
 bool ParseControlArgs5cae30(void* a1, void* a2, void* a7, void* a3, void* a4, void* a5, void* a6,
                             int* p1, int* p2, int* p3, int* p4, int* p5, int* p6, int* p7);
@@ -17080,7 +17080,7 @@ bool Script_DisablePlayerControlsFunction(void* apParameters, void* apCompiledPa
         looking |= 0x20;
     if (crouch)
         looking |= 0x40;
-    g_player5cae30->SetControlFlags5cae30(1, looking);
+    pPlayer_View12->SetControlFlags5cae30(1, looking);
     return true;
 }
 
@@ -17882,7 +17882,7 @@ bool __cdecl Script_GetParentRefFunction(unsigned int a0, unsigned int a1, void*
 class FNVHolderB5202;
 class FNVSubB5202;
 
-extern FNVHolderB5202* g_pHolderB5202;
+extern FNVHolderB5202* pPlayer_View5; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pHolderB5202)
 
 class FNVHolderB5202 {
 public:
@@ -17901,8 +17901,8 @@ void Interface_CreateLevelUpMenu();
 // src: EXE 0x005ce9f0
 bool Cmd_AdvancePCLevel_Execute()
 {
-    if (g_pHolderB5202 != 0) {
-        ((FNVSubB5202*)((char*)g_pHolderB5202->GetOffsetB5202() + 0x30))->ApplyB5202((int)g_pHolderB5202->GetCountB5202() + 1);
+    if (pPlayer_View5 != 0) {
+        ((FNVSubB5202*)((char*)pPlayer_View5->GetOffsetB5202() + 0x30))->ApplyB5202((int)pPlayer_View5->GetCountB5202() + 1);
         Interface_CreateLevelUpMenu();
     }
     return true;
@@ -18017,7 +18017,7 @@ public:
     TESBoundObject* GetBaseObject();
 };
 
-extern RefStub* g_playerRef;
+extern RefStub* pPlayer_View13; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_playerRef)
 bool ExtractArgs(const ScriptParameter*, const char*, unsigned int*, RefStub*, RefStub*, Script*, ScriptLocals*, ...);
 void __cdecl SayToHelper(RefStub*, RefStub*);
 
@@ -18030,7 +18030,7 @@ bool Cmd_ShowBarterMenu_Execute(const ScriptParameter* paramInfo, const char* sc
 {
     RefStub* target = 0;
     ExtractArgs(paramInfo, scriptData, &opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &target);
-    if (thisObj && thisObj != g_playerRef) {
+    if (thisObj && thisObj != pPlayer_View13) {
         MobileObject* pActor = 0;
         RefStub* m_pDialogueSpeaker = 0;
         if (thisObj->IsActor()) {
@@ -18097,7 +18097,7 @@ bool __cdecl Cmd_ShowComputersInterface_Execute(void* pvParamInfo, void* pvScrip
 
 namespace fnv_005d0ba0 {
 // FUN_005d0ba0 candidate (b9606)
-extern unsigned int DAT_011dea3c;
+extern unsigned int pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern char DAT_011841cc;
 extern char DAT_011846d4;
 
@@ -18386,7 +18386,7 @@ bool Cmd_ForceTakeCover_Execute(unsigned int a0, unsigned int a1, ScriptTargetOb
     if (!Script_ParseParameters(a0, a1, a7, (unsigned int)a2, a3, a4, a5, &v8, &v4)) {
         return false;
     }
-    if ((unsigned int)a2 == DAT_011dea3c) {
+    if ((unsigned int)a2 == pPlayer_View2) {
         return true;
     } else {
         if (a2 != 0) {
@@ -18426,9 +18426,9 @@ namespace fnv_005d11b0 {
 struct ValueStore { virtual int Read(unsigned int index); };
 struct GameManager { void PlayerCharacter_SetActorBaseValue(unsigned int index, int value); };
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" GameManager* DAT_011dea3c __asm__("_DAT_011dea3c");
+extern "C++" GameManager* pPlayer_View2 __asm__("_pPlayer_View2"); // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 #else
-extern "C" GameManager* DAT_011dea3c;
+extern "C" GameManager* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 #endif
 extern bool __cdecl Script_ParseParameters(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*, int*);
 extern bool __cdecl ActorValue_IsAttribute(unsigned int);
@@ -18444,9 +18444,9 @@ bool __cdecl Cmd_ModPCAttribute_Execute(unsigned int input, unsigned int actor, 
         if (!Script_ParseParameters(input, actor, value, flags, context, extra, script, &actorValueIndex, &delta))
             return false;
         if (ActorValue_IsAttribute(actorValueIndex)) {
-            int previous = reinterpret_cast<ValueStore*>(reinterpret_cast<char*>(DAT_011dea3c) + 0xa4)->Read(actorValueIndex);
+            int previous = reinterpret_cast<ValueStore*>(reinterpret_cast<char*>(pPlayer_View2) + 0xa4)->Read(actorValueIndex);
             previous += delta;
-            DAT_011dea3c->PlayerCharacter_SetActorBaseValue(actorValueIndex, previous);
+            pPlayer_View2->PlayerCharacter_SetActorBaseValue(actorValueIndex, previous);
         }
         return true;
     }
@@ -18821,7 +18821,7 @@ namespace fnv_005d1760 {
 struct ScriptFallback {
     int __thiscall BGSSaveFormBuffer_GetForm();
 };
-extern ScriptFallback* DAT_011dea3c;
+extern ScriptFallback* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool __cdecl Script_ParseParameters(int, int, int, int, int, int, int, int*, int*);
 void __cdecl Script_GetCellOwnershipConditionFunction(int, int, int, double*);
 
@@ -18843,7 +18843,7 @@ bool __cdecl Cmd_IsCellOwner_Execute(int a1, int a2, int a3, int a4,
             return false;
         }
         if (fallback == 0) {
-            fallback = DAT_011dea3c->BGSSaveFormBuffer_GetForm();
+            fallback = pPlayer_View2->BGSSaveFormBuffer_GetForm();
         }
         Script_GetCellOwnershipConditionFunction(a3, parsedValue, fallback, result);
         return true;
@@ -18855,7 +18855,7 @@ namespace fnv_005d17f0 {
 class DecMgr;
 class DecObj;
 
-extern DecMgr* DAT_011dea3c;
+extern DecMgr* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool __cdecl Script_ParseParameters(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, DecObj** out1, void** out2);
 
 class DecMgr {
@@ -18880,7 +18880,7 @@ bool __cdecl Cmd_SetCellOwnership_Execute(void* a1, void* a2, void* a3, void* a4
         return false;
     }
     if (v4 == 0) {
-        v4 = DAT_011dea3c->GetInstance();
+        v4 = pPlayer_View2->GetInstance();
     }
     if (v8 != 0) {
         v8->TESObjectCELL_SetCellOwnership(v4);
@@ -19328,7 +19328,7 @@ public:
     virtual void vtbl_slot_364(float value);
 };
 
-extern int DAT_011dea3c;
+extern int pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 bool __cdecl Script_ParseParameters(int a1, int a2, int a3, int a4, int a5, int a6, int a7, float* a8);
 ObjVtbl* __fastcall FUN_008d8520(ObjVtbl* self);
@@ -19348,7 +19348,7 @@ bool Script_SetActorAlpha(int apParameters, int apCompiledParams, int apRefObjec
         return false;
     }
     if (apRefObject == 0) {
-        apRefObject = DAT_011dea3c;
+        apRefObject = pPlayer_View2;
     }
     if (((ObjVtbl*)apRefObject)->vtbl_slot_064() == 0 || FUN_008d8520((ObjVtbl*)apRefObject) == 0) {
         return true;
@@ -20115,7 +20115,7 @@ extern "C" bool __cdecl Interface_IsDebugTextVisible();
 extern "C" void __cdecl Interface_PrintLine(const char*);
 extern "C" DebugPageOwner* __cdecl DebugTextManager_GetSingleton();
 extern "C" DebugPageOwner* __stdcall FUN_005ba8d1(unsigned char*, int);
-extern int DAT_011dea3c;
+extern int pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // @fnv 0x005d5020
 // src: XBOX_RETAIL_PDB 0x005d5020 (was EXE)
@@ -20150,7 +20150,7 @@ bool __cdecl Script_SendSherlockDebugPage(int apParameters, int apCompiledParams
             }
             if (apRefObject == 0)
             {
-                apRefObject = DAT_011dea3c;
+                apRefObject = pPlayer_View2;
             }
             FUN_005ba8d1(page, apRefObject)->Flush();
             flag = true;
@@ -20826,7 +20826,7 @@ struct AVOwnerS {
 
 
 
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 extern bool ExtractArgs(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
 float __cdecl CombatFormulas_GetKnockbackSpeed(ActorValueOwner*, int);
@@ -20850,8 +20850,8 @@ bool __cdecl Script_PushActorAwayFunction(const ScriptParameter* apParameters, c
         BaseProcess* pProcess4 = pActor5->GetCurrentProcess();
         if (pProcess4 && !pProcess4->FUN_0045cd60()) {
             BaseProcess* pHigh8 = pProcess4;
-            if (apRefObject == _g_thePlayer) {
-                ProcItem* pItem = reinterpret_cast<ProcItem*>(((Actor*)_g_thePlayer)->GetCurrentProcess()->GetActiveWeapon());
+            if (apRefObject == pPlayer_View) {
+                ProcItem* pItem = reinterpret_cast<ProcItem*>(((Actor*)pPlayer_View)->GetCurrentProcess()->GetActiveWeapon());
                 FormS* pForm = pItem ? pItem->FUN_0044ddc0() : 0;
                 FUN_005f5950(3, 1, pActor5->BGSSaveFormBuffer_GetForm(), pForm, 0xffff, 2, 0);
             }
@@ -21227,7 +21227,7 @@ extern ProcListsStub g_procLists;
 struct PlayerStub {
     void Reset3DStub();
 };
-extern PlayerStub* g_playerStub;
+extern PlayerStub* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_playerStub)
 
 struct FormStub {
     void Reset3DForm();
@@ -21270,7 +21270,7 @@ bool __cdecl Cmd_ResetDialogueFlags_Execute()
 {
     MobIter3D iter;
     g_procLists.ProcessLists_IterateMobs(&iter);
-    g_playerStub->Reset3DStub();
+    pPlayer->Reset3DStub();
     CellStub* pCellA_2 = LookupCellStub(6, 0xc);
     CellStub* pCellB4 = LookupCellStub(1, 0);
     bool bFoundA_2 = false;
@@ -21571,7 +21571,7 @@ public:
     void PlayerCharacter_SetPCToddler(bool abVal);
 };
 
-extern ScriptNotifier* g_pScriptNotifier;
+extern ScriptNotifier* pPlayer_View9; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pScriptNotifier)
 
 extern bool __cdecl Script_ParseParameters(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, int& out);
 
@@ -21583,7 +21583,7 @@ bool __cdecl Cmd_SetPCToddler_Execute(void* a1, void* a2, void* a3, void* a4, vo
     if (!Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, local)) {
         return false;
     }
-    g_pScriptNotifier->PlayerCharacter_SetPCToddler(local != 0);
+    pPlayer_View9->PlayerCharacter_SetPCToddler(local != 0);
     return true;
 }
 
@@ -22333,7 +22333,7 @@ class TESObjectREFR;
 class Script;
 namespace fnv_005de9f0 {
 class ScriptParameter;   
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern const char str_0103d21c[];
 void __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int&, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*);
 int __cdecl Warning_005b5e40();
@@ -22581,9 +22581,9 @@ struct PlayerActor {
 // pdb locals: fXP
 bool __cdecl Script_ResetXPFunction(const ScriptParameter* apParameters, const char* apCompiledParams, TESObjectREFR* reference, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, double& afReturnValue, unsigned int& auiOffset) {
     Script_ParseParameters(apParameters, apCompiledParams, auiOffset, reference, apContainer, apScript, apScriptLocals);
-    if (_g_thePlayer) {
-        float currentValue = reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(_g_thePlayer) + 0xa4)->GetCurrentActorValue((ActorValue::Index)0x18);
-        reinterpret_cast<PlayerActor*>(_g_thePlayer)->ChangeActorValue(0x18, -currentValue, 0);
+    if (pPlayer_View) {
+        float currentValue = reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer_View) + 0xa4)->GetCurrentActorValue((ActorValue::Index)0x18);
+        reinterpret_cast<PlayerActor*>(pPlayer_View)->ChangeActorValue(0x18, -currentValue, 0);
     } else {
         (reinterpret_cast<int (__cdecl*)(const char*)>(Warning_005b5e40))(str_0103d21c);
         return false;
@@ -22717,9 +22717,9 @@ struct FNV_ScriptResult {
     void* TESCasino_GetData();
 };
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" FNV_ListOwner* DAT_011dea3c __asm__("_DAT_011dea3c");
+extern "C++" FNV_ListOwner* pPlayer_View2 __asm__("_pPlayer_View2"); // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 #else
-extern "C" FNV_ListOwner* DAT_011dea3c;
+extern "C" FNV_ListOwner* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 #endif
 extern "C" double DAT_010290b0;
 extern "C" void __cdecl Script_ParseParameters(unsigned int, unsigned int, unsigned int,
@@ -22737,7 +22737,7 @@ bool __cdecl Cmd_GetCasinoWinningsLevel_Execute(unsigned int p1, unsigned int p2
     parsed.status = 0;
     Script_ParseParameters(p1,p2,p8,p3,p4,p5,p6,&parsed);
     if (parsed.script != 0) {
-        FNV_ListNode* node = DAT_011dea3c->PlayerCharacter_GetCasinoDataList();
+        FNV_ListNode* node = pPlayer_View2->PlayerCharacter_GetCasinoDataList();
         while (node != 0 && node->FUN_006815c0()->object != 0) {
             if (node->FUN_006815c0()->object->formID == static_cast<FNV_ScriptResult*>(parsed.script)->GetHavokWorldObjectCountInSceneGraph_0084e3a0()) {
                 int amount;
@@ -23042,7 +23042,7 @@ bool __cdecl Cmd_ShowMessage_Execute(const ScriptParameter* parameters, const ch
     memset(a, 0, sizeof(a));
     while (eb && *eb->FUN_006815c0() && h < 10) {
         bool conditionResult;
-        if ((*eb->FUN_006815c0())->conditions.IsTrue(DAT_011dea3c, 0, &conditionResult, 0)) {
+        if ((*eb->FUN_006815c0())->conditions.IsTrue(pPlayer_View2, 0, &conditionResult, 0)) {
             a[h] = (*eb->FUN_006815c0())->text.String();
             f = false;
         } else {
@@ -23127,9 +23127,9 @@ struct HelpersB {
 extern "C" char DAT_01039358;
 extern "C" char DAT_010231e0;
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" char DAT_011dea3c __asm__("_DAT_011dea3c");
+extern "C++" char pPlayer_View2 __asm__("_pPlayer_View2"); // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 #else
-extern "C" char DAT_011dea3c;
+extern "C" char pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 #endif
 // @fnv 0x005b4be0
 // src: EXE 0x005b4be0
@@ -23173,7 +23173,7 @@ bool HelpersB::Cmd_AddItem_Execute(void* a, void* b, ObjB* c, unsigned* d, ObjB*
             if (weapVal->FUN_00446390() < 10) container.ApplyHealthPercentToContainer(*(float*)&DAT_010231e0);
         }
         container.AddContainerToReference(c,mode_ == 1);
-        if (c->v64() && c != *(ObjB**)&DAT_011dea3c) {
+        if (c->v64() && c != *(ObjB**)&pPlayer_View2) {
             ObjB* actor6 = c;
             if (actor6->v134()) actor6->BGSSaveFormBuffer_GetForm()->TESNPC_InitParts(actor6,actor6->v122(1));
         }
@@ -23197,7 +23197,7 @@ struct CmdPlayer : TESObjectREFR {
     void OnItemTaken(CmdRef* apRef);
 };
 
-extern CmdPlayer* g_pCmdPlayer;
+extern CmdPlayer* pPlayer_View4; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pCmdPlayer)
 void __cdecl CmdRefreshInventoryMenu();
 
 // @fnv 0x005b53d0
@@ -23222,8 +23222,8 @@ bool __cdecl Cmd_RemoveMe_Execute(const ScriptParameter* apParamInfo, const char
                 pExtraA = pChanges->GetExtraList(apThisObj->GetBaseObject(), 0);
         }
         reinterpret_cast<void (__thiscall*)(TESObjectREFR*, TESForm*, ExtraDataList*, int, int, int, int, int, int, int, int)>((*reinterpret_cast<void***>(apContainingObj))[0x5F])(apContainingObj, apThisObj->GetBaseObject(), pExtraA, 1, 0, 0, aISilent, 0, 0, 1, 0);
-        g_pCmdPlayer->OnItemTaken(apThisObj);
-        if (apContainingObj == g_pCmdPlayer)
+        pPlayer_View4->OnItemTaken(apThisObj);
+        if (apContainingObj == pPlayer_View4)
             CmdRefreshInventoryMenu();
         return false;
     }
@@ -23235,7 +23235,7 @@ struct PerkTarget { float InventoryChanges_RemoveAllTypedItems(TESObjectREFR* ap
 struct ScriptTargetBase { PerkTarget* FUN_00418520(); };
 struct ScriptReference { ScriptTargetBase* BSFile_GetDevice(); };
 struct ActorUpdateQueue { void PlayerCharacter_CheckForQuestTargetUpdate(TESObjectREFR* reference); };
-extern ActorUpdateQueue* DAT_011dea3c;
+extern ActorUpdateQueue* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 // @fnv 0x005b55a0
 // src: EXE 0x005b55a0
 // pdb: Script::RemoveAllTypedItemsFunction | TESScriptFunctions.obj | retail, object-file run extension, low
@@ -23259,7 +23259,7 @@ bool __cdecl Cmd_RemoveAllTypedItems_Execute(const ScriptParameter* args, const 
         if (target)
         {
             target->InventoryChanges_RemoveAllTypedItems(reference, firstValue, false, hasSecondValue, false, thirdValue != 0, fourthOutput, fifthInput);
-            DAT_011dea3c->PlayerCharacter_CheckForQuestTargetUpdate(reference);
+            pPlayer_View2->PlayerCharacter_CheckForQuestTargetUpdate(reference);
         }
     }
     return true;
@@ -24015,7 +24015,7 @@ struct TlsData { char pad[0x268]; bool bDebug; char p2[3]; void* pTarget; };
 extern __declspec(thread) TlsData DAT_0126fd98;
 bool __cdecl Script_ParseParameters(void* paramInfo, void* scriptData, unsigned int* opcodeOffsetPtr, void* thisObj, void* containingObj, void* scriptObj, void* eventList, ...);
 struct MgrQ { void PlayerCharacter_SetOccupiedRegion(int); };
-extern MgrQ* DAT_011dea3c;
+extern MgrQ* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct SkyQ {
   int unk00, unk04, unk08, unk0c, unk10, unk14; int iVal18; int iVal1c;
   int TESMain_GetThread(); void SetAcceleration(unsigned char); void UpdateFields_0063d0e0(int, bool);
@@ -24033,7 +24033,7 @@ bool Cmd_SetWeather_Execute(void* paramInfo, void* scriptData, void* thisObj, vo
     if (iFlag_xafirk) pWeatherSky->iVal1c = iValue;
     else {
       pWeatherSky->iVal18 = iValue;
-      DAT_011dea3c->PlayerCharacter_SetOccupiedRegion(0);
+      pPlayer_View2->PlayerCharacter_SetOccupiedRegion(0);
     }
     if (!DAT_0126fd98.bDebug) pWeatherSky->SetAcceleration(1);
   } else {
@@ -24190,7 +24190,7 @@ class GridSetting { public: unsigned int* Setting_Int(); };
 struct GridRotation { float m00,m01,m02,m10,m11,m12,m20,m21,m22; void FUN_004a0c90(float); };
 struct GridEuler { float x,y,z; GridEuler(float,int,int); };
 struct GridScene { void FUN_00458e20(NiNode*,float); };
-extern GridPlayer* DAT_011dea3c; extern GridScene* DAT_011dea10;
+extern GridPlayer* pPlayer_View2; extern GridScene* DAT_011dea10; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern GridSetting DAT_011c63cc;
 extern const double DAT_01020758,DAT_01011590,DAT_0101db80,DAT_01017a10;
 extern const float DAT_01016088,DAT_01016248,DAT_0102295c,DAT_01018f5c;
@@ -24210,7 +24210,7 @@ bool Cmd_TestLocalMap_Execute(int form,int flags,int option,int source,int desti
  int modeOut29=0;
  if (!Script_ParseParameters(form,flags,mode,option,source,destination,quality,&modeOut29)) return false;
  NiNode* root28=new NiNode(0);
- NiPoint3 camera3=*DAT_011dea3c->GetPosition();
+ NiPoint3 camera3=*pPlayer_View2->GetPosition();
  camera3.z += DAT_01020758;
  int tileWidth12=64;
  int patchWidth5=16;
@@ -24229,8 +24229,8 @@ bool Cmd_TestLocalMap_Execute(int form,int flags,int option,int source,int desti
   void* tileData13=0;
   GridProcess* process23=0;
   NiPoint3 origin=DAT_011f426c;
-  if(DAT_011dea3c->TESObjectREFR_GetInterior()) {
-   process23=DAT_011dea3c->FUN_008d6f30();
+  if(pPlayer_View2->TESObjectREFR_GetInterior()) {
+   process23=pPlayer_View2->FUN_008d6f30();
    if(process23) {
     NiPoint3 baseCamera32=camera3;
     process23->AdjustCoordForNorthRotation(&camera3,&baseCamera32,1);
@@ -24243,7 +24243,7 @@ bool Cmd_TestLocalMap_Execute(int form,int flags,int option,int source,int desti
     process23->GetInteriorLocalMapTexture(centerX2,centerY18,&region63);
    }
   } else {
-   GridProcess* cell5=DAT_011dea3c->TESObjectREFR_GetWorldSpace();
+   GridProcess* cell5=pPlayer_View2->TESObjectREFR_GetWorldSpace();
    int baseX27=FloatToInt(camera3.x)>>12;
    int baseY2=FloatToInt(camera3.y)>>12;
    int centerX2=baseX27+cellX2-(cellCount7>>1);
@@ -24306,17 +24306,17 @@ bool Cmd_TestLocalMap_Execute(int form,int flags,int option,int source,int desti
   }
  }
  NiPoint3 center23;
- NiPoint3 player=*DAT_011dea3c->GetPosition();
- if(DAT_011dea3c->TESObjectREFR_GetInterior()) {
+ NiPoint3 player=*pPlayer_View2->GetPosition();
+ if(pPlayer_View2->TESObjectREFR_GetInterior()) {
   NiPoint3 adjusted16;
-  DAT_011dea3c->FUN_008d6f30()->AdjustCoordForNorthRotation(DAT_011dea3c->GetPosition(),&adjusted16,1);
+  pPlayer_View2->FUN_008d6f30()->AdjustCoordForNorthRotation(pPlayer_View2->GetPosition(),&adjusted16,1);
   int x15=(FloatToInt(adjusted16.x)-2048)>>12;
   int y=(FloatToInt(adjusted16.y)-2048)>>12;
   center23=NiPoint3(float(x15*4096+4096),float(y*4096+4096),0);
   player=adjusted16;
  } else {
-  int x26=FloatToInt(DAT_011dea3c->GetPosition()->x)>>12;
-  int y2=FloatToInt(DAT_011dea3c->GetPosition()->y)>>12;
+  int x26=FloatToInt(pPlayer_View2->GetPosition()->x)>>12;
+  int y2=FloatToInt(pPlayer_View2->GetPosition()->y)>>12;
   center23=NiPoint3(float(x26*4096+2048),float(y2*4096+2048),0);
  }
  player.z=0;
@@ -24329,7 +24329,7 @@ bool Cmd_TestLocalMap_Execute(int form,int flags,int option,int source,int desti
  NiAVObject* mapMesh=MakeTriangle(axisX5,axisY22,axisZ22,&NiColorA(1,0,0,0),1);
  mapMesh->NiAVObject_SetTranslate(reinterpret_cast<const ::NiPoint3&>(cameraOffset38));
  GridRotation placement7=DAT_011a9448;
- placement7.FUN_004a0c90(float(DAT_011dea3c->FUN_008d6f30()->TESObjectCELL_GetNorthRotation()+DAT_011dea3c->FUN_00430830()->z));
+ placement7.FUN_004a0c90(float(pPlayer_View2->FUN_008d6f30()->TESObjectCELL_GetNorthRotation()+pPlayer_View2->FUN_00430830()->z));
  mapMesh->SetRotate_0043fa80(reinterpret_cast<const ::GridRotation&>(placement7));
  root28->AttachChildInAvailableSlot(mapMesh,1);
  root28->NiAVObject_SetTranslate(reinterpret_cast<const ::NiPoint3&>(camera3));
@@ -24401,7 +24401,7 @@ bool __cdecl Script_SetTargetRefraction(const ScriptParameter* apParameters,cons
  if (BSShaderManager_IsRefractionEnabled()) {
   float enabled=0.0f;
   if (!Script_ParseParameters(apParameters,apCompiledParams,&auiOffset,reference,apContainer,apScript,apScriptLocals,&enabled)) return false;
-  if (!reference) reference=_g_thePlayer;
+  if (!reference) reference=pPlayer_View;
   enabled=BSMAX_00404010(BSMIN(enabled,1.0f),0.0f);
   bool alpha=enabled>0.0;
   Actor* actor=dynamic_cast<Actor*>(reference);
@@ -25170,10 +25170,10 @@ SceneViewer* viewer;
 if (ref && ref->GetScene()) {
 const char* name = 0;
 name = ref->TESObjectREFR_GetFullName();
-if (ref == (ViewerRef*)_g_thePlayer) {
-viewer = new SceneViewer(g_osGlobals->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), g_osGlobals->FUN_0044ddc0(), ref->GetScene(), ((ViewerRef*)_g_thePlayer)->PlayerCharacter_Is3rdPerson() ? "Player 3rd Person" : "Player 1st Person", (-2147483647-1), (-2147483647-1), 800, 600);
-viewer->AddScene(((ViewerRef*)_g_thePlayer)->GetNode(((ViewerRef*)_g_thePlayer)->PlayerCharacter_Is3rdPerson()), ((ViewerRef*)_g_thePlayer)->PlayerCharacter_Is3rdPerson() ? "Player 1st Person" : "Player 3rd Person");
-if (((ViewerRef*)_g_thePlayer)->PlayerCharacter_GetInventory3D()) viewer->AddScene(((ViewerRef*)_g_thePlayer)->PlayerCharacter_GetInventory3D(), "Player Inventory Menu");
+if (ref == (ViewerRef*)pPlayer_View) {
+viewer = new SceneViewer(g_osGlobals->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), g_osGlobals->FUN_0044ddc0(), ref->GetScene(), ((ViewerRef*)pPlayer_View)->PlayerCharacter_Is3rdPerson() ? "Player 3rd Person" : "Player 1st Person", (-2147483647-1), (-2147483647-1), 800, 600);
+viewer->AddScene(((ViewerRef*)pPlayer_View)->GetNode(((ViewerRef*)pPlayer_View)->PlayerCharacter_Is3rdPerson()), ((ViewerRef*)pPlayer_View)->PlayerCharacter_Is3rdPerson() ? "Player 1st Person" : "Player 3rd Person");
+if (((ViewerRef*)pPlayer_View)->PlayerCharacter_GetInventory3D()) viewer->AddScene(((ViewerRef*)pPlayer_View)->PlayerCharacter_GetInventory3D(), "Player Inventory Menu");
 } else {
 new SceneViewer(g_osGlobals->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), g_osGlobals->FUN_0044ddc0(), ref->GetScene(), name, (-2147483647-1), (-2147483647-1), 800, 600);
 }
@@ -25626,8 +25626,8 @@ bool Cmd_SetLODObjectDistance_Execute(const ScriptParameter* params, const char*
  if (DAT_011dea0c->TESRegionData_GetPriority())
      duration = Main_GetWorldSceneGraph()->BSSceneGraph_GetCameraRoot()->GetTranslate_0043c490();
  else
-     duration = ((WorkerPlayer*)g_thePlayer)->v125();
- strength->Update_006fca90(((WorkerPlayer*)g_thePlayer)->v125(),1);
+     duration = ((WorkerPlayer*)pPlayer_View3)->v125();
+ strength->Update_006fca90(((WorkerPlayer*)pPlayer_View3)->v125(),1);
  return true;
 }
 }  // namespace fnv_005bb390
@@ -26427,7 +26427,7 @@ namespace fnv_005bd5e0 {
 extern "C" bool __cdecl Script_ParseParameters(int,int,int,int,int,int,int,void*);
 extern void __cdecl Interface_CloseConsole();
 struct Player5bd { void __thiscall CenterOnCell(void* cell, int apCellIn); };
-extern Player5bd* g_thePlayer;
+extern Player5bd* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // @fnv 0x005bd5e0
 // src: EXE 0x005bd5e0
 bool __cdecl Cmd_CenterOnCell_Execute(int a,int b,int c,int d,int e,int f,int unusedArg,int h) {
@@ -26435,7 +26435,7 @@ bool __cdecl Cmd_CenterOnCell_Execute(int a,int b,int c,int d,int e,int f,int un
     if (!Script_ParseParameters(a,b,h,c,d,e,f,cellText))
         return false;
     Interface_CloseConsole();
-    g_thePlayer->CenterOnCell(cellText,0);
+    pPlayer_View3->CenterOnCell(cellText,0);
     return true;
 }
 }  // namespace fnv_005bd5e0
@@ -26550,7 +26550,7 @@ bool __cdecl Script_GetActorValueInfoFunction(const ScriptParameter* apParameter
         if (hasModifier) DebugLog("......SetAV override: %.2f", (double)modifier);
         DebugLog("...Modifiers: Temp: %.2f Perm: %.2f Damage: %.2f", (double)actorLocal->GetPermanentActorValueFloat((ActorValue::Index)id4), (double)actorLocal->GetDamageActorValue((ActorValue::Index)id4), (double)actorLocal->GetTemporaryActorValue((ActorValue::Index)id4));
         if (actorLocal->IsPlayerRef())
-            DebugLog("...Level-up Value: %.2f", (double)((Actor*)_g_thePlayer)->GetPermanentActorValueAdjustment((ActorValue::Index)id4));
+            DebugLog("...Level-up Value: %.2f", (double)((Actor*)pPlayer_View)->GetPermanentActorValueAdjustment((ActorValue::Index)id4));
     }
     return true;
 }
@@ -27219,13 +27219,13 @@ bool __cdecl Cmd_KillActor_Execute(const ScriptParameter* paramInfo, const char*
     if (actor) {
         if (actor->magicTarget.VFunc4())
             return true;
-        if ((TESObjectREFR*)actor == _g_thePlayer && actor->GetIsChildSize(false))
+        if ((TESObjectREFR*)actor == pPlayer_View && actor->GetIsChildSize(false))
             iBodyPart = -1;
         bool bFadeQueuedCur = AILinearTaskThreadManager_ShouldQueue3DTask();
-        if (pKillerRef == _g_thePlayer) {
+        if (pKillerRef == pPlayer_View) {
             float fXP = ExperiencePoints_GetExperiencePoints(!actor->VFunc135(), actor->GetLevel());
-            fXP = GamePlayFormulas_AdjustExperiencePoints(fXP, PlayerCharacter_GetDifficultyLevel((char*)_g_thePlayer));
-            ((KillPlayer*)_g_thePlayer)->VFunc290(floorf(fXP));
+            fXP = GamePlayFormulas_AdjustExperiencePoints(fXP, PlayerCharacter_GetDifficultyLevel((char*)pPlayer_View));
+            ((KillPlayer*)pPlayer_View)->VFunc290(floorf(fXP));
         }
         if (actor->GameSettingCollection_File() == 6)
             actor->FUN_008a1800(0);
@@ -28573,12 +28573,12 @@ bool __cdecl Script_StartCombatFunction(const ScriptParameter* apParameters, con
         CommandActor* actor = reinterpret_cast<CommandActor*>(dynamic_cast<Actor*>(apRefObject));
         if (actor && !actor->HasHealth(0) && target && !target->HasHealth(0)
             && actor->FUN_008d8520() && target->FUN_008d8520()) {
-            if (actor->FUN_009336c0() && target != DAT_011dea3c) {
+            if (actor->FUN_009336c0() && target != pPlayer_View2) {
                 FNV_Warning("COMBAT: %s is in conversation so will not go into combat. Do not put startcombat in the dialogue results", actor->TESObjectREFR_GetFullName());
                 return true;
             }
-            if (target == DAT_011dea3c && static_cast<CommandActor*>(DAT_011dea3c)->FUN_0094df60()) {
-                static_cast<CommandActor*>(DAT_011dea3c)->FUN_005c1a00(false, 1);
+            if (target == pPlayer_View2 && static_cast<CommandActor*>(pPlayer_View2)->FUN_0094df60()) {
+                static_cast<CommandActor*>(pPlayer_View2)->FUN_005c1a00(false, 1);
                 reinterpret_cast<CommandManager*>(&DAT_011e0e80)->RemoveActorFromTempChangeList(actor);
             }
             bool force = false;
@@ -28589,7 +28589,7 @@ bool __cdecl Script_StartCombatFunction(const ScriptParameter* apParameters, con
                 actor->FUN_008d8520()->Start(actor, target, 1, 1, 0, 0, 0, force, 0, 1, 0, 1, 0);
             }
             if (!force) {
-                static_cast<CommandActor*>(DAT_011dea3c)->PlayerCharacter_SetBeingChased(1);
+                static_cast<CommandActor*>(pPlayer_View2)->PlayerCharacter_SetBeingChased(1);
                 actor->FUN_008d8520()->Finish(actor, target);
             }
             if (actor->GetAssignedPackage() && actor->FUN_008d8520()->GetAssignedPackage()) {
@@ -28636,7 +28636,7 @@ bool __cdecl Script_AddSpellFunction(const ScriptParameter* apParameters, const 
             {
                 afReturnValue = 1.0;
                 DebugLog("Actor Effect '%s' added to %s", pkSpell->TESModel_GetModel(), pkActor->TESObjectREFR_GetFullName());
-                if (reinterpret_cast<void*>(pkActor) == _g_thePlayer)
+                if (reinterpret_cast<void*>(pkActor) == pPlayer_View)
                 {
                     BSStringT<char> kMessage;
                     kMessage.PrintfString("%s %s", pkSpell->TESModel_GetModel(), g_011d3654.FUN_00403df0());
@@ -29840,7 +29840,7 @@ struct FOVPlayer_5c5840 {
     void SetWorldFOV(float value);
     void SetFirstPersonFOV(float value);
 };
-extern FOVPlayer_5c5840* g_thePlayer_5c5840;
+extern FOVPlayer_5c5840* pPlayer_View8; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer_5c5840)
 
 struct FOVSetting_5c5840 {
     void SetFloat(float value);
@@ -29872,8 +29872,8 @@ bool __cdecl Cmd_SetCameraFOV_Execute(const ScriptParameter* apParameters, const
 
     GetFOVCamera_5c5840()->SetFOVValues(m_fFirstFloat, 0, 0, 0);
     BSShaderManager::SetFOV(m_fFirstFloat);
-    g_thePlayer_5c5840->SetWorldFOV(m_fFirstFloat);
-    g_thePlayer_5c5840->SetFirstPersonFOV(fFOV);
+    pPlayer_View8->SetWorldFOV(m_fFirstFloat);
+    pPlayer_View8->SetFirstPersonFOV(fFOV);
     g_fDefaultWorldFOV_5c5840.SetFloat(m_fFirstFloat);
     g_fDefault1stPersonFOV_5c5840.SetFloat(fFOV);
     return true;
@@ -30481,11 +30481,11 @@ bool __cdecl Cmd_StartConversation_Execute(int a,int b,Ref* source,int d,int e,i
  Ref* actor2_2=0;
  if(target7->IsActor()) actor2_2=target7; else actor2_2=target7->Resolve();
  if(actor3 && actor2_2 && !actor3->Disabled() && !actor2_2->Disabled() && actor3->State()!=9 && !Blocked(actor3) && !Blocked(actor2_2)) {
- if(actor3==(Ref*)_g_thePlayer) actor2_2->Activate((Ref*)_g_thePlayer,false,0,1);
+ if(actor3==(Ref*)pPlayer_View) actor2_2->Activate((Ref*)pPlayer_View,false,0,1);
  else if(actor3->Process() && actor2_2->Process()) {
  actor3->Route(actor2_2,route7,route2,value==1,mode_==1,0,modeB,0,0);
  Package* package5=actor3->GetAssignedPackage();
- if(package5 && package5->Type()==28) {Package* kNextPackage=package5; ((Ref*)_g_thePlayer)->SetPackage(kNextPackage);}
+ if(package5 && package5->Type()==28) {Package* kNextPackage=package5; ((Ref*)pPlayer_View)->SetPackage(kNextPackage);}
  }
  } else source->Activate(target7,false,0,1);
  }
@@ -30913,7 +30913,7 @@ virtual void Flag(int);
 int FUN_0045cd60();};
 struct Event {void FUN_0083c7b0();int FUN_0083c820();void FUN_0083c850(int);unsigned int GetHavokWorldObjectCountInSceneGraph_0084e3a0();~Event();};
 struct Idle {Event* TESTopic_CreateDialogueItem(Actor*,Actor*,int,int,int);};struct Global {int* Setting_Int();void ProcessAndReturnValue_0045ce80(int);};extern Global DAT_011cd378;
-struct Manager {bool FUN_0094df60();};extern Manager* DAT_011dea3c;
+struct Manager {bool FUN_0094df60();};extern Manager* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool Script_ParseParameters(void*,void*,void*,Actor*,void*,void*,void*,Actor**,Idle**,int*,int*);void Script_SetActionFlag(Idle*,void*,int);
 // @fnv 0x005c9100
 // src: EXE 0x005c9100
@@ -30928,7 +30928,7 @@ int savedSlot16=*DAT_011cd378.Setting_Int();DAT_011cd378.ProcessAndReturnValue_0
 if(actor && target){actor->MobileObject_StopCurrentDialogue();if(reinterpret_cast<Process*>(actor->FUN_008d8520()) && !actor->HasHealth(true) && reinterpret_cast<Process*>(target->FUN_008d8520())){
 reinterpret_cast<Process*>(actor->FUN_008d8520())->Reset(0);reinterpret_cast<Process*>(actor->FUN_008d8520())->Clear();
 if(!actor->FUN_00931850()){if(!optionSlot33){reinterpret_cast<Process*>(target->FUN_008d8520())->Flag(0);reinterpret_cast<Process*>(target->FUN_008d8520())->Target(actor);target->EffectSetting_SetLight(actor);}reinterpret_cast<Process*>(actor->FUN_008d8520())->Flag(0);reinterpret_cast<Process*>(actor->FUN_008d8520())->Target(target);}
-if(DAT_011dea3c->FUN_0094df60() || reinterpret_cast<Process*>(actor->FUN_008d8520())->FUN_0045cd60() || (actor->GetEssential() && static_cast<ScriptActorActions*>(actor)->GameSettingCollection_File()==6)){
+if(pPlayer_View2->FUN_0094df60() || reinterpret_cast<Process*>(actor->FUN_008d8520())->FUN_0045cd60() || (actor->GetEssential() && static_cast<ScriptActorActions*>(actor)->GameSettingCollection_File()==6)){
 Event* event=idleSlot10->TESTopic_CreateDialogueItem(actor,target,0,0,1);if(event){event->FUN_0083c7b0();int old=event->FUN_0083c820();event->FUN_0083c850(0);event->FUN_0083c850(1);Script_SetActionFlag(idleSlot10,actor->BSFile_GetDevice(),0x40000);delete event;}}
 else{actor->EffectSetting_SetLight(target);reinterpret_cast<Process*>(actor->FUN_008d8520())->Start(actor,idleSlot10,enabledSlot10,0,1,1);}
 }}
@@ -33885,7 +33885,7 @@ Process* FUN_008d8520(); void Actor_GetOutofFurnitureQuick(); Cell* FUN_008d6f30
 void PlayerCharacter_RequestPositionPlayer(MoveRequest*); void TESObjectREFR_SetLocationOnReference(NiPoint3*); void TESObjectREFR_SetAngleOnReferenceZ(float); void TESObjectREFR_SetAngleOnReferenceX(float); Matrix TESObjectREFR_GetOrientation();
 Motion* FUN_009306d0(); void StopMoving_008b3ab0(); void FadeIn_008bcd20(); void FUN_008c4640(); void PlayerCharacter_CheckForQuestTargetUpdate(Reference*);
 };
-extern Reference* DAT_011dea3c;
+extern Reference* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct ActorManager { void ProcessLists_StopCombatandAlarmonActor(Reference*,int); };
 extern ActorManager DAT_011e0e80;
 struct WorldManager { bool FUN_004511e0(Cell*,int); };
@@ -33899,7 +33899,7 @@ void __cdecl Warning_005b5e40(const char*);
 // pdb params: apMoveRef, apTargetRef, afX, afY, afZ
 // pdb locals: bactor, rotation, position, pCell, pWorld, pact, pcurProc, ploc, bmob, p3D, UpdateData, pmob, pcon, pactor
 void __cdecl Script_MoveToFunctionBase(Reference* moved,Reference* apTargetRef,float afX,float afY,float afZ) {
- if(moved==DAT_011dea3c && DAT_011dea3c->v22c(0)) return;
+ if(moved==pPlayer_View2 && pPlayer_View2->v22c(0)) return;
  if(moved && apTargetRef) {
    bool actorSlot46=moved->v100();
    if(actorSlot46) {
@@ -33913,7 +33913,7 @@ void __cdecl Script_MoveToFunctionBase(Reference* moved,Reference* apTargetRef,f
    NiPoint3 rotationSlot1=apTargetRef->FUN_00430830();
    NiPoint3 positionSlot4=apTargetRef->v1f4();
    positionSlot4.x+=afX;positionSlot4.y+=afY;positionSlot4.z+=afZ;
-   if(moved==DAT_011dea3c) {
+   if(moved==pPlayer_View2) {
      MoveRequest* request=new MoveRequest;
      request->position=positionSlot4;
      request->zRotation=rotationSlot1.z;
@@ -33922,7 +33922,7 @@ void __cdecl Script_MoveToFunctionBase(Reference* moved,Reference* apTargetRef,f
      if(worldSlot0) request->world=worldSlot0;
      else if(cellSlot7 && cellSlot7->FUN_00425fd0()) request->cell=cellSlot7;
      request->destination=apTargetRef;
-     DAT_011dea3c->PlayerCharacter_RequestPositionPlayer(request);
+     pPlayer_View2->PlayerCharacter_RequestPositionPlayer(request);
      Interface_CloseConsole();
    } else {
      bool movable=moved->v0fc();
@@ -33938,7 +33938,7 @@ void __cdecl Script_MoveToFunctionBase(Reference* moved,Reference* apTargetRef,f
          Update update(0.0f,false,false);
          node->NiAVObject_Update(&update);
        }
-     } else if(moved!=DAT_011dea3c && movable) moved->TESObjectREFR_SetAngleOnReferenceX(3.4028234663852886e38f);
+     } else if(moved!=pPlayer_View2 && movable) moved->TESObjectREFR_SetAngleOnReferenceX(3.4028234663852886e38f);
      TESObjectREFR_MoveRefToNewSpace(moved,cellSlot7,worldSlot0);
      if(moved->FUN_008d6f30() && DAT_011dea10->FUN_004511e0(moved->FUN_008d6f30(),0)) moved->v1c4();
      if(movable) {
@@ -33957,7 +33957,7 @@ void __cdecl Script_MoveToFunctionBase(Reference* moved,Reference* apTargetRef,f
        } else Warning_005b5e40("AI: Actor being moved is Disabled he has no process");
      }
    }
-   DAT_011dea3c->PlayerCharacter_CheckForQuestTargetUpdate(moved);
+   pPlayer_View2->PlayerCharacter_CheckForQuestTargetUpdate(moved);
  }
 }
 }
@@ -34080,8 +34080,8 @@ bool __cdecl Script_MoveToQuestTargetFunction(const ScriptParameter* apParameter
         return false;
 
     TESObjectREFR* pRef = 0;
-    if (((QuestPlayer*)g_thePlayer)->GetActiveQuest()) {
-        BSSimpleList<RegionObjectEntry*>* pNode = ((QuestPlayer*)g_thePlayer)->GetCurrentQuestTargets();
+    if (((QuestPlayer*)pPlayer_View3)->GetActiveQuest()) {
+        BSSimpleList<RegionObjectEntry*>* pNode = ((QuestPlayer*)pPlayer_View3)->GetCurrentQuestTargets();
         if (!pNode)
             DebugLog("No current targets");
         int i = 0;
@@ -34096,7 +34096,7 @@ bool __cdecl Script_MoveToQuestTargetFunction(const ScriptParameter* apParameter
     }
 
     if (pRef)
-        MovePlayerToRef((QuestPlayer*)g_thePlayer, pRef, 0.0f, 0.0f, 0.0f);
+        MovePlayerToRef((QuestPlayer*)pPlayer_View3, pRef, 0.0f, 0.0f, 0.0f);
     return true;
 }
 
@@ -34117,7 +34117,7 @@ struct PlayerSpellStub
     void PlayerCharacter_SetSelectedScroll(TESObjectBOOK* apScroll);
 };
 
-extern PlayerSpellStub* g_pSpellPlayer;
+extern PlayerSpellStub* pPlayer_View6; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pSpellPlayer)
 extern __declspec(thread) bool g_bDebugLog;
 void __cdecl DebugLog(const char*, ...);
 extern bool ExtractArgs(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
@@ -34136,9 +34136,9 @@ bool __cdecl Script_SelectPlayerSpellFunction(const ScriptParameter* apParameter
         SpellItem* pSpell = dynamic_cast<SpellItem*>(pForm);
         TESObjectBOOK* pBookForm = dynamic_cast<TESObjectBOOK*>(pForm);
         if (!pBookForm)
-            g_pSpellPlayer->SetPlayerSpell(reinterpret_cast<SpellMagicPart*>(static_cast<MagicItem*>(pSpell)));
+            pPlayer_View6->SetPlayerSpell(reinterpret_cast<SpellMagicPart*>(static_cast<MagicItem*>(pSpell)));
         else
-            g_pSpellPlayer->PlayerCharacter_SetSelectedScroll(pBookForm);
+            pPlayer_View6->PlayerCharacter_SetSelectedScroll(pBookForm);
         if (g_bDebugLog)
             DebugLog("Player Spell set to %s", !pSpell ? "NONE" : pSpell->GetFullName());
     }
@@ -34181,7 +34181,7 @@ public:
 };
 
 class PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern GameSettingInt g_011cdad0;
 extern GameSettingString g_011d3d54;
 
@@ -34213,7 +34213,7 @@ bool Cmd_StopWaiting_Execute(const ScriptParameter* paramInfo, const char* scrip
             else if (pPackage->GetPackType() == 7 || pPackage->GetPackType() == 1)
             {
                 Actor* pTarget = dynamic_cast<Actor*>(pActor_2->GetCurrentProcess()->GetTarget());
-                if (pTarget == (Actor*)g_thePlayer && !((PlayerStub*)g_thePlayer)->PlayerCharacter_IsPlayerFollower(pActor_2) && ((PlayerStub*)g_thePlayer)->GetFollowerCountStub() > *g_011cdad0.Int())
+                if (pTarget == (Actor*)pPlayer_View3 && !((PlayerStub*)pPlayer_View3)->PlayerCharacter_IsPlayerFollower(pActor_2) && ((PlayerStub*)pPlayer_View3)->GetFollowerCountStub() > *g_011cdad0.Int())
                 {
                     QueueUIMessage(g_011d3d54.String(), 0, 0, 0, 2.0f, false);
                 }
@@ -34245,7 +34245,7 @@ bool __cdecl Cmd_ModAmountSoldStolen_Execute(int a0, int a1, int a2, int a3, int
     {
         return false;
     }
-    ((FUN_005cdf20_Class*)_g_thePlayer)->PlayerCharacter_ModAmountSoldStolen(nOut);
+    ((FUN_005cdf20_Class*)pPlayer_View)->PlayerCharacter_ModAmountSoldStolen(nOut);
     return true;
 }
 
@@ -34646,7 +34646,7 @@ bool Cmd_SetSecuritronExpression_Execute(const ScriptParameter* parameters, cons
 }
 
 namespace fnv_005cfc50 {
-extern int DAT_011dea3c;
+extern int pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool __cdecl Script_ParseParameters(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int* out);
 
 // @fnv 0x005cfc50
@@ -34656,7 +34656,7 @@ bool __cdecl Script_ParseParameters(int a1, int a2, int a3, int a4, int a5, int 
 // pdb locals: objFlags
 bool __cdecl Cmd_AutoDisplayObjectives_Execute(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
 {
-    if (DAT_011dea3c != 0)
+    if (pPlayer_View2 != 0)
     {
         int result = 0;
         if (Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &result))
@@ -34800,7 +34800,7 @@ bool __cdecl Script_PlayMagicShader(const ScriptParameter* apParameters, const c
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, reference, apContainer, apScript, apScriptLocals, &effect, &context))
         return false;
     if (!reference)
-        reference = _g_thePlayer;
+        reference = pPlayer_View;
     TESObjectCELL* cell = (TESObjectCELL*)((BSOcclusionPlane*)reference)->GetCullResult();
     if (!((TES*)g_TES)->IsCellBuffered(cell, false))
         return true;
@@ -35059,7 +35059,7 @@ bool Script_PlayMagicEffect(const ScriptParameter* apParameters, const char* apC
  float duration = -1.0f;
  if (!Script_ParseParameters(apParameters,apCompiledParams,&auiOffset,reference,apContainer,apScript,apScriptLocals,&applied,&duration))
   return false;
- if (!reference) reference = (EffectReference*)_g_thePlayer;
+ if (!reference) reference = (EffectReference*)pPlayer_View;
  TESObjectCELL* cell = reference->FUN_008d6f30();
  if (!((TES*)g_TES)->IsCellBuffered(cell,false)) return true;
  if (!reference->v116()) {
@@ -37181,7 +37181,7 @@ struct CmdPlayer {
     CmdProcess* GetProcess();
 };
 
-extern CmdPlayer* g_pCmdPlayer;
+extern CmdPlayer* pPlayer_View4; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pCmdPlayer)
 
 bool __cdecl CmdExtractArgs(void* apParamInfo, void* apScriptData, unsigned int* apOpcodeOffset, void* apThisObj,
                             void* apContainingObj, void* apScript, void* apEventList, ...);
@@ -37208,12 +37208,12 @@ bool __cdecl Cmd_PlaceLocationMarker_Execute(void* apParamInfo, void* apScriptDa
                         &fX7, &fY5, &fZ2, szName, &iValue))
         return false;
 
-    if (g_pCmdPlayer->GetProcess()) {
+    if (pPlayer_View4->GetProcess()) {
         CmdPoint3 kPos(fX7, fY5, fZ2);
         if (CmdStrLen(szName))
-            g_pCmdPlayer->GetProcess()->FUN_005578e0(&kPos, szName, BSTestObjects_GetColor(iValue));
+            pPlayer_View4->GetProcess()->FUN_005578e0(&kPos, szName, BSTestObjects_GetColor(iValue));
         else
-            g_pCmdPlayer->GetProcess()->FUN_005578e0(&kPos, 0, BSTestObjects_GetColor(iValue));
+            pPlayer_View4->GetProcess()->FUN_005578e0(&kPos, 0, BSTestObjects_GetColor(iValue));
     }
     return true;
 }
@@ -37523,7 +37523,7 @@ public:
     virtual unsigned char GetPerkRank(BGSPerk* pkPerk, bool bTeammate);
 };
 
-extern D8B60Player* g_pkD8B60Player;
+extern D8B60Player* pPlayer_View11; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkD8B60Player)
 extern TESGlobal* g_pkD8B60Global;
 
 TESForm* D8B60LookupFormByID(unsigned int auiFormId);
@@ -37535,7 +37535,7 @@ void D8B60RefreshB();
 bool Cmd_ExitGame_Execute()
 {
     BGSPerk* pkPerk = dynamic_cast<BGSPerk*>(D8B60LookupFormByID(0xed568));
-    bool bHasRank = g_pkD8B60Player->GetPerkRank(pkPerk, false) > 0;
+    bool bHasRank = pPlayer_View11->GetPerkRank(pkPerk, false) > 0;
     g_pkD8B60Global->SetValue((float)(bHasRank ? 2 : 1));
     D8B60RefreshA();
     D8B60RefreshB();
@@ -38170,11 +38170,11 @@ bool __cdecl Cmd_SendAssaultAlarm_Execute(const ScriptParameter* parameters, con
         DialogueActor* currentActor = thisObject;
         inputActor = inputForm;
         if (!inputActor && !actor) {
-            currentActor->Actor_AttackAlarm(_g_thePlayer, 0, 1);
-            currentActor->FUN_008d8520()->SetDialogueActor(currentActor, _g_thePlayer, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
-        } else if (inputActor && inputActor != (DialogueActor*)_g_thePlayer && inputActor->FUN_008d8520()) {
-            inputActor->Actor_AttackAlarm(_g_thePlayer, 0, 1);
-            inputActor->FUN_008d8520()->SetDialogueActor(inputActor, _g_thePlayer, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+            currentActor->Actor_AttackAlarm(pPlayer_View, 0, 1);
+            currentActor->FUN_008d8520()->SetDialogueActor(currentActor, pPlayer_View, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+        } else if (inputActor && inputActor != (DialogueActor*)pPlayer_View && inputActor->FUN_008d8520()) {
+            inputActor->Actor_AttackAlarm(pPlayer_View, 0, 1);
+            inputActor->FUN_008d8520()->SetDialogueActor(inputActor, pPlayer_View, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
         } else if (actor) {
             inputActor = ((DialogueActorLookup*)&DAT_011e0e80)->ProcessLists_GetActorRefInHigh_00970b30(actor, 1, 1);
             if (inputActor) {
@@ -38190,13 +38190,13 @@ bool __cdecl Cmd_SendAssaultAlarm_Execute(const ScriptParameter* parameters, con
                             owner = ((DialogueActorLookup*)&DAT_011e0e80)->ProcessLists_GetActorRefInHigh(ownerFaction, 0);
                         }
                         if (owner) {
-                            owner->Actor_AttackAlarm(_g_thePlayer, 0, 1);
-                            inputActor->FUN_008d8520()->SetDialogueActor(inputActor, _g_thePlayer, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+                            owner->Actor_AttackAlarm(pPlayer_View, 0, 1);
+                            inputActor->FUN_008d8520()->SetDialogueActor(inputActor, pPlayer_View, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
                         }
                     }
                 } else {
-                    inputActor->Actor_AttackAlarm(_g_thePlayer, 0, 1);
-                    inputActor->FUN_008d8520()->SetDialogueActor(inputActor, _g_thePlayer, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+                    inputActor->Actor_AttackAlarm(pPlayer_View, 0, 1);
+                    inputActor->FUN_008d8520()->SetDialogueActor(inputActor, pPlayer_View, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
                 }
             }
         }
@@ -38324,7 +38324,7 @@ bool __cdecl Cmd_SetPCYoung_Execute(int a08, int a0c, int a10, int a14, int a18,
     if (!Script_ParseParameters(a08, a0c, a24, a10, a14, a18, a1c, &bResult)) {
         return false;
     }
-    ((FUN_00969820_Obj*)_g_thePlayer)->PlayerCharacter_SetPCYoung(bResult != 0);
+    ((FUN_00969820_Obj*)pPlayer_View)->PlayerCharacter_SetPCYoung(bResult != 0);
     return true;
 }
 
@@ -38983,7 +38983,7 @@ namespace fnv_005dc6a0 {
 // FUN_005dc6a0: script command handler. Runs the parser/evaluator helper with
 // the script context plus a stack out-pointer, and on success toggles the
 // global console manager flag according to whether the helper produced one.
-extern FUN_005dc710_class* DAT_011dea3c;
+extern FUN_005dc710_class* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 extern "C" bool __cdecl Script_ParseParameters(const ScriptParameter* parameters,
                                      const char* scriptData,
@@ -39012,7 +39012,7 @@ bool Cmd_SetPCCanUsePowerArmor_Execute(const ScriptParameter* parameters, const 
         return false;
     }
     bSet = (out != 0);
-    DAT_011dea3c->PlayerCharacter_SetPCCanUsePowerArmor(bSet);
+    pPlayer_View2->PlayerCharacter_SetPCCanUsePowerArmor(bSet);
     return true;
 }
 }  // namespace fnv_005dc6a0
@@ -39721,7 +39721,7 @@ struct Form5de
     Info5de* TESCasino_GetData();
 };
 
-extern Player5de* DAT_011dea3c;
+extern Player5de* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern const double DAT_010290b0;
 
 bool Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
@@ -39737,7 +39737,7 @@ bool Cmd_SetCasinoWinningsLevel_Execute(const ScriptParameter* paramInfo, const 
     Script_ParseParameters(paramInfo, scriptData, &opcodeOffsetPtr, thisObj, containingObj, scriptObj, eventList, &pForm, &iLevel);
     if (pForm)
     {
-        Node5de* pNode = DAT_011dea3c->PlayerCharacter_GetCasinoDataList();
+        Node5de* pNode = pPlayer_View2->PlayerCharacter_GetCasinoDataList();
         while (pNode && *pNode->FUN_006815c0())
         {
             if ((*pNode->FUN_006815c0())->uiKey == pForm->GetHavokWorldObjectCountInSceneGraph_0084e3a0() && iLevel >= 0 && iLevel <= 4)
@@ -40268,7 +40268,7 @@ struct Queue8d3f { void TaskQueueInterface_QueueCharacterReset3D(Target8d3f*); }
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
 Queue8d3f* __cdecl FUN_004537b0();
 FOPipboyManager* __cdecl Interface_GetPipboy();
-extern Target8d3f* DAT_011dea3c;
+extern Target8d3f* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Target8d3f {
     int unk00;
     int unk04;
@@ -40311,13 +40311,13 @@ void Target8d3f::Hook_Update3D_Execute() {
         if (AILinearTaskThreadManager_ShouldQueue3DTask()) {
             FUN_004537b0()->TaskQueueInterface_QueueCharacterReset3D(this);
         } else {
-            if (this == DAT_011dea3c) Interface_GetPipboy()->ResetNifs();
+            if (this == pPlayer_View2) Interface_GetPipboy()->ResetNifs();
             FUN_008d8520()->Clear(1);
             FUN_008d8520()->Clear(2);
             FUN_008d8520()->Clear(4);
             FUN_008d8520()->Clear(16);
             FUN_008d8520()->Reset(this);
-            if (this == DAT_011dea3c) Interface_GetPipboy()->OnMenuOpen();
+            if (this == pPlayer_View2) Interface_GetPipboy()->OnMenuOpen();
             if (!cell->FUN_0045cd60()) cell->HighProcess_SetActorHeight(0.0f);
         }
     }
@@ -40329,7 +40329,7 @@ struct FNVWipGame;
 struct FNVWipController;
 struct FNVWipResource;
 struct FNVWipAllocation;
-extern void* DAT_011dea3c;
+extern void* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_01012054;
 
 extern unsigned char UNK_005790f0;
@@ -41175,7 +41175,7 @@ struct FNVWipScreenManager {
 void FNVWipScreenManager::FollowerBarks_FollowerBarkEntry_Trigger() {
     FNVWipResource* resource = FollowerBarks_GetBarkTopicByType(handle);
     if (resource) {
-      int playback = resource->TESTopic_GetMatchingInfo(player, DAT_011dea3c);
+      int playback = resource->TESTopic_GetMatchingInfo(player, pPlayer_View2);
       if (playback) {
         if (player) {
           if (player->FUN_008d8520()) {
@@ -41183,7 +41183,7 @@ void FNVWipScreenManager::FollowerBarks_FollowerBarkEntry_Trigger() {
     unsigned char allowLoop = 1;
     {
     unsigned char loopRequested = 1;
-    void* media = dynamic_cast<TESBoundObject*>(reinterpret_cast<PlayerCharacter*>(DAT_011dea3c));
+    void* media = dynamic_cast<TESBoundObject*>(reinterpret_cast<PlayerCharacter*>(pPlayer_View2));
     unsigned char playSpecial = 0;
     int layer;
     if (resource) {
@@ -41205,7 +41205,7 @@ void FNVWipScreenManager::FollowerBarks_FollowerBarkEntry_Trigger() {
                 sound1.FUN_00ad8e60(&UNK_005790f0,player->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
                 return;
             }
-            if (reinterpret_cast<FNVWipAudio*>(DAT_011dea3c)->FUN_0094df60() || player->FUN_008d8520()->FUN_0045cd60() ||
+            if (reinterpret_cast<FNVWipAudio*>(pPlayer_View2)->FUN_0094df60() || player->FUN_008d8520()->FUN_0045cd60() ||
                 (player->GetEssential() && player->GameSettingCollection_File()==6)) {
             FNVWipGame* dialogue2 = resource->TESTopic_CreateDialogueItem(player,0,0,0,1);
             if (dialogue2) {
@@ -41665,7 +41665,7 @@ public:
 
 extern DH* g_dataHandler;
 extern TESQueuedCellManagerApi* DAT_011c9618;
-extern LLD_PlayerCharacter* _g_thePlayer;
+extern LLD_PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 void _FUN_00703da0();
 
@@ -41717,10 +41717,10 @@ bool Cmd_CenterOnWorld_Execute(const ScriptParameter* apParameters,
 
     if (pcell) {
         _FUN_00703da0();
-        _g_thePlayer->PlayerCharacter_CenterOnCell(0, reinterpret_cast<LLD_Cell*>(pcell));
+        pPlayer_View->PlayerCharacter_CenterOnCell(0, reinterpret_cast<LLD_Cell*>(pcell));
     }
 
-    *reinterpret_cast<unsigned char*>(_g_thePlayer + 0x206) = 1;
+    *reinterpret_cast<unsigned char*>(pPlayer_View + 0x206) = 1;
     return true;
 }
 }  // namespace fnv_005bd780
@@ -41980,7 +41980,7 @@ public:
     NiNode* GetNode(bool);
 };
 
-extern PC_00605d70* _g_thePlayer;
+extern PC_00605d70* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern unsigned int __tls_index;
 void _DebugLog(const char*);
 
@@ -41998,30 +41998,30 @@ bool Script_Show1stPersonFunction(
     double&,
     unsigned int&)
 {
-    if (_g_thePlayer->PlayerCharacter_Is3rdPerson())
+    if (pPlayer_View->PlayerCharacter_Is3rdPerson())
     {
-        if (_g_thePlayer->GetNode(false)->GetAppCulled_00456610())
+        if (pPlayer_View->GetNode(false)->GetAppCulled_00456610())
         {
-            _g_thePlayer->PlayerCharacter_Force3rdPerson(0);
+            pPlayer_View->PlayerCharacter_Force3rdPerson(0);
             if (FUN_005c40d0_tls.debug)
                 _DebugLog("Normal 1st person mode.");
         }
-        else if (!_g_thePlayer->GetNode(true)->GetAppCulled_00456610())
+        else if (!pPlayer_View->GetNode(true)->GetAppCulled_00456610())
         {
-            _g_thePlayer->GetNode(true)->SetAppCulled(true);
+            pPlayer_View->GetNode(true)->SetAppCulled(true);
             if (FUN_005c40d0_tls.debug)
                 _DebugLog("Normal 3rd person mode.");
         }
         else
         {
-            _g_thePlayer->GetNode(true)->SetAppCulled(false);
+            pPlayer_View->GetNode(true)->SetAppCulled(false);
             if (FUN_005c40d0_tls.debug)
                 _DebugLog("Showing 1st and 3rd person models.");
         }
     }
     else
     {
-        _g_thePlayer->PlayerCharacter_Force3rdPerson(1);
+        pPlayer_View->PlayerCharacter_Force3rdPerson(1);
         if (FUN_005c40d0_tls.debug)
             _DebugLog("Showing 1st person model in 3rd person camera.");
     }
@@ -42273,7 +42273,7 @@ bool Script_IsActorDetected(const ScriptParameter* apParameters,
 namespace fnv_005cf040 {
 
 
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 void __cdecl _FNV_Warning(const char*);
 void __cdecl SlotMachineMenu_Create(TESCasino*, int, int, int, int);
@@ -42292,7 +42292,7 @@ bool Script_ShowSlotMachineMenu(const ScriptParameter* apParameters,
                   double* afReturnValue,
                   unsigned int* auiOffset)
 {
-    if (_g_thePlayer)
+    if (pPlayer_View)
     {
         TESCasino* pCasinoObjectCur;
         int iFirstCasinoValue = 0;
@@ -42328,7 +42328,7 @@ bool Script_ShowSlotMachineMenu(const ScriptParameter* apParameters,
 }  // namespace fnv_005cf040
 
 namespace fnv_005cf0f0 {
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 void __cdecl _FNV_Warning(const char*);
 void __cdecl BlackJackMenu_Create(unsigned int, int, int, int, int);
 
@@ -42352,7 +42352,7 @@ bool __cdecl Script_ShowBlackJackMenu(
     int iOtherCasinoValue;
     int iMinWinnings;
 
-    if (_g_thePlayer)
+    if (pPlayer_View)
     {
         iFirstCasinoValue = 0;
         iOtherCasinoValue = 0;
@@ -42400,7 +42400,7 @@ public:
     void AddCard(TESCaravanCard* pkCard);
 };
 
-extern B5CF3D0Player* g_pkB5CF3D0Player;
+extern B5CF3D0Player* pPlayer_View10; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkB5CF3D0Player)
 
 bool __cdecl B5CF3D0ExtractArgs(B5CF3D0ParamInfo* pkParamInfo, B5CF3D0ScriptData* pkScriptData,
     unsigned int* puiOpcodeOffset, TESObjectREFR* pkThisObj, TESObjectREFR* pkContainingObj,
@@ -42422,7 +42422,7 @@ bool __cdecl Script_AddCardToPlayer(B5CF3D0ParamInfo* apParameters, B5CF3D0Scrip
     if (apRefObject && apRefObject->GetObjectReference()) {
         pkCard = dynamic_cast<TESCaravanCard*>(apRefObject->GetObjectReference());
         if (pkCard)
-            g_pkB5CF3D0Player->AddCard(pkCard);
+            pPlayer_View10->AddCard(pkCard);
         else
             B5CF3D0ConsolePrint("%s is not a valid CaravanCard object", static_cast<const TESForm*>(apRefObject)->GetName());
     }
@@ -42439,7 +42439,7 @@ int _FUN_007915f0(int);
 // pdb locals: icheatlevel
 bool Cmd_Shared_Execute_5cf5e0(const ScriptParameter* params, const char* scriptData, TESObjectREFR* form1, TESObjectREFR* form2, Script* script, ScriptLocals* locals, double& result, unsigned int& opcodeOffset)
 {
-    if (g_thePlayer)
+    if (pPlayer_View3)
     {
         unsigned int value = 0;
         if (!ExtractArgs(params, scriptData, &opcodeOffset, form1, form2, script, locals, &value))
@@ -42453,7 +42453,7 @@ bool Cmd_Shared_Execute_5cf5e0(const ScriptParameter* params, const char* script
 namespace fnv_005d0060 {
 
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 
 class FUN_0041ab70_shell {
@@ -42546,12 +42546,12 @@ bool Script_EquipItemFunction(
 
                 if (bDoEquipVal) {
                     actor_->Actor_QueueEquipObject(reinterpret_cast<SharedForm*>(pItem_2), 1, 0, 1, bNoUnequipA, 1);
-                    if (reinterpret_cast<void*>(actor_) == reinterpret_cast<void*>(_g_thePlayer) && !kISilent) {
+                    if (reinterpret_cast<void*>(actor_) == reinterpret_cast<void*>(pPlayer_View) && !kISilent) {
                         BSStringT<char> str;
                         str.PrintfString("%s %s.", TESFullName::GetFullName((SharedForm*)pItem_2), g_011d2a0c.FUN_00403df0());
                         QueueUIMessage(str.String(), 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_neutral.dds", 0, 2.0f, 0);
-                        reinterpret_cast<ScriptPlayerActions*>(_g_thePlayer)->PlayerCharacter_UpdatePlayer3d();
-                        reinterpret_cast<BaseProcess*>(_g_thePlayer->GetCurrentProcess())->UpdateActorAppearance(1, 0, 0);
+                        reinterpret_cast<ScriptPlayerActions*>(pPlayer_View)->PlayerCharacter_UpdatePlayer3d();
+                        reinterpret_cast<BaseProcess*>(pPlayer_View->GetCurrentProcess())->UpdateActorAppearance(1, 0, 0);
                         Interface_UpdateInventory();
                     }
                 }
@@ -42616,7 +42616,7 @@ struct GameFlags {
     void PlayerCharacter_SetCanWait(bool value);
     void PlayerCharacter_SetDisableFastTravelResetsOnCellChange(bool value);
 };
-extern GameFlags* DAT_011dea3c;
+extern GameFlags* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool __cdecl Script_ParseParameters(
     const ScriptArgs* parameters,
     const char* source,
@@ -42650,20 +42650,20 @@ bool __cdecl Cmd_EnableFastTravel_Execute(
                      script, variables, &secondFlag, &thirdFlag, &firstFlag))
         return false;
     if (secondFlag == 0) {
-        DAT_011dea3c->PlayerCharacter_SetHasScriptNotDisabledFastTravel(false);
+        pPlayer_View2->PlayerCharacter_SetHasScriptNotDisabledFastTravel(false);
         if (thirdFlag == 0)
-            DAT_011dea3c->PlayerCharacter_SetCanWait(false);
+            pPlayer_View2->PlayerCharacter_SetCanWait(false);
         else
-            DAT_011dea3c->PlayerCharacter_SetCanWait(true);
+            pPlayer_View2->PlayerCharacter_SetCanWait(true);
         if (firstFlag == 1)
-            DAT_011dea3c->PlayerCharacter_SetDisableFastTravelResetsOnCellChange(true);
+            pPlayer_View2->PlayerCharacter_SetDisableFastTravelResetsOnCellChange(true);
     } else {
-        DAT_011dea3c->PlayerCharacter_SetHasScriptNotDisabledFastTravel(true);
-        DAT_011dea3c->PlayerCharacter_SetCanWait(true);
+        pPlayer_View2->PlayerCharacter_SetHasScriptNotDisabledFastTravel(true);
+        pPlayer_View2->PlayerCharacter_SetCanWait(true);
         if (firstFlag == 1)
-            DAT_011dea3c->PlayerCharacter_SetDisableFastTravelResetsOnCellChange(true);
+            pPlayer_View2->PlayerCharacter_SetDisableFastTravelResetsOnCellChange(true);
         else
-            DAT_011dea3c->PlayerCharacter_SetDisableFastTravelResetsOnCellChange(false);
+            pPlayer_View2->PlayerCharacter_SetDisableFastTravelResetsOnCellChange(false);
     }
     return true;
 }
@@ -42694,7 +42694,7 @@ namespace fnv_005d21e0 {
 
 
 
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern ProcessLists DAT_011e0e80;
 extern __declspec(thread) unsigned char DAT_tls[0x269];
 
@@ -42731,7 +42731,7 @@ bool Script_StopMagicEffect(
         return false;
 
     if (!apRefObject)
-        apRefObject = _g_thePlayer;
+        apRefObject = pPlayer_View;
 
     if (peffectSetting && reinterpret_cast<SharedModel*>(reinterpret_cast<char*>(peffectSetting) + 0x18)->GetModelLength() > 0)
         DAT_011e0e80.AddMagicShaderHitEffect(
@@ -42821,7 +42821,7 @@ struct ScriptEventManager {
     void PlayerCharacter_AddNote(int eventId, bool allowConsoleEcho);
 };
 
-extern ScriptEventManager* DAT_011dea3c;
+extern ScriptEventManager* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern __declspec(thread) bool g_bConsoleEcho;
 
 // @fnv 0x005d5230
@@ -42845,7 +42845,7 @@ bool __cdecl Cmd_AddNote_Execute(
         return false;
     }
     if (eventId != 0) {
-        DAT_011dea3c->PlayerCharacter_AddNote(eventId, g_bConsoleEcho);
+        pPlayer_View2->PlayerCharacter_AddNote(eventId, g_bConsoleEcho);
     }
     return true;
 }
@@ -43410,7 +43410,7 @@ class ScriptParameter;
 struct PlayerMethods {
     void PlayerCharacter_CanPassTime();
 };
-extern TESObjectREFR* _g_thePlayer;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern bool __cdecl Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, int*, int*);
 extern void __cdecl Interface_CreateSleepMenu(bool);
 
@@ -43432,7 +43432,7 @@ bool __cdecl Cmd_ShowSleepWaitMenu_Execute(const ScriptParameter* parameters,
         return false;
 
     if (mode == 1)
-        reinterpret_cast<PlayerMethods*>(_g_thePlayer)->PlayerCharacter_CanPassTime();
+        reinterpret_cast<PlayerMethods*>(pPlayer_View)->PlayerCharacter_CanPassTime();
     else
         Interface_CreateSleepMenu(selected == 1);
 
@@ -43709,7 +43709,7 @@ struct XActor;
 
 class PtOp { public: NiPoint3 operator-(const NiPoint3&) const; };
 class Pt { public: float Length() const; };
-extern TESObjectREFR* DAT_011dea3c;
+extern TESObjectREFR* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern void* DAT_011dea10;
 extern float DAT_01018f5c;
 extern double DAT_01012640;
@@ -44179,8 +44179,8 @@ bool __cdecl Script_CalcLowPathToPointFunction(const ScriptParameter* apParamete
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &outA8, &outB4, &aAim)) return false;
     FUN_006f48b0 aBId;
     FUN_00502670_stand wrap8;
-    wrap8.FUN_00502670((XActor*)DAT_011dea3c);
-    PathingLocation locA6(reinterpret_cast<TESObjectREFR*>(DAT_011dea3c));
+    wrap8.FUN_00502670((XActor*)pPlayer_View2);
+    PathingLocation locA6(reinterpret_cast<TESObjectREFR*>(pPlayer_View2));
     PathingLocation aArr(reinterpret_cast<TESObjectREFR*>(apRefObject));
     if (FUN_006d4f70(&locA6, &aArr, &aBId, &wrap8, outA8 != 0))
     {
@@ -44191,7 +44191,7 @@ bool __cdecl Script_CalcLowPathToPointFunction(const ScriptParameter* apParamete
                 _DebugLog("Worldspace %s (%08x)", ((PathRef*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_04)->EditorID(), ((PathRef*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_04)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
             else
                 _DebugLog("Interior cell %s (%08x)", ((PathRef*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_08)->EditorID(), ((PathRef*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_08)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-            PathingLocation shell_(aD1x == 0 ? PathingLocation(reinterpret_cast<TESObjectREFR*>(DAT_011dea3c)) : PathingLocation(aBId.m_10.GetAt(aD1x - 1).position, (SharedCell*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_08, (TESWorldSpace*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_04));
+            PathingLocation shell_(aD1x == 0 ? PathingLocation(reinterpret_cast<TESObjectREFR*>(pPlayer_View2)) : PathingLocation(aBId.m_10.GetAt(aD1x - 1).position, (SharedCell*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_08, (TESWorldSpace*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_04));
             PathingLocation goal4(*(NiPoint3*)((S00568fa0*)aBId.m_10.GetAt(aD1x).m_00)->TESObjectREFR_GetLinkedDoorTeleportPosition(), (SharedCell*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_08, (TESWorldSpace*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_04);
             bool valid4 = true;
             if (!shell_.IsOnNavMesh(0)) valid4 = false;
@@ -44233,7 +44233,7 @@ bool __cdecl Script_CalcLowPathToPointFunction(const ScriptParameter* apParamete
                 _DebugLog("Worldspace %s (%08x)", ((PathRef*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_04)->EditorID(), ((PathRef*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_04)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
             else
                 _DebugLog("Interior cell %s (%08x)", ((PathRef*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_08)->EditorID(), ((PathRef*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_08)->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
-            PathingLocation aCur(aD1x == 0 ? PathingLocation(reinterpret_cast<TESObjectREFR*>(DAT_011dea3c)) : PathingLocation(aBId.m_10.GetAt(aD1x - 1).position, (SharedCell*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_08, (TESWorldSpace*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_04));
+            PathingLocation aCur(aD1x == 0 ? PathingLocation(reinterpret_cast<TESObjectREFR*>(pPlayer_View2)) : PathingLocation(aBId.m_10.GetAt(aD1x - 1).position, (SharedCell*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_08, (TESWorldSpace*)aBId.Object_GetIndexedValue_006a1440(aD1x)->m_04));
             PathingLocation aAng(reinterpret_cast<TESObjectREFR*>(apRefObject));
             bool aB10 = true;
             if (!aCur.IsOnNavMesh(0)) aB10 = false;
@@ -44258,19 +44258,19 @@ bool __cdecl Script_CalcLowPathToPointFunction(const ScriptParameter* apParamete
             _DebugLog("Travel %f units", (double)aE0x);
             float aBox = aBId.FUN_006f49c0();
             int aAll = TESForm_GetFormByNumericID(58);
-            float ratio = aBox / ((SpeedObj*)DAT_011dea3c)->Actor_GetCurrentSpeed();
+            float ratio = aBox / ((SpeedObj*)pPlayer_View2)->Actor_GetCurrentSpeed();
             ratio = (float)(ratio / DAT_01012640);
             ratio = ((TESGlobalValueReader*)aAll)->GetValue() * ratio;
             _DebugLog("--Total distance: %.0f units.", (double)aBox);
             _DebugLog("--Estimated Travel Time: %.2f game hours.", (double)ratio);
             if (!aBId.m_10.NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty())
             {
-                int rr = MakeLine(((PathRef*)DAT_011dea3c)->Position(), &DAT_011a9c30, ((PathRef*)aBId.m_10.GetAt(0).m_00)->Position(), &DAT_011a9c30, 1);
+                int rr = MakeLine(((PathRef*)pPlayer_View2)->Position(), &DAT_011a9c30, ((PathRef*)aBId.m_10.GetAt(0).m_00)->Position(), &DAT_011a9c30, 1);
                 ((ActivateObj*)DAT_011dea10)->FUN_00458e20(rr, DAT_01018f5c);
             }
             else
             {
-                int rr2 = MakeLine(((PathRef*)DAT_011dea3c)->Position(), &DAT_011a9c30, ((PathRef*)apRefObject)->Position(), &DAT_011a9c30, 1);
+                int rr2 = MakeLine(((PathRef*)pPlayer_View2)->Position(), &DAT_011a9c30, ((PathRef*)apRefObject)->Position(), &DAT_011a9c30, 1);
                 ((ActivateObj*)DAT_011dea10)->FUN_00458e20(rr2, DAT_01018f5c);
             }
     }
@@ -44476,7 +44476,7 @@ struct DecalReference {
     bool Actor_IsPowerBodyArmorWorn();
     DecalActorBase* FUN_004181e0();
 };
-extern DecalReference* DAT_011dea3c;
+extern DecalReference* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct DecalCamera {
     const DecalPoint* NiAVObject_GetWorldTranslate();
     DecalPoint FUN_0045bba0();
@@ -44507,7 +44507,7 @@ bool Cmd_AddDecal_Execute(const ScriptParameter* parameters,const char* data,Dec
         if(reference->GetScene()) {
             DecalScene* sceneB=reference->GetScene();
             DecalImpact* impact=0;
-            DecalWeapon* weapon=DAT_011dea3c->Actor_GetCurrentWeapon();
+            DecalWeapon* weapon=pPlayer_View2->Actor_GetCurrentWeapon();
             if(reference->IsActor()) {
                 DecalReference* actor=(DecalReference*)dynamic_cast<Actor*>((TESObjectREFR*)reference);
                 bool special=actor->Actor_IsPowerBodyArmorWorn();
@@ -44547,7 +44547,7 @@ bool Cmd_AddDecal_Execute(const ScriptParameter* parameters,const char* data,Dec
         }
     } else {
         if(DAT_011dea10->FUN_005f36f0()) effect4=DAT_011dea10->FUN_00457070();
-        else effect4=DAT_011dea3c->FUN_008d6f30();
+        else effect4=pPlayer_View2->FUN_008d6f30();
     }
     return true;
 }
@@ -45016,7 +45016,7 @@ bool Cmd_ForceFlee_Execute(const ScriptParameter* paramInfo, const char* scriptD
     TESForm* pkSecond = 0;
     if (!ExtractArgs(paramInfo, scriptData, &opcodeOffset, thisObj, containingObj, scriptObj, eventList, &pkSecond, &pkCurrentObject))
         return false;
-    if (thisObj == DAT_011dea3c) {
+    if (thisObj == pPlayer_View2) {
         return true;
     } else if (thisObj) {
         ActorAccessD09* pkActor = (ActorAccessD09*)dynamic_cast<Actor*>(thisObj);
@@ -45486,9 +45486,9 @@ public:
 };
 
 #ifdef __clang__   // clang: one name, one language linkage; this declaration takes the earlier one's
-extern "C++" TESObjectREFR* g_thePlayer __asm__("_g_thePlayer");
+extern "C++" TESObjectREFR* pPlayer_View3 __asm__("_pPlayer_View3"); // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #else
-extern "C" TESObjectREFR* g_thePlayer;
+extern "C" TESObjectREFR* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #endif
 extern float DAT_0107a214;
 extern __declspec(thread) bool bEchoConsole;
@@ -45521,7 +45521,7 @@ bool Script_SetActorRefractionFunction(const ScriptParameter* apParameters, cons
     }
 
     if (thisObj == 0) {
-        thisObj = g_thePlayer;
+        thisObj = pPlayer_View3;
     }
 
     fRefraction = BSMAX_00404010(BSMIN(fRefraction, 10.0f), 0.0f);
@@ -45536,7 +45536,7 @@ bool Script_SetActorRefractionFunction(const ScriptParameter* apParameters, cons
             f1c = 0.0f;
             f1c = BSMIN(1.0f, BSMAX_00404010(0.0f, f1c));
 
-            if (cnt > 0.0 && actor == (Actor*)g_thePlayer) {
+            if (cnt > 0.0 && actor == (Actor*)pPlayer_View3) {
                 actor->SetAlpha(1.0f);
                 actor->Unk_E1(true, DAT_0107a214);
             } else if (f1c > 0.0) {
@@ -46072,8 +46072,8 @@ bool Cmd_AddScriptPackage_Execute(const ScriptParameter* params, const char* dat
                 ((ActorDeletionQueueApi*)&DAT_011e0e80)->ProcessLists_RemoveReference(actor, actor->GetProcess()->FUN_0045cd60());
                 ((ActorDeletionQueueApi*)&DAT_011e0e80)->ProcessLists_AddReference(actor, actor->GetProcess()->FUN_0045cd60(), false, false, 0);
             }
-        } else if (actor == (ActorSV*)g_thePlayer) {
-            ((ActorSV*)g_thePlayer)->PlayerCharacter_SetAIControlledPackage(true);
+        } else if (actor == (ActorSV*)pPlayer_View3) {
+            ((ActorSV*)pPlayer_View3)->PlayerCharacter_SetAIControlledPackage(true);
         }
     }
     }
@@ -46498,7 +46498,7 @@ public:
     TagSkillClassAccess* Actor_GetClass();
 };
 
-extern void* DAT_011dea3c;
+extern void* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 int __cdecl NiStencilProperty_GetType(void);
 
 // @fnv 0x005d95d0
@@ -46534,7 +46534,7 @@ bool __cdecl Cmd_SetPlayerTagSkill_Execute(
         itagindex >= 0 &&
         itagindex < NiStencilProperty_GetType())
     {
-        ((TagSkillPlayerAccess*)DAT_011dea3c)->Actor_GetClass()->FUN_005f6e80(itagindex, eskill);
+        ((TagSkillPlayerAccess*)pPlayer_View2)->Actor_GetClass()->FUN_005f6e80(itagindex, eskill);
     }
 
     return true;
@@ -47145,7 +47145,7 @@ bool Cmd_RewardKarma_Execute(const ::ScriptParameter* a, const char* b, ::TESObj
     int karma = 0;
     if (!::ExtractArgs(a, b, h, c, d, e, f, &karma))
         return false;
-    reinterpret_cast<RewardKarmaPlayerView*>(::_g_thePlayer)->PlayerCharacter_RewardKarma(karma);
+    reinterpret_cast<RewardKarmaPlayerView*>(::pPlayer_View)->PlayerCharacter_RewardKarma(karma);
     return true;
 }
 
@@ -47381,7 +47381,7 @@ extern "C" bool __cdecl Cmd_SetLevel_Execute(const ::ScriptParameter* params, co
         if (!Script_ParseParameters(params, scriptData, &offset, thisObj, containingObj, script, locals, &level, &useCalc, &iMin, &iMax))
             return false;
         if (actor->v360()) {
-            SetLevelProgressionView* thing = reinterpret_cast<SetLevelPlayerView*>(::g_thePlayer)->GetCharacterProgressionInfo();
+            SetLevelProgressionView* thing = reinterpret_cast<SetLevelPlayerView*>(::pPlayer_View3)->GetCharacterProgressionInfo();
             thing->FUN_008d5300(level);
         } else {
             base->baseData.FUN_0047dfe0((unsigned short)level);
@@ -47561,7 +47561,7 @@ void ShowCaravanMenu(TalkRef* apNPCChallenger, void* apNPCDeck, int aiDiffLevel,
 // pdb locals: pDeck, pmob, pactor, iDiffLevel, fBetPerc, ptalkActi
 bool Script_ShowCaravanMenu(const ScriptParameter* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, double& afReturnValue, unsigned int* auiOffset)
 {
-    if (g_thePlayer) {
+    if (pPlayer_View3) {
         void* card3 = 0;
         TalkRef* ref = 0;
         TalkRef* target2 = 0;
@@ -47571,7 +47571,7 @@ bool Script_ShowCaravanMenu(const ScriptParameter* apParameters, const char* apC
             _FNV_Warning("Invalid Parameters used in script ShowCaravanMenu ");
             return true;
         }
-        if (apRefObject && apRefObject != (TESObjectREFR*)g_thePlayer && card3) {
+        if (apRefObject && apRefObject != (TESObjectREFR*)pPlayer_View3 && card3) {
             if (((TalkRef*)apRefObject)->IsActorRef()) {
                 ref = (TalkRef*)apRefObject;
             } else {
@@ -47936,7 +47936,7 @@ struct RemoveScriptPackagePlayerView {
     void PlayerCharacter_SetAIControlledPackage(bool);
     RemoveScriptPackageAnimationView* FUN_00950a60(bool) const;
 };
-extern void* DAT_011dea3c;
+extern void* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool __cdecl Script_SetActionFlag(RemoveScriptPackageView*, RemoveScriptPackageDataView*, unsigned int);
 
 // @fnv 0x005cc7c0
@@ -47958,10 +47958,10 @@ extern "C" bool __cdecl Cmd_RemoveScriptPackage_Execute(const ::ScriptParameter*
                 ((RemoveScriptPackageActorView*)pActor)->FUN_008d8520()->Slot9(pActor, true);
             }
         }
-        if ((void*)pActor == DAT_011dea3c) {
-            ((RemoveScriptPackagePlayerView*)DAT_011dea3c)->PlayerCharacter_SetAIControlledPackage(false);
-            ((RemoveScriptPackagePlayerView*)DAT_011dea3c)->FUN_00950a60(true)->Animation_SpecialIdleFree(true, false);
-            ((RemoveScriptPackagePlayerView*)DAT_011dea3c)->FUN_00950a60(false)->Animation_SpecialIdleFree(true, false);
+        if ((void*)pActor == pPlayer_View2) {
+            ((RemoveScriptPackagePlayerView*)pPlayer_View2)->PlayerCharacter_SetAIControlledPackage(false);
+            ((RemoveScriptPackagePlayerView*)pPlayer_View2)->FUN_00950a60(true)->Animation_SpecialIdleFree(true, false);
+            ((RemoveScriptPackagePlayerView*)pPlayer_View2)->FUN_00950a60(false)->Animation_SpecialIdleFree(true, false);
         }
     }
     return true;

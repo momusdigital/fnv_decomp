@@ -297,7 +297,7 @@ struct ObstacleManager
     void Open(Ref*);
     void Close(Ref*);
 };
-extern Ref* player;
+extern Ref* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: player)
 extern EventSetting setting;
 bool ProcessEvent(Ref*, SequenceEvent*);
 int CompareEvent(const char*, const char*);
@@ -327,8 +327,8 @@ void __cdecl BGSOpenCloseForm_HandleAnimEnd(Ref* apAnimRef, SequenceEvent* apEnd
                 if (openHandler)
                     openHandler->Open(apAnimRef, openTarget);
                 apAnimRef->Extra()->ExtraDataList_SetOpenCloseActivateRef(0);
-                if (openTarget == player && openHandler && openHandler->IsSpecial())
-                    player->Reset(false);
+                if (openTarget == pPlayer && openHandler && openHandler->IsSpecial())
+                    pPlayer->Reset(false);
             }
             if (*setting.Bool() && apAnimRef->Base()->GetFormType() == 28)
             {

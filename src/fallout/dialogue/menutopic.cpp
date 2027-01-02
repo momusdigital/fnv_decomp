@@ -111,7 +111,7 @@ bool TopicMenuController::Initialize(MobileObject* apSpeaker, TESTopic* apForceG
     if (locals.topic)
     {
         locals.info = locals.topic->FindMatchingTopicInfo(locals.dispositionFailure, (MobileObject*)m_pDialogueSpeaker,
-                                                          g_thePlayer);
+                                                          pPlayer);
         if (locals.info)
         {
             locals.quest = locals.topic->GetParentQuest(locals.info);
@@ -175,7 +175,7 @@ MenuTopic::MenuTopic(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo,
         {
             locals.refusalTopic = TESTopic::GetAudioBackendData((DIALOGUE_TYPE)6, 12);
             locals.refusalInfo =
-                locals.refusalTopic ? locals.refusalTopic->FindMatchingTopicInfo(apSpeaker, g_thePlayer) : 0;
+                locals.refusalTopic ? locals.refusalTopic->FindMatchingTopicInfo(apSpeaker, pPlayer) : 0;
             if (locals.refusalInfo)
             {
                 pInfo = locals.refusalInfo;
@@ -186,7 +186,7 @@ MenuTopic::MenuTopic(TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo,
         }
         else
             m_bIsRefusal = apInfo->IsRefusal();
-        if (((Actor*)g_thePlayer)->GetActorValue((ActorValue::Index)9) <= *g_011d0dc8.Int() &&
+        if (((Actor*)pPlayer)->GetActorValue((ActorValue::Index)9) <= *g_011d0dc8.Int() &&
             apTopic->HasDummyPrompt())
             m_kPrompt.Set(apTopic->GetDummyPrompt());
         else if (apInfo->HasPrompt())
@@ -456,7 +456,7 @@ void FUN_0083ec30_shell::MenuTopicManager_LoadNextTopicList()
         bool bIsChoice = pMenuTopicEntry->IsChoice();
         BSSimpleList<TESTopic*>* pList = bIsChoice
                                              ? pMenuTopicEntry->GetTopicInfo()->GetConversationData()->GetLinkToList()
-                                             : ((FUN_00464e30_shell*)g_thePlayer)->GetSelfOffset6A8();
+                                             : ((FUN_00464e30_shell*)pPlayer)->GetSelfOffset6A8();
         TESTopic* pTopic = pMenuTopicEntry->GetAudioBackendData();
         if (pList)
         {
@@ -760,7 +760,7 @@ void FUN_0083ed50_shell::BuildMenuTopics(BSSimpleList<TESTopic*>* apList, bool a
             continue;
 
         int iTypeValue = ((FUN_0083f0d0_shell*)pTopic)->TESTopic_GetDummyNodeState();
-        if (((Actor*)g_thePlayer)->GetActorValue((ActorValue::Index)9) <= *g_011d0dc8.Int())
+        if (((Actor*)pPlayer)->GetActorValue((ActorValue::Index)9) <= *g_011d0dc8.Int())
         {
             if (iTypeValue == 3)
                 continue;
@@ -786,7 +786,7 @@ void FUN_0083ed50_shell::BuildMenuTopics(BSSimpleList<TESTopic*>* apList, bool a
 
         bool bChoice = false;
         TESTopicInfo* pInfo =
-            ((FUN_00619df0_shell*)pTopic)->GetMatchingInfo(&bChoice, m_pDialogueSpeaker, g_thePlayer, 0, apPreviousTopic, 0);
+            ((FUN_00619df0_shell*)pTopic)->GetMatchingInfo(&bChoice, m_pDialogueSpeaker, pPlayer, 0, apPreviousTopic, 0);
         if (pInfo)
         {
             TESQuest* pQuest4 = ((FUN_00619df0_shell*)pTopic)->FindQuestForTopicInfo(pInfo);
@@ -1292,8 +1292,8 @@ bool Mgr::MenuTopicManager_DoSpeechChallengeCheck(MenuTopic* pSpeechTopic)
 {
     if (pSpeechTopic && ((InfoShell*)pSpeechTopic->GetTopicInfo())->IsChallengeFlagSet())
     {
-        int iChance2 = GamePlayFormulas_GetSpeechChallengeChance(((Actor*)g_thePlayer)->GetActorValueFloatByIndex(0x2b),
-                                            m_pDialogueSpeaker->v64() ? (float)m_pDialogueSpeaker->v209(g_thePlayer, 0)
+        int iChance2 = GamePlayFormulas_GetSpeechChallengeChance(((Actor*)pPlayer)->GetActorValueFloatByIndex(0x2b),
+                                            m_pDialogueSpeaker->v64() ? (float)m_pDialogueSpeaker->v209(pPlayer, 0)
                                                                       : *g_011d0a24.Float(),
                                             ((InfoShell*)pSpeechTopic->GetTopicInfo())->FUN_0061f2b0());
         int iRoll5 = DialogueRandom() % 100;
@@ -1304,7 +1304,7 @@ bool Mgr::MenuTopicManager_DoSpeechChallengeCheck(MenuTopic* pSpeechTopic)
             char _flag;
             TESTopic* pT2 = GetTopicSubTypeName(0, 0xb);
             TESTopicInfo* pInfo = ((TopicShell*)pT2)
-                                      ->GetMatchingInfo(&_flag, m_pDialogueSpeaker, g_thePlayer, 0,
+                                      ->GetMatchingInfo(&_flag, m_pDialogueSpeaker, pPlayer, 0,
                                                      ((ProcShell*)pSpeechTopic)->GetProcessLevel(), 0);
             if (!pInfo)
             {
@@ -1333,7 +1333,7 @@ bool Mgr::MenuTopicManager_DoSpeechChallengeCheck(MenuTopic* pSpeechTopic)
                 FUN_0083e370(1);
             }
             if (m_pDialogueSpeaker->v64())
-                m_pDialogueSpeaker->v280(g_thePlayer, GamePlayFormulas_GetSpeechFailPenalty(iChance2));
+                m_pDialogueSpeaker->v280(pPlayer, GamePlayFormulas_GetSpeechFailPenalty(iChance2));
         }
         else
         {

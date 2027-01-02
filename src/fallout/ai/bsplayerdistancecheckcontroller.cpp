@@ -219,7 +219,7 @@ struct Manager
     virtual void v7c();
     virtual ItemRef* v1f4(ItemHandle* out, void* h);
 };
-extern Manager* DAT_011dea3c;
+extern Manager* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 DoorSpawnRequest* __cdecl NiObject_DynamicCast(char* tag, void* owner);
 
 // @fnv 0x008d1670
@@ -230,7 +230,7 @@ void BSPlayerDistanceCheckController::UpdateDoorSpawn(unsigned int UpdateData)
 {
     DoorSpawnRequest* req;
     ItemHandle handle;
-    if (NiControllerSequence_GetLastTime() < DAT_01012060 || !GetField38() || DAT_011dea3c == 0)
+    if (NiControllerSequence_GetLastTime() < DAT_01012060 || !GetField38() || pPlayer == 0)
     {
     }
     else
@@ -238,7 +238,7 @@ void BSPlayerDistanceCheckController::UpdateDoorSpawn(unsigned int UpdateData)
         req = NiObject_DynamicCast((char*)&DAT_011f4280, m_pkTarget);
         if (req != 0)
         {
-            DAT_011dea3c->v1f4(&handle, req->NiAVObject_GetWorldTranslate())->SubtractIntoVector();
+            pPlayer->v1f4(&handle, req->NiAVObject_GetWorldTranslate())->SubtractIntoVector();
             if (handle.FUN_00457990() < NiControllerSequence_GetLastTime())
             {
                 pfnCallback(req);

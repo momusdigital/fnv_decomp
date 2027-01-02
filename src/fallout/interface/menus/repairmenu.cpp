@@ -288,7 +288,7 @@ float GamePlayFormulas_GetRepairedCondition(void* aiRepairSkill, float afConditi
 float BSMIN(float a, float b);
 
 extern HealthOwner* DAT_011da760;
-extern PlayerStub* g_thePlayer;
+extern PlayerStub* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x007b57f0
 // pdb: RepairMenu::InitFunc | RepairMenu.obj | debug, object-file gap fill, medium
@@ -309,7 +309,7 @@ void UpdateRepairTile(RepairTile* apTile, HealthOwner* apItem)
     float fRepairHealth = DAT_011da760->GetHealthPercent(true);
     float fResult = 0.0f;
     int iOut = -1;
-    fResult = GamePlayFormulas_GetRepairedCondition(g_thePlayer->skills.GetSkill(0x27), fRepairHealth, fHealthPercent, &iOut) / 100.0;
+    fResult = GamePlayFormulas_GetRepairedCondition(pPlayer_View->skills.GetSkill(0x27), fRepairHealth, fHealthPercent, &iOut) / 100.0;
     fResult = BSMIN(fResult, 1.0f);
     apTile->SetFloat(0x1004, fResult, true);
 }
@@ -417,7 +417,7 @@ extern int DAT_011da74c;
 extern RepairString DAT_011d2c7c;
 extern RepairString DAT_011d396c;
 extern RepairString DAT_011d20c4;
-extern RepairHud* DAT_011dea3c;
+extern RepairHud* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern const double DAT_01017a40;
 extern const double DAT_01012060;
 extern const char DAT_01047008[];
@@ -506,7 +506,7 @@ void __cdecl RepairMenu_InitRepairMenu(int apBrokenItem)
         reinterpret_cast<RepairTile*>(DAT_011da75c->pTiles[0])
             ->FUN_00700320(
                 DAT_011da754,
-                reinterpret_cast<RepairHud*>(reinterpret_cast<char*>(DAT_011dea3c) + 0xa4)->FUN_0066ef20(0x27));
+                reinterpret_cast<RepairHud*>(reinterpret_cast<char*>(pPlayer) + 0xa4)->FUN_0066ef20(0x27));
         if (apBrokenItem && InterfaceManager_Has360Controller())
         {
             reinterpret_cast<RepairManager*>(
@@ -638,7 +638,7 @@ struct AudioPlaybackHandle
 };
 AudioMgr_BSAudio* GetAudio();
 // The player singleton at 0x011dea3c uses RemoveItem (slot 0x5f) and Update (slot 0xf1).
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void UpdateRepair(int);
 void UpdateEquip();
 void PlayMenu(int);
@@ -678,7 +678,7 @@ void FUN_007b5b40_cls::HandleRepairMenuAction(int aiID, ClickTile* apTarget)
                 ItemStub* item5 = list.Selected();
                 int base = item5->GetForm() ? *item5->GetForm()->GetBase() : 0;
                 DoRepair(item5);
-                DAT_011dea3c->RemoveItem(reinterpret_cast<TESForm*>(item5->GetObject()), reinterpret_cast<ExtraDataList*>(base), 1, 0, 0, 0, 0, 0, 1, 0);
+                pPlayer->RemoveItem(reinterpret_cast<TESForm*>(item5->GetObject()), reinterpret_cast<ExtraDataList*>(base), 1, 0, 0, 0, 0, 0, 1, 0);
                 GetAudio()->GetSoundByEditorID("UIRepairWeapon", 0x121, 0).Play();
                 list.ListBox_ItemChange_RemoveItem(list.SelectedIndex());
                 if (list.Count() == 1 || DAT_011da760->GetHealthPercent(true) >= 99.0)
@@ -687,7 +687,7 @@ void FUN_007b5b40_cls::HandleRepairMenuAction(int aiID, ClickTile* apTarget)
                     UpdateRepair(0);
                 if (item5->Equipped(false))
                 {
-                    DAT_011dea3c->Update();
+                    pPlayer->Update();
                     UpdateEquip();
                 }
             }
@@ -735,7 +735,7 @@ void __cdecl FUN_004d5c60(int);
 void RepairMenu::ApplyRepair(void* apSparePart)
 {
     float repairVal = 0.0f;
-    repairVal = GamePlayFormulas_GetRepairedCondition(g_thePlayer->skills.GetSkill(39), DAT_011da760->GetHealthPercent(true),
+    repairVal = GamePlayFormulas_GetRepairedCondition(pPlayer_View->skills.GetSkill(39), DAT_011da760->GetHealthPercent(true),
                                     static_cast<HealthOwner*>(apSparePart)->GetHealthPercent(true), 0) /
                 100.0;
     repairVal = BSMIN(repairVal, 1.0f);
@@ -745,7 +745,7 @@ void RepairMenu::ApplyRepair(void* apSparePart)
     else
         repairVal *= FUN_004873d0(((RepairInventoryItem*)DAT_011da760)->FUN_0044ddc0());
     RepairInventoryItem* entryTmp =
-        FUN_004bf220(g_thePlayer)->FUN_004bfba0(((RepairInventoryItem*)DAT_011da760)->FUN_0044ddc0(), true, false);
+        FUN_004bf220(pPlayer_View)->FUN_004bfba0(((RepairInventoryItem*)DAT_011da760)->FUN_0044ddc0(), true, false);
     ExtraDataList* extra7 = ((RepairInventoryItem*)DAT_011da760)->Modelloader_GetReferencedThis()
                                 ? ((RepairInventoryItem*)DAT_011da760)->Modelloader_GetReferencedThis()->FUN_006815c0()
                                 : 0;
@@ -1063,7 +1063,7 @@ extern Setting gSystemLocaleState;
 extern Setting g_011d4378, g_011d4030, g_011d4da4, g_011d1f2c, g_011d29f4;
 extern Item* selectedItem;
 extern RepairMenu* repairView;
-extern void* playerObject;
+extern void* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: playerObject)
 extern int DAT_011da748, DAT_011da74c;
 float RoundHealth(float);
 int CompareText(const char*, const char*);
@@ -1083,7 +1083,7 @@ void __cdecl RepairMenu_Update()
     ItemNode selectedExtra;
     {
         Changes* c;
-        c = Changes::GetOrAddInventoryChanges(playerObject);
+        c = Changes::GetOrAddInventoryChanges(pPlayer);
         c->InventoryChanges_GetRepairItemGroup(selectedItem->Form(), &selectedExtra);
     }
     for (ItemNode* node = &selectedExtra; node && node->Head(); node = node->Next())

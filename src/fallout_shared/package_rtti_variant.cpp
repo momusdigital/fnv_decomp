@@ -66,7 +66,7 @@ struct Lists
 };
 extern Lists gLists;
 extern Setting g_011cd808;
-extern A* player;
+extern A* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: player)
 struct Proc
 {
     virtual void ReportDiagnostic();
@@ -860,7 +860,7 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
         }
         else if (apActor)
         {
-            if (apActor == player && player->GetByteAt7C4())
+            if (apActor == pPlayer && pPlayer->GetByteAt7C4())
             {
                 process->Respond(this, apActor, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
                 return;
@@ -896,7 +896,7 @@ void A::Actor_InitiateAlarm(A* apCrime, int aiProcedureIndex, bool abSendAlarm, 
     if (apCrime && GetClass()->IsGuard())
     {
         apCrime->FUN_008bf4e0(1);
-        if (apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->IsActor() && apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0() != player &&
+        if (apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->IsActor() && apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0() != pPlayer &&
             !apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->Actor_IsInCombat() && apCrime->GetHavokWorldObjectCountInSceneGraph_0084e3a0()->TESObjectREFR_GetRefPersists_005653d0())
         {
             A* locationX;

@@ -161,7 +161,7 @@ struct Global
     int __thiscall PlayerCharacter_GetGrabObject();
 };
 
-extern Global* g_pGlobalDea3c;
+extern Global* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pGlobalDea3c)
 int __cdecl hkpGetRigidBody(void* p);
 
 struct ProxyUpdate
@@ -200,7 +200,7 @@ void ProxyUpdate::bhkCharacterListenerSpell_processConstraintsCallback(Owner1* a
         else
         {
             int iResult4 = this->bhkCharacterListenerSpell_GetObjectREFR(pNode->m_48);
-            if (iResult4 != 0 && iResult4 == g_pGlobalDea3c->PlayerCharacter_GetGrabObject())
+            if (iResult4 != 0 && iResult4 == pPlayer->PlayerCharacter_GetGrabObject())
             {
                 ((ItemSub*)&item->unk10)->SetValue(this->bhkCharacterProxy_GethkLinearVelocity());
                 Vec16 t;

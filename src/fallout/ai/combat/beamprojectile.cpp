@@ -573,7 +573,7 @@ struct Controller
     virtual void method289();
     virtual void Action(int);
 };
-extern Controller* DAT_011dea3c;
+extern Controller* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Setting DAT_011cecdc;
 void FUN_004d5c60(int);
 struct BeamEffect
@@ -815,7 +815,7 @@ bool BeamEffect::Projectile_DisarmPlacedExplosives(int apActionActor, bool abSil
                 {
                     FUN_004d5c60(11);
                     if (*DAT_011cecdc.Setting_Int() > 0)
-                        DAT_011dea3c->Action(*DAT_011cecdc.Setting_Int());
+                        pPlayer->Action(*DAT_011cecdc.Setting_Int());
                 }
             }
         }

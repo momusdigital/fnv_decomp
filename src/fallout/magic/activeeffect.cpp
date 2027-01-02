@@ -584,7 +584,7 @@ struct TSL_008c48d0
 bool __cdecl IsConditionMet();
 int __cdecl MagicSystem_CheckEffectFlares(EffectSetting*);
 struct PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 class EffectItemListFoodQuery
 {
@@ -610,7 +610,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
         bool bpermanent = TSL_008c48d0::RemoveSpell(m_eSpellType);
         if (!bEffectFlag && !bWasPlaying && bActive)
         {
-            if (ptargetStatsObject == (TESObjectREFR*)g_thePlayer && ActiveeffectInterfaceView::IsSaveLoadActive())
+            if (ptargetStatsObject == (TESObjectREFR*)pPlayer && ActiveeffectInterfaceView::IsSaveLoadActive())
                 AddFlags(0x20);
             else
                 StartSound();
@@ -637,7 +637,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
                                 : (ppotion ? ((EffectItemListFoodQuery*)(reinterpret_cast<char*>(ppotion) + (offsetof(MagicItemObject, m_iEffectCount) - offsetof(EffectItemList, m_iEffectCount))))->HasFoodEffect() : false);
                         if (!bisFood)
                         {
-                            if (ptargetStatsObject == (TESObjectREFR*)g_thePlayer && ActiveeffectInterfaceView::IsSaveLoadActive())
+                            if (ptargetStatsObject == (TESObjectREFR*)pPlayer && ActiveeffectInterfaceView::IsSaveLoadActive())
                             {
                                 AddFlags(0x40);
                             }
@@ -676,7 +676,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
             {
                 bool bdeferredHitEffect = HasFlag(0x40);
                 bool bdeferredSound = HasFlag(0x20);
-                if ((bdeferredHitEffect || bdeferredSound) && ptargetStatsObject == (TESObjectREFR*)g_thePlayer &&
+                if ((bdeferredHitEffect || bdeferredSound) && ptargetStatsObject == (TESObjectREFR*)pPlayer &&
                     !ActiveeffectInterfaceView::IsSaveLoadActive())
                 {
                     if (bdeferredHitEffect)

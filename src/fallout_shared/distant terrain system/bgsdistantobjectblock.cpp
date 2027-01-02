@@ -1086,7 +1086,7 @@ struct S_006f6370_Player
 };
 
 extern S_006f6370_Streamer* DAT_01202d98;
-extern S_006f6370_Player* DAT_011dea3c;
+extern S_006f6370_Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct S_006f6370_Mgr
 {
@@ -1126,7 +1126,7 @@ void S_006f6370_Mgr::ResetAndCreateTask(TESWorldSpace* world, int level, short x
         DAT_01202d98->BSTaskManager_CancelTask(unk1c, 0);
         unk1c = 0;
     }
-    unk18 = (S_006f6370_Obj*)new BGSDistantObjectBlockLoadTask(this, world, x, y, (void*)level, DAT_011dea3c->GetByteAtOffset(), 0, 0);
+    unk18 = (S_006f6370_Obj*)new BGSDistantObjectBlockLoadTask(this, world, x, y, (void*)level, pPlayer->GetByteAtOffset(), 0, 0);
     unk28 = 0;
     unk18->vf20();
     unk20 = 0;
@@ -1870,7 +1870,7 @@ struct TaskPlayer
 {
     bool GetByteAtOffset();
 };
-extern TaskPlayer* g_thePlayer_011dea3c;
+extern TaskPlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer_011dea3c)
 
 void __cdecl BGSDistantObjectBlock_BuildBlockFileNameHighPriority(char* pcPath, int iWorld, int iLevel, unsigned short usX, unsigned short usY);
 void __cdecl BGSDistantObjectBlock_BuildBlockFileName(char* pcPath, int iWorld, int iLevel, unsigned short usX, unsigned short usY);
@@ -1890,7 +1890,7 @@ BGSDistantObjectBlockLoadTask::BGSDistantObjectBlockLoadTask(int apBlock, int ap
     char acPath[0x104];
     if (!abStingerVersion)
     {
-        if (!abPostApocalypse && !g_thePlayer_011dea3c->GetByteAtOffset())
+        if (!abPostApocalypse && !pPlayer_View->GetByteAtOffset())
         {
             if (abHighPriority)
                 BGSDistantObjectBlock_BuildBlockFileNameHighPriority(acPath, (int)pWorldSpace, aiLevel, (unsigned short)aiX, (unsigned short)aiY);

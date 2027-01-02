@@ -10,7 +10,7 @@ ScriptFunctionInfo* GetFunctionByOpcode(SCRIPT_OUTPUT output);
 
 int BSstricmp(const char*, const char*);
 void* __cdecl operator new(unsigned int);
-extern TESForm* g_thePlayer;
+extern TESForm* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #include "../../include/BSSimpleList.h"
 struct ScriptInfo
 {
@@ -87,7 +87,7 @@ bool CStringArgument::ScriptCompileData_GetReferencedObject(ScriptToken* apCurre
         {
             if (!BSstricmp(apCurrentWord->name, "Player"))
             {
-                reference->pForm = g_thePlayer;
+                reference->pForm = pPlayer;
                 result = true;
             }
             if (!result)

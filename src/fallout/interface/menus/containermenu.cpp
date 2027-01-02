@@ -61,7 +61,7 @@ bool __fastcall RefreshHudTargetDisplay(HUDMainMenu* hud);
 
 
 extern ContainerMenu* DAT_011d93f8;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern int DAT_011f2250;
 extern const char DAT_01072278[];
 extern void __cdecl DialogMenu_ServiceEnd(int);
@@ -485,7 +485,7 @@ void ContainerMenu::Close()
                 ((CloseVirtualSlots*)DAT_011d93f8->m_pContainer)->IsActor() ? DAT_011d93f8->m_pContainer : 0;
             if (!actor && DAT_011d93f8->m_iStolenItemCount > 0)
             {
-                ((Actor*)g_thePlayer)
+                ((Actor*)pPlayer_View)
                     ->StealAlarm(DAT_011d93f8->m_pContainer, 0, 0, DAT_011d93f8->m_iStolenItemCount,
                                  DAT_011d93f8->m_pContainer->GetOwner());
             }
@@ -494,7 +494,7 @@ void ContainerMenu::Close()
         }
         case 4:
             if (!RefreshHudTargetDisplay(reinterpret_cast<HUDMainMenu*>(&DAT_011f2250)))
-                ((CloseVirtualSlots*)g_thePlayer)->vfn_340(9);
+                ((CloseVirtualSlots*)pPlayer_View)->vfn_340(9);
             break;
         case 3: {
             bool processContainer = false;
@@ -533,8 +533,8 @@ void ContainerMenu::Close()
         ((BSSimpleList<ActorCause*>*)&DAT_011d93f8->m_kContainerItems)->RemoveAll();
         (*(Tile**)((char*)DAT_011d93f8 + 4))->Set(0x1772, 1);
         DAT_011d93f8->LoadMenuData();
-        if (((CloseVirtualSlots*)((Actor*)g_thePlayer)->GetProcess())->vfn_474(true))
-            g_thePlayer->UpdatePlayerControls();
+        if (((CloseVirtualSlots*)((Actor*)pPlayer_View)->GetProcess())->vfn_474(true))
+            pPlayer_View->UpdatePlayerControls();
         HUDMainMenu_RefreshInfoForRef();
     }
 }
@@ -725,7 +725,7 @@ bool IsRefBaseObjectUnplayable(RefEx* apRef)
         {
             bResult =
                 GetAmmunitionList(reinterpret_cast<BGSAmmoForm*>(
-                    reinterpret_cast<char*>(g_thePlayer->GetActiveWeapon()) +
+                    reinterpret_cast<char*>(pPlayer_View->GetActiveWeapon()) +
                     offsetof(TESObjectWEAP, m_pAmmo) - offsetof(BGSAmmoForm, m_pAmmo)))
                     ->GetConditionIndex(pObject) < 0;
         }
@@ -865,7 +865,7 @@ struct ExpectedReference
 {
     bool FUN_004997b0();
 };
-extern ExpectedReference* DAT_011dea3c;
+extern ExpectedReference* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 // @fnv 0x0075d510
 // pdb: ContainerMenu::IsPlacingMine | ContainerMenu.obj | retail, upstream name already matches, high
 // pdb params: apItem, apRefFrom, apRefTo
@@ -876,7 +876,7 @@ bool ContainerMenu::IsPlacingMine(InventoryEntry* apItem, ExpectedReference* apR
 {
     if (m_eContainerMenuMode == 2 &&
         m_pCurrentList == &m_kFirstItemChangeList &&
-        apRefFrom == DAT_011dea3c && DAT_011dea3c->FUN_004997b0() && reinterpret_cast<Actor*>(apRefTo)->IsActor() && !reinterpret_cast<Actor*>(apRefTo)->HasHealth(false) &&
+        apRefFrom == pPlayer && pPlayer->FUN_004997b0() && reinterpret_cast<Actor*>(apRefTo)->IsActor() && !reinterpret_cast<Actor*>(apRefTo)->HasHealth(false) &&
         !reinterpret_cast<Actor*>(apRefTo)->GetIsChildSize(false) && apItem->FUN_0044ddc0()->FUN_00401170() == 0x28 &&
         reinterpret_cast<ActiveList*>(&m_kContainerItems)->FUN_008256d0())
     {
@@ -1749,8 +1749,8 @@ void ContainerItemTransfer::ContainerMenu_SwitchContainer(void* apTile, Entry_00
     if (!apItem || !apTile)
         return;
     Ref_0075d6b0* from4 = (m_pCurrentList == &m_kFirstItemChangeList) ? (Ref_0075d6b0*)m_pContainer
-                                                                                : (Ref_0075d6b0*)DAT_011dea3c;
-    Ref_0075d6b0* to8 = (m_pCurrentList == &m_kFirstItemChangeList) ? (Ref_0075d6b0*)DAT_011dea3c
+                                                                                : (Ref_0075d6b0*)pPlayer;
+    Ref_0075d6b0* to8 = (m_pCurrentList == &m_kFirstItemChangeList) ? (Ref_0075d6b0*)pPlayer
                                                                               : (Ref_0075d6b0*)m_pContainer;
     bool ok = IsPlacingMine(reinterpret_cast<InventoryEntry*>(apItem), reinterpret_cast<ExpectedReference*>(to8), reinterpret_cast<ActorView*>(from4));
     XList_0075d6b0* extra = apItem->Modelloader_GetReferencedThis() ? *apItem->Modelloader_GetReferencedThis()->FUN_006815c0() : 0;
@@ -1764,7 +1764,7 @@ void ContainerItemTransfer::ContainerMenu_SwitchContainer(void* apTile, Entry_00
     if (extra && extra->ExtraDataList_GetItemDropper() && !extra->ExtraDataList_GetItemDropper()->FUN_00440da0() &&
         !extra->ExtraDataList_GetItemDropper()->FUN_00440d80())
     {
-        ((Ref_0075d6b0*)DAT_011dea3c)->FUN_3d0(extra->ExtraDataList_GetItemDropper(), 1, 0);
+        ((Ref_0075d6b0*)pPlayer)->FUN_3d0(extra->ExtraDataList_GetItemDropper(), 1, 0);
         return;
     }
     if (m_eContainerMenuMode == 4)
@@ -1776,19 +1776,19 @@ void ContainerItemTransfer::ContainerMenu_SwitchContainer(void* apTile, Entry_00
             XList_0075d6b0* x4 = nodeB ? *nodeB->FUN_006815c0() : 0;
             int n7 = x4 ? x4->ExtraDataList_GetCount() : remaining;
             n7 = MinInt(n7, remaining);
-            if (from4 == (Ref_0075d6b0*)DAT_011dea3c)
+            if (from4 == (Ref_0075d6b0*)pPlayer)
             {
-                Entry_0075d6b0* movedB = ((Ref_0075d6b0*)DAT_011dea3c)->PlayerCharacter_RemoveRockItAmmo(apItem->FUN_0044ddc0(), x4, n7, 1);
-                ((Ref_0075d6b0*)DAT_011dea3c)
+                Entry_0075d6b0* movedB = ((Ref_0075d6b0*)pPlayer)->PlayerCharacter_RemoveRockItAmmo(apItem->FUN_0044ddc0(), x4, n7, 1);
+                ((Ref_0075d6b0*)pPlayer)
                     ->FUN_190(movedB->FUN_0044ddc0(),
                               movedB->Modelloader_GetReferencedThis() ? *movedB->Modelloader_GetReferencedThis()->FUN_006815c0() : 0,
                               movedB->FUN_00726070());
                 delete movedB;
                 nodeB = apItem->Modelloader_GetReferencedThis();
             }
-            else if (to8 == (Ref_0075d6b0*)DAT_011dea3c)
+            else if (to8 == (Ref_0075d6b0*)pPlayer)
             {
-                ((Ref_0075d6b0*)DAT_011dea3c)->PlayerCharacter_AddRockItAmmo(apItem->FUN_0044ddc0(), x4, n7);
+                ((Ref_0075d6b0*)pPlayer)->PlayerCharacter_AddRockItAmmo(apItem->FUN_0044ddc0(), x4, n7);
                 to8->FUN_17c(apItem->FUN_0044ddc0(), x4, n7, 0, 0, 0, 0, 0, 1, 0);
                 nodeB = nodeB ? nodeB->FUN_00726070() : 0;
             }
@@ -1800,7 +1800,7 @@ void ContainerItemTransfer::ContainerMenu_SwitchContainer(void* apTile, Entry_00
 }
 
 namespace fnv_0075e0b0 {
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 // 0x00476c00/0x00AA5230 are MersenneTwister generator/range routines, not Random::Next.
 struct IntegerRangeGenerator
 {
@@ -1827,12 +1827,12 @@ bool ContainerMenu::PickpocketCheck(Actor* apActor, int aiStealValue)
     if (apActor && aiStealValue > 0 && !apActor->GetHasKnockedState())
     {
         int chance = fnv_0075e0b0::ComputeClampedSettingSum(
-            fnv_0075e0b0::DAT_011dea3c->GetActorValueAsInteger(static_cast<ActorValue::Index>(42)),
+            fnv_0075e0b0::pPlayer->GetActorValueAsInteger(static_cast<ActorValue::Index>(42)),
             apActor->GetActorValue(static_cast<ActorValue::Index>(42)), (float)aiStealValue);
         // Actor::Unk_11F has no arguments in the shared header; this call uses two stack arguments.
         reinterpret_cast<void (__thiscall*)(Actor*, int, int)>(
-            (*reinterpret_cast<void***>(fnv_0075e0b0::DAT_011dea3c))[0x11F])(
-                fnv_0075e0b0::DAT_011dea3c, 42, 1);
+            (*reinterpret_cast<void***>(fnv_0075e0b0::pPlayer))[0x11F])(
+                fnv_0075e0b0::pPlayer, 42, 1);
         if (fnv_0075e0b0::FUN_00476c00(100)->FUN_00aa5230() < (unsigned int)chance)
         {
             if (m_pCurrentList == &m_kSecondItemChangeList && !m_bFirstContainerFlag)
@@ -1843,7 +1843,7 @@ bool ContainerMenu::PickpocketCheck(Actor* apActor, int aiStealValue)
         }
         else
         {
-            fnv_0075e0b0::DAT_011dea3c->PickpocketAlarm(apActor, 0, 0);
+            fnv_0075e0b0::pPlayer->PickpocketAlarm(apActor, 0, 0);
             fnv_0075e0b0::DispatchMessageToSink(fnv_0075e0b0::DAT_011d3f94.FUN_00403df0(), 2, 0, 0, 2.0f, false);
             success = false;
             m_bSecondContainerFlag = true;
@@ -1852,7 +1852,7 @@ bool ContainerMenu::PickpocketCheck(Actor* apActor, int aiStealValue)
         unsigned int type = fnv_0075e0b0::TESActorBaseData_GetAlignmentForKarma(apActor->GetActorBase()->GetCurrentActorValue(static_cast<ActorValue::Index>(23)));
         if (type != 2 && type != 4)
         {
-            static_cast<PlayerCharacter*>(fnv_0075e0b0::DAT_011dea3c)->ModifyKarmaForTheft((int)*fnv_0075e0b0::DAT_011cde20.Setting_Float_00403e20());
+            static_cast<PlayerCharacter*>(fnv_0075e0b0::pPlayer)->ModifyKarmaForTheft((int)*fnv_0075e0b0::DAT_011cde20.Setting_Float_00403e20());
         }
     }
     return success;
@@ -2353,7 +2353,7 @@ void __cdecl ContainerMenu_ItemSelectCallback(int aiAmountSelected)
                          : 0;
             flag = false;
             expected = (DAT_011d93f8->m_pCurrentList == &DAT_011d93f8->m_kFirstItemChangeList)
-                           ? (void*)DAT_011dea3c
+                           ? (void*)pPlayer
                            : (void*)DAT_011d93f8->m_pContainer;
             if (aiAmountSelected == 0 || DAT_011d93fc == 0 || entry == 0)
                 flag = true;
@@ -2364,7 +2364,7 @@ void __cdecl ContainerMenu_ItemSelectCallback(int aiAmountSelected)
                 DAT_011d93f8->m_pCurrentList == &DAT_011d93f8->m_kFirstItemChangeList && refObj != 0)
             {
                 if (((Sound75*)refObj)->TESObjectREFR_GetWeightInContainer(0) +
-                        FUN_0048ebc0((int)FUN_0044ddc0(DAT_011d93fc), PlayerCharacter_IsHardcore((void*)DAT_011dea3c)) * aiAmountSelected >=
+                        FUN_0048ebc0((int)FUN_0044ddc0(DAT_011d93fc), PlayerCharacter_IsHardcore((void*)pPlayer)) * aiAmountSelected >=
                     ((FloatThis75*)refObj)->Actor_GetMaxCarryWeight())
                 {
                     BSsprintf(msgtext, 260, DAT_01012058, (char*)((Name75*)refObj)->TESObjectREFR_GetFullName(),
@@ -2378,9 +2378,9 @@ void __cdecl ContainerMenu_ItemSelectCallback(int aiAmountSelected)
         }
         if (DAT_011d93f8 != 0 && DAT_011d93f8->m_eContainerMenuMode == 2)
         {
-            if ((expected == (void*)DAT_011dea3c && refObj != 0) ||
-                (expected != (void*)DAT_011dea3c &&
-                 ((Form75*)DAT_011d93fc)->GetExtraForm() != BGSSaveFormBuffer_GetForm((void*)DAT_011dea3c)))
+            if ((expected == (void*)pPlayer && refObj != 0) ||
+                (expected != (void*)pPlayer &&
+                 ((Form75*)DAT_011d93fc)->GetExtraForm() != BGSSaveFormBuffer_GetForm((void*)pPlayer)))
             {
                 int stolenDelta;
                 bool isC8 = (DAT_011d93f8->m_pCurrentList == &DAT_011d93f8->m_kSecondItemChangeList);
@@ -2404,15 +2404,15 @@ void __cdecl ContainerMenu_ItemSelectCallback(int aiAmountSelected)
         {
             void* processBaseObject;
             void* pCachedForm = (void*)FUN_0044ddc0(DAT_011d93fc);
-            processBaseObject = ((ProcGet75*)DAT_011dea3c)->FUN_008d8520()->vfn_014c();
-            ((PlayerAct75*)DAT_011dea3c)->PlayActorSound(pCachedForm, 1, 0);
+            processBaseObject = ((ProcGet75*)pPlayer)->FUN_008d8520()->vfn_014c();
+            ((PlayerAct75*)pPlayer)->PlayActorSound(pCachedForm, 1, 0);
             static_cast<ContainerItemTransfer*>(DAT_011d93f8)->ContainerMenu_SwitchContainer(entry, static_cast<Entry_0075d6b0*>(DAT_011d93fc), aiAmountSelected);
             DAT_011d93f8->ContainerMenu_UpdateLists((int)pCachedForm);
             if (processBaseObject != 0)
             {
-                if (Inv75::FUN_004bf220((void*)DAT_011dea3c)->FUN_004c8f30((void*)FUN_0044ddc0(processBaseObject)) == 0)
+                if (Inv75::FUN_004bf220((void*)pPlayer)->FUN_004c8f30((void*)FUN_0044ddc0(processBaseObject)) == 0)
                 {
-                    ((ProcGet75*)DAT_011dea3c)->FUN_008d8520()->vfn_0168(0);
+                    ((ProcGet75*)pPlayer)->FUN_008d8520()->vfn_0168(0);
                 }
             }
         }
@@ -2783,7 +2783,7 @@ class PlaybackDialogue
 void ContainerMenu::PlaySelectedTopicInfo(PlaybackTopic* topic)
 {
     PlaybackTopicInfo* _item = 0;
-    ExpectedReference* _context = DAT_011dea3c;
+    ExpectedReference* _context = pPlayer;
     Actor* _actor = DAT_011d93f8->m_pContainer && DAT_011d93f8->m_pContainer->IsActor()
                         ? dynamic_cast<Actor*>(DAT_011d93f8->m_pContainer)
                         : 0;
@@ -2807,7 +2807,7 @@ void ContainerMenu::PlaySelectedTopicInfo(PlaybackTopic* topic)
                 float duration = reinterpret_cast<PlaybackActor*>(_actor)->PlayVoice(
                     _entry->GetVoiceFilePath()->String(), reinterpret_cast<PlaybackHandle*>(&m_kFadeSequence),
                     _entry->GetFlags(), _entry->GetSoundID(), _entry->GetText()->Length(), _entry->GetEmotion(),
-                    _entry->GetEmotionValue(), DAT_011dea3c, true, true, 0, 0, true);
+                    _entry->GetEmotionValue(), pPlayer, true, true, 0, 0, true);
             }
             ShowMessageWithSound(*_entry->GetText(), reinterpret_cast<PlaybackHandle&>(m_kFadeSequence));
         }
@@ -3239,7 +3239,7 @@ class xPlayer
     virtual void Activate(void* pRef, int a, int b);
 };
 extern ContainerMenu* xContMenu;
-extern xPlayer* xThePlayer;
+extern xPlayer* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xThePlayer)
 
 // Activates a valid referenced item; otherwise may transfer it, update menu state, and call AddItem.
 // @fnv 0x0075da60
@@ -3256,7 +3256,7 @@ void ContainerMenu_TakeAllFn(xTile* apTile, xItem* apItem)
         qfTOqo = *apItem->Get()->First();
     if (qfTOqo && qfTOqo->GetRef() && !qfTOqo->GetRef()->IsDisabled() && !qfTOqo->GetRef()->IsDeleted())
     {
-        xThePlayer->Activate(qfTOqo->GetRef(), 1, 0);
+        pPlayer_View3->Activate(qfTOqo->GetRef(), 1, 0);
         return;
     }
     if (apTile->m_kFormatEntries.Find(0xfa9)->GetFloat() == 128.0)
@@ -3269,7 +3269,7 @@ void ContainerMenu_TakeAllFn(xTile* apTile, xItem* apItem)
         xContMenu->m_bSecondContainerFlag = !xContMenu->PickpocketCheck(reinterpret_cast<Actor*>(pActor), iTransferred);
     }
     reinterpret_cast<xCont*>(xContMenu->m_pContainer)->AddItem(apItem->GetFlags(), apItem->Get() ? *apItem->Get()->First() : 0, apItem->GetCount(),
-                                 xContMenu->m_eContainerMenuMode == 2, 0, xThePlayer, 0, 0, 1, 0);
+                                 xContMenu->m_eContainerMenuMode == 2, 0, pPlayer_View3, 0, 0, 1, 0);
 }
 
 extern "C" void* __cdecl FUN_00ec43fb(void* p, long off, void* src, void* dst, int isRef);
@@ -3339,8 +3339,8 @@ void ContainerMenu::InitContainerMode()
         break;
     case 4:
         m_pTiles[1]->Set(0xfc4, reinterpret_cast<const char*>(DAT_011d3c40.FUN_00403df0(1)));
-        if (((HudX*)DAT_011dea3c)->Actor_GetCurrentWeapon())
-            SetContainerTitle(reinterpret_cast<const char*>(((HudX*)DAT_011dea3c)->Actor_GetCurrentWeapon()->kSub.TESModel_GetModel()));
+        if (((HudX*)pPlayer)->Actor_GetCurrentWeapon())
+            SetContainerTitle(reinterpret_cast<const char*>(((HudX*)pPlayer)->Actor_GetCurrentWeapon()->kSub.TESModel_GetModel()));
         m_pTiles[10]->FUN_00700320(0xfa3, 0);
         m_pTiles[0]->FUN_00700320(0xfa3, 0);
         m_pTiles[2]->FUN_00700320(0xfa3, 0);
@@ -3373,7 +3373,7 @@ extern unsigned char DAT_011a002c;
 struct Player75
 {
 };
-extern Player75* _g_thePlayer;
+extern Player75* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 bool __fastcall PlayerCharacter_IsHardcore(Player75*);
 bool TESContainer_IsGold(void*);
 double FUN_0048ebc0(void*, bool);
@@ -3411,9 +3411,9 @@ void ContainerMenu::HandleSelection(int aiID, Tile* apTarget)
         {
             DAT_011a002c = 0;
             bool take = (TESContainer_IsGold(g_011d93fc->FUN_0044ddc0()) ||
-                         FUN_0048ebc0(g_011d93fc->FUN_0044ddc0(), PlayerCharacter_IsHardcore(_g_thePlayer)) <= 0.0) &&
+                         FUN_0048ebc0(g_011d93fc->FUN_0044ddc0(), PlayerCharacter_IsHardcore(pPlayer_View2)) <= 0.0) &&
                         (m_eContainerMenuMode == 1 || m_eContainerMenuMode == 2) && m_pCurrentList == &m_kSecondItemChangeList;
-            if (g_011d93fc->FUN_00726070() > *g_011d2418.Int() && !IsPlacingMine(reinterpret_cast<InventoryEntry*>(g_011d93fc), reinterpret_cast<ExpectedReference*>(_g_thePlayer), reinterpret_cast<ActorView*>(m_pContainer)) &&
+            if (g_011d93fc->FUN_00726070() > *g_011d2418.Int() && !IsPlacingMine(reinterpret_cast<InventoryEntry*>(g_011d93fc), reinterpret_cast<ExpectedReference*>(pPlayer_View2), reinterpret_cast<ActorView*>(m_pContainer)) &&
                 !take)
             {
                 reinterpret_cast<List75*>(m_pCurrentList)->FUN_007312e0();
@@ -3764,7 +3764,7 @@ struct MenuSetting
     const char* FUN_00403df0();
 };
 extern MenuSetting DAT_011d3f70, DAT_011d1e60;
-extern MenuReference* DAT_011dea3c;
+extern MenuReference* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern const char DAT_01012058[], DAT_010722d0[];
 extern float DAT_0101e704;
 void IsRefBaseObjectUnplayable();
@@ -3818,19 +3818,19 @@ void InventoryMenu::ContainerMenu_UpdateLists(MenuForm* apUpdateObj)
     if (mode == 4)
     {
         fnv_0075c280::MenuInventory* _inventory = static_cast<fnv_0075c280::MenuInventory*>(
-            GetPlayerContainerInventory(reinterpret_cast<PlayerCharacter*>(fnv_0075c280::DAT_011dea3c)));
+            GetPlayerContainerInventory(reinterpret_cast<PlayerCharacter*>(fnv_0075c280::pPlayer)));
         otherList.Clear();
         for (unsigned int iA = 0; iA < _inventory->FUN_0044ddc0(); iA++)
             otherList.ListBox_ItemChange_AddItem((InventoryStackRecord*)*_inventory->BSSimpleArray_NiAVObject_1024_GetAt(iA), (*_inventory->BSSimpleArray_NiAVObject_1024_GetAt(iA))->GetTargetFullName(),
                                    0, 0);
         if (apUpdateObj)
-            UpdateItemInList(apUpdateObj, fnv_0075c280::FUN_004bf220(fnv_0075c280::DAT_011dea3c), &m_kList);
+            UpdateItemInList(apUpdateObj, fnv_0075c280::FUN_004bf220(fnv_0075c280::pPlayer), &m_kList);
         else
-            m_kList.PopulateInventoryList(fnv_0075c280::DAT_011dea3c, fnv_0075c280::IsRefBaseObjectUnplayable, 0, 0, 0, 0);
+            m_kList.PopulateInventoryList(fnv_0075c280::pPlayer, fnv_0075c280::IsRefBaseObjectUnplayable, 0, 0, 0, 0);
     }
     else if (apUpdateObj)
     {
-        void* playerInventory4 = fnv_0075c280::FUN_004bf220(fnv_0075c280::DAT_011dea3c);
+        void* playerInventory4 = fnv_0075c280::FUN_004bf220(fnv_0075c280::pPlayer);
         void* otherInventory = container ? fnv_0075c280::FUN_004bf220(container) : 0;
         MenuForm* ammo4 = apUpdateObj->FUN_00401170() == 40 ? apUpdateObj->TESObjectWEAP_GetCurrentAmmo(container->IsActor() ? container : 0) : 0;
         UpdateItemInList(apUpdateObj, playerInventory4, &m_kList);
@@ -3847,7 +3847,7 @@ void InventoryMenu::ContainerMenu_UpdateLists(MenuForm* apUpdateObj)
     }
     else
     {
-        m_kList.PopulateInventoryList(fnv_0075c280::DAT_011dea3c, fnv_0075c280::IsRefBaseObjectUnplayable, 0, 0, 0, 0);
+        m_kList.PopulateInventoryList(fnv_0075c280::pPlayer, fnv_0075c280::IsRefBaseObjectUnplayable, 0, 0, 0, 0);
         otherList.PopulateInventoryList(container, fnv_0075c280::IsRefBaseObjectUnplayable, 0, 0, 0, 0);
     }
     for (MenuFormList* node9 = &forms; node9 && *node9->FUN_006815c0(); node9 = node9->FUN_00726070())
@@ -3887,7 +3887,7 @@ void InventoryMenu::ContainerMenu_UpdateLists(MenuForm* apUpdateObj)
     otherList.ListBox_ItemChange_Traverse(fnv_0075c280::ContainerMenu_InitFunc, 0, 0x7fffffff);
     otherList.ApplyFilter(fnv_0075c280::ContainerMenu_FilterModeFunc);
     otherList.Sort(ContainerMenu_SortFunc);
-    fnv_0075c280::DAT_011dea3c->PlayerCharacter_GetInventoryEncumbrance(&weight7, &capacity4);
+    fnv_0075c280::pPlayer->PlayerCharacter_GetInventoryEncumbrance(&weight7, &capacity4);
     fnv_0075c280::BSsprintf(label5, 64, fnv_0075c280::DAT_010722d0, fnv_0075c280::DAT_011d1e60.FUN_00403df0(), fnv_0075c280::FloatToInt(fnv_0075c280::FUN_004bd510(weight7, 1.0f)),
                  fnv_0075c280::FloatToInt(fnv_0075c280::FUN_004bd510(capacity4, 1.0f)));
     ((fnv_0075c280::MenuRoot*)DAT_011d93f8)->tile->Tile_Set_00a01350(0xfc4, label5, true);
@@ -3965,7 +3965,7 @@ struct ThiS
 // pdb locals: pinventory, poldHotkeyItem, pextra, pmodel
 void ThiS::HotKeysWheel_SetHotkeyItem(ObjRef* apHotkeyItem)
 {
-    InvChg* aX = FUN_004bf220(DAT_011dea3c);
+    InvChg* aX = FUN_004bf220(pPlayer);
     if (!(apHotkeyItem != 0 && f24 != 0 && aX != 0))
         return;
     ObjRef* b = aX->InventoryChanges_GetHotKeyItem(f28);
@@ -3977,7 +3977,7 @@ void ThiS::HotKeysWheel_SetHotkeyItem(ObjRef* apHotkeyItem)
         aX->InventoryChanges_RemoveHotKeyItem(b, f28);
         if (b->FUN_0044ddc0() != 0)
         {
-            c_ = TESBipedModelForm_GetBipedTESModel(b->FUN_0044ddc0(), DAT_011dea3c);
+            c_ = TESBipedModelForm_GetBipedTESModel(b->FUN_0044ddc0(), pPlayer);
             if (c_ == 0)
                 c_ = dynamic_cast<TESModelTextureSwap*>(b->FUN_0044ddc0());
             if (c_ != 0)
@@ -3987,14 +3987,14 @@ void ThiS::HotKeysWheel_SetHotkeyItem(ObjRef* apHotkeyItem)
     aX->InventoryChanges_SetHotKeyItem(apHotkeyItem, v4, f28);
     if (apHotkeyItem->FUN_0044ddc0() != 0)
     {
-        d = TESBipedModelForm_GetBipedTESModel(apHotkeyItem->FUN_0044ddc0(), DAT_011dea3c);
+        d = TESBipedModelForm_GetBipedTESModel(apHotkeyItem->FUN_0044ddc0(), pPlayer);
         if (d == 0)
             d = dynamic_cast<TESModelTextureSwap*>(apHotkeyItem->FUN_0044ddc0());
         if (d != 0)
             DAT_011c3b3c->ModelLoader_LoadFile(const_cast<char*>(d->GetModelFilePath()), 0, 1, 0, 0, 0);
     }
     HotKeysWheel_UpdateHotkeyList();
-    ((PlayerObj_containermenu*)DAT_011dea3c)->PlayActorSound(apHotkeyItem->FUN_0044ddc0(), 1, 0);
+    ((PlayerObj_containermenu*)pPlayer)->PlayActorSound(apHotkeyItem->FUN_0044ddc0(), 1, 0);
     f24 = 0;
     ObjRef* aRef = b;
     ObjRef* aCopyP = aRef;

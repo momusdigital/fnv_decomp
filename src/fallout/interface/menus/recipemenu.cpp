@@ -737,7 +737,7 @@ struct FNVAuxController
     FNVVirtualTarget* FUN_008d8520();
     void PlayerCharacter_UpdatePlayer3d();
 };
-extern FNVAuxController* DAT_011dea3c;
+extern FNVAuxController* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern int DAT_011d8e90;
 struct FNVMenuAction
 {
@@ -759,10 +759,10 @@ void __cdecl RecipeMenu_Close()
 {
     if (DAT_011d8e90 != 0)
     {
-        FNVVirtualTarget* target = DAT_011dea3c->FUN_008d8520();
+        FNVVirtualTarget* target = pPlayer->FUN_008d8520();
         if (target->vtable[0x474 / 4](target, 1))
         {
-            DAT_011dea3c->PlayerCharacter_UpdatePlayer3d();
+            pPlayer->PlayerCharacter_UpdatePlayer3d();
         }
 
         int value = 0;
@@ -3716,9 +3716,9 @@ void RecipeEnterMenu::RecipeMenu_DoEnter(int aiID, Tile* apTarget)
             else
             {
                 TESObjectARMO* armor = dynamic_cast<TESObjectARMO*>(selected->FUN_00726070());
-                if (armor && TESBipedModelForm_GetMessageIcon_0(armor, DAT_011dea3c))
+                if (armor && TESBipedModelForm_GetMessageIcon_0(armor, pPlayer))
                 {
-                    tiles[9]->Tile_Set_00a01350(0xfcc, reinterpret_cast<ArmorNames*>(reinterpret_cast<char*>(armor) + offsetof(TESObjectARMO, partMask) - offsetof(TESBipedModelForm, partMask))->FUN_00481280(((SexData*)DAT_011dea3c)->FUN_0087f4c0()),
+                    tiles[9]->Tile_Set_00a01350(0xfcc, reinterpret_cast<ArmorNames*>(reinterpret_cast<char*>(armor) + offsetof(TESObjectARMO, partMask) - offsetof(TESBipedModelForm, partMask))->FUN_00481280(((SexData*)pPlayer)->FUN_0087f4c0()),
                                            true);
                     tiles[9]->FUN_00700320(0xfa3, 1);
                 }
@@ -4284,7 +4284,7 @@ void SelfObj::RecipeMenu_PopulateItemStatsDisplay(TESForm* apCurrItem, MenuTileL
             qpqRa = 0.0f;
             qdqWL = 0.0f;
             qfTOqo = ComputeItemValue((float)TESValueForm_GetFormValue(apCurrItem), 1.0f);
-            qpTd = FUN_0048ebc0(apCurrItem, (int)PlayerCharacter_IsHardcore((RecipeStatsPlayerView*)DAT_011dea3c));
+            qpTd = FUN_0048ebc0(apCurrItem, (int)PlayerCharacter_IsHardcore((RecipeStatsPlayerView*)pPlayer));
             if (apCurrItem && apDisplayTile)
             {
                 qjXCGmG = apDisplayTile->links.FUN_00726070();
@@ -4316,7 +4316,7 @@ void SelfObj::RecipeMenu_PopulateItemStatsDisplay(TESForm* apCurrItem, MenuTileL
                     damage_2 = 0.0f;
                     float localX = 0.0f;
                     float conditionalColorA = 1.0f;
-                    localX = FUN_00645380(DAT_011dea3c ? &((RecipeStatsPlayerView*)DAT_011dea3c)->actorValues : 0,
+                    localX = FUN_00645380(pPlayer ? &((RecipeStatsPlayerView*)pPlayer)->actorValues : 0,
                                           weapon4, conditionalColorA, 1, 0, 0, 0, -1, 0.0f, 0.0f, 0, 0, 0);
                     if (conditionalColorA <= 0.0f)
                     {
@@ -4351,10 +4351,10 @@ void SelfObj::RecipeMenu_PopulateItemStatsDisplay(TESForm* apCurrItem, MenuTileL
                     DAT_011d8eb4 = (Tile*)qrEZrs[10];
                     if (weapon4->TESObjectWEAP_GetCurrentAmmo(0))
                     {
-                        local31 = ((RecipeStatsPlayerView*)DAT_011dea3c)->FUN_008d8520()->v52();
-                        local_ = ((RecipeStatsPlayerView*)DAT_011dea3c)->FUN_008d8520()->v53();
+                        local31 = ((RecipeStatsPlayerView*)pPlayer)->FUN_008d8520()->v52();
+                        local_ = ((RecipeStatsPlayerView*)pPlayer)->FUN_008d8520()->v53();
                         local9 = ((AmmoObj*)weapon4->TESObjectWEAP_GetCurrentAmmo(0))->GetStringAtOffsetC4();
-                        local67 = FUN_004bf220(DAT_011dea3c)->FUN_004c8f30(weapon4->TESObjectWEAP_GetCurrentAmmo(0));
+                        local67 = FUN_004bf220(pPlayer)->FUN_004c8f30(weapon4->TESObjectWEAP_GetCurrentAmmo(0));
                         loaded = 0;
                         if (!local9 || *local9 == 0)
                         {

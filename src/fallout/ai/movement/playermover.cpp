@@ -81,34 +81,34 @@ void PlayerMover::SetMovementValue(float fdeltaT)
 void PlayerMover::Update(float fdeltaT)
 {
     NiPoint3 delta = NiPoint3::ZERO;
-    Animation* animation = g_thePlayer->GetAnimation(false);
-    if (!g_thePlayer->PlayerCharacter_Is3rdPerson())
+    Animation* animation = pPlayer->GetAnimation(false);
+    if (!pPlayer->PlayerCharacter_Is3rdPerson())
     {
-        Animation* firstPerson = g_thePlayer->GetAnimation(true);
+        Animation* firstPerson = pPlayer->GetAnimation(true);
         if (!animation || firstPerson->Animation_GetGroup(1) == animation->Animation_GetGroup(1))
             animation = firstPerson;
     }
-    if (!g_thePlayer->Actor_GetKnockedDownMovementDelta(delta))
+    if (!pPlayer->Actor_GetKnockedDownMovementDelta(delta))
     {
         if (animation)
         {
-            if (g_thePlayer->FUN_0050d4a0())
-                animation->GetMovementDelta(&delta, g_thePlayer, true, false);
+            if (pPlayer->FUN_0050d4a0())
+                animation->GetMovementDelta(&delta, pPlayer, true, false);
             else
-                animation->GetMovementDelta(&delta, g_thePlayer, false, true);
+                animation->GetMovementDelta(&delta, pPlayer, false, true);
         }
         struct ControllerState
         {
             bhkCharacterController* controller;
             bhkCharacterController::ControllerState* state;
         } character;
-        character.controller = g_thePlayer->GetPhysicsCharacterController();
+        character.controller = pPlayer->GetPhysicsCharacterController();
         character.state = character.controller ? &character.controller->state : 0;
         if (character.state && character.state->bhkCharacterListener_StuckToSomeone())
             delta = NiPoint3::ZERO;
-        if ((MoveMode & 0xF) && !g_thePlayer->GetIsDying() && !g_thePlayer->FUN_0050d4a0())
+        if ((MoveMode & 0xF) && !pPlayer->GetIsDying() && !pPlayer->FUN_0050d4a0())
         {
-            switch (g_thePlayer->GetAnimAction())
+            switch (pPlayer->GetAnimAction())
             {
             default:
                 break;
@@ -128,14 +128,14 @@ void PlayerMover::Update(float fdeltaT)
                 delta.y = sideY * lengths.deltaLength;
             }
         }
-        if ((MoveMode & 3) && (MoveMode & 0xC) && !g_thePlayer->GetIsDying())
+        if ((MoveMode & 3) && (MoveMode & 0xC) && !pPlayer->GetIsDying())
         {
-            switch (g_thePlayer->GetLogDate()->GetAnimAction())
+            switch (pPlayer->GetLogDate()->GetAnimAction())
             {
             default:
                 if (delta.y != 0.0)
                 {
-                    float displacement = SideVec.x * fdeltaT * g_thePlayer->GetScale();
+                    float displacement = SideVec.x * fdeltaT * pPlayer->GetScale();
                     float angle = displacement / delta.y * 0.7853981852531433;
                     if (MoveMode & 4)
                         delta.x += -std::abs(cos(1.5707963705062866 - angle) * delta.y);
@@ -149,31 +149,31 @@ void PlayerMover::Update(float fdeltaT)
             }
         }
     }
-    if (g_thePlayer->FUN_0050d4a0())
+    if (pPlayer->FUN_0050d4a0())
     {
         NiPoint3 position =
-            *reinterpret_cast<NiPoint3*>(reinterpret_cast<TESTopicInfo*>(g_thePlayer)->GetAddTopicList()) + delta;
-        g_thePlayer->SetPos(&position);
+            *reinterpret_cast<NiPoint3*>(reinterpret_cast<TESTopicInfo*>(pPlayer)->GetAddTopicList()) + delta;
+        pPlayer->SetPos(&position);
     }
     else
     {
-        g_thePlayer->Move(fdeltaT, &delta, g_thePlayer->GetActorStateFlags());
+        pPlayer->Move(fdeltaT, &delta, pPlayer->GetActorStateFlags());
         struct GroundHeight
         {
             float height;
             TESObjectCELL* cell;
         } ground;
-        ground.cell = reinterpret_cast<TESObjectCELL*>(reinterpret_cast<LowProcess*>(g_thePlayer)->LowProcess::GetTarget());
+        ground.cell = reinterpret_cast<TESObjectCELL*>(reinterpret_cast<LowProcess*>(pPlayer)->LowProcess::GetTarget());
         if (ground.cell && !ground.cell->IsCellInterior())
         {
             ground.height = 0.0f;
-            NiPoint3 position = *static_cast<const MobileObject*>(g_thePlayer)->GetPos();
+            NiPoint3 position = *static_cast<const MobileObject*>(pPlayer)->GetPos();
             if (ground.cell->GetLandscape()->GetLandHeightAtPosition(position, ground.height))
             {
                 if (ground.height - position.z > 32.0)
                 {
                     position.z = ground.height + 32.0;
-                    g_thePlayer->SetPos(&position);
+                    pPlayer->SetPos(&position);
                 }
             }
         }
@@ -193,7 +193,7 @@ void PlayerMover::SetMoverMode(unsigned int auMode)
         LastTurnDir = auMode & 0x30;
     }
     MoveMode = auMode;
-    if (changed && TESAnimGroup::IsAimAnimation(g_thePlayer->GetAnimation(false)->Animation_GetGroup(4)))
+    if (changed && TESAnimGroup::IsAimAnimation(pPlayer->GetAnimation(false)->Animation_GetGroup(4)))
     {
         struct AimAnimationState
         {
@@ -202,16 +202,16 @@ void PlayerMover::SetMoverMode(unsigned int auMode)
             Animation* animation;
             NiControllerSequence* sequence;
         } aimState;
-        aimState.group = g_thePlayer->IsAlert() ? (ANIM_GROUP_ENUM)20 : (ANIM_GROUP_ENUM)17;
-        aimState.animation = g_thePlayer->GetAnimation(false);
+        aimState.group = pPlayer->IsAlert() ? (ANIM_GROUP_ENUM)20 : (ANIM_GROUP_ENUM)17;
+        aimState.animation = pPlayer->GetAnimation(false);
         aimState.sequence = aimState.animation->GetControllerSequence(4);
-        aimState.groupID = g_thePlayer->GetAnimGroup(aimState.group, 0, false, aimState.animation);
+        aimState.groupID = pPlayer->GetAnimGroup(aimState.group, 0, false, aimState.animation);
         if (!aimState.sequence ||
             aimState.groupID != aimState.sequence->GetAnimGroup()->GetAnimGroupType_0047d3b0())
             aimState.animation->BlendOut(4, false);
-        aimState.animation = g_thePlayer->GetAnimation(true);
+        aimState.animation = pPlayer->GetAnimation(true);
         aimState.sequence = aimState.animation->GetControllerSequence(4);
-        aimState.groupID = g_thePlayer->GetAnimGroup(aimState.group, 0, false, aimState.animation);
+        aimState.groupID = pPlayer->GetAnimGroup(aimState.group, 0, false, aimState.animation);
         if (!aimState.sequence ||
             aimState.groupID != aimState.sequence->GetAnimGroup()->GetAnimGroupType_0047d3b0())
             aimState.animation->BlendOut(4, false);

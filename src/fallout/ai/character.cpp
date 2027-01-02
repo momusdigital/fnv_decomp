@@ -2915,7 +2915,7 @@ struct GlobalBF
 {
     void PlayerCharacter_IssueStealWarning();
 };
-extern "C" char DAT_011dea3c;
+extern "C" char pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 // Actor.h lacks this package-assignment method; inherit its checked layout without duplicating it.
 struct PackageAssignment : Actor
 {
@@ -2954,7 +2954,7 @@ void PackageAssignment::Actor_InitiateStealWarning(void* apActor, int apOwner)
     ((ProcBF*)GetProcess())->update(this);
     // Slot 0x2f4 takes a package and two flags; the shared Unk_BD declaration lacks its arguments.
     ((XObj*)this)->Finish((XAObj*)pack, 0, 1);
-    (*(GlobalBF**)&DAT_011dea3c)->PlayerCharacter_IssueStealWarning();
+    (*(GlobalBF**)&pPlayer)->PlayerCharacter_IssueStealWarning();
 }
 
 struct AssignedProcess

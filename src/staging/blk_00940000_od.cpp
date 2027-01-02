@@ -1391,7 +1391,7 @@ class PlayerStub
     void* unk758;
 };
 
-extern PlayerStub* _g_thePlayer;
+extern PlayerStub* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 char __cdecl ConsumeByteAtE4();
 void __cdecl FUN_005f5950(int a, int b, void* c, int d, int e, int f, int g);
 void __cdecl Interface_UpdateInventory();
@@ -1402,23 +1402,23 @@ void __cdecl Interface_UpdateInventory();
 // pdb locals: pweapon, pweaponItem
 void __cdecl PlayerCharacter_PoisonWeapon()
 {
-    if (!_g_thePlayer->unk758)
+    if (!pPlayer_View->unk758)
         return;
     if (ConsumeByteAtE4() == 2)
     {
-        ProcStub* proc = _g_thePlayer->GetCurrentProcess();
+        ProcStub* proc = pPlayer_View->GetCurrentProcess();
         InvEntry* entry3 = proc->GetWeaponEntry();
         TESObjectWEAP* weap = entry3 ? dynamic_cast<TESObjectWEAP*>(entry3->GetObj()) : 0;
         if (weap)
         {
-            FUN_005f5950(5, 1, _g_thePlayer->unk758, 0, 0, 0, 0);
-            FUN_005f5950(9, 1, _g_thePlayer->unk758, 0, 0, 0, 0);
-            entry3->SetPoison(_g_thePlayer->unk758);
-            _g_thePlayer->Equip(_g_thePlayer->unk758, 0, 1, 0, 0, 0, 0, 0, 1, 0);
+            FUN_005f5950(5, 1, pPlayer_View->unk758, 0, 0, 0, 0);
+            FUN_005f5950(9, 1, pPlayer_View->unk758, 0, 0, 0, 0);
+            entry3->SetPoison(pPlayer_View->unk758);
+            pPlayer_View->Equip(pPlayer_View->unk758, 0, 1, 0, 0, 0, 0, 0, 1, 0);
             Interface_UpdateInventory();
         }
     }
-    _g_thePlayer->unk758 = 0;
+    pPlayer_View->unk758 = 0;
 }
 
 static const char restoreIcon[] = "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds";
@@ -2425,7 +2425,7 @@ struct Ref
     void* GetNext();
     bool ActorTest();
 };
-extern Ref* player;
+extern Ref* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: player)
 struct Controller
 {
     bool PlayerCharacter_IsActorFollowingEscortingPlayer(Ref* apActor, bool bAll);
@@ -2453,14 +2453,14 @@ bool Controller::PlayerCharacter_IsActorFollowingEscortingPlayer(Ref* apActor, b
             if (!target8)
             {
                 void* resolvedA = package->GetData()->Resolve();
-                if (resolvedA && resolvedA == player->GetNext())
-                    target8 = player;
+                if (resolvedA && resolvedA == pPlayer->GetNext())
+                    target8 = pPlayer;
             }
         }
-        if ((package && package->Target(apActor) == player) ||
-            ((target8 == player || apActor->GetCurrentProcess()->Target() == player) && package->Type() != 9))
+        if ((package && package->Target(apActor) == pPlayer) ||
+            ((target8 == pPlayer || apActor->GetCurrentProcess()->Target() == pPlayer) && package->Type() != 9))
         {
-            if (target8 == player)
+            if (target8 == pPlayer)
             {
                 if (apActor->ActorTest())
                     return false;
@@ -2480,10 +2480,10 @@ bool Controller::PlayerCharacter_IsActorFollowingEscortingPlayer(Ref* apActor, b
             if (!handleA)
             {
                 void* resolved9 = package->GetData()->Resolve();
-                if (resolved9 && resolved9 == player->GetNext())
-                    handleA = player;
+                if (resolved9 && resolved9 == pPlayer->GetNext())
+                    handleA = pPlayer;
             }
-            if (handleA == player)
+            if (handleA == pPlayer)
             {
                 if (package->Test())
                     return false;

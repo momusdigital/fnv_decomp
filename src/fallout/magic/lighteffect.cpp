@@ -381,7 +381,7 @@ struct ActorLightPositionView
     virtual NiPoint3 GetLightPosition();
 };
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 class GlobalObject2_0040c150
 {
@@ -457,7 +457,7 @@ void LightEffect::AttachLight()
 
         this->spPointLight->NiAVObject_SetTranslate_004bc1f0(fX, fY, fZ);
 
-        NiPointer<NiNode> spNode3((pTarget3 == (Actor*)_g_thePlayer) ? _g_thePlayer->GetNode(false)
+        NiPointer<NiNode> spNode3((pTarget3 == (Actor*)pPlayer) ? pPlayer->GetNode(false)
                                                                      : pTarget3->GetNiNode());
         spNode3->AttachChildInAvailableSlot((NiAVObject*)(NiPointLight*)this->spPointLight, true);
         ((void (__thiscall*)(Actor*, NiPointLight*))SetActorEffectLight)(pTarget3, this->spPointLight);

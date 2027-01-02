@@ -43,7 +43,7 @@ class Calendar
     float GetGameTime();
 };
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TESDataHandler* g_dataHandler;
 extern Calendar g_calendar;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
@@ -70,8 +70,8 @@ void ActorPackageContext::Clear()
 {
     if (pPackage)
     {
-        if (pPackage == g_thePlayer->pCurrentPackage)
-            g_thePlayer->pCurrentPackage = NULL;
+        if (pPackage == pPlayer->pCurrentPackage)
+            pPlayer->pCurrentPackage = NULL;
         if (!pPackage->Release() && pPackage->IsMustComplete())
         {
             TESPackage* pOldPackage = pPackage;

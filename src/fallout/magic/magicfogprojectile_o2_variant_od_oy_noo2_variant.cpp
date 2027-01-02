@@ -105,7 +105,7 @@ struct xActorV
     virtual void* FUN_2c();
 };
 
-extern void* xg_player_11dea3c;
+extern void* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 struct xProj : xBase
 {
     int m_pad1c[27];
@@ -171,6 +171,6 @@ xProj::xProj(int apCaster, int apSpell, int apDominantEffect, int apAVEffect, xP
     }
     MagicProjectile_CheckShotBehindWall();
     void* SHOOTER = FUN_009185e0() ? FUN_009185e0()->FUN_2c() : 0;
-    if (SHOOTER != xg_player_11dea3c)
+    if (SHOOTER != pPlayer)
         xFUN_0080fae0(*xg_11d15f8.Setting_Float_00403e20());
 }

@@ -317,7 +317,7 @@ struct FootstepActor
     bool GetByteAt7C6();
     bool PlayerCharacter_IsActually3rdPerson();
 };
-extern FootstepActor* g_player_011dea3c;
+extern FootstepActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_player_011dea3c)
 
 struct MaterialRecord
 {
@@ -421,11 +421,11 @@ void __cdecl ImpactMixer_PlayJumpLand(FootstepActor* apRef, int aiMaterial)
 
     int iIndexZ = GetTypeValue(aiMaterial);
     pImpactX = g_akImpactData_011dd670[iIndexZ].pkImpact;
-    if (apRef == g_player_011dea3c && g_player_011dea3c->GetByteAt7C6())
+    if (apRef == pPlayer && pPlayer->GetByteAt7C6())
         pImpactX = g_dataHandler_011c3f2c->GetSound(s_szBabyLand);
 
     bool bPlayerFirstPerson7 = false;
-    if (apRef == g_player_011dea3c && !g_player_011dea3c->PlayerCharacter_IsActually3rdPerson())
+    if (apRef == pPlayer && !pPlayer->PlayerCharacter_IsActually3rdPerson())
         bPlayerFirstPerson7 = true;
 
     if (bPlayerFirstPerson7)
@@ -1098,7 +1098,7 @@ struct S_0083a930_Setting
 };
 
 extern S_0083a930_Setting DAT_011dd900;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern const float DAT_010231a8;
 bool SoundDistanceTest(TESSound* apSound, NiPoint3 aLoc, float aMod);
 
@@ -1135,7 +1135,7 @@ void ImpactMixer_PlayEquipSound(TESObjectREFR* apRef, int aiType)
             if (!snd || !SoundDistanceTest(snd, pos, 1.0f))
                 return;
             bool sneaking = actor->FUN_004997b0();
-            if (actor == DAT_011dea3c)
+            if (actor == pPlayer_View)
             {
                 sound = *reinterpret_cast<BSSoundHandle*>(&BSAudio::BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(snd->TESSound_GetFilename(), 0x80004101, reinterpret_cast<unsigned int>(snd)));
             }
@@ -1623,7 +1623,7 @@ void ImpactMixer_PlayFootstep(FootstepActor* apRef, int aiFootType)
                 }
                 sound = aiFootType ? DAT_011dd868 : DAT_011dd86c;
             }
-            if (apRef == g_player_011dea3c && !g_player_011dea3c->PlayerCharacter_IsActually3rdPerson())
+            if (apRef == pPlayer && !pPlayer->PlayerCharacter_IsActually3rdPerson())
                 pos = true;
             if (pos)
             {
@@ -1827,9 +1827,9 @@ void __cdecl ImpactMixer_PlayJump(TESObjectREFR* apRefr)
                     DAT_011dd870 = (SoundOps*)g_dataHandler_011c3f2c->GetSound("FSTJumpArmor");
                 second9 = DAT_011dd870;
             }
-            if (apRefr == (TESObjectREFR*)g_player_011dea3c)
+            if (apRefr == (TESObjectREFR*)pPlayer)
             {
-                if (!g_player_011dea3c->PlayerCharacter_IsActually3rdPerson())
+                if (!pPlayer->PlayerCharacter_IsActually3rdPerson())
                     isBaby9 = true;
             }
             if (isBaby9)

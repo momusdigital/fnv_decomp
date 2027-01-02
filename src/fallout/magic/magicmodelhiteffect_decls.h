@@ -24,7 +24,7 @@ class ModelLoader
 
 extern ModelLoader* g_modelLoader;
 extern TimeGlobal g_timeGlobal;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern NiRTTI DAT_011f36ac;
 SkyShaderProperty* __cdecl NiObject_DynamicCast(const NiRTTI*, NiProperty*);
 NiAVObject* __cdecl LoadAndCloneModel(const char*);

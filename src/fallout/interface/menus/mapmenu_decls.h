@@ -664,7 +664,7 @@ extern SettingT_GameSettingCollection_ DAT_011d1da8, DAT_011d3f64, DAT_011d45f4,
     DAT_011d3180, DAT_011d4cfc, DAT_011d27a8, DAT_011d3798, DAT_011d3210, DAT_011d21e4;
 extern int DAT_011da354, DAT_011da358, DAT_011da350, DAT_011da34c, DAT_011da35c;
 extern MapMenu* DAT_011da368;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TimeGlobal g_timeGlobal;
 extern OSGlobals* g_osGlobals;
 extern bool DAT_011da36c, DAT_011da36d, DAT_011da36f, DAT_011da408;

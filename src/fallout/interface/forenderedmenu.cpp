@@ -1538,7 +1538,7 @@ struct WorldSceneDistanceSource : NiNode
 };
 WorldSceneDistanceSource* __cdecl Main_GetWorldSceneGraph();
 extern EngineView* DAT_011dea0c;
-extern PlayerView* DAT_011dea3c;
+extern PlayerView* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern LoaderView* DAT_011c3b3c;
 extern bool DAT_011ad884;
 extern Setting DAT_01203144, DAT_01203150, DAT_011db5ec;
@@ -1644,14 +1644,14 @@ void FUN_007fd6c0_Class::UpdatePlayerFaceScene()
     OnMenuOpen_007fb040();
     ((NiNode*)FUN_00450b80(1))->AttachChildInAvailableSlot(FUN_005585e0(), true);
     ((InputControlState*)Controls_GetInstance())->Controls_ClearUserActions();
-    DAT_011dea3c->FUN_008d8520()->SetState(DAT_011dea3c, 0);
-    DAT_011dea3c->SetWalkRunFlagDirty();
-    DAT_011dea3c->ForwardToVtSlot(0x400);
-    DAT_011dea3c->FUN_00950a60(false)->Animation_ClearGroup(20, 0.0f);
-    DAT_011dea3c->FUN_00950a60(false)->Animation_SkipUpdate(23);
-    DAT_011dea3c->FUN_00950a60(false)->Animation_PlayGroup(0, 1, -1, -1);
-    DAT_011dea3c->SetAngle(0.0f);
-    root = DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(false);
+    pPlayer->FUN_008d8520()->SetState(pPlayer, 0);
+    pPlayer->SetWalkRunFlagDirty();
+    pPlayer->ForwardToVtSlot(0x400);
+    pPlayer->FUN_00950a60(false)->Animation_ClearGroup(20, 0.0f);
+    pPlayer->FUN_00950a60(false)->Animation_SkipUpdate(23);
+    pPlayer->FUN_00950a60(false)->Animation_PlayGroup(0, 1, -1, -1);
+    pPlayer->SetAngle(0.0f);
+    root = pPlayer->PlayerCharacter_Get3D_00950bb0(false);
     savedPosition = root->GetTranslate_0043c490();
     savedRotation = root->NiAVObject_GetRotate_006a9540();
     savedHead = ((NiAVObject*)(NodeView*)root)->GetObjectByName(NiFixedString("Bip01"))->GetTranslate_0043c490();
@@ -2153,17 +2153,17 @@ extern bool DAT_011db378;
 void PipboyMenuTransitions::ClosePipboyMenu()
 {
     using namespace n7f8;
-    reinterpret_cast<RenderedMenuInterface*>(this)->FOPipboyManager_SetRefractive(((Player*)DAT_011dea3c)->IsRefractive());
-    Anim* anim = ((Player*)DAT_011dea3c)->FUN_00950a60(true);
+    reinterpret_cast<RenderedMenuInterface*>(this)->FOPipboyManager_SetRefractive(((Player*)pPlayer)->IsRefractive());
+    Anim* anim = ((Player*)pPlayer)->FUN_00950a60(true);
     if (anim)
     {
         if (!anim->Animation_SpecialIdleDonePlaying())
             anim->Animation_ClearGroup(7, 0.0f);
-        anim->Animation_PlayGroup(((Player*)DAT_011dea3c)->Actor_GetAnimGroup(0, 0, 0, 0), 1, -1, -1);
-        ((Player*)DAT_011dea3c)
+        anim->Animation_PlayGroup(((Player*)pPlayer)->Actor_GetAnimGroup(0, 0, 0, 0), 1, -1, -1);
+        ((Player*)pPlayer)
             ->FUN_00950a60(false)
-            ->Animation_PlayGroup(((Player*)DAT_011dea3c)->Actor_GetAnimGroup(0, 0, 0, 0), 1, -1, -1);
-        if (((Player*)DAT_011dea3c)->v133())
+            ->Animation_PlayGroup(((Player*)pPlayer)->Actor_GetAnimGroup(0, 0, 0, 0), 1, -1, -1);
+        if (((Player*)pPlayer)->v133())
             anim->Animation_PlayGroup(0, 1, -1, 0);
     }
     if (!IsUnk28Set())

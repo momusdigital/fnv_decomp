@@ -160,7 +160,7 @@ struct PC7d
     char _pad[0xA4];
     InnerV inner;
 };
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern LoveTesterMenu* DAT_011da2c8;
 struct Target00795390
 {
@@ -241,7 +241,7 @@ struct Param00795390
 // pdb locals: iav
 void NiSourceTexture_UpdateState_00795390(Param00795390* pParam)
 {
-    int t = g_thePlayer->inner.m7(pParam->unk14);
+    int t = pPlayer->inner.m7(pParam->unk14);
     pParam->unk4->f60(0, 0, (unsigned int)(NiSourceTexture*)DAT_011da2c8->tex[t]);
 }
 }  // namespace fnv_00795390
@@ -296,7 +296,7 @@ struct Player_007927a0
     char _pad[0xa4];
     AVOwner_007927a0 avOwner;
 };
-extern Player_007927a0* g_thePlayer;
+extern Player_007927a0* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x007927a0
 // pdb: LoveTesterMenu::DoKey | LoveTesterMenu.obj | debug, vtable slot, medium
@@ -310,7 +310,7 @@ bool LoveTesterMenu::HandleKeyInput(int aiKey)
     case '=':
     case 0x80000003: {
         int iIndex = this->LoveTesterMenu_GetCurrentStatesActorValue();
-        if (iIndex != -1 && SPECIALBookMenu_GetTotalPointsUsed() < m_iEntryCount && g_thePlayer->avOwner.GetValue(iIndex) < 10)
+        if (iIndex != -1 && SPECIALBookMenu_GetTotalPointsUsed() < m_iEntryCount && pPlayer->avOwner.GetValue(iIndex) < 10)
         {
             HandleSelection(2, 0);
             return true;
@@ -321,7 +321,7 @@ bool LoveTesterMenu::HandleKeyInput(int aiKey)
     case '_':
     case 0x80000004: {
         int iIndex2 = this->LoveTesterMenu_GetCurrentStatesActorValue();
-        if (iIndex2 != -1 && g_thePlayer->avOwner.GetValue(iIndex2) > 1)
+        if (iIndex2 != -1 && pPlayer->avOwner.GetValue(iIndex2) > 1)
         {
             HandleSelection(3, 0);
             return true;
@@ -342,9 +342,9 @@ bool LoveTesterMenu::HandleKeyInput(int aiKey)
 // pdb: SPECIALBookMenu::GetTotalPointsUsed | SPECIALBookMenu.obj | retail, upstream name already matches, high
 int LoveTesterMenu::SPECIALBookMenu_GetTotalPointsUsed()
 {
-    return g_thePlayer->avOwner.GetValue(5) + g_thePlayer->avOwner.GetValue(6) + g_thePlayer->avOwner.GetValue(7) +
-           g_thePlayer->avOwner.GetValue(8) + g_thePlayer->avOwner.GetValue(9) + g_thePlayer->avOwner.GetValue(10) +
-           g_thePlayer->avOwner.GetValue(11);
+    return pPlayer->avOwner.GetValue(5) + pPlayer->avOwner.GetValue(6) + pPlayer->avOwner.GetValue(7) +
+           pPlayer->avOwner.GetValue(8) + pPlayer->avOwner.GetValue(9) + pPlayer->avOwner.GetValue(10) +
+           pPlayer->avOwner.GetValue(11);
 }
 
 // @fnv 0x00795700
@@ -572,7 +572,7 @@ void __cdecl UpdateMenuEntryState(AdjustmentButtonState* pMenu)
     int iVar1 = pMenu->m24;
     if (iVar1 != -1)
     {
-        if (g_thePlayer->avOwner.GetValue(iVar1) > 1)
+        if (pPlayer->avOwner.GetValue(iVar1) > 1)
             pMenu->m8.Modelloader_GetReferencedThis(0)->FUN_00450f90();
         else
             pMenu->m8.Modelloader_GetReferencedThis(1)->FUN_00450f90();
@@ -605,14 +605,14 @@ void __cdecl Object_DecreaseLoveTesterActorValue(CallbackInput* input)
     int value = input->actorValue;
     if (value != -1)
     {
-        int count = g_thePlayer->avOwner.GetValue(value);
+        int count = pPlayer->avOwner.GetValue(value);
         if (count > 1)
         {
             BSSoundHandle sound;
             sound = ((AudioView*)BSAudio::GetSingleton())->GetSoundHandleByEditorID(DAT_010747c4, 0x121);
             sound.Play(false);
         }
-        ((PlayerSetter*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(value, BSMAX_00647b70(count - 1, 1));
+        ((PlayerSetter*)pPlayer)->PlayerCharacter_SetActorBaseValue(value, BSMAX_00647b70(count - 1, 1));
     }
     DAT_011da2c8->RefreshPage();
 }
@@ -635,14 +635,14 @@ void Object_DecreaseCurrentLoveTesterActorValue()
     int index = DAT_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue();
     if (index != -1)
     {
-        int value = g_thePlayer->avOwner.GetValue(index);
+        int value = pPlayer->avOwner.GetValue(index);
         if (value > 1)
         {
             BSSoundHandle sound;
             sound = ((AudioView*)BSAudio::GetSingleton())->GetSoundHandleByEditorID("OBJBookSpecialNumberDown", 0x121);
             sound.Play(false);
         }
-        ((PlayerOps*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(index, BSMAX_00647b70(value - 1, 1));
+        ((PlayerOps*)pPlayer)->PlayerCharacter_SetActorBaseValue(index, BSMAX_00647b70(value - 1, 1));
     }
     ((Menu*)DAT_011da2c8)->RefreshPage();
 }
@@ -968,7 +968,7 @@ struct SKPlayer
     SKValueOwner kValueOwner;
 };
 
-extern SKPlayer* g_pSKPlayer;
+extern SKPlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pSKPlayer)
 
 // In menu mode 0x432, maps a key to a click action (3 or 2) on the selected entry when mode and actor-value limits allow, returning whether it handled the key.
 // @fnv 0x00791cf0
@@ -989,7 +989,7 @@ bool LoveTesterMenu::HandleMenuKey(int aiButton, int afValue)
             if (iMode == 8)
                 return false;
         case 10:
-            if (iIndex != -1 && g_pSKPlayer->kValueOwner.GetActorValue(iIndex) > 1)
+            if (iIndex != -1 && pPlayer_View->kValueOwner.GetActorValue(iIndex) > 1)
                 HandleSelection(3, 0);
             return true;
         case 3:
@@ -999,7 +999,7 @@ bool LoveTesterMenu::HandleMenuKey(int aiButton, int afValue)
             if (iMode == 8)
                 return false;
         case 9:
-            if (iIndex != -1 && GetCount() < m_iMaximumCount && g_pSKPlayer->kValueOwner.GetActorValue(iIndex) < 10)
+            if (iIndex != -1 && GetCount() < m_iMaximumCount && pPlayer_View->kValueOwner.GetActorValue(iIndex) < 10)
                 HandleSelection(2, 0);
             return true;
         }
@@ -1299,7 +1299,7 @@ bool LoveTesterMenu::TurnPage(bool bForward)
     return true;
 }
 
-extern Player_007927a0* DAT_011dea3c;
+extern Player_007927a0* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct MenuParam_00795630
 {
@@ -1322,7 +1322,7 @@ void __cdecl LoveTesterMenu_UpdateState_00795630(MenuParam_00795630* pMenuParam)
     int value = pMenuParam->unk24;
     if (value != -1)
     {
-        if (DAT_011dea3c->avOwner.GetValue(value) < 10 &&
+        if (pPlayer->avOwner.GetValue(value) < 10 &&
             (DAT_011da2c8 == 0 || DAT_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() < DAT_011da2c8->m_iEntryCount))
         {
             pMenuParam->unk08.Modelloader_GetReferencedThis(0)->FUN_00450f90();
@@ -1372,7 +1372,7 @@ void Object_IncreaseLoveTesterActorValue(WorkerButton* button)
     int index = button->value;
     if (index != -1)
     {
-        int value = g_thePlayer->avOwner.GetValue(index);
+        int value = pPlayer->avOwner.GetValue(index);
         if (value < 10)
         {
             BSSoundHandle sound;
@@ -1380,7 +1380,7 @@ void Object_IncreaseLoveTesterActorValue(WorkerButton* button)
             sound.Play(false);
         }
         if (DAT_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() < DAT_011da2c8->available)
-            ((WorkerActor*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(index, MinInt(value + 1, 10));
+            ((WorkerActor*)pPlayer)->PlayerCharacter_SetActorBaseValue(index, MinInt(value + 1, 10));
     }
     DAT_011da2c8->RefreshPage();
 }
@@ -1455,7 +1455,7 @@ void __cdecl PlaySpecialBookSoundAndSetStat(Button_7caa80* button)
     int key = button->stat;
     if (key != -1)
     {
-        int value = g_thePlayer->avOwner.GetValue(key);
+        int value = pPlayer->avOwner.GetValue(key);
         if (value < 10)
         {
             BSSoundHandle sound;
@@ -1464,7 +1464,7 @@ void __cdecl PlaySpecialBookSoundAndSetStat(Button_7caa80* button)
         }
         if (DAT_011daa38->SPECIALBookMenu_GetTotalPointsUsed() < DAT_011daa38->limit)
         {
-            ((Player_7caa80*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(key, MinInt(value + 1, 10));
+            ((Player_7caa80*)pPlayer)->PlayerCharacter_SetActorBaseValue(key, MinInt(value + 1, 10));
         }
     }
     DAT_011daa38->RefreshPage();
@@ -1484,7 +1484,7 @@ void __cdecl UpdateLoveTester()
     int key = DAT_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue();
     if (key != -1)
     {
-        int value = g_thePlayer->avOwner.GetValue(key);
+        int value = pPlayer->avOwner.GetValue(key);
         if (value < 10)
         {
             BSSoundHandle sound;
@@ -1492,7 +1492,7 @@ void __cdecl UpdateLoveTester()
             sound.Play(false);
         }
         if (DAT_011da2c8->SPECIALBookMenu_GetTotalPointsUsed() < DAT_011da2c8->m_iEntryCount)
-            ((PlayerSetter*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(key, MinInt(value + 1, 10));
+            ((PlayerSetter*)pPlayer)->PlayerCharacter_SetActorBaseValue(key, MinInt(value + 1, 10));
     }
     DAT_011da2c8->RefreshPage();
 }
@@ -1951,7 +1951,7 @@ void LoveTesterMenu::RefreshPage()
             int a = DAT_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue();
             iLevel = 0;
             if (a != -1)
-                iLevel = DAT_011dea3c->avOwner.GetValue(DAT_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue());
+                iLevel = pPlayer->avOwner.GetValue(DAT_011da2c8->LoveTesterMenu_GetCurrentStatesActorValue());
             for (unsigned int i = 0; i < DAT_011da2c8->arr64.FUN_0044ddc0(); i++)
             {
                 int x = DAT_011da2c8->arr64.BSSimpleArray_NiAVObject_1024_GetAt(i)->u18;
@@ -2156,34 +2156,34 @@ void LoveTesterMenu::HandleButton(int aiID, int apTarget)
         int local421248 = 0;
         if (this->LoveTesterMenu_GetCurrentStatesActorValue() != -1)
         {
-            local972322 = ((InputPlayer*)g_thePlayer)->owner.GetBase(this->LoveTesterMenu_GetCurrentStatesActorValue());
+            local972322 = ((InputPlayer*)pPlayer)->owner.GetBase(this->LoveTesterMenu_GetCurrentStatesActorValue());
             if (aiID == 2)
             {
                 if (SPECIALBookMenu_GetTotalPointsUsed() < available)
-                    ((PlayerSetter*)g_thePlayer)
+                    ((PlayerSetter*)pPlayer)
                         ->PlayerCharacter_SetActorBaseValue(this->LoveTesterMenu_GetCurrentStatesActorValue(), MinInt(local972322 + 1, 10));
             }
             else
             {
-                ((PlayerSetter*)g_thePlayer)
+                ((PlayerSetter*)pPlayer)
                     ->PlayerCharacter_SetActorBaseValue(this->LoveTesterMenu_GetCurrentStatesActorValue(), BSMAX_00647b70(local972322 - 1, 1));
             }
-            local421248 = ((InputPlayer*)g_thePlayer)->owner.GetCurrent(this->LoveTesterMenu_GetCurrentStatesActorValue());
+            local421248 = ((InputPlayer*)pPlayer)->owner.GetCurrent(this->LoveTesterMenu_GetCurrentStatesActorValue());
         }
         else if (InterfaceManager_Has360Controller() && mode == 8)
         {
             int local294918 = special + 4;
-            local972322 = ((InputPlayer*)g_thePlayer)->owner.GetBase(local294918);
+            local972322 = ((InputPlayer*)pPlayer)->owner.GetBase(local294918);
             if (aiID == 2)
             {
                 if (SPECIALBookMenu_GetTotalPointsUsed() < available)
-                    ((PlayerSetter*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(local294918, MinInt(local972322 + 1, 10));
+                    ((PlayerSetter*)pPlayer)->PlayerCharacter_SetActorBaseValue(local294918, MinInt(local972322 + 1, 10));
             }
             else
             {
-                ((PlayerSetter*)g_thePlayer)->PlayerCharacter_SetActorBaseValue(local294918, BSMAX_00647b70(local972322 - 1, 1));
+                ((PlayerSetter*)pPlayer)->PlayerCharacter_SetActorBaseValue(local294918, BSMAX_00647b70(local972322 - 1, 1));
             }
-            local421248 = ((InputPlayer*)g_thePlayer)->owner.GetCurrent(local294918);
+            local421248 = ((InputPlayer*)pPlayer)->owner.GetCurrent(local294918);
         }
         if (local972322 > local421248)
             ((AudioView*)BSAudio::GetSingleton())->GetSoundHandleByEditorID("OBJBookSpecialNumberDown", 0x121).Play(false);

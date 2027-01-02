@@ -32,14 +32,14 @@ struct PC7d
 {
     char _pad[148];
 };
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // @fnv 0x0082a150
 // src: XBOX_PDB 0x0082a150
 // pdb: SunDamageEffect::IsCausingDamage | SunDamageEffect.obj | retail, upstream name already matches, high
 bool SunDamageEffect::IsCausingDamage()
 {
     if ((unsigned int)FUN_0059bb30() ==
-        (g_thePlayer ? (unsigned int)(reinterpret_cast<char*>(g_thePlayer) + 0x94) : 0))
+        (pPlayer_View ? (unsigned int)(reinterpret_cast<char*>(pPlayer_View) + 0x94) : 0))
     {
         if (this->GetDamageAmount() > (double)0.01f)
             return true;
@@ -323,13 +323,13 @@ struct S_00829bb0_Setting
     float* Setting_Float_00403e20();
 };
 
-extern S_00829bb0_Actor* DAT_011dea3c;
+extern S_00829bb0_Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern S_00829bb0_Actor* DAT_011dea10;
 extern S_00829bb0_Setting DAT_011d1944;
 extern S_00829bb0_Setting DAT_011d18d8;
 extern float DAT_011a14f8;
 
-// Toggles the effect based on the caster's actor and cell, and when the actor is DAT_011dea3c updates DAT_011a14f8 and blends proc values.
+// Toggles the effect based on the caster's actor and cell, and when the actor is pPlayer updates DAT_011a14f8 and blends proc values.
 // @fnv 0x00829bb0
 // pdb: SunDamageEffect::Update | SunDamageEffect.obj | retail, vtable slot, high
 // pdb params: afSecondsElapsed
@@ -347,7 +347,7 @@ void SunDamageEffect::UpdateEffect(float afSecondsElapsed)
         if (actor->TESObjectREFR_GetInterior() && (!cell || !cell->FUN_00454b10()))
         {
             UpdateHitEffect(false);
-            if (actor == DAT_011dea3c)
+            if (actor == pPlayer)
                 DAT_011a14f8 = *DAT_011d1944.Setting_Float_00403e20();
         }
         else
@@ -355,14 +355,14 @@ void SunDamageEffect::UpdateEffect(float afSecondsElapsed)
             S_00829bb0_Proc* proc;
             float f = GetDamageAmount();
             UpdateHitEffect(f > 0.01f);
-            if (actor == DAT_011dea3c)
+            if (actor == pPlayer)
             {
                 if (f > 0.01f)
                 {
-                    DAT_011dea3c->v338(f * afSecondsElapsed, 0.0f, 0);
+                    pPlayer->v338(f * afSecondsElapsed, 0.0f, 0);
                     if (DAT_011a14f8 < 0.0)
                     {
-                        DAT_011dea3c->Actor_TriggerPain(1, 1);
+                        pPlayer->Actor_TriggerPain(1, 1);
                         DAT_011a14f8 = *DAT_011d18d8.Setting_Float_00403e20();
                     }
                     else if (DAT_011a14f8 == 3.4028234663852886e+38)

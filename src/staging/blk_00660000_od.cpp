@@ -1314,7 +1314,7 @@ struct SpawnedObject
 };
 
 extern int DAT_011ca278;
-extern int DAT_011dea3c;
+extern int pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 int __cdecl ActionPoints_GetAttackAction(int a);
 float __cdecl ActionPoints_GetCost(int a);
@@ -1338,7 +1338,7 @@ float __cdecl ActionPoints_GetWeaponAttackActionPoints(SpawnedObject* obj)
     {
         f = ActionPoints_GetCost(b);
     }
-    FUN_005e58f0(0x28, DAT_011dea3c, obj ? (int)obj : DAT_011ca278, &f);
+    FUN_005e58f0(0x28, pPlayer, obj ? (int)obj : DAT_011ca278, &f);
     return f;
 }
 

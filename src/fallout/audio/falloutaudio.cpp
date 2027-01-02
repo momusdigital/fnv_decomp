@@ -40,11 +40,11 @@ void FalloutAudio::UpdateRegionSounds()
     BSSoundHandle* existingHandle;
     float fStartHour;
     float soundEndHour;
-    BSSimpleList<RegionSound*>* sounds = g_thePlayer->GetRegionSounds();
+    BSSimpleList<RegionSound*>* sounds = pPlayer->GetRegionSounds();
     bool isSubmerged = TESLandTexture::GetSoundSystem()->IsListenerUnderwater_00ad7c50();
-    BGSAcousticSpace* acousticSpace = !g_thePlayer                ? 0
-                                      : !g_thePlayer->GetTarget() ? 0
-                                                                  : g_thePlayer->GetTarget()->GetAcousticSpace();
+    BGSAcousticSpace* acousticSpace = !pPlayer                ? 0
+                                      : !pPlayer->GetTarget() ? 0
+                                                                  : pPlayer->GetTarget()->GetAcousticSpace();
     if (DAT_011dcfb4 && !DAT_011dcfb4->GetByteAtOffset48() && acousticSpace && acousticSpace->GetByteAtOffset48())
     {
         SetAcousticSpace(acousticSpace);
@@ -67,10 +67,10 @@ void FalloutAudio::UpdateRegionSounds()
         if (DAT_011dcfa8)
             TESLandTexture::GetSoundSystem()->Precache(DAT_011dcfa8->TESSound_GetFilename(), 0x121, DAT_011dcfa8);
     }
-    if (!DAT_011dcfb4 && g_thePlayer && g_thePlayer->GetTarget() &&
-        g_thePlayer->GetTarget()->GetAcousticSpace() != DAT_011dcfb4)
-        SetAcousticSpace(g_thePlayer->GetTarget()->GetAcousticSpace());
-    else if (!g_thePlayer || (!g_thePlayer->GetTarget() && !g_thePlayer->IsRegionSoundsEnabled()))
+    if (!DAT_011dcfb4 && pPlayer && pPlayer->GetTarget() &&
+        pPlayer->GetTarget()->GetAcousticSpace() != DAT_011dcfb4)
+        SetAcousticSpace(pPlayer->GetTarget()->GetAcousticSpace());
+    else if (!pPlayer || (!pPlayer->GetTarget() && !pPlayer->IsRegionSoundsEnabled()))
         ClearAcousticSpace(0);
     if (DAT_011dcfb4 && reinterpret_cast<BGSImpactData*>(DAT_011dcfb4)->GetDecalTextureSet())
     {
@@ -84,13 +84,13 @@ void FalloutAudio::UpdateRegionSounds()
         TESLandTexture::GetSoundSystem()->SetEnvironment(DAT_011dcfb4->GetField4C());
     else
         TESLandTexture::GetSoundSystem()->SetEnvironment(0);
-    if (isSubmerged && g_thePlayer->GetTarget() && !DAT_011dd0a0.IsPlaying())
+    if (isSubmerged && pPlayer->GetTarget() && !DAT_011dd0a0.IsPlaying())
     {
         DAT_011dd0a0 = TESLandTexture::GetSoundSystem()->GetSoundHandleByEditorID("AMBUnderwaterLP", 0x2101);
         DAT_011dd0a0.SetAssumeSuccess(1);
         DAT_011dd0a0.Play(false);
     }
-    else if ((!isSubmerged || !g_thePlayer->GetTarget()) && DAT_011dd0a0.IsPlaying())
+    else if ((!isSubmerged || !pPlayer->GetTarget()) && DAT_011dd0a0.IsPlaying())
         DAT_011dd0a0.FadeOutAndRelease(300);
     ImpactMixer_InitFootsteps();
     InitializeSlots();
@@ -101,14 +101,14 @@ void FalloutAudio::UpdateRegionSounds()
     TESLandTexture::GetSoundSystem()->SetConditions(time, 0);
     if (std::abs(TESLandTexture::GetSoundSystem()->GetCurrentTimeMilliseconds() - DAT_011dcfc0) > 1000)
     {
-        if (g_thePlayer)
-            g_thePlayer->ResetRegionSoundTimer();
+        if (pPlayer)
+            pPlayer->ResetRegionSoundTimer();
         if (!Interface::GetSelectedTargetIndex(Interface::MenuLoading))
             g_TES->TES_UpdateRefSounds();
         float fade = DAT_011dd044.Float()->f;
         if (DAT_011dd0d8.IsPlaying())
             fade = DAT_011dd094.Float()->f;
-        if (DAT_011dcfb4 && g_thePlayer)
+        if (DAT_011dcfb4 && pPlayer)
         {
             if (DAT_011dcfb4->GetByteAtOffset48())
             {
@@ -298,7 +298,7 @@ void FalloutAudio::UpdateRegionSounds()
                         else
                             kPlaybackHandle = TESLandTexture::GetSoundSystem()->GetSoundHandleByFilePath(
                                 pActiveSound->TESSound_GetFilename(), 0x11102, pActiveSound);
-                        location = *static_cast<const TESObjectREFR*>(g_thePlayer)->GetPos();
+                        location = *static_cast<const TESObjectREFR*>(pPlayer)->GetPos();
                         if (pCurrentListener)
                             location = pCurrentListener->GetPosition_00aeaad0();
                         RegionSoundOffset offset;

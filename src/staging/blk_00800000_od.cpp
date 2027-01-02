@@ -1626,7 +1626,7 @@ struct FUN_0080fb30 : DestructorBase
     EffectActor* FUN_009185e0();
     ~FUN_0080fb30();
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern GlobalObject_0044f440 g_011d1c28;
 void _11DC778_Subtract(float);
 // @fnv 0x0080fb30
@@ -1637,7 +1637,7 @@ void _11DC778_Subtract(float);
 FUN_0080fb30::~FUN_0080fb30()
 {
     Actor* actor = FUN_009185e0() ? FUN_009185e0()->f11() : 0;
-    if (actor != g_thePlayer)
+    if (actor != pPlayer)
         _11DC778_Subtract(*g_011d1c28.Float());
     if (sound.FUN_00ad8ce0())
     {

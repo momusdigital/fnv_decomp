@@ -2225,7 +2225,7 @@ void __fastcall ProcessLists_ChangeProcessLevelTempList(void*);
 extern IOManager* DAT_01202d98;
 extern Calendar DAT_011de7b8;
 extern SaveManager* DAT_011de45c;
-extern LLD_PlayerCharacter* _g_thePlayer;
+extern LLD_PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern float runtimeFloatSettingDefault175;
 
 // Logs the target cell, moves the player into it, times the load, updates the calendar and handles save options.
@@ -2260,7 +2260,7 @@ void FUN_00459d20_shell::MoveToCell(TESObjectCELL* apCell, unsigned int aiOption
         }
 
         icenterOnCellStartTime = gm_GetTickCount();
-        _g_thePlayer->PlayerCharacter_CenterOnCell(0, reinterpret_cast<LLD_Cell*>(apCell));
+        pPlayer->PlayerCharacter_CenterOnCell(0, reinterpret_cast<LLD_Cell*>(apCell));
         ((CellLoadIOManager*)DAT_01202d98)->WaitForCellLoad();
         icenterOnCellStopTime = gm_GetTickCount();
 
@@ -4274,7 +4274,7 @@ struct Player4512
     virtual void v124();
     virtual void* GetPosition(int which);
 };
-extern Player4512* g_thePlayer;
+extern Player4512* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct CellQueueIOManager : IOManager
 {
     void LoadQueuedPriority(int);
@@ -4366,7 +4366,7 @@ void TES4512::TES_ReloadGridCells(const NiPoint3* apPos, bool abFullreload)
         GridCellArray_SetRecreateCanopyShadowMaskTexture(1);
         BSShaderManager_SetProjectedShadowMaskTexture(0);
         world->FUN_00586170()->UnloadAll_006fce00();
-        world->FUN_00586170()->Update_006fca90(g_thePlayer->GetPosition(15));
+        world->FUN_00586170()->Update_006fca90(pPlayer_View3->GetPosition(15));
         grid->SetGridPosition(gridX, gridY);
         TES_FreeExteriorBuffer(false, 0);
         FUN_00452490(false);
@@ -4777,7 +4777,7 @@ struct AttachContext
     bool BGSSaveLoadGame_GetSaveGameLoading();
 };
 extern AttachContext* DAT_011ddf38;
-extern AttachRef* DAT_011dea3c;
+extern AttachRef* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl Script_InitActionList(AttachRef*, void*);
 void __cdecl Script_SetActionFlag(AttachRef*, void*, unsigned int);
 void __cdecl SetReferenceIDOnScenegraph(void*, unsigned int);
@@ -4898,7 +4898,7 @@ void AttachmentHandler::TES_AttachModel(AttachRef* apRef, AttachCell* apCell, At
         {
             AttachRef* actor2 = apRef;
             actor2->FUN_008c4640();
-            if (apRef != DAT_011dea3c)
+            if (apRef != pPlayer_View2)
                 SetReferenceIDOnScenegraph(actor2->TESObjectREFR_Get3D(), apRef->GetHavokWorldObjectCountInSceneGraph_0084e3a0());
         }
     }
@@ -5452,7 +5452,7 @@ struct ReloadPathing
     void NavMeshObstacleManager_ForceUpdate();
 };
 ReloadPathing* ReloadPathingGet();
-extern ReloadPlayer* reloadPlayer;
+extern ReloadPlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: reloadPlayer)
 extern TESDataHandler* reloadData;
 extern ReloadMode* reloadMode;
 extern ReloadState* reloadState;
@@ -5709,7 +5709,7 @@ struct ReloadPlayerCheck
     virtual void v1cc();
     virtual int CheckState();
 };
-extern ReloadPlayerCheck* reloadPlayerCheck;
+extern ReloadPlayerCheck* pPlayer_View4; // src: XBOX_RETAIL_PDB 0x011dea3c (old: reloadPlayerCheck)
 // Switches the active scene to destination at position, resetting interfaces, streaming, terrain and audio, then updates the menu and pathing.
 // @fnv 0x00453dc0
 // pdb: TES::LoadInterior | TES.obj | retail, call graph, medium
@@ -5760,7 +5760,7 @@ void ReloadManager::AttachScene(ReloadScene* destination, ReloadPoint* position)
             hadCell = true;
             cellB->TESObjectCELL_Detach(true);
             ReloadInterfaceReset();
-            ReloadGetMain(0)->FUN_00b5cbd0(reloadPlayer->PlayerCharacter_Get3D_00950bb0(0));
+            ReloadGetMain(0)->FUN_00b5cbd0(pPlayer_View->PlayerCharacter_Get3D_00950bb0(0));
         }
         if (!ContainsCell(destination))
         {
@@ -5803,7 +5803,7 @@ void ReloadManager::AttachScene(ReloadScene* destination, ReloadPoint* position)
             if (root)
                 root->bhkWorld_StopBatchingAdds(0);
             reloadMenu->TES_ActivateAllSubmergedReferencesIslands();
-            if (!TES_CellTestRunning() && !modeA && reloadPlayerCheck->CheckState())
+            if (!TES_CellTestRunning() && !modeA && pPlayer_View4->CheckState())
                 reloadFade->FUN_00700960(true, 0.0f, 0);
             if (!modeA)
             {
@@ -5988,7 +5988,7 @@ struct ReloadPathing
     void NavMeshObstacleManager_ForceUpdate();
 };
 ReloadPathing* ReloadPathingGet();
-extern ReloadPlayer* reloadPlayer;
+extern ReloadPlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: reloadPlayer)
 extern TESDataHandler* reloadData;
 extern ReloadMode* reloadMode;
 extern ReloadState* reloadState;
@@ -6121,7 +6121,7 @@ void ReloadManager::TES_LeaveInterior(ReloadPoint* apPos)
             }
         }
         ReloadGetMain(0)->RemoveAllLights();
-        ReloadGetMain(0)->FUN_00b5cbd0(reloadPlayer->PlayerCharacter_Get3D_00950bb0(0));
+        ReloadGetMain(0)->FUN_00b5cbd0(pPlayer_View->PlayerCharacter_Get3D_00950bb0(0));
     }
     if (interior)
     {
@@ -6283,7 +6283,7 @@ extern bool g_455490_busy;
 extern Q455490Lock g_455490_lock;
 extern TESDataHandler* g_dataHandler455490;
 extern Q455490Setting g_011c63cc_455490;
-extern Q455490Player* g_thePlayer455490;
+extern Q455490Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer455490)
 
 struct QuestCellUpdate : TES
 {
@@ -6335,7 +6335,7 @@ void QuestCellUpdate::TES_RunScripts()
                     break;
             }
         }
-        g_thePlayer455490->TESObjectREFR_RunScript();
+        pPlayer->TESObjectREFR_RunScript();
         g_455490_lock.Unlock();
         g_455490_busy = false;
     }
@@ -8338,7 +8338,7 @@ extern unsigned int batchCellIndex, batchCellCount;
 extern const char* batchLogFile;
 extern BatchWorldNode* batchWorlds;
 extern TESDataHandler* batchHandler;
-extern BatchPlayer* batchPlayer;
+extern BatchPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: batchPlayer)
 extern BatchIO* batchIO;
 extern BatchTES* batchTES;
 extern BatchSave* batchSave;
@@ -8548,7 +8548,7 @@ void BatchTES::TES_TestAllCells(int aiControl)
             }
             else if (batchNewWorld)
             {
-                if (batchPlayer->World() != currentWorld)
+                if (pPlayer->World() != currentWorld)
                     again = true;
             }
             if (found)
@@ -8582,14 +8582,14 @@ void BatchTES::TES_TestAllCells(int aiControl)
                 }
                 BatchDestination* destination5 = new BatchDestination;
                 destination5->position = position4;
-                destination5->angle = batchPlayer->Angle();
+                destination5->angle = pPlayer->Angle();
                 destination5->enabled = true;
                 if (cell->Interior())
                     destination5->cell = cell;
                 else
                     destination5->world = cell->World();
-                batchPlayer->Move(destination5);
-                batchPlayer->FinishMove();
+                pPlayer->Move(destination5);
+                pPlayer->FinishMove();
                 batchIO->Wait();
                 int finish3 = BatchClock();
                 float elapsed = (finish3 - start) / 1000.0;

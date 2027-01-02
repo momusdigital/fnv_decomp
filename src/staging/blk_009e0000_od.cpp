@@ -1601,7 +1601,7 @@ NiPoint3 Pather::SearchPackage_CalculateLocationToExamine(TESObjectREFR* apActor
 }  // namespace fnv_009f6900
 
 struct FUN_004f2770_Class;
-extern FUN_004f2770_Class* _g_thePlayer;
+extern FUN_004f2770_Class* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 struct FUN_0041ce10_Holder
 {
@@ -1614,14 +1614,14 @@ struct FUN_009f9450 : TESPackage
     virtual ~FUN_009f9450();
 };
 
-// Destructor that, if _g_thePlayer is set, gets its holder via FUN_005d43c0 and calls ClearScript on this object.
+// Destructor that, if pPlayer is set, gets its holder via FUN_005d43c0 and calls ClearScript on this object.
 // @fnv 0x009f9450
 // pdb: TrespassPackage::~TrespassPackage | TrespassPackage.obj | debug, object-file run extension, low
 FUN_009f9450::~FUN_009f9450()
 {
-    if (_g_thePlayer)
+    if (pPlayer)
     {
-        BSFile_GetDevice(_g_thePlayer)->ClearScript(this);
+        BSFile_GetDevice(pPlayer)->ClearScript(this);
     }
 }
 

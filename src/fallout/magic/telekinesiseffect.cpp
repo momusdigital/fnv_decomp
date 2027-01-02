@@ -405,7 +405,7 @@ struct CasterPosition
 {
     void bhkMouseSpringAction_GetMousePositionInWorld(NiPoint3*);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern float DAT_01022958;
 extern const float DAT_01012054;
 struct ShaderEffect
@@ -528,21 +528,21 @@ void TelekinesisEffect::CreateSpring()
     NiObject* eb = NiObject_DynamicCast(&DAT_011f9140, h);
     if (eb)
         eb->BSFadeNode_SetLODMultType(6);
-    if (g_thePlayer->GetFloatAsUInt())
-        g_thePlayer->PlayerCharacter_DestroyMouseSpring();
+    if (pPlayer->GetFloatAsUInt())
+        pPlayer->PlayerCharacter_DestroyMouseSpring();
     if (!g_TESSaveLoadGame->FUN_0047c850())
         magnitude = DAT_01022958;
-    g_thePlayer->PlayerCharacter_CreateMouseSpring(reinterpret_cast<TelekinesisReference*>(target), 3, magnitude);
+    pPlayer->PlayerCharacter_CreateMouseSpring(reinterpret_cast<TelekinesisReference*>(target), 3, magnitude);
     NiPoint3 s;
     NiPoint3 f;
-    g_thePlayer->GetCameraPosAndDir(&s, &f, true);
+    pPlayer->GetCameraPosAndDir(&s, &f, true);
     if (!g_TESSaveLoadGame->FUN_0047c850())
     {
         NiPoint3 casterPosition;
-        ((CasterPosition*)g_thePlayer->GetFloatAsUInt())->bhkMouseSpringAction_GetMousePositionInWorld(&casterPosition);
+        ((CasterPosition*)pPlayer->GetFloatAsUInt())->bhkMouseSpringAction_GetMousePositionInWorld(&casterPosition);
         NiPoint3 p = casterPosition - s;
         magnitude = f.Dot(p);
-        g_thePlayer->SetField644(magnitude);
+        pPlayer->SetField644(magnitude);
         f *= magnitude;
     }
     if (GetEffectSetting()->GetEffectShader())
@@ -586,7 +586,7 @@ struct Target
 };
 // This reference lookup is absent from the shared player declaration too.
 Ref* __fastcall PlayerCharacter_GetGrabObject(PlayerCharacter* player);
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Input
 {
     int Controls_GetUserAction(int, int);
@@ -610,19 +610,19 @@ extern Setting g_011d18fc;
 void TelekinesisEffect::UpdateGrabEffect(float delta)
 {
     ValueModifierEffect::Update(delta);
-    Target* grab = reinterpret_cast<Target*>(DAT_011dea3c->GetFloatAsUInt());
+    Target* grab = reinterpret_cast<Target*>(pPlayer->GetFloatAsUInt());
     if (!grab->bhkUnaryAction_GetRigidBody())
     {
         Dispel(false);
         return;
     }
-    World* casterWorld = GetTelekinesisCaster(this) && PlayerCharacter_GetGrabObject(DAT_011dea3c)->FUN_008d6f30()
+    World* casterWorld = GetTelekinesisCaster(this) && PlayerCharacter_GetGrabObject(pPlayer)->FUN_008d6f30()
                              ? reinterpret_cast<Ref*>(GetTelekinesisCaster(this))->GetReference()->FUN_008d6f30()->TESObjectCELL_GetbhkWorld()
                              : 0;
-    World* playerWorld = PlayerCharacter_GetGrabObject(DAT_011dea3c) && PlayerCharacter_GetGrabObject(DAT_011dea3c)->FUN_008d6f30()
-                             ? PlayerCharacter_GetGrabObject(DAT_011dea3c)->FUN_008d6f30()->TESObjectCELL_GetbhkWorld()
+    World* playerWorld = PlayerCharacter_GetGrabObject(pPlayer) && PlayerCharacter_GetGrabObject(pPlayer)->FUN_008d6f30()
+                             ? PlayerCharacter_GetGrabObject(pPlayer)->FUN_008d6f30()->TESObjectCELL_GetbhkWorld()
                              : 0;
-    if (!grab || target != reinterpret_cast<TESObjectREFR*>(PlayerCharacter_GetGrabObject(DAT_011dea3c)) || GetField63C(DAT_011dea3c) != 3 ||
+    if (!grab || target != reinterpret_cast<TESObjectREFR*>(PlayerCharacter_GetGrabObject(pPlayer)) || GetField63C(pPlayer) != 3 ||
         casterWorld != playerWorld)
     {
         Dispel(false);
@@ -653,15 +653,15 @@ void TelekinesisEffect::UpdateGrabEffect(float delta)
     }
     else
         velocity = 0.0f;
-    strength = GetTelekinesisStrength(DAT_011dea3c);
+    strength = GetTelekinesisStrength(pPlayer);
     strength += velocity * delta;
     if (strength < *originalRuntimeFloatSetting1171.Setting_Float_00403e20())
         strength = *originalRuntimeFloatSetting1171.Setting_Float_00403e20();
     if (strength > *originalRuntimeFloatSetting1112.Setting_Float_00403e20() * GetFloatAtOffset1C() * *g_011d18fc.Setting_Float_00403e20())
         strength = *originalRuntimeFloatSetting1112.Setting_Float_00403e20() * GetFloatAtOffset1C() * *g_011d18fc.Setting_Float_00403e20();
-    DAT_011dea3c->SetField644(strength);
+    pPlayer->SetField644(strength);
     if (!skipCost)
-        DAT_011dea3c->PlayerCharacter_UpdateMouseSpring(delta);
+        pPlayer->PlayerCharacter_UpdateMouseSpring(delta);
     skipCost = false;
 }
 

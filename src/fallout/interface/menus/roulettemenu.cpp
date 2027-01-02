@@ -785,7 +785,7 @@ struct Entry
     unsigned int unk60;
     ~Entry();
 };
-extern Player* DAT_011dea3c;
+extern Player* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern MenuRef* DAT_011da880;
 extern Cache* DAT_011c3b3c;
 extern Pointer DAT_011da8d0, DAT_011da8a0;
@@ -880,7 +880,7 @@ struct FUN_007b9020 : Base
 // pdb locals: shadowname, tempstr, j, i
 FUN_007b9020::~FUN_007b9020()
 {
-    DAT_011dea3c->SetLastAntiCheatTime();
+    pPlayer->SetLastAntiCheatTime();
     DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_011da880->TESCasino_GetModel(9)->Path());
     DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_01075ff8);
     DAT_011c3b3c->ModelLoader_ReleaseFile(DAT_01075fc4);
@@ -1238,7 +1238,7 @@ struct PlayerForRoulette
     int GetAntiCheatTimeRemaining();
     int FUN_00575610(void*);
 };
-extern PlayerForRoulette* DAT_011dea3c;
+extern PlayerForRoulette* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 // pdb: structure CasinoData, size 0xc (here 0x2c), 3 members
 struct CasinoData
 {
@@ -1382,7 +1382,7 @@ Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int ar
     MenuVirtual* oldMenu = Tile_GetMenuByClass(0x43a);
     InterfaceRoulette* list = (InterfaceRoulette*)_FUN_004b7210();
     DAT_011da880 = casino;
-    BetList* tile = DAT_011dea3c->PlayerCharacter_GetCasinoDataList();
+    BetList* tile = pPlayer->PlayerCharacter_GetCasinoDataList();
     while (tile && *tile->FUN_006815c0())
     {
         if (((CasinoForRoulette*)DAT_011da880)->GetHavokWorldObjectCountInSceneGraph_0084e3a0() == (*tile->FUN_006815c0())->unk00)
@@ -1399,18 +1399,18 @@ Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int ar
         FUN_00733f50* entry = new FUN_00733f50;
         entry->formID = ((CasinoForRoulette*)DAT_011da880)->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
         entry->amount = 0;
-        tile = DAT_011dea3c->PlayerCharacter_GetCasinoDataList();
+        tile = pPlayer->PlayerCharacter_GetCasinoDataList();
         if (!tile || tile->FUN_008256d0())
             tile->FUN_00726c60(entry);
         else
             tile->FUN_005ae3d0(entry);
         DAT_011da87c = (RouletteBetStandIn*)entry;
     }
-    if (DAT_011dea3c->IsCasinoAntiCheat())
+    if (pPlayer->IsCasinoAntiCheat())
     {
         char message[260];
         BSsprintf(message, 260, DAT_01076274, g_011d2d24.String(), g_011d2274.String(),
-                     DAT_011dea3c->GetAntiCheatTimeRemaining());
+                     pPlayer->GetAntiCheatTimeRemaining());
         QueueUIMessage(message, 0, DAT_01049638, 0, DAT_010162c0, false);
         static_cast<RouletteAudio*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID(DAT_01025cc4, 0x121).Play(false);
         return 0;
@@ -1423,7 +1423,7 @@ Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int ar
         static_cast<RouletteAudio*>(BSAudio::GetSingleton())->GetSoundHandleByEditorID(DAT_01025cc4, 0x121).Play(false);
         return 0;
     }
-    if (DAT_011dea3c->FUN_00575610(((CasinoForRoulette*)DAT_011da880)->TESCasino_GetChipType()) < bet)
+    if (pPlayer->FUN_00575610(((CasinoForRoulette*)DAT_011da880)->TESCasino_GetChipType()) < bet)
     {
         char message[260];
         BSsprintf(message, 260, g_011d2424.String());
@@ -1449,8 +1449,8 @@ Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int ar
         ((RouletteMenu*)DAT_011da878)->unk4000 = arg3;
         ((RouletteMenu*)DAT_011da878)->unk3fe8 = bet;
         ((RouletteMenu*)DAT_011da878)->unk3ff0 =
-            DAT_011dea3c->FUN_00575610(((CasinoForRoulette*)DAT_011da880)->TESCasino_GetChipType());
-        ((RouletteMenu*)DAT_011da878)->unk3FF4 = DAT_011dea3c->av.GetActorValueAsInteger(11);
+            pPlayer->FUN_00575610(((CasinoForRoulette*)DAT_011da880)->TESCasino_GetChipType());
+        ((RouletteMenu*)DAT_011da878)->unk3FF4 = pPlayer->av.GetActorValueAsInteger(11);
         ((RouletteMenu*)DAT_011da878)->unk3fec = 0;
         DAT_011da878->FUN_00a1dc70(reinterpret_cast<TileMenu*>(ui), false);
         if (!static_cast<unsigned char>(DAT_011da878->IsWellFormedMenu()))
@@ -2377,7 +2377,7 @@ struct PlayerX
     int FUN_00575610(FormX* apForm);
     int Actor_GetPickUpSoundName(FormX* apForm, int a2, int a3);
 };
-extern PlayerX* DAT_011dea3c;
+extern PlayerX* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // This chip-change path uses the explicit init/cleanup pair, not the default lifecycle.
 
@@ -2478,7 +2478,7 @@ void RouletteMenu::RouletteMenu_DoIdle()
     using fnv_007bd2a0::FormX;
     using fnv_007bd2a0::TESFullName_GetFullName;
     using fnv_007bd2a0::PlayerX;
-    using fnv_007bd2a0::DAT_011dea3c;
+    using fnv_007bd2a0::pPlayer;
     using fnv_007bd2a0::CasinoStats;
     using fnv_007bd2a0::DAT_011da87c;
     using fnv_007bd2a0::CasinoLimits;
@@ -2574,15 +2574,15 @@ void RouletteMenu::RouletteMenu_DoIdle()
             FUN_00726070()->FUN_00700320(0x1772, 1);
             FUN_00a1d910();
             int iChipDiff;
-            if ((iChipDiff = m_iChips - DAT_011dea3c->FUN_00575610(DAT_011da880->TESCasino_GetChipType())) < 0)
+            if ((iChipDiff = m_iChips - pPlayer->FUN_00575610(DAT_011da880->TESCasino_GetChipType())) < 0)
             {
-                DAT_011dea3c->RemoveItem(DAT_011da880->TESCasino_GetChipType(), 0, -iChipDiff, 0, 0, 0, 0, 0, 1, 0);
+                pPlayer->RemoveItem(DAT_011da880->TESCasino_GetChipType(), 0, -iChipDiff, 0, 0, 0, 0, 0, 1, 0);
                 BSString kLostMsg;
                 BSStringT_char_SPrintF(&kLostMsg, "%i %s%s %s", -iChipDiff, TESFullName_GetFullName(DAT_011da880->TESCasino_GetChipType()),
                              DAT_011d3114.FUN_00403df0(), DAT_011d3db4.FUN_00403df0());
                 DispatchMessageToSink(kLostMsg.CStr(), 0,
                                       "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds",
-                                      DAT_011dea3c->Actor_GetPickUpSoundName(DAT_011da880->TESCasino_GetChipType(), 1, 0), 2.0f, 0);
+                                      pPlayer->Actor_GetPickUpSoundName(DAT_011da880->TESCasino_GetChipType(), 1, 0), 2.0f, 0);
             }
             else if (iChipDiff > 0)
             {
@@ -2591,17 +2591,17 @@ void RouletteMenu::RouletteMenu_DoIdle()
                 kChange.AddObject(reinterpret_cast<TESForm*>(DAT_011da880->TESCasino_GetChipType()), iChipDiff, 0);
                 if (DAT_011da87c->iEarnings < DAT_011da880->GetFieldAt210())
                 {
-                    kChange.AddContainerToReference(reinterpret_cast<TESObjectREFR*>(DAT_011dea3c), false);
+                    kChange.AddContainerToReference(reinterpret_cast<TESObjectREFR*>(pPlayer), false);
                 }
                 else
                 {
-                    kChange.AddContainerToReference(reinterpret_cast<TESObjectREFR*>(DAT_011dea3c), true);
+                    kChange.AddContainerToReference(reinterpret_cast<TESObjectREFR*>(pPlayer), true);
                     BSString kWonMsg;
                     BSStringT_char_SPrintF(&kWonMsg, "%i %s%s %s\n%s", iChipDiff, TESFullName_GetFullName(DAT_011da880->TESCasino_GetChipType()),
                                  DAT_011d3114.FUN_00403df0(), DAT_011d4e7c.FUN_00403df0(), DAT_011d3abc.FUN_00403df0());
                     DispatchMessageToSink(kWonMsg.CStr(), 0,
                                           "Interface\\Icons\\Message Icons\\glow_message_vaultboy_very_happy.dds",
-                                          DAT_011dea3c->Actor_GetPickUpSoundName(DAT_011da880->TESCasino_GetChipType(), 1, 0), 2.0f, 0);
+                                          pPlayer->Actor_GetPickUpSoundName(DAT_011da880->TESCasino_GetChipType(), 1, 0), 2.0f, 0);
                 }
             }
             if (m_bLimitUp)

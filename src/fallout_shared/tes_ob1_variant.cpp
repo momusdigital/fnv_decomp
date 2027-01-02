@@ -1689,7 +1689,7 @@ struct Player4512
     virtual void v124();
     virtual void* GetPosition(int which);
 };
-extern Player4512* g_thePlayer;
+extern Player4512* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct FUN_00c3dfa0_Class
 {
     void LoadQueuedPriority(int);
@@ -2077,7 +2077,7 @@ struct AttachContext
     bool BGSSaveLoadGame_GetSaveGameLoading();
 };
 extern AttachContext* DAT_011ddf38;
-extern AttachRef* DAT_011dea3c;
+extern AttachRef* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl Script_InitActionList(AttachRef*, void*);
 void __cdecl Script_SetActionFlag(AttachRef*, void*, unsigned int);
 void __cdecl SetReferenceIDOnScenegraph(void*, unsigned int);
@@ -2555,7 +2555,7 @@ struct ReloadPathing
     void NavMeshObstacleManager_ForceUpdate();
 };
 ReloadPathing* ReloadPathingGet();
-extern ReloadPlayer* reloadPlayer;
+extern ReloadPlayer* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: reloadPlayer)
 extern ReloadData* reloadData;
 extern ReloadMode* reloadMode;
 extern ReloadState* reloadState;
@@ -2812,7 +2812,7 @@ struct ReloadPlayerCheck
     virtual void v1cc();
     virtual int CheckState();
 };
-extern ReloadPlayerCheck* reloadPlayerCheck;
+extern ReloadPlayerCheck* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: reloadPlayerCheck)
 struct NiSourceTexture;
 struct NiTextureFormatPrefs
 {

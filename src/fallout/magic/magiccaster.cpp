@@ -697,7 +697,7 @@ struct TgtOps
 
 
 extern Setting originalRuntimeFloatSetting594;
-extern Actor* _g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern int DAT_011e0e80;
 float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Actor*, Actor*, int);
 bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor*, Actor*, float*);
@@ -719,13 +719,13 @@ MagicTarget* FUN_00817620_shell::FindClosestMagicTarget()
     TESObjectREFR* pcaster = pactor ? pactor : GetCasterReference();
     Actor* pclosestTarget = 0;
     float fclosestDelta = 3.402823466e+38f;
-    if (CombatUtilities_GetDistanceBetweenFacingActors((Actor*)pcaster, _g_thePlayer, 0) <= freach)
+    if (CombatUtilities_GetDistanceBetweenFacingActors((Actor*)pcaster, pPlayer, 0) <= freach)
     {
         float fdelta = 3.402823466e+38f;
-        bool binStrikeAngle = pactor ? CombatUtilities_IsTargetWithinStrikeAngle(pactor, _g_thePlayer, &fdelta) : true;
+        bool binStrikeAngle = pactor ? CombatUtilities_IsTargetWithinStrikeAngle(pactor, pPlayer, &fdelta) : true;
         if (binStrikeAngle && fdelta <= fclosestDelta)
         {
-            pclosestTarget = _g_thePlayer;
+            pclosestTarget = pPlayer;
             fclosestDelta = fdelta;
         }
     }
@@ -3451,7 +3451,7 @@ void FUN_00818610_class::MagicCaster_FireProjectile()
         NiNode* eb = GetMagicNode();
         if (eb)
             b = ((NodeAim*)eb)->NiAVObject_GetWorldTranslate();
-        if (this != static_cast<MagicCaster*>(_g_thePlayer) && h && p)
+        if (this != static_cast<MagicCaster*>(pPlayer) && h && p)
         {
             AimAux* hDistance;
             float aAux = *AimRangeSetting.Float() * (a ? ((EffectDistance*)a)->FUN_009b0bd0() : 1.0f);
@@ -3724,13 +3724,13 @@ void AEGatherer::GatherTargetsInArea(MagicItem* apItem, unsigned int auiEffectCo
         }
     }
 
-    if (_g_thePlayer != m_pEffectInstance && ((AERefVtbl*)_g_thePlayer)->GetNiNode())
+    if (pPlayer != m_pEffectInstance && ((AERefVtbl*)pPlayer)->GetNiNode())
     {
-        float fPlayerDist = static_cast<AEMobile*>(static_cast<MobileObject*>(_g_thePlayer))->GetDistance(&akPos);
-        if (fPlayerDist <= fRadius4 && !static_cast<AEActor*>(_g_thePlayer)->IsGhost() &&
-            (bNoCheck2 || CanTarget(akPos, _g_thePlayer)))
+        float fPlayerDist = static_cast<AEMobile*>(static_cast<MobileObject*>(pPlayer))->GetDistance(&akPos);
+        if (fPlayerDist <= fRadius4 && !static_cast<AEActor*>(pPlayer)->IsGhost() &&
+            (bNoCheck2 || CanTarget(akPos, pPlayer)))
         {
-            apTargets->AddHead(_g_thePlayer);
+            apTargets->AddHead(pPlayer);
         }
     }
 }
@@ -4019,7 +4019,7 @@ struct Context
 };
 
 extern Setting DAT_011d1a90, DAT_011d1bbc, DAT_011d1acc, DAT_011d15a4;
-extern Object* DAT_011dea3c;
+extern Object* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern NiPoint3 DAT_011f426c;
 struct EffectSettings
 {
@@ -4547,7 +4547,7 @@ void Caster::MagicCaster_FindTargets(float afEffectStrength, Source* apSource, b
             {
                 float reach = *DAT_011d1a90.Setting_Float_00403e20();
                 if (casterObjectSlot2->IsActor() &&
-                    (casterObjectSlot2 == DAT_011dea3c || !target6->GetObject()->IsActor() ||
+                    (casterObjectSlot2 == pPlayer || !target6->GetObject()->IsActor() ||
                      target6->GetObject()->GetActorType() != 9))
                     reach = casterObjectSlot2->GetReach();
                 reach *= BSMAX_00404010(1.0f, casterObjectSlot2->TESObjectREFR_GetScale_00567400());

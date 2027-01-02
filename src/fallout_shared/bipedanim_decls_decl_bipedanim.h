@@ -132,7 +132,7 @@ class BipedAnim
     void UpdateRaceSex(TESRace*, SEX);
 };
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern ModelLoader* g_modelLoader;
 extern SettingT<INISettingCollection> DAT_011c5ef0;
 bool BSFaceGenManager_GetUseFaceGenHeads();

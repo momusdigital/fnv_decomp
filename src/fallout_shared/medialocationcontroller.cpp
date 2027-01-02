@@ -267,8 +267,8 @@ bool MediaLocationController::Update(bool abInCombat)
     unsigned int a;                      // current synchronization time
     bool h;                              // previous faction presence
 
-    if (!g_thePlayer && g_thePlayer->GetMusicMarkerReference() &&
-        g_thePlayer->GetMusicMarkerReference()->m_pMarkerReference)
+    if (!pPlayer && pPlayer->GetMusicMarkerReference() &&
+        pPlayer->GetMusicMarkerReference()->m_pMarkerReference)
         return false;
     if (DAT_011dd374 != this)
     {
@@ -287,17 +287,17 @@ bool MediaLocationController::Update(bool abInCombat)
     g = pFaction ? pFaction->GetFactionReaction(static_cast<TESFaction*>(
                        BGSDefaultObjectManager::GetDefaultObjectByIndex(DEFAULT_OBJECT_DO_PLAYER_FACTION)))
                  : FIGHT_REACTION_FIGHT_REACTION_NEUTRAL;
-    l = g_thePlayer->GetMusicMarkerReference();
+    l = pPlayer->GetMusicMarkerReference();
     e = false;
     k = l->m_pMarkerReference->GetRadius();
     k *= k;
     NiPoint3 q = *static_cast<const TESObjectREFR*>(l->m_pMarkerReference)->GetPos();  // marker position
-    NiPoint3 p = q - *static_cast<const TESObjectREFR*>(g_thePlayer)->GetPos();        // marker-to-player difference
+    NiPoint3 p = q - *static_cast<const TESObjectREFR*>(pPlayer)->GetPos();        // marker-to-player difference
     r = p.GetSquaredXYLength();
     d = 1000.0f;
     if (r <= k)
         d = r / k;
-    o = g_thePlayer->GetListofPerceivedActors();
+    o = pPlayer->GetListofPerceivedActors();
     j = false;
     m = false;
     h = static_cast<bool>(uiFoundFactionActors);

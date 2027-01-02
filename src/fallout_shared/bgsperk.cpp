@@ -736,7 +736,7 @@ int BGSPerk_PerkEntryPrioritySortFunction(BGSPerkEntry* apPerkEntry1, BGSPerkEnt
 }
 
 class PlayerCharacter;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct ConditionList_t
 {
     bool FUN_008256d0() const;
@@ -765,7 +765,7 @@ bool BGSPerk::CheckPlayerConditions()
             if (pConditionItem && pConditionItem->GetConditionFunction() == 0x46)
             {
                 bool bignore;
-                bresult = pConditionItem->IsTrue(reinterpret_cast<TESObjectREFR*>(g_thePlayer), 0, bignore);
+                bresult = pConditionItem->IsTrue(reinterpret_cast<TESObjectREFR*>(pPlayer_View), 0, bignore);
             }
             pCurrentElementNext = pCurrentElementNext->FUN_00726070();
         }
@@ -1026,7 +1026,7 @@ struct FUN_005a4910_Class
     unsigned int GetFieldD68(void) const;
 };
 
-extern FUN_005a4910_Class* _g_thePlayer;
+extern FUN_005a4910_Class* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 void* __fastcall PlayerCharacter_GetTeammates(void*);
 
 // @fnv 0x005eb6a0
@@ -1053,12 +1053,12 @@ void PerkOperations::UpdateEntries(void* data, unsigned char value1, unsigned ch
             }
             else
             {
-                int count = static_cast<int>(_g_thePlayer->GetFieldD68());
+                int count = static_cast<int>(pPlayer->GetFieldD68());
 
                 if (count > 0)
                 {
                     BSSimpleList<PatrolActorPackageData>* m_kList =
-                        reinterpret_cast<BSSimpleList<PatrolActorPackageData>*>(PlayerCharacter_GetTeammates(_g_thePlayer));
+                        reinterpret_cast<BSSimpleList<PatrolActorPackageData>*>(PlayerCharacter_GetTeammates(pPlayer));
 
                     while (m_kList)
                     {
@@ -1067,7 +1067,7 @@ void PerkOperations::UpdateEntries(void* data, unsigned char value1, unsigned ch
 
                         if (reinterpret_cast<PerkEntryFunctionType*>(item)->GetFunctionType() == 2)
                         {
-                            reinterpret_cast<BGSPerkEntry*>(item)->ApplyEntryPointEffect(reinterpret_cast<Actor*>(_g_thePlayer), flag);
+                            reinterpret_cast<BGSPerkEntry*>(item)->ApplyEntryPointEffect(reinterpret_cast<Actor*>(pPlayer), flag);
                         }
                         else
                         {
@@ -1090,7 +1090,7 @@ struct FUN_005a4910_Class
     unsigned int GetFieldD68() const;
 };
 
-extern FUN_005a4910_Class* _g_thePlayer;
+extern FUN_005a4910_Class* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 void* __fastcall PlayerCharacter_GetTeammates(void*);
 
 struct PerkOperations
@@ -1118,12 +1118,12 @@ void PerkOperations::RemoveEntries(BGSPerk* perk, bool flag)
             }
             else
             {
-                int playerLevel = static_cast<int>(_g_thePlayer->GetFieldD68());
+                int playerLevel = static_cast<int>(pPlayer->GetFieldD68());
 
                 if (playerLevel > 0)
                 {
                     BSSimpleList<BGSPerk*>* playerPerkList =
-                        reinterpret_cast<BSSimpleList<BGSPerk*>*>(PlayerCharacter_GetTeammates(_g_thePlayer));
+                        reinterpret_cast<BSSimpleList<BGSPerk*>*>(PlayerCharacter_GetTeammates(pPlayer));
 
                     while (playerPerkList)
                     {
@@ -1131,7 +1131,7 @@ void PerkOperations::RemoveEntries(BGSPerk* perk, bool flag)
 
                         if (reinterpret_cast<PerkEntryFunctionType*>(currentPerk)->GetFunctionType() == 2)
                         {
-                            reinterpret_cast<BGSPerkEntry*>(currentPerk)->RemoveEntryPointEffect(reinterpret_cast<Actor*>(_g_thePlayer), flag);
+                            reinterpret_cast<BGSPerkEntry*>(currentPerk)->RemoveEntryPointEffect(reinterpret_cast<Actor*>(pPlayer), flag);
                         }
                         else
                         {

@@ -514,7 +514,7 @@ struct FUN_0070c3b0_Dummy
 {
 };
 
-extern FUN_0070c3b0_Dummy* _g_thePlayer;
+extern FUN_0070c3b0_Dummy* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern TESObjectREFR* DAT_011f21f0;
 
 NiPoint3* __fastcall NiAVObject_GetWorldTranslate(int);
@@ -552,7 +552,7 @@ NiPoint3* FUN_009c8ac0_class::VATS_GetCamshotTargetPos(NiPoint3* result)
         // The original Set at 0x00416870 returns this in EAX; preserve that result here.
         point = NiAVObject_GetWorldTranslate(DAT_011f21f0->GetReferenceType())
                     ->operator+(((*reinterpret_cast<NiPoint3*>(offset)).*reinterpret_cast<NiPoint3& (NiPoint3::*)(float, float, float)>(
-                        &NiPoint3::Set))(0.0f, 0.0f, PlayerCharacter_GetEyeHeight(_g_thePlayer)));
+                        &NiPoint3::Set))(0.0f, 0.0f, PlayerCharacter_GetEyeHeight(pPlayer_View)));
     }
 
     *result = point;
@@ -1686,7 +1686,7 @@ void __cdecl xApplyPerkModifiers(int aeEntry, RefX* apActor, void* apWeapon, Ref
 extern OSX* xpOS;
 extern TimerX xkTimer;
 extern RefX* xpSpeaker;
-extern RefX* xpPlayer;
+extern RefX* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xpPlayer)
 extern RefX* xpCombatTarget;
 extern TopicX* xpLastTopic;
 extern int xiShotIndex;
@@ -1836,7 +1836,7 @@ void DialogueCameraX::VATS_Update()
                     if (pShot && pShot->GetDuration() > fShotDelay)
                         fShotDelay = pShot->GetDuration();
                     if (pShot && pShot->IsPlayerShot())
-                        xpPlayer->SetControls(1);
+                        pPlayer->SetControls(1);
                     else
                         xbWeaponPending = true;
                 }
@@ -2027,7 +2027,7 @@ void DialogueCameraX::VATS_Update()
             {
                 if (xbWeaponPending)
                 {
-                    xpPlayer->SetControls(0);
+                    pPlayer->SetControls(0);
                     xbWeaponPending = false;
                 }
                 pShot->Update(xfTotalTime);
@@ -2051,7 +2051,7 @@ void DialogueCameraX::VATS_Update()
         if (xIsGreeting(qJDuOZ->iType))
         {
             if (!VATS_IsMeleeCommand(qJDuOZ) && !xIsGoodbye(qJDuOZ->iType) && qJDuOZ->iType != 6 &&
-                xpPlayer->GetAnimAction() != 9 && xpPlayer->GetAnimAction() != 0x11)
+                pPlayer->GetAnimAction() != 9 && pPlayer->GetAnimAction() != 0x11)
             {
                 qxQHW->Rumble(6);
                 xbRumble = true;
@@ -2125,8 +2125,8 @@ void DialogueCameraX::VATS_Update()
                     if (!xpSpeaker->IsSwimmingV() && !xpSpeaker->IsDead(false) && !xpSpeaker->IsKnocked() &&
                         !xpSpeaker->IsSwimming() && !xpSpeaker->IsInWater())
                     {
-                        if (xpSpeaker == xpPlayer)
-                            xpPlayer->ForceSneak(0x400, qJDuOZ->iType == 10);
+                        if (xpSpeaker == pPlayer)
+                            pPlayer->ForceSneak(0x400, qJDuOZ->iType == 10);
                         else
                             xpSpeaker->SetSneak(qJDuOZ->iType == 10);
                     }
@@ -2139,7 +2139,7 @@ void DialogueCameraX::VATS_Update()
         }
         if (qfTOqo > 0.0)
         {
-            xpPlayer->ApplyRecoil(qfTOqo);
+            pPlayer->ApplyRecoil(qfTOqo);
             qfTOqo = 0.0f;
         }
     }
@@ -2163,10 +2163,10 @@ void DialogueCameraX::VATS_Update()
                     if (iPerk > 0)
                     {
                         qXGDO = 0.0f;
-                        qObI = xpPlayer->GetLoadedForm();
-                        xApplyPerkModifiers(0x23, xpPlayer, qObI ? qObI : xpDefaultWeapon, xpPlayer, &qXGDO);
+                        qObI = pPlayer->GetLoadedForm();
+                        xApplyPerkModifiers(0x23, pPlayer, qObI ? qObI : xpDefaultWeapon, pPlayer, &qXGDO);
                         if (qXGDO > 0.0)
-                            xpPlayer->AddAV(0xc, qXGDO);
+                            pPlayer->AddAV(0xc, qXGDO);
                         iPerk = 0;
                     }
                     xfCloseTimer = 0.0f;
@@ -2183,7 +2183,7 @@ void DialogueCameraX::VATS_Update()
                     xkTimer.SetMult(pShot->GetTimeMult(), false);
                 else
                     xkTimer.SetMult(1.0f, false);
-                if (xbRumble && xpPlayer->GetAnimAction() != 9 && xpPlayer->GetAnimAction() != 0x11)
+                if (xbRumble && pPlayer->GetAnimAction() != 9 && pPlayer->GetAnimAction() != 0x11)
                     xpOS->GetInput()->Rumble(6);
             }
         }

@@ -148,7 +148,7 @@ struct SummoncreatureeffectListNodeView
     bool _ref_008256d0() const;
     struct ActiveEffect** _ref_006815c0();
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct GlobalObject2_0040c150
 {
     int* Setting_Int();
@@ -162,7 +162,7 @@ extern float DAT_01015f5c;
 // pdb locals: plist, icount, fage, poldest, pes, peffect
 void SummonCreatureEffect::LimitPlayerSummonedCreatures()
 {
-    SummoncreatureeffectListNodeView* node = (SummoncreatureeffectListNodeView*)g_thePlayer->GetActiveEffectList();
+    SummoncreatureeffectListNodeView* node = (SummoncreatureeffectListNodeView*)pPlayer->GetActiveEffectList();
     int bestAge;
     ActiveEffect* bestEffect;
     float validCount;
@@ -389,7 +389,7 @@ int __cdecl SummonPosSort(int p1, int p2)
 }
 
 void __cdecl CommandEffect_UpdateCommandedActor(Actor* apTarget, Actor* apCaster);
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // @fnv 0x00828ba0
 // src: XBOX_PDB 0x00828ba0
@@ -407,7 +407,7 @@ void SummonCreatureEffect::Update_00828ba0(int afSecondsElapsed)
     if (m_fEffectMagnitude >= fAppearTime && !bPlacement)
     {
         DoSummon(actor);
-        if (actor == DAT_011dea3c)
+        if (actor == pPlayer)
             LimitPlayerSummonedCreatures();
         bPlacement = 1;
     }

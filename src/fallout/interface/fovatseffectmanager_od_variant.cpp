@@ -1085,7 +1085,7 @@ struct RenderTexture
     void* FUN_00b6b260();
 };
 extern unsigned char DAT_01200bf6, DAT_011fd86c;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool BSRenderedTexture_QOutsideFrame();
 void BSRenderedTexture_StartOffscreen(int, void*);
 void FUN_00b6b790();
@@ -1123,7 +1123,7 @@ void VATSRender::FOVATSEffectManager_DrawTargetToTexture(RenderTexture* apTarget
     unsigned char actor;
     ExtraRefraction* amount = 0;
     float renderer = 0.0f;
-    ApplyPerkModifiers(0x45, DAT_011dea3c, &renderer);
+    ApplyPerkModifiers(0x45, pPlayer_View, &renderer);
     if (saved && saved->BSFile_GetDevice() && renderer > 0.0)
         amount = saved->BSFile_GetDevice()->ExtraDataList_GetRefractionPropertyExtra();
     actor = 0;

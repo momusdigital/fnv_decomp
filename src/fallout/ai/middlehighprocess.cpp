@@ -3001,7 +3001,7 @@ struct StandInC
 {
     void MiddleHighProcess_ClearFurnitureMarker();
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // @fnv 0x009287e0
 // src: COMMUNITY 0x009287e0
 // pdb: MiddleHighProcess::ClearFurniture | MiddleHighProcess.obj | retail, upstream name already matches, high
@@ -3017,8 +3017,8 @@ void FUN_009287e0_shell::MiddleHighProcess_ClearFurniture(Actor* apActor)
         }
     }
     (*(void(__thiscall***)(void*, Actor*, int, int, int))this)[0x130](this, apActor, 0, 0, 0x7f);
-    if (apActor == g_thePlayer)
-        ((StandInB*)g_thePlayer)->PlayerCharacter_ClearSitHeadingDelta();
+    if (apActor == pPlayer_View)
+        ((StandInB*)pPlayer_View)->PlayerCharacter_ClearSitHeadingDelta();
     ((StandInC*)this)->MiddleHighProcess_ClearFurnitureMarker();
 }
 }  // namespace fnv_009287e0
@@ -4260,7 +4260,7 @@ struct ActorV_00921120
 };
 
 extern IdleAnimationManager* DAT_011cb6a0;
-extern shared_types::PlayerCharacter* g_thePlayer;
+extern shared_types::PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x00921120
 // src: COMMUNITY 0x00921120
@@ -4272,20 +4272,20 @@ bool FUN_00921120_shell::MiddleHighProcess_LoadDynamicIdle(Actor* apActor)
     TESIdleForm* pidle =
         DAT_011cb6a0->FindIdleFormForObject((TESObjectREFR*)apActor, *(TESObjectREFR**)((char*)this + 0x140));
     Animation* panim;
-    if ((void*)apActor == (void*)g_thePlayer)
-        panim = (Animation*)g_thePlayer->GetAnimation(!g_thePlayer->PlayerCharacter_Is3rdPerson());
+    if ((void*)apActor == (void*)pPlayer_View)
+        panim = (Animation*)pPlayer_View->GetAnimation(!pPlayer_View->PlayerCharacter_Is3rdPerson());
     else
         panim = ((ActorV_00921120*)apActor)->GetAnimation();
     if (!pidle || !panim)
         return false;
     panim->Animation_SpecialIdleReplace(pidle, apActor, pidle->GetFlagsMasked());
-    if ((void*)apActor == (void*)g_thePlayer && g_thePlayer->PlayerCharacter_Is3rdPerson())
+    if ((void*)apActor == (void*)pPlayer_View && pPlayer_View->PlayerCharacter_Is3rdPerson())
     {
-        g_thePlayer->PlayerCharacter_Force3rdPerson((unsigned char)0);
+        pPlayer_View->PlayerCharacter_Force3rdPerson((unsigned char)0);
         pidle = DAT_011cb6a0->FindIdleFormForObject((TESObjectREFR*)apActor, *(TESObjectREFR**)((char*)this + 0x140));
-        if (pidle && (panim = (Animation*)g_thePlayer->GetAnimation(true)) != 0)
+        if (pidle && (panim = (Animation*)pPlayer_View->GetAnimation(true)) != 0)
             panim->Animation_SpecialIdleReplace(pidle, apActor, pidle->GetFlagsMasked());
-        g_thePlayer->PlayerCharacter_Force3rdPerson((unsigned char)1);
+        pPlayer_View->PlayerCharacter_Force3rdPerson((unsigned char)1);
     }
     return true;
 }
@@ -7698,7 +7698,7 @@ void FUN_00915d20_shell::MiddleHighProcess_SetWantWeaponDrawn(unsigned char valu
     *reinterpret_cast<unsigned char*>(&bWantWeaponDrawn) = value;
 }
 
-extern "C" Actor* DAT_011dea3c;
+extern "C" Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct WeaponEquipmentAccess
 {
@@ -7732,7 +7732,7 @@ void WeaponDrawProcess::MiddleHighProcess_SetWeaponDrawn(Actor* apActor, bool ab
         }
     }
 
-    if (apActor && apActor != DAT_011dea3c && bWeaponDrawn && pWeapon)
+    if (apActor && apActor != pPlayer && bWeaponDrawn && pWeapon)
     {
         typedef void(__thiscall * WeaponChangeCallback)(Actor*, int);
         reinterpret_cast<WeaponChangeCallback>((*reinterpret_cast<void***>(apActor))[0xfb])(
@@ -7783,7 +7783,7 @@ struct ProcessToken
 };
 extern GlobalCallContext* DAT_011f1958;
 extern TimingSettings DAT_011ccffc;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_01012054;
 extern double DAT_01012070;
 extern float DAT_0101786c;
@@ -7841,8 +7841,8 @@ bool FUN_00916880_shell::TryStartCombatAction(Actor* apActor, Actor* apTarget, b
         {
             reinterpret_cast<ImmediateAction>((*reinterpret_cast<void***>(apActor))[0x410 / 4])(
                 apActor, apTarget, 1, 1, 1, 0, 0, DAT_01012054, DAT_01012054);
-            if (apTarget == DAT_011dea3c && reinterpret_cast<ActorCalls*>(DAT_011dea3c)->Actor_GetDetectionLevel(apActor) > 0)
-                reinterpret_cast<ActorCalls*>(DAT_011dea3c)->PlayerCharacter_AddActorToPlayerCombatList(apActor);
+            if (apTarget == pPlayer && reinterpret_cast<ActorCalls*>(pPlayer)->Actor_GetDetectionLevel(apActor) > 0)
+                reinterpret_cast<ActorCalls*>(pPlayer)->PlayerCharacter_AddActorToPlayerCombatList(apActor);
             return true;
         }
 
@@ -7852,9 +7852,9 @@ bool FUN_00916880_shell::TryStartCombatAction(Actor* apActor, Actor* apTarget, b
                 ->CombatController_IsActoraCombatTarget())
             return false;
 
-        if (apTarget == DAT_011dea3c && !bforcecombat)
+        if (apTarget == pPlayer && !bforcecombat)
         {
-            if (reinterpret_cast<ActorCalls*>(DAT_011dea3c)->PlayerCharacter_GetNumberActorsInCombat() >= *DAT_011ccffc.Setting_Int())
+            if (reinterpret_cast<ActorCalls*>(pPlayer)->PlayerCharacter_GetNumberActorsInCombat() >= *DAT_011ccffc.Setting_Int())
                 return false;
         }
 
@@ -7914,9 +7914,9 @@ bool FUN_00916880_shell::TryStartCombatAction(Actor* apActor, Actor* apTarget, b
         reinterpret_cast<ProcessAction>((*reinterpret_cast<void***>(apActor))[0x424 / 4])(
             apActor, apTarget, apGroup, bforcecombat, isAggressor, abfleeing, timedStop, abCastSpell, apPackage);
 
-        if (apTarget == DAT_011dea3c && reinterpret_cast<ActorCalls*>(apActor)->Actor_IsInCombat() &&
-            reinterpret_cast<ActorCalls*>(DAT_011dea3c)->Actor_GetDetectionLevel(apActor) > 0)
-            reinterpret_cast<ActorCalls*>(DAT_011dea3c)->PlayerCharacter_AddActorToPlayerCombatList(apActor);
+        if (apTarget == pPlayer && reinterpret_cast<ActorCalls*>(apActor)->Actor_IsInCombat() &&
+            reinterpret_cast<ActorCalls*>(pPlayer)->Actor_GetDetectionLevel(apActor) > 0)
+            reinterpret_cast<ActorCalls*>(pPlayer)->PlayerCharacter_AddActorToPlayerCombatList(apActor);
     }
     return true;
 }
@@ -8712,7 +8712,7 @@ struct SSActor
 };
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 void _bhkWorld_AdjustForceAddCount(::NiAVObject* apObject, bool abIncrement, bool abRecurse, bool abForce);
-extern SSActor* g_thePlayer;
+extern SSActor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct SSProcess : public MiddleHighProcess
 {
@@ -8723,7 +8723,7 @@ struct SSProcess : public MiddleHighProcess
 void SSProcess::UpdateSitSleepState(SSActor* actor, int state, TESObjectREFR* furniture, unsigned char index)
 {
     ::NiAVObject* node7 = actor ? actor->GetNiNode() : 0;
-    if (node7 && actor != g_thePlayer)
+    if (node7 && actor != pPlayer_View)
     {
         bool wasSleeping2 = cSitSleepState == 9 || cSitSleepState == 4;
         bool isSleeping = state == 9 || state == 4;
@@ -8785,7 +8785,7 @@ struct FUN_00921250_Item
 {
     void Animation_SpecialIdleReplace(void* apIdleForm, void* apActor, int aeSection);
 };
-extern shared_types::PlayerCharacter* g_pMgr;
+extern shared_types::PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pMgr)
 extern FUN_00921250_Svc* g_pSvc;
 class FUN_00921250_cls
 {
@@ -9187,19 +9187,19 @@ class FUN_00921250_cls
 // pdb locals: b3rdPerson, pidle, panim
 bool FUN_00921250_cls::ProcessNode(void* apActor)
 {
-    bool r = g_pMgr->PlayerCharacter_Is3rdPerson();
-    if (apActor == g_pMgr)
+    bool r = pPlayer_View2->PlayerCharacter_Is3rdPerson();
+    if (apActor == pPlayer_View2)
     {
         if (r)
         {
-            g_pMgr->PlayerCharacter_Force3rdPerson((unsigned char)0);
+            pPlayer_View2->PlayerCharacter_Force3rdPerson((unsigned char)0);
         }
         this->vCall(apActor, 1, this->m_f140, this->m_f144);
         TESIdleForm* pNode = g_pSvc->FUN_00600950(apActor, this->m_f140);
         this->vCall(apActor, 4, this->m_f140, this->m_f144);
         if (pNode != 0)
         {
-            FUN_00921250_Item* pItem = (FUN_00921250_Item*)g_pMgr->GetAnimation(true);
+            FUN_00921250_Item* pItem = (FUN_00921250_Item*)pPlayer_View2->GetAnimation(true);
             if (pItem != 0)
             {
                 pItem->Animation_SpecialIdleReplace(pNode, apActor, pNode->GetFlagsMasked());
@@ -9207,7 +9207,7 @@ bool FUN_00921250_cls::ProcessNode(void* apActor)
         }
         if (r)
         {
-            g_pMgr->PlayerCharacter_Force3rdPerson((unsigned char)1);
+            pPlayer_View2->PlayerCharacter_Force3rdPerson((unsigned char)1);
         }
     }
     return true;
@@ -9441,7 +9441,7 @@ struct CvActor
     void* Prepare(int a);
 };
 
-extern CvActor* g_cvPlayer;
+extern CvActor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_cvPlayer)
 extern CvTimer g_cvTimer;
 CvMgr* __cdecl CvGetMgr(int a);
 float __cdecl CvMax(float a, float b);
@@ -9949,9 +9949,9 @@ void CvOwner::UpdateLevel(CvActor* target, bool useTarget)
                 if (holder != 0)
                     other = holder->GetList();
             }
-            if (aItem == 0 && target == g_cvPlayer)
+            if (aItem == 0 && target == pPlayer_View3)
             {
-                void* prep = g_cvPlayer->Prepare(1);
+                void* prep = pPlayer_View3->Prepare(1);
                 void* prepCopy = prep;
                 aItem = m220.GetList()->GetFirst(&aIt);
             }
@@ -9969,7 +9969,7 @@ void CvOwner::UpdateLevel(CvActor* target, bool useTarget)
                 float delta = target->GetHeadPos().z - target->GetFootPos().z - dbl_01012070;
                 delta = delta / dbl_01011590;
                 pos.z = pos.z + delta;
-                if (target == g_cvPlayer)
+                if (target == pPlayer_View3)
                 {
                     sum4 = _mgr->EvaluatePlayer(pos, &iEntryIndex, &extra7, &out4, other);
                 }
@@ -10518,7 +10518,7 @@ TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void __cdecl ActiveEffect_InitLoadActiveEffectList(ResolveBuffer*, int);
 void* __cdecl GetMagicItemByNumericID(void*);
 void* __cdecl FUN_00825550(void*);
-extern RefStub* DAT_011dea3c;
+extern RefStub* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Target
 {
     virtual void v0();
@@ -11212,8 +11212,8 @@ void Target::ResolveReferences(ResolveBuffer* buffer)
     else if (unk13d)
     {
         unk13d = false;
-        if (actor == DAT_011dea3c)
-            DAT_011dea3c->PlayerCharacter_ClearSitHeadingDelta();
+        if (actor == pPlayer)
+            pPlayer->PlayerCharacter_ClearSitHeadingDelta();
     }
     if (unk1a8 >= 0 && unk40)
         unk40->TESObjectREFR_SetMarkerReserved(unk1a8, true);
@@ -15206,7 +15206,7 @@ void P114Process::MiddleHighProcess_ProcessEscort(Actor* apActor)
         cf = true;
         Actor* e = dynamic_cast<Actor*>(pTarget);
         P114Package* l = (P114Package*)e->GetCurrentAIProcess()->GetCurrentPackage();
-        if (pTarget != DAT_011dea3c && (!l || (l->FUN_0041ca90() != 1 && !l->FUN_00674d40())))
+        if (pTarget != pPlayer && (!l || (l->FUN_0041ca90() != 1 && !l->FUN_00674d40())))
         {
             SetAnimationState(0u);
             return;
@@ -15227,7 +15227,7 @@ void P114Process::MiddleHighProcess_ProcessEscort(Actor* apActor)
         int count = i->FUN_00671d10()->FUN_0044ddc0();
         if (count <= 0)
             count = 200;
-        if (pTarget == DAT_011dea3c && p == 0.0)
+        if (pTarget == pPlayer && p == 0.0)
             p = (float)count;
         else if (p == 0.0 && ((P114Cell*)((P114ActorOps*)apActor)->FUN_008d6f30())->FUN_00425fd0())
             p = *DAT_011cdbac.Setting_Float_00403e20();
@@ -15304,7 +15304,7 @@ void P114Process::MiddleHighProcess_ProcessEscort(Actor* apActor)
         h = ((P114Point*)static_cast<const ::TESObjectREFR*>(apActor)->GetPos())->SubtractIntoVector(i->TESPackage_GetLocationCoord(apActor));
         s = ((P114Point*)static_cast<const ::TESObjectREFR*>(f)->GetPos())->SubtractIntoVector(i->TESPackage_GetLocationCoord(apActor));
         if (((p < a.FUN_00457990() && h.FUN_00457990() <= s.FUN_00457990()) ||
-             (f != DAT_011dea3c && ((MobileObject*)f)->GetCurrentPackage() &&
+             (f != pPlayer && ((MobileObject*)f)->GetCurrentPackage() &&
               ((P114Package*)((MobileObject*)f)->GetCurrentPackage())->FUN_00678610())) &&
             !((P114ActorOps*)apActor)->FUN_008b3bb0())
         {
@@ -17726,7 +17726,7 @@ void* ThisCls::MiddleHighProcess_SetTargetData(P0* apActor, Pkg* apPackage, P2* 
                     }
                     {
                         ItemCls* r;
-                        y = (unsigned char)((apActor == (P0*)DAT_011dea3c || !((FUN_00678d00_shell*)pB)->TESPackage_GetShouldReserveTarget())
+                        y = (unsigned char)((apActor == (P0*)pPlayer || !((FUN_00678d00_shell*)pB)->TESPackage_GetShouldReserveTarget())
                                                 ? 0
                                                 : 1);
                         while (!list5c.FUN_008256d0())
@@ -18712,7 +18712,7 @@ struct PackageProcess
     void UpdatePackage(MobileObject*, float);
 };
 extern int* DAT_011a3ff0[];
-extern PackageTargetRef* DAT_011dea3c;
+extern PackageTargetRef* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_01012054, DAT_01084838;
 struct PackageGameState
 {
@@ -18829,7 +18829,7 @@ void PackageProcess::UpdatePackage(MobileObject* object, float delta)
                         FindTarget(actor_);
                     if (!target)
                         SetState(actor_, 1);
-                    if (target && target->IsActor() && target != DAT_011dea3c && package3->FUN_0041ca90() == 2)
+                    if (target && target->IsActor() && target != pPlayer && package3->FUN_0041ca90() == 2)
                         Configure(actor_, GetInfo(), 1);
                     MiddleHighProcess_ProcessActivateOneHour(actor_);
                     if (actor_->FUN_009344a0() && actor_->FUN_009344a0()->Complete(actor_, 0) &&
@@ -19024,9 +19024,9 @@ bool FollowProcess::MiddleHighProcess_ProcessFollowOneHour(Actor* apActor, float
     pPackage = (PackageAccess*)static_cast<const BaseProcess*>(this)->GetOneTimePackage();
     if (pPackage && pPackage->TESPackage_GetWaiting())
     {
-        if (!((PlayerPackageAccess*)DAT_011dea3c)->PlayerCharacter_IsPlayerFollower(apActor))
+        if (!((PlayerPackageAccess*)pPlayer)->PlayerCharacter_IsPlayerFollower(apActor))
         {
-            if (((PlayerPackageAccess*)DAT_011dea3c)->PlayerCharacter_GetNumberOfFollowers() < *DAT_011cdad0.Setting_Int())
+            if (((PlayerPackageAccess*)pPlayer)->PlayerCharacter_GetNumberOfFollowers() < *DAT_011cdad0.Setting_Int())
                 pPackage->TESPackage_SetWaiting(false);
             else
                 return false;
@@ -19180,10 +19180,10 @@ bool ActivationProcess::MiddleHighProcess_ProcessActivateOneHour(Actor* apActor)
         }
         else
         {
-            if (pTarget == DAT_011dea3c && ((ActivationPlayer*)DAT_011dea3c)->IsSleepingOrResting() &&
-                !((ActivationPlayer*)DAT_011dea3c)->busy)
+            if (pTarget == pPlayer && ((ActivationPlayer*)pPlayer)->IsSleepingOrResting() &&
+                !((ActivationPlayer*)pPlayer)->busy)
             {
-                ((ActivationPlayer*)DAT_011dea3c)->FUN_005c1a00(false, 1);
+                ((ActivationPlayer*)pPlayer)->FUN_005c1a00(false, 1);
                 SetProcessTarget(apActor, -2);
                 return false;
             }
@@ -19196,10 +19196,10 @@ bool ActivationProcess::MiddleHighProcess_ProcessActivateOneHour(Actor* apActor)
             }
             else
             {
-                if (pTarget == DAT_011dea3c && ((ActivationPlayer*)DAT_011dea3c)->IsSleepingOrResting() &&
-                    !((ActivationPlayer*)DAT_011dea3c)->busy)
+                if (pTarget == pPlayer && ((ActivationPlayer*)pPlayer)->IsSleepingOrResting() &&
+                    !((ActivationPlayer*)pPlayer)->busy)
                 {
-                    ((ActivationPlayer*)DAT_011dea3c)->FUN_005c1a00(false, 1);
+                    ((ActivationPlayer*)pPlayer)->FUN_005c1a00(false, 1);
                     SetProcessTarget(apActor, -1);
                     return false;
                 }
@@ -21656,7 +21656,7 @@ bool ActivateProcess::ActivatePackageTarget(Actor* apActor)
             if (p == apActor && p->IsActor())
             {
                 Actor* b = (Actor*)p;
-                if (p != DAT_011dea3c && !eb->GetDialogueDoNotControlTarget())
+                if (p != pPlayer && !eb->GetDialogueDoNotControlTarget())
                 {
                     ((Actor*)p)->GetProcess()->UpdateActorStateWithOptions(b, false, false, -1, true);
                 }
@@ -21668,7 +21668,7 @@ bool ActivateProcess::ActivatePackageTarget(Actor* apActor)
         }
         else
         {
-            if (p == DAT_011dea3c)
+            if (p == pPlayer)
             {
                 ((ActivateActor*)apActor)->TESObjectREFR_Activate(p, false, 0, 1);
             }
@@ -22130,7 +22130,7 @@ struct Timer
     float FUN_0084d030();
 };
 extern Timer DAT_011f6394;
-extern ActorStand* g_actorPlayer;
+extern ActorStand* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_actorPlayer)
 extern Node* DAT_011e0410;
 void __cdecl bhkWorld_SetMotion(Node*, int, int, int, int);
 void __cdecl ApplyHavokOperation(Node*, int);
@@ -22945,7 +22945,7 @@ void Target::UpdateKnockedDownState(ActorStand* apActor)
     idx = apActor->v1e4();
     if (idx == 0)
         return;
-    if (apActor == g_actorPlayer && idx == g_actorPlayer->FUN_00950a60(1))
+    if (apActor == pPlayer && idx == pPlayer->FUN_00950a60(1))
         return;
     if (!apActor->Actor_CanKnockDown())
     {
@@ -23004,8 +23004,8 @@ void Target::UpdateKnockedDownState(ActorStand* apActor)
         if (!other || bhkBlendCollisionObject_GetBipBlendValue(other) <= 0.0)
         {
             apActor->MobileObject_StopCurrentDialogue();
-            if (apActor == g_actorPlayer && g_actorPlayer->Actor_GetIronSights())
-                g_actorPlayer->SetActiveState(0, 0, 0);
+            if (apActor == pPlayer && pPlayer->Actor_GetIronSights())
+                pPlayer->SetActiveState(0, 0, 0);
             if (unk13c == 4)
                 unk13c = 3;
             else
@@ -23125,7 +23125,7 @@ void Target::UpdateKnockedDownState(ActorStand* apActor)
             if (unk114 && unk12c && (unk124 || unk126) && unk12c->NiNode_GetAtChecked(0))
             {
                 unk12c->FUN_0043b4a0(0)->FUN_00450f90(0);
-                if (apActor == g_actorPlayer && DAT_011e0410 && DAT_011e0410->NiNode_GetAtChecked(0))
+                if (apActor == pPlayer && DAT_011e0410 && DAT_011e0410->NiNode_GetAtChecked(0))
                     DAT_011e0410->FUN_0043b4a0(0)->FUN_00450f90(0);
             }
         }
@@ -23216,7 +23216,7 @@ class RagdollExtraAccess : public ::Actor
 public:
     Extra920b80* BSFile_GetDevice(bool);
 };
-extern ::Actor* g_thePlayer;
+extern ::Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern Node920b80* g_pPlayer1stNode;
 
 struct FUN_00920b80_shell : public MiddleHighProcess
@@ -23246,7 +23246,7 @@ void FUN_00920b80_shell::ResetWeaponState(::Actor* apActor)
         if (((Node920b80*)pWeaponBone)->NiNode_GetAtChecked(false))
         {
             ((Node920b80*)pWeaponBone)->FUN_0043b4a0(0)->FUN_00450f90(false);
-            if (apActor == g_thePlayer && g_pPlayer1stNode && g_pPlayer1stNode->NiNode_GetAtChecked(false))
+            if (apActor == pPlayer_View && g_pPlayer1stNode && g_pPlayer1stNode->NiNode_GetAtChecked(false))
                 g_pPlayer1stNode->FUN_0043b4a0(0)->FUN_00450f90(false);
         }
     }
@@ -23808,7 +23808,7 @@ bool P130Process::MiddleHighProcess_SitOrSleep(P130Actor* apActor)
         if (apActor->FUN_004997b0())
             apActor->SetWalkRunFlagDirty();
         apActor->ForwardToVtSlot(0x400);
-        if ((void*)apActor != (void*)g_thePlayer)
+        if ((void*)apActor != (void*)pPlayer_View)
             StopActorMovement((Actor*)apActor);
         if (((P130Ref*)m_pFurnitureReference)->TESObjectREFR_GetMarkerUsed(cCurrentFurnitureIndex, true) && anim &&
             anim->FUN_0041ca90() != 37)
@@ -23885,7 +23885,7 @@ bool P130Process::MiddleHighProcess_SitOrSleep(P130Actor* apActor)
                 apActor->MobileObject_SetChaseBip(false);
                 apActor->Actor_SetAnimAction(-1, false);
                 package->Animation_SpecialIdleFree(true, false);
-                if ((void*)apActor == (void*)g_thePlayer)
+                if ((void*)apActor == (void*)pPlayer_View)
                     HUDMainMenu_UpdateVisibilityState(2);
                 return false;
             }
@@ -23906,7 +23906,7 @@ bool P130Process::MiddleHighProcess_SitOrSleep(P130Actor* apActor)
                     if (procedure != 44)
                         SetProcessTarget((MobileObject*)apActor, 1);
                 }
-                if ((void*)apActor == (void*)g_thePlayer)
+                if ((void*)apActor == (void*)pPlayer_View)
                     HUDMainMenu_UpdateVisibilityState(2);
             }
             else
@@ -24790,14 +24790,14 @@ bool FurnitureProcess::MiddleHighProcess_ProcessGetUp(RefAccess* apActor)
     AnimAccess* anim = apActor->animation();
     if (!anim)
         return false;
-    if (PlayerBusy(DAT_011dea3c))
+    if (PlayerBusy(pPlayer))
         return false;
     if (!currentFurniture)
     {
         state(apActor, 0, 0, 0x7f);
         end(apActor, 1);
         if (notify())
-            apActor->action(DAT_011dea3c, 0, 0, 1, 0, 0, 0, 0, 0);
+            apActor->action(pPlayer, 0, 0, 1, 0, 0, 0, 0, 0);
         return false;
     }
     currentFurniture->base();
@@ -24870,7 +24870,7 @@ bool FurnitureProcess::MiddleHighProcess_ProcessGetUp(RefAccess* apActor)
                 apActor->damage(22, (apActor->fatigue() + 10.0) * -1.0, 0);
                 end(apActor, 1);
                 if (notify())
-                    apActor->action(DAT_011dea3c, 0, 0, 1, 0, 0, 0, 0, 0);
+                    apActor->action(pPlayer, 0, 0, 1, 0, 0, 0, 0, 0);
                 return false;
             }
             if (anim)
@@ -24904,7 +24904,7 @@ bool FurnitureProcess::MiddleHighProcess_ProcessGetUp(RefAccess* apActor)
                 if (markerValue)
                     markerValue->update(apActor->topic());
                 if (notify())
-                    apActor->action(DAT_011dea3c, 0, 0, 1, 0, 0, 0, 0, 0);
+                    apActor->action(pPlayer, 0, 0, 1, 0, 0, 0, 0, 0);
             }
             break;
         default:
@@ -25655,7 +25655,7 @@ struct EquipState
 {
     bool FUN_0047c850();
 };
-extern EquipActor* DAT_011dea3c;
+extern EquipActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern EquipSave* DAT_011ddf38;
 extern EquipState* DAT_011de45c;
 EquipNode* BSUtilities_GetObjectByName(EquipNode*, const char*);
@@ -25681,7 +25681,7 @@ void EquipProcess::UpdateEquipVisuals(bool abDrawn, EquipRef* apBiped, EquipAnim
         EquipNode* child = model3->NiNode_GetAtChecked(0);
         if (child && abDrawn)
             child->FUN_00450f90(false);
-        if (apActor == DAT_011dea3c)
+        if (apActor == pPlayer)
             MiddleHighProcess_ReparentWeapon(abDrawn, apBiped, apAnim, apActor);
         else if (IsBusy() || GetAmmo() || IsChanging())
         {
@@ -25742,19 +25742,19 @@ void EquipProcess::UpdateEquipVisuals(bool abDrawn, EquipRef* apBiped, EquipAnim
     }
     if (apAnim && apAnim->GetHavokWorldObjectCountInSceneGraph_0084e3a0() && !Interface_IsInPipboyMenu() && apAnim->Animation_GetGroup(0) != 1)
     {
-        if (apActor == DAT_011dea3c)
+        if (apActor == pPlayer)
             apAnim->Animation_PlayGroup(
                 apActor->Actor_GetAnimGroup(0, abDrawn ? entry : (EquipEntry*)-1, abDrawn ? !entry : false, apAnim, 1, -1, -1));
         else
             SetFlags(0x40);
     }
     if (abDrawn && GetAmmo() && apAnim && apAnim->GetHavokWorldObjectCountInSceneGraph_0084e3a0() &&
-        (!Interface_IsInPipboyMenu() || apAnim == DAT_011dea3c->FUN_00950a60(0)))
+        (!Interface_IsInPipboyMenu() || apAnim == pPlayer->FUN_00950a60(0)))
     {
         unsigned int slot = GetAmmo()->FUN_0044ddc0()->GetByteAtOffset101();
         if (slot != 255)
         {
-            if (apActor == DAT_011dea3c)
+            if (apActor == pPlayer)
                 apAnim->Animation_PlayGroup(apActor->Actor_GetAnimGroup(slot, entry, false, apAnim, 1, -1, -1));
             else
                 SetFlags(0x100);
@@ -25774,7 +25774,7 @@ void EquipProcess::UpdateEquipVisuals(bool abDrawn, EquipRef* apBiped, EquipAnim
             break;
         }
     }
-    if (!DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading() && apActor != DAT_011dea3c)
+    if (!DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading() && apActor != pPlayer)
         SetFlags(0x4000);
     else
         apActor->GetWeaponObject();
@@ -25788,8 +25788,8 @@ void EquipProcess::UpdateEquipVisuals(bool abDrawn, EquipRef* apBiped, EquipAnim
         if (!sound.IsValid())
         {
             unsigned int flags22 = GetFlagMask(weapon6->FUN_00522500()->CopyBig().name);
-            unsigned int extra36 = apActor == DAT_011dea3c ? 0x240000 : 0;
-            extra36 ^= DAT_011dea3c->PlayerCharacter_IsActually3rdPerson() ? 0x40000 : 0;
+            unsigned int extra36 = apActor == pPlayer ? 0x240000 : 0;
+            extra36 ^= pPlayer->PlayerCharacter_IsActually3rdPerson() ? 0x40000 : 0;
             sound.operator=(BSAudio_QInstance()->BSAudio_GetSoundHandleByFilename(weapon6->FUN_00522500()->TESSound_GetFilename(),
                                                             flags22 | 2 | extra36, weapon6->FUN_00522500()));
             sound.SetAssumeSuccess(true);
@@ -27743,7 +27743,7 @@ void P124Process::UpdateFurnitureAnimation(P124Input* input)
             actor->SetPosition(&(((P124Marker*)&FurnitureMarker)->FUN_006815c0() + previousState));
             unsigned char offset = cSitSleepState;
             cSitSleepState = 0;
-            if (actor != (P124Actor*)g_thePlayer)
+            if (actor != (P124Actor*)pPlayer_View)
             {
                 actor->SetAngle(((P124Marker*)&FurnitureMarker)->FUN_00568650());
                 actor->FUN_00931d30(base->GetFurnitureHeading(((P124Marker*)&FurnitureMarker)->FUN_005094b0()));
@@ -28419,7 +28419,7 @@ public:
 extern TimerStub g_timerStub;
 extern Setting g_settingStub;
 extern VATS g_vatsStub;
-extern Actor* g_playerStub;
+extern Actor* pPlayer_View5; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_playerStub)
 extern Actor* g_vatsTargetStub;
 extern double g_zeroStub;
 
@@ -28439,7 +28439,7 @@ unsigned char AutoFireProcess::UpdateAutoFire(Actor* apActor)
         return 0;
     float fDelta4 = g_timerStub.GetMovementDelta() * *g_settingStub.Float();
     float fAnimMult6 = ((BaseProcess*)this)->GetAnimation() ? ((AnimStub*)((BaseProcess*)this)->GetAnimation())->GetSpeedMult() : 1.0f;
-    if (apActor == g_playerStub)
+    if (apActor == pPlayer_View5)
         fAutomaticShotDelay -= g_vatsStub.GetModeTimeMultiplier() * fDelta4 * fAnimMult6;
     else if (apActor == g_vatsTargetStub)
         fAutomaticShotDelay -=
@@ -29602,7 +29602,7 @@ class FUN_008579e0_shell
 extern TESSaveLoadGame* g_TESSaveLoadGame;
 
 
-extern shared_types::PlayerCharacter* _g_thePlayer;
+extern shared_types::PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 
 
@@ -29724,7 +29724,7 @@ void TargetProcess::LoadFromSave(unsigned int aiFlags, unsigned int aiCurrentFla
         {
             ::NiAVObject* pNode;
             pNode = p3D;
-            if (pmob == (MobileObject*)_g_thePlayer && !_g_thePlayer->PlayerCharacter_Is3rdPerson())
+            if (pmob == (MobileObject*)pPlayer_View2 && !pPlayer_View2->PlayerCharacter_Is3rdPerson())
             {
                 p3D = pNode->NiNode_GetAtChecked(0);
                 pNode = p3D;
@@ -32345,7 +32345,7 @@ struct V1f4
     virtual Pt* v1f4();
 };
 
-extern "C" Actor* g_thePlayer;
+extern "C" Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern "C" SettingInt DAT_011cdad0;
 extern "C" ::Setting DAT_011cd950;
 extern "C" HourObj DAT_011de7b8;
@@ -32898,9 +32898,9 @@ void MidProc::MiddleHighProcess_ProcessFollow(Actor* apActor, bool abflag, int e
     pPkg = this->v159();
     if (pPkg && pPkg->TESPackage_GetWaiting())
     {
-        if (!((PlShell*)g_thePlayer)->PlayerCharacter_IsPlayerFollower(apActor))
+        if (!((PlShell*)pPlayer_View)->PlayerCharacter_IsPlayerFollower(apActor))
         {
-            if (((PlShell*)g_thePlayer)->PlayerCharacter_GetNumberOfFollowers() < DAT_011cdad0.Setting_Int()->i)
+            if (((PlShell*)pPlayer_View)->PlayerCharacter_GetNumberOfFollowers() < DAT_011cdad0.Setting_Int()->i)
                 pPkg->TESPackage_SetWaiting(false);
             else
                 return;
@@ -33074,7 +33074,7 @@ struct Player91
 {
     ::NiNode* GetNode(bool);
 };
-extern Player91* player91;
+extern Player91* pPlayer_View4; // src: XBOX_RETAIL_PDB 0x011dea3c (old: player91)
 struct Update91
 {
     float off00;
@@ -33123,8 +33123,8 @@ void SelfFull91::MiddleHighProcess_KnockExplosion(Ref91* apActor, Point91 aSourc
             *((unsigned char*)this + 0x13c) = 2;
             ((Self91*)this)->v028();
             ::NiNode* node;
-            if (apActor == (Ref91*)player91)
-                node = player91->GetNode(false);
+            if (apActor == (Ref91*)pPlayer_View4)
+                node = pPlayer_View4->GetNode(false);
             else
                 node = apActor->node();
             if (apActor->off0ac)
@@ -35825,7 +35825,7 @@ TESForm* xLookupForm(unsigned int id);
 int __cdecl xStrcmp(const char* a, const char* b);
 void xLoadActiveEffects(xBuf* apLoadGameBuffer, void* apActiveEffectList);
 extern xSaveLoad* xg_pSaveLoad;
-extern xActor* xg_pPlayer;
+extern xActor* pPlayer_View6; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_pPlayer)
 extern xSpinLock xg_kLock;
 
 // Reads xProcess save data from buf, restores fields, and applies furniture, equipment, and effect state to the associated actor.
@@ -35916,7 +35916,7 @@ void xProcess::MiddleHighProcess_LoadGame(xBuf* buf)
                 if (m_118)
                 {
                     unsigned int uiHave = qfTOqo;
-                    xInventory* pkInv = xInventory::Get(xg_pPlayer);
+                    xInventory* pkInv = xInventory::Get(pPlayer_View6);
                     if (pkInv)
                         uiHave = pkInv->GetObjectCount(m_118->GetForm());
                     if (uiHave < qfTOqo)
@@ -36021,7 +36021,7 @@ struct RefListClear
     void FUN_00470470();
 };
 
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 __if_not_exists(TargetDoorController::~TargetDoorController)
 {
@@ -36466,7 +36466,7 @@ void ProcedureProcess::MiddleHighProcess_Update(ProcedureActor* apActor)
                         StopActorMovement(h);
                 }
 
-                if (pTarget != DAT_011dea3c)
+                if (pTarget != pPlayer)
                     SetPackageForActor(h, (::TESPackage*)p, true);
 
                 SetProcessTarget(h, 1);
@@ -36524,9 +36524,9 @@ void ProcedureProcess::MiddleHighProcess_Update(ProcedureActor* apActor)
                 else
                 {
 
-                    if (!((PlayerProcedureAccess*)DAT_011dea3c)->PlayerCharacter_IsPlayerFollower(h) &&
+                    if (!((PlayerProcedureAccess*)pPlayer)->PlayerCharacter_IsPlayerFollower(h) &&
 
-                        ((PlayerProcedureAccess*)DAT_011dea3c)->PlayerCharacter_GetNumberOfFollowers() < *DAT_011cdad0.Setting_Int())
+                        ((PlayerProcedureAccess*)pPlayer)->PlayerCharacter_GetNumberOfFollowers() < *DAT_011cdad0.Setting_Int())
 
                         ((PackageProcedureAccess*)p)->TESPackage_SetWaiting(0);
                 }
@@ -36882,12 +36882,12 @@ bool WeaponProcess::MiddleHighProcess_SetCurrentWeapon(InventoryStackRecord* apw
     {
         if (pWeapon && ((ItemChangeAccess*)pWeapon)->FUN_0044ddc0() && pAnimation)
         {
-            if (pAnimation == ((PlayerAccess*)DAT_011dea3c)->FUN_00950a60(false))
+            if (pAnimation == ((PlayerAccess*)pPlayer)->FUN_00950a60(false))
             {
                 ClearGunWobble((const char*)DAT_0118a838[((ItemChangeAccess*)pWeapon)->FUN_0044ddc0()->FUN_00446390()],
-                             ((PlayerAccess*)DAT_011dea3c)->PlayerCharacter_Get3D_00950bb0(true));
+                             ((PlayerAccess*)pPlayer)->PlayerCharacter_Get3D_00950bb0(true));
                 ClearGunWobble((const char*)DAT_0118a838[((ItemChangeAccess*)pWeapon)->FUN_0044ddc0()->FUN_00446390()],
-                             ((PlayerAccess*)DAT_011dea3c)->PlayerCharacter_Get3D_00950bb0(false));
+                             ((PlayerAccess*)pPlayer)->PlayerCharacter_Get3D_00950bb0(false));
             }
             else if (((AnimAccess*)pAnimation)->FUN_005585e0())
             {
@@ -36928,21 +36928,21 @@ bool WeaponProcess::MiddleHighProcess_SetCurrentWeapon(InventoryStackRecord* apw
                 BSAudio_QInstance()->Precache_00ad8100(base->GetField22C()->TESSound_GetFilename(), 0x102, base->GetField22C());
             ((WeaponPreloadAccess*)&spWeaponPreload)->AssignTaskReference(new QueuedFileAccess(5));
             bool player = false;
-            if (DAT_011dea3c && ((PlayerAccess*)DAT_011dea3c)->FUN_008d8520() == this)
+            if (pPlayer && ((PlayerAccess*)pPlayer)->FUN_008d8520() == this)
                 player = true;
             base->FUN_00525510(5, ((WeaponPreloadAccess*)&spWeaponPreload)->Modelloader_GetReferencedThis(), player);
         }
         else
             ((WeaponPreloadAccess*)&spWeaponPreload)->AssignTaskReference(0);
         ((CloneAccess*)&spReserveProjectileClones)->AssignCloneReserverReference(0);
-        if (DAT_011dea3c && ((PlayerAccess*)DAT_011dea3c)->FUN_008d8520() == this)
-            ((PlayerAccess*)DAT_011dea3c)->SetByteAtOffset1F8(0);
+        if (pPlayer && ((PlayerAccess*)pPlayer)->FUN_008d8520() == this)
+            ((PlayerAccess*)pPlayer)->SetByteAtOffset1F8(0);
     }
     if (!pAnimation || !ap3D)
     {
         pWeaponBone = 0;
         pFireNode = 0;
-        if (DAT_011dea3c && ((PlayerAccess*)DAT_011dea3c)->FUN_008d8520() == this)
+        if (pPlayer && ((PlayerAccess*)pPlayer)->FUN_008d8520() == this)
             DAT_011e0410 = 0;
     }
     else
@@ -36952,9 +36952,9 @@ bool WeaponProcess::MiddleHighProcess_SetCurrentWeapon(InventoryStackRecord* apw
                               (::NiNode*)((AnimAccess*)pAnimation)->FUN_005585e0());
         else
             SetAnimationControllerManager(0, (::NiNode*)ap3D);
-        if (pAnimation == ((PlayerAccess*)DAT_011dea3c)->FUN_00950a60(false))
-            SetAnimationControllerManager(reinterpret_cast<::NiControllerManager*>(((AnimAccess*)((PlayerAccess*)DAT_011dea3c)->FUN_00950a60(true))->GetControllerManager_00496940()),
-                              (::NiNode*)((AnimAccess*)((PlayerAccess*)DAT_011dea3c)->FUN_00950a60(true))->FUN_005585e0());
+        if (pAnimation == ((PlayerAccess*)pPlayer)->FUN_00950a60(false))
+            SetAnimationControllerManager(reinterpret_cast<::NiControllerManager*>(((AnimAccess*)((PlayerAccess*)pPlayer)->FUN_00950a60(true))->GetControllerManager_00496940()),
+                              (::NiNode*)((AnimAccess*)((PlayerAccess*)pPlayer)->FUN_00950a60(true))->FUN_005585e0());
     }
     SetKnockdownStage(-1);
     return true;
@@ -37413,7 +37413,7 @@ struct TESObjectREFRExt : public TESObjectREFR
 
 
 
-extern shared_types::PlayerCharacter* _g_thePlayer;
+extern shared_types::PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 class FinishLoadSaveGameView
 {
@@ -37665,12 +37665,12 @@ void FinishInitLoadProcessView::MiddleHighProcess_FinishInitLoadGame(unsigned in
 
     if (actor)
     {
-        if (actor == (Actor*)_g_thePlayer)
+        if (actor == (Actor*)pPlayer_View2)
         {
-            PlayAnimation(this->bWeaponDrawn, (::BipedAnim*)_g_thePlayer->GetBipedAnim(true),
-                          _g_thePlayer->GetAnimation(true), (Actor*)_g_thePlayer);
-            PlayAnimation(this->bWeaponDrawn, (::BipedAnim*)_g_thePlayer->GetBipedAnim(false),
-                          _g_thePlayer->GetAnimation(false), (Actor*)_g_thePlayer);
+            PlayAnimation(this->bWeaponDrawn, (::BipedAnim*)pPlayer_View2->GetBipedAnim(true),
+                          pPlayer_View2->GetAnimation(true), (Actor*)pPlayer_View2);
+            PlayAnimation(this->bWeaponDrawn, (::BipedAnim*)pPlayer_View2->GetBipedAnim(false),
+                          pPlayer_View2->GetAnimation(false), (Actor*)pPlayer_View2);
         }
         else
         {
@@ -37683,9 +37683,9 @@ void FinishInitLoadProcessView::MiddleHighProcess_FinishInitLoadGame(unsigned in
     }
 
     ::NiAVObject* node;
-    if (pmob == (MobileObject*)_g_thePlayer)
+    if (pmob == (MobileObject*)pPlayer_View2)
     {
-        node = (::NiAVObject*)_g_thePlayer->GetNode(false);
+        node = (::NiAVObject*)pPlayer_View2->GetNode(false);
     }
     else
     {
@@ -37735,12 +37735,12 @@ void FinishInitLoadProcessView::MiddleHighProcess_FinishInitLoadGame(unsigned in
                 {
                     ((TESObjectREFRExt*)this->m_pFurnitureReference)
                         ->TESObjectREFR_SetMarkerUsed(this->cCurrentFurnitureIndex, true);
-                    if (actor == (Actor*)_g_thePlayer)
+                    if (actor == (Actor*)pPlayer_View2)
                     {
-                        IsFurnitureMarkerValid((Actor*)_g_thePlayer);
-                        _g_thePlayer->PlayerCharacter_SetFirstPerson(_g_thePlayer->PlayerCharacter_Is3rdPerson());
-                        IsFurnitureMarkerValid((Actor*)_g_thePlayer);
-                        _g_thePlayer->PlayerCharacter_SetFirstPerson(_g_thePlayer->PlayerCharacter_Is3rdPerson());
+                        IsFurnitureMarkerValid((Actor*)pPlayer_View2);
+                        pPlayer_View2->PlayerCharacter_SetFirstPerson(pPlayer_View2->PlayerCharacter_Is3rdPerson());
+                        IsFurnitureMarkerValid((Actor*)pPlayer_View2);
+                        pPlayer_View2->PlayerCharacter_SetFirstPerson(pPlayer_View2->PlayerCharacter_Is3rdPerson());
                     }
                     else
                     {
@@ -37774,7 +37774,7 @@ void FinishInitLoadProcessView::MiddleHighProcess_FinishInitLoadGame(unsigned in
 
                     char i = this->cSitSleepState;
                     this->cSitSleepState = 0;
-                    if (actor != (Actor*)_g_thePlayer)
+                    if (actor != (Actor*)pPlayer_View2)
                     {
                         actor->SetFurnitureHeading(((LocalMarker*)&this->FurnitureMarker)->FUN_00568650());
                         actor->AdvanceMovement(ref->GetFurnitureHeading(((LocalMarker*)&this->FurnitureMarker)->FUN_005094b0()));
@@ -37798,9 +37798,9 @@ void FinishInitLoadProcessView::MiddleHighProcess_FinishInitLoadGame(unsigned in
         {
             this->m_pFurnitureReference = 0;
             this->cSitSleepState = 0;
-            if (actor == (Actor*)_g_thePlayer)
+            if (actor == (Actor*)pPlayer_View2)
             {
-                _g_thePlayer->PlayerCharacter_ClearSitHeadingDelta();
+                pPlayer_View2->PlayerCharacter_ClearSitHeadingDelta();
             }
         }
         else
@@ -37815,9 +37815,9 @@ void FinishInitLoadProcessView::MiddleHighProcess_FinishInitLoadGame(unsigned in
     if (actor && this->cSitSleepState && !this->m_pFurnitureReference)
     {
         this->cSitSleepState = 0;
-        if (actor == (Actor*)_g_thePlayer)
+        if (actor == (Actor*)pPlayer_View2)
         {
-            _g_thePlayer->PlayerCharacter_ClearSitHeadingDelta();
+            pPlayer_View2->PlayerCharacter_ClearSitHeadingDelta();
         }
     }
 
@@ -37984,7 +37984,7 @@ struct Cls140
 
 
 
-extern shared_types::PlayerCharacter* g_thePlayer;
+extern shared_types::PlayerCharacter* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 
 class Animation
@@ -38062,12 +38062,12 @@ void MiddleHighProcessExt::MiddleHighProcess_LoadSitSleepIdle(Actor* apActor, An
             {
                 ((FurnEx*)m_pFurnitureReference)->TESObjectREFR_SetMarkerUsed(cCurrentFurnitureIndex, true);
                 bool b3 = false;
-                if (apActor == g_thePlayer)
+                if (apActor == pPlayer_View)
                 {
-                    b3 = g_thePlayer->PlayerCharacter_Is3rdPerson();
-                    if (apAnimation != (Animation*)g_thePlayer->GetAnimation(!b3))
+                    b3 = pPlayer_View->PlayerCharacter_Is3rdPerson();
+                    if (apAnimation != (Animation*)pPlayer_View->GetAnimation(!b3))
                     {
-                        g_thePlayer->PlayerCharacter_Force3rdPerson(!b3);
+                        pPlayer_View->PlayerCharacter_Force3rdPerson(!b3);
                     }
                 }
                 TESIdleForm* idle = DAT_011cb6a0->FUN_00600950(apActor, m_pFurnitureReference);
@@ -38075,9 +38075,9 @@ void MiddleHighProcessExt::MiddleHighProcess_LoadSitSleepIdle(Actor* apActor, An
                 {
                     apAnimation->Animation_SpecialIdleReplace(idle, apActor, idle->GetFlagsMasked());
                 }
-                if (apActor == g_thePlayer)
+                if (apActor == pPlayer_View)
                 {
-                    g_thePlayer->PlayerCharacter_Force3rdPerson(b3);
+                    pPlayer_View->PlayerCharacter_Force3rdPerson(b3);
                 }
             }
             cSitSleepState = savedState;
@@ -39648,7 +39648,7 @@ struct Actor70
     void MiddleHighProcess_ProcessTravel(Actor70*, bool, bool, int, int);
 };
 
-extern Actor70* DAT_011dea3c;
+extern Actor70* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern void* DAT_011ca248;
 extern int DAT_0118a220, DAT_01183108, DAT_011846d4, DAT_011841cc;
 
@@ -39771,7 +39771,7 @@ void Actor70::MiddleHighProcess_ProcessTravel(Actor70* apActor, bool abNewpackag
             if (apActor->SitState() != 4 && apActor->SitState() != 9)
             {
 
-                if (DAT_011dea3c->FUN_0094df60())
+                if (pPlayer->FUN_0094df60())
                 {
 
                     Furniture70* base2 =
@@ -40981,7 +40981,7 @@ struct UseSetting
 };
 extern UseSetting DAT_011cdbac;
 extern UseSetting DAT_011cd82c;
-extern UseRef* DAT_011dea3c;
+extern UseRef* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern void* DAT_011ca244;
 extern void* DAT_011ca248;
 
@@ -41217,7 +41217,7 @@ bool UseProcess::MiddleHighProcess_ProcessEscortOneHour(UseRef* apActor)
         bTargetActor = true;
         UseRef* pTargetActor = (UseRef*)dynamic_cast<Actor*>((TESObjectREFR*)pTarget);
         UsePackage* pTargetPackageRes = pTargetActor->FUN_008d8520()->GetCurrentPackage();
-        if (pTarget != DAT_011dea3c &&
+        if (pTarget != pPlayer &&
             (!pTargetPackageRes || (pTargetPackageRes->FUN_0041ca90() != 1 && !pTargetPackageRes->FUN_00674d40())))
         {
             FUN_vt284(0);
@@ -41239,7 +41239,7 @@ bool UseProcess::MiddleHighProcess_ProcessEscortOneHour(UseRef* apActor)
         int iDistance = pPackage->FUN_00671d10()->FUN_0044ddc0();
         if (iDistance <= 0)
             iDistance = 200;
-        if (pTarget == DAT_011dea3c && fRangeEntry == 0.0)
+        if (pTarget == pPlayer && fRangeEntry == 0.0)
             fRangeEntry = iDistance;
         else if (fRangeEntry == 0.0 && apActor->FUN_008d6f30()->FUN_00425fd0())
             fRangeEntry = *DAT_011cdbac.Setting_Float_00403e20();

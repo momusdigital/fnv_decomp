@@ -665,7 +665,7 @@ class Attacker9B6
     void GetLook(NiPoint3& aOrigin, NiPoint3& aDirection, int abIncludeCameraOffset);
     Middle9B6* GetMiddle();
 };
-extern Attacker9B6* g_pkPlayer9B6;
+extern Attacker9B6* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayer9B6)
 
 class Weapon9B6
 {
@@ -816,7 +816,7 @@ void Target9B6::HitData_SetTargetedLimb(Event9B6* apProjectile)
         Middle9B6* pkMiddle = m_pkAttacker->GetMiddle();
         if (pkMiddle)
         {
-            Query9B6* pkQuery = HitCaster_GetInstance(m_pkAttacker != g_pkPlayer9B6, 1);
+            Query9B6* pkQuery = HitCaster_GetInstance(m_pkAttacker != pPlayer, 1);
             pkQuery->SetWorld(pkMiddle->GetWorld());
             pkQuery->Cast(kFrom, kLookDir, fScaleMultiplier);
             Results9B6* pkResults = pkQuery->GetResults();

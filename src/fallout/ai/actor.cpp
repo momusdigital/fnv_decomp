@@ -15268,7 +15268,7 @@ struct H3
     bool GetBlocked();
     LogV* GetLogDate();
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct S1
 {
     void* CallInnerVFunc139(bool);
@@ -15295,7 +15295,7 @@ bool FUN_00894cc0_shell::Actor_SetBlock(bool abBlock)
     else
     {
         *((unsigned char*)this + 0xf0) = abBlock;
-        if (this == (FUN_00894cc0_shell*)g_thePlayer)
+        if (this == (FUN_00894cc0_shell*)pPlayer_View2)
             ((S1*)this)->UpdateAnimGroupState();
         else
             ((H3*)this)->GetLogDate()->V(0x8000);
@@ -18404,7 +18404,7 @@ struct DH_00881680
     bool TESDataHandler_GetClearingData();
 };
 extern DH_00881680* g_dataHandler;
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // @fnv 0x00881680
 // src: XBOX_PDB 0x00881680
 // pdb: Actor::EndInterruptPackage | Actor.obj | retail, upstream name already matches, high
@@ -18422,8 +18422,8 @@ void FUN_00881680_shell::Actor_EndInterruptPackage(bool bNotRunOnceDialogue)
             if (!bNotRunOnceDialogue)
                 ((VA_00881680*)this)->v162();
             ppack = (*(VP_00881680**)((char*)this + 0x68))->v139();
-            if (ppack == *(PK_00881680**)((char*)g_thePlayer + 0x208))
-                *(PK_00881680**)((char*)g_thePlayer + 0x208) = 0;
+            if (ppack == *(PK_00881680**)((char*)pPlayer_View2 + 0x208))
+                *(PK_00881680**)((char*)pPlayer_View2 + 0x208) = 0;
             bkillMovement = false;
             pRunOncePackage = (*(VP_00881680**)((char*)this + 0x68))->v131();
             if (pRunOncePackage && (!bNotRunOnceDialogue || pRunOncePackage->GetPackType() != 0x1c) &&
@@ -20886,7 +20886,7 @@ struct P09SLG
     bool BGSSaveLoadGame_GetSaveGameLoading();
 };
 extern P09SLG* g_BGSSaveLoadGame;
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // @fnv 0x0088d640
 // src: XBOX_PDB 0x0088d640
 // pdb: Actor::GetOutofFurnitureQuick | Actor.obj | retail, upstream name already matches, high
@@ -20900,13 +20900,13 @@ void FUN_0088d640_shell::Actor_GetOutofFurnitureQuick()
             unsigned short sanimGroup;
             if (((P09VT*)pCurrentProcess)->s303())
             {
-                bWasThirdPerson = ((P09PC*)g_thePlayer)->PlayerCharacter_Is3rdPerson();
-                if (this == g_thePlayer)
-                    ((P09PC*)g_thePlayer)->PlayerCharacter_Force3rdPerson(1);
+                bWasThirdPerson = ((P09PC*)pPlayer_View2)->PlayerCharacter_Is3rdPerson();
+                if (this == pPlayer_View2)
+                    ((P09PC*)pPlayer_View2)->PlayerCharacter_Force3rdPerson(1);
                 panim = ((P09VT*)this)->s121();
                 if (panim)
                 {
-                    if (g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading() || ((P09PC*)g_thePlayer)->IsSleepingOrResting())
+                    if (g_BGSSaveLoadGame->BGSSaveLoadGame_GetSaveGameLoading() || ((P09PC*)pPlayer_View2)->IsSleepingOrResting())
                     {
                         ((P09Anim*)panim)->Animation_SkipNextBlend();
                         ((P09Anim*)panim)->Animation_ClearGroup(0x14, 0.0f);
@@ -20916,9 +20916,9 @@ void FUN_0088d640_shell::Actor_GetOutofFurnitureQuick()
                         ((P09Anim*)panim)->BlendOut(0x14, false);
                     }
                     sanimGroup = ((P09ActorH*)this)->GetAnimGroup(0, ((P09VT*)pCurrentProcess)->s82(), true, panim);
-                    if (this == g_thePlayer)
+                    if (this == pPlayer_View2)
                     {
-                        ((P09Anim*)((P09PC*)g_thePlayer)->GetAnimation(true))->Animation_ClearGroup(0x14, 0.0f);
+                        ((P09Anim*)((P09PC*)pPlayer_View2)->GetAnimation(true))->Animation_ClearGroup(0x14, 0.0f);
                     }
                     else if (::TESAnimGroup::GetType(sanimGroup) == 0)
                     {
@@ -20928,8 +20928,8 @@ void FUN_0088d640_shell::Actor_GetOutofFurnitureQuick()
                 }
                 ((P09VT*)pCurrentProcess)->s33(this);
                 ((P09ActorH*)this)->SetChaseMode(false);
-                if (this == g_thePlayer && !bWasThirdPerson)
-                    ((P09PC*)g_thePlayer)->PlayerCharacter_Force3rdPerson(0);
+                if (this == pPlayer_View2 && !bWasThirdPerson)
+                    ((P09PC*)pPlayer_View2)->PlayerCharacter_Force3rdPerson(0);
             }
         }
     }
@@ -21952,7 +21952,7 @@ void fnv_0089fb80::ActorX::ResetActorEquipment(bool abReset)
     }
 }
 
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 bool __cdecl CombatController_GetShowVerboseMessages();
 void __cdecl DebugLog(const char*, ...);
 namespace fnv_008a06c0 {
@@ -22682,13 +22682,13 @@ struct ActorX : public ::Actor
 // pdb locals: bcombatEnded
 void fnv_008a06c0::ActorX::Actor_StopCombat(::Actor* apAttacker)
 {
-    if (((ActorVT*)this)->V304() && ((fnv_008a06c0::Actor*)g_thePlayer)->GetByteAt7C4() &&
-        ((PCH*)this)->HasCombatState() && reinterpret_cast<fnv_008a06c0::Proc*>(((::TES*)this)->GetLogDate())->V128() == g_thePlayer)
-        reinterpret_cast<fnv_008a06c0::Proc*>(((::TES*)g_thePlayer)->GetLogDate())->V5c4(-1);
-    if (!apAttacker || apAttacker == g_thePlayer)
-        ((fnv_008a06c0::Actor*)g_thePlayer)->PlayerCharacter_RemoveActorFromPlayercombatList(reinterpret_cast< ::Actor*>(this));
-    if (apAttacker == g_thePlayer)
-        ((fnv_008a06c0::Actor*)g_thePlayer)->PlayerCharacter_ChangePerceivedActorHostileStatus(reinterpret_cast< ::Actor*>(this), 0);
+    if (((ActorVT*)this)->V304() && ((fnv_008a06c0::Actor*)pPlayer_View2)->GetByteAt7C4() &&
+        ((PCH*)this)->HasCombatState() && reinterpret_cast<fnv_008a06c0::Proc*>(((::TES*)this)->GetLogDate())->V128() == pPlayer_View2)
+        reinterpret_cast<fnv_008a06c0::Proc*>(((::TES*)pPlayer_View2)->GetLogDate())->V5c4(-1);
+    if (!apAttacker || apAttacker == pPlayer_View2)
+        ((fnv_008a06c0::Actor*)pPlayer_View2)->PlayerCharacter_RemoveActorFromPlayercombatList(reinterpret_cast< ::Actor*>(this));
+    if (apAttacker == pPlayer_View2)
+        ((fnv_008a06c0::Actor*)pPlayer_View2)->PlayerCharacter_ChangePerceivedActorHostileStatus(reinterpret_cast< ::Actor*>(this), 0);
     ((fnv_008a06c0::Actor*)this)->CanStartCombat(false);
     ((ActorVT*)this)->V474(0);
     if (((ActorVT*)this)->V428())
@@ -23064,7 +23064,7 @@ void FUN_008a1a70_shell::Actor_ApplyCriticalStage()
 }
 
 namespace fnv_008a2ed0 {
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 namespace fnv_008a2ed0 {
 // Local call surface of TESSaveLoadGame for the function below (differs from the shared declaration).
 struct TESSaveLoadGameApi
@@ -23517,7 +23517,7 @@ extern fnv_008a2ed0::SettingT_GCol originalRuntimeFloatSetting178;
         ::TESObjectREFR* ptar = reinterpret_cast<::fnv_008a2ed0::fnv_008a2ed0::Proc*>(((::TES*)this)->GetLogDate())->V678();
         if (ptar)
             return ptar;
-        else if (GetCurrentPackage() && this != ::fnv_008a2ed0::g_thePlayer)
+        else if (GetCurrentPackage() && this != ::fnv_008a2ed0::pPlayer_View2)
         {
             ptar = GetCombatOpponent();
             if (ptar && ptar->GetDistanceToReference(reinterpret_cast< ::TESObjectREFR*>(this), false, false) >
@@ -24589,7 +24589,7 @@ struct FUN_008a6840_shell : public Actor
     void Actor_SetWantWeaponDrawn(bool);
 };
 
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct TES_S
 {
     void* GetLogDate();
@@ -25115,14 +25115,14 @@ void FUN_008a6840_shell::Actor_SetWantWeaponDrawn(bool abTF)
 {
     if (abTF && (reinterpret_cast<ActorV_S*>(this)->GetActorStateFlags() & 0x800))
         return;
-    if (this == g_thePlayer && reinterpret_cast<ActorV_S*>(this)->IsAlert())
+    if (this == pPlayer_View2 && reinterpret_cast<ActorV_S*>(this)->IsAlert())
         return;
     Proc_S* pproc = (Proc_S*)reinterpret_cast<TES_S*>(this)->GetLogDate();
     if (pproc && abTF != reinterpret_cast<ActorV_S*>(this)->IsFirstActorFlagSet())
     {
         reinterpret_cast<ActorV_S*>(this)->vfn340(0xd);
         pproc->vfn450(abTF);
-        if (this != g_thePlayer && !pproc->vfn148() && abTF)
+        if (this != pPlayer_View2 && !pproc->vfn148() && abTF)
         {
             Anim_S* panim = reinterpret_cast<ActorV_S*>(this)->GetAnimation();
             if (panim && !panim->IsGroupQueued(TESAnimGroup_S::AnimGroup(0, 1, 0x18, false)))
@@ -25434,7 +25434,7 @@ struct P09AGInfo
     char pad[0x20];
 };
 extern P09AGInfo DAT_011977e0[];
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 bool __fastcall TESObjectWEAP_IsMeleeWeapon(void*);
 // @fnv 0x008a73e0
 // src: XBOX_PDB 0x008a73e0
@@ -25482,9 +25482,9 @@ void FUN_008a73e0_shell::Actor_SetAnimAction(int aeAction, ::BSAnimGroupSequence
                                 if (::TESAnimGroup::GetType(((P09Anim*)panim)->Animation_GetGroup(2)) == 0xaa)
                                 {
                                     ((P09Anim*)panim)->Animation_ClearGroup(2, 0.0f);
-                                    if (this == g_thePlayer)
+                                    if (this == pPlayer_View2)
                                     {
-                                        panim = ((P09PC*)g_thePlayer)->GetAnimation(true);
+                                        panim = ((P09PC*)pPlayer_View2)->GetAnimation(true);
                                         ((P09Anim*)panim)->Animation_ClearGroup(2, 0.0f);
                                     }
                                 }
@@ -28566,7 +28566,7 @@ struct BDOF_008c48d0
 {
     static void UpdateTargetHealthBar(void*);
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct FUN_008c48d0 : public VA_008c48d0, public MagicTarget
 {
     // overrides the shared MagicTarget's slot 0 (its global MagicItem/ActiveEffect)
@@ -28614,7 +28614,7 @@ bool FUN_008c48d0::AddEffectToTarget(MagicCaster* apCaster, ::MagicItem* apSpell
                                 bDoIt = false;
                             if (bDoIt)
                                 v303(pActor, reinterpret_cast< ::ActiveEffect*>(apActiveEffect));
-                            if (pActor == g_thePlayer)
+                            if (pActor == pPlayer_View2)
                                 BDOF_008c48d0::UpdateTargetHealthBar((void*)this);
                         }
                     }
@@ -28908,7 +28908,7 @@ bool ActorV_S::Character_IsChild(bool abIgnoreHeight)
     return pRace;
 }
 
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void __cdecl ApplyPerkModifiers(int, Actor*, ...);
 struct GlobalObject2_0040c150
 {
@@ -29187,17 +29187,17 @@ void PlayerXP_::AddExperience(int aiXP)
     int fXP;
     int iXP;
     float iTotal;
-    if (((ActorLvl_*)g_thePlayer)->GetLevel() >= *g_011d0c60.Int())
+    if (((ActorLvl_*)pPlayer_View2)->GetLevel() >= *g_011d0c60.Int())
         return;
     iTotal = (float)aiXP;
-    ApplyPerkModifiers(9, g_thePlayer, &iTotal);
+    ApplyPerkModifiers(9, pPlayer_View2, &iTotal);
     ((Snd_*)BSAudioS_::GetSingleton())->FUN_00ad7fa0("UILevelUp", 0x121);
     iXP = (int)FUN_004e4430(iTotal);
-    fXP = g_thePlayer->GetActorValue((ActorValue::Index)0x18) + iXP;
+    fXP = pPlayer_View2->GetActorValue((ActorValue::Index)0x18) + iXP;
     iReq = ActorValueUtility_actor::GamePlayFormulas_GetRequiredExperiencePoints(*g_011d0c60.Int());
     if (fXP > iReq)
         iXP -= fXP - iReq;
-    ((PlayerVT_*)g_thePlayer)->ModAV(0x18, iXP, 0);
+    ((PlayerVT_*)pPlayer_View2)->ModAV(0x18, iXP, 0);
 }
 
 struct PCStub
@@ -29480,7 +29480,7 @@ struct V3
 };
 struct FUN_0070c3b0_Dummy;
 float __fastcall PlayerCharacter_GetEyeHeight(FUN_0070c3b0_Dummy*);
-extern FUN_0070c3b0_Dummy* g_thePlayer;
+extern FUN_0070c3b0_Dummy* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct FUN_008ac990_holder
 {
     void BaseProcess_SetCachedEyeLevel(float);
@@ -29740,7 +29740,7 @@ float Sub::Actor_CalculateCachedEyeLevel()
     else
     {
         fresult =
-            PlayerCharacter_GetEyeHeight(g_thePlayer) * reinterpret_cast<ActorObj*>(reinterpret_cast<char*>(this) - 0xa8)->GetScale();
+            PlayerCharacter_GetEyeHeight(pPlayer_View2) * reinterpret_cast<ActorObj*>(reinterpret_cast<char*>(this) - 0xa8)->GetScale();
     }
     if (*reinterpret_cast<FUN_008ac990_holder**>(reinterpret_cast<char*>(this) - 0x40) &&
         BaseProcess_HasCachedValues(*reinterpret_cast<int**>(reinterpret_cast<char*>(this) - 0x40)))
@@ -29758,7 +29758,7 @@ struct H4
     void BSAnimNoteReceiver_Register(int, void(__cdecl*)());
 };
 struct Ref;
-extern Ref* g_thePlayer;
+extern Ref* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // pdb: class Model, size 0x10 (here 0x1), 4 members
 struct Model
 {
@@ -29931,7 +29931,7 @@ void Ref::Actor_RegisterGrabIKNote()
 {
     H4* pExtra = Unk_8E();
     pExtra->BSAnimNoteReceiver_Register(1, Actor_HandleGrabIKNote);
-    if (this != g_thePlayer)
+    if (this != pPlayer_View2)
     {
         Model* m_kModelObjectsItem = GetNiNode();
         void* pNode = m_kModelObjectsItem->GetObject3D();
@@ -32912,7 +32912,7 @@ void Std8806::Actor_SetActorValueInt(int a, int b)
 }
 
 namespace fnv_008808a0 {
-extern void* g_thePlayer;
+extern void* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 int __fastcall PlayerCharacter_GetDifficultyLevel(char*);
 float __cdecl GamePlayFormulas_GetDifficultyMultiplier(int, int, int);
 struct ActorProxy
@@ -32931,7 +32931,7 @@ float ActorProxy::Actor_DifficultyLevelAdjustHealthModifier(float afValue, Actor
     float fmult;
     typedef bool(__thiscall * VFn)(ActorProxy*);
     fresult = afValue;
-    fmult = GamePlayFormulas_GetDifficultyMultiplier(PlayerCharacter_GetDifficultyLevel((char*)g_thePlayer), 16, ((VFn)(*(void***)this)[216])(this));
+    fmult = GamePlayFormulas_GetDifficultyMultiplier(PlayerCharacter_GetDifficultyLevel((char*)pPlayer_View2), 16, ((VFn)(*(void***)this)[216])(this));
     fresult *= fmult;
     return fresult;
 }
@@ -36992,7 +36992,7 @@ bool HA::Actor_IsReloading()
 }  // namespace fnv_008a8870
 
 namespace fnv_008a8dd0 {
-extern void* g_thePlayer;
+extern void* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct Arg008a8dd0
 {
     bool TESObjectWEAP_GetNPCsUseAmmo();
@@ -37008,7 +37008,7 @@ struct This008a8dd0
 // pdb params: apWeapon
 bool This008a8dd0::Actor_ShouldUseAmmo(Arg008a8dd0* apWeapon)
 {
-    if ((void*)this == g_thePlayer)
+    if ((void*)this == pPlayer_View2)
         return true;
     if (apWeapon)
     {
@@ -37289,7 +37289,7 @@ void* FilteredCollectorCleanup::Release(unsigned int flags)
 }
 
 namespace fnv_008b0670 {
-extern void* g_thePlayer;
+extern void* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 typedef int FIGHT_REACTION;
 struct MyActor
 {
@@ -37303,7 +37303,7 @@ struct MyActor
 // pdb locals: ereaction
 bool MyActor::Actor_CanAttackActor(Actor* apActor)
 {
-    if (apActor != g_thePlayer && (this == g_thePlayer || ((Actor*)this)->IsPlayerTeammate()))
+    if (apActor != pPlayer_View2 && (this == pPlayer_View2 || ((Actor*)this)->IsPlayerTeammate()))
         return true;
     FIGHT_REACTION ereaction = 0;
     return IsHostileToActor(apActor, 1, &ereaction, 0);
@@ -41029,7 +41029,7 @@ struct PerkMod_008c17c0
 {
     static void __cdecl ApplyPerkModifiers(int, Actor*, ...);
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct Anim_008c17c0
 {
     void Animation_SetReloadModifier(float);
@@ -41087,12 +41087,12 @@ void FUN_008c17c0_t::Actor_SetReloadSpeed()
                 ((VP_008c17c0*)((LogDate_008c17c0*)this)->GetLogDate())->v82())
                 pWeap = ((VP_008c17c0*)((LogDate_008c17c0*)this)->GetLogDate())->v82()->GetFlags();
             PerkMod_008c17c0::ApplyPerkModifiers(0x25, this, pWeap, &fValue);
-            if (this == g_thePlayer)
+            if (this == pPlayer_View2)
             {
-                if (((PCX_008c17c0*)g_thePlayer)->GetAnimation(true))
-                    ((PCX_008c17c0*)g_thePlayer)->GetAnimation(true)->Animation_SetReloadModifier(fValue);
-                if (((PCX_008c17c0*)g_thePlayer)->GetAnimation(false))
-                    ((PCX_008c17c0*)g_thePlayer)->GetAnimation(false)->Animation_SetReloadModifier(fValue);
+                if (((PCX_008c17c0*)pPlayer_View2)->GetAnimation(true))
+                    ((PCX_008c17c0*)pPlayer_View2)->GetAnimation(true)->Animation_SetReloadModifier(fValue);
+                if (((PCX_008c17c0*)pPlayer_View2)->GetAnimation(false))
+                    ((PCX_008c17c0*)pPlayer_View2)->GetAnimation(false)->Animation_SetReloadModifier(fValue);
             }
             else
             {
@@ -41202,7 +41202,7 @@ struct VP_008c1940
     virtual struct ArrSI_008c1940* v82();
 };
 void __cdecl ApplyPerkModifiers(int, ::Actor*, ...);
-extern ::Actor* g_thePlayer;
+extern ::Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct FUN_008c1aa0_Class
 {
     void SetField11C(float);
@@ -41241,12 +41241,12 @@ void FUN_008c1940_shell::Actor_SetEquipSpeed()
             if (GetProcess() && ((VP_008c1940*)GetProcess())->v82())
                 pWeap = ((VP_008c1940*)GetProcess())->v82()->GetFlags();
             ::ApplyPerkModifiers(0x26, this, pWeap, &fValue);
-            if (this == g_thePlayer)
+            if (this == pPlayer_View2)
             {
-                if (((PCX_008c1940*)g_thePlayer)->GetAnimation(true))
-                    ((PCX_008c1940*)g_thePlayer)->GetAnimation(true)->SetField11C(fValue);
-                if (((PCX_008c1940*)g_thePlayer)->GetAnimation(false))
-                    ((PCX_008c1940*)g_thePlayer)->GetAnimation(false)->SetField11C(fValue);
+                if (((PCX_008c1940*)pPlayer_View2)->GetAnimation(true))
+                    ((PCX_008c1940*)pPlayer_View2)->GetAnimation(true)->SetField11C(fValue);
+                if (((PCX_008c1940*)pPlayer_View2)->GetAnimation(false))
+                    ((PCX_008c1940*)pPlayer_View2)->GetAnimation(false)->SetField11C(fValue);
             }
             else
             {
@@ -41423,7 +41423,7 @@ struct Outer8BCB00
 {
     void PlayerCharacter_RemoveTeammate(int);
 };
-extern int _g_thePlayer;
+extern int pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 struct FUN_008bca90_Class
 {
@@ -41436,12 +41436,12 @@ struct FUN_008bca90_Class
 // pdb params: abValue
 void FUN_008bca90_Class::Actor_SetPlayerTeammate(bool abValue)
 {
-    if ((int*)this != (int*)_g_thePlayer)
+    if ((int*)this != (int*)pPlayer_View3)
     {
         if (abValue && !*(unsigned char*)((char*)this + 0x18d))
-            ((FUN_008abfa0_Class*)_g_thePlayer)->PlayerCharacter_AddTeammate((int*)this);
+            ((FUN_008abfa0_Class*)pPlayer_View3)->PlayerCharacter_AddTeammate((int*)this);
         else if (!abValue && *(unsigned char*)((char*)this + 0x18d))
-            ((Outer8BCB00*)_g_thePlayer)->PlayerCharacter_RemoveTeammate((int)this);
+            ((Outer8BCB00*)pPlayer_View3)->PlayerCharacter_RemoveTeammate((int)this);
         *(unsigned char*)((char*)this + 0x18d) = abValue;
     }
 }
@@ -43423,7 +43423,7 @@ struct FlaggedData
     static int __cdecl GetPlayerValue();
 };
 
-extern void* _g_thePlayer;
+extern void* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 FUN_009a60e0_Result* __cdecl CombatUtilities_GetFacingTarget(void*, float);
 
@@ -43443,7 +43443,7 @@ int FUN_0094ca50_StandIn::PlayerCharacter_GetTouchTarget()
         fresult = ((ActorV_S*)((char*)this - 0x88))->FUN_0094ca50_virtual_380() *
                   ((ActorV_S*)((char*)this - 0x88))->GetScale();
 
-        p = CombatUtilities_GetFacingTarget(_g_thePlayer, fresult);
+        p = CombatUtilities_GetFacingTarget(pPlayer_View3, fresult);
         if (!p)
             p = reinterpret_cast<FUN_009a60e0_Result*>(FlaggedData::GetPlayerValue());
 
@@ -43615,7 +43615,7 @@ struct ObjectFUN_00c7a8d0Stub
     void bhkRagdollController_EnableRagdollAnim();
 };
 
-extern ::PlayerCharacter* _g_thePlayer;
+extern ::PlayerCharacter* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 extern void __cdecl bhkBlendController_DoGetUp(::NiAVObject*, float);
 extern void __cdecl bhkUtilFunctions_RemoveSpringConstraints(void*);
@@ -43668,10 +43668,10 @@ void Actor_008acc80::Actor_ClearDeathState()
         {
             reinterpret_cast<ThisStub*>(panim)->Animation_UpdateSceneGraphNoController();
 
-            if (static_cast<void*>(this) == static_cast<void*>(_g_thePlayer))
+            if (static_cast<void*>(this) == static_cast<void*>(pPlayer_View3))
             {
-                panim = reinterpret_cast<PlayerCharacterStub*>(_g_thePlayer)
-                            ->GetAnimation(reinterpret_cast<PlayerCharacterStub*>(_g_thePlayer)->PlayerCharacter_Is3rdPerson());
+                panim = reinterpret_cast<PlayerCharacterStub*>(pPlayer_View3)
+                            ->GetAnimation(reinterpret_cast<PlayerCharacterStub*>(pPlayer_View3)->PlayerCharacter_Is3rdPerson());
                 reinterpret_cast<ThisStub*>(panim)->Animation_UpdateSceneGraphNoController();
             }
         }
@@ -44535,7 +44535,7 @@ struct ItemObj_0087e130
     float FUN_0051b860();
 };
 
-extern int DAT_011dea3c;  // the player reference
+extern int pPlayer_View;  // the player reference; src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern const double DAT_01023128;
 
 void* Object_OurMemalign_Thunk(unsigned int n);
@@ -44683,7 +44683,7 @@ void Projectile::Actor_CreateRagdollInstance(void* apObject, unsigned char abDel
             }
             if (0 != idx2)
             {
-                if (this != (Projectile*)DAT_011dea3c)
+                if (this != (Projectile*)pPlayer_View)
                 {
                     (*reinterpret_cast<AcObj**>(reinterpret_cast<unsigned char*>(&m_kImpactTransform) + 0x18))->bhkRagdollController_SetFeedback(idx2->FUN_0087eaa0());
                 }
@@ -48778,7 +48778,7 @@ struct TaskMove
     void TaskQueueInterface_QueueActorMoveCharController(MoveActor*);
 };
 TaskMove* __cdecl FUN_004537b0();
-extern MoveActor* g_011dea3c;
+extern MoveActor* pPlayer_View11; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_011dea3c)
 extern int g_011ca248;
 extern float g_01012054;
 extern double g_01016ff0, g_01021928;
@@ -48825,12 +48825,12 @@ bool MoveActor::TryMove(bool abForceMove)
                         position2 = sensor.hit + kDirection * FUN_008be1b0();
                 }
             }
-            VecMove difference5 = position2 - g_011dea3c->Position();
-            float separation5 = g_011dea3c->FUN_008be1b0() + FUN_008be1b0();
+            VecMove difference5 = position2 - pPlayer_View11->Position();
+            float separation5 = pPlayer_View11->FUN_008be1b0() + FUN_008be1b0();
             if (difference5.FUN_004a7290() < separation5 * separation5 * g_01016ff0 * g_01016ff0)
             {
                 RequestMove request;
-                request.PathingRequest_SetOrigin(g_011dea3c);
+                request.PathingRequest_SetOrigin(pPlayer_View11);
                 request.PathingRequestClosePoint_SetMinDistance((float)(separation5 * g_01016ff0));
                 request.SetMaxDistance_006e5ee0((float)(separation5 * g_01021928));
                 GetObjectPosition(&request, &position2);
@@ -49712,7 +49712,7 @@ struct Cal
     float FUN_00867da0();
 };
 extern Cal g_calendar;
-extern AgentActor* _g_thePlayer;
+extern AgentActor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct FUN_0092c950 : Proc
 {
     FUN_0092c950();
@@ -49844,7 +49844,7 @@ bool AgentActor::ResetAIProcess()
         if (state2)
             Actor_HandleCombatProcessLevelChange(level, 2);
         else if ((Test160() && flag126) ||
-                 ((Actor_IsFollowing() || Actor_IsEscorterBehind()) && GetCurrentAIProcess()->Target() == _g_thePlayer))
+                 ((Actor_IsFollowing() || Actor_IsEscorterBehind()) && GetCurrentAIProcess()->Target() == pPlayer_View3))
         {
             process->BaseProcess_SetLastTimeProcessed(g_calendar.FUN_00867da0() - 0.5);
             DAT_011e0e80.ProcessLists_RemoveReference(this, 2);
@@ -49917,7 +49917,7 @@ TransitionAudio* __cdecl BSShaderManager_GetAccumulator();
 extern TransitionManager DAT_011e0e80;
 extern TransitionData* g_dataHandler;
 extern TransitionSave* g_TESSaveLoadGame;
-extern TransitionActor* _g_thePlayer;
+extern TransitionActor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern TransitionLock transitionLock;
 extern TransitionCalendar g_calendar;
 void __cdecl FUN_0090d480();
@@ -51125,7 +51125,7 @@ bool TransitionActor::UpdateTransition()
                 FUN_008d6f30()->IsActorCellOwner(this))
                 Actor_EndInterruptPackage(0);
         }
-        else if (Actor_IsAlarmed() && !OtherFlag() && !_g_thePlayer->FUN_008d6f30()->FUN_00425fd0())
+        else if (Actor_IsAlarmed() && !OtherFlag() && !pPlayer_View3->FUN_008d6f30()->FUN_00425fd0())
             Actor_EndInterruptPackage(0);
     }
     int level3 = process->FUN_0045cd60();
@@ -51195,7 +51195,7 @@ bool TransitionActor::UpdateTransition()
         if (Actor_IsInCombat())
             Actor_HandleCombatProcessLevelChange(level3, 1);
         else if ((HasFlag() && flag126) ||
-                 ((Actor_IsFollowing() || Actor_IsEscorterBehind()) && FUN_008d8520()->GetTarget() == _g_thePlayer))
+                 ((Actor_IsFollowing() || Actor_IsEscorterBehind()) && FUN_008d8520()->GetTarget() == pPlayer_View3))
         {
             process->BaseProcess_SetLastTimeProcessed((float)(g_calendar.FUN_00867da0() - 0.5));
             DAT_011e0e80.ProcessLists_RemoveReference(this, 1);
@@ -51530,7 +51530,7 @@ struct RefS
     virtual ::NiPoint3* GetPos();
     CellS* GetParentCell();
 };
-extern RefS* g_playerRefS;
+extern RefS* pPlayer_View9; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_playerRefS)
 struct ActS : RefS
 {
     int unk04;
@@ -51574,7 +51574,7 @@ bool ActS::Actor_IsEscorterBehind()
     {
         PkgS* package = process->GetAssignedPackage();
         RefS* target8 = process->GetTargetRef();
-        if (package && package->GetPackType() == 2 && target8 == g_playerRefS)
+        if (package && package->GetPackType() == 2 && target8 == pPlayer_View9)
         {
             ::NiPoint3 selfDelta;
             ::NiPoint3 targetDelta4;
@@ -51582,9 +51582,9 @@ bool ActS::Actor_IsEscorterBehind()
             {
                 selfDelta = *GetPos() - package->GetLocation(this);
                 targetDelta4 = *target8->GetPos() - package->GetLocation(this);
-                if (g_playerRefS->GetParentCell() && g_playerRefS->GetParentCell()->IsInterior() &&
+                if (pPlayer_View9->GetParentCell() && pPlayer_View9->GetParentCell()->IsInterior() &&
                     package->GetContainingCell(this) && package->GetContainingCell(this)->IsInterior() &&
-                    package->GetContainingCell(this) != g_playerRefS->GetParentCell())
+                    package->GetContainingCell(this) != pPlayer_View9->GetParentCell())
                 {
                     result2 = false;
                 }
@@ -53607,7 +53607,7 @@ struct Actor88
     bool Hidden();
     void UpdateNodeTransform();
 };
-extern Actor88* player88;
+extern Actor88* pPlayer_View13; // src: XBOX_RETAIL_PDB 0x011dea3c (old: player88)
 extern bool skipPosition88;
 // Updates the node's position and rotation from the actor's angle and controller pitch/roll, then updates state and shadow visibility.
 // @fnv 0x0088b150
@@ -53621,7 +53621,7 @@ void Actor88::UpdateNodeTransform()
     Controller88* controller8 = Controller();
     Vec88 position = *Position();
     float angle6 = 0.0f;
-    if (this == player88)
+    if (this == pPlayer_View13)
         angle6 = PlayerAngle(true);
     else
         angle6 = Angle(true);
@@ -53644,7 +53644,7 @@ void Actor88::UpdateNodeTransform()
         }
     }
     node7->Rotation(&Transform(rotationB));
-    if (this != player88 && !player88->Sleeping() && Node())
+    if (this != pPlayer_View13 && !pPlayer_View13->Sleeping() && Node())
     {
         State()->Update(this, 1, Extra()->Get() != 0);
         if (Hidden())
@@ -53675,7 +53675,7 @@ void Actor88::UpdateNodeTransform()
     }
 }
 
-extern int DAT_011dea3c;
+extern int pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 float __cdecl GamePlayFormulas_GetHealingRate(float, bool);
 void __cdecl FUN_005e58f0(int, int, float*);
 class FUN_0088b510_cls
@@ -53915,7 +53915,7 @@ void FUN_0088b510_cls::SetScaledValue(float afSecondsElapsed)
         float t2 = 0.0f;
         if (this->vfn_360())
         {
-            FUN_005e58f0(0xc, DAT_011dea3c, &t2);
+            FUN_005e58f0(0xc, pPlayer_View, &t2);
             t2 = t2 * afSecondsElapsed;
         }
 
@@ -54225,7 +54225,7 @@ class PlayerC
     void PlayerCharacter_AddQueuedEnchantment(void*, void*);
     void PlayerCharacter_CheckPoisonWeapon(void*);
 };
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern char DAT_010208a0[];
 extern char DAT_010848d8[];
 
@@ -54882,9 +54882,9 @@ void ThisC::Actor_EquipObject(FormC* apObject, int aiNumber, void* apExtra, bool
             return;
         }
     }
-    if (this == (ThisC*)DAT_011dea3c)
+    if (this == (ThisC*)pPlayer_View)
     {
-        if (!((PlayerC*)DAT_011dea3c)->GetByteAt1991())
+        if (!((PlayerC*)pPlayer_View)->GetByteAt1991())
         {
             if (apObject != 0)
             {
@@ -54906,7 +54906,7 @@ void ThisC::Actor_EquipObject(FormC* apObject, int aiNumber, void* apExtra, bool
         {
             if (!abForceEquip)
             {
-                if (this == (ThisC*)DAT_011dea3c)
+                if (this == (ThisC*)pPlayer_View)
                 {
                     DispatchMessageToSink(g_011d42ac.FUN_00403df0(), 0, DAT_010208a0, (const char*)0, 2.0f, false);
                 }
@@ -54969,15 +54969,15 @@ void ThisC::Actor_EquipObject(FormC* apObject, int aiNumber, void* apExtra, bool
         {
             this->Actor_AddWornItem(apObject, aiNumber, apExtra, abForceEquip);
         }
-        else if (this == (ThisC*)DAT_011dea3c)
+        else if (this == (ThisC*)pPlayer_View)
         {
             DispatchMessageToSink(g_011d213c.FUN_00403df0(), 0, DAT_010208a0, (const char*)0, 2.0f, false);
             aabb6 = 0;
         }
-        if (this == (ThisC*)DAT_011dea3c)
+        if (this == (ThisC*)pPlayer_View)
         {
-            ((PlayerC*)DAT_011dea3c)->PlayerCharacter_ResetInsufficientChargeMessage();
-            ((PlayerC*)DAT_011dea3c)->PlayerCharacter_AmmoSwapHelper(0, 1);
+            ((PlayerC*)pPlayer_View)->PlayerCharacter_ResetInsufficientChargeMessage();
+            ((PlayerC*)pPlayer_View)->PlayerCharacter_AmmoSwapHelper(0, 1);
         }
         this->vcall3c4();
         this->ResetCachedWeaponCondition();
@@ -54987,7 +54987,7 @@ void ThisC::Actor_EquipObject(FormC* apObject, int aiNumber, void* apExtra, bool
         break;
     case 0x33:
         this->Actor_AddWornItem(apObject, aiNumber, apExtra, abForceEquip);
-        ((PlayerC*)DAT_011dea3c)->PlayerCharacter_ResetInsufficientChargeMessage();
+        ((PlayerC*)pPlayer_View)->PlayerCharacter_ResetInsufficientChargeMessage();
         this->vcall3c4();
         break;
     case 0x18:
@@ -55008,7 +55008,7 @@ void ThisC::Actor_EquipObject(FormC* apObject, int aiNumber, void* apExtra, bool
             if (t30 != 0)
             {
                 BSSoundHandle obj3c;
-                if (this == (ThisC*)DAT_011dea3c && Interface_IsInMenuMode())
+                if (this == (ThisC*)pPlayer_View && Interface_IsInMenuMode())
                 {
                     this->PlaySoundByFormID(((DHForm*)t30)->GetHavokWorldObjectCountInSceneGraph_0084e3a0(0, 0x120, 1));
                 }
@@ -55028,13 +55028,13 @@ void ThisC::Actor_EquipObject(FormC* apObject, int aiNumber, void* apExtra, bool
             unsigned char r3d = this->Actor_AddWornItem(apObject, aiNumber, apExtra, abForceEquip);
             if (r3d)
             {
-                if (this != (ThisC*)DAT_011dea3c || abNow)
+                if (this != (ThisC*)pPlayer_View || abNow)
                 {
                     this->Actor_CheckEquipWornEnchantment(apObject, apExtra);
                 }
-                else if (this == (ThisC*)DAT_011dea3c)
+                else if (this == (ThisC*)pPlayer_View)
                 {
-                    ((PlayerC*)DAT_011dea3c)->PlayerCharacter_AddQueuedEnchantment(apObject, apExtra);
+                    ((PlayerC*)pPlayer_View)->PlayerCharacter_AddQueuedEnchantment(apObject, apExtra);
                 }
                 void* t44 = FUN_00480db0(apObject);
                 if (t44 != 0)
@@ -55052,7 +55052,7 @@ void ThisC::Actor_EquipObject(FormC* apObject, int aiNumber, void* apExtra, bool
         }
         else
         {
-            if (this == (ThisC*)DAT_011dea3c)
+            if (this == (ThisC*)pPlayer_View)
             {
                 DispatchMessageToSink(g_011d201c.FUN_00403df0(), 0, (const char*)0, (const char*)0, 2.0f, false);
                 return;
@@ -55082,11 +55082,11 @@ void ThisC::Actor_EquipObject(FormC* apObject, int aiNumber, void* apExtra, bool
         Script_SetActionFlag((::TESForm*)this, (ExtraDataList*)apExtra, 2);
         if (!apObject->vcall94())
         {
-            this->Actor_Eat(apObject, apExtra, (unsigned char)(this != (ThisC*)DAT_011dea3c));
+            this->Actor_Eat(apObject, apExtra, (unsigned char)(this != (ThisC*)pPlayer_View));
             accuracy3 = 1;
             this->PlayActorSound(apObject, 1, accuracy3);
         }
-        else if (this == (ThisC*)DAT_011dea3c)
+        else if (this == (ThisC*)pPlayer_View)
         {
             DispatchMessageToSink(g_011d39fc.FUN_00403df0(), 0, DAT_010208a0, (const char*)0, 2.0f, false);
         }
@@ -55126,9 +55126,9 @@ void ThisC::Actor_EquipObject(FormC* apObject, int aiNumber, void* apExtra, bool
             }
             if (t58->m_3c.CanBePoison())
             {
-                if (this == (ThisC*)DAT_011dea3c)
+                if (this == (ThisC*)pPlayer_View)
                 {
-                    ((PlayerC*)DAT_011dea3c)->PlayerCharacter_CheckPoisonWeapon(t58);
+                    ((PlayerC*)pPlayer_View)->PlayerCharacter_CheckPoisonWeapon(t58);
                     action13 = 0;
                     return;
                 }
@@ -55138,7 +55138,7 @@ void ThisC::Actor_EquipObject(FormC* apObject, int aiNumber, void* apExtra, bool
                 FUN_005f5950(5, 1, t58, 0, 0, 0, 0);
                 FUN_005f5950(9, 1, t58, 0, 0, 0, 0);
                 Script_SetActionFlag((::TESForm*)this, (ExtraDataList*)apExtra, 2);
-                if (this->EquipItemWithCaster(t58, apExtra, (unsigned char)(this != (ThisC*)DAT_011dea3c)))
+                if (this->EquipItemWithCaster(t58, apExtra, (unsigned char)(this != (ThisC*)pPlayer_View)))
                 {
                     this->PlayActorSound(apObject, 1, accuracy3);
                 }
@@ -55169,12 +55169,12 @@ void ThisC::Actor_EquipObject(FormC* apObject, int aiNumber, void* apExtra, bool
     }
     if (action10)
     {
-        if (this == (ThisC*)DAT_011dea3c)
+        if (this == (ThisC*)pPlayer_View)
         {
             DispatchMessageToSink(g_011d42ac.FUN_00403df0(), 0, DAT_010208a0, (const char*)0, 2.0f, false);
         }
     }
-    if (this == (ThisC*)DAT_011dea3c)
+    if (this == (ThisC*)pPlayer_View)
     {
         if (abPlayPickUpSounds)
         {
@@ -55195,7 +55195,7 @@ class GlobalObject_0040c150
     const char* FUN_004c69f0();
 };
 extern GlobalObject_0040c150 g_011d3864;
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 
 
@@ -55783,7 +55783,7 @@ bool FUN_0088d7d0_shell::Actor_UnEquipObject(TESBoundObject* apObject, int aiNum
     SetWalkRunFlagDirty();
     if (apExtra && ((UEExtra*)apExtra)->ExtraDataList_GetCanNotWear() && !((UEActorV*)this)->v139(0))
     {
-        if (this == g_thePlayer)
+        if (this == pPlayer_View2)
         {
             DispatchMessageToSink(g_011d3864.FUN_004c69f0(), 0, 0, 0, 2.0f, false);
         }
@@ -55804,13 +55804,13 @@ bool FUN_0088d7d0_shell::Actor_UnEquipObject(TESBoundObject* apObject, int aiNum
         ((UEActorV*)this)->v241();
     case 0x1a:
         ((UEMagicTarget*)((char*)this + 0x94))->MagicTarget_Dispel_008248e0(apObject, true);
-        if (this == g_thePlayer)
+        if (this == pPlayer_View2)
         {
-            if (Interface_IsInMenuMode() && !((UEPlayer*)g_thePlayer)->FUN_0094df60())
+            if (Interface_IsInMenuMode() && !((UEPlayer*)pPlayer_View2)->FUN_0094df60())
             {
-                ((UEMagicTarget*)((char*)g_thePlayer + 0x94))->FUN_00823c40(0.0f);
+                ((UEMagicTarget*)((char*)pPlayer_View2 + 0x94))->FUN_00823c40(0.0f);
             }
-            ((UEPlayer*)g_thePlayer)->PlayerCharacter_RemoveQueuedEnchantment(apObject, apExtra);
+            ((UEPlayer*)pPlayer_View2)->PlayerCharacter_RemoveQueuedEnchantment(apObject, apExtra);
             if (abPlayPickUpSounds)
             {
                 PlayActorSound(apObject, 0, 0);
@@ -55856,7 +55856,7 @@ bool FUN_0088d7d0_shell::Actor_UnEquipObject(TESBoundObject* apObject, int aiNum
         ResetCachedWeaponCondition();
         Actor_SetEquipSpeed();
         Actor_SetReloadSpeed();
-        if (this == g_thePlayer && abPlayPickUpSounds)
+        if (this == pPlayer_View2 && abPlayPickUpSounds)
         {
             PlayActorSound(apObject, 0, 0);
         }
@@ -56335,7 +56335,7 @@ struct SManager
     SList* ProcessLists_GetActorTargetinganObject(int, SActor*);
 };
 extern SManager DAT_011e0e80;
-extern SActor* DAT_011dea3c;
+extern SActor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool Interface_ContainerIsBarter();
 int GetContainerMenuMode_();
 bool Interface_IsInMenuMode();
@@ -56351,14 +56351,14 @@ extern double DAT_01012060;
 // pdb locals: pcombatController, pnote, pref, pTemplist, id, apactorlist, apactor, pitem
 void SActor::ProcessFormInteraction(SForm* form, SExtra* extra, int arg)
 {
-    if (form->FUN_00401170() == 0x31 && this == DAT_011dea3c)
+    if (form->FUN_00401170() == 0x31 && this == pPlayer_View)
     {
         SForm* book = form;
-        DAT_011dea3c->PlayerCharacter_AddNote(book, 1);
+        pPlayer_View->PlayerCharacter_AddNote(book, 1);
         delete extra;
         return;
     }
-    if (extra && this == DAT_011dea3c && extra->ExtraDataList_GetOwner() == DAT_011dea3c->BGSSaveFormBuffer_GetForm())
+    if (extra && this == pPlayer_View && extra->ExtraDataList_GetOwner() == pPlayer_View->BGSSaveFormBuffer_GetForm())
         extra->ExtraDataList_RemoveOwnership();
     if (extra)
     {
@@ -56387,7 +56387,7 @@ void SActor::ProcessFormInteraction(SForm* form, SExtra* extra, int arg)
         }
     }
     TESObjectREFR_AddBoundObjectItem(form, extra, arg);
-    if (Check() && DAT_011dea3c != this && !Interface_ContainerIsBarter() && (!GetContainerMenuMode_() || GetContainerMenuMode_() == 3))
+    if (Check() && pPlayer_View != this && !Interface_ContainerIsBarter() && (!GetContainerMenuMode_() || GetContainerMenuMode_() == 3))
     {
         SEntry* weapon = 0;
         switch (form->FUN_00401170())
@@ -56409,7 +56409,7 @@ void SActor::ProcessFormInteraction(SForm* form, SExtra* extra, int arg)
     }
     if (process && !process->GetState() && process->GetEntry() &&
         form == ((SWeapon*)process->GetEntry()->FUN_0044ddc0())->TESObjectWEAP_GetCurrentAmmo(this) &&
-        (this == DAT_011dea3c || !FUN_00933840()) &&
+        (this == pPlayer_View || !FUN_00933840()) &&
         ((SWeapon*)process->GetEntry()->FUN_0044ddc0())->GetAmmoRegenRate(process->GetEntry()->HasEffect(6)) <=
             DAT_01012060)
     {
@@ -57392,7 +57392,7 @@ struct Package
 };
 
 extern ::Setting g_011df6c4;
-extern Pawn* _g_thePlayer;
+extern Pawn* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct Pawn
 {
     virtual void slot0();
@@ -57620,7 +57620,7 @@ void FNV_Warning(const char*, ...);
 // pdb locals: iAmmoPerShot, canJam, pweapon, pammo, sanimGroup, panim, ppack, iweaponCondition, ejamAnimGroup, pwantAnim, pplayAnim, eplayAnim
 bool Pawn::TryAttack(int aeAttack)
 {
-    if (this != _g_thePlayer && *g_011df6c4.Bool())
+    if (this != pPlayer_View3 && *g_011df6c4.Bool())
         return false;
     Weapon* weapon3 = process->weapon() ? process->weapon()->CallGetFlags() : 0;
     List* ammoA = process->ammo();
@@ -57666,7 +57666,7 @@ bool Pawn::TryAttack(int aeAttack)
         }
     }
     unsigned short played_ = play(aeAttack, 0, 0, 0);
-    if (this == _g_thePlayer)
+    if (this == pPlayer_View3)
     {
         playerAttack(aeAttack);
         return true;
@@ -58186,7 +58186,7 @@ struct Actor8
     Animation8* GetAnimation(bool b);
     void UpdateAnimGroupState();
 };
-extern Actor8* g_player8;
+extern Actor8* pPlayer_View14; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_player8)
 
 // Checks the current animation group state and switches or adjusts the actor's animation group based on the anim action and high-process status.
 // @fnv 0x00894940
@@ -58283,9 +58283,9 @@ void Actor8::UpdateAnimGroupState()
             speed3 = fps / 30.0;
         }
         anim->Animation_ClearGroup(2, speed3);
-        if (this == g_player8)
+        if (this == pPlayer_View14)
         {
-            g_player8->GetAnimation(true)->Animation_ClearGroup(2, speed3);
+            pPlayer_View14->GetAnimation(true)->Animation_ClearGroup(2, speed3);
         }
         Actor_SetAnimAction(-1, 0);
         if (IsInHighProcess())
@@ -59017,7 +59017,7 @@ class FUN_00894e90_cls
     AnimHolder_b9748* Callee_00950a60(int);
     void UpdateAnimState();
 };
-extern FUN_00894e90_cls* DAT_011dea3c;
+extern FUN_00894e90_cls* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 int __cdecl Callee_005f2440(unsigned short);
 
 // @fnv 0x00894e90
@@ -59041,9 +59041,9 @@ void FUN_00894e90_cls::UpdateAnimState()
         return;
     }
     p->FUN_00496080_b(4, 0.0f);
-    if (this == DAT_011dea3c)
+    if (this == pPlayer_View)
     {
-        p = DAT_011dea3c->Callee_00950a60(1);
+        p = pPlayer_View->Callee_00950a60(1);
         p->FUN_00496080_b(4, 0.0f);
     }
 }
@@ -60333,7 +60333,7 @@ struct HealthControllerView
     virtual void Reserved265();
     virtual HealthCombatController* GetController();
 };
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void AddTimedEntry(HealthActor*, int);
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
 struct DeferredDeath
@@ -60369,9 +60369,9 @@ void HealthActor::Actor_DoHealthDamage(Actor* attacker, float damage)
     }
     HealthCombatController* controller8 = reinterpret_cast<HealthControllerView*>(this)->GetController();
     bool crime9 = false;
-    if (attacker == DAT_011dea3c && controller8 && !controller8->CombatController_IsActoraCombatTarget(DAT_011dea3c))
+    if (attacker == pPlayer_View && controller8 && !controller8->CombatController_IsActoraCombatTarget(pPlayer_View))
     {
-        int result = Actor_GetFactionFightReaction(DAT_011dea3c, &crime9);
+        int result = Actor_GetFactionFightReaction(pPlayer_View, &crime9);
         if (result == 2)
             attacker = 0;
     }
@@ -61082,7 +61082,7 @@ struct MgrObj
 {
     void TryStartDialogue(Actor* s, Actor* apTarget, int aiDialogueType, int aiDialogueTopic, int abInterrupt, int apCombatController);
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern int g_011cdf10;
 extern int g_011cd45c;
 extern int g_011d13e0;
@@ -61195,10 +61195,10 @@ void FUN_008987f0_shell::ProcessActorInteraction(Actor* apTarget, int arg1)
                         v4c18 = Setting_Float_00403e20((float*)&g_011cd45c);
                         if (v10 != 0 && !v10->IsNotFlag8000000())
                             v4c18 = 0.0f;
-                        if (apTarget == g_thePlayer && !(z10 != 0 && z10->CombatController_IsActoraCombatTarget(g_thePlayer)))
+                        if (apTarget == pPlayer_View2 && !(z10 != 0 && z10->CombatController_IsActoraCombatTarget(pPlayer_View2)))
                         {
                             v81 = 0;
-                            v400 = this->Actor_GetFactionFightReaction(g_thePlayer, &v81);
+                            v400 = this->Actor_GetFactionFightReaction(pPlayer_View2, &v81);
                             if (v400 == 3 || v400 == 2)
                             {
                                 if (this->TESForm_GetIgnoreFriendlyHits())
@@ -61252,7 +61252,7 @@ void FUN_008987f0_shell::ProcessActorInteraction(Actor* apTarget, int arg1)
                             j4 = 1;
                         }
                     L_c15:
-                        if (apTarget != g_thePlayer)
+                        if (apTarget != pPlayer_View2)
                         {
                             if (((ActorV*)this)->V193() && z10 == 0 && apTarget->IsCharacter() &&
                                 apTarget->IsCharacter() && ((ActorV*)apTarget)->V223() != 0)
@@ -61264,12 +61264,12 @@ void FUN_008987f0_shell::ProcessActorInteraction(Actor* apTarget, int arg1)
                         }
                         if (this->Actor_CanAttackActor(apTarget))
                         {
-                            if (apTarget == g_thePlayer || apTarget->GetCombatTarget() == (Actor*)this ||
-                                (((ActorShell10*)apTarget)->Actor_GetCommandingActor() == g_thePlayer &&
-                                 apTarget->GetCombatTarget() == g_thePlayer))
+                            if (apTarget == pPlayer_View2 || apTarget->GetCombatTarget() == (Actor*)this ||
+                                (((ActorShell10*)apTarget)->Actor_GetCommandingActor() == pPlayer_View2 &&
+                                 apTarget->GetCombatTarget() == pPlayer_View2))
                             {
                                 {
-                                    if ((Actor*)this != g_thePlayer)
+                                    if ((Actor*)this != pPlayer_View2)
                                     {
                                         f2c13 = 0;
                                         v413l = 0;
@@ -61279,7 +61279,7 @@ void FUN_008987f0_shell::ProcessActorInteraction(Actor* apTarget, int arg1)
                                             if (this->IsHostileTo(apTarget, 0, &t5024, 0))
                                                 f2c13 = 1;
                                         }
-                                        if (z10 == 0 && !((ActorV*)apTarget)->V193() && apTarget == g_thePlayer)
+                                        if (z10 == 0 && !((ActorV*)apTarget)->V193() && apTarget == pPlayer_View2)
                                         {
                                             if (((ActorV*)this)->V266() == 0 && !this->Actor_IsFleeing(0) && !j4)
                                             {
@@ -61287,7 +61287,7 @@ void FUN_008987f0_shell::ProcessActorInteraction(Actor* apTarget, int arg1)
                                                 {
                                                     if (::BSFile_GetDevice((Actor*)this)->ExtraDataList_GetOwner() != 0)
                                                     {
-                                                        ((ActorShell10*)g_thePlayer)
+                                                        ((ActorShell10*)pPlayer_View2)
                                                             ->FUN_008bfa40((Actor*)this, 0, 1, 0,
                                                                            ::BSFile_GetDevice((Actor*)this)->ExtraDataList_GetOwner());
                                                     }
@@ -61310,7 +61310,7 @@ void FUN_008987f0_shell::ProcessActorInteraction(Actor* apTarget, int arg1)
                             }
                         }
                     L_afterH:
-                        if ((Actor*)this != g_thePlayer)
+                        if ((Actor*)this != pPlayer_View2)
                         {
                             ((ActorV*)this)->V285(1);
                         }
@@ -61325,7 +61325,7 @@ void FUN_008987f0_shell::ProcessActorInteraction(Actor* apTarget, int arg1)
                             if (((AB30Obj*)((char*)b5d0 + 0x30))->FUN_005d8a70()->FUN_008256d0())
                                 b5d0 = this->GetActorBase();
                         }
-                        if (apTarget == g_thePlayer)
+                        if (apTarget == pPlayer_View2)
                         {
                             ((AB30Obj*)((char*)b5d0 + 0x30))->TESActorBaseData_SetPCFactionFlags(1);
                         }
@@ -61339,7 +61339,7 @@ void FUN_008987f0_shell::ProcessActorInteraction(Actor* apTarget, int arg1)
                             {
                                 if (::BSFile_GetDevice((Actor*)this)->ExtraDataList_GetOwner() != 0)
                                 {
-                                    ((ActorShell10*)g_thePlayer)
+                                    ((ActorShell10*)pPlayer_View2)
                                         ->FUN_008bfa40((Actor*)this, 0, 1, 0,
                                                        ::BSFile_GetDevice((Actor*)this)->ExtraDataList_GetOwner());
                                 }
@@ -63507,7 +63507,7 @@ struct ResetLoader
 {
     void Load(ResetActor*, void*);
 };
-extern ResetActor* resetPlayer;
+extern ResetActor* pPlayer_View15; // src: XBOX_RETAIL_PDB 0x011dea3c (old: resetPlayer)
 extern ResetGlobal resetGlobal;
 extern ResetLock resetLock;
 extern ResetWorld* resetWorld;
@@ -63551,7 +63551,7 @@ void ResetActor::Actor_Resurrect(bool abResetInventory, bool abAttach3D, bool ab
         ((ResetList*)&unk0e0)->DeleteAllModifiers();
         dead = false;
         resetLock.Lock(0);
-        if (this != resetPlayer)
+        if (this != pPlayer_View15)
         {
             if (process)
                 resetGlobal.Queue(this, process->GetLevel());
@@ -63561,7 +63561,7 @@ void ResetActor::Actor_Resurrect(bool abResetInventory, bool abAttach3D, bool ab
         if (abResetInventory)
             Update(0);
         SetTarget(0);
-        if (this != resetPlayer)
+        if (this != pPlayer_View15)
         {
             ResetCell* cell = GetContainingCell();
             if (cell && resetWorld->Contains(cell, 0) && abAttach3D)
@@ -64907,7 +64907,7 @@ struct AHPlayer
 {
     float TESObjectREFR_GetDistanceFromReference(AHActor* apActor, int abDisabled, int bSameSpace);
 };
-extern AHPlayer* g_pAHPlayer;
+extern AHPlayer* pPlayer_View17; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pAHPlayer)
 extern AHSetting g_kAHSetting;
 
 struct AHActor
@@ -64979,7 +64979,7 @@ void AHActor::UpdateHandlerState(int aiUnused)
         return;
 
     AHHandler* pHandler = Actor_GetFaceAnimationData();
-    if (pHandler && g_pAHPlayer->TESObjectREFR_GetDistanceFromReference(this, 0, 0) > *g_kAHSetting.Float())
+    if (pHandler && pPlayer_View17->TESObjectREFR_GetDistanceFromReference(this, 0, 0) > *g_kAHSetting.Float())
         return;
 
     if (pHandler)
@@ -65200,7 +65200,7 @@ extern ProcessCollection candidateProcesses;
 struct PlayerRef : TargetRef
 {
 };
-extern PlayerRef* candidatePlayer;
+extern PlayerRef* pPlayer_View10; // src: XBOX_RETAIL_PDB 0x011dea3c (old: candidatePlayer)
 struct SelectingActor
 {
     int unk00;
@@ -65248,7 +65248,7 @@ TargetRef* SelectingActor::SelectTarget()
         TargetRef* scoredActor = process->GetTarget()->Resolve();
         if (scoredActor)
         {
-            float scoreTmp = scoredActor == candidatePlayer ? 500.0f : 100.0f;
+            float scoreTmp = scoredActor == pPlayer_View10 ? 500.0f : 100.0f;
             if (Distance(scoredActor, 0, 1) < scoreTmp)
                 return scoredActor;
         }
@@ -65260,9 +65260,9 @@ TargetRef* SelectingActor::SelectTarget()
         if (Eligible(actor, 1))
             candidates3.AddHead(actor);
     }
-    if (Eligible(candidatePlayer, 1))
+    if (Eligible(pPlayer_View10, 1))
     {
-        candidates3.AddHead((TargetRef*)candidatePlayer);
+        candidates3.AddHead((TargetRef*)pPlayer_View10);
     }
     float _bestScore = 0.0f;
     TargetRef* best = 0;
@@ -65889,7 +65889,7 @@ struct CheckSetting
     float* Float();
 };
 extern CheckSetting originalRuntimeFloatSetting178;
-extern CheckActor* _g_thePlayer;
+extern CheckActor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern float DAT_01084d88;
 float __cdecl Heading(const CheckVec&);
 float __cdecl AbsAngle(float);
@@ -65911,7 +65911,7 @@ bool CheckActor::CanInteractWith(CheckActor* target, bool check)
         aLimit = *originalRuntimeFloatSetting178.Float();
     if (distance2 > aLimit)
         return false;
-    if (distance2 < 100.0 && target != _g_thePlayer && target != process->Other())
+    if (distance2 < 100.0 && target != pPlayer_View3 && target != process->Other())
         return false;
     float heading4 = Heading(delta5);
     float angleB = Angle().z;
@@ -65929,7 +65929,7 @@ bool CheckActor::CanInteractWith(CheckActor* target, bool check)
         return false;
     CheckActor* actor = 0;
     actor = target;
-    if (this != _g_thePlayer && actor != _g_thePlayer && State() && actor->State())
+    if (this != pPlayer_View3 && actor != pPlayer_View3 && State() && actor->State())
         return false;
     if (check)
     {
@@ -65937,12 +65937,12 @@ bool CheckActor::CanInteractWith(CheckActor* target, bool check)
         bool result = false;
         bool state8 = false;
         bool extra4 = false;
-        if (actor == _g_thePlayer)
-            state8 = _g_thePlayer->PlayerState(&extra4);
+        if (actor == pPlayer_View3)
+            state8 = pPlayer_View3->PlayerState(&extra4);
         else
             state8 = actor->OtherState();
         int count3 = Interaction(0, actor, &allowed2, state8, 0, state8, &result);
-        if (count3 <= 0 || (target == _g_thePlayer && target == process->Target() && !result) ||
+        if (count3 <= 0 || (target == pPlayer_View3 && target == process->Target() && !result) ||
             (Special() && !allowed2))
             return false;
     }
@@ -68847,7 +68847,7 @@ struct ActorView
     bool IsPlayerTeammate();
     AnimView* GetBipedAnim(bool);
 };
-extern ActorView* playerView;
+extern ActorView* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: playerView)
 extern double _gModifierZero;
 void Notify(ActorView*, int);
 // Subtracts the ammo used by a shot from the process ammo count, reloads or unequips when empty, and returns the remaining count.
@@ -68883,10 +68883,10 @@ unsigned int ActorView::ConsumeAmmo(unsigned int shots)
         }
         else if (process->Weapon() && process->Ammo() && process->Weapon()->Item() == process->Ammo()->Item())
         {
-            if (this == playerView)
+            if (this == pPlayer)
             {
-                playerView->GetBipedAnim(true)->RemoveBipedWeapon();
-                playerView->GetBipedAnim(false)->RemoveBipedWeapon();
+                pPlayer->GetBipedAnim(true)->RemoveBipedWeapon();
+                pPlayer->GetBipedAnim(false)->RemoveBipedWeapon();
             }
             else if (Biped())
                 Biped()->RemoveBipedWeapon();
@@ -71171,7 +71171,7 @@ struct ActorStub
     void GetCameraPosAndDir(NiPoint3* aOrigin, NiPoint3* aDirection, bool abIncludeCameraOffset);
 };
 
-extern ActorStub* _g_thePlayer;
+extern ActorStub* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 // Computes the actor's camera position (eye height, optional third-person offset) and forward direction from its rotation and looking angle.
 // @fnv 0x008aff80
@@ -71180,7 +71180,7 @@ extern ActorStub* _g_thePlayer;
 // pdb locals: rot, rot2
 void ActorStub::GetCameraPosAndDir(NiPoint3* aOrigin, NiPoint3* aDirection, bool abIncludeCameraOffset)
 {
-    if (this == _g_thePlayer && DAT_011e07d0)
+    if (this == pPlayer_View3 && DAT_011e07d0)
     {
         memcpy(aOrigin, &DAT_011e07d0->NiAVObject_GetWorldTranslate(), sizeof(*aOrigin));
     }
@@ -71189,13 +71189,13 @@ void ActorStub::GetCameraPosAndDir(NiPoint3* aOrigin, NiPoint3* aDirection, bool
         memcpy(aOrigin, GetPos(), sizeof(*aOrigin));
         aOrigin->z += GetEyeHeight();
     }
-    if (abIncludeCameraOffset && this == _g_thePlayer && _g_thePlayer->IsThirdPerson())
+    if (abIncludeCameraOffset && this == pPlayer_View3 && pPlayer_View3->IsThirdPerson())
     {
-        *aOrigin += _g_thePlayer->GetCameraOffset();
+        *aOrigin += pPlayer_View3->GetCameraOffset();
     }
     ::Mat3 rot;
     rot.SetZRotation(GetCurrentTargetDistance(false));
-    if (this == _g_thePlayer)
+    if (this == pPlayer_View3)
     {
         ::Mat3 pitchMat;
         pitchMat.SetXRotation(GetLooking());
@@ -71325,7 +71325,7 @@ struct HostActor
     bool IsHostileTo(HostActor* apActor, bool bAttacked, int* aeReaction, bool abIgnoreCombat);
 };
 
-extern HostActor* g_pHostPlayer;
+extern HostActor* pPlayer_View7; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pHostPlayer)
 extern const double g_dHostZero;
 void __cdecl HostApplyPerkModifiers(int aiEntryPoint, HostActor* apActor, ...);
 
@@ -71341,7 +71341,7 @@ bool HostActor::IsHostileTo(HostActor* apActor, bool bAttacked, int* aeReaction,
 
     if (bTeammate4)
     {
-        if (apActor == g_pHostPlayer)
+        if (apActor == pPlayer_View7)
         {
             if (IsActorInCombatWithPlayer())
                 return true;
@@ -71353,7 +71353,7 @@ bool HostActor::IsHostileTo(HostActor* apActor, bool bAttacked, int* aeReaction,
                 return false;
             if (GetVariableValue("FollowerSwitchAggressive") == g_dHostZero)
             {
-                if (apActor->IsAlive() && (apActor->IsInCombatWith(g_pHostPlayer) || apActor->IsInCombatWith(this)))
+                if (apActor->IsAlive() && (apActor->IsInCombatWith(pPlayer_View7) || apActor->IsInCombatWith(this)))
                     return true;
                 return false;
             }
@@ -71363,7 +71363,7 @@ bool HostActor::IsHostileTo(HostActor* apActor, bool bAttacked, int* aeReaction,
     }
     else if (apActor->IsPlayerTeammate())
     {
-        bool bResult = IsHostileTo(g_pHostPlayer, bAttacked, &iRelationTmp7, false);
+        bool bResult = IsHostileTo(pPlayer_View7, bAttacked, &iRelationTmp7, false);
         return bResult;
     }
 
@@ -71371,19 +71371,19 @@ bool HostActor::IsHostileTo(HostActor* apActor, bool bAttacked, int* aeReaction,
     if (iDispositionA == 3)
         return true;
 
-    if (apActor->IsInCombatWith(this) || (IsPlayerTeammate() && apActor->IsInCombatWith(g_pHostPlayer)))
+    if (apActor->IsInCombatWith(this) || (IsPlayerTeammate() && apActor->IsInCombatWith(pPlayer_View7)))
     {
         if (!abIgnoreCombat)
             bAttacked = true;
     }
 
     unsigned char m_ucEntryType = 0;
-    int iRelation8 = (bFollowerAggressive3 && apActor) ? apActor->GetRelationship(g_pHostPlayer, &m_ucEntryType)
+    int iRelation8 = (bFollowerAggressive3 && apActor) ? apActor->GetRelationship(pPlayer_View7, &m_ucEntryType)
                                                         : GetRelationship(apActor, &m_ucEntryType);
     *aeReaction = iRelation8;
 
     bool bHostile4 = false;
-    if (apActor == g_pHostPlayer && IsActorInCombatWithPlayer())
+    if (apActor == pPlayer_View7 && IsActorInCombatWithPlayer())
     {
         bHostile4 = true;
     }
@@ -71402,7 +71402,7 @@ bool HostActor::IsHostileTo(HostActor* apActor, bool bAttacked, int* aeReaction,
             {
                 if (bTeammate4)
                 {
-                    if (g_pHostPlayer->IsCommanding(apActor))
+                    if (pPlayer_View7->IsCommanding(apActor))
                         bHostile4 = true;
                 }
                 else
@@ -71434,7 +71434,7 @@ struct FUN_008b0b00_mgr
     FUN_008b0b00_obj* FUN_00950a60(int a, bool b);
 };
 
-extern FUN_008b0b00_mgr* DAT_011dea3c;
+extern FUN_008b0b00_mgr* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct FUN_008b0b00_cls
 {
@@ -71478,15 +71478,15 @@ struct FUN_008b0b00_cls
 // pdb params: abReload
 void FUN_008b0b00_cls::Actor_ReloadTargets(bool abReload)
 {
-    if (this == (FUN_008b0b00_cls*)DAT_011dea3c)
+    if (this == (FUN_008b0b00_cls*)pPlayer_View)
     {
-        if (DAT_011dea3c->FUN_00950a60(1) != 0)
+        if (pPlayer_View->FUN_00950a60(1) != 0)
         {
-            DAT_011dea3c->FUN_00950a60(1, abReload)->Animation_ReloadTargets();
+            pPlayer_View->FUN_00950a60(1, abReload)->Animation_ReloadTargets();
         }
-        if (DAT_011dea3c->FUN_00950a60(0) != 0)
+        if (pPlayer_View->FUN_00950a60(0) != 0)
         {
-            DAT_011dea3c->FUN_00950a60(0, abReload)->Animation_ReloadTargets();
+            pPlayer_View->FUN_00950a60(0, abReload)->Animation_ReloadTargets();
         }
     }
     else
@@ -74157,7 +74157,7 @@ struct MatchLoad
     bool Loading();
 };
 extern MatchLoad* matchLoad;
-extern MatchActor* matchPlayer;
+extern MatchActor* pPlayer_View12; // src: XBOX_RETAIL_PDB 0x011dea3c (old: matchPlayer)
 struct MatchQueue
 {
     void Remove(MatchActor*, int);
@@ -74193,8 +74193,8 @@ void MatchActor::Actor_EndDialogue()
     }
     if (package2 && package2->GetPackType() == 28)
     {
-        if (package2 == matchPlayer->playerPackage)
-            matchPlayer->playerPackage = 0;
+        if (package2 == pPlayer_View12->playerPackage)
+            pPlayer_View12->playerPackage = 0;
         MatchPackage* linked = package2;
         MatchActor* first = linked->First();
         MatchActor* second6 = linked->Second();
@@ -74258,7 +74258,7 @@ void MatchActor::Actor_EndDialogue()
                 }
             }
         }
-        if (secondary && second6 && first != second6 && second6 != matchPlayer && second6->Process())
+        if (secondary && second6 && first != second6 && second6 != pPlayer_View12 && second6->Process())
         {
             if (!package2->Special())
                 second6->Process()->Enable(1);
@@ -75056,7 +75056,7 @@ struct Setting2170
     float* Setting_Float_00403e20();
 };
 extern Setting2170 DAT_011ccf38;
-extern Act2170* DAT_011dea3c;
+extern Act2170* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 __forceinline void DeletePackageTargetObj(PackageTargetObjApi* value)
 {
     PackageTargetObjApi* copy = value;
@@ -75091,13 +75091,13 @@ bool Act2170::DeathResponseFixHook(Act2170* other, void* loc1, void* loc2, bool 
         return false;
     if (Check(0) && (GetDismembered(1) || GetDismembered(2)))
         return false;
-    if (other != DAT_011dea3c)
+    if (other != pPlayer_View)
     {
         h = new Conversation(this, other, topic);
     }
     MobileObject_StopCurrentDialogue();
     process->Update();
-    if (other == DAT_011dea3c || h->Conversation_FirstItem())
+    if (other == pPlayer_View || h->Conversation_FirstItem())
     {
         if (link)
         {
@@ -75148,7 +75148,7 @@ bool Act2170::DeathResponseFixHook(Act2170* other, void* loc1, void* loc2, bool 
             process->Action(this, 1);
         process->FUN_00483710();
         process->FUN_00483710();
-        if (other != DAT_011dea3c && other != this && (!noInterrupt || extra))
+        if (other != pPlayer_View && other != this && (!noInterrupt || extra))
         {
             other->SetPackage(p, true, true);
             if (other->FUN_009344a0() != p)
@@ -75183,7 +75183,7 @@ struct Player8b
 {
     Anim8b* GetAnimation(bool);
 };
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct RefObj
 {
     unsigned int GetFlags();
@@ -75562,13 +75562,13 @@ void This8b::Actor_StartWeaponGroup(int aeBaseAnimGroup, Anim8b* apAnim)
         if (w2 != 0xff)
         {
             playResult5 = apAnim->PlayGroup(w2, 1, -1, -1);
-            if (apAnim != ((Player8b*)g_thePlayer)->GetAnimation(true))
+            if (apAnim != ((Player8b*)pPlayer_View2)->GetAnimation(true))
                 m_68->Notify265(i3, playResult5);
         }
         else
         {
             apAnim->Animation_ClearGroup(i3 + 4, 0.0f);
-            if (apAnim != ((Player8b*)g_thePlayer)->GetAnimation(true))
+            if (apAnim != ((Player8b*)pPlayer_View2)->GetAnimation(true))
                 m_68->Notify265(i3, 0);
         }
     }
@@ -76131,7 +76131,7 @@ struct ActorSoundView
     SoundStore* Sounds();
     void Actor_UpdateActorMover(float);
 };
-extern ActorSoundView* actorPlayer;
+extern ActorSoundView* pPlayer_View16; // src: XBOX_RETAIL_PDB 0x011dea3c (old: actorPlayer)
 extern ActorSoundView* vatsTarget;
 // Advances the actor's process by elapsed time (scaled by animation speed) and starts or stops the creature's movement sound based on movement state.
 // @fnv 0x008b3230
@@ -76142,7 +76142,7 @@ extern ActorSoundView* vatsTarget;
 void ActorSoundView::Actor_UpdateActorMover(float afDelta)
 {
     MemScope scope(45, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout\\AI\\Actor.cpp", 0x5d06);
-    if (this != actorPlayer)
+    if (this != pPlayer_View16)
     {
         if (GetProcess())
         {
@@ -78018,7 +78018,7 @@ struct LookPlayer
 {
     bool IsSleepingOrResting();
 };
-extern LookPlayer* DAT_011dea3c;
+extern LookPlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern LookPoint DAT_011f426c;
 
 void __cdecl bhkBlendCollisionObject_SetBipTransform(LookNode* apObject, LookPoint* arDelta, bool abZeroZ);
@@ -78184,7 +78184,7 @@ class LookActor
 // pdb locals: pController, pListener, panim, rot, ang
 bool LookActor::GetLookAtPosition(LookPoint* apPos)
 {
-    if (!V116() || !IsVisible(7) || DAT_011dea3c->IsSleepingOrResting())
+    if (!V116() || !IsVisible(7) || pPlayer_View->IsSleepingOrResting())
     {
         *apPos = DAT_011f426c;
         return false;
@@ -78235,7 +78235,7 @@ struct FUN_008b7360_Class
     void __thiscall Actor_QueueReplacementLocomotion(unsigned char abHurt, int apParent);
 };
 
-extern FUN_008b7360_Class* DAT_011dea3c;
+extern FUN_008b7360_Class* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct FUN_008b7360_Setting
 {
@@ -78252,11 +78252,11 @@ const char* __cdecl ConvertFromUni(const char* message, int value);
 // pdb params: abHurt, apParent
 void __thiscall FUN_008b7360_Class::Actor_QueueReplacementLocomotion(unsigned char abHurt, int apParent)
 {
-    if (this == DAT_011dea3c)
+    if (this == pPlayer_View)
     {
-        this->Actor_QueueReplacementLocomotion(abHurt, DAT_011dea3c->FUN_00950a60(0, 0, apParent));
+        this->Actor_QueueReplacementLocomotion(abHurt, pPlayer_View->FUN_00950a60(0, 0, apParent));
 
-        this->Actor_QueueReplacementLocomotion(abHurt, DAT_011dea3c->FUN_00950a60(1, ConvertFromUni(DAT_011cdd78.FUN_00403df0(0), apParent)));
+        this->Actor_QueueReplacementLocomotion(abHurt, pPlayer_View->FUN_00950a60(1, ConvertFromUni(DAT_011cdd78.FUN_00403df0(0), apParent)));
     }
     else
     {
@@ -78314,13 +78314,13 @@ void FUN_008b78c0_shell::Actor_QueueReplacementLocomotions(bool abForceReplaceAn
     bool bFemale = false;
     bool hasToddler = false;
     bool child = false;
-    unsigned int count = (this == g_thePlayer) ? 2 : 1;
+    unsigned int count = (this == pPlayer_View2) ? 2 : 1;
     for (unsigned int i = 0; i < count; i++)
     {
         Animation* anim = 0;
-        if (this == g_thePlayer)
-            anim = (i == 1) ? ((PCShell_00950a60*)g_thePlayer)->FUN_00950a60(true)
-                            : ((PCShell_00950a60*)g_thePlayer)->FUN_00950a60(false);
+        if (this == pPlayer_View2)
+            anim = (i == 1) ? ((PCShell_00950a60*)pPlayer_View2)->FUN_00950a60(true)
+                            : ((PCShell_00950a60*)pPlayer_View2)->FUN_00950a60(false);
         else
             anim = ((FUN_008b70d0_shell*)this)->Actor_GetAnimation();
         if (!anim || !((AnimShell_00497280*)anim)->FUN_00497280())
@@ -78347,17 +78347,17 @@ void FUN_008b78c0_shell::Actor_QueueReplacementLocomotions(bool abForceReplaceAn
     bool isToddler = false;
     bool isChild = false;
     bool sexIsFemale = FUN_0087f4c0() == 1;
-    if (this == g_thePlayer)
-        isToddler = ((PCShell_00950a60*)g_thePlayer)->GetByteAt7C6();
+    if (this == pPlayer_View2)
+        isToddler = ((PCShell_00950a60*)pPlayer_View2)->GetByteAt7C6();
     isChild = GetIsChildSize(true);
     if (isChild)
         bFemale = sexIsFemale;
     if (!abForceReplaceAnimation && isChild == child && isToddler == hasToddler && isHurt == hurt && bFemale == sexIsFemale)
         return;
-    if (this == g_thePlayer)
+    if (this == pPlayer_View2)
     {
-        Actor_QueueReplacementLocomotion(isHurt, ((PCShell_00950a60*)g_thePlayer)->FUN_00950a60(false), 0, 0);
-        Actor_QueueReplacementLocomotion(isHurt, ((PCShell_00950a60*)g_thePlayer)->FUN_00950a60(true),
+        Actor_QueueReplacementLocomotion(isHurt, ((PCShell_00950a60*)pPlayer_View2)->FUN_00950a60(false), 0, 0);
+        Actor_QueueReplacementLocomotion(isHurt, ((PCShell_00950a60*)pPlayer_View2)->FUN_00950a60(true),
                      PrepareScriptMessage(g_011cdd78.FUN_00403df0(), false), 0);
     }
     else
@@ -79144,7 +79144,7 @@ struct PlayerView
 {
     Target* PlayerCharacter_GetGrabObject();
 };
-extern PlayerView* _g_thePlayer;
+extern PlayerView* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct Task
 {
     Task();
@@ -79207,7 +79207,7 @@ void TaskOwner::ProcessTargets()
                 entry7->Modelloader_GetReferencedThis() ? Resolve(((Rigid*)entry7->Modelloader_GetReferencedThis())->Bipedanim_GetReferenceFlagsOrZero()) : 0;
             void* aFlags = reference7 ? reference7->FUN_0044ddc0() : 0;
             Target* target7 = aFlags ? FindTarget(aFlags) : 0;
-            if (target7 && target7 != _g_thePlayer->PlayerCharacter_GetGrabObject())
+            if (target7 && target7 != pPlayer_View3->PlayerCharacter_GetGrabObject())
             {
                 if (target7->IsActor())
                 {
@@ -80961,7 +80961,7 @@ struct EventActionEntry
     int unk20;
 };
 extern EventActionEntry eventActions[];
-extern EventActor* eventPlayer;
+extern EventActor* pPlayer_View5; // src: XBOX_RETAIL_PDB 0x011dea3c (old: eventPlayer)
 EventInventory* EventInventoryFor(EventActor*);
 int EventGroupType(unsigned short);
 bool EventApplyExtra(EventWeapon*, int, unsigned int);
@@ -81909,8 +81909,8 @@ void EventActor::Actor_HandlePostAnimationActions()
     if (flags0 & 0x40000)
     {
         EventAnimation* reloadAnimation41 = AnimationData();
-        if (this == eventPlayer)
-            reloadAnimation41 = eventPlayer->PlayerAnimation(false);
+        if (this == pPlayer_View5)
+            reloadAnimation41 = pPlayer_View5->PlayerAnimation(false);
         EventItem* reloadItem32 = process->Weapon();
         EventItem* ammoItem5 = process->Ammo();
         int loaded10 = 0;
@@ -81968,7 +81968,7 @@ void EventActor::Actor_HandlePostAnimationActions()
             if (endGroup != 0xff && reloadAnimation41)
             {
                 reloadAnimation41->Play(endGroup, 1, 1, 4);
-                if (this != eventPlayer)
+                if (this != pPlayer_View5)
                 {
                     int reloadType = weapon3->Reload(false);
                     unsigned short usReloadGroup = SelectGroup(reloadType, 0, false, 0);
@@ -81979,10 +81979,10 @@ void EventActor::Actor_HandlePostAnimationActions()
                         Track(9, animation10->Get(4));
                     }
                 }
-                if (this == eventPlayer)
+                if (this == pPlayer_View5)
                 {
-                    eventPlayer->NotifyGroup(endGroup, false);
-                    eventPlayer->Track(-1, 0);
+                    pPlayer_View5->NotifyGroup(endGroup, false);
+                    pPlayer_View5->Track(-1, 0);
                 }
             }
         }
@@ -81993,8 +81993,8 @@ void EventActor::Actor_HandlePostAnimationActions()
                 SelectGroup(reloadWeapon->Reload(false), reloadItem32, false, reloadAnimation41);
             Track(0x11, reloadAnimation41->Get(4));
             reloadAnimation41->Play(reloadGroup, 1, 1, 4);
-            if (this == eventPlayer)
-                eventPlayer->NotifyGroup(reloadGroup, true);
+            if (this == pPlayer_View5)
+                pPlayer_View5->NotifyGroup(reloadGroup, true);
         }
     }
     if (flags0 & 1)
@@ -82017,7 +82017,7 @@ void EventActor::Actor_HandlePostAnimationActions()
             }
             else
             {
-                if (this != eventPlayer && !IsAttacking())
+                if (this != pPlayer_View5 && !IsAttacking())
                 {
                     EventPackage* package = Process()->Package();
                     if (package && (package->Type() == 8 || package->Type() == 16))
@@ -82620,7 +82620,7 @@ struct PlayerView
     UInt16 Actor_GetAnimGroup(int, int, int, Inventory*);
     void SetActiveState(unsigned char, unsigned char, unsigned char);
 };
-extern PlayerView* DAT_011dea3c;
+extern PlayerView* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Preferences DAT_011d898c;
 extern const char str_01084fa0[];
 extern EntryCode DAT_011977e4[];
@@ -82642,16 +82642,16 @@ void PlayerView::SetActiveState(unsigned char abIronSights, unsigned char abPost
         return;
     if (!abPostAnim && Actor_GetIronSights() == abIronSights)
         return;
-    if (this == DAT_011dea3c)
+    if (this == pPlayer_View)
     {
         if (abIronSights)
         {
             if (*DAT_011d898c.FUN_00408d60())
-                DAT_011dea3c->SetSightingNode(BSUtilities_GetObjectByName(DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(1), str_01084fa0));
+                pPlayer_View->SetSightingNode(BSUtilities_GetObjectByName(pPlayer_View->PlayerCharacter_Get3D_00950bb0(1), str_01084fa0));
         }
         else
         {
-            DAT_011dea3c->SetSightingNode(0);
+            pPlayer_View->SetSightingNode(0);
         }
     }
     Inventory* equipment = Actor_GetAnimation();
@@ -82662,7 +82662,7 @@ void PlayerView::SetActiveState(unsigned char abIronSights, unsigned char abPost
     if (abCheckAnimBlendOut && type == 1)
         return;
     m_68->SetActive(abIronSights);
-    if (this == DAT_011dea3c && reinterpret_cast<CurrentMode*>(&DAT_011f2250)->FUN_0044ddc0() != 4)
+    if (this == pPlayer_View && reinterpret_cast<CurrentMode*>(&DAT_011f2250)->FUN_0044ddc0() != 4)
     {
         HUDMainMenu_UpdateVisibilityState(1);
         float unity = 1.0f;
@@ -82670,7 +82670,7 @@ void PlayerView::SetActiveState(unsigned char abIronSights, unsigned char abPost
         {
             if (m_68->GetSelectedItem()->FUN_0044ddc0()->TESCasino_GetData()->FUN_0048cee0())
             {
-                if (DAT_011dea3c->PlayerCharacter_GetWant3rdPerson() == DAT_011dea3c->PlayerCharacter_IsActually3rdPerson())
+                if (pPlayer_View->PlayerCharacter_GetWant3rdPerson() == pPlayer_View->PlayerCharacter_IsActually3rdPerson())
                 {
                     if (!m_68->GetSelectedItem()->FUN_0044ddc0()->FUN_004ad030() ||
                         m_68->GetSelectedItem()->FUN_004bd8d0(0xe, &unity))
@@ -82678,15 +82678,15 @@ void PlayerView::SetActiveState(unsigned char abIronSights, unsigned char abPost
                         if (abIronSights)
                         {
                             ClearGunWobble(DAT_0118a838[m_68->GetSelectedItem()->FUN_0044ddc0()->FUN_00446390()],
-                                         DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(1));
-                            if (!DAT_011dea3c->PlayerCharacter_ForceTemp1stPerson(1))
-                                DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(1, 1)->FUN_00450f90();
+                                         pPlayer_View->PlayerCharacter_Get3D_00950bb0(1));
+                            if (!pPlayer_View->PlayerCharacter_ForceTemp1stPerson(1))
+                                pPlayer_View->PlayerCharacter_Get3D_00950bb0(1, 1)->FUN_00450f90();
                         }
                         else
                         {
-                            ClearGunWobble(0, DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(1));
-                            if (!DAT_011dea3c->GetByteAt650())
-                                DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(1, 0)->FUN_00450f90();
+                            ClearGunWobble(0, pPlayer_View->PlayerCharacter_Get3D_00950bb0(1));
+                            if (!pPlayer_View->GetByteAt650())
+                                pPlayer_View->PlayerCharacter_Get3D_00950bb0(1, 0)->FUN_00450f90();
                         }
                     }
                 }
@@ -82714,9 +82714,9 @@ void PlayerView::SetActiveState(unsigned char abIronSights, unsigned char abPost
                     equipment->Animation_BlendOut(4, 1);
             }
         }
-        if (this == DAT_011dea3c)
+        if (this == pPlayer_View)
         {
-            equipment = DAT_011dea3c->FUN_00950a60(1);
+            equipment = pPlayer_View->FUN_00950a60(1);
             equipment2 = equipment ? equipment->Animation_GetCurrentSequence(4) : 0;
             if (equipment2)
             {
@@ -83223,7 +83223,7 @@ struct Stub8bc3d0Player
     bool CheckA();
     void DoB();
 };
-extern Stub8bc3d0Player* g_8bc3d0_player;
+extern Stub8bc3d0Player* pPlayer_View8; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_8bc3d0_player)
 
 struct Stub8bc3d0Obj
 {
@@ -83268,14 +83268,14 @@ void Stub8bc3d0Obj::Actor_StartGreetingPlayer(Stub8bc3d0Arg* apTopic)
 {
     if (apTopic && apTopic->GetOwner() && !apTopic->GetOwner()->IsSet() && target)
     {
-        target->v394(g_8bc3d0_player);
-        if (g_8bc3d0_player->CheckA())
+        target->v394(pPlayer_View8);
+        if (pPlayer_View8->CheckA())
         {
-            SetPlayer(g_8bc3d0_player);
+            SetPlayer(pPlayer_View8);
             target->v196(true);
             bool flag = *g_8bc3d0_setting.Bool();
             target->v169(this, apTopic, 0, 0, flag, 0);
-            g_8bc3d0_player->DoB();
+            pPlayer_View8->DoB();
         }
         if (!target->v303() && target->v195())
         {
@@ -85570,7 +85570,7 @@ struct ManagerView
     int MissileProjectile_GetImpactResult();
 };
 extern ManagerView DAT_011e0e80;
-extern Unit* DAT_011dea3c;
+extern Unit* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 bool __cdecl IsActorOfFaction(int, int, Unit*);
 struct Target
 {
@@ -85591,11 +85591,11 @@ int Target::Actor_TrespassAlarm(int aiArg1, int aiArg2, int unused)
     for (int i = 0; i < units; i++)
     {
         Unit* unit = changed[i];
-        int value = unit->Actor_GetDetectionLevel(DAT_011dea3c);
+        int value = unit->Actor_GetDetectionLevel(pPlayer_View);
         bool accepted = IsActorOfFaction(aiArg1, aiArg2, unit);
-        if (!unit->IsDead() && unit->Actor_GetDetectionLevel(DAT_011dea3c) > 0 && IsActorOfFaction(aiArg1, aiArg2, unit))
+        if (!unit->IsDead() && unit->Actor_GetDetectionLevel(pPlayer_View) > 0 && IsActorOfFaction(aiArg1, aiArg2, unit))
         {
-            unit->FUN_008d8520()->Update(unit, DAT_011dea3c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+            unit->FUN_008d8520()->Update(unit, pPlayer_View, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
             if (!count)
             {
                 unit->Actor_AddFactionMinorCrime(1, 1);
@@ -85604,7 +85604,7 @@ int Target::Actor_TrespassAlarm(int aiArg1, int aiArg2, int unused)
         }
     }
     if (count)
-        DAT_011dea3c->Actor_IncrementMinorCrimes();
+        pPlayer_View->Actor_IncrementMinorCrimes();
     DAT_011f1180.BSSpinLock_Unlock();
     return -1;
 }
@@ -89016,7 +89016,7 @@ struct FaceActor
     bool PlayerCharacter_Is3rdPerson();
     void UpdateFaceAnimation(float);
 };
-extern FaceActor* DAT_011dea3c;
+extern FaceActor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern int DAT_011d5bf8, NiGeomMorpherController_ms_RTTI, DAT_011f3e58; // src: XBOX_RETAIL_PDB 0x011f3728 (old: DAT_011f3728/g_011f3728)
 void* FixedStrings_QRaceHeadBiped();
 void* FixedStrings_QRaceHeadSkinned();
@@ -89032,7 +89032,7 @@ bool NiObject_IsExactKindOf(void*, void*);
 void FaceActor::UpdateFaceAnimation(float afDelta)
 {
     Actor_Update(afDelta);
-    if (this == DAT_011dea3c && !DAT_011dea3c->PlayerCharacter_Is3rdPerson())
+    if (this == pPlayer_View && !pPlayer_View->PlayerCharacter_Is3rdPerson())
         return;
     void* scene = GetScene();
     if (!scene || !process)
@@ -91312,7 +91312,7 @@ struct Subject
     void Mark(bool);
     void UpdateControllerWorld(int);
 };
-extern Subject* player;
+extern Subject* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: player)
 void Detach(Scene*, int, int);
 void UpdateScene(Scene*, int, int);
 extern const float valueConstant;
@@ -91338,7 +91338,7 @@ void Subject::UpdateControllerWorld(int abForceRec)
             if (!special_2)
                 ctl2->SetWorld(world_);
             ctl2->Position(PositionGet());
-            if (!extra->GetData() && this != player && actor && actor->GetActorBase() && !actor->ActorCheck())
+            if (!extra->GetData() && this != pPlayer && actor && actor->GetActorBase() && !actor->ActorCheck())
                 extra->SetActor(actor);
         }
         bool changed_2 = false;
@@ -92052,7 +92052,7 @@ void Owner933::SetFlagAndCullNodes(bool abFlag)
     if (abFlag)
     {
         pChar->Refresh();
-        pChar->SetTarget(g_thePlayer);
+        pChar->SetTarget(pPlayer_View2);
     }
 }
 
@@ -92816,7 +92816,7 @@ extern UAMProfile g_kUAMProfile;
 extern UAMIntSetting g_kUAMSetting;
 extern UAMTimer g_kUAMTimer;
 extern UAMVATS g_kUAMVATS;
-extern UAMActor* g_pkUAMPlayer;
+extern UAMActor* pPlayer_View6; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkUAMPlayer)
 extern UAMActor* g_pkUAMVATSTarget;
 extern char g_cUAMPlayerUpdateDepth;
 extern UAMPoint g_kUAMOffset;
@@ -92832,12 +92832,12 @@ void __cdecl TESHavokUtilities_ConsolidateSimIslands(UAMActor* pActor);
 void UAMActor::Actor_UpdateAnimationMovement(UAMAnim* apAnim, float afDelta)
 {
     g_kUAMProfile.FUN_00483710();
-    if (this == g_pkUAMPlayer)
+    if (this == pPlayer_View6)
         g_cUAMPlayerUpdateDepth++;
     if (apAnim)
     {
-        bool bPlayerNotReadyTmp = (this == g_pkUAMPlayer && !g_pkUAMPlayer->PlayerCharacter_Is3rdPerson());
-        if (this == g_pkUAMPlayer || *g_kUAMSetting.Int() == 1)
+        bool bPlayerNotReadyTmp = (this == pPlayer_View6 && !pPlayer_View6->PlayerCharacter_Is3rdPerson());
+        if (this == pPlayer_View6 || *g_kUAMSetting.Int() == 1)
             apAnim->Animation_UpdateMovementNoWorldUpdate(this);
         bool bBusyX = (Actor_IsUnConscious() || IsMoving(false) || VF2E8() || VF230());
         bool bIdle = (!bBusyX && !Actor_IsSleeping() && !bPlayerNotReadyTmp);
@@ -92851,17 +92851,17 @@ void UAMActor::Actor_UpdateAnimationMovement(UAMAnim* apAnim, float afDelta)
             VF4CC(fTime2);
             VF494();
         }
-        if (this == g_pkUAMPlayer || *g_kUAMSetting.Int() == 1)
+        if (this == pPlayer_View6 || *g_kUAMSetting.Int() == 1)
         {
             bSaved = FUN_00888960();
-            if (this == g_pkUAMPlayer)
+            if (this == pPlayer_View6)
                 bhkWorld_SetPickCountOverride(true);
             if (!bPlayerNotReadyTmp)
             {
                 if (Actor_UpdateRagdollAnimState(bIdle, fTime2))
                     UpdateRagdollController(true);
             }
-            if (this == g_pkUAMPlayer)
+            if (this == pPlayer_View6)
             {
                 bhkWorld_SetPickCountOverride(bSaved);
                 TESHavokUtilities_ConsolidateSimIslands(this);
@@ -92878,7 +92878,7 @@ void UAMActor::Actor_UpdateAnimationMovement(UAMAnim* apAnim, float afDelta)
         case 5:
         case 8:
         case 10:
-            if (apAnim != g_pkUAMPlayer->FUN_00950a60(true))
+            if (apAnim != pPlayer_View6->FUN_00950a60(true))
             {
                 UAMPoint kOffsetVal = g_kUAMOffset;
                 float aFScale = TESObjectREFR_GetScale_00567400();
@@ -92896,7 +92896,7 @@ void UAMActor::Actor_UpdateAnimationMovement(UAMAnim* apAnim, float afDelta)
             break;
         }
     }
-    if (this == g_pkUAMPlayer)
+    if (this == pPlayer_View6)
         g_cUAMPlayerUpdateDepth--;
     g_kUAMProfile.FUN_00483710();
 }
@@ -94165,7 +94165,7 @@ struct PickActor
     bool Actor_IsPowerBodyArmorWorn();
     PickPoint GetNodePosition(bool);
 };
-extern PickActor* _g_thePlayer;
+extern PickActor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 void FNV_Warning(const char*);
 int PickGroupType(unsigned short);
 unsigned short PickMakeGroup(int, int, int, bool);
@@ -94277,7 +94277,7 @@ void PickActor::Actor_PickAnimations(float afMoveScale, float afTurnScale)
 
     if (IsMoving(false) || IsDisabled())
         return;
-    if (this == _g_thePlayer && !_g_thePlayer->PlayerCharacter_Is3rdPerson())
+    if (this == pPlayer_View3 && !pPlayer_View3->PlayerCharacter_Is3rdPerson())
     {
         FNV_Warning(kPlayerWarning);
         return;
@@ -94301,9 +94301,9 @@ void PickActor::Actor_PickAnimations(float afMoveScale, float afTurnScale)
     {
         animation10->Animation_BlendOut(4, false);
     }
-    if (this == _g_thePlayer)
+    if (this == pPlayer_View3)
     {
-        PickAnimation* firstPerson = _g_thePlayer->FUN_00950a60(true);
+        PickAnimation* firstPerson = pPlayer_View3->FUN_00950a60(true);
         sequence12 = firstPerson->Animation_GetCurrentSequence(4);
         if (sequence12 && (sequence12->FUN_0048f7f0()->GetMoveAnimGroup() == 1) != FUN_004997b0() &&
             sequence12->FUN_008041a0() == 1 && sequence12->FUN_0048f7f0()->FUN_004937c0())
@@ -94363,8 +94363,8 @@ void PickActor::Actor_PickAnimations(float afMoveScale, float afTurnScale)
                         {
                             PickAnimation* reloadAnimation = GetAnimation();
                             reloadAnimation->Animation_PlayGroup(reloadID, 1, -1, -1);
-                            if (this == _g_thePlayer)
-                                _g_thePlayer->NotifyGroup(reloadID, 1);
+                            if (this == pPlayer_View3)
+                                pPlayer_View3->NotifyGroup(reloadID, 1);
                         }
                         nextAction23 = 17;
                         Actor_SetAnimAction(17, animation10->Animation_GetCurrentSequence(4));
@@ -94410,14 +94410,14 @@ void PickActor::Actor_PickAnimations(float afMoveScale, float afTurnScale)
                             PickAnimation* attackAnimation = animation10;
                             void* attackBiped3 = biped35;
                             int attackViews = 1;
-                            if (this == _g_thePlayer)
+                            if (this == pPlayer_View3)
                                 attackViews = 2;
                             while (attackViews)
                             {
-                                if (this == _g_thePlayer && attackViews == 1)
+                                if (this == pPlayer_View3 && attackViews == 1)
                                 {
-                                    attackAnimation = _g_thePlayer->FUN_00950a60(true);
-                                    attackBiped3 = _g_thePlayer->GetBiped(true);
+                                    attackAnimation = pPlayer_View3->FUN_00950a60(true);
+                                    attackBiped3 = pPlayer_View3->GetBiped(true);
                                 }
                                 process->UpdateWeapon(true, attackBiped3, attackAnimation, this);
                                 --attackViews;
@@ -94446,7 +94446,7 @@ void PickActor::Actor_PickAnimations(float afMoveScale, float afTurnScale)
                                 Actor_SetAnimAction(4, process->GetActionSequence());
                             break;
                         case 6:
-                            if (this != _g_thePlayer && !Actor_IsInCombat())
+                            if (this != pPlayer_View3 && !Actor_IsInCombat())
                             {
                                 PickPackage* recoveryPackage = FUN_008d8520()->GetAssignedPackage();
                                 if (recoveryPackage &&
@@ -94468,7 +94468,7 @@ void PickActor::Actor_PickAnimations(float afMoveScale, float afTurnScale)
                             {
                                 if (weapon50 && weapon50->TESObjectWEAP_IsRangedWeapon())
                                     process->SetFlags(1);
-                                else if (this != _g_thePlayer && !Actor_IsInCombat())
+                                else if (this != pPlayer_View3 && !Actor_IsInCombat())
                                 {
                                     PickPackage* attackPackage = FUN_008d8520()->GetAssignedPackage();
                                     if (attackPackage &&
@@ -94528,15 +94528,15 @@ void PickActor::Actor_PickAnimations(float afMoveScale, float afTurnScale)
                     PickAnimation* equipAnimation = animation10;
                     void* equipBiped2 = biped35;
                     int equipViews5 = 1;
-                    if (this == _g_thePlayer)
+                    if (this == pPlayer_View3)
                         equipViews5 = 2;
                     process->SetActorMovementState(this, action40 == 0);
                     while (equipViews5)
                     {
-                        if (this == _g_thePlayer && equipViews5 == 1)
+                        if (this == pPlayer_View3 && equipViews5 == 1)
                         {
-                            equipAnimation = _g_thePlayer->FUN_00950a60(true);
-                            equipBiped2 = _g_thePlayer->GetBiped(true);
+                            equipAnimation = pPlayer_View3->FUN_00950a60(true);
+                            equipBiped2 = pPlayer_View3->GetBiped(true);
                         }
                         if (!process->IsInIdleState() && weapon50 && equipAnimation && equipAnimation->FUN_005585e0())
                             PickWeaponNode(PickWeaponTypes[weapon50->FUN_00446390()], equipAnimation->FUN_005585e0());
@@ -94544,7 +94544,7 @@ void PickActor::Actor_PickAnimations(float afMoveScale, float afTurnScale)
                         --equipViews5;
                     }
                     SetActiveState(0, 0, 0);
-                    if (this == _g_thePlayer)
+                    if (this == pPlayer_View3)
                     {
                         if (action40 == 0)
                         {
@@ -94729,7 +94729,7 @@ void PickActor::Actor_PickAnimations(float afMoveScale, float afTurnScale)
         case 5:
         case 9:
         case 10:
-            if (this != _g_thePlayer || !_g_thePlayer->FUN_00950a60(true)->idle.Modelloader_GetReferencedThis())
+            if (this != pPlayer_View3 || !pPlayer_View3->FUN_00950a60(true)->idle.Modelloader_GetReferencedThis())
             {
                 if (!idle30 || idle30->flags0e <= 20)
                     group10 = 1;
@@ -94787,8 +94787,8 @@ void PickActor::Actor_PickAnimations(float afMoveScale, float afTurnScale)
         return;
     if (moveSpeed38 < 1.0 && group10 >= 3 && group10 <= 16 && group10 != 15 && group10 != 16)
     {
-        if (this == _g_thePlayer)
-            _g_thePlayer->StopMovement();
+        if (this == pPlayer_View3)
+            pPlayer_View3->StopMovement();
         group10 = 0;
     }
     groupID3 = animation10->ResolveAnimGroup(
@@ -95001,8 +95001,8 @@ void PickActor::Actor_PickAnimations(float afMoveScale, float afTurnScale)
         if (blendOut)
         {
             animation10->Animation_BlendOut(1, false);
-            if (this == _g_thePlayer)
-                _g_thePlayer->FUN_00950a60(true)->Animation_BlendOut(1, false);
+            if (this == pPlayer_View3)
+                pPlayer_View3->FUN_00950a60(true)->Animation_BlendOut(1, false);
         }
     }
     if (animation10->Animation_GetCurrentSequence(4) && PickIsAttack(animation10->Animation_GetGroup(4)))
@@ -95972,7 +95972,7 @@ struct UpdateActor
     FaceAnimationData* Actor_GetFaceAnimationData();
     void Actor_UpdateInDialogue(float, UpdateActor*, bool);
 };
-extern UpdateActor* DAT_011dea3c;
+extern UpdateActor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern UpdateActor* DAT_011df680;
 // @fnv 0x008a5580
 // src: XBOX_PDB 0x008a5580
@@ -96014,7 +96014,7 @@ void UpdateActor::Actor_UpdateInDialogue(float afDelta, UpdateActor* pResponse, 
                 float duration6 =
                     Build((void*)pResponse->TESDataHandler_GetWorldSpaceList().GetID(), handle, pResponse->FUN_0044ddc0(),
                           pResponse->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), pResponse->FUN_006815c0()->BSStringT_char_Length(),
-                          pResponse->NiAVObject_GetParent(), pResponse->FUN_00441110(), DAT_011dea3c, 1, 1, 0, 1, 1);
+                          pResponse->NiAVObject_GetParent(), pResponse->FUN_00441110(), pPlayer_View, 1, 1, 0, 1, 1);
                 UpdateManager* buildManager5 = BSAudioManager_QInstance_00ad9060();
                 UpdateActor* target20 = 0;
                 if (abChangeAnimationEndVoice)
@@ -96034,12 +96034,12 @@ void UpdateActor::Actor_UpdateInDialogue(float afDelta, UpdateActor* pResponse, 
         {
             if (!mover->FUN_009ddb50())
             {
-                UpdateVector difference11 = DAT_011dea3c->Position().SubtractIntoVector(Position());
+                UpdateVector difference11 = pPlayer_View->Position().SubtractIntoVector(Position());
                 float heading19 = GetDirectionAngle(&difference11);
                 float angle21 = heading19 - FUN_00430830()->z;
                 BSWrap(angle21, DAT_0106b648, DAT_0102b3c8);
                 if (FUN_00408840(angle21) > DAT_01023128)
-                    mover->RequestRotateActor(DAT_011dea3c->Position(), 0);
+                    mover->RequestRotateActor(pPlayer_View->Position(), 0);
             }
             mover->SetByteAt76(true);
             Advance(afDelta, 0);
@@ -96113,7 +96113,7 @@ void UpdateActor::Actor_UpdateInDialogue(float afDelta, UpdateActor* pResponse, 
 }  // namespace fnv_008a5580
 
 namespace fnv_008b2c30 {
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 using ::SettingT;
 extern SettingT< ::GameSettingCollection> originalRuntimeFloatSetting643;
@@ -96469,7 +96469,7 @@ struct ActorHelper : public Actor
 // pdb locals: gunWobble, pweapon, pwobbleNodeName, panim, pwobbleObj, pblendColObj, fdrift, pnewBlendCol, pblendCol, fy, addRot, fz, fx
 void ActorHelper::Actor_AddGunWobble()
 {
-    if (this != g_thePlayer)
+    if (this != pPlayer_View2)
         return;
     if (this->pCurrentProcess)
     {
@@ -98496,7 +98496,7 @@ struct ImpactVector : NiPoint3
     NiPoint3 Subtract(const NiPoint3*);
     float Length();
 };
-extern ImpactActor* DAT_011dea3c;
+extern ImpactActor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern ImpactMaterial* DAT_011ca278;
 extern NiPoint3 DAT_011f426c;
 struct ImpactHost
@@ -98516,14 +98516,14 @@ void ImpactHost::Actor_PlayHitSound(ImpactData* apHitData)
     NiPoint3 position = apHitData->position;
     NiPoint3 deltaA = DAT_011f426c;
     float distanceD = 0.0f;
-    if (apHitData->target != DAT_011dea3c)
+    if (apHitData->target != pPlayer_View)
     {
         deltaA = ((ImpactVector*)&position)->Subtract(GetImpactNode()->Position());
         distanceD = ((ImpactVector*)&deltaA)->Length();
     }
     else
     {
-        position = *DAT_011dea3c->Position();
+        position = *pPlayer_View->Position();
     }
     int type3 = ((ImpactState*)((char*)State() + 0x30))->Type();
     ImpactMaterial* material5 = apHitData->material;
@@ -99317,7 +99317,7 @@ struct W20Audio
     void BSAudio_StopMovingSounds(W20Node*, float, bool);
 };
 
-extern W20Player* g_thePlayer;
+extern W20Player* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern const char str_010849c0[];
 extern W20Matrix DAT_011a9448;
 extern W20Settings g_011d45c4, g_011d3234, g_011d291c;
@@ -99423,9 +99423,9 @@ bool W20Actor::Actor_DamageEquipment(W20Item* apEquipment, float afDamage, int a
         }
         else
         {
-            if (this == (W20Actor*)g_thePlayer)
+            if (this == (W20Actor*)pPlayer_View2)
             {
-                BSAudio_QInstance()->BSAudio_StopMovingSounds(((W20Player*)g_thePlayer)->GetNode(true), 0.0f, false);
+                BSAudio_QInstance()->BSAudio_StopMovingSounds(((W20Player*)pPlayer_View2)->GetNode(true), 0.0f, false);
                 QueueUIMessage(g_011d291c.FUN_00403df0(), 2, 0, str_010849c0, 4.0f, false);
             }
             BSAudio_QInstance()->BSAudio_StopMovingSounds(Get3DSimple(), 0.0f, false);
@@ -99720,7 +99720,7 @@ struct FNVObject
     float* Setting_Float_00403e20();
     int Actor_DropObject(FNVObject*, FNVObject*, int, int, int);
 };
-extern FNVObject* DAT_011dea3c;
+extern FNVObject* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern FNVObject DAT_011d3264;
 extern FNVObject DAT_011d0f78;
 extern float DAT_010162c0;
@@ -99839,7 +99839,7 @@ int FNVObject::Actor_DropObject(FNVObject* apobject, FNVObject* apExtra, int ain
 {
     FNVObject* result2 = 0;
     bool targetUsable2 = apExtra ? apExtra->ExtraDataList_GetWorn(0) : false;
-    if (this == DAT_011dea3c && GetAnimAction_008a7570() != -1 && targetUsable2)
+    if (this == pPlayer_View && GetAnimAction_008a7570() != -1 && targetUsable2)
     {
         DispatchMessageToSink(DAT_011d3264.FUN_004c69f0(), 0, g_011cba18_arg1, 0, DAT_010162c0, 0);
         return (int)result2;
@@ -99880,12 +99880,12 @@ int FNVObject::Actor_DropObject(FNVObject* apobject, FNVObject* apExtra, int ain
         {
             if (TESValueForm_GetFormValue(apobject) <= *DAT_011d0f78.Setting_Float_00403e20() || IsDead(0))
             {
-                apExtra->ExtraDataList_SetOwnership(DAT_011dea3c->BGSSaveFormBuffer_GetForm());
+                apExtra->ExtraDataList_SetOwnership(pPlayer_View->BGSSaveFormBuffer_GetForm());
             }
         }
     }
     result2 = Remove(apobject, apExtra, ainumber, 0, 1, 0, apPoint, apRotate, 1, 0);
-    if (result2 && apobject->FUN_00401170() == 0x28 && this != DAT_011dea3c)
+    if (result2 && apobject->FUN_00401170() == 0x28 && this != pPlayer_View)
     {
         FNVObject* actorA = apobject;
         Actor_SetWantWeaponDrawn(0);
@@ -99900,7 +99900,7 @@ int FNVObject::Actor_DropObject(FNVObject* apobject, FNVObject* apExtra, int ain
         }
     }
     FNVObject* event8 = 0;
-    if (this != DAT_011dea3c && IsActor() && !IsDead(0))
+    if (this != pPlayer_View && IsActor() && !IsDead(0))
     {
         switch (apobject->FUN_00401170())
         {
@@ -100494,7 +100494,7 @@ struct AnimOwner
     void* PlayerAnimation();
     unsigned short Actor_GetAnimGroup(int aeGroup, Equipped* apWeaponItem, bool abCheckHandToHand, AnimData* apAnim);
 };
-extern AnimOwner* _g_thePlayer;
+extern AnimOwner* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern int weaponGroups[];
 unsigned short BuildGroup(int, int, int, bool);
 // Resolves an animation group from movement, weapon and group inputs, falling back to the owner's AnimData and returning 255 when none is available.
@@ -100527,7 +100527,7 @@ unsigned short AnimOwner::Actor_GetAnimGroup(int aeGroup, Equipped* apWeaponItem
     else if (flags & 0x400)
         movement4 = 1;
     if (!((slot228() || (!TestA() && !TestB())) && !actor->slot277() &&
-          (this != _g_thePlayer || !_g_thePlayer->PlayerAnimation()) &&
+          (this != pPlayer_View3 || !pPlayer_View3->PlayerAnimation()) &&
           (!equipped || (!apWeaponItem && !actor->slot277() && (!TestA() || aeGroup == 0xaa)))) ||
         abCheckHandToHand)
     {
@@ -100547,7 +100547,7 @@ struct Derived1;
 struct Derived2;
 
 extern void* DAT_011ca278;
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct GhostH
 {
     bool GetGhost();
@@ -101147,7 +101147,7 @@ void This899::SpawnProjectile(Actor* apActor, unsigned char arg2, void* apSource
         return;
 
     flag244 = 0;
-    if ((Actor*)this != g_thePlayer)
+    if ((Actor*)this != pPlayer_View2)
     {
         if (((ThisV*)this)->V266())
         {
@@ -101164,7 +101164,7 @@ void This899::SpawnProjectile(Actor* apActor, unsigned char arg2, void* apSource
     if (flag10)
     {
         if (((ThisV*)this)->V216())
-            ((PlayerObjApi*)g_thePlayer)->ShowStartMenuMessageOnce();
+            ((PlayerObjApi*)pPlayer_View2)->ShowStartMenuMessageOnce();
     }
 
     S_008c1c60 obj1(new Node9b());
@@ -102331,7 +102331,7 @@ struct VP89
     virtual void v178(float);
 };
 
-extern "C" void* g_thePlayer;
+extern "C" void* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern "C" void* DAT_011f1958;
 extern "C" double DAT_01012060;
 extern "C" double DAT_010290b0;
@@ -102488,8 +102488,8 @@ void S89::Actor_ForceAttackActor(void* apTarget, void* apLocation, bool a3, void
     if (!((VT89*)this)->v266())
     {
         ((VP89*)((AM89*)this)->m68)->v178(0.0);
-        if (apTarget == g_thePlayer)
-            ((HPL*)g_thePlayer)->PlayerCharacter_ChangePerceivedActorHostileStatus(this, 1);
+        if (apTarget == pPlayer_View2)
+            ((HPL*)pPlayer_View2)->PlayerCharacter_ChangePerceivedActorHostileStatus(this, 1);
         ref = ((HRef*)this)->BGSSaveFormBuffer_GetForm();
         r1 = 0;
         r6 = 0;
@@ -103536,7 +103536,7 @@ struct ActorUpdateShell : Actor
     float TESObjectREFR_GetDistanceFromReference(TESObjectREFR*, int, int);
 };
 
-extern ActorUpdateShell* DAT_011dea3c;
+extern ActorUpdateShell* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern int DAT_011df674;
 extern const double DAT_01012060, DAT_01066808, DAT_01023128, DAT_010217d8;
 extern NiPoint3 DAT_011f426c;
@@ -103567,7 +103567,7 @@ struct RefView : TESObjectREFR
 // src: COMMUNITY 0x008a3100
 void ActorUpdateShell::Actor_HandleHeadTracking(float elapsed)
 {
-    if (this == DAT_011dea3c || !pCurrentProcess)
+    if (this == pPlayer_View || !pCurrentProcess)
         return;
     Motion* currentB2 = ((ProcessView*)pCurrentProcess)->ActionState();
     if (currentB2 && currentB2->HasFlag100000())
@@ -103588,9 +103588,9 @@ void ActorUpdateShell::Actor_HandleHeadTracking(float elapsed)
     TESObjectREFR* nodes = ((ProcessView*)pCurrentProcess)->GetActiveNode();
     bool special4 = ((ProcessView*)pCurrentProcess)->ActionState() &&
                     ((ProcessView*)pCurrentProcess)->ActionState()->FUN_0041ca90() == 2;
-    if (nodes == DAT_011dea3c)
+    if (nodes == pPlayer_View)
     {
-        ActiveRecord* record = ((ProcessView*)pCurrentProcess)->Lookup(DAT_011dea3c, 0);
+        ActiveRecord* record = ((ProcessView*)pCurrentProcess)->Lookup(pPlayer_View, 0);
         if (record && record->count <= 0 && !((ProcessView*)pCurrentProcess)->CanSwitch() && !special4 &&
             !((ProcessView*)pCurrentProcess)->IsPaused())
             ((ProcessView*)pCurrentProcess)->ClearActiveNode();
@@ -103611,7 +103611,7 @@ void ActorUpdateShell::Actor_HandleHeadTracking(float elapsed)
     if (!FUN_008b0190(7))
         bWasInFrustum = false;
     void* face27 = Actor_GetFaceAnimationData();
-    if (face27 && DAT_011dea3c->TESObjectREFR_GetDistanceFromReference(this, 0, 0) > *DAT_011cd2f4.Setting_Float_00403e20())
+    if (face27 && pPlayer_View->TESObjectREFR_GetDistanceFromReference(this, 0, 0) > *DAT_011cd2f4.Setting_Float_00403e20())
         return;
     nodes = ((ProcessView*)pCurrentProcess)->GetActiveNode();
     if (nodes && ((NodeView*)nodes)->IsValid() && !((NodeView*)nodes)->GetNode())
@@ -103654,7 +103654,7 @@ void ActorUpdateShell::Actor_HandleHeadTracking(float elapsed)
             if (FUN_00408840(_Yaw_) > threshold1_2)
                 Actor_RequestRotate(position25, 0);
         }
-        withinRangeTmp = DAT_011dea3c->TESObjectREFR_GetDistanceFromReference(nodes, 0, 1) <= *DAT_011cd750.Setting_Float_00403e20();
+        withinRangeTmp = pPlayer_View->TESObjectREFR_GetDistanceFromReference(nodes, 0, 1) <= *DAT_011cd750.Setting_Float_00403e20();
     }
     else
         withinRangeTmp = false;
@@ -104412,7 +104412,7 @@ class PlayerView
   public:
     bool PlayerCharacter_IsPlayerCharacterInCombat(int);
 };
-extern Actor* _g_thePlayer;
+extern Actor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern ::TESForm* DAT_011ca248;
 extern int g_011f3e6c, g_011f3e58;
 extern bool FUN_005f2540(unsigned short);
@@ -104440,7 +104440,7 @@ bool MatchActor::Actor_ShouldRotateToTrack(RefView* pRef)
     {
         bool detect;
         ::TESActorBase* detection;
-        if (this == _g_thePlayer)
+        if (this == pPlayer_View3)
             return false;
         if (!((RefVirtual*)this)->Node())
             return false;
@@ -104488,9 +104488,9 @@ bool MatchActor::Actor_ShouldRotateToTrack(RefView* pRef)
             }
         }
         detect = true;
-        if (_g_thePlayer->IsSneaking() && pRef == (RefView*)_g_thePlayer)
+        if (pPlayer_View3->IsSneaking() && pRef == (RefView*)pPlayer_View3)
         {
-            int node = Actor_GetDetectionLevelAgainstActor(0, _g_thePlayer, &detect, ((PlayerView*)_g_thePlayer)->PlayerCharacter_IsPlayerCharacterInCombat(0), 0, 0, 0);
+            int node = Actor_GetDetectionLevelAgainstActor(0, pPlayer_View3, &detect, ((PlayerView*)pPlayer_View3)->PlayerCharacter_IsPlayerCharacterInCombat(0), 0, 0, 0);
             if (0 >= node)
                 return false;
         }
@@ -105398,7 +105398,7 @@ class MatchActor
     void FUN_005c8a30(FUN_009edd80*);
     bool Actor_InitiateDialogueFromPackage(MatchPackage*);
 };
-extern MatchActor* _g_thePlayer;
+extern MatchActor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 // @fnv 0x008b19c0
 // src: COMMUNITY 0x008b19c0
 // pdb: Actor::InitiateDialogue | Actor.obj | retail, object-file run extension, low
@@ -105462,7 +105462,7 @@ bool MatchActor::Actor_InitiateDialogueFromPackage(MatchPackage* package)
     created2->TESPackage_SetDialogueTopic(package->TESPackage_GetDialogueTopic());
     created2->SetDialogueNoHeadTrack(package->TESPackage_GetDialogueNoHeadtrack());
     FUN_008d8520()->Reset();
-    _g_thePlayer->FUN_005c8a30(created2);
+    pPlayer_View3->FUN_005c8a30(created2);
     FUN_008d8520()->Prepare(this);
     SetPackage(created2, 0, true);
     if (FUN_008d8520()->GetMode() != 1)
@@ -105473,7 +105473,7 @@ bool MatchActor::Actor_InitiateDialogueFromPackage(MatchPackage* package)
     EffectSetting_SetLight(partner3);
     if (!package->GetDialogueDoNotControlTarget() && !package->FUN_00672dd0())
     {
-        if (partner3 != _g_thePlayer && partner3 != this)
+        if (partner3 != pPlayer_View3 && partner3 != this)
         {
             partner3->FUN_008d8520()->Prepare(partner3);
             partner3->SetPackage(FUN_009344a0(), 0, true);
@@ -105481,7 +105481,7 @@ bool MatchActor::Actor_InitiateDialogueFromPackage(MatchPackage* package)
             partner3->FUN_008d8520()->Update(partner3, 1);
             partner3->EffectSetting_SetLight(this);
         }
-        else if (!partner3->IsReady(0) && partner3 != _g_thePlayer && partner3 != this)
+        else if (!partner3->IsReady(0) && partner3 != pPlayer_View3 && partner3 != this)
         {
             FUN_008d8520()->Update(this, 3);
             return true;
@@ -105847,7 +105847,7 @@ struct ActorAnimationView
     Animation* Actor_GetAnimation();
     void Actor_QueueReplacementLocomotion(bool abHurt, Animation* apAnim, const char* apSearchPath, FNVAnimationLink* apParent);
 };
-extern ActorAnimationView* DAT_011dea3c;
+extern ActorAnimationView* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 typedef FNVActorAppearance*(__thiscall* GetAppearanceCallback)(FNVActorProcess*);
 typedef int(__thiscall* ActorTestCallback)(ActorAnimationView*);
 typedef bool(__thiscall* ActorFlagCallback)(ActorAnimationView*, int);
@@ -105879,11 +105879,11 @@ void ActorAnimationView::Actor_QueueReplacementLocomotion(bool abHurt, Animation
         FUN_00406d30(pSlash8, 260 - (pSlash8 - modelPath), "\\Locomotion\\");
         if (abHurt)
             FUN_00406d50(pSlash8, 260 - (pSlash8 - modelPath), "Hurt\\");
-        else if ((void*)this == (void*)DAT_011dea3c && ((ActorAnimationView*)DAT_011dea3c)->GetByteAt7C6() && apSearchPath)
+        else if ((void*)this == (void*)pPlayer_View && ((ActorAnimationView*)pPlayer_View)->GetByteAt7C6() && apSearchPath)
             FUN_00406d50(pSlash8, 260 - (pSlash8 - modelPath), "Toddler\\");
         FUN_00406d50(pSlash8, 260 - (pSlash8 - modelPath), "IdleAnims");
         loadVariant5 = 0;
-        if ((void*)this == (void*)DAT_011dea3c)
+        if ((void*)this == (void*)pPlayer_View)
         {
             loadVariant5 = 12;
         }
@@ -106234,7 +106234,7 @@ struct Actor419
     ::NiAVObject* PlayerCharacter_GetCurrentNode();
     ::NiAVObject* Actor_GetProjectileNode();
 };
-extern "C" Actor419* g_thePlayer;
+extern "C" Actor419* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 ::NiAVObject* BSUtilities_GetObjectByName(::NiAVObject* root, const char* name);
 // Returns the cached projectile node from process, or finds it under the root node, caches it via SetProjectileNode and returns it.
 // @fnv 0x008be0a0
@@ -106253,7 +106253,7 @@ extern "C" Actor419* g_thePlayer;
         cached = process->GetProjectileNode();
         if (cached)
             return cached;
-        root5 = this == g_thePlayer ? g_thePlayer->PlayerCharacter_GetCurrentNode() : GetRootNode();
+        root5 = this == pPlayer_View2 ? pPlayer_View2->PlayerCharacter_GetCurrentNode() : GetRootNode();
         if (!root5)
             return 0;
         weaponA = Actor_GetCurrentWeapon();
@@ -106828,7 +106828,7 @@ class AlarmActorView
     void Actor_MurderAlarm(TESObjectREFR* apRef);
 };
 
-extern AlarmActorView* g_thePlayer;
+extern AlarmActorView* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // @fnv 0x008c09e0
 // src: XBOX_PDB 0x008c09e0
@@ -106843,17 +106843,17 @@ void AlarmActorView::Actor_MurderAlarm(TESObjectREFR* apRef)
     bool bFollower = false;
     if (pkHitActor && pkHitActor->FUN_00566950())
         bFollower = true;
-    if (apRef != (TESObjectREFR*)g_thePlayer && !bFollower)
+    if (apRef != (TESObjectREFR*)pPlayer_View2 && !bFollower)
         return;
 
     if (Actor_IsInCombatantFaction() && pkHitActor && pkHitActor->Actor_IsInCombatantFaction() || pkHitActor->IsIgnoringAlarms())
         return;
-    else if (pkHitActor && pkHitActor != g_thePlayer && pkHitActor->m_kAVOwner.GetActorValue(0x2a) >= 100 &&
+    else if (pkHitActor && pkHitActor != pPlayer_View2 && pkHitActor->m_kAVOwner.GetActorValue(0x2a) >= 100 &&
              pkHitActor->FUN_004997b0())
         return;
 
     FUN_009eb500_Alarm* pkAlarm = new FUN_009eb500_Alarm(4, this, apRef, 0, 0, 0);
-    g_thePlayer->AddToField(4, 1);
+    pPlayer_View2->AddToField(4, 1);
     BSFile_GetDevice()->AddOrCreateExtraItem(pkAlarm, DAT_011de7b8.FUN_00867da0());
     DAT_011e0e80.AddObjectToList(pkAlarm);
     pkAlarm->AddActor(this);
@@ -106904,7 +106904,7 @@ void AlarmActorView::Actor_MurderAlarm(TESObjectREFR* apRef)
         }
         if (pkAlarm->GetRaceListSize() > 0)
         {
-            g_thePlayer->Actor_IncrementMajorCrimes();
+            pPlayer_View2->Actor_IncrementMajorCrimes();
             Actor_AddFactionMajorCrime(true, true);
         }
     }
@@ -107512,7 +107512,7 @@ struct Info
     int off010;
     int off014;
 };
-extern Obj* DAT_011dea3c;
+extern Obj* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Obj DAT_011e0e80;
 int AiFormulas_GetActorDispositiontoTarget(int, int, int, int, int, int, int, int, int, int, bool);
 void FUN_005e58f0(int, Obj*, Obj*, float*);
@@ -107604,8 +107604,8 @@ int Obj::Actor_CalculateDisposition(Obj* arg, Info* info)
                 int slot21 = 0;
                 Obj* slot27 = 0;
                 int slot79 = 0;
-                if (slot13 == DAT_011dea3c->BGSSaveFormBuffer_GetForm())
-                    slot27 = DAT_011dea3c;
+                if (slot13 == pPlayer_View->BGSSaveFormBuffer_GetForm())
+                    slot27 = pPlayer_View;
                 else
                     slot27 = DAT_011e0e80.ProcessLists_GetActorRefInHigh(slot13, 0);
                 if (slot27)
@@ -108523,7 +108523,7 @@ class AHActor
     bool Actor_MoveToLow();
 };
 
-extern AHActor* DAT_011dea3c;
+extern AHActor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // @fnv 0x00882b90
 // src: COMMUNITY 0x00882b90
@@ -108561,10 +108561,10 @@ bool AHActor::Actor_MoveToLow()
         m_pkProcess->ResetPackage(this);
     }
     if (m_pkProcess && m_pkProcess->GetCurrentPackage() && m_pkProcess->GetCurrentPackage()->FUN_0041ca90() == 0x1c &&
-        m_pkProcess->GetFollowTarget() != (AHActor*)DAT_011dea3c)
+        m_pkProcess->GetFollowTarget() != (AHActor*)pPlayer_View)
         Actor_EndInterruptPackage(0);
     if (Actor_IsAlarmed() && !IsCommandedActor() &&
-        (!((AHActor*)DAT_011dea3c)->FUN_008d6f30() || !((AHActor*)DAT_011dea3c)->FUN_008d6f30()->FUN_00425fd0()))
+        (!((AHActor*)pPlayer_View)->FUN_008d6f30() || !((AHActor*)pPlayer_View)->FUN_008d6f30()->FUN_00425fd0()))
         Actor_EndInterruptPackage(0);
     int iOldLevel = m_pkProcess->FUN_0045cd60();
     Actor_DispelPermanentMagic();
@@ -108609,7 +108609,7 @@ bool AHActor::Actor_MoveToLow()
         if (bIsChild)
             Actor_HandleCombatProcessLevelChange(iOldLevel, 3);
         else if ((IsPersistent() && m_bUnk126) ||
-                 ((Actor_IsFollowing() || Actor_IsEscorterBehind()) && FUN_008d8520()->GetFollowTarget() == (AHActor*)DAT_011dea3c))
+                 ((Actor_IsFollowing() || Actor_IsEscorterBehind()) && FUN_008d8520()->GetFollowTarget() == (AHActor*)pPlayer_View))
         {
             m_pkProcess->BaseProcess_SetLastTimeProcessed(DAT_011de7b8.FUN_00867da0() - 1.0);
             DAT_011e0e80.ProcessLists_RemoveReference(this, 3);
@@ -110421,7 +110421,7 @@ struct xMid
 };
 
 struct xActor;
-extern xActor* xg_player_11dea3c;
+extern xActor* pPlayer_View18; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 struct xActor
 {
     char m_auiShapeKeys[0x68];
@@ -110457,7 +110457,7 @@ bool xActor::Actor_LineOfSight(const xP3& arLocation, bool abUseEyeLevel, bool a
     xNode* NODE = 0;
     xBase* BASE = FUN_004181e0();
     void* RACE = BASE->FUN_180();
-    if (RACE && this != xg_player_11dea3c)
+    if (RACE && this != pPlayer_View18)
         NODE = m_68->FUN_6d4();
     if (NODE)
         vPos = *xFUN_0045bb80(NODE);
@@ -110601,7 +110601,7 @@ class Controller
     int FUN_0045cd60();
 };
 
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 bool Interface_IsInMenuMode();
 
@@ -110609,14 +110609,14 @@ bool Interface_IsInMenuMode();
 
 } // namespace s88c790
 
-// Calls m_pBaseProcess->Start, or FUN_0088d7d0 if there is no controller, FUN_0045cd60() > 1, or this is DAT_011dea3c and FUN_00702360() is true.
+// Calls m_pBaseProcess->Start, or FUN_0088d7d0 if there is no controller, FUN_0045cd60() > 1, or this is pPlayer_View and FUN_00702360() is true.
 // @fnv 0x0088c790
 // src: XBOX_PDB 0x0088c790
 // pdb: Actor::QueueUnEquipObject | Actor.obj | retail, upstream name already matches, high
 // pdb params: apObject, aiNumber, apExtra, abForceUnequip, abEquipCalling, abPlayPickUpSounds
 void ::Actor::QueueUnEquipObject(int apObject, int aiNumber, int apExtra, bool abForceUnequip, bool abEquipCalling, bool abPlayPickUpSounds)
 {
-    if (!pCurrentProcess || pCurrentProcess->FUN_0045cd60() > 1 || (this == s88c790::DAT_011dea3c && s88c790::Interface_IsInMenuMode()))
+    if (!pCurrentProcess || pCurrentProcess->FUN_0045cd60() > 1 || (this == s88c790::pPlayer_View && s88c790::Interface_IsInMenuMode()))
         Actor_UnEquipObject(apObject, aiNumber, apExtra, abForceUnequip, abEquipCalling, abPlayPickUpSounds);
     else
         reinterpret_cast<s88c790::Controller*>(pCurrentProcess)->Start(this, 0, apObject, aiNumber, apExtra, 0, 0, 0, abForceUnequip, abEquipCalling, abPlayPickUpSounds);
@@ -110675,7 +110675,7 @@ struct Target
     int FUN_0044ddc0();
 };
 
-extern Player* DAT_011dea3c;
+extern Player* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 bool Main_GetSceneIsComplex();
 float FUN_0048ebc0(int apForm, bool abIsHardcore);
@@ -110703,7 +110703,7 @@ int ::Actor::GetBootWeight(::Target* pItem)
     }
     else if (pItem)
     {
-        iResult = (int)s891be0::FUN_0048ebc0(reinterpret_cast<s891be0::Target*>(pItem)->FUN_0044ddc0(), s891be0::DAT_011dea3c->PlayerCharacter_IsHardcore());
+        iResult = (int)s891be0::FUN_0048ebc0(reinterpret_cast<s891be0::Target*>(pItem)->FUN_0044ddc0(), s891be0::pPlayer_View->PlayerCharacter_IsHardcore());
     }
     return iResult;
 }
@@ -111310,7 +111310,7 @@ TESObjectCELL* FUN_00575dc0_child::TESChildCell_GetSaveParentCell()
     return cell;
 }
 
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 struct ProcessSub
 {
@@ -111800,7 +111800,7 @@ void Actor_Target::Actor_PutCreatedPackage(::TESPackage* apPack, bool abTempPack
                 ->vfunc_1e4(((BaseProcessView*)this->pCurrentProcess)->vfunc_1e0() * -1.0);
             ((BaseProcessView*)this->pCurrentProcess)->vfunc_214();
             ((BaseProcessView*)this->pCurrentProcess)->vfunc_294(this);
-            ((BaseProcessView*)this->pCurrentProcess)->vfunc_628(g_thePlayer);
+            ((BaseProcessView*)this->pCurrentProcess)->vfunc_628(pPlayer_View2);
         }
 
         if (!apPack || apPack->GetPackType() != 0x12)
@@ -112090,7 +112090,7 @@ struct ActorTarget : public Actor
 // pdb locals: plist, pmod, idisposition, iremainder, inum
 void ActorTarget::Actor_ModDisposition(Actor* target, float amount)
 {
-    if (target == g_thePlayer)
+    if (target == pPlayer_View2)
     {
         ActorListEntry* newItem;
         BSSimpleList<ActorListEntry*>* node = &DispModifierList;
@@ -113630,7 +113630,7 @@ extern int DAT_0118a838[];
 // pdb locals: pfilelist, pbase, eweapontype, panim, pprocess, ppath, pslash
 void InitActor::Actor_ResetLoadedAnimations()
 {
-    if (this != g_thePlayer && GetNiNode())
+    if (this != pPlayer_View2 && GetNiNode())
     {
         if (AILinearTaskThreadManager_ShouldQueue3DTask())
         {
@@ -114245,7 +114245,7 @@ void PC_00891190::Actor_UpdateWeaponConditionEffects(bool abForce)
             {
                 BGSDestructibleObjectForm_UpdateDamageStageNodes(pWeaponNode->GetControllers(), iVal);
             }
-            NiNode* pSortAdjustNode = (this == g_thePlayer) ? ((PC_00891190*)g_thePlayer)->GetNode(false) : GetNiNode();
+            NiNode* pSortAdjustNode = (this == pPlayer_View2) ? ((PC_00891190*)pPlayer_View2)->GetNode(false) : GetNiNode();
             ::NiAVObject* pObj1 = BSUtilities_GetObjectByName_004ade00(pSortAdjustNode, FixedStrings_QWeapon());
             if (pObj1)
             {
@@ -114256,9 +114256,9 @@ void PC_00891190::Actor_UpdateWeaponConditionEffects(bool abForce)
             {
                 BGSDestructibleObjectForm_UpdateDamageStageNodes(pObj1, iVal);
             }
-            if (this == g_thePlayer)
+            if (this == pPlayer_View2)
             {
-                pSortAdjustNode = ((PC_00891190*)g_thePlayer)->GetNode(true);
+                pSortAdjustNode = ((PC_00891190*)pPlayer_View2)->GetNode(true);
                 pObj1 = BSUtilities_GetObjectByName_004ade00(pSortAdjustNode, FixedStrings_QWeapon());
                 if (pObj1)
                 {
@@ -115408,7 +115408,7 @@ void ActorWorker::Actor_UpdateCombat()
             }
         }
         if (!((Actor_helpers::Dummy*)this)->Actor_IsRestrained() &&
-            (var_8 != g_thePlayer || !((FUN_005a03f0_obj*)g_thePlayer)->FUN_005a03f0(1)))
+            (var_8 != pPlayer_View2 || !((FUN_005a03f0_obj*)pPlayer_View2)->FUN_005a03f0(1)))
         {
             if (var_8)
             {
@@ -115419,11 +115419,11 @@ void ActorWorker::Actor_UpdateCombat()
                     return;
                 }
             }
-            if (var_8 == g_thePlayer)
+            if (var_8 == pPlayer_View2)
             {
-                if (((MyOuter88230*)g_thePlayer)->Actor_GetDetectionLevel((int)this) > 0)
+                if (((MyOuter88230*)pPlayer_View2)->Actor_GetDetectionLevel((int)this) > 0)
                 {
-                    ((ActorWorker*)g_thePlayer)->PlayerCharacter_AddActorToPlayerCombatList(this);
+                    ((ActorWorker*)pPlayer_View2)->PlayerCharacter_AddActorToPlayerCombatList(this);
                 }
             }
             if (var_4->CombatController_IsTargetUndetectable())
@@ -116326,11 +116326,11 @@ int ActorMethods::Actor_GetDetectionLevelAgainstActor(bool abRunFormula, ActorMe
     *abLineofSight = false;
     float perk = 0.0f;
     ApplyPerkModifiers(0x45, this, &perk);
-    if (TESObjectREFR_GetDistanceFromReference((ActorMethods*)g_thePlayer, 0, 0) >= 8192.0 ||
-        apActor->TESObjectREFR_GetDistanceFromReference((ActorMethods*)g_thePlayer, 0, 0) >= 8192.0)
+    if (TESObjectREFR_GetDistanceFromReference((ActorMethods*)pPlayer_View2, 0, 0) >= 8192.0 ||
+        apActor->TESObjectREFR_GetDistanceFromReference((ActorMethods*)pPlayer_View2, 0, 0) >= 8192.0)
         return -100;
-    if (apActor->IsPlayerTeammate() && !apActor->Actor_IsInCombat() && ((ActorMethods*)g_thePlayer)->IsSneaking() &&
-        !((ActorMethods*)g_thePlayer)->Actor_IsInCombat())
+    if (apActor->IsPlayerTeammate() && !apActor->Actor_IsInCombat() && ((ActorMethods*)pPlayer_View2)->IsSneaking() &&
+        !((ActorMethods*)pPlayer_View2)->Actor_IsInCombat())
         return -100;
     DetectionViewData* score = ((Process*)GetProcess())->Detection(apActor, false);
     if (score)
@@ -116453,7 +116453,7 @@ int ActorMethods::Actor_GetDetectionLevelAgainstActor(bool abRunFormula, ActorMe
             value4 = (int)((ActorAVView*)apActor)->values.FUN_0066ef50(42);
             if (apActor->IsPlayerTeammate())
             {
-                int playerSneak = (int)((ActorAVView*)g_thePlayer)->values.FUN_0066ef50(42);
+                int playerSneak = (int)((ActorAVView*)pPlayer_View2)->values.FUN_0066ef50(42);
                 if (playerSneak > value4)
                     value4 = playerSneak;
             }
@@ -116462,8 +116462,8 @@ int ActorMethods::Actor_GetDetectionLevelAgainstActor(bool abRunFormula, ActorMe
                 apActor->GetActorValue((ActorValue::Index)49) > 0)
                 objectB = true;
             if (apActor->IsPlayerTeammate() &&
-                (((ActorMethods*)g_thePlayer)->GetCurrentActorValue((ActorValue::Index)48) > 0.0 ||
-                 ((ActorMethods*)g_thePlayer)->GetActorValue((ActorValue::Index)49) > 0))
+                (((ActorMethods*)pPlayer_View2)->GetCurrentActorValue((ActorValue::Index)48) > 0.0 ||
+                 ((ActorMethods*)pPlayer_View2)->GetActorValue((ActorValue::Index)49) > 0))
                 objectB = true;
             value9 = 0;
             resultA = AiFormulas_GetActorDetectionSize(GetActorHeight());
@@ -116492,7 +116492,7 @@ int ActorMethods::Actor_GetDetectionLevelAgainstActor(bool abRunFormula, ActorMe
             cached = ComputeDamageResult(valueX, value4, result5, indexX, current2, currentVal, value9, objectB, value5,
                                   state6, result4, object5, object2, state8, value7, resultA, index7, stateB,
                                   (int)result3, &state_2, &resultTmp, &result_, targetX, valueTmp, result6);
-            if (!abRunFormula || abattacked || this == g_thePlayer)
+            if (!abRunFormula || abattacked || this == pPlayer_View2)
             {
                 int resultMode = 0;
                 if (cached > 0)
@@ -117365,7 +117365,7 @@ void ActorHitOwner::Actor_TriggerPain(bool abVoice, bool abBlur)
         fHitCooldown > pProcess->HighProcess_GetVoiceTimer() - *(float*)DAT_011d0694.Float())
         return;
     pProcess->HighProcess_SetVoiceTimer(fHitCooldown + *(float*)DAT_011d0694.Float());
-    if ((void*)this == (void*)g_thePlayer)
+    if ((void*)this == (void*)pPlayer_View2)
     {
         if (abBlur && !((VatsQuery*)&DAT_011f2250)->FUN_0044ddc0())
             FUN_005299a0(TESImageSpaceModifier_GetGetHit(), *(float*)DAT_011cf834.Float(), 0);
@@ -118398,12 +118398,12 @@ void ResetActor::Actor_FinishInitLoadGameTES(int a, int b)
         {
             model = MagicProjectile_Clone3D(copyModel);
             ResetAnimation* animation = 0;
-            if (reinterpret_cast<Actor*>(this) == g_thePlayer)
+            if (reinterpret_cast<Actor*>(this) == pPlayer_View2)
             {
-                if (reinterpret_cast<ResetPlayer*>(g_thePlayer)->PlayerCharacter_Is3rdPerson())
-                    animation = reinterpret_cast<ResetPlayer*>(g_thePlayer)->GetAnimation(false);
+                if (reinterpret_cast<ResetPlayer*>(pPlayer_View2)->PlayerCharacter_Is3rdPerson())
+                    animation = reinterpret_cast<ResetPlayer*>(pPlayer_View2)->GetAnimation(false);
                 else
-                    animation = reinterpret_cast<ResetPlayer*>(g_thePlayer)->GetAnimation(true);
+                    animation = reinterpret_cast<ResetPlayer*>(pPlayer_View2)->GetAnimation(true);
             }
             else
                 animation = reinterpret_cast<ResetAnimation*>(Actor_GetAnimation());
@@ -118441,7 +118441,7 @@ void ResetActor::Actor_FinishInitLoadGameTES(int a, int b)
             face->SetFlags(true, true);
     }
     reinterpret_cast<ResetActorVirtual*>(this)->FinishUpdate();
-    if (reinterpret_cast<Actor*>(this) != g_thePlayer && GameSettingCollection_File() != 2 && GameSettingCollection_File() != 1)
+    if (reinterpret_cast<Actor*>(this) != pPlayer_View2 && GameSettingCollection_File() != 2 && GameSettingCollection_File() != 1)
     {
         ResetAnimation* otherAnimation = reinterpret_cast<ResetAnimation*>(Actor_GetAnimation());
         if (otherAnimation && !otherAnimation->Animation_GroupLoaded(3))
@@ -118901,7 +118901,7 @@ bool ActorShell::Actor_GetShouldHelp(Actor* apActor)
         return true;
     if (IsPlayerTeammate())
     {
-        if (apActor == g_thePlayer)
+        if (apActor == pPlayer_View2)
         {
             if (IsInCombatWithPlayerFlag())
                 return false;
@@ -118910,14 +118910,14 @@ bool ActorShell::Actor_GetShouldHelp(Actor* apActor)
         }
         else if (((ActorShell*)apActor)->IsHostileCheck())
         {
-            if (((ActorShell*)apActor)->IsHostileToward(g_thePlayer) || ((ActorShell*)apActor)->IsHostileToward(this))
+            if (((ActorShell*)apActor)->IsHostileToward(pPlayer_View2) || ((ActorShell*)apActor)->IsHostileToward(this))
                 return false;
         }
-        return ((ActorShell*)g_thePlayer)->Actor_GetShouldHelp(apActor);
+        return ((ActorShell*)pPlayer_View2)->Actor_GetShouldHelp(apActor);
     }
     else if (apActor->IsPlayerTeammate())
     {
-        return Actor_GetShouldHelp(g_thePlayer);
+        return Actor_GetShouldHelp(pPlayer_View2);
     }
     if (((ActorShell*)apActor)->GetDispositionKind() == 3)
         return false;
@@ -118971,12 +118971,12 @@ int C_008b2b60::Actor_GetIronSightsAttack(Animation* apAnim, int aeAttack, FUN_0
         if (apWeapon->Projectile_GetDistanceMoved() <= _gModifierZero)
             return aeAttack;
     }
-    if (apAnim == ((PC_Anim*)g_thePlayer)->GetAnimation(1) &&
+    if (apAnim == ((PC_Anim*)pPlayer_View2)->GetAnimation(1) &&
         (apWeapon == 0 || ((FUN_008b2bf0_Class*)apWeapon)->TESObjectWEAP_GetUse1PISAnims()))
     {
         return aeAttack + 3;
     }
-    else if (apAnim != ((PC_Anim*)g_thePlayer)->GetAnimation(1) &&
+    else if (apAnim != ((PC_Anim*)pPlayer_View2)->GetAnimation(1) &&
              (apWeapon == 0 || ((Ref_008b2c10*)apWeapon)->IsNotFlag12C()))
     {
         return aeAttack + 3;
@@ -119450,7 +119450,7 @@ void __cdecl Actor_ConditionModifiedCallback(ActorValueOwner* apActor, int aiWhi
                         case 28:
                         case 29:
                         case 30:
-                            if (actor == g_thePlayer)
+                            if (actor == pPlayer_View2)
                                 RefreshEntryByID(aiWhich);
                             break;
                         }
@@ -119481,7 +119481,7 @@ void __cdecl Actor_ConditionModifiedCallback(ActorValueOwner* apActor, int aiWhi
                         case 28:
                         case 29:
                         case 30:
-                            if (crippled && actor != g_thePlayer && cause == g_thePlayer &&
+                            if (crippled && actor != pPlayer_View2 && cause == pPlayer_View2 &&
                                 !((CallbackActorVT*)actor)->IsSpecial(0) && HUDMainMenu_pme)
                             {
                                 char partName[200];
@@ -120032,13 +120032,13 @@ struct AlarmHost
 void AlarmHost::Actor_AttackAlarm(TESObjectREFR* apRef, bool abMinor, int bModdispthis)
 {
     char pItem[300];
-    if (apRef != (TESObjectREFR*)g_thePlayer || IsExcluded())
+    if (apRef != (TESObjectREFR*)pPlayer_View2 || IsExcluded())
         return;
     AlarmHost* time = (AlarmHost*)dynamic_cast<Actor*>(apRef);
     if ((Actor_IsInCombatantFaction() && time && time->Actor_IsInCombatantFaction()) || time->IsDisabled())
         return;
     AlarmEventBase* extra = new FUN_009eb500(3, this, apRef, 0, 0, 0);
-    ((AlarmHost*)g_thePlayer)->AddToField(3, 1);
+    ((AlarmHost*)pPlayer_View2)->AddToField(3, 1);
     AlarmList* kSound = DAT_011e0e80.ProcessLists_SendCrimetoHighList(extra);
     AlarmList* flags = kSound;
     BSFile_GetDevice()->AddOrCreateExtraItem(extra, DAT_011de7b8.FUN_00867da0());
@@ -120093,7 +120093,7 @@ void AlarmHost::Actor_AttackAlarm(TESObjectREFR* apRef, bool abMinor, int bModdi
         }
         else if (!abMinor)
         {
-            ((AlarmHost*)g_thePlayer)->Actor_IncrementMajorCrimes();
+            ((AlarmHost*)pPlayer_View2)->Actor_IncrementMajorCrimes();
             Actor_AddFactionMajorCrime(true, 0);
         }
         else
@@ -120602,9 +120602,9 @@ void ActorStub::Actor_StartCastImpl()
     bool ok = CanCast(GetQueuedItem(), false, &effect, 0);
     if (!ok)
     {
-        if ((void*)this == g_thePlayer)
+        if ((void*)this == pPlayer_View2)
         {
-            ((PlayerStub*)g_thePlayer)->NotifyEffect(GetFormIDStub(EffectItemList_GetAssociatedSkill(&GetQueuedItem()->list)));
+            ((PlayerStub*)pPlayer_View2)->NotifyEffect(GetFormIDStub(EffectItemList_GetAssociatedSkill(&GetQueuedItem()->list)));
             QueueUIMessage(GetQueuedItem()->MagicItem_GetCannotCastString(effect), 0, 0, 0, 2.0f, false);
         }
     }
@@ -122438,7 +122438,7 @@ extern "C" const char DAT_01084918;
 extern "C" const double DAT_01012060, DAT_01011588, DAT_01016ff0;
 extern const float DAT_0101e340, DAT_0101e570, DAT_01030ff0, DAT_01075a9c, DAT_010162c0, DAT_010231a0, DAT_0101e574,
     DAT_01017b78;
-extern EActor* _g_thePlayer;
+extern EActor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern ESave* BGSSaveLoadGlobalDataWorldspacePtr;
 extern MSetting g_011df780, originalRuntimeFloatSetting642, originalRuntimeFloatSetting746;
 extern MTES* g_TES;
@@ -122477,7 +122477,7 @@ void EActor::Actor_CreateBlood(float afDamage, ERequest* apHitData)
     int kind = apHitData->kind;
     if (Actor_HasBlood() && afDamage > DAT_01012060)
     {
-        if (this == _g_thePlayer)
+        if (this == pPlayer_View3)
         {
             int identifier = ComputeScaledSettingSum(apHitData->duration);
             if (identifier > 0)
@@ -124406,7 +124406,7 @@ extern "C" void __cdecl AddTimedEntry(HActor*, int);
 extern "C" unsigned int __cdecl FUN_00944460(int, int);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 extern "C" float __cdecl RandomFloat(float, float);
-extern HActor* DAT_011dea3c;
+extern HActor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern HWeapon* DAT_011ca278;
 struct HPartName
 {
@@ -124515,7 +124515,7 @@ void HActor::Actor_HitMe(HHit* apData, signed char cMeleeEffect)
     else if (!(apData->flags & 0x2000))
         melee = true;
     bool critical = apData->flags & 4;
-    if (apData->attacker == DAT_011dea3c && !vf22c(0) && critical && !FUN_00566950())
+    if (apData->attacker == pPlayer_View && !vf22c(0) && critical && !FUN_00566950())
     {
         HBase* base = BGSSaveFormBuffer_GetForm();
         if (TESObjectREFR_IsLeveledCreature())
@@ -124571,9 +124571,9 @@ void HActor::Actor_HitMe(HHit* apData, signed char cMeleeEffect)
                 Interface_PrintLine(DAT_01084c68, apData->attacker->TESObjectREFR_GetFullName(), TESObjectREFR_GetFullName(), limbDamage, avo.vf0c(0x16),
                              FUN_0066e950(0x16));
         }
-        if (apData->attacker == DAT_011dea3c)
+        if (apData->attacker == pPlayer_View)
             FUN_007038b0(this);
-        if (apData->attacker == DAT_011dea3c)
+        if (apData->attacker == pPlayer_View)
         {
             if (alive && !FUN_00566950())
             {
@@ -124583,14 +124583,14 @@ void HActor::Actor_HitMe(HHit* apData, signed char cMeleeEffect)
                 HBase* base = BGSSaveFormBuffer_GetForm();
                 if (TESObjectREFR_IsLeveledCreature())
                     base = BSFile_GetDevice()->ExtraDataList_GetLevCreaTemplate();
-                if (this != DAT_011dea3c)
+                if (this != pPlayer_View)
                     FUN_005f5950(8, BSMAX_00647b70((int)damage, 1), base, apData->weapon, DAT_01196dac[apData->part].name,
                                  (unsigned short)(apData->weapon ? apData->weapon->GetUnk15C() : skill), weaponType);
                 FUN_005f5950(3, 1, base, apData->weapon, DAT_01196dac[apData->part].name, 0, weaponType);
             }
             if (melee)
             {
-                HSequence* sequence = DAT_011dea3c->FUN_008d8520()->vf3e8();
+                HSequence* sequence = pPlayer_View->FUN_008d8520()->vf3e8();
                 if (sequence)
                 {
                     HGroup* group = sequence->FUN_0048f7f0();
@@ -124664,8 +124664,8 @@ void HActor::Actor_HitMe(HHit* apData, signed char cMeleeEffect)
             if (apData->attacker)
             {
                 HWeapon* playerWeapon = 0;
-                if (DAT_011dea3c && DAT_011dea3c->FUN_008d8520() && DAT_011dea3c->FUN_008d8520()->vf148())
-                    playerWeapon = DAT_011dea3c->FUN_008d8520()->vf148()->FUN_0044ddc0();
+                if (pPlayer_View && pPlayer_View->FUN_008d8520() && pPlayer_View->FUN_008d8520()->vf148())
+                    playerWeapon = pPlayer_View->FUN_008d8520()->vf148()->FUN_0044ddc0();
                 if (playerWeapon && playerWeapon->GetUnk15C() == 0x22 && damageResult)
                 {
                     float chance = 0.0f;
@@ -124866,14 +124866,14 @@ void HActor::Actor_HitMe(HHit* apData, signed char cMeleeEffect)
                     if (avo.vf0c(limbIndex) <= 0.0)
                     {
                         Actor_DismemberLimbs(apData, sourceForm, category);
-                        if (apData->attacker == DAT_011dea3c && alive && !FUN_00566950())
+                        if (apData->attacker == pPlayer_View && alive && !FUN_00566950())
                             FUN_004d5c60(0x24);
                     }
                 }
                 else
                 {
                     Actor_DismemberLimbs(apData, sourceForm, category);
-                    if (apData->attacker == DAT_011dea3c && alive && !FUN_00566950())
+                    if (apData->attacker == pPlayer_View && alive && !FUN_00566950())
                         FUN_004d5c60(0x24);
                 }
             }
@@ -124888,7 +124888,7 @@ void HActor::Actor_HitMe(HHit* apData, signed char cMeleeEffect)
                 HAnimation* animation = vf1e4();
                 if (idle && animation && !animation->HasIdleForm(idle))
                 {
-                    if (this == DAT_011dea3c)
+                    if (this == pPlayer_View)
                     {
                         animation->Animation_SpecialIdleAuto(idle, this, idle->GetFlagsMasked(), 2);
                         ((HVats*)&DAT_011f2250)->QuitVATSPlayback(false, false);
@@ -124943,7 +124943,7 @@ void HActor::Actor_HitMe(HHit* apData, signed char cMeleeEffect)
                 if (!apData->source || allow)
                     apData->attacker->UpdateAnimState();
             }
-            if (this == DAT_011dea3c)
+            if (this == pPlayer_View)
             {
                 if (!((HVats*)&DAT_011f2250)->FUN_0044ddc0())
                     FUN_005299a0(TESImageSpaceModifier_GetGetHit(), *DAT_011cf834.Setting_Float_00403e20(), 0);
@@ -124954,7 +124954,7 @@ void HActor::Actor_HitMe(HHit* apData, signed char cMeleeEffect)
                                         (int)(*DAT_011cfeac.Setting_Float_00403e20() * 1000.0), 0, 0, 0, 0);
                 }
             }
-            else if (apData->attacker == DAT_011dea3c && !apData->source && !Interface_IsInMenuMode())
+            else if (apData->attacker == pPlayer_View && !apData->source && !Interface_IsInMenuMode())
             {
                 HInput* input = DAT_011dea0c->Main_GetControls();
                 input->Controls_Rumble(*DAT_011d1008.Setting_Float_00403e20(), *DAT_011d1008.Setting_Float_00403e20(),
@@ -125051,7 +125051,7 @@ void HActor::Actor_HitMe(HHit* apData, signed char cMeleeEffect)
             }
             else
                 FUN_004537b0()->TaskQueueInterface_QueueActorCreateBlood(this, apData);
-            if (this == DAT_011dea3c)
+            if (this == pPlayer_View)
             {
                 if (apData->attacker && !((HVats*)&DAT_011f2250)->FUN_0044ddc0())
                     FUN_005299a0(TESImageSpaceModifier_GetGetHit(), *DAT_011cf834.Setting_Float_00403e20(), apData->attacker->vf1d0());
@@ -125062,7 +125062,7 @@ void HActor::Actor_HitMe(HHit* apData, signed char cMeleeEffect)
                                         (int)(*DAT_011d0acc.Setting_Float_00403e20() * 1000.0), 0, 0, 0, 0);
                 }
             }
-            else if (apData->attacker == DAT_011dea3c && !apData->source && !Interface_IsInMenuMode())
+            else if (apData->attacker == pPlayer_View && !apData->source && !Interface_IsInMenuMode())
             {
                 HInput* input = DAT_011dea0c->Main_GetControls();
                 if (!((HVats*)&DAT_011f2250)->VATS_IsInVats())
@@ -125101,7 +125101,7 @@ void HActor::Actor_HitMe(HHit* apData, signed char cMeleeEffect)
         HBase* base = BGSSaveFormBuffer_GetForm();
         if (TESObjectREFR_IsLeveledCreature())
             base = BSFile_GetDevice()->ExtraDataList_GetLevCreaTemplate();
-        if (apData->attacker == DAT_011dea3c && !FUN_00566950())
+        if (apData->attacker == pPlayer_View && !FUN_00566950())
         {
             if (crippled)
                 FUN_005f5950(3, 1, base, apData->weapon, DAT_01196dac[apData->part].name, 3, weaponType);
@@ -126042,7 +126042,7 @@ struct SelWorld
     SelNode* TES_Pick(SelRay*);
 };
 extern SelWorld* DAT_011dea10;
-extern SelActor* DAT_011dea3c;
+extern SelActor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern bool DAT_011e07b8;
 extern int DAT_011a59f0;
 bool FUN_00888960();
@@ -127318,12 +127318,12 @@ void SelActor::PlayerCharacter_UpdateAutoAimActor()
     {
         actor = DAT_011e0e80.FUN_00717e50(index)->ProcessArray_GetItem();
         if (actor && actor->IsActor() && !actor->IsDead(false) && !actor->FUN_00931850() && actor->GetSceneNode() &&
-            DAT_011dea3c->PlayerCharacter_IsActorPerceived(actor))
+            pPlayer_View->PlayerCharacter_IsActorPerceived(actor))
         {
             SelActor* ref = actor;
             SelPoint delta = ref->GetPosition() - GetPosition();
             float distance = delta.FUN_00457990();
-            unsigned char active = DAT_011dea3c->PlayerCharacter_IsActorPerceived(actor)->active;
+            unsigned char active = pPlayer_View->PlayerCharacter_IsActorPerceived(actor)->active;
             if (distance < maxDistance)
             {
                 SelPoint lower, upper, lower2, upper2;
@@ -127344,7 +127344,7 @@ void SelActor::PlayerCharacter_UpdateAutoAimActor()
                     visible = false;
                 else if (lower2.y > reinterpret_cast<const float*>(&screenRange)[1] && upper2.y > reinterpret_cast<const float*>(&screenRange)[1])
                     visible = false;
-                if (visible && DAT_011dea3c->Actor_LineOfSight(0, ref, 1, 0, 0))
+                if (visible && pPlayer_View->Actor_LineOfSight(0, ref, 1, 0, 0))
                 {
                     nearbyTarget = ref;
                     if (active)
@@ -127429,7 +127429,7 @@ void SelActor::PlayerCharacter_UpdateAutoAimActor()
     {
         SelNode* root = ((SelActor*)DAT_011f21cc)->GetSceneNode();
         float distance =
-            (((SelActor*)DAT_011f21cc)->GetSceneNode()->NiAVObject_GetWorldTranslate() - DAT_011dea3c->GetSceneNode()->NiAVObject_GetWorldTranslate())
+            (((SelActor*)DAT_011f21cc)->GetSceneNode()->NiAVObject_GetWorldTranslate() - pPlayer_View->GetSceneNode()->NiAVObject_GetWorldTranslate())
                 .FUN_00457990() +
             128.0;
         SelPoint start, direction;
@@ -129042,7 +129042,7 @@ ActorUpdateShadow* __cdecl xGetShadowNode(int aiArg);
 void __cdecl xSetUpdating(unsigned char acArg);
 void __fastcall xFreeIdle(ActorUpdateAnim* apAnim);
 extern ActorUpdateLock xkActorLock;
-extern ActorUpdateActor* xpPlayer;
+extern ActorUpdateActor* pPlayer_View4; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xpPlayer)
 extern int xpCameraA;
 extern int xpCameraB;
 extern const ActorUpdatePt3 xkUp;
@@ -129090,27 +129090,27 @@ void ActorUpdateActor::Actor_Update(float afDelta)
         goto Done;
     }
     Prepare();
-    if (this != xpPlayer && kAV.GetAVBase(0x33) > 0 && GetAnimation())
+    if (this != pPlayer_View4 && kAV.GetAVBase(0x33) > 0 && GetAnimation())
     {
         GetAnimation()->SetSpeed(1.0f / *xsAnimSpeed.Float());
     }
-    else if (this != xpPlayer && GetAnimation())
+    else if (this != pPlayer_View4 && GetAnimation())
     {
         GetAnimation()->SetSpeed(1.0f);
     }
-    qpTd = this == xpPlayer && !xpPlayer->IsFirstPerson();
+    qpTd = this == pPlayer_View4 && !pPlayer_View4->IsFirstPerson();
     qfTOqo = GetCharCtrl();
     if (qfTOqo)
     {
-        if (this != xpPlayer)
+        if (this != pPlayer_View4)
         {
             ActorUpdatePt3 qJDuOZ;
-            if (xpPlayer->IsFirstPerson() && xpCameraA)
+            if (pPlayer_View4->IsFirstPerson() && xpCameraA)
                 qJDuOZ = *xGetCameraPos(xpCameraA);
             else if (xpCameraB)
                 qJDuOZ = *xGetCameraPos(xpCameraB);
             else
-                qJDuOZ = *xpPlayer->GetPos2() + xScaledDir(xpPlayer->GetCameraDist(), xkUp);
+                qJDuOZ = *pPlayer_View4->GetPos2() + xScaledDir(pPlayer_View4->GetCameraDist(), xkUp);
             qfTOqo->SetTarget(qJDuOZ, qpqRa);
         }
         bool qxQHW = false;
@@ -129146,7 +129146,7 @@ void ActorUpdateActor::Actor_Update(float afDelta)
         {
             if (IsPlayerTeammate())
             {
-                if (!xpPlayer || !xpPlayer->IsSneakingMode(0))
+                if (!pPlayer_View4 || !pPlayer_View4->IsSneakingMode(0))
                     pProcess->ResetSit();
                 if (pProcess->GetSitTime() <= 0.0)
                 {
@@ -129178,10 +129178,10 @@ void ActorUpdateActor::Actor_Update(float afDelta)
                 if (qbGYp->IsAutomatic() && qrEZrs->GetSeq(4) && qrEZrs->GetSeq(4)->GetAnimGroup()->IsLooping() &&
                     qrEZrs->GetSeq(4)->GetState() == 1)
                 {
-                    if (this == xpPlayer)
+                    if (this == pPlayer_View4)
                     {
-                        xpPlayer->GetAnimationP(true)->BlendOut(4, false);
-                        xpPlayer->GetAnimationP(false)->BlendOut(4, false);
+                        pPlayer_View4->GetAnimationP(true)->BlendOut(4, false);
+                        pPlayer_View4->GetAnimationP(false)->BlendOut(4, false);
                     }
                     else
                     {
@@ -129200,8 +129200,8 @@ void ActorUpdateActor::Actor_Update(float afDelta)
                 ActorUpdateNode* qAhbO = GetWeaponNode();
                 qAhbO = !qAhbO ? Get3D() : qAhbO;
                 int qArxcFu = xGetSoundFlags(qbGYp->GetSoundByEditorID()->GetData().iFlags);
-                int qbfQdhM = this == xpPlayer ? 0x8000001 : 2;
-                if (this == xpPlayer && !xIsHardcore(xpPlayer))
+                int qbfQdhM = this == pPlayer_View4 ? 0x8000001 : 2;
+                if (this == pPlayer_View4 && !xIsHardcore(pPlayer_View4))
                     qbfQdhM |= 0x40000;
                 qbfQdhM |= 0x10000;
                 qvyWyw = ActorUpdateAudio::GetSingleton()->GetSoundHandleByFilePath(
@@ -129217,7 +129217,7 @@ void ActorUpdateActor::Actor_Update(float afDelta)
             GetExtraList()->SetWeaponSound(&qvyWyw);
         }
     }
-    if (this != xpPlayer)
+    if (this != pPlayer_View4)
     {
         ActorUpdatePackage* qAXSCg = 0;
         if (pProcess)
@@ -129227,7 +129227,7 @@ void ActorUpdateActor::Actor_Update(float afDelta)
             if ((!qAXSCg || (qAXSCg->GetType() != 8 && qAXSCg->GetType() != 0x10)) && IsAlerted())
                 SetAlert(false);
             if (SetFollowing() || (qAXSCg && qAXSCg->IsCombat()) ||
-                (IsPlayerTeammate() && xpPlayer->IsSneaking() && xpPlayer->IsDetected(this)))
+                (IsPlayerTeammate() && pPlayer_View4->IsSneaking() && pPlayer_View4->IsDetected(this)))
             {
                 if (!IsSneaking())
                     UpdateAlert();
@@ -129252,7 +129252,7 @@ void ActorUpdateActor::Actor_Update(float afDelta)
     if (qpTd)
     {
         qpqRa->GetTransformScale(GetPos2());
-        xpPlayer->UpdatePlayer3D();
+        pPlayer_View4->UpdatePlayer3D();
     }
     else
     {
@@ -129304,7 +129304,7 @@ void ActorUpdateActor::Actor_Update(float afDelta)
                     }
                     qrUCJDN = 0.0f;
                 }
-                else if (this != xpPlayer)
+                else if (this != pPlayer_View4)
                 {
                     if (qrUCJDN > qBLsiu)
                         qrUCJDN = qBLsiu;
@@ -129352,7 +129352,7 @@ void ActorUpdateActor::Actor_Update(float afDelta)
             }
             if (qQMZREG)
                 qfTOqo->SetGravity(0.1f);
-            else if (this == xpPlayer && !xIsHardcore(xpPlayer))
+            else if (this == pPlayer_View4 && !xIsHardcore(pPlayer_View4))
                 qfTOqo->SetGravity(xfPlayerGravity);
             else
                 qfTOqo->SetGravity(1.6f);
@@ -129457,7 +129457,7 @@ void ActorUpdateActor::Actor_Update(float afDelta)
                     }
                 }
             }
-            if (this == xpPlayer && qHXYKT)
+            if (this == pPlayer_View4 && qHXYKT)
                 qHXYKT->SetRads(0.0f);
             if (qrKBG && !qQMZREG)
             {
@@ -129479,13 +129479,13 @@ void ActorUpdateActor::Actor_Update(float afDelta)
                         qyFp = qyFp * (!qGfbX && !(GetMoveFlags() & 0x800) ? *xsRadWade.Float() : *xsRadSwim.Float());
                         float qQirx = GetRadMult();
                         qyFp = qyFp * qQirx;
-                        if (this == xpPlayer && qHXYKT)
+                        if (this == pPlayer_View4 && qHXYKT)
                         {
                             qHXYKT->SetRads(qyFp);
-                            xpPlayer->UpdateRads();
+                            pPlayer_View4->UpdateRads();
                         }
                         float qYePyBl = xkTimer.GetMovementDelta() * qyFp;
-                        if (this == xpPlayer)
+                        if (this == pPlayer_View4)
                             xkRadSound.Set(qYePyBl > 0.0);
                         ModAV(0x36, qYePyBl, 0);
                     }
@@ -129517,13 +129517,13 @@ void ActorUpdateActor::Actor_Update(float afDelta)
             void* qVar = qYvz ? qYvz->GetIdle() : 0;
             if (qVar && !qDdzMIp && xGetIdleTime(qVar) <= 0.0)
             {
-                if (this == xpPlayer)
+                if (this == pPlayer_View4)
                 {
-                    ActorUpdateAnim* qObI = xpPlayer->GetAnimationP(false);
+                    ActorUpdateAnim* qObI = pPlayer_View4->GetAnimationP(false);
                     qObI->SpecialIdleFree(true, false);
                     qObI->ResetGroup(0x14, 0.0f);
                     xFreeIdle(qObI);
-                    qObI = xpPlayer->GetAnimationP(true);
+                    qObI = pPlayer_View4->GetAnimationP(true);
                     qObI->SpecialIdleFree(true, false);
                     qObI->ResetGroup(0x14, 0.0f);
                     xFreeIdle(qObI);
@@ -129572,7 +129572,7 @@ struct FUN_008a1710_shell
 {
     int Actor_GetCurrentWeapon();
 };
-extern ::PlayerCharacter* g_thePlayer;
+extern ::PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct QueueWeaponTask
 {
     void TaskQueueInterface_QueueActorSetHavokWeapon(ActH2*, bool);
@@ -129803,7 +129803,7 @@ struct WeaponActorState
         return 0;
     }
     ::WeaponObject* result = 0;
-    ::NiAVObject* root = (void*)this == (void*)g_thePlayer ? ((PlayerWeaponNode*)g_thePlayer)->GetNode(false)
+    ::NiAVObject* root = (void*)this == (void*)pPlayer_View2 ? ((PlayerWeaponNode*)pPlayer_View2)->GetNode(false)
                                                          : reinterpret_cast< ::NiAVObject*>(((Actor*)this)->Get3DSimple());
     if (root && ((FUN_008a1710_shell*)this)->Actor_GetCurrentWeapon())
     {
@@ -130500,7 +130500,7 @@ class MatchActor : public Actor
     FaceView* Actor_GetFaceAnimationData();
     RagdollAnimProcessView* FUN_008d8520();
 };
-extern MatchActor* _g_thePlayer;
+extern MatchActor* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern CameraView* DAT_011e07d4;
 extern const NiPoint3 DAT_011a9484;
 extern const QuaternionView DAT_011a9ea4;
@@ -130517,25 +130517,25 @@ bool MatchActor::Actor_UpdateRagdollAnimState(bool abConsciousState, int afDelta
     if (!m_pRagdollController || !((RagdollControllerView*)m_pRagdollController)->GetByteAtOffset66())
         return false;
     bool result = false;
-    bool firstPerson = this == _g_thePlayer && !((PlayerView*)_g_thePlayer)->PlayerCharacter_Is3rdPerson();
+    bool firstPerson = this == pPlayer_View3 && !((PlayerView*)pPlayer_View3)->PlayerCharacter_Is3rdPerson();
     if (abConsciousState)
     {
         NodeView* node = ((ActorView*)this)->GetNode();
         result = true;
-        result = !(this == _g_thePlayer && !((PlayerView*)_g_thePlayer)->PlayerCharacter_IsActually3rdPerson());
+        result = !(this == pPlayer_View3 && !((PlayerView*)pPlayer_View3)->PlayerCharacter_IsActually3rdPerson());
         bFootIKInRange = false;
         if (node)
         {
             NiPoint3 currentPosition;
-            if (((PlayerView*)_g_thePlayer)->PlayerCharacter_Is3rdPerson() && DAT_011e07d4)
+            if (((PlayerView*)pPlayer_View3)->PlayerCharacter_Is3rdPerson() && DAT_011e07d4)
                 memcpy(&currentPosition, &DAT_011e07d4->NiAVObject_GetWorldTranslate(), sizeof(currentPosition));
             else if (DAT_011e07d0)
                 memcpy(&currentPosition, &((CameraView*)DAT_011e07d0)->NiAVObject_GetWorldTranslate(), sizeof(currentPosition));
             else
                 memcpy(&currentPosition,
-                    &((PlayerView*)_g_thePlayer)
+                    &((PlayerView*)pPlayer_View3)
                         ->GetAddTopicList()
-                        ->FUN_00439e90(FUN_004a3760(((PlayerView*)_g_thePlayer)->Actor_GetEyeLevel(), DAT_011a9484)), sizeof(currentPosition));
+                        ->FUN_00439e90(FUN_004a3760(((PlayerView*)pPlayer_View3)->Actor_GetEyeLevel(), DAT_011a9484)), sizeof(currentPosition));
             BoundView bound = node->NiAVObject_GetWorldBound();
             float distance4 =
                 currentPosition.SubtractIntoVector(bound.FUN_006815c0()).FUN_00457990() - bound.FUN_0084d030() * 1.25;
@@ -130588,7 +130588,7 @@ bool MatchActor::Actor_UpdateRagdollAnimState(bool abConsciousState, int afDelta
                             !((ActorView*)this)->GetSpecial();
             bool moving6 = move18 & 15;
             bool restricted5 =
-                (move18 & mask17) || (this == _g_thePlayer && !((PlayerView*)_g_thePlayer)->PlayerCharacter_IsActually3rdPerson()) ? true
+                (move18 & mask17) || (this == pPlayer_View3 && !((PlayerView*)pPlayer_View3)->PlayerCharacter_IsActually3rdPerson()) ? true
                                                                                                             : false;
             bool _enabled = !(!restricted5 && moving6);
             ((RagdollControllerView*)m_pRagdollController)->bhkRagdollController_SetFootIKEnable(aAllowed);
@@ -131136,7 +131136,7 @@ extern SettingAccess DAT_011df6b0, DAT_011e0888;
 extern WorldAccess DAT_011e0e80;
 extern SpellAccess* DAT_011dea10;
 extern PointerAccess* DAT_011de45c;
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern unsigned char DAT_011f1220, DAT_011f122c;
 extern float DAT_01084838, DAT_01017718;
 extern double DAT_01012060;
@@ -131209,10 +131209,10 @@ void UpdateActor::Actor_Process(float afDelta)
         }
     }
 
-    if (((ActorUpdateProcessView*)GetProcess())->FUN_0045cd60() || ((CombatObjectAccess*)DAT_011dea3c)->FUN_0094df60())
+    if (((ActorUpdateProcessView*)GetProcess())->FUN_0045cd60() || ((CombatObjectAccess*)pPlayer_View)->FUN_0094df60())
     {
         float current = afDelta;
-        if (((CombatObjectAccess*)DAT_011dea3c)->FUN_0094df60())
+        if (((CombatObjectAccess*)pPlayer_View)->FUN_0094df60())
             current = DAT_01084838;
         else if (Actor_IsInCombat())
             current = 0.0f;
@@ -131243,7 +131243,7 @@ void UpdateActor::Actor_Process(float afDelta)
                 if (!((ActorUpdateProcessView*)pCurrentProcess)->vfn_22c() ||
                     ((ActorUpdateProcessView*)pCurrentProcess)->vfn_22c()->FUN_0041ca90() != 27)
                 {
-                    if (afDelta != 0.0f && this != DAT_011dea3c)
+                    if (afDelta != 0.0f && this != pPlayer_View)
                         ((ActorUpdateProcessView*)pCurrentProcess)->vfn_0c(this, afDelta);
                     else
                         ((ActorUpdateProcessView*)pCurrentProcess)->vfn_10(this);
@@ -131264,12 +131264,12 @@ void UpdateActor::Actor_Process(float afDelta)
                 fDeadBodyAlarm -= elapsed;
                 if (fDeadBodyAlarm <= DAT_01012060)
                 {
-                    if (pMyKiller == DAT_011dea3c)
+                    if (pMyKiller == pPlayer_View)
                     {
-                        if (!((ActorUpdateProcessView*)DAT_011dea3c->GetProcess())->vfn_f8(DAT_011dea3c))
+                        if (!((ActorUpdateProcessView*)pPlayer_View->GetProcess())->vfn_f8(pPlayer_View))
                         {
-                            ((ActorUpdateProcessView*)DAT_011dea3c->GetProcess())
-                                ->vfn_fc(DAT_011dea3c, *static_cast<const ::TESObjectREFR*>(this)->GetPos(), 1, 4, 0);
+                            ((ActorUpdateProcessView*)pPlayer_View->GetProcess())
+                                ->vfn_fc(pPlayer_View, *static_cast<const ::TESObjectREFR*>(this)->GetPos(), 1, 4, 0);
                         }
                     }
                     fDeadBodyAlarm = DAT_01017718;
@@ -131307,7 +131307,7 @@ void UpdateActor::Actor_Process(float afDelta)
             FUN_008c3c40(0, 0);
     }
 
-    if (this != DAT_011dea3c && BGSSaveFormBuffer_GetForm() && ((ActorUpdateProcessView*)GetProcess())->FUN_0045cd60())
+    if (this != pPlayer_View && BGSSaveFormBuffer_GetForm() && ((ActorUpdateProcessView*)GetProcess())->FUN_0045cd60())
     {
         TESObjectCELL* cell = FUN_008d6f30();
         NiPoint3 pos = *static_cast<const ::TESObjectREFR*>(this)->GetPos();
@@ -131367,7 +131367,7 @@ class GlobalSubtitles
     void StartLipSyncTask(Actor*, const char*);
 };
 extern GlobalSubtitles g_011f11e0;
-extern ::PlayerCharacter* _g_thePlayer;
+extern ::PlayerCharacter* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 
 class LipAnimation
 {
@@ -132305,15 +132305,15 @@ float ActorStub::Actor_SpeakSoundFunction(const char* apSoundFile, BSSoundHandle
 
     bool bVar24d5 = unk10F8 ? true : ab2D;
 
-    if (this->IsInDialogueWithPlayer() || this->TESObjectREFR_GetDistanceFromReference(_g_thePlayer, 0, 0) < (double)*g_011cd378.Int())
+    if (this->IsInDialogueWithPlayer() || this->TESObjectREFR_GetDistanceFromReference(pPlayer_View3, 0, 0) < (double)*g_011cd378.Int())
     {
-        if (!unk10F8 || (unk10F8 && ((FUN_004eaf60_shell*)_g_thePlayer)->PlayerCharacter_Is3rdPerson()))
+        if (!unk10F8 || (unk10F8 && ((FUN_004eaf60_shell*)pPlayer_View3)->PlayerCharacter_Is3rdPerson()))
         {
             faceGenData3 = this->Actor_GetFaceAnimationData();
         }
     }
 
-    if (!Dir2 && (Actor*)this != (Actor*)_g_thePlayer)
+    if (!Dir2 && (Actor*)this != (Actor*)pPlayer_View3)
     {
         if (a12 && !((ProcessCustom*)this->GetProcess())->vfn_378())
         {
@@ -134501,7 +134501,7 @@ struct TESSaveLoadGameApi
     bool TESSaveLoadGame_GetRevertBefore();
 };
 extern TESSaveLoadGameApi* g_TESSaveLoadGame;
-extern ::PlayerCharacter* _g_thePlayer;
+extern ::PlayerCharacter* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct PlayerAnimationView : ::PlayerCharacter
 {
     Animation* GetAnimation(bool);
@@ -134665,9 +134665,9 @@ void ActorResetView::Actor_RevertTES(unsigned int aiFlags)
     if (g_TESSaveLoadGame->TESSaveLoadGame_GetRevertBefore())
     {
         h = 0;
-        if (this == (Actor*)_g_thePlayer)
+        if (this == (Actor*)pPlayer_View3)
         {
-            h = (::Animation*)((PlayerAnimationView*)_g_thePlayer)->GetAnimation(true);
+            h = (::Animation*)((PlayerAnimationView*)pPlayer_View3)->GetAnimation(true);
             if (h && h->GetControllerManager())
             {
                 a = reinterpret_cast<SceneObjectView*>(h->GetControllerManager()->GetStringAtOffset()->FindAVObject(static_cast<const ::NiFixedString&>(*FixedStrings_QMagicNode())));
@@ -134675,7 +134675,7 @@ void ActorResetView::Actor_RevertTES(unsigned int aiFlags)
                 if (i)
                     i->NiNode_RemoveAllChildren();
             }
-            h = (::Animation*)((PlayerAnimationView*)_g_thePlayer)->GetAnimation(false);
+            h = (::Animation*)((PlayerAnimationView*)pPlayer_View3)->GetAnimation(false);
         }
         else
         {
@@ -135911,9 +135911,9 @@ MRef* __cdecl FUN_00703350();
 extern MWeap* DAT_011ca278;
 
 extern MTES* g_TES;
-__if_not_exists(g_thePlayer)
+__if_not_exists(pPlayer_View2)
 {
-    extern MActor* g_thePlayer;
+    extern MActor* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 }
 extern MSetting g_iMeleeReach;
 extern MSetting g_fReachDefault;
@@ -136235,12 +136235,12 @@ bool MActor::Actor_ObjectHit(bool abPowerAttack)
                     if (rigidBody->hkpRigidBody_getMotionType() < 4)
                         hitRef->vf164(vf168());
                     hitRef->vf144(damage, 0);
-                    if (hitRef->FUN_00477ba0() && this == (MActor*)g_thePlayer)
-                        ((MActor*)g_thePlayer)->SetEffectValue(10, DAT_0102918c, 0);
+                    if (hitRef->FUN_00477ba0() && this == (MActor*)pPlayer_View2)
+                        ((MActor*)pPlayer_View2)->SetEffectValue(10, DAT_0102918c, 0);
                 }
                 result = true;
             }
-            else if (this != (MActor*)g_thePlayer)
+            else if (this != (MActor*)pPlayer_View2)
             {
                 void* phantom = hkpGetPhantom(hits->TESDataHandler_GetWorldSpaceList()->EvaluateValue_00807770(0)->unk48);
                 MWorldObj* phantomObj = phantom ? bhkEntity_Getbhk(phantom) : 0;
@@ -136269,7 +136269,7 @@ bool MActor::Actor_ObjectHit(bool abPowerAttack)
                     result = true;
                 }
             }
-            if (this == (MActor*)g_thePlayer)
+            if (this == (MActor*)pPlayer_View2)
             {
                 MCell* refCell = hitRef ? hitRef->FUN_008d6f30() : 0;
                 MWorld* refWorld = refCell ? refCell->TESObjectCELL_GetbhkWorld() : 0;
@@ -138655,15 +138655,15 @@ void __thiscall MoveSelf454::Actor_MoveActorAndFollowers(int aLocation, float af
                             }
                         }
                     }
-                    bool allowed = abMoveFollowersEvenIfVisible || ((MovePlayer454*)::_g_thePlayer)->FUN_0094df60();
+                    bool allowed = abMoveFollowersEvenIfVisible || ((MovePlayer454*)::pPlayer_View3)->FUN_0094df60();
                     extra = abUseFollowerSpacing ? *DAT_011cd65c.Setting_Float_00403e20() : 0.0f;
                     for (node = reinterpret_cast<MoveNode454*>(&actors); node; node = node->FUN_00726070())
                     {
                         currentActor = *node->FUN_006815c0();
                         if (!currentActor->V22c(0) && !currentActor->FUN_00440da0() && !currentActor->Actor_IsWaiting() &&
-                            !((MovePlayer454*)::_g_thePlayer)->disabled &&
+                            !((MovePlayer454*)::pPlayer_View3)->disabled &&
                             (allowed || currentActor == (MoveActor454*)this ||
-                             currentActor == (MoveActor454*)::_g_thePlayer || !currentActor->V1d0() ||
+                             currentActor == (MoveActor454*)::pPlayer_View3 || !currentActor->V1d0() ||
                              !currentActor->FUN_008b0190(7)))
                         {
                             float radius = 0.0f;
@@ -140449,9 +140449,9 @@ bool FleeActorEntry::Actor_IsFleeing(bool abFleePack)
     {
         if (ppack->FUN_0041ca90() == 0x16)
         {
-            if ((Actor*)_g_thePlayer == (Actor*)this)
+            if ((Actor*)pPlayer_View3 == (Actor*)this)
             {
-                ((FleeProcessView*)((Actor*)_g_thePlayer)->GetProcess())->ClearFleeTarget();
+                ((FleeProcessView*)((Actor*)pPlayer_View3)->GetProcess())->ClearFleeTarget();
                 return false;
             }
             return true;
@@ -140488,7 +140488,7 @@ struct ActorCellInitView
 // pdb: Actor::SetStartingPosition | Actor.obj | debug, upstream name already matches, high
 void ActorCellInitView::Actor_SetStartingPosition()
 {
-    if ((TESObjectREFR*)this != (TESObjectREFR*)_g_thePlayer)
+    if ((TESObjectREFR*)this != (TESObjectREFR*)pPlayer_View3)
     {
         (InitCellOrWorldSpace)((TESObjectREFR*)this);
     }
@@ -142754,7 +142754,7 @@ struct TaskQ
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
 void* __cdecl FormHeap_Allocate(unsigned int);
 TaskQ* __cdecl FUN_004537b0();
-extern ::Actor* DAT_011dea3c;
+extern ::Actor* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct V1c4View : DeathSlots96
 {
     virtual void slot96(), slot97(), slot98(), slot99(), slot100(), slot101(), slot102(), slot103(), slot104(),
@@ -143470,7 +143470,7 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
         return;
     if (((KillSupport::V1a0View*)this)->v1a0(0))
     {
-        if ((::Actor*)this != KillSupport::DAT_011dea3c)
+        if ((::Actor*)this != KillSupport::pPlayer_View)
             return;
     }
     ::BSSoundHandle a;
@@ -143505,7 +143505,7 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
     {
         if (!((KillSupport::V360View*)this)->target())
         {
-            KillSupport::FUN_005e58f0(0x15, KillSupport::DAT_011dea3c, this, this);
+            KillSupport::FUN_005e58f0(0x15, KillSupport::pPlayer_View, this, this);
             proc = ((KillSupport::ArgMethods*)apAttacker)->FUN_008d8520();
             xv = ((KillSupport::V148View*)proc)->target();
             form = (KillSupport::KillWeaponView*)(xv != 0 ? ((KillSupport::XObj*)xv)->FUN_0044ddc0() : (void*)0);
@@ -143638,10 +143638,10 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
                 m_bActorFlag = 0;
             else
                 m_bActorFlag = 1;
-            if (apAttacker == KillSupport::DAT_011dea3c)
+            if (apAttacker == KillSupport::pPlayer_View)
             {
                 b17d = 0;
-                r184 = ((KillSupport::This87*)this)->Actor_GetFactionFightReaction((void*)KillSupport::DAT_011dea3c, &b17d);
+                r184 = ((KillSupport::This87*)this)->Actor_GetFactionFightReaction((void*)KillSupport::pPlayer_View, &b17d);
                 if (r184 == 3 || r184 == 2)
                 {
                     if (((KillSupport::This87*)this)->TESForm_GetIgnoreFriendlyHits())
@@ -143651,7 +143651,7 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
         }
     }
 
-    if (apAttacker == KillSupport::DAT_011dea3c)
+    if (apAttacker == KillSupport::pPlayer_View)
     {
         if (!((KillSupport::V2e8View*)this)->target())
         {
@@ -143661,7 +143661,7 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
                 if (!((KillSupport::This89*)this)->TESObjectREFR_IsPartofEvilFaction())
                 {
                     if (m_bActorFlag)
-                        ((KillSupport::PlayerObjApi*)KillSupport::DAT_011dea3c)->PlayerCharacter_SetIsAMurderer();
+                        ((KillSupport::PlayerObjApi*)KillSupport::pPlayer_View)->PlayerCharacter_SetIsAMurderer();
                 }
             }
             else
@@ -143696,33 +143696,33 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
                     }
                     if (f190 != 0.0)
                     {
-                        ((KillSupport::PlayerObjApi*)KillSupport::DAT_011dea3c)->PlayerCharacter_RewardKarma((int)f190);
+                        ((KillSupport::PlayerObjApi*)KillSupport::pPlayer_View)->PlayerCharacter_RewardKarma((int)f190);
                     }
                 }
             }
         }
     }
 
-    if (apAttacker == KillSupport::DAT_011dea3c)
+    if (apAttacker == KillSupport::pPlayer_View)
     {
-        if (((KillSupport::Player2*)KillSupport::DAT_011dea3c)->FUN_004997b0())
+        if (((KillSupport::Player2*)KillSupport::pPlayer_View)->FUN_004997b0())
         {
-            if (!((KillSupport::Player2*)KillSupport::DAT_011dea3c)->PlayerCharacter_IsDetectedByCompassTargetExceptActor(0))
+            if (!((KillSupport::Player2*)KillSupport::pPlayer_View)->PlayerCharacter_IsDetectedByCompassTargetExceptActor(0))
             {
                 z5 = 0;
-                if (((KillSupport::Player2*)KillSupport::DAT_011dea3c)->FUN_008d8520() != 0)
+                if (((KillSupport::Player2*)KillSupport::pPlayer_View)->FUN_008d8520() != 0)
                 {
-                    pp19c = ((KillSupport::Player2*)KillSupport::DAT_011dea3c)->FUN_008d8520();
+                    pp19c = ((KillSupport::Player2*)KillSupport::pPlayer_View)->FUN_008d8520();
                     if (((KillSupport::V148View*)pp19c)->target() != 0)
                     {
-                        pp1a0 = ((KillSupport::Player2*)KillSupport::DAT_011dea3c)->FUN_008d8520();
+                        pp1a0 = ((KillSupport::Player2*)KillSupport::pPlayer_View)->FUN_008d8520();
                         z5 = (int)((KillSupport::XObj*)((KillSupport::V148View*)pp1a0)->target())->FUN_0044ddc0();
                     }
                 }
                 if (z5 == 0 || ((KillSupport::Form2*)z5)->TESObjectWEAP_IsMeleeWeapon() ||
                     ((KillSupport::Form2*)z5)->GetStateValue(0, 0) == *KillSupport::DAT_011cd3b4.Setting_Int() ||
                     ((KillSupport::XVObj*)((KillSupport::V148View*)(pp1a4 = ((KillSupport::Player2*)
-                                                                                 KillSupport::DAT_011dea3c)
+                                                                                 KillSupport::pPlayer_View)
                                                                                 ->FUN_008d8520()))
                          ->target())
                         ->HasEffect(0xb))
@@ -143763,8 +143763,8 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
                                                          ((KillSupport::ThisF0*)this)->GetLevel_0087f9f0());
                         f1c4 = (float)r705;
                         f1c4 = KillSupport::GamePlayFormulas_AdjustExperiencePoints(
-                            f1c4, ((KillSupport::Player3*)KillSupport::DAT_011dea3c)->PlayerCharacter_GetDifficultyLevel());
-                        ((KillSupport::AwardView*)KillSupport::DAT_011dea3c)
+                            f1c4, ((KillSupport::Player3*)KillSupport::pPlayer_View)->PlayerCharacter_GetDifficultyLevel());
+                        ((KillSupport::AwardView*)KillSupport::pPlayer_View)
                             ->Award((int)KillSupport::floorf(f1c4));
                     }
                 }
@@ -143783,7 +143783,7 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
                 ->TESObjectREFR_SetMarkerUsed(((KillSupport::V4d0View*)pq1cc)->target(0));
         }
     }
-    if ((::Actor*)this != KillSupport::DAT_011dea3c)
+    if ((::Actor*)this != KillSupport::pPlayer_View)
     {
         ((KillSupport::This79*)this)->ProcessEntries();
         m_pActorReference = apAttacker;
@@ -143803,7 +143803,7 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
             z4 = !((KillSupport::V360View*)this)->target() && KillSupport::Main_GetSceneIsComplex();
             if (z4)
             {
-                f1e0 = ((KillSupport::This72*)this)->TESObjectREFR_GetDistanceFromReference(KillSupport::DAT_011dea3c, 0, 0);
+                f1e0 = ((KillSupport::This72*)this)->TESObjectREFR_GetDistanceFromReference(KillSupport::pPlayer_View, 0, 0);
                 if (f1e0 <= *KillSupport::DAT_011d0f9c.Setting_Float_00403e20())
                     z4 = 0;
             }
@@ -143836,7 +143836,7 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
 
     ((KillSupport::ThisProc2*)this)->FUN_008a1800(1);
     ((KillSupport::ThisProc2*)this)->GetWeaponObject();
-    if ((::Actor*)this == KillSupport::DAT_011dea3c)
+    if ((::Actor*)this == KillSupport::pPlayer_View)
     {
         KillSupport::FUN_008324e0(0);
         KillSupport::StartFade(0x3e8, 0);
@@ -143859,7 +143859,7 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
     {
         ((KillSupport::V0d8View*)r220)->target(1, 0);
     }
-    if ((::Actor*)this == KillSupport::DAT_011dea3c)
+    if ((::Actor*)this == KillSupport::pPlayer_View)
     {
         if (((KillSupport::GlobObj*)&DAT_011f2250)->FUN_0044ddc0() != 4 ||
             !((KillSupport::GlobV*)&DAT_011f2250)->VATS_GetCurrentAction() ||
@@ -143904,7 +143904,7 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
         ((KillSupport::Obj66*)((KillSupport::This930*)this)->FUN_009306d0())->bhkCharacterProxy_GetLinearVelocity(it25cStorage);
         KillSupport::NI2HK(&v250, it25cStorage);
     }
-    if ((::Actor*)this == KillSupport::DAT_011dea3c)
+    if ((::Actor*)this == KillSupport::pPlayer_View)
     {
         ((KillSupport::This930*)this)->MobileObject_SetChaseBip(1);
     }
@@ -143936,12 +143936,12 @@ void __thiscall KillActor::Actor_Kill(::Actor* apAttacker, float afDamage)
                     KillSupport::FUN_00458620(v274Storage, &v250);
                     reinterpret_cast<KillSupport::NiPoint3*>(v274Storage)->Unitize_004a0c10();
                 }
-                if (apAttacker == KillSupport::DAT_011dea3c && (::Actor*)this != KillSupport::DAT_011dea3c &&
+                if (apAttacker == KillSupport::pPlayer_View && (::Actor*)this != KillSupport::pPlayer_View &&
                     ((KillSupport::This930*)this)->FUN_009306d0())
                 {
                     memcpy(v2ccStorage, &KillSupport::DAT_011f426c, sizeof(v2ccStorage));
                     memcpy(v2d8Storage, &KillSupport::DAT_011f426c, sizeof(v2d8Storage));
-                    ((KillSupport::Obj812*)((KillSupport::This930*)KillSupport::DAT_011dea3c)->FUN_009306d0())
+                    ((KillSupport::Obj812*)((KillSupport::This930*)KillSupport::pPlayer_View)->FUN_009306d0())
                         ->bhkCharacterController_GetPosition(v2ccStorage);
                     ((KillSupport::Obj812*)((KillSupport::This930*)this)->FUN_009306d0())->bhkCharacterController_GetPosition(v2d8Storage);
                     memcpy(v274Storage,
@@ -144025,21 +144025,21 @@ cleanup:
     }
     if (((KillSupport::Glob454*)&KillSupport::DAT_011e0a30)->GetBoolValue())
     {
-        if ((::Actor*)this == KillSupport::DAT_011dea3c)
+        if ((::Actor*)this == KillSupport::pPlayer_View)
         {
             m_pActorReference = (::Actor*)apAttacker;
-            ((KillSupport::Player94*)KillSupport::DAT_011dea3c)->PlayerCharacter_ExportProgressData(1);
+            ((KillSupport::Player94*)KillSupport::pPlayer_View)->PlayerCharacter_ExportProgressData(1);
             m_pActorReference = 0;
         }
     }
     s34c = 0;
     s350 = 0;
-    if (apAttacker == (void*)KillSupport::DAT_011dea3c || (apAttacker != 0 && ((KillSupport::ThisMethods*)apAttacker)->FUN_00566950()))
+    if (apAttacker == (void*)KillSupport::pPlayer_View || (apAttacker != 0 && ((KillSupport::ThisMethods*)apAttacker)->FUN_00566950()))
     {
-        s350 = KillSupport::DAT_011f1958->CombatManager_GetCombatantCount((int)(void*)KillSupport::DAT_011dea3c, (int)&s34c);
+        s350 = KillSupport::DAT_011f1958->CombatManager_GetCombatantCount((int)(void*)KillSupport::pPlayer_View, (int)&s34c);
         if ((unsigned int)s350 > 0)
         {
-            if (((KillSupport::Player2*)KillSupport::DAT_011dea3c)->PlayerCharacter_IsDetectedByCompassTargetExceptActor((int)this))
+            if (((KillSupport::Player2*)KillSupport::pPlayer_View)->PlayerCharacter_IsDetectedByCompassTargetExceptActor((int)this))
             {
                 ((KillSupport::ThisB7*)this)->Actor_AddFactionMinorCrime(1, 1);
             }
@@ -144048,12 +144048,12 @@ cleanup:
         {
             if ((unsigned int)s350 <= 0)
             {
-                ((KillSupport::Player93*)KillSupport::DAT_011dea3c)
+                ((KillSupport::Player93*)KillSupport::pPlayer_View)
                     ->PlayerCharacter_SetSlowMoCamera(this, *KillSupport::DAT_011d00fc.Setting_Float_00403e20(), 1, -1);
             }
         }
     }
-    if (((KillSupport::ObjF500*)KillSupport::DAT_011dea3c)->PlayerCharacter_IsCatEyeEnabled())
+    if (((KillSupport::ObjF500*)KillSupport::pPlayer_View)->PlayerCharacter_IsCatEyeEnabled())
     {
         s354 = KillSupport::DAT_011c3f2c->PlayerCharacter_GetGrabObject();
         if (s354 != 0)

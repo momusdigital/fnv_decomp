@@ -832,7 +832,7 @@ struct ActorPtrX
 {
     Actor* Modelloader_GetReferencedThis();
 };
-extern Explosion* DAT_011dea3c;
+extern Explosion* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct ExtraX
 {
     void ExtraDataList_SetRadius(float);

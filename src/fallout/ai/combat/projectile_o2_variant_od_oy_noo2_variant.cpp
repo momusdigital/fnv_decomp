@@ -352,7 +352,7 @@ class RefPB
     char m_acPad[0xa4 - 4];
     AVOwnerPB m_kAVOwner;
 };
-extern RefPB* g_pkPlayerPB;
+extern RefPB* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayerPB)
 extern RefPB* g_pkPlayerTeammatePB;
 
 CollisionPB* __cdecl bhkNiCollisionObject_GetbhkNiCollisionObject(NodePB* pkNode);
@@ -388,7 +388,7 @@ void ProjPB::Projectile_Update(float afDelta)
     float fTimeSinceScaleStart = g_kTimerPB.GetMovementDelta();
     if (g_kVATSPB.GetMode() == 4 && !HasFlag(4))
     {
-        if (GetShooter() == g_pkPlayerPB)
+        if (GetShooter() == pPlayer)
             fTimeSinceScaleStart *= g_kVATSPB.GetPlayerMult();
         else if (GetShooter() == g_pkPlayerTeammatePB)
             fTimeSinceScaleStart *= g_kVATSPB.GetTargetMult();
@@ -436,9 +436,9 @@ void ProjPB::Projectile_Update(float afDelta)
         g_kTrackerPB.Add(pkShooter, this);
         m_bTracked = true;
     }
-    if (!m_bNearPlayer && !HasFlag(1) && Get3D() && g_pkPlayerPB)
+    if (!m_bNearPlayer && !HasFlag(1) && Get3D() && pPlayer)
     {
-        NiPoint3PB kDiff = g_pkPlayerPB->Get3D()->GetWorldTranslate() - Get3D()->GetWorldTranslate();
+        NiPoint3PB kDiff = pPlayer->Get3D()->GetWorldTranslate() - Get3D()->GetWorldTranslate();
         if (FUN_00408840(kDiff.Length()) <= m_fNearDistance)
         {
             m_kTimer.Start(1);
@@ -1345,7 +1345,7 @@ class PlayerP9
   public:
     CellP9* GetParentCell();
 };
-extern PlayerP9* g_pkPlayerP9;
+extern PlayerP9* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayerP9)
 
 class RefP9
 {
@@ -1624,7 +1624,7 @@ bool RefP9::Projectile_RunTargetPick()
     kQuery.SetResults(&kResults);
     bool bOld = FUN_00888960();
     bhkWorld_SetPickCountOverride(true);
-    bool bHitDetected = g_pkPlayerP9->GetParentCell()->GetWorld()->Pick(kQuery);
+    bool bHitDetected = pPlayer_View->GetParentCell()->GetWorld()->Pick(kQuery);
     bhkWorld_SetPickCountOverride(bOld);
     float fDistance = 3.402823466e+38F;
     bHitDetected = bHitDetected | Projectile_PickAutoWater(kQuery, fDistance);

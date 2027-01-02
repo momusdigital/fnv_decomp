@@ -169,7 +169,7 @@ struct MenuItemCollection
 };
 extern MenuItemCollection xg_11f2250;
 extern xActor* xg_11f21cc;
-extern xActor* xg_player_11dea3c;
+extern xActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 struct xOutHit
 {
     void InitializeFields_006212c0(xHit*);
@@ -218,7 +218,7 @@ bool xCaster::CameraCaster_Pick(const xP3& arFrom, xP3& arTo, xOutHit* arPoint)
                 else
                     TARGET = xg_11f21cc;
                 if (!TARGET)
-                    TARGET = xg_player_11dea3c;
+                    TARGET = pPlayer;
             }
             while (!FOUND && I < COL.TESDataHandler_GetWorldSpaceList()->FUN_00726070())
             {

@@ -70,7 +70,7 @@ void ConcussionEffect::CheckApplyConcussion(Actor* apTarget)
             if (!apTarget->GetActorValue(static_cast<ActorValue::Index>(0x48)))
             {
                 DAT_011dbe50 = true;
-                if (apTarget->IsPlayerRef() && !g_thePlayer->IsSleepingOrResting())
+                if (apTarget->IsPlayerRef() && !pPlayer->IsSleepingOrResting())
                 {
                     ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier::GetConcussionModifier(),
                                                             DAT_011cf834.Float()->f, 0);

@@ -43,7 +43,7 @@ class MusicMarkerReference
     void* m_pAudioMarkerData;
 };
 #include "../../include/PlayerCharacter.h"
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 #include "../../include/TESFaction.h"
 #include "../../include/DEFAULT_OBJECT.h"
 #include "../../include/BGSDefaultObjectManager.h"

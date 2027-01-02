@@ -37,7 +37,7 @@ DetectLifeEffect::~DetectLifeEffect()
 }
 
 struct PC7d;
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 struct RetObj
 {
     virtual void f0();
@@ -49,7 +49,7 @@ struct RetObj
 void DetectLifeEffect::Start()
 {
     ValueModifierEffect::Start();
-    if (((RetObj*)((BSThread*)this)->GetThreadID())->f1() == g_thePlayer)
+    if (((RetObj*)((BSThread*)this)->GetThreadID())->f1() == pPlayer_View)
         DetectLifeEffect_CheckPlayerRunningDetectLife();
 }
 
@@ -58,7 +58,7 @@ void DetectLifeEffect::Start()
 void DetectLifeEffect::Finish()
 {
     ValueModifierEffect::ApplyEffect();
-    if (((RetObj*)((BSThread*)this)->GetThreadID())->f1() == g_thePlayer)
+    if (((RetObj*)((BSThread*)this)->GetThreadID())->f1() == pPlayer_View)
         DetectLifeEffect_CheckPlayerRunningDetectLife();
 }
 
@@ -136,7 +136,7 @@ struct Mgr80c
     void ProcessLists_FinishMagicShaderHitEffect(Actor* pkRef, TESEffectShader* pkShader);
 };
 TESEffectShader* __cdecl MagicSystem_GetDetectLifeShaderEffect();
-extern Actor* DAT_011dea3c;
+extern Actor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Setting DAT_011d15e0;
 extern float DAT_01012054;
 extern Mgr80c DAT_011e0e80;
@@ -148,12 +148,12 @@ extern Mgr80c DAT_011e0e80;
 bool __cdecl UpdateEffectShaderOnActor(Actor* pkRef, bool bStopEffect)
 {
     TESEffectShader* pkShader2 = MagicSystem_GetDetectLifeShaderEffect();
-    if (!pkShader2 || !pkRef || pkRef == DAT_011dea3c || !pkRef->MobileObject::FUN_008d8520())
+    if (!pkShader2 || !pkRef || pkRef == pPlayer || !pkRef->MobileObject::FUN_008d8520())
         return false;
     float fZero = 0.0f;
     float fDistSq = fZero * *DAT_011d15e0.Setting_Float_00403e20();
     fDistSq *= fDistSq;
-    NiPoint3 kPlayerPos9 = *static_cast<const Actor*>(DAT_011dea3c)->GetPos();
+    NiPoint3 kPlayerPos9 = *static_cast<const Actor*>(pPlayer)->GetPos();
     if (static_cast<const NiPoint3&>(kPlayerPos9).SubtractIntoVector(*static_cast<const Actor*>(pkRef)->GetPos()).FUN_004a7290() < fDistSq && !pkRef->HasHealth(false) &&
         !pkRef->MobileObject::FUN_008d8520()->FUN_0045cd60() && !pkRef->FUN_00477ba0())
     {

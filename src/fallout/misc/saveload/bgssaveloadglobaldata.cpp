@@ -714,7 +714,7 @@ unsigned int __cdecl FUN_00ec8d08(const char*, char**, int);
 void __cdecl GarbageCollector_ClearAll(int);
 void __cdecl NiObjectGarbage_ClearAll(int);
 class PlayerCharacter;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern TESDataHandler* g_dataHandler;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 
@@ -746,9 +746,9 @@ void LoadPlayerLocation(BGSLoadGameBuffer* apLoadGameBuffer)
         if (FNV_GetFormType(plocation) == 0x39)
         {
             LLD_Cell* pcell = (LLD_Cell*)plocation;
-            if (((LLD_PlayerCharacter*)g_thePlayer)->GetParentCell() != (TESObjectCELL*)pcell)
-                ((LLD_PlayerCharacter*)g_thePlayer)
-                    ->PlayerCharacter_PositionPlayer(playerLocation, ((LLD_PlayerCharacter*)g_thePlayer)->GetAngle(), pcell, false);
+            if (((LLD_PlayerCharacter*)pPlayer)->GetParentCell() != (TESObjectCELL*)pcell)
+                ((LLD_PlayerCharacter*)pPlayer)
+                    ->PlayerCharacter_PositionPlayer(playerLocation, ((LLD_PlayerCharacter*)pPlayer)->GetAngle(), pcell, false);
             if (ptesWorldSpace)
                 g_TES->AssignWorldSpace(ptesWorldSpace);
             g_TES->SetCurrentGridX(icurrentGridX);
@@ -778,16 +778,16 @@ void LoadPlayerLocation(BGSLoadGameBuffer* apLoadGameBuffer)
                 pcell = ((LLD_Cell* (__thiscall*)(TESDataHandler*, int, int, TESWorldSpace*, bool))DataHandlerGetOrCreateCell)(g_dataHandler, icellX, icellY, pworld, false);
                 if (!pcell || !pcell->Get3D_00545cb0())
                 {
-                    if (((LLD_PlayerCharacter*)g_thePlayer)->GetParentCell())
-                        ((LLD_Cell*)((LLD_PlayerCharacter*)g_thePlayer)->GetParentCell())->RemoveReference((LLD_PlayerCharacter*)g_thePlayer);
+                    if (((LLD_PlayerCharacter*)pPlayer)->GetParentCell())
+                        ((LLD_Cell*)((LLD_PlayerCharacter*)pPlayer)->GetParentCell())->RemoveReference((LLD_PlayerCharacter*)pPlayer);
                     ((void (__thiscall*)(TES*, LLD_Point3*))TESUpdateCellPosition)(g_TES, &centerGridLocation);
                     pcell = ((LLD_Cell* (__thiscall*)(TESDataHandler*, int, int, TESWorldSpace*, bool))DataHandlerGetOrCreateCell)(g_dataHandler, icellX, icellY, pworld, true);
                 }
                 if (pcell)
                 {
                     g_BGSSaveLoadGame->SetPositioningPlayerCharacter(true);
-                    ((LLD_PlayerCharacter*)g_thePlayer)
-                        ->PlayerCharacter_PositionPlayer(playerLocation, ((LLD_PlayerCharacter*)g_thePlayer)->GetAngle(), pcell, false);
+                    ((LLD_PlayerCharacter*)pPlayer)
+                        ->PlayerCharacter_PositionPlayer(playerLocation, ((LLD_PlayerCharacter*)pPlayer)->GetAngle(), pcell, false);
                     g_BGSSaveLoadGame->SetPositioningPlayerCharacter(false);
                 }
                 else
@@ -814,12 +814,12 @@ void LoadPlayerLocation(BGSLoadGameBuffer* apLoadGameBuffer)
             if (((LLD_FullNameLen*)((char*)pIter->GetItem() + 0x30))->GetModelLength() > 8 &&
                 FUN_00ec7750(((LLD_FullName*)((char*)pIter->GetItem() + 0x30))->GetFullName(), "Patch04Debug"))
             {
-                *(LLD_Quest**)((char*)g_thePlayer + 0xe4c) = pIter->GetItem();
+                *(LLD_Quest**)((char*)pPlayer + 0xe4c) = pIter->GetItem();
                 break;
             }
             pIter = pIter->GetNext();
         }
-        ((LLD_PlayerCharacter*)g_thePlayer)->SetCameraPathEnabled(false, 0xff);
+        ((LLD_PlayerCharacter*)pPlayer)->SetCameraPathEnabled(false, 0xff);
         isafeMarkerID = FUN_00ec8d08(g_011de25c.String(), 0, 16);
         pref = dynamic_cast<TESObjectREFR*>(TESForm::GetFormByID(isafeMarkerID));
         if (pref)
@@ -830,9 +830,9 @@ void LoadPlayerLocation(BGSLoadGameBuffer* apLoadGameBuffer)
             TESWorldSpace* pworld = pref->GetParentWorldSpace();
             bvalidPlayerLocation = true;
             if (pworld)
-                ((LLD_PlayerCharacter*)g_thePlayer)->PlayerCharacter_PositionPlayerExterior(loc, angle, pworld, true);
+                ((LLD_PlayerCharacter*)pPlayer)->PlayerCharacter_PositionPlayerExterior(loc, angle, pworld, true);
             else if (pcell)
-                ((LLD_PlayerCharacter*)g_thePlayer)->PlayerCharacter_PositionPlayer(loc, angle, pcell, true);
+                ((LLD_PlayerCharacter*)pPlayer)->PlayerCharacter_PositionPlayer(loc, angle, pcell, true);
             else
                 bvalidPlayerLocation = false;
         }
@@ -851,7 +851,7 @@ void LoadPlayerLocation(BGSLoadGameBuffer* apLoadGameBuffer)
                 if (!pcell)
                     pcell = ((LLD_Cell* (__thiscall*)(TESDataHandler*, int, int, int, TESWorldSpace*))DataHandlerCreateCell)(g_dataHandler, 0, 0, 0, pworld);
                 if (pcell)
-                    ((LLD_PlayerCharacter*)g_thePlayer)->PlayerCharacter_CenterOnCell(0, pcell);
+                    ((LLD_PlayerCharacter*)pPlayer)->PlayerCharacter_CenterOnCell(0, pcell);
             }
         }
     }
@@ -865,7 +865,7 @@ void __cdecl LoadingMenu_SaveGame(BGSSaveFormBuffer* pkBuffer);
 
 extern TESDataHandler* g_pkB84C490DataHandler;
 extern TES* g_pkB84C490TES;
-extern TESObjectREFR* g_pkB84C490Player;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkB84C490Player)
 
 // @fnv 0x0084c490
 // pdb: BGSSaveLoadGlobalData::SaveLocationData | BGSSaveLoadGlobalData.obj | retail, call graph, medium
@@ -880,11 +880,11 @@ void __cdecl SavePlayerLocation(BGSSaveFormBuffer* pkBuffer)
     int iGridY = g_pkB84C490TES->GetCurrentGridY();
     pkBuffer->SaveData(&uiGridX, 4, 0);
     pkBuffer->SaveData(&iGridY, 4, 0);
-    TESForm* pkWorldSpace2 = (TESForm*)g_pkB84C490Player->GetParentWorldSpace();
+    TESForm* pkWorldSpace2 = (TESForm*)pPlayer_View->GetParentWorldSpace();
     if (!pkWorldSpace2)
-        pkWorldSpace2 = (TESForm*)g_pkB84C490Player->GetParentCell();
+        pkWorldSpace2 = (TESForm*)pPlayer_View->GetParentCell();
     pkBuffer->SerializeFormData(pkWorldSpace2, 0);
-    LLD_Point3 kPos = *(const LLD_Point3*)g_pkB84C490Player->GetPos();
+    LLD_Point3 kPos = *(const LLD_Point3*)pPlayer_View->GetPos();
     pkBuffer->SaveData(&kPos, 12, 0);
     LoadingMenu_SaveGame(pkBuffer);
 }

@@ -140,7 +140,7 @@ extern BSSimpleArray<ParentSpaceNode, 1024> DAT_011df1c4;  // @ref 0x011df1c4 DA
 extern SettingT<INISettingCollection> DAT_011df1b8;        // @ref 0x011df1b8 DAT_011df1b8
 extern TaskQueueParallelManager* DAT_01202df4;             // @ref 0x01202df4 DAT_01202df4
 extern TES* g_TES;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 int Warning(const char*, ...);
 void operator delete(void*);
 extern bool DAT_011a31f4;
@@ -565,7 +565,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
                 int iFade = 0;
                 if (arTask.m_akPackedTaskVariantData[1].iData == 0x124f)
                     iFade = 1;
-                if (m_pWorldReferenceInfo->IsActor() && m_pWorldReferenceInfo != g_thePlayer)
+                if (m_pWorldReferenceInfo->IsActor() && m_pWorldReferenceInfo != pPlayer)
                 {
                     Actor* pActor = static_cast<Actor*>(m_pWorldReferenceInfo);
                     if (TASK_PROCESS(pActor))

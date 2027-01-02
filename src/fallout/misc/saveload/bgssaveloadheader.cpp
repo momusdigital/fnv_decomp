@@ -131,7 +131,7 @@ extern BGSSaveLoadManager* DAT_011de134;
 // Queries absent from the shared header; one fastcall argument preserves the original ECX receiver.
 unsigned int __fastcall GetSaveHeaderVersion(BGSSaveLoadManager* manager);
 unsigned int __fastcall GetSaveHeaderNumber(BGSSaveLoadManager* manager);
-extern HeaderPlayer* DAT_011dea3c;
+extern HeaderPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern HeaderSetting DAT_011c3cb4, DAT_011de2fc, DAT_011c3f74;
 void* ourMemset(void*, int, unsigned int);
 void* FUN_00ec61c0(void*, int, unsigned int);
@@ -181,9 +181,9 @@ void BGSSaveLoadHeader_SaveHeader(HeaderFile* apFile)
     stream->FUN_00865e50(&width2, 4, false);
     unsigned int numberVal = GetSaveHeaderNumber(DAT_011de134);
     stream->FUN_00865e50(&numberVal, 4, false);
-    stream->SaveString(DAT_011dea3c->TESObjectREFR_GetFullName(), false);
-    stream->SaveString(TESActorBaseData_GetKarmicTitle(DAT_011dea3c), false);
-    unsigned int level2 = DAT_011dea3c->GetLevel_0087f9f0();
+    stream->SaveString(pPlayer->TESObjectREFR_GetFullName(), false);
+    stream->SaveString(TESActorBaseData_GetKarmicTitle(pPlayer), false);
+    unsigned int level2 = pPlayer->GetLevel_0087f9f0();
     stream->FUN_00865e50(&level2, 4, false);
     char location9[260];
     DAT_011de134->GetPlayerLocationName(location9);

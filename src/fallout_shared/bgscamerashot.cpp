@@ -501,7 +501,7 @@ public:
     void PlayActorSound(TESBoundObject* o, int a1, int a2);
     void PlayerCharacter_Setup3rdPersonCameraCaster();
 };
-extern PlayerObj_bgscamerashot* DAT_011dea3c;
+extern PlayerObj_bgscamerashot* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 // Loads the VATS camera model, validates its NiCamera child and FOV, stores param1, and updates camera globals and sounds based on param2 and Data.m_eAction.
 // @fnv 0x0058c5d0
@@ -632,7 +632,7 @@ void BGSCameraShot::InitCamera(void* apTargetRef, int aeZoom)
             bannerOutPtr.Play(false);
         }
     }
-    DAT_011dea3c->PlayerCharacter_Setup3rdPersonCameraCaster();
+    pPlayer->PlayerCharacter_Setup3rdPersonCameraCaster();
 }
 
 struct M3
@@ -872,8 +872,8 @@ void BGSCameraShot::Update(float afTime)
     ((NiPtr6c*)&spCameraNode)->Modelloader_GetReferencedThis()->NiAVObject_Update(upd);
     DAT_011ca77c = ((NiPtr6c*)&spCameraNode)->Modelloader_GetReferencedThis()->GetTranslate_0043c490();
     NiPoint3 pt = DAT_011ca77c;
-    if (bCameraTooClose && !reinterpret_cast<GObj*>(DAT_011dea3c)->Check22c(0))
-        reinterpret_cast<GObj*>(DAT_011dea3c)->PlayerCharacter_SetFirstPerson(1);
+    if (bCameraTooClose && !reinterpret_cast<GObj*>(pPlayer)->Check22c(0))
+        reinterpret_cast<GObj*>(pPlayer)->PlayerCharacter_SetFirstPerson(1);
     else
     {
         if (((CameraShotAccess*)this)->IsFlagSet())
@@ -904,7 +904,7 @@ void BGSCameraShot::Update(float afTime)
             }
             NiPoint3 kPos = ((NiPtr60*)&spLocationNode)->Modelloader_GetReferencedThis()->NiAVObject_GetWorldTranslate();
             pt.ComputeValue_0063c8a0(kPos);
-            reinterpret_cast<GObj*>(DAT_011dea3c)->PlayerCharacter_UpdateChaseCamera(&pt, &kPos, 0);
+            reinterpret_cast<GObj*>(pPlayer)->PlayerCharacter_UpdateChaseCamera(&pt, &kPos, 0);
             DAT_011e0808 = pt;
             if (DAT_011ca728)
             {

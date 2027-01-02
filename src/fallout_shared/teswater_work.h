@@ -49,7 +49,7 @@ extern float DAT_011f94ac;
 extern NiPoint2 DAT_011f962c, DAT_011f9634, DAT_011f4980;
 extern BGSSaveLoadGame* g_BGSSaveLoadGame;
 extern TESDataHandler* g_dataHandler;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // two SettingT<INISettingCollection> bools and a game-setting int (the grid size: Int() 0x0043d4d0)
 extern Setting DAT_011c9670, DAT_011c3d40;
 extern Setting DAT_011c63cc;

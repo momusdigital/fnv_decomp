@@ -580,7 +580,7 @@ struct GlobalObj
     void ProcessLists_RemoveReference(Ref* apActor, int aWhichList);
     void ProcessLists_NullOutTargetRef(Ref* apRef, int abDeleted);
 };
-extern Ref* DAT_011dea3c;
+extern Ref* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Ref* DAT_011ca27c;
 extern Ref* DAT_011ca280;
 extern Tes* DAT_011dea10;

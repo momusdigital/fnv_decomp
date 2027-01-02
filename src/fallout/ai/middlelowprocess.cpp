@@ -1616,7 +1616,7 @@ extern double DAT_01012060;
 extern double DAT_01011590;
 extern Queue* DAT_011c3f2c;
 extern int DAT_011ca248;
-extern Ref* DAT_011dea3c;
+extern Ref* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Setting DAT_011cdad0;
 extern Setting DAT_011cdbac;
 extern Setting DAT_011cd82c;
@@ -2309,7 +2309,7 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                     {
                         Do08c(pActor);
                     }
-                    if (m_pFlagTarget != 0 && m_pFlagTarget != DAT_011dea3c)
+                    if (m_pFlagTarget != 0 && m_pFlagTarget != pPlayer)
                     {
                         Do0c8(pActor, pPkg, 1);
                     }
@@ -2394,7 +2394,7 @@ void ProcStandIn::MiddleLowProcess_Update(Ref* apRef)
                     }
                     else if (pPkg->IsDone())
                     {
-                        if (!DAT_011dea3c->PlayerCharacter_IsPlayerFollower(pActor) && DAT_011dea3c->CountMembers() < *DAT_011cdad0.Int())
+                        if (!pPlayer->PlayerCharacter_IsPlayerFollower(pActor) && pPlayer->CountMembers() < *DAT_011cdad0.Int())
                         {
                             pPkg->TESPackage_SetWaiting(0);
                         }

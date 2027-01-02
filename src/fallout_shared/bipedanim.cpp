@@ -178,11 +178,11 @@ void BipedAnim::AttachFaceGenNode()
             }
         }
 
-        if (((TESObjectREFR*)this) == g_thePlayer)
+        if (((TESObjectREFR*)this) == pPlayer)
         {
-            if (g_thePlayer->IsAlert() && g_thePlayer->PlayerCharacter_GetTempPerson())
-                g_thePlayer->SetAimingWeapon(false, false, false);
-            pOwnerContext.biped = g_thePlayer->GetBipedAnimation(true);
+            if (pPlayer->IsAlert() && pPlayer->PlayerCharacter_GetTempPerson())
+                pPlayer->SetAimingWeapon(false, false, false);
+            pOwnerContext.biped = pPlayer->GetBipedAnimation(true);
         }
         else
         {
@@ -191,14 +191,14 @@ void BipedAnim::AttachFaceGenNode()
         pOwnerContext.actor = 0;
         if (((TESObjectREFR*)this)->IsActor())
             pOwnerContext.actor = (Actor*)((TESObjectREFR*)this);
-        if (((TESObjectREFR*)this) == g_thePlayer)
+        if (((TESObjectREFR*)this) == pPlayer)
         {
-            pOwnerContext.biped = g_thePlayer->GetBipedAnimation(true);
+            pOwnerContext.biped = pPlayer->GetBipedAnimation(true);
             DAT_011f2250.QuitVATSPlayback(false, true);
             if (pOwnerContext.biped)
                 pOwnerContext.biped->RemoveBipedWeapon();
-            pOwnerContext.biped = g_thePlayer->GetBipedAnimation(false);
-            if (g_thePlayer->IsAlert())
+            pOwnerContext.biped = pPlayer->GetBipedAnimation(false);
+            if (pPlayer->IsAlert())
                 DialogMenuInterfaceCalls::Interface_SetGunScopeVisible(false);
             Interface::ClearGunScope();
         }
@@ -400,7 +400,7 @@ void BipedAnim::AttachFaceGenNode(NiNode* rootNode, NiNode* objectNode, NiNode* 
             NiAVObject* pBackpackNode = SceneObjectLookup::GetObjectByName(objectNode, "Backpack");
             if (pBackpackNode)
             {
-                if (rootNode == g_thePlayer->GetNode(true))
+                if (rootNode == pPlayer->GetNode(true))
                     pBackpackNode->FUN_00450f90(true);
                 else
                 {
@@ -419,7 +419,7 @@ void BipedAnim::AttachFaceGenNode(NiNode* rootNode, NiNode* objectNode, NiNode* 
                     }
                 }
             }
-            if (apBipedAnim && apBipedAnim == g_thePlayer->GetBipedAnimation(true))
+            if (apBipedAnim && apBipedAnim == pPlayer->GetBipedAnimation(true))
                 bhkWorld_KillHavok(objectNode, true, true);
             else
             {
@@ -462,7 +462,7 @@ void BipedAnim::SetBipedPart(TESForm* apParent, TESModel* model, BIPED_OBJECT ae
     bool bUse1stPerson = false;
     char szFileName[260];
     unsigned int i;
-    if (model && g_thePlayer->IsPlayerBipedAnimation(this))
+    if (model && pPlayer->IsPlayerBipedAnimation(this))
         bUse1stPerson = Get1stPersonModelFileName(model, szFileName);
     if (pBipedModelForm)
     {
@@ -1470,7 +1470,7 @@ void FUN_004adde0_shell::NiGeometry_SetSkinInstance(NiNode* pSkinInstance)
 }
 
 extern const char* DAT_01188b98[];
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 struct FUN_004aeb20_holder : BipedAnim
 {
     void AttachFaceGenModel(BSFaceGenModel* apfgModel, NiNode* apNode, BIPED_OBJECT aeBipedObject);
@@ -1486,13 +1486,13 @@ void FUN_004aeb20_holder::AttachFaceGenModel(BSFaceGenModel* apFaceGenModel, NiN
     {
         BIPED_BONE boneIndex = (BIPED_BONE)DAT_01188be8[aeBipedObject];
         bool b1st = false;
-        if (m_pActor == _g_thePlayer && _g_thePlayer->IsPlayerBipedAnimation(this))
+        if (m_pActor == pPlayer && pPlayer->IsPlayerBipedAnimation(this))
             b1st = true;
         pcloneNode = apNode;
         NiAVObject* ppartClone;
         bool bfirstPerson = false;
         bool bpipboy = object[6].pParent;
-        if (m_pActor == _g_thePlayer && _g_thePlayer->IsPlayerBipedAnimation(this))
+        if (m_pActor == pPlayer && pPlayer->IsPlayerBipedAnimation(this))
             bfirstPerson = true;
         ppartClone = PrepareBipedModel(pcloneNode, aeBipedObject, bfirstPerson, bpipboy, apFaceGenModel);
         if (!ppartClone)
@@ -1677,7 +1677,7 @@ void BipedAnimWeap::BipedAnim_SetBipedWeapon(TESObjectWEAP* apWeapon, unsigned c
 
     RemovePart(BIPED_OBJECT_BO_WEAPON, true, 0);
     TESModel* m_kModelObjectsItem = ((WeapAccess*)apWeapon)->TESObjectWEAP_GetModTESModel(iModSlots, true);
-    if (this == g_thePlayer->GetBipedAnimation(true) || this == g_thePlayer->GetBipedAnimation(false))
+    if (this == pPlayer->GetBipedAnimation(true) || this == pPlayer->GetBipedAnimation(false))
     {
         StaticObj* pStaticModel = ((WeapAccess*)apWeapon)->GetStaticModel();
         if (iModSlots && apWeapon->GetFormID() != 0x1735d4)
@@ -1992,10 +1992,10 @@ void FUN_004ab750_shell::BipedAnim_AttachBipedWeapon(TESObjectWEAP* apWeapon, un
     {
         ((BipedAnimWeap*)this)->BipedAnim_SetBipedWeapon(apWeapon, iModSlots);
         int slot = 5;
-        if (m_pActor == _g_thePlayer)
+        if (m_pActor == pPlayer)
             object[5].m_pSceneObject =
                 BipedAnim_LoadAndAttachAddOn(object[5].pParent, object[5].m_pModel, slot, m_pActor,
-                             _g_thePlayer->GetNode(((PlayerCalls*)_g_thePlayer)->PlayerCharacter_Is1stPersonBiped(this)));
+                             pPlayer->GetNode(((PlayerCalls*)pPlayer)->PlayerCharacter_Is1stPersonBiped(this)));
         else
             object[5].m_pSceneObject = BipedAnim_LoadAndAttachAddOn(object[5].pParent, object[5].m_pModel, slot, m_pActor, 0);
         if (!object[5].m_pSceneObject)
@@ -2012,22 +2012,22 @@ void FUN_004ab750_shell::BipedAnim_AttachBipedWeapon(TESObjectWEAP* apWeapon, un
                 TESObjectREFR* pActor = m_pActor;
                 BaseProcess* pProc = ((ActorCalls*)pActor)->FUN_008d8520();
                 if (pProc && !g_dataHandler->TESDataHandler_GetClearingData() && !g_TESSaveLoadGame->GetLoading() &&
-                    this != ((PlayerCalls*)_g_thePlayer)->GetBiped(true))
+                    this != ((PlayerCalls*)pPlayer)->GetBiped(true))
                     ((ActorCalls*)pActor)->Actor_ReloadTargets(true);
                 if (pProc && !DAT_011ddf38->BGSSaveLoadGame_GetSaveGameLoading())
                 {
                     Animation* anim = 0;
-                    if (m_pActor == _g_thePlayer && this == ((PlayerCalls*)_g_thePlayer)->GetBiped(true))
-                        anim = _g_thePlayer->GetAnimation(true);
+                    if (m_pActor == pPlayer && this == ((PlayerCalls*)pPlayer)->GetBiped(true))
+                        anim = pPlayer->GetAnimation(true);
                     else
                         anim = ((ActorCalls*)pActor)->Actor_GetAnimation();
                     if (anim)
                         ((AnimShell*)anim)->Animation_BlendOut(4, false);
-                    if (m_pActor == _g_thePlayer && this == ((PlayerCalls*)_g_thePlayer)->GetBiped(true))
+                    if (m_pActor == pPlayer && this == ((PlayerCalls*)pPlayer)->GetBiped(true))
                         ((ActorCalls*)pActor)
                             ->FUN_008d8520()
                             ->PlayAnimation(((ActorCalls*)pActor)->IsWeaponDrawn(), this,
-                                                _g_thePlayer->GetAnimation(true), (Actor*)pActor);
+                                                pPlayer->GetAnimation(true), (Actor*)pActor);
                     else
                         ((ActorCalls*)pActor)
                             ->FUN_008d8520()
@@ -2480,7 +2480,7 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
 {
     bool hasHead = false;
     bool first = object[6].pParent;
-    if (m_pActor == g_thePlayer && g_thePlayer->IsPlayerBipedAnimation(this))
+    if (m_pActor == pPlayer && pPlayer->IsPlayerBipedAnimation(this))
         hasHead = true;
     if (DAT_011c5cb4)
         BSFaceGenManager_ClearBodyTexturesFromPalette(m_pActor->GetObjectReference());
@@ -2520,15 +2520,15 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
         unsigned char modScope = 0;
         if (slot == 5 && object[slot].pParent)
         {
-            if (m_pActor == g_thePlayer)
+            if (m_pActor == pPlayer)
             {
                 TESObjectWEAP* weapon = (TESObjectWEAP*)object[slot].pParent;
-                ItemLoadAccess* pWeaponInfo = (ItemLoadAccess*)g_thePlayer->GetProcess()->GetActiveWeapon();
+                ItemLoadAccess* pWeaponInfo = (ItemLoadAccess*)pPlayer->GetProcess()->GetActiveWeapon();
                 modScope = pWeaponInfo->ItemChange_GetModSlots();
                 float info = 0.0f;
                 mods = pWeaponInfo->FUN_004bd8d0(14, info);
                 BipedAnim_AttachBipedWeapon(weapon, modScope);
-                if (weapon->GetHasScope() && this == ((PlayerLoadAccess*)g_thePlayer)->GetBiped(false))
+                if (weapon->GetHasScope() && this == ((PlayerLoadAccess*)pPlayer)->GetBiped(false))
                 {
                     if (!((WeapLoadAccess*)weapon)->FUN_004ad030() || mods)
                         Interface_InitGunScope(weapon->TESCasino_GetData());
@@ -2554,7 +2554,7 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
                     continue;
                 }
             }
-            if (!abForceLoadImmediate && IsSlotHidden((BIPED_OBJECT)slot) && m_pActor != g_thePlayer && *DAT_011c5ef0.Bool() &&
+            if (!abForceLoadImmediate && IsSlotHidden((BIPED_OBJECT)slot) && m_pActor != pPlayer && *DAT_011c5ef0.Bool() &&
                 BSFaceGenManager_GetUseFaceGenHeads() && FUN_004abfa0())
             {
                 QueueHelmetLoad(IO_TASK_PRIORITY_IO_TASK_PRIORITY_CRITICAL, 0, (BIPED_OBJECT)slot);
@@ -2634,9 +2634,9 @@ void BipedLoadAccess::BipedAnim_LoadBipedParts(bool abForceLoadImmediate)
                         ActorLoadAccess* actor = (ActorLoadAccess*)m_pActor;
                         if (actor->GetProcess())
                         {
-                            if (m_pActor == g_thePlayer && this == ((PlayerLoadAccess*)g_thePlayer)->GetBiped(true))
+                            if (m_pActor == pPlayer && this == ((PlayerLoadAccess*)pPlayer)->GetBiped(true))
                                 actor->GetProcess()->PlayAnimation(actor->IsWeaponDrawn(), this,
-                                                                       g_thePlayer->GetAnimation(true), actor);
+                                                                       pPlayer->GetAnimation(true), actor);
                             else
                                 actor->GetProcess()->PlayAnimation(actor->IsWeaponDrawn(), this,
                                                                        actor->Actor_GetAnimation(), actor);

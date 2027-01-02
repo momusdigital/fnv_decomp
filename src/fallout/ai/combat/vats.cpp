@@ -125,7 +125,7 @@ typedef char VATSCameraOffsetCheck[offsetof(VATS, pCamera) == 0x10 ? 1 : -1];
 float BSTimer_QGlobalTimeMultiplierTarget();
 
 extern TimeGlobal g_timeGlobal;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern VATS DAT_011f2250;
 extern bool DAT_011f21d0;
 extern SettingT_GameSettingCollection_ DAT_011cf374;
@@ -148,7 +148,7 @@ void VATS::Update(int mode, bool force)
     }
     if (mode == 2 && (force || !PlayerCharacter::UpdatePlayerStatus()))
     {
-        reinterpret_cast<CameraPathManager*>(g_thePlayer)->SetCameraPathEnabled(false, 3);
+        reinterpret_cast<CameraPathManager*>(pPlayer)->SetCameraPathEnabled(false, 3);
         DAT_011f2250.QuitVATSPlayback(false, true);
         reinterpret_cast<BGSCameraShot*>(&DAT_011f2250)->ResetCameraShot();
         reinterpret_cast<NiPoint3Interpolator*>(&DAT_011f2250)->CreateObject(0, true);
@@ -395,7 +395,7 @@ void __thiscall VATS_COMMAND_LIST::VATS_InitPlayerDeath()
     VATS_COMMAND_LIST* pCommand = new VATS_COMMAND_LIST;
     pCommand->iType = 15;
     pCommand->bFlag = true;
-    pCommand->pOwner = g_thePlayer;
+    pCommand->pOwner = pPlayer;
     ((SoundListView*)this)->VATS_QueueAction((SoundListEntry*)pCommand);
     ((NiPoint3Interpolator*)this)->CreateObject(4, false);
     HUDMainMenu::UpdateVisibilityState(4);
@@ -718,14 +718,14 @@ void VATS::UpdateMeleeAttack(VATSCommand* apCommand)
                 NiPoint3 targetPos;
                 if ((TemporaryEffect*)DAT_011f21f0 == DAT_011f21e8 || (TemporaryEffect*)DAT_011f21f0 == DAT_011f21ec)
                 {
-                    ((TESObjectREFR*)DAT_011f21f0)->SetLocationOnReference(*((const TESObjectREFR*)g_thePlayer)->GetPos());
+                    ((TESObjectREFR*)DAT_011f21f0)->SetLocationOnReference(*((const TESObjectREFR*)pPlayer)->GetPos());
                 }
 
                 if (BuildPathingRequest(DAT_011f21f0, apCommand->pTarget, fDistance, &targetPos))
                 {
                     ((Actor*)DAT_011f21f0)->SetPos(&targetPos);
                     reinterpret_cast<void (__thiscall*)(Actor*, TESObjectREFR*)>((*reinterpret_cast<void***>(DAT_011f21f0))[0xB0])((Actor*)DAT_011f21f0, apCommand->pTarget);
-                    if (g_thePlayer == DAT_011f21f0 && !this->VATS_GetLineOfSight(apCommand))
+                    if (pPlayer == DAT_011f21f0 && !this->VATS_GetLineOfSight(apCommand))
                     {
                         ((Actor*)DAT_011f21f0)->SetPos(((const TESObjectREFR*)apCommand->pTarget)->GetPos());
                         reinterpret_cast<void (__thiscall*)(Actor*, TESObjectREFR*)>((*reinterpret_cast<void***>(DAT_011f21f0))[0xB0])((Actor*)DAT_011f21f0, apCommand->pTarget);
@@ -1009,13 +1009,13 @@ void VATS::ForceTargetKillShot(TESObjectREFR* apTarget, int eDamageLimb)
         eDamageLimb = 0;
     }
     cmd->m_pActionObject->eDamageLimb = eDamageLimb;
-    if (g_thePlayer->GetCurrentProcess() && g_thePlayer->GetCurrentProcess()->GetActiveWeapon())
+    if (pPlayer->GetCurrentProcess() && pPlayer->GetCurrentProcess()->GetActiveWeapon())
     {
-        TESObjectWEAP* weapon = g_thePlayer->GetCurrentProcess()->GetActiveWeapon()->GetFlags();
+        TESObjectWEAP* weapon = pPlayer->GetCurrentProcess()->GetActiveWeapon()->GetFlags();
         cmd->m_pActionObject->pWeapon = weapon;
     }
     cmd->m_pActionObject->SetFlag(0x10, true);
-    DAT_011f21f0 = g_thePlayer;
+    DAT_011f21f0 = pPlayer;
     QueueAction(cmd);
     FUN_009c6c30(4, false);
 }
@@ -1102,7 +1102,7 @@ struct CameraDisplayManager
 {
     void __thiscall PlayerCharacter_SetFirstPerson(bool);
 };
-extern CameraDisplayManager* DAT_011dea3c;
+extern CameraDisplayManager* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern unsigned char DAT_011f21d3;
 
 // Advances the camera shot list past the current shot, updates m_fCameraDuration, and notifies the display manager or sets DAT_011f21d3.
@@ -1136,7 +1136,7 @@ bool __thiscall VATS::UseNextCamera()
         }
         if (pCamera && static_cast<CameraShotExtra*>(pCamera)->BGSCameraShot_IsFirstPerson())
         {
-            DAT_011dea3c->PlayerCharacter_SetFirstPerson(true);
+            pPlayer_View->PlayerCharacter_SetFirstPerson(true);
         }
         else
         {

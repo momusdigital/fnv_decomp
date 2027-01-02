@@ -147,7 +147,7 @@ BGSEncounterZone* TESObjectREFR::FindEncounterZone()
     return zone;
 }
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 class GameSettingCollection;
 using ::SettingT;
 extern SettingT<GameSettingCollection> originalRuntimeFloatSetting36;
@@ -157,7 +157,7 @@ extern SettingT<GameSettingCollection> originalRuntimeFloatSetting36;
 // pdb locals: slevel
 unsigned short BGSEncounterZone::GetCalculatedLevel()
 {
-    unsigned short level = g_thePlayer->GetLevel();
+    unsigned short level = pPlayer->GetLevel();
     if (level < GetByteAt1D())
     {
         if (!QMatchPCBelowMin())

@@ -320,7 +320,7 @@ int TES::FindCellAtPosition(const NiPoint3* apPos, bool abAllowPartialRemovals)
     SetTESActive(false);
     RefreshWorldSpace();
     if (!IsCellInterior())
-        pWorldSpace->GetWorldTerrainManager()->Update(*((const TESObjectREFR*)g_thePlayer)->GetPos(), 15);
+        pWorldSpace->GetWorldTerrainManager()->Update(*((const TESObjectREFR*)pPlayer)->GetPos(), 15);
     BSTaskThread_SetUpdateSleepEnabled(true);
     return 1;
 }
@@ -2996,11 +2996,11 @@ bool WaterScanner_004e83e0::TESWaterSystem_ActorWithinRangeOfWadingWater(void* a
             TESObjectREFR* object =
                 reinterpret_cast<WaterList_004e83e0*>(reinterpret_cast<char*>(apGroup) + 0x3c)
                     ->AddEight(nextPosition);
-            if (g_thePlayer == object)
+            if (pPlayer == object)
                 return true;
             else if (!object->HasHealth(0))
             {
-                LocalPoint3Ext vPlayerPos = *reinterpret_cast<const LocalPoint3Ext*>(((const TESObjectREFR*)g_thePlayer)->GetPos());
+                LocalPoint3Ext vPlayerPos = *reinterpret_cast<const LocalPoint3Ext*>(((const TESObjectREFR*)pPlayer)->GetPos());
                 LocalPoint3Ext distance = *reinterpret_cast<const LocalPoint3Ext*>(((const TESObjectREFR*)object)->GetPos());
                 vPlayerPos.z = 0.0f;
                 distance.z = 0.0f;
@@ -3120,7 +3120,7 @@ struct VRef
 };
 
 struct WObj;
-extern WObj* DAT_011dea3c;
+extern WObj* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct WObj
 {
     void* vt;
@@ -3307,7 +3307,7 @@ void WSys::TESWaterSystem_UpdateActorsInWater()
                             if (!group->list58.Modelloader_GetReferencedThis())
                                 group->list58.FUN_0066b0d0(
                                     CreateWaterShaderNode(group, TESWaterSystem_GetWaterRoot(*DAT_011c7b54.Setting_Float_00403e20())));
-                            NiPoint3 ny = ((WVirt*)DAT_011dea3c)->GetPos();
+                            NiPoint3 ny = ((WVirt*)pPlayer_View)->GetPos();
                             NiPoint3 refPos = ref->GetPos();
                             refPos.z = group->plane.FUN_0084d030();
                             WData* ea = 0;
@@ -3664,7 +3664,7 @@ struct WaterState
 {
     bool NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty();
 };
-extern WaterPlayer* waterPlayer;
+extern WaterPlayer* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: waterPlayer)
 extern WaterMain* waterMain;
 extern WaterWorld* waterWorld;
 extern WaterTime waterTime;
@@ -3717,7 +3717,7 @@ void WaterUpdate::TESWaterSystem_UpdateWaterSystem(NiCamera* apCamera, void* apN
     WaterContext context(29, true, "D:\\_Fallout3\\Platforms\\Common\\Code\\Fallout Shared\\TESWater.cpp", 279);
     unk00 = 0;
     unk04 = 0;
-    if (!waterPlayer->FUN_008d6f30())
+    if (!pPlayer_View2->FUN_008d6f30())
         return;
     if (waterSkip)
     {
@@ -3735,9 +3735,9 @@ void WaterUpdate::TESWaterSystem_UpdateWaterSystem(NiCamera* apCamera, void* apN
         return;
     }
     WaterSetFlag(0);
-    if (waterPlayer && waterPlayer->FUN_008d6f30())
+    if (pPlayer_View2 && pPlayer_View2->FUN_008d6f30())
     {
-        if (waterOverride || apCamera->NiAVObject_GetWorldTranslate().z < waterPlayer->FUN_008d6f30()->TESObjectCELL_GetWaterHeight())
+        if (waterOverride || apCamera->NiAVObject_GetWorldTranslate().z < pPlayer_View2->FUN_008d6f30()->TESObjectCELL_GetWaterHeight())
         {
             waterUnder = true;
             waterMain->Main_QDrawWorldAccum()->FUN_004e2120(true);
@@ -3751,7 +3751,7 @@ void WaterUpdate::TESWaterSystem_UpdateWaterSystem(NiCamera* apCamera, void* apN
             waterRenderUnder = false;
         }
         waterShaderUnder = waterUnder;
-        waterMain->Main_QDrawWorldAccum()->SetValue((int)waterPlayer->FUN_008d6f30()->TESObjectCELL_GetWaterHeight());
+        waterMain->Main_QDrawWorldAccum()->SetValue((int)pPlayer_View2->FUN_008d6f30()->TESObjectCELL_GetWaterHeight());
         waterMain->Main_QDrawWorldAccum()->SetByteAtOffset166(true);
     }
     else
@@ -6877,8 +6877,8 @@ extern float DAT_01015f5c;
 void WaterSound098::UpdateWaterSound()
 {
     WaterCell098* cell;
-    if (g_thePlayer)
-        cell = ((Player098*)g_thePlayer)->PlayerCharacter_GetWaterCell((float)GetIntValue());
+    if (pPlayer)
+        cell = ((Player098*)pPlayer)->PlayerCharacter_GetWaterCell((float)GetIntValue());
     else
         cell = ((TES098*)DAT_011dea10)->FUN_00457070();
     if (cell && cell->FUN_004518e0())
@@ -6889,7 +6889,7 @@ void WaterSound098::UpdateWaterSound()
         if (cell->IsInterior())
         {
             double pos = Water_fNearWaterIndoorTolerance_Get();
-            NiPoint3 range = *(((Player098*)g_thePlayer)->FUN_00436aa0());
+            NiPoint3 range = *(((Player098*)pPlayer)->FUN_00436aa0());
             if (TESWaterSystem_GetPlayerUnderwater())
                 height = 0.0f;
             else if (std::abs(center - range.z) < pos)
@@ -6909,13 +6909,13 @@ void WaterSound098::UpdateWaterSound()
             int pos = 0;
             x = 2.0 * count / (step - 1.0);
             NiPoint3 samples = NiPoint3::ZERO;
-            NiPoint3 distance = *(((Player098*)g_thePlayer)->FUN_00436aa0());
+            NiPoint3 distance = *(((Player098*)pPlayer)->FUN_00436aa0());
             WaterCell098* terrain = 0;
             for (y = 0; y < step; y++)
             {
                 for (pos = 0; pos < step; pos++)
                 {
-                    samples = *(((Player098*)g_thePlayer)->FUN_00436aa0());
+                    samples = *(((Player098*)pPlayer)->FUN_00436aa0());
                     range = 0.0f;
                     samples.x += -1.0 * count + y * x;
                     samples.y += -1.0 * count + pos * x;
@@ -6947,8 +6947,8 @@ void WaterSound098::UpdateWaterSound()
                 }
             }
             amount.DivideBy((float)current);
-            amount.x -= ((Player098*)g_thePlayer)->FUN_00436aa0()->x;
-            amount.y -= ((Player098*)g_thePlayer)->FUN_00436aa0()->y;
+            amount.x -= ((Player098*)pPlayer)->FUN_00436aa0()->x;
+            amount.y -= ((Player098*)pPlayer)->FUN_00436aa0()->y;
             height = 2.0 * current / (step * step);
             if (TESWaterSystem_GetPlayerUnderwater())
                 height = 0.0f;
@@ -6961,13 +6961,13 @@ void WaterSound098::UpdateWaterSound()
             height = 1.0f;
         amount.NormalizeXY();
         amount = amount * (float)((1.0 - height) * GetIntValue());
-        amount.x += ((Player098*)g_thePlayer)->FUN_00436aa0()->x;
-        amount.y += ((Player098*)g_thePlayer)->FUN_00436aa0()->y;
+        amount.x += ((Player098*)pPlayer)->FUN_00436aa0()->x;
+        amount.y += ((Player098*)pPlayer)->FUN_00436aa0()->y;
         if (handle.IsValid())
         {
             if (DAT_011c7a64)
             {
-                NiPoint3 line = *((const TESObjectREFR*)g_thePlayer)->GetPos();
+                NiPoint3 line = *((const TESObjectREFR*)pPlayer)->GetPos();
                 line.z += 10.0;
                 NiPoint3 node(amount.x, amount.y, line.z);
                 DebugNode098* point = CreateOctahedron(10.0f, &NiColorA(1, 0, 0, 0), true);
@@ -6989,16 +6989,16 @@ void WaterSound098::UpdateWaterSound()
                 handle.Play(true);
             }
         }
-        else if (height > 0.0 && g_thePlayer && ((Player098*)g_thePlayer)->FUN_008d6f30() &&
-                 ((Player098*)g_thePlayer)->FUN_008d6f30()->Actor_GetRadiationLevel() &&
-                 ((Player098*)g_thePlayer)->FUN_008d6f30()->Actor_GetRadiationLevel()->FUN_00407840())
+        else if (height > 0.0 && pPlayer && ((Player098*)pPlayer)->FUN_008d6f30() &&
+                 ((Player098*)pPlayer)->FUN_008d6f30()->Actor_GetRadiationLevel() &&
+                 ((Player098*)pPlayer)->FUN_008d6f30()->Actor_GetRadiationLevel()->FUN_00407840())
         {
             unsigned int sound;
-            Sound098* flags = ((Player098*)g_thePlayer)->FUN_008d6f30()->Actor_GetRadiationLevel()->FUN_00407840();
+            Sound098* flags = ((Player098*)pPlayer)->FUN_008d6f30()->Actor_GetRadiationLevel()->FUN_00407840();
             sound = GetFlagMask(flags->CopyBig().flags);
             sound |= (flags->CopyBig().flags & 0x40) ? 0x8000001 : 2;
             handle = BSAudio_QInstance()->GetSoundHandleByFormID_00ad73b0(
-                ((Player098*)g_thePlayer)->FUN_008d6f30()->Actor_GetRadiationLevel()->FUN_00407840()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), sound);
+                ((Player098*)pPlayer)->FUN_008d6f30()->Actor_GetRadiationLevel()->FUN_00407840()->GetHavokWorldObjectCountInSceneGraph_0084e3a0(), sound);
         }
     }
     else if (DAT_011c7cfc && handle.IsValid())
@@ -7068,7 +7068,7 @@ struct Player4e8
 {
     const NiPoint3* FUN_00436aa0();
 };
-extern Player4e8* DAT_011dea3c;
+extern Player4e8* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct TES4e8
 {
@@ -7134,8 +7134,8 @@ Node4e8* FUN_004e8160_shell::CreateWaterShaderNode(Water4e8* pkWater, int iUnuse
     void* pkMGeometry = TESWaterSystem_CreateQuadData(fSize, 0x200, 1, 1, 1);
     Node4e8* pkANode = CreateRenderedTexture(pkMGeometry);
     NiPoint3 kPos(0.0f, 0.0f, 0.0f);
-    if (DAT_011dea3c)
-        pkANode->NiAVObject_SetTranslate(DAT_011dea3c->FUN_00436aa0());
+    if (pPlayer_View)
+        pkANode->NiAVObject_SetTranslate(pPlayer_View->FUN_00436aa0());
     else
         pkANode->NiAVObject_SetTranslate(&kPos);
     TESWaterSystem_GetWaterRoot()->AttachChildInAvailableSlot(reinterpret_cast<::NiAVObject*>(pkANode), true);
@@ -7288,8 +7288,8 @@ void OwnerW::SpawnGroupNodeNearPlayer(float x, float y, float z, float size)
     {
         Point2W playerPos7;
         Point2W offset_;
-        playerPos7.x = ((const TESObjectREFR*)g_thePlayer)->GetPos()->x;
-        playerPos7.y = ((const TESObjectREFR*)g_thePlayer)->GetPos()->y;
+        playerPos7.x = ((const TESObjectREFR*)pPlayer)->GetPos()->x;
+        playerPos7.y = ((const TESObjectREFR*)pPlayer)->GetPos()->y;
         offset_.x = x;
         offset_.y = y;
         float distance8 = (playerPos7 - offset_).Length();
@@ -7311,7 +7311,7 @@ void OwnerW::SpawnGroupNodeNearPlayer(float x, float y, float z, float size)
                             DAT_011fffec = true;
                         }
                         group8->node = CalculateNode(group8, TESWaterSystem_GetWaterRoot(), *DAT_011c7b54.Setting_Float_00403e20());
-                        NiPoint3 position6 = *((const TESObjectREFR*)g_thePlayer)->GetPos();
+                        NiPoint3 position6 = *((const TESObjectREFR*)pPlayer)->GetPos();
                         position6.z = group8->plane.Height();
                         group8->node.Get()->SetPosition(position6);
                         UpdateW update(0.0f, false, false);
@@ -7320,8 +7320,8 @@ void OwnerW::SpawnGroupNodeNearPlayer(float x, float y, float z, float size)
                 }
                 _pos = next4;
             }
-            offset_.x = x - ((const TESObjectREFR*)g_thePlayer)->GetPos()->x;
-            offset_.y = y - ((const TESObjectREFR*)g_thePlayer)->GetPos()->y;
+            offset_.x = x - ((const TESObjectREFR*)pPlayer)->GetPos()->x;
+            offset_.y = y - ((const TESObjectREFR*)pPlayer)->GetPos()->y;
             offset_.x = LinearInterpolate(DAT_0102295c, DAT_01016248, DAT_0102319c, DAT_010231a0, offset_.x);
             offset_.y = LinearInterpolate(DAT_0102295c, DAT_01016248, DAT_0102319c, DAT_010231a0, offset_.y);
             offset_ += Point2W(size / 2.0, size / 2.0);
@@ -7562,7 +7562,7 @@ void FUN_004e8ec0_cls::UpdateWaterObjects()
                 group9 = list.GetAt(cur);
             cur = next;
         }
-        NiPoint3 _pos = *((const TESObjectREFR*)g_thePlayer)->GetPos();
+        NiPoint3 _pos = *((const TESObjectREFR*)pPlayer)->GetPos();
         NiPoint3_OutOfLineCtor pos4;
         if (group9->obj.Get())
         {
@@ -7877,7 +7877,7 @@ struct WPlayer
     virtual void v1f0();
     virtual const NiPoint3& GetPosition();
 };
-extern WPlayer* DAT_011dea3c;
+extern WPlayer* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct WRenderer
 {
     void NiRenderer_SetScreenSpaceCameraData(void*);
@@ -8029,11 +8029,11 @@ void WSystem::UpdateRegions()
     ba.top = *DAT_011c7b54.Setting_Float_00403e20() / 2.0;
     ba.bottom = -(*DAT_011c7b54.Setting_Float_00403e20() / 2.0);
     ba.farPlane = std::abs(j - b) + 100.0;
-    c.NiAVObject_SetTranslate(NiPoint3(DAT_011dea3c->GetPosition().x, DAT_011dea3c->GetPosition().y, b + 50.0));
+    c.NiAVObject_SetTranslate(NiPoint3(pPlayer_View->GetPosition().x, pPlayer_View->GetPosition().y, b + 50.0));
     c.FUN_00a6faf0(reinterpret_cast<const NiFrustum&>(ba));
     WUpdate l(0.0f, false, false);
     c.NiAVObject_Update(reinterpret_cast<NiUpdateData&>(l));
-    NiPoint3 e(DAT_011dea3c->GetPosition().x, DAT_011dea3c->GetPosition().y, b);
+    NiPoint3 e(pPlayer_View->GetPosition().x, pPlayer_View->GetPosition().y, b);
     c.AimAt(reinterpret_cast<const ::NiPoint3&>(e), reinterpret_cast<const ::NiPoint3&>(DAT_011a9478));
     ((WRenderer*)NiXenonRenderer_GetRenderer())->NiRenderer_SetScreenSpaceCameraData(c.TESDataHandler_GetImpactDataSetList());
     DAT_011ff375 = true;
@@ -8896,7 +8896,7 @@ extern Smart60<NiCamera> DAT_011c7b44;
 extern Smart60<BSShaderAccumulator> DAT_011c7cb8;
 extern Toggle60 DAT_011c7a90, DAT_011c7aa8, DAT_011c7c00;
 extern World60* DAT_011dea10;
-extern Player60* DAT_011dea3c;
+extern Player60* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern List60 DAT_011c7ce4, DAT_011c7b80;
 extern int DAT_011c7a6c;
 extern char DAT_0102301c[];
@@ -8986,10 +8986,10 @@ void Main60::TESWaterSystem_MTSetupWorldReflectionTexture(void* apCamera)
     DAT_011c7b80.FUN_004ed900();
     if (*DAT_011c7c00.FUN_00408d60())
     {
-        if (!DAT_011dea3c->PlayerCharacter_Is3rdPerson())
+        if (!pPlayer_View->PlayerCharacter_Is3rdPerson())
         {
             changedVisibility = true;
-            DAT_011dea3c->Visibility(1)->FUN_00450f90();
+            pPlayer_View->Visibility(1)->FUN_00450f90();
         }
         if (DAT_011dea10->FUN_004fd3e0())
             DAT_011c7ce4.NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddHead(Main_GetWorldSceneGraph());
@@ -9388,7 +9388,7 @@ struct WaterPlayerSceneAccess
     virtual Node197* GetNode(int);
     bool PlayerCharacter_Is3rdPerson();
 };
-extern WaterPlayerSceneAccess* g_011dea3c;
+extern WaterPlayerSceneAccess* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_011dea3c)
 struct RendererOps197
 {
     void NiRenderer_SetScreenSpaceCameraData(void*);
@@ -9511,8 +9511,8 @@ void Water197::UpdateWaterRendering()
     BSRenderedTexture_StartOffscreen(7, g_011c7ad4.Modelloader_GetReferencedThis()->FUN_00b6b260());
     ((RendererOps197*)NiXenonRenderer_GetRenderer())->NiRenderer_SetScreenSpaceCameraData(g_011c7b44.Modelloader_GetReferencedThis()->TESDataHandler_GetImpactDataSetList());
     FUN_004ea970()->MTRenderingSystem_WaitOnThreadStage(1, g_011c7a6c + 1);
-    if (enabled && g_011dea3c->PlayerCharacter_Is3rdPerson())
-        ((Node197*)g_011dea3c->GetNode(0))->FUN_00450f90();
+    if (enabled && pPlayer_View3->PlayerCharacter_Is3rdPerson())
+        ((Node197*)pPlayer_View3->GetNode(0))->FUN_00450f90();
     NiPoint3 clearColor(0.0f, 0.0f, 1.0f);
     NiPoint3 point(0.0f, 0.0f, ((Player197*)DAT_011dea10)->FUN_004fd3e0()->FUN_0045cd80());
     Plane197 toggle(clearColor, point);
@@ -10029,7 +10029,7 @@ struct Player074
 extern char DAT_0102301c[];
 extern PtrWaterObject074 DAT_011c7b68;
 
-extern Player074* DAT_011dea3c;
+extern Player074* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 void* __cdecl FUN_00450b80(int);
 void* __cdecl BSShaderManager_GetRenderer();
@@ -10147,8 +10147,8 @@ void Owner074::RenderWaterRefs(NiCamera* camera, State074* state)
                                     {
                                         actorPos = state->actors.DereferenceIfNotNull(nextActor);
                                         Ref074* actor = state->actors.AddEight(nextActor);
-                                        if ((actor != (Ref074*)DAT_011dea3c ||
-                                             (actor == (Ref074*)DAT_011dea3c && DAT_011dea3c->PlayerCharacter_Is3rdPerson())) &&
+                                        if ((actor != (Ref074*)pPlayer_View ||
+                                             (actor == (Ref074*)pPlayer_View && pPlayer_View->PlayerCharacter_Is3rdPerson())) &&
                                             actor->Get3D() && !seen.FUN_00853130(actor, actor))
                                         {
                                             state->actorNodes.NiTPointerListBase_NiTPointerAllocator_unsigned_int_unsigned_int_AddHead(actor->Get3D());

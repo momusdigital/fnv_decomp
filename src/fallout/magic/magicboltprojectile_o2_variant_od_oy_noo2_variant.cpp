@@ -80,7 +80,7 @@ struct xPC
 {
     xNodeA* PlayerCharacter_Get3D_00950bb0(bool);
 };
-extern xPC* xg_pc_11dea3c;
+extern xPC* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_pc_11dea3c)
 struct xAudio
 {
     static xAudio* BSAudio_QInstance();
@@ -151,7 +151,7 @@ struct xActorV
     virtual void* FUN_2c();
 };
 
-extern void* xg_player_11dea3c;
+extern void* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xg_player_11dea3c)
 struct xProj : xBase
 {
     int m_pad1c[27];
@@ -193,8 +193,8 @@ xProj::xProj(xActorV* apCaster, int apSpell, int apDominantEffect, int apAVEffec
     m_b0 = 0;
     m_c4 = 0;
     m_d4 = 0.0f;
-    if (apCaster->FUN_2c() == xg_player_11dea3c && xg_pc_11dea3c->PlayerCharacter_Get3D_00950bb0(true) &&
-        !xg_pc_11dea3c->PlayerCharacter_Get3D_00950bb0(true)->GetAppCulled_00456610())
+    if (apCaster->FUN_2c() == pPlayer_View && pPlayer->PlayerCharacter_Get3D_00950bb0(true) &&
+        !pPlayer->PlayerCharacter_Get3D_00950bb0(true)->GetAppCulled_00456610())
     {
         xP3 POS = *FUN_00436aa0();
         POS.z = POS.z + *xg_11d1ae4.Setting_Float_00403e20();
@@ -225,7 +225,7 @@ xProj::xProj(xActorV* apCaster, int apSpell, int apDominantEffect, int apAVEffec
     }
     MagicProjectile_CheckShotBehindWall();
     void* SHOOTER = FUN_009185e0() ? FUN_009185e0()->FUN_2c() : 0;
-    if (SHOOTER != xg_player_11dea3c)
+    if (SHOOTER != pPlayer_View)
         xFUN_0080fae0(*xg_11d1758.Setting_Float_00403e20());
     else
     {

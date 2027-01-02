@@ -579,7 +579,7 @@ struct GlobalObj
     void ProcessLists_RemoveReference(Ref* apActor, int aWhichList);
     void ProcessLists_NullOutTargetRef(Ref* apRef, int abDeleted);
 };
-extern Ref* DAT_011dea3c;
+extern Ref* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern Ref* DAT_011ca27c;
 extern Ref* DAT_011ca280;
 extern Tes* DAT_011dea10;
@@ -609,7 +609,7 @@ void Ref::TESObjectREFR_Disable()
             Ref* it2;
             if (!FUN_00440da0())
             {
-                if (this == DAT_011dea3c)
+                if (this == pPlayer)
                     return;
                 {
                     vt1cc(0, 0);
@@ -643,8 +643,8 @@ void Ref::TESObjectREFR_Disable()
                                 {
                                     ArrowProjectile_DeleteAttachedArrows(this, 1);
                                 }
-                                DAT_011dea3c->PlayerCharacter_RemoveActorFromPlayercombatList(q);
-                                DAT_011dea3c->PlayerCharacter_RemovePerceivedActor(q);
+                                pPlayer->PlayerCharacter_RemoveActorFromPlayercombatList(q);
+                                pPlayer->PlayerCharacter_RemovePerceivedActor(q);
                                 DAT_011e0e80.RemoveActor(q);
                                 if (FUN_008d6f30() != 0)
                                 {
@@ -719,7 +719,7 @@ void Ref::TESObjectREFR_Disable()
                         DAT_011dea10->FUN_004fd3e0(this, 1)->FUN_00586170()->HideTree();
                     }
                     TESObjectREFR_SetLoadedDataFlag(1, 0);
-                    DAT_011dea3c->PlayerCharacter_CheckForQuestTargetUpdate(this);
+                    pPlayer->PlayerCharacter_CheckForQuestTargetUpdate(this);
                     it1 = (Iter*)TESObjectREFR_GetEnableStateChildList();
                     while (it1 != 0 && !it1->FUN_008256d0())
                     {

@@ -63,7 +63,7 @@ extern "C" int __cdecl sprintf_s(char*, size_t, const char*, ...);
 int __cdecl NormalizePartIndex(BIPED_OBJECT);
 class TESBoundObject;
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 // pdb: class TaskQueueInterface, size 0x10 (here 0x1), 4 members
 class TaskQueueInterface
 {

@@ -372,7 +372,7 @@ FNV_STATIC_ASSERT(sizeof(ExtraFactionChanges) == 16);
 FNV_STATIC_ASSERT(offsetof(ExtraFactionChanges, m_pFactionChanges) == 12);
 
 class PlayerCharacter;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 void __cdecl ApplyPerkModifiers(int, Actor*, ...);
 
 // Genuine declaration-only members used through pointers. PC ABIs are

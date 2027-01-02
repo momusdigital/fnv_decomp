@@ -1043,7 +1043,7 @@ FUN_00775210_cls* FUN_00775210_cls::HUDMainMenu_SubtitleData_SubtitleData()
 
 namespace fnv_00778990 {
 
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View5; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 extern StartMenu g_011d30c0;
 extern HUDMainMenu* g_pHudMainMenuInstance;
@@ -1060,9 +1060,9 @@ void __cdecl UpdateRadiationInfo(int aiRadiationAmount, int aiInfoLabel, int aiI
 {
     char str[260];
     float fmodifiedMagnitude;
-    float fresistance = g_thePlayer->Actor_GetRadiationResistanceMult();
+    float fresistance = pPlayer_View5->Actor_GetRadiationResistanceMult();
     float feffectivenessMult = 1.0f;
-    ApplyPerkModifiers(0x1a, g_thePlayer, &feffectivenessMult);
+    ApplyPerkModifiers(0x1a, pPlayer_View5, &feffectivenessMult);
     fresistance *= feffectivenessMult;
     fmodifiedMagnitude = aiRadiationAmount * fresistance;
     _sprintf(str, "%i",
@@ -1078,7 +1078,7 @@ struct GlobalObject2_0040c150
 };
 extern GlobalObject2_0040c150 g_011d0c60;
 
-extern Actor* g_thePlayer;
+extern Actor* pPlayer_View5; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 extern HUDMainMenu* g_pHudMainMenuInstance;
 struct LevelUpEntry
@@ -1100,13 +1100,13 @@ struct G2
 // pdb locals: icurrLevel, xp
 void HUDMainMenu_ShowExperienceMeter(int aiAwardedXP)
 {
-    int level = g_thePlayer->GetLevel();
+    int level = pPlayer_View5->GetLevel();
     if (level < *g_011d0c60.Int() && !*((bool*)g_pHudMainMenuInstance + 0x204))
     {
         LevelUpEntry* entry = new LevelUpEntry;
         entry->iParam = aiAwardedXP;
         entry->iLevel = level;
-        entry->iXP = (int)((ActorValueOwner*)((char*)g_thePlayer + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x18);
+        entry->iXP = (int)((ActorValueOwner*)((char*)pPlayer_View5 + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x18);
         ((G2*)((char*)g_pHudMainMenuInstance + 0x264))->AddHead(entry);
     }
 }
@@ -1592,7 +1592,7 @@ struct MarkerArray
     TargetMarker*& GetAt(unsigned int index);
 };
 
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_01016970;
 extern float DAT_01013d84;
 float __cdecl ForwardFloatAndInt(float base, int exponent);
@@ -1607,7 +1607,7 @@ TargetMarker* HUDTargetSelector::FindTargetMarker()
 {
     TargetMarker* selected3 = 0;
     float best3 = DAT_01016970;
-    MarkerVector player = *(const MarkerVector*)((const TESObjectREFR*)DAT_011dea3c)->GetPos();
+    MarkerVector player = *(const MarkerVector*)((const TESObjectREFR*)pPlayer)->GetPos();
     for (unsigned int index = 0; index < reinterpret_cast<MarkerArray*>(&xSubtitles)->GetSize(); ++index)
     {
         float distance =
@@ -1877,7 +1877,7 @@ struct HUDX
 
 extern HUDX* xpHUD;
 
-extern RefX* xpPlayer;
+extern RefX* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: xpPlayer)
 
 extern OSX* xpOS;
 
@@ -2015,9 +2015,9 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
     bool qQGWBE;
     TESForm* qxWmVch;
     bool qArxcFu;
-    if (!xpHUD || !xpPlayer)
+    if (!xpHUD || !pPlayer_View)
         return false;
-    if (apObject == xpPlayer)
+    if (apObject == pPlayer_View)
         apObject = 0;
     if (!abSameOkay && apObject == xpHUD->m_pCrosshairReference)
     {
@@ -2026,7 +2026,7 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
             xpHUD->m_pTiles[51]->Set(0xfcc, xpHUD->m_pTiles[51]->GetString(0x1004), true);
             xpHUD->m_pTiles[51]->Set(0xff4, 2);
         }
-        else if (!apObject || (apObject->IsActor() && !apObject->IsHostileTo(xpPlayer)))
+        else if (!apObject || (apObject->IsActor() && !apObject->IsHostileTo(pPlayer_View)))
         {
             if (!apObject)
             {
@@ -2045,11 +2045,11 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
     qIpA = apObject ? apObject->GetBaseObject()->GetFormType() == 0x17 : false;
     if (apObject && apObject != xpHUD->m_pCrosshairReference)
     {
-        if (qGTHx && xpPlayer->IsSneaking())
+        if (qGTHx && pPlayer_View->IsSneaking())
         {
             if (!qydrGv->IsPlayerTeammate())
             {
-                xpPlayer->ShowCrime(0xc, 10.0f, 0);
+                pPlayer_View->ShowCrime(0xc, 10.0f, 0);
                 xkSound.Play();
             }
         }
@@ -2060,7 +2060,7 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
             {
                 if (!qidnYUK->IsTerminalUsable(apObject) && apObject->GetOwner())
                 {
-                    xpPlayer->ShowCrime(0xb, 10.0f, 0);
+                    pPlayer_View->ShowCrime(0xb, 10.0f, 0);
                     xkSound.Play();
                 }
             }
@@ -2069,32 +2069,32 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
                 int qSVM = apObject->GetItemCount(0, 1);
                 if (qSVM > 0 && pLockInner && pLockInner->IsLocked())
                 {
-                    if (!pLockInner->pKey || xpPlayer->GetColorKeyCount(pLockInner->pKey) <= 0)
+                    if (!pLockInner->pKey || pPlayer_View->GetColorKeyCount(pLockInner->pKey) <= 0)
                     {
-                        xpPlayer->ShowCrime(0xb, 10.0f, 0);
+                        pPlayer_View->ShowCrime(0xb, 10.0f, 0);
                         xkSound.Play();
                     }
                 }
             }
             else if (pLockInner && pLockInner->IsLocked() && apObject->GetOwner())
             {
-                if (!pLockInner->pKey || xpPlayer->GetColorKeyCount(pLockInner->pKey) <= 0)
+                if (!pLockInner->pKey || pPlayer_View->GetColorKeyCount(pLockInner->pKey) <= 0)
                 {
-                    xpPlayer->ShowCrime(0xb, 10.0f, 0);
+                    pPlayer_View->ShowCrime(0xb, 10.0f, 0);
                     xkSound.Play();
                 }
             }
         }
         else
         {
-            xpPlayer->ClearCrime(0xc, 0);
-            xpPlayer->ClearCrime(0xb, 0);
+            pPlayer_View->ClearCrime(0xc, 0);
+            pPlayer_View->ClearCrime(0xb, 0);
         }
     }
     else
     {
-        xpPlayer->ClearCrime(0xc, 0);
-        xpPlayer->ClearCrime(0xb, 0);
+        pPlayer_View->ClearCrime(0xc, 0);
+        pPlayer_View->ClearCrime(0xb, 0);
     }
     if (!apObject || !abSameOkay)
         xpHUD->m_pCrosshairReference = apObject;
@@ -2123,13 +2123,13 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
     {
         int iResult = 0;
         ActivateDataX kData(0xff);
-        if (!apObject->CanActivate((NiPoint3*)((const TESObjectREFR*)xpPlayer)->GetPos(), 1, 1, &kData, &iResult, 1))
+        if (!apObject->CanActivate((NiPoint3*)((const TESObjectREFR*)pPlayer_View)->GetPos(), 1, 1, &kData, &iResult, 1))
             return false;
     }
     qxWmVch = 0;
     qfTOqo = 0;
     qrBzVM = 0;
-    qbdXUOW = qydrGv && xpPlayer->GetDetection(qydrGv) && xpPlayer->GetDetection(qydrGv)->bDetected;
+    qbdXUOW = qydrGv && pPlayer_View->GetDetection(qydrGv) && pPlayer_View->GetDetection(qydrGv)->bDetected;
     if (qjThF || qbdXUOW)
     {
         if (apObject->IsTalkable() && (!qGTHx || !apObject->IsPlayerTeammate()))
@@ -2251,17 +2251,17 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
     {
         qZgNzZy = true;
     }
-    else if (qOPw == 0x1c && xIsAllowed(apObject, xpPlayer, 0, 1))
+    else if (qOPw == 0x1c && xIsAllowed(apObject, pPlayer_View, 0, 1))
     {
         qZgNzZy = true;
     }
     else if (qOPw == 0x1b)
     {
-        if (!qYvz || !qYvz->IsLocked() || (qYvz->pKey && xpPlayer->HasKey(qYvz->pKey, 0, 1, 0, &qxQHW)))
+        if (!qYvz || !qYvz->IsLocked() || (qYvz->pKey && pPlayer_View->HasKey(qYvz->pKey, 0, 1, 0, &qxQHW)))
             qZgNzZy = true;
     }
     qYePyBl = qIpA ? qidnYUK->GetTerminalLevel(apObject) : 0;
-    qzYzlc = xpPlayer->GetLOS(apObject) == 2 || xpPlayer->GetLOS(apObject) == 3 || xpPlayer->GetLOS(apObject) == 4;
+    qzYzlc = pPlayer_View->GetLOS(apObject) == 2 || pPlayer_View->GetLOS(apObject) == 3 || pPlayer_View->GetLOS(apObject) == 4;
     if ((qIpA && qzYzlc) || apObject->IsOff() || (qYvz && qYvz->IsLocked()))
     {
         int qpydTG = 0;
@@ -2272,7 +2272,7 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
         qpydTG = xMin(xMax(qpydTG, 0), 5);
         int qOHwfb = qpydTG;
         int qQZbH;
-        bool qpqRa = qYvz && qYvz->pKey && xpPlayer->HasKey(qYvz->pKey, 0, 1, 0, &qQZbH);
+        bool qpqRa = qYvz && qYvz->pKey && pPlayer_View->HasKey(qYvz->pKey, 0, 1, 0, &qQZbH);
         if (qYvz && qYvz->MeetsMinimumLockLevel())
         {
             xpHUD->m_pTiles[33]->Set(0xfc4, xsLockBroken.String(), true);
@@ -2327,10 +2327,10 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
     {
         xpHUD->m_pTiles[34]->Set(0xfa9, 0);
     }
-    qYvToq = xpPlayer->GetCurrentTargetDistance(false) * 57.2957763671875;
+    qYvToq = pPlayer_View->GetCurrentTargetDistance(false) * 57.2957763671875;
     qZWI = 0.0f;
     if (xpHUD->m_pTargetActor)
-        qZWI = xGetDistance(*(NiPoint3*)((const TESObjectREFR*)xpPlayer)->GetPos(), *(NiPoint3*)((const TESObjectREFR*)xpHUD->m_pTargetActor)->GetPos());
+        qZWI = xGetDistance(*(NiPoint3*)((const TESObjectREFR*)pPlayer_View)->GetPos(), *(NiPoint3*)((const TESObjectREFR*)xpHUD->m_pTargetActor)->GetPos());
     qQMZREG = xpHUD->m_pTargetActor && !xpHUD->m_pTargetActor->HasHealth(false) && !xpHUD->m_pTargetActor->IsDisabled() &&
               xbFlagC5 && xpHUD->m_pTargetActor == qydrGv;
     if (apObject)
@@ -2356,7 +2356,7 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
     {
         xszName[0] = 0;
     }
-    qQGWBE = xpPlayer->GetSkillPoints() > 0;
+    qQGWBE = pPlayer_View->GetSkillPoints() > 0;
     if (xszName[0])
     {
         if (qrUCJDN)
@@ -2368,7 +2368,7 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
             xpHUD->m_pTiles[32]->Set(0xfc4, qWHpEvQ, true);
             qYdAnhh |= 4;
         }
-        else if ((!qGTHx || !(qydrGv == xpHUD->m_pTargetActor || qydrGv->IsHostileTo(xpPlayer)) || !qQGWBE ||
+        else if ((!qGTHx || !(qydrGv == xpHUD->m_pTargetActor || qydrGv->IsHostileTo(pPlayer_View)) || !qQGWBE ||
                   qydrGv->HasHealth(false)) &&
                  !qQMZREG)
         {
@@ -2419,7 +2419,7 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
     qxDeKK = false;
     if (qGTHx)
     {
-        PerceivedListX* pNode = xpPlayer->GetPerceivedActors();
+        PerceivedListX* pNode = pPlayer_View->GetPerceivedActors();
         while (pNode && !pNode->IsEmpty())
         {
             PerceivedX* pData = pNode->GetItem();
@@ -2433,7 +2433,7 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
     }
     if (apObject && !qQMZREG)
     {
-        if (!(qBLsiu == 7 && qGTHx && (qxDeKK || qydrGv == xpHUD->m_pTargetActor || qydrGv->IsHostileTo(xpPlayer)) &&
+        if (!(qBLsiu == 7 && qGTHx && (qxDeKK || qydrGv == xpHUD->m_pTargetActor || qydrGv->IsHostileTo(pPlayer_View)) &&
               (qydrGv->vfn_274(false) || qydrGv->IsUnconscious() || qxDeKK)) &&
             !apObject->IsDisabled())
         {
@@ -2485,7 +2485,7 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
             else if (qBLsiu == 8 && qOPw == 0x1c && !apObject->IsOff())
             {
                 bool bOpen = xGetOpenState(apObject) == 1 || xGetOpenState(apObject) == 2;
-                if (qYvz && qYvz->IsLocked() && !apObject->CanBeUsed(xpPlayer, true) && !qZgNzZy)
+                if (qYvz && qYvz->IsLocked() && !apObject->CanBeUsed(pPlayer_View, true) && !qZgNzZy)
                 {
                     xpHUD->m_pTiles[29]->Set(0xfc4, xsActLocked.String(), true);
                 }
@@ -2506,7 +2506,7 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
             }
             else if (qBLsiu != 0 && qBLsiu < 0x14 && !apObject->IsOff())
             {
-                if (!(qBLsiu == 1 && qGTHx && xpPlayer->IsSneaking() && qydrGv->IsRestrained()))
+                if (!(qBLsiu == 1 && qGTHx && pPlayer_View->IsSneaking() && qydrGv->IsRestrained()))
                 {
                     xpHUD->m_pTiles[29]->Set(0xfc4, xsActions[qBLsiu]->String(), true);
                     qYdAnhh |= 2;
@@ -2634,13 +2634,13 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
             if (fWeight >= 10.0)
             {
                 float fMult = 1.0f;
-                xApplyPerkModifiers(0x49, xpPlayer, &fMult);
+                xApplyPerkModifiers(0x49, pPlayer_View, &fMult);
                 fWeight = fWeight * fMult;
             }
         }
         else
         {
-            fWeight = xGetWeight(qsSDDgz.GetType(), xIsHardcore(xpPlayer));
+            fWeight = xGetWeight(qsSDDgz.GetType(), xIsHardcore(pPlayer_View));
         }
         if (fWeight > 0.0)
             xsprintf_s(xszWeight, 8, s_lit10, fWeight);
@@ -2653,7 +2653,7 @@ bool UpdateActivatePrompt(RefX* apObject, int abTelekinesis, bool abSameOkay)
     }
     static Tile* s_pButtonText = xGetChild(xpHUD->m_pTiles[68], s_lit12);
     if ((apObject->IsTalkable() && (!qGTHx || !apObject->IsPlayerTeammate())) ||
-        (qGTHx && (apObject->IsHostileTo(xpPlayer) || qxDeKK)))
+        (qGTHx && (apObject->IsHostileTo(pPlayer_View) || qxDeKK)))
     {
         xpHUD->m_pTiles[29]->Set(0xff4, 2);
         xpHUD->m_pTiles[30]->Set(0xff4, 2);
@@ -3717,7 +3717,7 @@ struct HUDUpdate : HUDMainMenu
 // pdb locals: fplayerHeading, ftargetHeading, bShowMeterAwhileAfterRollover, bshowHostileMeter, plist, pact, bwarning, isubtitleCt, pcurrMessage
 void HUDUpdate::HUDMainMenu_DoIdle()
 {
-    if (!DAT_011dea3c || !((HUDActor*)DAT_011dea3c)->FUN_008d6f30())
+    if (!pPlayer || !((HUDActor*)pPlayer)->FUN_008d6f30())
         return;
     ((HUDTime*)&HudTimer)->FUN_00771520();
     HUDMainMenu_UpdateCompass(pTiles[6], pTiles[3], pTiles[4], pTiles[5]);
@@ -3784,7 +3784,7 @@ void HUDUpdate::HUDMainMenu_DoIdle()
         ((HUDTile*)HUDMainMenu::g_pHudMainMenuInstance->pTiles[15])->FUN_00715c60(4100, DAT_011f6394.GetTimeStamp());
         ((Tile*)HUDMainMenu::g_pHudMainMenuInstance->pTiles[15])->Set(xTraitID(DAT_01073474), 0);
     }
-    if (((HUDActor*)DAT_011dea3c)->FUN_004997b0())
+    if (((HUDActor*)pPlayer)->FUN_004997b0())
         HUDMainMenu_UpdateSneak();
     else if (((Tile*)HUDMainMenu::g_pHudMainMenuInstance->pTiles[24])->GetFloat(4009) > 0.0 &&
              ((HUDTile*)HUDMainMenu::g_pHudMainMenuInstance->pTiles[24])->Tile_GetFadeFinished(4009))
@@ -3794,11 +3794,11 @@ void HUDUpdate::HUDMainMenu_DoIdle()
         UpdateQuestNotification();
     HUDMainMenu_UpdateXPMeter();
     UpdateRadMeter();
-    UpdateCrippleMeters(((HUDActor*)DAT_011dea3c)->PlayerCharacter_IsHardcore());
+    UpdateCrippleMeters(((HUDActor*)pPlayer)->PlayerCharacter_IsHardcore());
     DAT_011d96c5 = false;
     if (pCurrentEnemy)
     {
-        HUDDetectionList* list = ((HUDActor*)DAT_011dea3c)->PlayerCharacter_GetCompassTargets();
+        HUDDetectionList* list = ((HUDActor*)pPlayer)->PlayerCharacter_GetCompassTargets();
         while (list && !list->FUN_008256d0())
         {
             HUDDetection* detection = *list->FUN_006815c0();
@@ -3811,10 +3811,10 @@ void HUDUpdate::HUDMainMenu_DoIdle()
         }
     }
     bool a = false;
-    float eb = ((HUDActor*)DAT_011dea3c)->GetCurrentTargetDistance(false) * DAT_0102f248;
+    float eb = ((HUDActor*)pPlayer)->GetCurrentTargetDistance(false) * DAT_0102f248;
     float s = 0.0f;
     if (pCurrentEnemy)
-        s = GetAngleBetweenPoints(*(NiPoint3*)((const TESObjectREFR*)((HUDActor*)DAT_011dea3c))->GetPos(),
+        s = GetAngleBetweenPoints(*(NiPoint3*)((const TESObjectREFR*)((HUDActor*)pPlayer))->GetPos(),
                                   *(NiPoint3*)((const TESObjectREFR*)((HUDActor*)pCurrentEnemy))->GetPos());
     bool i = (((HUDTime*)&HudTimer)->GetTimeStamp() - iEnemyHealthTimer >
                   (unsigned)(*DAT_011cf87c.Setting_Float_00403e20() * DAT_01017b70) &&
@@ -3847,9 +3847,9 @@ void HUDUpdate::HUDMainMenu_DoIdle()
     if (a)
     {
         bool hostile = false;
-        if (pCurrentEnemy && ((((HUDActor*)DAT_011dea3c)->PlayerCharacter_IsActorPerceived(pCurrentEnemy) &&
-                                ((HUDActor*)DAT_011dea3c)->PlayerCharacter_IsActorPerceived(pCurrentEnemy)->detected) ||
-                               ((HUDActor*)pCurrentEnemy)->Actor_IsInCombatWithActor(DAT_011dea3c)))
+        if (pCurrentEnemy && ((((HUDActor*)pPlayer)->PlayerCharacter_IsActorPerceived(pCurrentEnemy) &&
+                                ((HUDActor*)pPlayer)->PlayerCharacter_IsActorPerceived(pCurrentEnemy)->detected) ||
+                               ((HUDActor*)pCurrentEnemy)->Actor_IsInCombatWithActor(pPlayer)))
             hostile = true;
         ((Tile*)pTiles[21])->Set(4003, 1);
         ((Tile*)pTiles[22])->Set(4003, 1);
@@ -3872,12 +3872,12 @@ void HUDUpdate::HUDMainMenu_DoIdle()
         HUDMainMenu::g_pHudMainMenuInstance->eMenuMode != 18 && HUDMainMenu::g_pHudMainMenuInstance->eMenuMode != 19)
     {
         uiQuestReminderTimer = DAT_011f6394.GetTimeStamp();
-        HUDMainMenu_DisplayQuestReminder(((HUDActor*)DAT_011dea3c)->PlayerCharacter_GetActiveQuest());
+        HUDMainMenu_DisplayQuestReminder(((HUDActor*)pPlayer)->PlayerCharacter_GetActiveQuest());
     }
     else if (uiQuestReminderTimer == 0 && HUDMainMenu_GetMenuMode() == 2)
     {
         uiQuestReminderTimer = DAT_011f6394.GetTimeStamp();
-        HUDMainMenu_DisplayQuestReminder(((HUDActor*)DAT_011dea3c)->PlayerCharacter_GetActiveQuest());
+        HUDMainMenu_DisplayQuestReminder(((HUDActor*)pPlayer)->PlayerCharacter_GetActiveQuest());
         bKillQuestUpdates = false;
     }
     {
@@ -4447,7 +4447,7 @@ extern HudSetting fHudCripple3;
 extern HudSetting fHudCripple2;
 extern HudSetting fHudCripple1;
 extern HUDMainMenu* g_pHUDMainMenu;
-extern PlayerCharacter* g_pHudPlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pHudPlayer)
 extern const double kHudZero;
 extern const double kHudOne;
 float __cdecl GetActorValueScaled(ActorValueOwner* apOwner, int aeAV, int aiFlag);
@@ -4465,22 +4465,22 @@ void HudMenuShell::UpdateCrippleMeters(bool abShow)
     ((HudTile*)g_pHUDMainMenu->pTiles[80])->SetString(4036, sHudString4.GetString(), true);
 
     int iCrippled3 = 0;
-    float fHead = GetActorValueScaled(g_pHudPlayer, 0x1b, 0);
+    float fHead = GetActorValueScaled(pPlayer, 0x1b, 0);
     if (fHead == kHudZero)
         iCrippled3++;
-    float fTorso5 = GetActorValueScaled(g_pHudPlayer, 0x1d, 0);
+    float fTorso5 = GetActorValueScaled(pPlayer, 0x1d, 0);
     if (fTorso5 == kHudZero)
         iCrippled3++;
-    float fRightArm = GetActorValueScaled(g_pHudPlayer, 0x1e, 0);
+    float fRightArm = GetActorValueScaled(pPlayer, 0x1e, 0);
     if (fRightArm == kHudZero)
         iCrippled3++;
-    float fLeftArm = GetActorValueScaled(g_pHudPlayer, 0x1c, 0);
+    float fLeftArm = GetActorValueScaled(pPlayer, 0x1c, 0);
     if (fLeftArm == kHudZero)
         iCrippled3++;
-    float fPerception = GetActorValueScaled(g_pHudPlayer, 0x19, 0);
+    float fPerception = GetActorValueScaled(pPlayer, 0x19, 0);
     if (fPerception == kHudZero)
         iCrippled3++;
-    float fEndurance8 = GetActorValueScaled(g_pHudPlayer, 0x1a, 0);
+    float fEndurance8 = GetActorValueScaled(pPlayer, 0x1a, 0);
     if (fEndurance8 == kHudZero)
         iCrippled3++;
 
@@ -4494,7 +4494,7 @@ void HudMenuShell::UpdateCrippleMeters(bool abShow)
     else if (iCrippled3 >= 1)
         _fPenalty = *fHudCripple1.GetFloatPtr() + kHudOne;
 
-    SetMeter(g_pHUDMainMenu->pTiles[84], (float)((ActorValueOwner*)((char*)g_pHudPlayer + 0xa4))->GetActorValue((ActorValue::Index)0x36), false);
+    SetMeter(g_pHUDMainMenu->pTiles[84], (float)((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetActorValue((ActorValue::Index)0x36), false);
     SetMeter(g_pHUDMainMenu->pTiles[85], _fPenalty, !abShow);
     if (!abShow)
     {
@@ -4504,9 +4504,9 @@ void HudMenuShell::UpdateCrippleMeters(bool abShow)
     }
     else
     {
-        SetMeter(g_pHUDMainMenu->pTiles[79], (float)((ActorValueOwner*)((char*)g_pHudPlayer + 0xa4))->GetActorValue((ActorValue::Index)0x49), false);
-        SetMeter(g_pHUDMainMenu->pTiles[80], (float)((ActorValueOwner*)((char*)g_pHudPlayer + 0xa4))->GetActorValue((ActorValue::Index)0x4b), false);
-        SetMeter(g_pHUDMainMenu->pTiles[81], (float)((ActorValueOwner*)((char*)g_pHudPlayer + 0xa4))->GetActorValue((ActorValue::Index)0x4a), true);
+        SetMeter(g_pHUDMainMenu->pTiles[79], (float)((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetActorValue((ActorValue::Index)0x49), false);
+        SetMeter(g_pHUDMainMenu->pTiles[80], (float)((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetActorValue((ActorValue::Index)0x4b), false);
+        SetMeter(g_pHUDMainMenu->pTiles[81], (float)((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetActorValue((ActorValue::Index)0x4a), true);
     }
 }
 
@@ -4581,7 +4581,7 @@ void RadHUD::UpdateRadMeter()
         showing = ((RadTile*)HUDMainMenu_pme->pTiles[19])->IsTraitNonZero(0x100b) || recent;
         if (low || recent || previousAngle)
         {
-            float value = (float)((ActorValueOwner*)((char*)DAT_011dea3c + 0xa4))->GetActorValue((ActorValue::Index)54);
+            float value = (float)((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetActorValue((ActorValue::Index)54);
             bool updateText = false;
             if (low || previousAngle || showing)
             {
@@ -5002,7 +5002,7 @@ struct HUDTimerStub
 
 int BSstrcmp(const char* a, const char* b);
 extern HUDMainMenu* HUDMainMenu_pme;
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern float g_fHUDMessageFadeTime;
 extern const float g_fHUDMessageFadeEnd;
 
@@ -5034,7 +5034,7 @@ void HUDMainMenuMessages::HUDMainMenu_HideMessage()
             {
                 if (((MessageList*)&xMessages)->GetItem()->cSoundPath[0])
                 {
-                    ((HUDPlayerQueries*)_g_thePlayer)->PlayHUDSound(((MessageList*)&xMessages)->GetItem()->cSoundPath, 0, 0x121, 0);
+                    ((HUDPlayerQueries*)pPlayer)->PlayHUDSound(((MessageList*)&xMessages)->GetItem()->cSoundPath, 0, 0x121, 0);
                 }
                 ((Tile*)HUDMainMenu_pme->pTiles[26])
                     ->Set(0xfc4, ((MessageList*)&xMessages)->GetItem()->cMessage, true);
@@ -5570,7 +5570,7 @@ int __cdecl CompassTarget_CompareForSorting(RefX** apRefA, RefX** apRefB)
 {
     if (apRefA && *apRefA && apRefB && *apRefB)
     {
-        NiPoint3 playerPos4 = *((RefX*)g_thePlayer)->GetPos();
+        NiPoint3 playerPos4 = *((RefX*)pPlayer_View5)->GetPos();
         NiPoint3 posA = *(*apRefA)->GetPos();
         float distA_ = std::abs((posA - playerPos4).Length());
         NiPoint3 posB2 = *(*apRefB)->GetPos();
@@ -5994,7 +5994,7 @@ struct BreathPlayer
     float GetValue();
     BreathProcess* GetProcess();
 };
-extern BreathPlayer* breathPlayer;
+extern BreathPlayer* pPlayer_View4; // src: XBOX_RETAIL_PDB 0x011dea3c (old: breathPlayer)
 float __cdecl MaxBreath(int);
 extern float DAT_011d979c;
 extern const float DAT_01016248;
@@ -6166,11 +6166,11 @@ struct BreathHUD
 // pdb locals: fmeterPercent, bneckUnderWater, fwaterDepth, bfeetUnderWater, fmeterAlpha, fbreathTime, UpdateData
 void BreathHUD::HUDMainMenu_UpdateBreathMeter()
 {
-    float aWater = breathPlayer->Calculate(breathPlayer->GetPosition()->z, breathPlayer->GetContainingCell());
+    float aWater = pPlayer_View4->Calculate(pPlayer_View4->GetPosition()->z, pPlayer_View4->GetContainingCell());
     bool submergedA = aWater >= 0.009999999776482582;
     bool deep4 = aWater >= 0.875;
-    float aMaximum = MaxBreath((int)breathPlayer->GetValue());
-    float fraction = breathPlayer->GetProcess() ? breathPlayer->GetProcess()->GetBreath() / aMaximum : 100.0;
+    float aMaximum = MaxBreath((int)pPlayer_View4->GetValue());
+    float fraction = pPlayer_View4->GetProcess() ? pPlayer_View4->GetProcess()->GetBreath() / aMaximum : 100.0;
     float visible = tile->Get(4009);
     if (deep4)
     {
@@ -6214,7 +6214,7 @@ struct CompassArrayOwner
     CompassArray* FUN_00717e50(unsigned int);
 };
 extern CompassArrayOwner g_011e0e80;
-extern CompassReference* g_011dea3c;
+extern CompassReference* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_011dea3c)
 struct CompassSetting
 {
     float* Setting_Float_00403e20();
@@ -6287,7 +6287,7 @@ void CompassHUD::UpdateCompassMarkers()
         {
             if (reference_2 && !reference_2->Projectile_IsEditorCreated() && reference_2->FUN_004181e0()->BGSProjectile_GetExplosion() &&
                 reference_2->FUN_004181e0()->FUN_0045cd80() == 0.0 &&
-                (*(CompassPoint*)((const TESObjectREFR*)reference_2)->GetPos() - *(CompassPoint*)((const TESObjectREFR*)g_011dea3c)->GetPos()).FUN_00457990() <
+                (*(CompassPoint*)((const TESObjectREFR*)reference_2)->GetPos() - *(CompassPoint*)((const TESObjectREFR*)pPlayer)->GetPos()).FUN_00457990() <
                     *g_011d45dc.Setting_Float_00403e20())
             {
                 if (position)
@@ -6301,7 +6301,7 @@ void CompassHUD::UpdateCompassMarkers()
                     continue;
                 }
                 float angle2 =
-                    GetDirectionAngle(*(CompassPoint*)((const TESObjectREFR*)reference_2)->GetPos() - *(CompassPoint*)((const TESObjectREFR*)g_011dea3c)->GetPos());
+                    GetDirectionAngle(*(CompassPoint*)((const TESObjectREFR*)reference_2)->GetPos() - *(CompassPoint*)((const TESObjectREFR*)pPlayer)->GetPos());
                 float angle5 = GetDirectionAngle(((CompassCamera*)Main_GetWorldSceneGraph())->FUN_006629f0()->FUN_0045bba0());
                 h->GetModel_0056c7f0()->FUN_006404b0(angle5 - angle2, 0.0f, 1.0f, 0.0f);
                 CompassUpdate updated5;
@@ -6342,7 +6342,7 @@ struct Tile77
     void StartFade(int, float, float, float, int);
 };
 
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct MenuC
 {
     int m_00[10];
@@ -6365,15 +6365,15 @@ void MenuC::HUDMainMenu_ShowCrippledGuy()
         float d;
         int t;
         float state;
-        for (mag = (Node77*)((MagicTarget*)((char*)DAT_011dea3c + 0x94))->GetActiveEffectList(); mag && *_ref_006815c0(mag); mag = mag->FUN_00726070())
+        for (mag = (Node77*)((MagicTarget*)((char*)pPlayer + 0x94))->GetActiveEffectList(); mag && *_ref_006815c0(mag); mag = mag->FUN_00726070())
         {
             if (((ScriptObj*)*_ref_006815c0(mag))->FUN_0055b980() == 10)
                 result = 10;
         }
         if (result == 0)
         {
-            condition = ((ActorValueOwner*)((char*)DAT_011dea3c + 0xa4))->GetPermanentActorValueAdjustment((ActorValue::Index)0x10);
-            d = condition - ((ActorValueOwner*)((char*)DAT_011dea3c + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x10);
+            condition = ((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetPermanentActorValueAdjustment((ActorValue::Index)0x10);
+            d = condition - ((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetCurrentActorValue((ActorValue::Index)0x10);
             result = (int)((d / condition) * 5.0);
             if (result < 0)
                 result = 0;
@@ -6386,7 +6386,7 @@ void MenuC::HUDMainMenu_ShowCrippledGuy()
         val = 0x35;
         for (t = 0x19; t < 0x1f; ++t, ++val)
         {
-            state = ((ActorValueOwner*)((char*)DAT_011dea3c + 0xa4))->GetCurrentActorValue((ActorValue::Index)t) / 100.0;
+            state = ((ActorValueOwner*)((char*)pPlayer + 0xa4))->GetCurrentActorValue((ActorValue::Index)t) / 100.0;
             BSsprintf(buf, 0x104,
                          state > _gModifierZero ? "Interface\\Stats\\%s.dds" : "Interface\\Stats\\%s_broken.dds",
                          DAT_011a00c4[t]);
@@ -6966,7 +6966,7 @@ struct AmmoSetting
     float* Setting_Float_00403e20();
 };
 extern AmmoSetting ammoSetting;
-extern AmmoPlayer* ammoPlayer;
+extern AmmoPlayer* pPlayer_View3; // src: XBOX_RETAIL_PDB 0x011dea3c (old: ammoPlayer)
 struct AmmoTile
 {
     void Tile_Set_00a01350(int, const char*, bool);
@@ -7006,10 +7006,10 @@ void AmmoAnimate(AmmoTile*, float, int, int, int);
 // pdb locals: fLocalHudOpacity, pweap, pweaponObj, fweaponAmmo, fweapHealth, ftotalAmmo, fweapHealthPercent, pammo, pAmmoForm, bGetAmmoTotal, abbrev, fMaxHealth, fCurrentHealth
 void AmmoHUD::UpdateAmmoHUD()
 {
-    if (ammoPlayer && ammoPlayer->FUN_008d8520())
+    if (pPlayer_View3 && pPlayer_View3->FUN_008d8520())
     {
         float flashTime_ = *ammoSetting.Setting_Float_00403e20() * 255.0;
-        AmmoExtra* extra9 = ammoPlayer->FUN_008d8520()->GetLoadedForm();
+        AmmoExtra* extra9 = pPlayer_View3->FUN_008d8520()->GetLoadedForm();
         static float timer = flashTime_;
         AmmoFormat(ammoName, 260, ammoStringFormat, ammoEmptyString);
         tiles[77]->Tile_Set_00a01350(4036, ammoName, true);
@@ -7026,10 +7026,10 @@ void AmmoHUD::UpdateAmmoHUD()
             case 13:
                 current4 = weapon5->GetByteAt102();
                 total2 =
-                    AmmoGetInventory(ammoPlayer)->FUN_004c8f30(reinterpret_cast<TESBoundObject*>(weapon5)) - current4;
+                    AmmoGetInventory(pPlayer_View3)->FUN_004c8f30(reinterpret_cast<TESBoundObject*>(weapon5)) - current4;
                 break;
             default: {
-                AmmoData* data3 = ammoPlayer->FUN_008d8520()->GetAmmo();
+                AmmoData* data3 = pPlayer_View3->FUN_008d8520()->GetAmmo();
                 TESAmmo* ammo_ = 0;
                 if (data3 && data3->FUN_0044ddc0())
                     ammo_ = dynamic_cast<TESAmmo*>(data3->FUN_0044ddc0());
@@ -7058,16 +7058,16 @@ void AmmoHUD::UpdateAmmoHUD()
                     total2 = weapon5->GetFlaggedValue(extra9->HasEffect(2));
                     useInventory5 = false;
                 }
-                if (weapon5->TESObjectWEAP_GetCurrentAmmo(ammoPlayer) && data3)
+                if (weapon5->TESObjectWEAP_GetCurrentAmmo(pPlayer_View3) && data3)
                 {
                     current4 = data3->FUN_00726070();
                     if (useInventory5)
                         total2 =
-                            AmmoGetInventory(ammoPlayer)->FUN_004c8f30(weapon5->TESObjectWEAP_GetCurrentAmmo(ammoPlayer)) - current4;
+                            AmmoGetInventory(pPlayer_View3)->FUN_004c8f30(weapon5->TESObjectWEAP_GetCurrentAmmo(pPlayer_View3)) - current4;
                 }
                 else if (weapon5->flags.BGSAmmoForm_IsRockItLauncher())
                 {
-                    current4 = ammoPlayer->PlayerCharacter_GetNumRockItAmmo();
+                    current4 = pPlayer_View3->PlayerCharacter_GetNumRockItAmmo();
                     total2 = current4;
                 }
             }
@@ -7610,14 +7610,14 @@ void __cdecl HUDMainMenu_UpdateCompass(CompassMovie* apCompass, CompassTileList*
     static int iHeadingID = Tile_AddUserTrait("_Heading", -1);
     static int iAlphaDownID = Tile_AddUserTrait("_AlphaDown", -1);
     float fAngleDeg =
-        (((CompassRef*)DAT_011dea3c)->GetAngleZ(0) + ((CompassRef*)DAT_011dea3c)->GetProcess()->GetAngleOffset()) *
+        (((CompassRef*)pPlayer)->GetAngleZ(0) + ((CompassRef*)pPlayer)->GetProcess()->GetAngleOffset()) *
         57.2957763671875;
     float fRatio = LinearInterpolate(0, 1, 0, 360, fAngleDeg - (int)(fabsf(fAngleDeg) / 360.0) * 360);
     float fPathHeading = fRatio - 0.15000000596046448;
     if (apCompass->GetArrow())
         apCompass->GetArrow()->SetRotation(fPathHeading < 0.0 ? fPathHeading + 1.0 : fPathHeading, 0);
-    CompassList* pEntryList = ((CompassRef*)DAT_011dea3c)->GetMapMarkers();
-    CompassPoint kPt = *((CompassRef*)DAT_011dea3c)->GetPos();
+    CompassList* pEntryList = ((CompassRef*)pPlayer)->GetMapMarkers();
+    CompassPoint kPt = *((CompassRef*)pPlayer)->GetPos();
     Tile* pTileElem = 0;
     float fFadeStart = HUDMainMenu_pme->iCompassDisplayWidth * 0.800000011920929 * 2.0;
     float m_fGlyphWidthInPixels = HUDMainMenu_pme->iCompassDisplayWidth * 2.0;
@@ -7626,7 +7626,7 @@ void __cdecl HUDMainMenu_UpdateCompass(CompassMovie* apCompass, CompassTileList*
     CompassNode* pWalk = apGeneralIcons->kTiles.Head();
     CompassList* pLandmarkIterator = pEntryList;
     bool bOnce = true;
-    bool bCompassReferenceDead = ((CompassRef*)DAT_011dea3c)->HasHealth(false);
+    bool bCompassReferenceDead = ((CompassRef*)pPlayer)->HasHealth(false);
     int iFarDst = *DAT_011d12cc.Int();
     iFarDst = iFarDst * iFarDst;
     while (pLandmarkIterator && *pLandmarkIterator->Item())
@@ -7668,7 +7668,7 @@ void __cdecl HUDMainMenu_UpdateCompass(CompassMovie* apCompass, CompassTileList*
                 QuestUpdateManager_SetCustomQuestText(DAT_011d2208.String(), pCompassMarker->pInfo->GetName(), 1, 0, -1, -1, "UIPopUpQuestNew");
                 FUN_005f5950(4, 1, pCompassMarker->pRef, pCompassMarker->pRef, 0, 0, 0);
                 FUN_004d5c60(true);
-                ((CompassRef*)DAT_011dea3c)->RewardXP(*DAT_011d0364.Int());
+                ((CompassRef*)pPlayer)->RewardXP(*DAT_011d0364.Int());
                 kEvent.bSkip = false;
                 kEvent.bNew = true;
             }
@@ -7722,7 +7722,7 @@ void __cdecl HUDMainMenu_UpdateCompass(CompassMovie* apCompass, CompassTileList*
         Tile* pMapRest = *apGeneralIcons->kTiles.NextTile(&pWalk);
         pMapRest->Set(4003, 0);
     }
-    HUDMainMenu_pme->pQuestList = (BSSimpleList<RegionObjectEntry*>*)((CompassRef*)DAT_011dea3c)->PlayerCharacter_GetCurrentTargetList();
+    HUDMainMenu_pme->pQuestList = (BSSimpleList<RegionObjectEntry*>*)((CompassRef*)pPlayer)->PlayerCharacter_GetCurrentTargetList();
     pWalk = apMarkerIcons->kTiles.QuestHead();
     CompassList* pQuestIt = (CompassList*)HUDMainMenu_pme->pQuestList;
     float fObjRad = *DAT_011d0bd8.Int();
@@ -7775,13 +7775,13 @@ void __cdecl HUDMainMenu_UpdateCompass(CompassMovie* apCompass, CompassTileList*
             }
         }
     }
-    if (((CompassRef*)DAT_011dea3c)->PlayerCharacter_QPlayerMarkerTrackingRef() && pWalk)
+    if (((CompassRef*)pPlayer)->PlayerCharacter_QPlayerMarkerTrackingRef() && pWalk)
     {
         pTileElem = *apMarkerIcons->kTiles.NextQuestTile(&pWalk);
         pTileElem->Set(4044, "Interface\\HUD\\glow_hud_compass_pc_marker.dds", true);
         if (pTileElem)
         {
-            CompassPoint kPCPos = *((CompassRef*)DAT_011dea3c)->PlayerCharacter_QPlayerMarkerTrackingRef()->GetPos();
+            CompassPoint kPCPos = *((CompassRef*)pPlayer)->PlayerCharacter_QPlayerMarkerTrackingRef()->GetPos();
             kPCPos.z = kPt.z;
             float fPCDist = fabsf((kPCPos - kPt).Length());
             float fPCAngle = ComputeObjectAngleDelta(kPCPos, kPt);
@@ -7811,8 +7811,8 @@ void __cdecl HUDMainMenu_UpdateCompass(CompassMovie* apCompass, CompassTileList*
     }
     DAT_011d96c4 = false;
     pWalk = apNPCIcons->kTiles.Head();
-    CompassList* pActors = ((CompassRef*)DAT_011dea3c)->GetActorMarkers();
-    bool bSneakOn = ((CompassRef*)DAT_011dea3c)->GetProcess()->IsSneaking();
+    CompassList* pActors = ((CompassRef*)pPlayer)->GetActorMarkers();
+    bool bSneakOn = ((CompassRef*)pPlayer)->GetProcess()->IsSneaking();
     float fStealthDst = *DAT_011cd7d8.Float();
     fStealthDst = fStealthDst * fStealthDst;
     float fWalkDst = *DAT_011cdcbc.Float() * *DAT_011cd7d8.Int();
@@ -7836,7 +7836,7 @@ void __cdecl HUDMainMenu_UpdateCompass(CompassMovie* apCompass, CompassTileList*
         if (pActor->pActor->kAV.GetValue(49) || pActor->pActor->kAV.GetValue(48))
         {
             float fPerk = 0;
-            FUN_005e58f0(69, (CompassRef*)DAT_011dea3c, &fPerk);
+            FUN_005e58f0(69, (CompassRef*)pPlayer, &fPerk);
             if (fPerk <= 0.0)
             {
                 pActors = pActors->Next();
@@ -8066,7 +8066,7 @@ class InterfaceManager_00771700
     bool InterfaceManager_GetLockpickControlsDisable();
 };
 extern HUDMainMenu* HUDMainMenu_pme;
-extern VisibilityPlayer* _g_thePlayer;
+extern VisibilityPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern VisibilityMode DAT_011f2250;
 extern NiPointer<NiNode> DAT_011d9770;
 extern bool DAT_011d96bb;
@@ -8110,15 +8110,15 @@ void __cdecl HUDMainMenu_UpdateVisibilityState(int aeMenuMode)
             break;
         case 0:
         case 1004:
-            if (_g_thePlayer->GetMode() == 4 || _g_thePlayer->GetMode() == 9)
+            if (pPlayer->GetMode() == 4 || pPlayer->GetMode() == 9)
                 state = 11;
-            else if (_g_thePlayer->GetMode())
+            else if (pPlayer->GetMode())
                 state = 10;
             else if (DAT_011f2250.FUN_0044ddc0() == 4)
                 state = 8;
-            else if (_g_thePlayer->FUN_005a03f0(1))
+            else if (pPlayer->FUN_005a03f0(1))
                 HUDMainMenu_UpdateVisibilityState(12);
-            else if (_g_thePlayer->Actor_GetIronSights())
+            else if (pPlayer->Actor_GetIronSights())
                 state = 22;
             else
                 state = 2;
@@ -8141,9 +8141,9 @@ void __cdecl HUDMainMenu_UpdateVisibilityState(int aeMenuMode)
             state = 16;
         }
     }
-    if (state == 22 && DAT_011d9770 && DAT_011d9770->NiNode_GetAtChecked(0) && _g_thePlayer->IsWeaponDrawn())
+    if (state == 22 && DAT_011d9770 && DAT_011d9770->NiNode_GetAtChecked(0) && pPlayer->IsWeaponDrawn())
         state = 23;
-    if (state != 24 && state != 4 && state != 5 && _g_thePlayer->FUN_005a03f0(1))
+    if (state != 24 && state != 4 && state != 5 && pPlayer->FUN_005a03f0(1))
     {
         if (InterfaceManager_GetSingleton()->InterfaceManager_GetLockpickControlsDisable())
             state = 2;
@@ -8158,7 +8158,7 @@ void __cdecl HUDMainMenu_UpdateVisibilityState(int aeMenuMode)
     case 13:
     case 20:
     case 22:
-        if (_g_thePlayer->FUN_005a03f0(32))
+        if (pPlayer->FUN_005a03f0(32))
             HUDMainMenu_pme->iHUDVisibilityMenuModeFlags = 0x1fdff;
         else
             HUDMainMenu_pme->iHUDVisibilityMenuModeFlags = 0x1ffff;
@@ -8223,7 +8223,7 @@ void __cdecl HUDMainMenu_UpdateVisibilityState(int aeMenuMode)
     HUDMainMenu_pme->iHUDVisibilityMenuModeFlags &= HUDMainMenu_pme->iHUDVisibilityUserSettings;
     if (DAT_011d96bb)
         HUDMainMenu_pme->iHUDVisibilityMenuModeFlags &= ~8;
-    if (_g_thePlayer && _g_thePlayer->PlayerCharacter_GetWeaponSightingNode() && !_g_thePlayer->PlayerCharacter_IsActually3rdPerson())
+    if (pPlayer && pPlayer->PlayerCharacter_GetWeaponSightingNode() && !pPlayer->PlayerCharacter_IsActually3rdPerson())
         HUDMainMenu_pme->iHUDVisibilityMenuModeFlags &= ~64;
     if (state == 6)
     {
@@ -8483,7 +8483,7 @@ struct HUDPlayer
     virtual bool FUN_vt22c(int aiMode);
     bool FUN_005a03f0(int aiFlag);
 };
-extern HUDPlayer* DAT_011dea3c;
+extern HUDPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 
 struct HUDInterface
 {
@@ -8542,8 +8542,8 @@ struct HUDHotkeys : HUDMainMenu
 // pdb locals: icurrHighlight, pinventory, bvalidIcon, pcurrHotkeyItem, strIconFilename, strText, ihotkeyCt, biconVisible
 void HUDHotkeys::ClearHUDOrphanedTiles()
 {
-    if (!((HUDInterface*)InterfaceManager_GetSingleton())->IsInMenuMode() && !DAT_011dea3c->FUN_vt22c(0) &&
-        !DAT_011dea3c->FUN_005a03f0(4))
+    if (!((HUDInterface*)InterfaceManager_GetSingleton())->IsInMenuMode() && !pPlayer->FUN_vt22c(0) &&
+        !pPlayer->FUN_005a03f0(4))
     {
         if (InterfaceManager_Has360Controller())
         {
@@ -8572,7 +8572,7 @@ void HUDHotkeys::ClearHUDOrphanedTiles()
                     }
                     if (((HotkeyWheel*)&HKWheel)->FUN_00701740() && iSelected != DAT_011a0124)
                     {
-                        HotkeyList* pListOld = FUN_004bf220(DAT_011dea3c);
+                        HotkeyList* pListOld = FUN_004bf220(pPlayer);
                         HotkeyItem* pFinalItem = pListOld ? pListOld->InventoryChanges_GetHotKeyItem(iSelected) : 0;
                         bool bHasIcon = false;
                         const char* pIcon = 0;
@@ -8629,7 +8629,7 @@ void HUDHotkeys::ClearHUDOrphanedTiles()
                         ((HotkeyWheel*)&HKWheel)->FUN_0061cc40(i);
                         continue;
                     }
-                    HotkeyList* pHotkeys = FUN_004bf220(DAT_011dea3c);
+                    HotkeyList* pHotkeys = FUN_004bf220(pPlayer);
                     HotkeyItem* pEntry = 0;
                     bool bIconTmp = false;
                     DAT_011d9e8c = DAT_011f6394.FUN_00825c00();
@@ -9768,7 +9768,7 @@ struct VATSCreateAudioMgrX
 extern bool VATSCreateDAT_011db0b2, VATSCreateDAT_011db0b3, VATSCreateDAT_011db0b1, VATSCreateDAT_011f21d1,
     VATSCreateDAT_011db0b0, VATSCreateDAT_011db0cc;
 extern VATSCreateVATSMenuX* VATSCreateDAT_011db0d4;
-extern VATSCreateRefX* VATSCreateDAT_011dea3c;
+extern VATSCreateRefX* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: VATSCreateDAT_011dea3c)
 extern VATSCreateRefX* VATSCreateDAT_011f21cc;
 extern VATSCreateEffectFormX* VATSCreateDAT_011db0ac;
 extern VATSCreateEffectFormX* VATSCreateDAT_011db0b4;
@@ -9897,17 +9897,17 @@ bool VATSMenu_Create()
     {
         if (VATSCreateDAT_011f21d1)
         {
-            VATSCreateDAT_011dea3c->PlayerCharacter_SetFirstPerson(1);
+            pPlayer_View2->PlayerCharacter_SetFirstPerson(1);
         }
         return false;
     }
     qdqWL = 0;
-    if (VATSCreateDAT_011dea3c && VATSCreateDAT_011dea3c->GetProcess())
+    if (pPlayer_View2 && pPlayer_View2->GetProcess())
     {
-        qdqWL = VATSCreateDAT_011dea3c->GetProcess()->GetEquippedWeapon()
-                    ? VATSCreateDAT_011dea3c->GetProcess()->GetEquippedWeapon()->FUN_0044ddc0()
+        qdqWL = pPlayer_View2->GetProcess()->GetEquippedWeapon()
+                    ? pPlayer_View2->GetProcess()->GetEquippedWeapon()->FUN_0044ddc0()
                     : 0;
-        if (VATSCreateDAT_011dea3c->GetProcess()->IsInDialogue())
+        if (pPlayer_View2->GetProcess()->IsInDialogue())
         {
             return false;
         }
@@ -9962,9 +9962,9 @@ bool VATSMenu_Create()
         qSVM->FUN_00a1dc70((VATSCreateTileMenuX*)xRTDynamicCast(qrEZrs, 0, xRTTI_Tile, xRTTI_TileMenu, 0), 0);
         VATSCreateDAT_011db0d4 = (VATSCreateVATSMenuX*)xRTDynamicCast(qSVM, 0, xRTTI_Menu, xRTTI_VATSMenu, 0);
         qOSGSW = 0.0f;
-        VATSCreateFUN_005e58f0(0x1c, VATSCreateDAT_011dea3c, &qOSGSW);
+        VATSCreateFUN_005e58f0(0x1c, pPlayer_View2, &qOSGSW);
         qZWI = 0.0f;
-        VATSCreateFUN_005e58f0(0x29, VATSCreateDAT_011dea3c, &qZWI);
+        VATSCreateFUN_005e58f0(0x29, pPlayer_View2, &qZWI);
         qsCroYH = VATSCreateFUN_00476b70(0.0f, 1.0f);
         qOqnE = 1.0 - qZWI * VATSCreateDAT_01011588;
         if (qOSGSW > 0 && qsCroYH <= qOqnE)
@@ -9979,7 +9979,7 @@ bool VATSMenu_Create()
             }
             if (qOSGSW != 0 && VATSCreateDAT_011db0ac)
             {
-                VATSCreateNode3DX* qbdXUOW = (VATSCreateNode3DX*)VATSCreateDAT_011dea3c->Get3D();
+                VATSCreateNode3DX* qbdXUOW = (VATSCreateNode3DX*)pPlayer_View2->Get3D();
                 VATSCreatePointX qmgeiw = VATSCreateDAT_011f426c;
                 VATSCreateMatrixX qBLsiu = qbdXUOW->GetRotate();
                 VATSCreatePointX qCTa = qbdXUOW->GetTranslate();
@@ -10008,7 +10008,7 @@ bool VATSMenu_Create()
             }
             if (qZWI != 0 && VATSCreateDAT_011db0b4)
             {
-                VATSCreateNode3DX* qydrGv = (VATSCreateNode3DX*)VATSCreateDAT_011dea3c->Get3D();
+                VATSCreateNode3DX* qydrGv = (VATSCreateNode3DX*)pPlayer_View2->Get3D();
                 VATSCreatePointX qISe = VATSCreateDAT_011f426c;
                 VATSCreateMatrixX qpydTG = qydrGv->GetRotate();
                 VATSCreatePointX qXUDve = qydrGv->GetTranslate();
@@ -10026,7 +10026,7 @@ bool VATSMenu_Create()
             }
         }
         qODE = 0.0f;
-        VATSCreateFUN_005e58f0(0x1d, VATSCreateDAT_011dea3c, &qODE);
+        VATSCreateFUN_005e58f0(0x1d, pPlayer_View2, &qODE);
         if (qODE > 0)
         {
             VATSCreateDAT_011db0b0 = 1;
@@ -10040,8 +10040,8 @@ bool VATSMenu_Create()
         VATSCreateFUN_00a04200(0);
         VATSCreateDAT_011db150.Sort(VATSMenu_SortAngle);
         qOHwfb = &VATSCreateDAT_011db150;
-        qYePyBl = VATSCreateDAT_011dea3c->GetRange(0) * VATSCreateDAT_0102f248;
-        qkPflib = VATSCreateDAT_011dea3c->GetPos();
+        qYePyBl = pPlayer_View2->GetRange(0) * VATSCreateDAT_0102f248;
+        qkPflib = pPlayer_View2->GetPos();
         if (qOHwfb && !qOHwfb->IsEmpty())
         {
             VATSCreateDAT_011f21cc = qOHwfb->GetItem()->pRef;
@@ -10198,10 +10198,10 @@ bool VATSMenu_Create()
             0xfa2, (float)(VATSCreateDAT_011db0d4->m_pTiles[12]->GetFloat(0xfa2) + 3.0), 1);
         VATSCreateFUN_00774800(VATSCreateDAT_011db0d4->m_pTiles[15], 4);
         VATSCreateDAT_011db0d4->m_fValue1 =
-            VATSCreateFUN_00404010(0.0f, VATSCreateFUN_00404010(VATSCreateDAT_011dea3c->kAVOwner.GetBaseActorValue(0xc),
-                                                                VATSCreateDAT_011dea3c->kAVOwner.GetActorValue(0xc)));
+            VATSCreateFUN_00404010(0.0f, VATSCreateFUN_00404010(pPlayer_View2->kAVOwner.GetBaseActorValue(0xc),
+                                                                pPlayer_View2->kAVOwner.GetActorValue(0xc)));
         VATSCreateDAT_011db0d4->m_fOverrideActionPoints =
-            VATSCreateFUN_00404010(0.0f, VATSCreateDAT_011dea3c->kAVOwner.GetActorValue(0xc));
+            VATSCreateFUN_00404010(0.0f, pPlayer_View2->kAVOwner.GetActorValue(0xc));
         VATSCreateFUN_007748b0(VATSCreateDAT_011db0d4->m_pTiles[8],
                                VATSCreateDAT_011db0d4->m_fOverrideActionPoints / VATSCreateDAT_011db0d4->m_fValue1, 1,
                                0, 0);
@@ -10369,7 +10369,7 @@ bool VATSMenu_Create()
         qbfQdhM = qRFOo < 1.0 ? 12.0 : (qRFOo > 12.0 ? qRFOo - 12.0 : qRFOo);
         VATSCreateDAT_011a0b70 = -1;
         VATSCreateDAT_011a59f0 = 0x19;
-        VATSCreateDAT_011dea3c->SetActiveState(0, 0, 0);
+        pPlayer_View2->SetActiveState(0, 0, 0);
         VATSCreateDAT_011db0cc = 0;
         VATSCreateDAT_011db0d4->kActions.Initialize(VATSCreateDAT_011db0d4->m_pTiles[0], "queued_action");
         qXMUYT = VATSCreateFUN_00ad9060();
@@ -10385,7 +10385,7 @@ bool VATSMenu_Create()
         VATSCreateDAT_011db0d4->m_bStateFlag6 = 0;
         VATSCreateDAT_011db0d4->m_bStateFlag3 = 0;
         VATSCreateDAT_011db0d4->m_uiTargetCount = VATSCreateDAT_011f6394.FUN_00825c00();
-        qMBds = VATSCreateDAT_011dea3c->GetProcess()->GetEquippedWeapon();
+        qMBds = pPlayer_View2->GetProcess()->GetEquippedWeapon();
         qYvz = qMBds ? qMBds->FUN_0044ddc0() : 0;
         if (!qYvz || VATSCreateFUN_006450c0(qYvz) || qYvz->GetWeaponType() == 10)
         {
@@ -10475,9 +10475,9 @@ __if_not_exists(g_011d9774)
 {
     extern GlobalObject_004de370 g_011d9774;
 }
-__if_not_exists(_g_thePlayer)
+__if_not_exists(pPlayer)
 {
-    extern PlayerCharacter* _g_thePlayer;
+    extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 }
 __if_not_exists(HUDMainMenu_pme)
 {
@@ -10519,7 +10519,7 @@ void HUDInteraction::HUDMainMenu_UpdateSneak()
     bool blocked = false;
     {
         bool active = false;
-        if (_g_thePlayer->PlayerCharacter_IsPlayerCharacterInCombat(&blocked) || blocked)
+        if (pPlayer->PlayerCharacter_IsPlayerCharacterInCombat(&blocked) || blocked)
         {
             ((InteractionTile*)HUDMainMenu_pme->pTiles[24])->FUN_00700320(0xff4, 2);
             if (blocked)
@@ -10534,7 +10534,7 @@ void HUDInteraction::HUDMainMenu_UpdateSneak()
                     ->Tile_Set_00a01350(0xfc4, ((SneakStringSetting*)&g_011d4eb8)->FUN_00403df0(), true);
             }
         }
-        else if (((HUDPlayerQueries*)_g_thePlayer)->GetByteAt5F8())
+        else if (((HUDPlayerQueries*)pPlayer)->GetByteAt5F8())
         {
             ((InteractionTile*)HUDMainMenu_pme->pTiles[24])->FUN_00700320(0xff4, 2);
             ((InteractionTile*)HUDMainMenu_pme->pTiles[24])
@@ -10542,12 +10542,12 @@ void HUDInteraction::HUDMainMenu_UpdateSneak()
         }
         else
         {
-            int count = ((SneakProcess*)&DAT_011e0e80)->ProcessLists_GetHighestDetectionLevelForActor(_g_thePlayer, 0);
+            int count = ((SneakProcess*)&DAT_011e0e80)->ProcessLists_GetHighestDetectionLevelForActor(pPlayer, 0);
             ((InteractionTile*)HUDMainMenu_pme->pTiles[24])->FUN_00700320(0xff4, 1);
             active = false;
             if (count > 0)
             {
-                if (!((HUDPlayerQueries*)_g_thePlayer)->GetByteAt5F8())
+                if (!((HUDPlayerQueries*)pPlayer)->GetByteAt5F8())
                     ((InteractionTile*)HUDMainMenu_pme->pTiles[24])
                         ->Tile_Set_00a01350(0xfc4, ((SneakStringSetting*)&g_011d2490)->FUN_00403df0(), true);
             }

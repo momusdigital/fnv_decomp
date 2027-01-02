@@ -1012,7 +1012,7 @@ struct PlayerQuestListStandIn
     BSSimpleList<QuestEntryStandIn*>* GetQuestEntryList();
 };
 
-extern PlayerQuestListStandIn* g_thePlayer;
+extern PlayerQuestListStandIn* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 // Clears apList, then walks the player's quest entry list and appends or prepends entries whose quest matches apQuest or passes the completed/any filter.
 // @fnv 0x0060d8f0
@@ -1027,7 +1027,7 @@ void __cdecl TESQuest_GetQuestLog(BSSimpleList<QuestEntryStandIn*>* apListToFill
         return;
     apListToFill->RemoveAll();
     BSSimpleList<TESQuest*> kSeen;
-    BSSimpleList<QuestEntryStandIn*>* pNode = g_thePlayer->GetQuestEntryList();
+    BSSimpleList<QuestEntryStandIn*>* pNode = pPlayer->GetQuestEntryList();
     while (pNode && pNode->GetItem())
     {
         TESQuest* pQuest;

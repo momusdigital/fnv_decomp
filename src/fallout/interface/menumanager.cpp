@@ -714,7 +714,7 @@ struct PC7d
 {
     void* GetField630();
 };
-extern PC7d* g_thePlayer;
+extern PC7d* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 int GetTileValueID(const char*, int);
 extern int DAT_011da86c;
 extern int DAT_011da870;
@@ -778,7 +778,7 @@ FUN_007b8d30_t::FUN_007b8d30_t()
     iValue3FF8 = 0;
     fScrollX = 0.0f;
     fScrollY = 0.0f;
-    pPlayerData = g_thePlayer->GetField630();
+    pPlayerData = pPlayer->GetField630();
 }
 }  // namespace fnv_007b8d30
 

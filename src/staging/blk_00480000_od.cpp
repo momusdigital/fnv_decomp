@@ -2498,7 +2498,7 @@ struct FUN_005ae3d0_S
 {
     void FUN_005ae3d0(ExtraDataList** a);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int a);
 MyNode* __cdecl bhkUtilFunctions_FindNextCollisionObject(MyNode* apObj);
 void __cdecl bhkUtilFunctions_SetCOUseVel(int abUseVel, void* apObj);
@@ -2600,12 +2600,12 @@ void __thiscall AnimSelf::Load(BGSLoadFormBuffer* apBuffer)
     {
         actor2 = owner6->GetProcess()->IsAdditionalActorFlagSet();
         Animation_SkipNextBlend();
-        if (owner6 == (Actor*)g_thePlayer)
+        if (owner6 == (Actor*)pPlayer)
         {
-            if ((Animation*)this == g_thePlayer->GetAnimation(1))
-                owner6->GetProcess()->PlayAnimation(actor2, (BipedAnim*)g_thePlayer->GetBiped(1), (Animation*)this, g_thePlayer);
+            if ((Animation*)this == pPlayer->GetAnimation(1))
+                owner6->GetProcess()->PlayAnimation(actor2, (BipedAnim*)pPlayer->GetBiped(1), (Animation*)this, pPlayer);
             else
-                g_thePlayer->GetProcess()->PlayAnimation(actor2, (BipedAnim*)g_thePlayer->GetBiped(0), (Animation*)this, g_thePlayer);
+                pPlayer->GetProcess()->PlayAnimation(actor2, (BipedAnim*)pPlayer->GetBiped(0), (Animation*)this, pPlayer);
         }
         else
         {

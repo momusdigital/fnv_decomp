@@ -15,7 +15,7 @@ class PlayerCharacter;
 
 template <> NiPointer<SceneGraph>& NiPointer<SceneGraph>::operator=(SceneGraph* object);
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 
 // pdb: class Main, size 0xac (here 0x1), 25 members

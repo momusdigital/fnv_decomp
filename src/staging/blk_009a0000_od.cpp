@@ -5812,7 +5812,7 @@ struct TargetQueue
 };
 TargetQueue* __stdcall FUN_004537b0(TargetRef*);
 bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
-extern TargetRef* DAT_011dea3c;
+extern TargetRef* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl FUN_005e58f0(int, TargetRef*, ...);
 void* __cdecl operator new(unsigned int);
 
@@ -5833,18 +5833,18 @@ TargetRef* __cdecl CreateProjectileRef(void* apExplosionBase, TargetRef* apOwner
         {
             TargetRef* projectile = apOwnerRef;
             owner = projectile->Projectile_GetShooter();
-            if (owner == DAT_011dea3c)
+            if (owner == pPlayer)
             {
                 TargetRef* actor = apOwnerRef;
                 unsigned int actorFlags = actor ? actor->Sky_GetMode() : 0;
-                FUN_005e58f0(0x48, DAT_011dea3c, actorFlags, &scale);
+                FUN_005e58f0(0x48, pPlayer, actorFlags, &scale);
             }
         }
-        else if (apOwnerRef && apOwnerRef == DAT_011dea3c)
+        else if (apOwnerRef && apOwnerRef == pPlayer)
         {
-            TargetRef* weaponFlags = DAT_011dea3c->FUN_008d8520() ? DAT_011dea3c->FUN_008d8520()->GetLoadedForm() : 0;
+            TargetRef* weaponFlags = pPlayer->FUN_008d8520() ? pPlayer->FUN_008d8520()->GetLoadedForm() : 0;
             unsigned int weapon = weaponFlags ? weaponFlags->FUN_0044ddc0() : 0;
-            FUN_005e58f0(0x48, DAT_011dea3c, weapon, &scale);
+            FUN_005e58f0(0x48, pPlayer, weapon, &scale);
         }
         result = new FUN_009ac200(apExplosionBase, owner, apCell, aOrigin, aRotation);
         result->Explosion_SetOuterRadius(result->Explosion_GetRadius() * scale);
@@ -5974,7 +5974,7 @@ struct MatchBase
 {
     int Rank();
 };
-extern MatchRef* _g_thePlayer;
+extern MatchRef* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 MatchRef* Resolve(unsigned int);
 MatchRef* CastActor(MatchRef*);
 MatchBase* FindBase(unsigned int);
@@ -6170,7 +6170,7 @@ struct MatchContext
 // pdb locals: pplayerTargetEntry, i, pav, pref, pbody, ptargetEntry, bdynamic, pactor
 void MatchContext::UpdateMatchingActors()
 {
-    void* playerResult = Evaluate(_g_thePlayer, 0, true);
+    void* playerResult = Evaluate(pPlayer_View, 0, true);
     if (entries.Get())
     {
         for (int index3 = 0; index3 < entries.Get()->Items()->Count(); ++index3)
@@ -6188,9 +6188,9 @@ void MatchContext::UpdateMatchingActors()
                 MatchBase* base2 = FindBase(entries.Get()->Items()->At(index3));
                 bool lowRank = base2 ? base2->Rank() < 4 : false;
                 void* result = 0;
-                if (actor != _g_thePlayer && actor != excluded)
+                if (actor != pPlayer_View && actor != excluded)
                     result = Evaluate(actor, 0, lowRank);
-                else if (actor == _g_thePlayer)
+                else if (actor == pPlayer_View)
                     result = playerResult;
                 if (result && actor->IsActor() && Factor() > 0.0)
                 {
@@ -6650,7 +6650,7 @@ struct Obj082
     void NiAVObject_Update(NiUpdateData*);
     void ProcessHits();
 };
-extern Obj082* DAT_011dea3c;
+extern Obj082* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern float DAT_0102918c;
 extern Setting DAT_011d0030, DAT_011d0490, DAT_011cfea0, DAT_011d0edc, DAT_011d0d38, DAT_011d00d8, DAT_011d05e0;
 float ComputeSquaredRatioComplement(float, float);
@@ -6679,7 +6679,7 @@ void Obj082::ProcessHits()
             if (damage > 0.0 && entry->object->IsActor())
             {
                 Obj082* target = entry->object;
-                if (target == DAT_011dea3c)
+                if (target == pPlayer)
                 {
                     Obj082* base = FUN_004181e0();
                     List082* data = ((List082*)&base->unk68)->FUN_00726070();
@@ -6702,8 +6702,8 @@ void Obj082::ProcessHits()
                 else
                     Script_SetActionFlag(FUN_004181e0(), entry->object->BSFile_GetDevice(), 0x100);
                 actor = GetCachedValue() * distance;
-                if (entry->object->FUN_00477ba0() && GetFieldC8() == DAT_011dea3c)
-                    DAT_011dea3c->SetEffectValue(10, DAT_0102918c, 0);
+                if (entry->object->FUN_00477ba0() && GetFieldC8() == pPlayer)
+                    pPlayer->SetEffectValue(10, DAT_0102918c, 0);
                 if (amount)
                 {
                     if (Explosion_RunLOSPick(*Position(), amount))
@@ -6713,7 +6713,7 @@ void Obj082::ProcessHits()
                         HitData_InitializeExplosionData(&hit, impactSource && impactSource->IsActor() ? impactSource : 0, amount, this,
                                         actor);
                         amount->Actor_HitMe(&hit, 0);
-                        if (amount == DAT_011dea3c && distance > *DAT_011d0030.Setting_Float_00403e20())
+                        if (amount == pPlayer && distance > *DAT_011d0030.Setting_Float_00403e20())
                         {
                             NiPoint2 c(*DAT_011cfea0.Setting_Float_00403e20(), *DAT_011d0490.Setting_Float_00403e20());
                             NiPoint2 b(*DAT_011d0d38.Setting_Float_00403e20(), *DAT_011d0edc.Setting_Float_00403e20());
@@ -6738,8 +6738,8 @@ void Obj082::ProcessHits()
                         if (amount->State(0))
                         {
                             Obj082* zero;
-                            if (amount == DAT_011dea3c)
-                                zero = DAT_011dea3c->PlayerCharacter_Get3D_00950bb0(0);
+                            if (amount == pPlayer)
+                                zero = pPlayer->PlayerCharacter_Get3D_00950bb0(0);
                             else
                                 zero = amount->GetNode();
                             bhkWorld_SetMotion(zero, 1, 1, 0, 1);
@@ -7274,7 +7274,7 @@ struct SettingHit
     float* Float();
 };
 extern SettingHit DAT_011cf5d0, DAT_011d0424, DAT_011d12d8, DAT_011d07b4;
-extern ActorHit* playerHit;
+extern ActorHit* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: playerHit)
 int HitGroup(unsigned short);
 float HitMultiplier(int, int);
 void UnarmedDamage(ValuesHit*, bool, float*, float*);
@@ -7340,7 +7340,7 @@ void __cdecl InitHitData(BooleanFloatQuery* data, ActorHit* actor, ActorHit* tar
             data->special = SpecialDamage(data->actor);
         if (actor->Teammate())
         {
-            float bonus = playerHit->values.FloatValue(8);
+            float bonus = pPlayer_View2->values.FloatValue(8);
             float value = 1.0 + bonus * (double)0.05f;
             data->damage *= value;
         }
@@ -8384,7 +8384,7 @@ struct HitWeapon
     bool TESObjectWEAP_IsAutomaticWeapon();
     int FUN_009b6600();
 };
-extern HitActor* DAT_011dea3c;
+extern HitActor* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 extern HitWeapon* DAT_011ca278;
 extern const float DAT_01016410;
 extern const double DAT_01017a40, DAT_0103c7c8, DAT_01012060, DAT_01012070;
@@ -8436,7 +8436,7 @@ void HitDamage::HitData_ReduceDamage(bool abIgnoreBlocking)
     float resistanceVal = BSMIN(target->values.Current(18), DAT_01016410) / DAT_01017a40;
     if (target->FUN_00566950())
     {
-        float endurance = DAT_011dea3c->values.FUN_0066ef50(8);
+        float endurance = pPlayer->values.FUN_0066ef50(8);
         float multiplier9 = 1.0f + endurance * DAT_0103c7c8;
         resistanceVal *= multiplier9;
     }
@@ -8451,7 +8451,7 @@ void HitDamage::HitData_ReduceDamage(bool abIgnoreBlocking)
     float threshold = BSMAX_00404010(target->values.Current(76), 0.0f);
     if (target->FUN_00566950())
     {
-        float endurance4 = DAT_011dea3c->values.FUN_0066ef50(8);
+        float endurance4 = pPlayer->values.FUN_0066ef50(8);
         float multiplier2 = 1.0f + endurance4 * DAT_0103c7c8;
         threshold *= multiplier2;
     }
@@ -8468,8 +8468,8 @@ void HitDamage::HitData_ReduceDamage(bool abIgnoreBlocking)
             HitWeapon* blockWeapon2 =
                 target->FUN_008d8520()->Weapon() ? target->FUN_008d8520()->Weapon()->FUN_0044ddc0() : 0;
             FUN_00407e00(1, true);
-            if (DAT_011dea3c == target)
-                DAT_011dea3c->SetFieldE28(*DAT_011d0be4.Setting_Float_00403e20());
+            if (pPlayer == target)
+                pPlayer->SetFieldE28(*DAT_011d0be4.Setting_Float_00403e20());
             bool power = false;
             if (blockWeapon2 && target->IsWeaponDrawn())
                 power = true;
@@ -8527,18 +8527,18 @@ void HitDamage::HitData_ReduceDamage(bool abIgnoreBlocking)
     if (damage < minimumDamage8)
     {
         damage = minimumDamage8;
-        if (target == DAT_011dea3c)
+        if (target == pPlayer)
             Interface_ShowDDTIcon(negatedTmp);
-        else if (attacker == DAT_011dea3c && !target->Dead(0))
+        else if (attacker == pPlayer && !target->Dead(0))
             Interface_ShowEnemyDDTIcon(negatedTmp);
         if (attacker && attacker->FUN_00566950())
             AddTimedEntry(attacker, 9);
     }
     else if (negatedTmp)
     {
-        if (target == DAT_011dea3c)
+        if (target == pPlayer)
             Interface_ShowDDTIcon(negatedTmp);
-        else if (attacker == DAT_011dea3c && !target->Dead(0))
+        else if (attacker == pPlayer && !target->Dead(0))
             Interface_ShowEnemyDDTIcon(negatedTmp);
     }
     if (weapon && weapon->FUN_009b6600() != -1)
@@ -8552,7 +8552,7 @@ void HitDamage::HitData_ReduceDamage(bool abIgnoreBlocking)
         float proportion = damage / original;
         critical = critical * proportion;
     }
-    if (target == DAT_011dea3c && DAT_011f2250.VATS_IsInVats())
+    if (target == pPlayer && DAT_011f2250.VATS_IsInVats())
     {
         damage = damage * *DAT_011ce9f0.Setting_Float_00403e20();
         original = original * *DAT_011ce9f0.Setting_Float_00403e20();

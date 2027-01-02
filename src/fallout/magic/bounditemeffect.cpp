@@ -602,7 +602,7 @@ struct ActorObj
     Proc* GetProcess();
     bool IsBusy();
 };
-extern ActorObj* player;
+extern ActorObj* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: player)
 struct TargetObj
 {
     ActorObj* GetActor();
@@ -644,7 +644,7 @@ void BoundItemEffect::Update(float afSecondsElapsed)
                     data->SetEquippedState(true);
                 }
             }
-            if (actor == player && !actor->GetProcess()->IsReady() && !actor->IsBusy())
+            if (actor == pPlayer && !actor->GetProcess()->IsReady() && !actor->IsBusy())
                 Dispel(false);
         }
         else if (bSetupItem)

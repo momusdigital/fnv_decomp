@@ -66,7 +66,7 @@ void NiPoint3Interpolator::CreateObject(int state, bool force)
 {
     if (state != reinterpret_cast<int&>(m_fLastTime) || force)
     {
-        DAT_011f21f0 = g_thePlayer;
+        DAT_011f21f0 = pPlayer;
         switch (state)
         {
         case 3:
@@ -148,12 +148,12 @@ void NiPoint3Interpolator::CreateObject(int state, bool force)
                 state2c = 0;
             }
             state38 = true;
-            g_thePlayer->SetAimingWeapon(false, false, false);
-            g_thePlayer->CanStartCombat(false);
+            pPlayer->SetAimingWeapon(false, false, false);
+            pPlayer->CanStartCombat(false);
             g_osGlobals->Main_GetControls(6)->Controls_ClearUserAction();
             if (state40)
             {
-                g_thePlayer->UnEquipObject(state40, 1, state44, false, true, true);
+                pPlayer->UnEquipObject(state40, 1, state44, false, true, true);
                 state40 = 0;
                 state44 = 0;
             }

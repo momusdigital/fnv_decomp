@@ -356,7 +356,7 @@ class PlayerE
     virtual const NiPoint3E* GetPosition();
     ProcessE* GetProcess();
 };
-extern PlayerE* g_pkPlayerE;
+extern PlayerE* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_pkPlayerE)
 
 class CameraE
 {
@@ -402,7 +402,7 @@ void SpawnManagerE::TESWaterListener_Update(float afTime)
         fRadius = NI2HK_004a3e90(fRadius);
         float m_fGlyphExtent = NI2HK_004a3e90(g_kSpawnHeightE.GetValue());
         hkVector4 kPlayerPos;
-        NI2HK(&kPlayerPos, g_pkPlayerE->GetPosition());
+        NI2HK(&kPlayerPos, pPlayer->GetPosition());
         hkVector4 kUnused;
         ListNodeE* pkNode = &m_kActive;
         float fFoundHeight = 0.0f;
@@ -475,10 +475,10 @@ void SpawnManagerE::TESWaterListener_Update(float afTime)
         }
         Finish(0, 1, 0);
     }
-    if (Main_WorldRootCamera() && g_pkPlayerE->GetProcess())
+    if (Main_WorldRootCamera() && pPlayer->GetProcess())
     {
-        if (Main_WorldRootCamera()->GetPosition()->z < g_pkPlayerE->GetProcess()->UpdateTESState())
-            TESWaterSystem_SetCurrentWaterType(g_pkPlayerE->GetProcess()->GetWaterForm());
+        if (Main_WorldRootCamera()->GetPosition()->z < pPlayer->GetProcess()->UpdateTESState())
+            TESWaterSystem_SetCurrentWaterType(pPlayer->GetProcess()->GetWaterForm());
     }
 }
 

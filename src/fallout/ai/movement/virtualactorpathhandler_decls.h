@@ -161,7 +161,7 @@ class PlayerCall
 #include "../../../../include/BGSLoadFormBuffer.h"
 
 extern const double DAT_0102f078;
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 int Warning(const char*, ...);
 extern unsigned int VirtualActorPathHandler_vtbl;
 

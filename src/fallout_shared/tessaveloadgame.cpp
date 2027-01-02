@@ -1316,7 +1316,7 @@ void FUN_00858570_class::TESSaveLoadGame_SaveFinalData(int apFile)
 }
 }  // namespace fnv_00858570
 
-extern PlayerCharacter* _g_thePlayer;
+extern PlayerCharacter* pPlayer_View2; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 int __cdecl Interface_GetTopMenuID();
 int __cdecl Interface_GetMenuModeType();
 struct FUN_008616f0_shell
@@ -1329,9 +1329,9 @@ struct FUN_008616f0_shell
 // pdb locals: emenuEnum
 bool __thiscall FUN_008616f0_shell::TESSaveLoadGame_GetSavingAllowed()
 {
-    if (_g_thePlayer->GameSettingCollection_File() == 2 || _g_thePlayer->GameSettingCollection_File() == 1)
+    if (pPlayer_View2->GameSettingCollection_File() == 2 || pPlayer_View2->GameSettingCollection_File() == 1)
         return false;
-    if (_g_thePlayer->GetUnderAIControl())
+    if (pPlayer_View2->GetUnderAIControl())
         return false;
     if (PlayerCharacter::UpdatePlayerStatus())
         return true;
@@ -2633,7 +2633,7 @@ struct TESWorldSpace;
 
 extern int g_TES;
 extern TESBoundObject* g_pLockpickItem;
-extern TESObjectREFR* g_player_861f20;
+extern TESObjectREFR* pPlayer_View; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_player_861f20)
 extern SaveLoadDataHandler* g_dh_861f20;
 extern int DAT_011de500;
 
@@ -2670,8 +2670,8 @@ void TESSaveLoadGame::TestAllCells(unsigned int aiControl)
             pObj8 = g_pLockpickItem;
             for (j3 = 0; j3 < 5; j3++)
             {
-                pRef3 = g_dh_861f20->CreateSaveTestReference(pObj8, ((const TESObjectREFR*)g_player_861f20)->GetPos(), g_player_861f20->GetAngleOnReference(),
-                                               g_player_861f20->GetTarget(g_player_861f20->GetParentWorldSpace()), 0,
+                pRef3 = g_dh_861f20->CreateSaveTestReference(pObj8, ((const TESObjectREFR*)pPlayer_View)->GetPos(), pPlayer_View->GetAngleOnReference(),
+                                               pPlayer_View->GetTarget(pPlayer_View->GetParentWorldSpace()), 0,
                                                0, 0);
                 *(NiPoint3*)kPos = *((const TESObjectREFR*)pRef3)->GetPos();
                 kPos[2] += 1000.0;
@@ -4077,7 +4077,7 @@ struct Process
     virtual void* v20c();
     void* FUN_00859670();
 };
-extern TESObjectREFR* DAT_011dea3c;
+extern TESObjectREFR* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct Changes
 {
     unsigned int TESSaveLoadGame_CheckNewReference(Form*, unsigned int);
@@ -4144,7 +4144,7 @@ unsigned int Changes::TESSaveLoadGame_CheckFlags(Form* form, unsigned int aiFlag
                 aiFlags &= ~4u;
         }
         aiFlags &= ~0u;
-        if (!(aiFlags & 0) && (aiFlags & 6) && !reference->TESObjectREFR_GetRefPersists_005653d0() && reference != DAT_011dea3c)
+        if (!(aiFlags & 0) && (aiFlags & 6) && !reference->TESObjectREFR_GetRefPersists_005653d0() && reference != pPlayer)
         {
             MobileObject* movableSlot1 = 0;
             if (reference->IsActor())
@@ -5913,7 +5913,7 @@ template <class T> struct BSStringT_00860ae0
     ~BSStringT_00860ae0();
     const T* Modelloader_GetReferencedThis();
 };
-extern SaveLoadPlayerCharacter* DAT_011dea3c;
+extern SaveLoadPlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 struct SaveSetting
 {
     const char* FUN_00403df0();
@@ -5950,13 +5950,13 @@ void SaveNamer::TESSaveLoadGame_GenerateSaveGameFileName(char* apFileName)
         unsigned int counter = 0;
         unsigned int hours;
         unsigned int minutes5;
-        name = DAT_011dea3c->TESObjectREFR_GetFullName();
-        DAT_011dea3c->FormatSaveLocation(&locationString9);
+        name = pPlayer->TESObjectREFR_GetFullName();
+        pPlayer->FormatSaveLocation(&locationString9);
         location = locationString9.Modelloader_GetReferencedThis();
         if (!location)
         {
-            if ((TESForm*)((TESObjectREFR*)DAT_011dea3c)->GetParentCell())
-                location = DAT_011dea3c->GetParentCell()->GetName();
+            if ((TESForm*)((TESObjectREFR*)pPlayer)->GetParentCell())
+                location = pPlayer->GetParentCell()->GetName();
             else
                 location = DAT_01011584;
         }
@@ -5967,7 +5967,7 @@ void SaveNamer::TESSaveLoadGame_GenerateSaveGameFileName(char* apFileName)
                 FUN_00406d30(suffix_, 5, DAT_01011584);
             else
                 BSsprintf(suffix_, 5, DAT_01081b44, counter + 1);
-            unsigned int elapsed4 = DAT_011dea3c->GetElapsedPlaytime();
+            unsigned int elapsed4 = pPlayer->GetElapsedPlaytime();
             hours = elapsed4 / 3600000;
             elapsed4 -= hours * 3600000;
             minutes5 = elapsed4 / 60000;
@@ -5975,7 +5975,7 @@ void SaveNamer::TESSaveLoadGame_GenerateSaveGameFileName(char* apFileName)
             unsigned int seconds = elapsed4 / 1000;
             char fullPath[260];
             BSsprintf(filename, 260, DAT_01081b08, GetOrCreatePointer(), name, location,
-                         DAT_011dea3c->GetLevel(), hours, minutes5, seconds, suffix_);
+                         pPlayer->GetLevel(), hours, minutes5, seconds, suffix_);
             char* bad3 = 0;
             char* cursorA = filename;
             while ((bad3 = strpbrk_00860e00(cursorA, DAT_01081afc)) != 0)
@@ -6003,7 +6003,7 @@ extern const char g_quicksaveName[];
 extern const char DAT_0107fae0[];
 extern const char headerLabel[];
 int CompareSaveName(const char*, const char*);
-extern SaveLoadPlayerCharacter* headerPlayer;
+extern SaveLoadPlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: headerPlayer)
 struct CalendarHeader
 {
     unsigned int GetDaysPassed();
@@ -6107,14 +6107,14 @@ void SaveHeader::TESSaveLoadGame_SaveHeader(void* apFile, const char* apFileName
     }
     Write(apFile, &unk98, 16);
     Write(apFile, &unka8, 4);
-    const char* _c = headerPlayer->GetFullName();
+    const char* _c = pPlayer->GetFullName();
     unsigned char _f = BSStringLength(_c) + 1;
-    unsigned short _b2 = headerPlayer->GetLevel();
+    unsigned short _b2 = pPlayer->GetLevel();
     BSStringT<char> _local2;
-    headerPlayer->FormatSaveLocation(&_local2);
+    pPlayer->FormatSaveLocation(&_local2);
     const char* _h = _local2;
     if (!_h)
-        _h = headerPlayer->GetParentCell()->GetName();
+        _h = pPlayer->GetParentCell()->GetName();
     unsigned char _c0 = 0;
     if (_h)
         _c0 = BSStringLength(_h) + 1;
@@ -6143,7 +6143,7 @@ void SaveHeader::TESSaveLoadGame_SaveHeader(void* apFile, const char* apFileName
         int scaledHeight = (int)aspect * _cb_;
         _image = _ap * scaledHeight * 3 + 8;
     }
-    unsigned int _play3 = headerPlayer->GetElapsedPlaytime();
+    unsigned int _play3 = pPlayer->GetElapsedPlaytime();
     unsigned int _heading = _f + _c0 + _image + 36;
     Write(apFile, &_heading, 4);
     if (!GetLoading() && (!apFileName || (!CompareSaveName(apFileName, "quicksave") && !CompareSaveName(apFileName, "autosave"))))
@@ -7604,7 +7604,7 @@ unsigned short TESDataHandler_RegionList_GetSaveSize()
 namespace fnv_00858030 {
 extern SaveLoadDataHandler* DAT_011c3f2c;
 extern SaveLoadTES* DAT_011dea10;
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 void __cdecl ProgramFlow(const char* s);
 struct Global58030
 {
@@ -7674,8 +7674,8 @@ void __thiscall Host58030::TESSaveLoadGame_SaveGlobalData(int apFile)
     TESSaveLoadGame_WriteFile(apFile, &v1c, 4);
     TESSaveLoadGame_WriteFile(apFile, &v2c, 4);
 
-    pWorld = (TESForm*)DAT_011dea3c->GetParentWorldSpace();
-    pCell_ = (TESForm*)((TESObjectREFR*)DAT_011dea3c)->GetParentCell();
+    pWorld = (TESForm*)pPlayer->GetParentWorldSpace();
+    pCell_ = (TESForm*)((TESObjectREFR*)pPlayer)->GetParentCell();
     if (pWorld == 0 && pCell_ == 0)
         ProgramFlow("Player has no worldspace or parent cell, cannot save.");
     v14 = 0;
@@ -7683,7 +7683,7 @@ void __thiscall Host58030::TESSaveLoadGame_SaveGlobalData(int apFile)
         v14 = pWorld->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
     else if (pCell_ != 0)
         v14 = pCell_->GetHavokWorldObjectCountInSceneGraph_0084e3a0();
-    *(NiPoint3*)vec = *((TESObjectREFR*)DAT_011dea3c)->GetPos();
+    *(NiPoint3*)vec = *((TESObjectREFR*)pPlayer)->GetPos();
     TESSaveLoadGame_WriteFile(apFile, &v14, 4);
     TESSaveLoadGame_WriteFile(apFile, &vec, 12);
     SaveGlobals(apFile);

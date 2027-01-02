@@ -108,7 +108,7 @@ struct XPAudio
     XPSound GetSoundByEditorID(const char*, unsigned int);
 };
 extern XPAudio* GetXPAudio();
-extern XPPlayer* _g_thePlayer;
+extern XPPlayer* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: _g_thePlayer)
 extern HUDMainMenu* HUDMainMenu_pme;
 extern XPVats xpVats;
 extern float xpAlpha;
@@ -140,8 +140,8 @@ void XPMenu::HUDMainMenu_UpdateXPMeter()
 {
     static int minTrait = LookupXPTrait("_x_min", -1);
     static int maxTrait = LookupXPTrait("_x_max", -1);
-    bool hasPendingLevel18 = _g_thePlayer->PendingLevels() > 0;
-    bool canLevelUp13 = _g_thePlayer->State()->QReadyToLevelUp();
+    bool hasPendingLevel18 = pPlayer->PendingLevels() > 0;
+    bool canLevelUp13 = pPlayer->State()->QReadyToLevelUp();
     if ((Interface_IsInMenuMode() && Interface_GetTopMenuID() != 1008 && Interface_GetTopMenuID() != 1055 && Interface_GetTopMenuID() != 1057 &&
          Interface_GetTopMenuID() != 1009) ||
         xpVats.Flags() == 4 || ((XPGate*)&HKWheel)->Active())
@@ -193,8 +193,8 @@ void XPMenu::HUDMainMenu_UpdateXPMeter()
                         position = 0.0f;
                         int levelStartXP28 = 0;
                         int levelEndXP11 = 0;
-                        int currentXP15 = (int)_g_thePlayer->values.GetValue(24);
-                        xpCurrentLevel = _g_thePlayer->Level();
+                        int currentXP15 = (int)pPlayer->values.GetValue(24);
+                        xpCurrentLevel = pPlayer->Level();
                         xpNextLevel = xpCurrentLevel + 1;
                         levelStartXP28 = GamePlayFormulas_GetRequiredExperiencePoints(xpCurrentLevel);
                         levelEndXP11 = GamePlayFormulas_GetRequiredExperiencePoints(xpNextLevel);
@@ -205,7 +205,7 @@ void XPMenu::HUDMainMenu_UpdateXPMeter()
                         else
                             position = LinearInterpolate(pTiles[47]->Read(minTrait), pTiles[47]->Read(maxTrait),
                                                          (float)levelStartXP28, (float)levelEndXP11,
-                                                         _g_thePlayer->values.GetValue(24) - total);
+                                                         pPlayer->values.GetValue(24) - total);
                         pTiles[47]->Set(4001,
                                           XPClampHigh(XPClampLow(position, pTiles[47]->Read(minTrait)),
                                                       pTiles[47]->Read(maxTrait)),
@@ -248,7 +248,7 @@ void XPMenu::HUDMainMenu_UpdateXPMeter()
                 bool meterDone = pTiles[47]->Done(4001);
                 if (!pTiles[47]->Flag(4111) && done && visible)
                 {
-                    int currentXP15 = (int)_g_thePlayer->values.GetValue(24);
+                    int currentXP15 = (int)pPlayer->values.GetValue(24);
                     if (xpCurrentLevel == xpNextLevel)
                         ++xpNextLevel;
                     int levelStartXP8 = GamePlayFormulas_GetRequiredExperiencePoints(xpCurrentLevel);
@@ -285,10 +285,10 @@ void XPMenu::HUDMainMenu_UpdateXPMeter()
                 }
                 else if (!meterDone && done && visible)
                 {
-                    int currentXP15 = (int)_g_thePlayer->values.GetValue(24);
+                    int currentXP15 = (int)pPlayer->values.GetValue(24);
                     int levelStartXP8 = GamePlayFormulas_GetRequiredExperiencePoints(xpCurrentLevel);
                     int levelEndXP11 = GamePlayFormulas_GetRequiredExperiencePoints(xpNextLevel);
-                    if (canLevelUp13 && meterMax4 == pTiles[47]->Read(4001) && !_g_thePlayer->IsBusy() &&
+                    if (canLevelUp13 && meterMax4 == pTiles[47]->Read(4001) && !pPlayer->IsBusy() &&
                         !hasPendingLevel18)
                         InterfaceManager_PlayMenuSound(21);
                     if (currentXP15 > levelEndXP11 && xpNextLevel < *xpMaxLevel.Int() && !hasPendingLevel18)
@@ -338,11 +338,11 @@ void XPMenu::HUDMainMenu_UpdateXPMeter()
                     xpFlags |= 4;
             }
         }
-        else if ((xpFlags & 2) && !(xpFlags & 8) && !visible && done && !_g_thePlayer->IsBusy())
+        else if ((xpFlags & 2) && !(xpFlags & 8) && !visible && done && !pPlayer->IsBusy())
         {
             bool noticeDone = pTiles[50]->Done(4009);
             bool noticeZero = pTiles[50]->Read(4009) == 0.0;
-            if (noticeDone && noticeZero && !pTiles[50]->Flag(4110) && _g_thePlayer->PendingLevels() == 0)
+            if (noticeDone && noticeZero && !pTiles[50]->Flag(4110) && pPlayer->PendingLevels() == 0)
             {
                 GetXPAudio()->GetSoundByEditorID("UILevelUpText", 0x121).Play(false);
                 pTiles[50]->Set(4009, 0.0f, true);

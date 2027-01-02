@@ -49,7 +49,7 @@ struct CrimeQueue
 };
 extern CrimeQueue g_011e0e80;
 
-extern PlayerCharacter* DAT_011dea3c;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: DAT_011dea3c)
 // @fnv 0x008c00e0
 // src: XBOX_PDB 0x008c00e0
 // pdb: Actor::PickpocketAlarm | Actor.obj | retail, upstream name already matches, high
@@ -58,9 +58,9 @@ extern PlayerCharacter* DAT_011dea3c;
 void Actor::PickpocketAlarm(TESObjectREFR* apRef, int apObj, int ainumb)
 {
     bool status = false;
-    if ((Actor*)this != DAT_011dea3c)
+    if ((Actor*)this != pPlayer)
         return;
-    if (DAT_011dea3c->GetField230() < *g_011cd9f4.Setting_Int() && (Actor*)this == DAT_011dea3c)
+    if (pPlayer->GetField230() < *g_011cd9f4.Setting_Int() && (Actor*)this == pPlayer)
         status = true;
     Actor* entry = dynamic_cast<Actor*>(apRef);
     if (entry->IsDead() || entry->IsDisabled())
@@ -68,7 +68,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, int apObj, int ainumb)
         entry->GetProcess()->SetIsWeaponReady(true);
         return;
     }
-    if ((Actor*)this != DAT_011dea3c && ActorValueOwner::GetActorValueAsInteger(static_cast<ActorValue::Index>(42)) == 100 && IsSneaking())
+    if ((Actor*)this != pPlayer && ActorValueOwner::GetActorValueAsInteger(static_cast<ActorValue::Index>(42)) == 100 && IsSneaking())
         return;
     FUN_009eb500* isLowLevel = 0;
     isLowLevel = new FUN_009eb500(1, apRef, (Actor*)this, apObj, ainumb, 0);
@@ -103,7 +103,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, int apObj, int ainumb)
         }
         if (alert)
         {
-            this->Alert(DAT_011dea3c, 0, 1, 0, 0, 0, 1, 0);
+            this->Alert(pPlayer, 0, 1, 0, 0, 0, 1, 0);
             return;
         }
     }

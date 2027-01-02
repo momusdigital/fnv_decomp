@@ -23,7 +23,7 @@ class Animation
 class TESBoundObject;
 class NiAVObject;
 
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 
 class QueuedMap
 {

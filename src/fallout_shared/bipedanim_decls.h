@@ -275,7 +275,7 @@ class BipedAnim
     void SetBipedPart(TESForm*, TESModel*, BIPED_OBJECT);
     void UpdateRaceSex(TESRace*, SEX);
 };
-extern PlayerCharacter* g_thePlayer;
+extern PlayerCharacter* pPlayer; // src: XBOX_RETAIL_PDB 0x011dea3c (old: g_thePlayer)
 extern ModelLoader* g_modelLoader;
 extern TES* g_TES;
 extern TESSaveLoadGame* g_TESSaveLoadGame;
